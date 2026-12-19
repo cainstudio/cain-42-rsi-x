@@ -131,13 +131,18 @@ This index links major claims to concrete evidence artifacts in this repository.
 C3a (4 episodes/mode, underpowered): dev +0.0070, two_stage -0.0942, holdout -0.1039; false-accept 0.50/0.50/0.75.  
 C3b (8 episodes, pilot): selected-vs-frozen-G0 -0.0436 (95% CI [-0.1228,0.0355], p=0.413 normal approx); selected-vs-random +0.0184 (95% CI [-0.0998,0.1366]).
 
-## 12. Next experiment (preregistered, no confirmatory data yet)
+## 12. C4 confirmatory second-order test (INCONCLUSIVE / NOT SUPPORTED)
 
 | Item | Evidence |
 |---|---|
-| C4 preregistration (confirmatory second-order test) | [experiments/c4_second_order_confirmatory/PREREGISTRATION.md](experiments/c4_second_order_confirmatory/PREREGISTRATION.md) |
-| C4 runner (do not generate confirmatory data before commit) | [experiments/c4_second_order_confirmatory/run_c4.py](experiments/c4_second_order_confirmatory/run_c4.py) |
+| C4 preregistration (committed before data) | [experiments/c4_second_order_confirmatory/PREREGISTRATION.md](experiments/c4_second_order_confirmatory/PREREGISTRATION.md) |
+| C4 runner (executed from commit 13923fd) | [experiments/c4_second_order_confirmatory/run_c4.py](experiments/c4_second_order_confirmatory/run_c4.py) |
 | C4 deviations log | [experiments/c4_second_order_confirmatory/DEVIATIONS.md](experiments/c4_second_order_confirmatory/DEVIATIONS.md) |
+| C4 report | [experiments/c4_second_order_confirmatory/REPORT.md](experiments/c4_second_order_confirmatory/REPORT.md) |
+| C4 raw per-episode data | [experiments/c4_second_order_confirmatory/results.json](experiments/c4_second_order_confirmatory/results.json) |
+| C4 machine summary | [experiments/c4_second_order_confirmatory/summary.json](experiments/c4_second_order_confirmatory/summary.json) |
+
+Selected vs frozen G0 +0.00138, 95% CI [-0.05011,0.05295], p=0.9588; selected vs random +0.05249, 95% CI [0.00633,0.10104]; selected vs no-change +0.02028, 95% CI [-0.02367,0.06264]. Independent validation gain selected 0.06553 vs frozen G0 0.08793. INCONCLUSIVE / NOT SUPPORTED.
 
 ## 12. C4 confirmatory second-order test (preregistered, NO data yet)
 | Item | Evidence |

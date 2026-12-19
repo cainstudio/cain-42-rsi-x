@@ -29,6 +29,10 @@ See [RSIX_RESEARCH_UPDATE_2026-12-18.md](RSIX_RESEARCH_UPDATE_2026-12-18.md). Ad
 - C3b second-order pilot (8 episodes): selected-vs-frozen-G0 -0.0436 (95% CI [-0.1228,0.0355], p=0.413 normal approx); selected-vs-random +0.0184 (95% CI [-0.0998,0.1366]). **NOT SUPPORTED / INCONCLUSIVE.**
 - Status unchanged: AGI NOT ESTABLISHED / RSI EXPERIMENTAL / FULL RSI NOT ESTABLISHED.
 
+## C4 confirmatory second-order test (run from commit 13923fd, INCONCLUSIVE/NOT SUPPORTED)
+
+Preregistered runner committed before data. 30 paired episodes per group, equal-budget primary comparison plus random/no-change/2x-compute controls. Selected vs frozen G0: +0.00138, 95% CI [-0.05011,0.05295], p=0.9588; selected vs random +0.05249 (CI [0.00633,0.10104]); selected vs no-change +0.02028 (CI [-0.02367,0.06264]). Independent validation gain: selected 0.06553 vs frozen G0 0.08793. Preregistered gate failed. **No claim upgrade.** See [C4 report](experiments/c4_second_order_confirmatory/REPORT.md).
+
 ## Evidence states used
 - **Locally verified**: checked by included verifier/tamper tests in this environment.
 - **Published**: present in this GitHub repository commit.

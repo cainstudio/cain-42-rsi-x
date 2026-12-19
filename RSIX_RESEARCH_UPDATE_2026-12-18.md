@@ -122,3 +122,13 @@ The commit that adds this document is recorded in the publication report.
 4. **Beyond templates:** a typed program space with novelty measured separately from usefulness.
 5. **Transfer:** a different task generator.
 6. **External reproduction package** that does not take CAIN-42's conclusions as ground truth.
+
+## 15. C4 confirmatory result (added after publication commit `13923fd`)
+
+C4 was executed from the committed preregistration/runner revision `13923fd50e56ae054a5eb8db639a12066e0193e0` with preregistered defaults: 30 paired episodes per group; equal discovery/eval budget (24/16) for primary groups; 2x discovery budget extra-compute control; disjoint screen/confirmation salts.
+
+**Primary (in-sample discovery yield):** selected - frozen G0 = +0.00138, bootstrap 95% CI [-0.05011,+0.05295], paired t p=0.9588 (two-sided normal approx), sign-flip permutation one-sided p=0.4734. Selected - random = +0.05249, 95% CI [+0.00633,+0.10104]. Selected - no_change = +0.02028, 95% CI [-0.02367,+0.06264].
+
+**Secondary (independent confirmation validation gain):** selected 0.06553, frozen G0 0.08793, random -0.00836, no-change 0.04460, extra-compute 0.06738. The selected policy is worse than G0 on the independent validation metric despite a tiny positive in-sample primary delta.
+
+**Decision: INCONCLUSIVE / NOT SUPPORTED.** The preregistered gate (CI excludes 0 and beats random/no-change) failed. No claim upgrade. Raw: `experiments/c4_second_order_confirmatory/results.json`, `summary.json`, `REPORT.md`.
