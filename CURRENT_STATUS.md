@@ -22,6 +22,13 @@ RSI-X is a small, local, synthetic-harness research system that tries to improve
 - No independent external replication (0). Local PASS is not independent replication.
 - No AGI, no full RSI.
 
+## Research-branch update (audit + C3 pilot, no claim upgrade)
+
+See [RSIX_RESEARCH_UPDATE_2026-12-18.md](RSIX_RESEARCH_UPDATE_2026-12-18.md). Added audit docs and a preregistered C3 selection/power pilot on `research/audit-and-c2plus`.
+- C3a calibration (4 episodes/mode, underpowered): dev +0.0070 (CI [-0.1135,0.1275], false-accept 0.50), two_stage -0.0942 (CI [-0.2876,0.0992], false-accept 0.50), holdout -0.1039 (CI [-0.2149,0.0070], false-accept 0.75). **INCONCLUSIVE.**
+- C3b second-order pilot (8 episodes): selected-vs-frozen-G0 -0.0436 (95% CI [-0.1228,0.0355], p=0.413 normal approx); selected-vs-random +0.0184 (95% CI [-0.0998,0.1366]). **NOT SUPPORTED / INCONCLUSIVE.**
+- Status unchanged: AGI NOT ESTABLISHED / RSI EXPERIMENTAL / FULL RSI NOT ESTABLISHED.
+
 ## Evidence states used
 - **Locally verified**: checked by included verifier/tamper tests in this environment.
 - **Published**: present in this GitHub repository commit.

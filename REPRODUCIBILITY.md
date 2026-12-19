@@ -51,3 +51,14 @@ python3 run_campaign2.py
 - G0-G5 baseline is frozen under `experiments/baseline_snapshot/`.
 - G6-G10 are recorded as generation snapshots under `generations/G6..G10/`.
 - Human-authored vs machine-authored components are disclosed in `inventions/INVENTION_PROVENANCE.md`.
+
+## Reproduce the C3 pilot/calibration (research branch; small, underpowered)
+
+These runs write only under `experiments/c3_selection_power/` (use a new `--out` filename to avoid overwriting published raw outputs):
+
+```bash
+python3 experiments/c3_selection_power/run_c3.py --mode c3a --episodes 4 --dev-per-domain 2 --val-per-domain 2 --val-seeds 1 --discovery-budget 12 --eval-budget 12 --out experiments/c3_selection_power/calibration_c3a_rerun.json
+python3 experiments/c3_selection_power/run_c3.py --mode c3b --power-episodes 8 --screen-episodes 1 --policy-candidates 4 --dev-per-domain 2 --val-per-domain 2 --val-seeds 1 --discovery-budget 12 --eval-budget 12 --out experiments/c3_selection_power/pilot_c3b_rerun.json
+```
+
+Expected interpretation: pilot/calibration only; CIs are wide and results were inconclusive/not supported.

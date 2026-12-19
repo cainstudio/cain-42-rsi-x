@@ -112,3 +112,36 @@ This index links major claims to concrete evidence artifacts in this repository.
 - C3 pilots: [experiments/c3_selection_power/](experiments/c3_selection_power/)
 - Research update: [RSIX_RESEARCH_UPDATE_2026-12-18.md](RSIX_RESEARCH_UPDATE_2026-12-18.md) (written by another session)
 - Non-author re-execution: [experiments/independent_reexecution_la90ab58/REPORT.md](experiments/independent_reexecution_la90ab58/REPORT.md)
+
+## 11. Research-branch bottleneck audit + C3 pilot (inconclusive)
+
+| Item | Evidence |
+|---|---|
+| Latest research update | [RSIX_RESEARCH_UPDATE_2026-12-18.md](RSIX_RESEARCH_UPDATE_2026-12-18.md) |
+| Baseline audit | [RSIX_BASELINE_AUDIT.md](RSIX_BASELINE_AUDIT.md) |
+| Architecture audit | [RSIX_ARCHITECTURE_AUDIT.md](RSIX_ARCHITECTURE_AUDIT.md) |
+| Bottleneck map | [RSIX_BOTTLENECK_MAP.md](RSIX_BOTTLENECK_MAP.md) |
+| Next research plan | [RSIX_NEXT_RESEARCH_PLAN.md](RSIX_NEXT_RESEARCH_PLAN.md) |
+| C3 preregistration | [experiments/c3_selection_power/PREREGISTRATION.md](experiments/c3_selection_power/PREREGISTRATION.md) |
+| C3 deviations | [experiments/c3_selection_power/DEVIATIONS.md](experiments/c3_selection_power/DEVIATIONS.md) |
+| C3a calibration raw (INCONCLUSIVE) | [experiments/c3_selection_power/calibration_c3a.json](experiments/c3_selection_power/calibration_c3a.json) |
+| C3b second-order pilot raw (NOT SUPPORTED/INCONCLUSIVE) | [experiments/c3_selection_power/pilot_c3b.json](experiments/c3_selection_power/pilot_c3b.json) |
+| C3 runner | [experiments/c3_selection_power/run_c3.py](experiments/c3_selection_power/run_c3.py) |
+
+C3a (4 episodes/mode, underpowered): dev +0.0070, two_stage -0.0942, holdout -0.1039; false-accept 0.50/0.50/0.75.  
+C3b (8 episodes, pilot): selected-vs-frozen-G0 -0.0436 (95% CI [-0.1228,0.0355], p=0.413 normal approx); selected-vs-random +0.0184 (95% CI [-0.0998,0.1366]).
+
+## 12. Next experiment (preregistered, no confirmatory data yet)
+
+| Item | Evidence |
+|---|---|
+| C4 preregistration (confirmatory second-order test) | [experiments/c4_second_order_confirmatory/PREREGISTRATION.md](experiments/c4_second_order_confirmatory/PREREGISTRATION.md) |
+| C4 runner (do not generate confirmatory data before commit) | [experiments/c4_second_order_confirmatory/run_c4.py](experiments/c4_second_order_confirmatory/run_c4.py) |
+| C4 deviations log | [experiments/c4_second_order_confirmatory/DEVIATIONS.md](experiments/c4_second_order_confirmatory/DEVIATIONS.md) |
+
+## 12. C4 confirmatory second-order test (preregistered, NO data yet)
+| Item | Evidence |
+|---|---|
+| Preregistration | [experiments/c4_second_order_confirmatory/PREREGISTRATION.md](experiments/c4_second_order_confirmatory/PREREGISTRATION.md) |
+| Runner | [experiments/c4_second_order_confirmatory/run_c4.py](experiments/c4_second_order_confirmatory/run_c4.py) |
+| Deviations | [experiments/c4_second_order_confirmatory/DEVIATIONS.md](experiments/c4_second_order_confirmatory/DEVIATIONS.md) |

@@ -45,6 +45,7 @@ All results below are from the included synthetic harness (constructed REPAIR/MA
 - **[RSIX_RESEARCH_UPDATE_2026-12-18.md](RSIX_RESEARCH_UPDATE_2026-12-18.md):** what was tested after the G0–G10 publication, what failed, and what is still open.
 - **C3 selection/power pilots (this branch; inconclusive):** [`experiments/c3_selection_power/`](experiments/c3_selection_power/).
 - **Audits:** this branch, [`RSIX_BASELINE_AUDIT.md`](RSIX_BASELINE_AUDIT.md) and siblings. Independent audit, G0–G5 re-execution and the preregistered SO2 study are on branch `research/b731b1` (`research/b731b1/`).
+- **C4 confirmatory second-order test: PREREGISTERED, no data yet.** [preregistration](experiments/c4_second_order_confirmatory/PREREGISTRATION.md), [runner](experiments/c4_second_order_confirmatory/run_c4.py), [deviations](experiments/c4_second_order_confirmatory/DEVIATIONS.md). These were committed before any confirmatory run.
 - **Known corrections to the status table above:** the G0–G5 policy lineage did **not** reproduce on re-execution, and "autonomous invention" is template parameterisation. See §8 and §10 of the update.
 
 - [Non-author re-execution (LA session 90ab58)](experiments/independent_reexecution_la90ab58/REPORT.md): C3a/C3b re-execute identically; G0–G5 from `baseline_snapshot/code` reproduces the sealed scores but not the policy lineage or the second-order test (43/88 artifacts differ).
