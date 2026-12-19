@@ -40,6 +40,13 @@ All results below are from the included synthetic harness (constructed REPAIR/MA
 | Original transfer (unseen split/budget shift, synthetic) | G0 0.4853 → G5 0.7192 (random 0.4999) | same synthetic family, distribution shift |
 | Cross-domain transfer (SCHED/ROUTE synthetic families) | G0 0.5815, G5 0.7530, G10 0.7396 (random 0.5138) | different synthetic families; no post-G5 gain |
 
+
+## Research navigation (updated 19 Dec 2026)
+- **[RSIX_RESEARCH_UPDATE_2026-12-18.md](RSIX_RESEARCH_UPDATE_2026-12-18.md):** what was tested after the G0–G10 publication, what failed, and what is still open.
+- **C3 selection/power pilots (this branch; inconclusive):** [`experiments/c3_selection_power/`](experiments/c3_selection_power/).
+- **Audits:** this branch, [`RSIX_BASELINE_AUDIT.md`](RSIX_BASELINE_AUDIT.md) and siblings. Independent audit, G0–G5 re-execution and the preregistered SO2 study are on branch `research/b731b1` (`research/b731b1/`).
+- **Known corrections to the status table above:** the G0–G5 policy lineage did **not** reproduce on re-execution, and "autonomous invention" is template parameterisation. See §8 and §10 of the update.
+
 ## Central unresolved scientific question
 
 **Can RSI-X independently improve its own improvement process, demonstrate that improvement under equal-compute controls, and repeatedly inherit further validated improvements?**
