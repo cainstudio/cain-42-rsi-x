@@ -41,3 +41,9 @@ Experiment C2 (second-order power):
 ## Stop/go criteria
 - GO to "better improver" claim: confirmatory second-order delta > 0 and 95% CI lower bound > 0 with preregistered N and controls.
 - Otherwise remain INCONCLUSIVE/NOT SUPPORTED; publish negative/neutral result.
+
+## SO2 (preregistered validated-yield confirmatory study)
+- `experiments/so2_validated_confirmatory/PREREGISTRATION.md` fixes validated yield as primary, N=72 from C4 paired variance, disjoint confirmation suite, five groups (frozen G0, selected, random, no-change, 2x compute), equal-budget accounting, and Holm correction over 3 co-primary comparisons.
+- `experiments/so2_validated_confirmatory/run_so2.py` must be committed before data; exact data-generation commit recorded in `COMMIT_BEFORE_DATA.md`.
+- External reproduction package: `experiments/so2_validated_confirmatory/external_repro/`.
+- Claim gate: all three deltas > 0, all CIs exclude 0, all Holm-adjusted p < 0.05; otherwise INCONCLUSIVE/NOT SUPPORTED.

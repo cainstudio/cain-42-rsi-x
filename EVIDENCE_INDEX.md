@@ -144,6 +144,17 @@ C3b (8 episodes, pilot): selected-vs-frozen-G0 -0.0436 (95% CI [-0.1228,0.0355],
 
 Selected vs frozen G0 +0.00138, 95% CI [-0.05011,0.05295], p=0.9588; selected vs random +0.05249, 95% CI [0.00633,0.10104]; selected vs no-change +0.02028, 95% CI [-0.02367,0.06264]. Independent validation gain selected 0.06553 vs frozen G0 0.08793. INCONCLUSIVE / NOT SUPPORTED.
 
+## 13. SO2 validated-yield confirmatory study (PREREGISTERED; no results yet)
+
+| Item | Evidence |
+|---|---|
+| SO2 preregistration | [experiments/so2_validated_confirmatory/PREREGISTRATION.md](experiments/so2_validated_confirmatory/PREREGISTRATION.md) |
+| SO2 power analysis (N=72 from C4 variance) | [experiments/so2_validated_confirmatory/POWER_ANALYSIS.md](experiments/so2_validated_confirmatory/POWER_ANALYSIS.md) |
+| SO2 power recomputation script | [experiments/so2_validated_confirmatory/power_analysis.py](experiments/so2_validated_confirmatory/power_analysis.py) |
+| SO2 runner (commit before data required) | [experiments/so2_validated_confirmatory/run_so2.py](experiments/so2_validated_confirmatory/run_so2.py) |
+| SO2 deviations log | [experiments/so2_validated_confirmatory/DEVIATIONS.md](experiments/so2_validated_confirmatory/DEVIATIONS.md) |
+| SO2 external reproduction package | [experiments/so2_validated_confirmatory/external_repro/README.md](experiments/so2_validated_confirmatory/external_repro/README.md) |
+
 ## 12. C4 confirmatory second-order test (preregistered, NO data yet)
 | Item | Evidence |
 |---|---|

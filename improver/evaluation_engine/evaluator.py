@@ -196,8 +196,14 @@ def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, 
     hold_margin = float(policy.get("holdout_margin", 0.0))
     # start from baseline mechanism
     incumbent = {"id": "baseline", "strategy": "epsilon_greedy", "epsilon": 0.3, "ucb_c": 1.0, "prior": 0.5, "warmup": 1, "kind": "param"}
-    inc_dev = evaluate_mechanism(incumbent, dev_tasks, sel_seeds)["mean_quality"]
-    inc_hold = evaluate_mechanism(incumbent, hold_tasks, sel_seeds)["mean_quality"] if inner != "dev" else None
+    inc_dev_res = evaluate_mechanism(incumbent, dev_tasks, sel_seeds)
+    inc_dev = inc_dev_res["mean_quality"]
+    oracle_calls = inc_dev_res["oracle_calls"]
+    inc_hold = None
+    if inner != "dev":
+        inc_hold_res = evaluate_mechanism(incumbent, hold_tasks, sel_seeds)
+        inc_hold = inc_hold_res["mean_quality"]
+        oracle_calls += inc_hold_res["oracle_calls"]
     selector = AdaptiveSelector(policy)
     rng = _rng("policy", salt, policy.get("id", ""))
     budget = int(policy.get("discovery_budget", 24))  # number of candidate evaluations
@@ -211,16 +217,20 @@ def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, 
     evals = 0
 
     def _eval_cand(cand):
-        nonlocal evals, best, best_dev, best_hold
+        nonlocal evals, best, best_dev, best_hold, oracle_calls
         if evals >= budget:
             return
-        sc_dev = evaluate_mechanism(cand, dev_tasks, sel_seeds)["mean_quality"]
+        sc_dev_res = evaluate_mechanism(cand, dev_tasks, sel_seeds)
+        sc_dev = sc_dev_res["mean_quality"]
+        oracle_calls += sc_dev_res["oracle_calls"]
         evals += 1
         margin = float(policy.get("accept_margin", 0.0))
         accept = sc_dev > best_dev + margin
         sc_hold = None
         if inner in ("holdout", "two_stage"):
-            sc_hold = evaluate_mechanism(cand, hold_tasks, sel_seeds)["mean_quality"]
+            sc_hold_res = evaluate_mechanism(cand, hold_tasks, sel_seeds)
+            sc_hold = sc_hold_res["mean_quality"]
+            oracle_calls += sc_hold_res["oracle_calls"]
             if inner == "holdout":
                 accept = sc_hold > (best_hold if best_hold is not None else -1) + margin
             else:  # two_stage
@@ -250,4 +260,5 @@ def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, 
     return {"policy_id": policy.get("id"), "baseline": inc_dev, "best_score": best_dev,
             "improvement": best_dev - inc_dev, "evals": evals, "accepted": sum(1 for h in history if h["accepted"]),
             "best_mechanism": best, "history": history, "selector_stats": selector.stats(),
-            "inner_selection": inner, "baseline_holdout": inc_hold, "best_score_holdout": best_hold}
+            "inner_selection": inner, "baseline_holdout": inc_hold, "best_score_holdout": best_hold,
+            "oracle_calls": oracle_calls, "dev_tasks": len(dev_tasks), "hold_tasks": len(hold_tasks) if inner != "dev" else 0}
