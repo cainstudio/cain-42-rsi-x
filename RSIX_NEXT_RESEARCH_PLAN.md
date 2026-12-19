@@ -47,3 +47,4 @@ Experiment C2 (second-order power):
 - `experiments/so2_validated_confirmatory/run_so2.py` must be committed before data; exact data-generation commit recorded in `COMMIT_BEFORE_DATA.md`.
 - External reproduction package: `experiments/so2_validated_confirmatory/external_repro/`.
 - Claim gate: all three deltas > 0, all CIs exclude 0, all Holm-adjusted p < 0.05; otherwise INCONCLUSIVE/NOT SUPPORTED.
+- Executed from `e8a12cd`: all three deltas positive but all CIs included 0 and all Holm p-values > 0.05. Result INCONCLUSIVE/NOT SUPPORTED. See `experiments/so2_validated_confirmatory/REPORT.md`.

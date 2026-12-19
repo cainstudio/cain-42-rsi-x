@@ -33,9 +33,9 @@ See [RSIX_RESEARCH_UPDATE_2026-12-18.md](RSIX_RESEARCH_UPDATE_2026-12-18.md). Ad
 
 Preregistered runner committed before data. 30 paired episodes per group, equal-budget primary comparison plus random/no-change/2x-compute controls. Selected vs frozen G0: +0.00138, 95% CI [-0.05011,0.05295], p=0.9588; selected vs random +0.05249 (CI [0.00633,0.10104]); selected vs no-change +0.02028 (CI [-0.02367,0.06264]). Independent validation gain: selected 0.06553 vs frozen G0 0.08793. Preregistered gate failed. **No claim upgrade.** See [C4 report](experiments/c4_second_order_confirmatory/REPORT.md).
 
-## SO2 next experiment (PREREGISTERED; no SO2 data generated yet)
+## SO2 validated-yield confirmatory study (executed from e8a12cd; INCONCLUSIVE/NOT SUPPORTED)
 
-[SO2 preregistration](experiments/so2_validated_confirmatory/PREREGISTRATION.md) fixes validated discovery yield as primary endpoint, N=72 from C4 paired variance, disjoint confirmation suite, equal-budget controls, 2x-compute control, and Holm correction over three co-primary comparisons. Runner and external reproduction package are committed before data. No SO2 result is claimed.
+Preregistered before data. N=72 paired episodes/group, disjoint confirmation suite, equal-budget controls, 2x-compute control, and Holm correction over three co-primary comparisons. Selected vs frozen G0 +0.01404, 95% CI [-0.01764,0.04465], Holm p=0.3902; selected vs random +0.02434, 95% CI [-0.00164,0.05200], Holm p=0.2712; selected vs no-change +0.01905, 95% CI [-0.00529,0.04389], Holm p=0.2754. All CIs include 0; preregistered gate failed. **No claim upgrade.** See [SO2 report](experiments/so2_validated_confirmatory/REPORT.md).
 
 ## Evidence states used
 - **Locally verified**: checked by included verifier/tamper tests in this environment.

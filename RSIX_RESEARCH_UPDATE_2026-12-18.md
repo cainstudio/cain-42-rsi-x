@@ -132,3 +132,17 @@ C4 was executed from the committed preregistration/runner revision `13923fd50e56
 **Secondary (independent confirmation validation gain):** selected 0.06553, frozen G0 0.08793, random -0.00836, no-change 0.04460, extra-compute 0.06738. The selected policy is worse than G0 on the independent validation metric despite a tiny positive in-sample primary delta.
 
 **Decision: INCONCLUSIVE / NOT SUPPORTED.** The preregistered gate (CI excludes 0 and beats random/no-change) failed. No claim upgrade. Raw: `experiments/c4_second_order_confirmatory/results.json`, `summary.json`, `REPORT.md`.
+
+## 16. SO2 validated-yield confirmatory study (added after data publication commit e8a12cd)
+
+SO2 was preregistered and committed before data (`d25fa06`, record `e8a12cd`) and executed from `e8a12cdec57b3730598a11e636ebdbc69edb7ef9` with preregistered defaults: N=72 paired episodes/group, validated discovery yield primary endpoint on disjoint confirmation suite, equal-budget primary groups, random/no-change/2x-compute controls, and Holm correction over three co-primary comparisons.
+
+| Comparison | Mean delta | Bootstrap 95% CI | Raw permutation p | Holm-adjusted p |
+|---|---:|---:|---:|---:|
+| selected - frozen G0 | +0.01404 | [-0.01764, +0.04465] | 0.3902 | 0.3902 |
+| selected - random | +0.02434 | [-0.00164, +0.05200] | 0.0904 | 0.2712 |
+| selected - no-change | +0.01905 | [-0.00529, +0.04389] | 0.1377 | 0.2754 |
+
+Group validated-yield means: frozen G0 0.06345, selected 0.07750, random 0.05315, no-change 0.05845, extra-compute 0.04139. In-sample yield means were larger (selected 0.21025 vs frozen G0 0.19592), again showing the in-sample objective overstates improvement. Equal-budget accounting: primary groups 5,328 mean total oracle calls each; extra-compute 8,784 (2x discovery, same validation cost).
+
+**Decision: INCONCLUSIVE / NOT SUPPORTED.** All point estimates were positive, but all CIs include 0 and all Holm-adjusted p-values exceed 0.05. No claim upgrade. Raw: `experiments/so2_validated_confirmatory/results.json`; summary; report; external-reproduction verifier PASS (0 errors).
