@@ -48,6 +48,7 @@ All results below are from the included synthetic harness (constructed REPAIR/MA
 
 ## Read this first
 
+- [RSIX_RESEARCH_UPDATE_2026-12-18.md](RSIX_RESEARCH_UPDATE_2026-12-18.md) — **latest research update (audit + C3 pilot/calibration, includes negative/inconclusive results)**
 - [CURRENT_STATUS.md](CURRENT_STATUS.md) — plain-language current status
 - [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) — direct links to every major claim/artifact
 - [ACCEPTANCE_MATRIX.md](ACCEPTANCE_MATRIX.md) — claim-by-claim status gates
@@ -56,6 +57,16 @@ All results below are from the included synthetic harness (constructed REPAIR/MA
 - [TIMELINE.md](TIMELINE.md) — G0–G10 and campaign timeline
 - [RESEARCH_OVERVIEW.md](RESEARCH_OVERVIEW.md) — architecture and experiment map
 - [status.json](status.json) — machine-readable status
+
+## Research navigation (for external audit)
+
+- **Baseline / frozen evidence (G0–G10):** [generations/](generations/), [reports/summary.json](reports/summary.json), [reports/campaign2_summary.json](reports/campaign2_summary.json), [results/statistics/](results/statistics/)
+- **Bottleneck audit (this branch):** [RSIX_BASELINE_AUDIT.md](RSIX_BASELINE_AUDIT.md), [RSIX_ARCHITECTURE_AUDIT.md](RSIX_ARCHITECTURE_AUDIT.md), [RSIX_BOTTLENECK_MAP.md](RSIX_BOTTLENECK_MAP.md), [RSIX_NEXT_RESEARCH_PLAN.md](RSIX_NEXT_RESEARCH_PLAN.md)
+- **C3 selection/power pilot (preregistered, small, inconclusive):** [experiments/c3_selection_power/PREREGISTRATION.md](experiments/c3_selection_power/PREREGISTRATION.md), [experiments/c3_selection_power/calibration_c3a.json](experiments/c3_selection_power/calibration_c3a.json), [experiments/c3_selection_power/pilot_c3b.json](experiments/c3_selection_power/pilot_c3b.json), [experiments/c3_selection_power/DEVIATIONS.md](experiments/c3_selection_power/DEVIATIONS.md)
+- **C4 confirmatory second-order test (PREREGISTERED, no confirmatory data yet):** [experiments/c4_second_order_confirmatory/PREREGISTRATION.md](experiments/c4_second_order_confirmatory/PREREGISTRATION.md), [runner](experiments/c4_second_order_confirmatory/run_c4.py), [deviations](experiments/c4_second_order_confirmatory/DEVIATIONS.md)
+- **Invention/provenance boundary:** [improver/invention_engine/invent.py](improver/invention_engine/invent.py), [inventions/INVENTION_PROVENANCE.json](inventions/INVENTION_PROVENANCE.json) (human-authored templates/validator/operator vs machine-applied selection/mutation/instantiation)
+- **Verification:** [verification/offline_verifier.py](verification/offline_verifier.py), [verification/tamper_tests/tamper_test.py](verification/tamper_tests/tamper_test.py), [verification/SHA256SUMS.txt](verification/SHA256SUMS.txt)
+
 
 ## What is in this repo
 

@@ -27,6 +27,12 @@ Experiment C2 (second-order power):
 - Run dev calibration (small N) then frozen confirmatory.
 - No claim upgrade unless CI excludes 0 under preregistered rule.
 
+## C4 (preregistered next confirmatory test)
+- Preregistered in `experiments/c4_second_order_confirmatory/PREREGISTRATION.md` (commit before data).
+- Runner: `experiments/c4_second_order_confirmatory/run_c4.py`.
+- Design: >=25 paired episodes per group (default 30), groups = frozen_g0, selected_improver, random_policy, no_change, extra_compute (2x budget control; reported separately). Same discovery/eval budget for primary comparison. Separate confirmation task salts; one preregistered screen selects policy before confirmation.
+- Claim rule: only "supported (this harness)" if selected-frozen delta > 0 and 95% CI excludes 0 and selected > random and no-change; else INCONCLUSIVE/NOT SUPPORTED.
+
 ## Phase G-I
 - Ablations: remove conservative gate / remove composition / remove holdout-aware inner loop.
 - Transfer: add structurally different synthetic families; document limits.
