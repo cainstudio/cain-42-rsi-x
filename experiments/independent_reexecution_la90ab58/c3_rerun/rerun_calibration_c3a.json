@@ -1,0 +1,238 @@
+{
+  "meta": {
+    "timestamp": "2026-12-19T00:26:04.001833+00:00",
+    "git_commit": "c2e9b15f45e039c68f8cd2fe01522b07a823a8d9",
+    "argv": [
+      "experiments/c3_selection_power/run_c3.py",
+      "--mode",
+      "c3a",
+      "--episodes",
+      "4",
+      "--dev-per-domain",
+      "2",
+      "--val-per-domain",
+      "2",
+      "--val-seeds",
+      "1",
+      "--discovery-budget",
+      "12",
+      "--eval-budget",
+      "12",
+      "--out",
+      "../out/c3a.json"
+    ]
+  },
+  "c3a": {
+    "rows": [
+      {
+        "mode": "dev",
+        "episode": 0,
+        "salt": "c3a_dev_0",
+        "dev_improvement_reported": 0.42489701846951466,
+        "accepted_count": 5,
+        "evals": 12,
+        "baseline_val": 0.4862972283547984,
+        "best_val": 0.47221113673020754,
+        "realized_val_gain": -0.014086091624590846,
+        "false_accept": true,
+        "inner_selection": "dev"
+      },
+      {
+        "mode": "dev",
+        "episode": 1,
+        "salt": "c3a_dev_1",
+        "dev_improvement_reported": 0.1794447092009488,
+        "accepted_count": 2,
+        "evals": 12,
+        "baseline_val": 0.6849709481322575,
+        "best_val": 0.5337704393868324,
+        "realized_val_gain": -0.151200508745425,
+        "false_accept": true,
+        "inner_selection": "dev"
+      },
+      {
+        "mode": "dev",
+        "episode": 2,
+        "salt": "c3a_dev_2",
+        "dev_improvement_reported": 0.1671278154583205,
+        "accepted_count": 1,
+        "evals": 12,
+        "baseline_val": 0.5221653253866471,
+        "best_val": 0.574996320332866,
+        "realized_val_gain": 0.0528309949462189,
+        "false_accept": false,
+        "inner_selection": "dev"
+      },
+      {
+        "mode": "dev",
+        "episode": 3,
+        "salt": "c3a_dev_3",
+        "dev_improvement_reported": 0.07006570854832073,
+        "accepted_count": 1,
+        "evals": 12,
+        "baseline_val": 0.37849084889060586,
+        "best_val": 0.5188365856406241,
+        "realized_val_gain": 0.1403457367500182,
+        "false_accept": false,
+        "inner_selection": "dev"
+      },
+      {
+        "mode": "two_stage",
+        "episode": 0,
+        "salt": "c3a_two_stage_0",
+        "dev_improvement_reported": 0.04442343613717542,
+        "accepted_count": 1,
+        "evals": 12,
+        "baseline_val": 0.4862972283547984,
+        "best_val": 0.6054649229806384,
+        "realized_val_gain": 0.11916769462583998,
+        "false_accept": false,
+        "inner_selection": "two_stage"
+      },
+      {
+        "mode": "two_stage",
+        "episode": 1,
+        "salt": "c3a_two_stage_1",
+        "dev_improvement_reported": 0.1933408807519914,
+        "accepted_count": 1,
+        "evals": 12,
+        "baseline_val": 0.6849709481322575,
+        "best_val": 0.3500216664068714,
+        "realized_val_gain": -0.33494928172538607,
+        "false_accept": true,
+        "inner_selection": "two_stage"
+      },
+      {
+        "mode": "two_stage",
+        "episode": 2,
+        "salt": "c3a_two_stage_2",
+        "dev_improvement_reported": 0.24065508057201745,
+        "accepted_count": 1,
+        "evals": 12,
+        "baseline_val": 0.5221653253866471,
+        "best_val": 0.3611509000697177,
+        "realized_val_gain": -0.1610144253169294,
+        "false_accept": true,
+        "inner_selection": "two_stage"
+      },
+      {
+        "mode": "two_stage",
+        "episode": 3,
+        "salt": "c3a_two_stage_3",
+        "dev_improvement_reported": 0.0,
+        "accepted_count": 0,
+        "evals": 12,
+        "baseline_val": 0.37849084889060586,
+        "best_val": 0.37849084889060586,
+        "realized_val_gain": 0.0,
+        "false_accept": false,
+        "inner_selection": "two_stage"
+      },
+      {
+        "mode": "holdout",
+        "episode": 0,
+        "salt": "c3a_holdout_0",
+        "dev_improvement_reported": 0.07567178441948569,
+        "accepted_count": 2,
+        "evals": 12,
+        "baseline_val": 0.4862972283547984,
+        "best_val": 0.28623353013783376,
+        "realized_val_gain": -0.20006369821696462,
+        "false_accept": true,
+        "inner_selection": "holdout"
+      },
+      {
+        "mode": "holdout",
+        "episode": 1,
+        "salt": "c3a_holdout_1",
+        "dev_improvement_reported": 0.11776961960802262,
+        "accepted_count": 3,
+        "evals": 12,
+        "baseline_val": 0.6849709481322575,
+        "best_val": 0.4815483557078111,
+        "realized_val_gain": -0.20342259242444632,
+        "false_accept": true,
+        "inner_selection": "holdout"
+      },
+      {
+        "mode": "holdout",
+        "episode": 2,
+        "salt": "c3a_holdout_2",
+        "dev_improvement_reported": 0.02510778748271142,
+        "accepted_count": 3,
+        "evals": 12,
+        "baseline_val": 0.5221653253866471,
+        "best_val": 0.5067315248113472,
+        "realized_val_gain": -0.01543380057529986,
+        "false_accept": true,
+        "inner_selection": "holdout"
+      },
+      {
+        "mode": "holdout",
+        "episode": 3,
+        "salt": "c3a_holdout_3",
+        "dev_improvement_reported": 0.13803926607016798,
+        "accepted_count": 1,
+        "evals": 12,
+        "baseline_val": 0.37849084889060586,
+        "best_val": 0.381643305911422,
+        "realized_val_gain": 0.003152457020816124,
+        "false_accept": false,
+        "inner_selection": "holdout"
+      }
+    ],
+    "aggregate": {
+      "dev": {
+        "n": 4,
+        "realized_val_gain_mean": 0.006972532831555314,
+        "realized_val_gain_ci95": [
+          0.006972532831555314,
+          -0.113523089189544,
+          0.1274681548526546
+        ],
+        "reported_dev_improvement_mean": 0.21038381291927616,
+        "false_accept_rate": 0.5,
+        "mean_accepted_count": 2.25
+      },
+      "two_stage": {
+        "n": 4,
+        "realized_val_gain_mean": -0.09419900310411887,
+        "realized_val_gain_ci95": [
+          -0.09419900310411887,
+          -0.28758770909894404,
+          0.09918970289070629
+        ],
+        "reported_dev_improvement_mean": 0.11960484936529607,
+        "false_accept_rate": 0.5,
+        "mean_accepted_count": 0.75
+      },
+      "holdout": {
+        "n": 4,
+        "realized_val_gain_mean": -0.10394190854897367,
+        "realized_val_gain_ci95": [
+          -0.10394190854897367,
+          -0.21487209827114082,
+          0.006988281173193472
+        ],
+        "reported_dev_improvement_mean": 0.08914711439509693,
+        "false_accept_rate": 0.75,
+        "mean_accepted_count": 2.25
+      }
+    },
+    "config": {
+      "mode": "c3a",
+      "episodes": 4,
+      "power_episodes": 20,
+      "discovery_budget": 12,
+      "eval_budget": 12,
+      "dev_per_domain": 2,
+      "val_per_domain": 2,
+      "val_seeds": 1,
+      "policy_candidates": 6,
+      "screen_episodes": 2,
+      "accept_margin": 0.0,
+      "holdout_margin": 0.0,
+      "out": "../out/c3a.json"
+    }
+  }
+}

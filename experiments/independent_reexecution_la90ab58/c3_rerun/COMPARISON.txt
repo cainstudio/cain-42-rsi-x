@@ -1,0 +1,2 @@
+c3a rows identical: True | aggregate identical: True
+c3b rows identical: True | aggregate identical: True

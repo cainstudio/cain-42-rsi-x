@@ -107,3 +107,8 @@ This index links major claims to concrete evidence artifacts in this repository.
 | Evaluation engine | [improver/evaluation_engine/evaluator.py](improver/evaluation_engine/evaluator.py) |
 | Baseline runner | [run_rsix.py](run_rsix.py) |
 | Campaign 2 runner | [run_campaign2.py](run_campaign2.py) |
+
+## Research branch additions
+- C3 pilots: [experiments/c3_selection_power/](experiments/c3_selection_power/)
+- Research update: [RSIX_RESEARCH_UPDATE_2026-12-18.md](RSIX_RESEARCH_UPDATE_2026-12-18.md) (written by another session)
+- Non-author re-execution: [experiments/independent_reexecution_la90ab58/REPORT.md](experiments/independent_reexecution_la90ab58/REPORT.md)

@@ -34,10 +34,12 @@
       ]
     },
     "generational_inheritance": {
-      "status": "REPRODUCED LOCALLY",
+      "status": "PARTIAL",
+      "note": "sealed scores re-execute; G2-G5 policy lineage does not re-execute from preserved baseline_snapshot code",
       "evidence": [
         "generations/",
-        "verification/offline_verifier.py"
+        "verification/offline_verifier.py",
+        "experiments/independent_reexecution_la90ab58/REPORT.md"
       ]
     },
     "sustained_compounding": {

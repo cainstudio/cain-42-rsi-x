@@ -20,7 +20,7 @@ This repository is the public evidence headquarters for the CAIN-42 RSI-X resear
 | Better improver | **IMPLEMENTED, NOT VALIDATED** | [improver source](improver/), [second-order 30-episode test](experiments/campaign2/second_order_campaign2.json) |
 | Second-order RSI | **INCONCLUSIVE / NOT SUPPORTED** | [second-order 30-episode test](experiments/campaign2/second_order_campaign2.json) (CI crosses 0) |
 | Autonomous invention | **PARTIAL** | [invention engine](improver/invention_engine/invent.py), [provenance](inventions/INVENTION_PROVENANCE.json), [candidates](inventions/candidates/) |
-| Generational inheritance | **REPRODUCED LOCALLY** | [generations G0-G10](generations/), [lineage checks](verification/offline_verifier.py), [inheritance ablation](results/ablations/no_inheritance_ablation.json) |
+| Generational inheritance | **PARTIAL** (sealed scores re-execute; G2–G5 policy lineage does not re-execute from preserved code, see [re-execution](experiments/independent_reexecution_la90ab58/REPORT.md)) | [generations G0-G10](generations/), [lineage checks](verification/offline_verifier.py), [inheritance ablation](results/ablations/no_inheritance_ablation.json) |
 | Sustained compounding | **NOT ESTABLISHED** | [compounding G0-G10](experiments/campaign2/compounding_g0_g10.json) (gain then plateau; small late gain) |
 | Cross-domain transfer | **PARTIAL, SYNTHETIC** | [cross-domain transfer](experiments/campaign2/cross_domain_transfer.json), [original transfer](experiments/transfer/transfer_results.json) |
 | Autonomous research | **PARTIAL** | [plateau diagnosis](reports/PLATEAU_DIAGNOSIS.md), [preregistration](experiments/campaign2/preregistration_campaign2.json), [PS1 objective repair](experiments/ps1_objective_repair/ps1_results.json) |
@@ -46,6 +46,8 @@ All results below are from the included synthetic harness (constructed REPAIR/MA
 - **C3 selection/power pilots (this branch; inconclusive):** [`experiments/c3_selection_power/`](experiments/c3_selection_power/).
 - **Audits:** this branch, [`RSIX_BASELINE_AUDIT.md`](RSIX_BASELINE_AUDIT.md) and siblings. Independent audit, G0–G5 re-execution and the preregistered SO2 study are on branch `research/b731b1` (`research/b731b1/`).
 - **Known corrections to the status table above:** the G0–G5 policy lineage did **not** reproduce on re-execution, and "autonomous invention" is template parameterisation. See §8 and §10 of the update.
+
+- [Non-author re-execution (LA session 90ab58)](experiments/independent_reexecution_la90ab58/REPORT.md): C3a/C3b re-execute identically; G0–G5 from `baseline_snapshot/code` reproduces the sealed scores but not the policy lineage or the second-order test (43/88 artifacts differ).
 
 ## Central unresolved scientific question
 
