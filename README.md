@@ -20,7 +20,7 @@ This repository is the public evidence headquarters for the CAIN-42 RSI-X resear
 | Better improver | **IMPLEMENTED, NOT VALIDATED** | [improver source](improver/), [second-order 30-episode test](experiments/campaign2/second_order_campaign2.json) |
 | Second-order RSI | **INCONCLUSIVE / NOT SUPPORTED** | [second-order 30-episode test](experiments/campaign2/second_order_campaign2.json) (CI crosses 0) |
 | Autonomous invention | **PARTIAL** | [invention engine](improver/invention_engine/invent.py), [provenance](inventions/INVENTION_PROVENANCE.json), [candidates](inventions/candidates/) |
-| Generational inheritance | **REPRODUCED LOCALLY** | [generations G0-G10](generations/), [lineage checks](verification/offline_verifier.py), [inheritance ablation](results/ablations/no_inheritance_ablation.json) |
+| Generational inheritance | **PARTIAL** (sealed scores re-execute; G2–G5 policy lineage does not re-execute from preserved code, see [re-execution](experiments/independent_reexecution_la90ab58/REPORT.md)) | [generations G0-G10](generations/), [lineage checks](verification/offline_verifier.py), [inheritance ablation](results/ablations/no_inheritance_ablation.json) |
 | Sustained compounding | **NOT ESTABLISHED** | [compounding G0-G10](experiments/campaign2/compounding_g0_g10.json) (gain then plateau; small late gain) |
 | Cross-domain transfer | **PARTIAL, SYNTHETIC** | [cross-domain transfer](experiments/campaign2/cross_domain_transfer.json), [original transfer](experiments/transfer/transfer_results.json) |
 | Autonomous research | **PARTIAL** | [plateau diagnosis](reports/PLATEAU_DIAGNOSIS.md), [preregistration](experiments/campaign2/preregistration_campaign2.json), [PS1 objective repair](experiments/ps1_objective_repair/ps1_results.json) |
@@ -39,6 +39,16 @@ All results below are from the included synthetic harness (constructed REPAIR/MA
 | Second-order policy-yield delta (selected post-G5 vs G0, 30 episodes) | +0.00525, 95% CI [-0.02055, 0.03087], p=0.332 | **INCONCLUSIVE / NOT SUPPORTED** (CI crosses 0) |
 | Original transfer (unseen split/budget shift, synthetic) | G0 0.4853 → G5 0.7192 (random 0.4999) | same synthetic family, distribution shift |
 | Cross-domain transfer (SCHED/ROUTE synthetic families) | G0 0.5815, G5 0.7530, G10 0.7396 (random 0.5138) | different synthetic families; no post-G5 gain |
+
+
+## Research navigation (updated 19 Dec 2026)
+- **[RSIX_RESEARCH_UPDATE_2026-12-18.md](RSIX_RESEARCH_UPDATE_2026-12-18.md):** what was tested after the G0–G10 publication, what failed, and what is still open.
+- **C3 selection/power pilots (this branch; inconclusive):** [`experiments/c3_selection_power/`](experiments/c3_selection_power/).
+- **Audits:** this branch, [`RSIX_BASELINE_AUDIT.md`](RSIX_BASELINE_AUDIT.md) and siblings. Independent audit, G0–G5 re-execution and the preregistered SO2 study are on branch `research/b731b1` (`research/b731b1/`).
+- **C4 confirmatory second-order test: PREREGISTERED, no data yet.** [preregistration](experiments/c4_second_order_confirmatory/PREREGISTRATION.md), [runner](experiments/c4_second_order_confirmatory/run_c4.py), [deviations](experiments/c4_second_order_confirmatory/DEVIATIONS.md). These were committed before any confirmatory run.
+- **Known corrections to the status table above:** the G0–G5 policy lineage did **not** reproduce on re-execution, and "autonomous invention" is template parameterisation. See §8 and §10 of the update.
+
+- [Non-author re-execution (LA session 90ab58)](experiments/independent_reexecution_la90ab58/REPORT.md): C3a/C3b re-execute identically; G0–G5 from `baseline_snapshot/code` reproduces the sealed scores but not the policy lineage or the second-order test (43/88 artifacts differ).
 
 ## Central unresolved scientific question
 

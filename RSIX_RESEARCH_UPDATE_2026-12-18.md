@@ -1,158 +1,124 @@
-# RSI-X Research Update (2026-12-18 / published 2026-12-19 UTC)
+# RSI-X research update, 18–19 December 2026
 
-**Repository:** https://github.com/cainstudio/cain-42-rsi-x  
-**Branch:** `research/audit-and-c2plus` (research branch; `main` unchanged)  
-**Published commit (this update):** see Section 13 for exact SHA after push verification.  
-**Prior verified research commit:** `c2e9b15f45e039c68f8cd2fe01522b07a823a8d9`  
-**Published main baseline commit:** `4d443f380f23ded0d206a48cffe9a691cac7385f`
+**AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · FULL RSI: NOT ESTABLISHED · Independent external replications: 0**
 
-## Scientific status (unchanged)
+Two AI research sessions worked on this repository after the G0–G10 package was published on `main` (4d443f3, 00:08Z on 19 Dec). Their work is on two branches and kept apart:
 
-**AGI: NOT ESTABLISHED.**  
-**RSI: EXPERIMENTAL.**  
-**FULL RSI: NOT ESTABLISHED.**
+| Branch | Who | What |
+|---|---|---|
+| `research/audit-and-c2plus` (this branch) | an opencode agent session (workspace `/tmp/opencode/rsix-audit`, commit `c2e9b15`) | audit docs at the repository root; C3 selection/power calibration and second-order pilot; harness code changes |
+| `research/b731b1` | Claude session b731b1 (CAIN-42 LA node) | independent audit (`research/b731b1/RSIX_*.md`); re-execution of G0–G5; measurement of in-sample vs validated discovery yield; preregistered confirmatory study SO2 |
 
-This update publishes audit artifacts and small C3 calibration/pilot results. It does **not** establish second-order RSI, compounding RSI, autonomous invention beyond bounded human-authored search space, or AGI.
+`main` is unchanged by both branches.
 
 ## 1. Research objectives
+Find out whether RSI-X's improver gets better at finding and validating improvements to itself (second order), under equal compute, with controls and independent evaluation.
 
-Audit the published G0–G10 RSI-X baseline, identify the highest-value bottleneck blocking evidence-backed second-order improvement, implement the smallest defensible instrumentation/fix, and run a preregistered small calibration/pilot to measure whether the selection/policy-improvement signal is real. Preserve negative/inconclusive results.
+## 2. Architecture and component changes
+- **On this branch (c2e9b15),** `improver/evaluation_engine/evaluator.py`, `improver/invention_engine/invent.py` and `improver/self_modification/self_modify.py` were changed:
+  - new policy knobs `inner_selection` (dev | holdout | two_stage) and `holdout_margin`;
+  - a held-out inner-selection path.
 
-## 2. Architecture and component changes (research branch)
+  **HUMAN-DESIGNED** (by the agent session), applied by hand. Historical generations G0–G10 still refer to the `main` code.
+- **On `research/b731b1`:** no harness code is changed. New code is only in `research/b731b1/`.
 
-Scope: code changes are limited to policy evaluation/selection instrumentation and a bounded invention mutation operator; no frozen G0–G10 artifacts were modified.
-
-- `improver/evaluation_engine/evaluator.py`: added configurable `inner_selection` mode (`dev` default, `holdout`, `two_stage`) with holdout-aware acceptance logging (`score_dev`, `score_hold`, `inner_selection`). Backward-compatible default preserves prior behavior.
-- `improver/self_modification/self_modify.py`: policy knobs now include `inner_selection` and `holdout_margin` (bounded mutation).
-- `improver/invention_engine/invent.py`: added bounded AST numeric-mutation over an existing validated archive (`_mutate_program`), exposed via `invent_mechanisms(..., archive=...)`; generator version marked `invention_engine.v2`. Provenance records `human_authored` (`grammar_templates`,`validator`,`evaluator`,`ast_mutation_operator`) and `machine_authored` (`template_or_archive_choice`,`parameter_sampling_or_ast_mutation`,`code_instantiation`,`selection`). **This is bounded machine-applied mutation over a human-authored operator/template space, not autonomous invention.**
-
-## 3. Baseline experimental results (preserved, unchanged)
-
-From sealed G0–G10 synthetic-harness evidence on `main` (small sample, 5 evaluation seeds [11,22,33,44,55]):
-
-| Metric | Value |
-|---|---:|
-| G0 sealed mean | 0.4584 |
-| G5 sealed mean | 0.5648 |
-| G10 sealed mean | 0.5723 |
-| G10-G5 delta | +0.00748 |
-| G10-G0 delta | +0.1139 |
-| Random-search control (no inheritance) | 0.4441 |
-| Original second-order campaign (30 episodes) | delta +0.00525, 95% CI [-0.02055, 0.03087], p=0.332 (**INCONCLUSIVE / NOT SUPPORTED**) |
-| Cross-domain transfer (SCHED/ROUTE) | G0 0.5815, G5 0.7530, G10 0.7396, random 0.5138 (synthetic; no post-G5 gain) |
-
-Interpretation: solver improvement is partial; compounding is not established; second-order RSI is inconclusive.
+## 3. Baseline results (from `main`; harness of unknown authorship; UNVERIFIED)
+- Sealed quality on the original suite: G0 0.4584 → G1–G9 0.5648 → G10 0.5723 (5 seeds).
+- On the campaign-2 suite: G6–G9 0.5808, G10 0.6640.
+- Second order (campaign 2, 30 episodes, in-sample metric): +0.0052 [−0.0206, +0.0309], p = 0.332. **Inconclusive.**
 
 ## 4. Plateau diagnosis
+After G1 the adopted mechanism never changes until G10. Policy adoptions at G2, G3, G4 and G9 leave the sealed score unchanged. Two explanations are supported by measurement (`research/b731b1/dev/`):
+- **(a) The adoption metric is in-sample.** `evaluate_policy` returns best-dev minus incumbent-dev on the same data used for selection. Over 400 episodes: in-sample about 0.19, validated about 0.06, correlation 0.15–0.21.
+- **(b) The tests are underpowered.** A 3-episode adoption test separates policies only about 60% of the time.
 
-Evidence (see `RSIX_BOTTLENECK_MAP.md`, `results/statistics/plateau_diagnosis.json`, campaign artifacts): G2/G3 produced dev-positive candidates that failed holdout (selection overfit/noise); only 4/240 candidates accepted total; post-G5 gains were small (+0.00748 G10-G5). `evaluate_policy` used dev-only inner selection, mirroring overfit risk. Second-order measurement was underpowered/noisy (CI crosses 0). Invention remained bounded to 6 human-authored grammar templates.
+## 5. C3a selection calibration (this branch; PILOT / INCONCLUSIVE)
+Realized validation gain of the accepted mechanism by inner-selection mode. n = 4 episodes per mode.
 
-## 5. C3 selection calibration (pilot, underpowered)
+| Mode | Mean | 95% CI | False-accept rate |
+|---|---|---|---|
+| dev | +0.0070 | [−0.1135, +0.1275] | 0.50 |
+| two_stage | −0.0942 | [−0.2876, +0.0992] | 0.50 |
+| holdout | −0.1039 | [−0.2149, +0.0070] | 0.75 |
 
-Preregistration: `experiments/c3_selection_power/PREREGISTRATION.md`. Raw output: `experiments/c3_selection_power/calibration_c3a.json`. Runner: `experiments/c3_selection_power/run_c3.py`.
+**Underpowered; no conclusion.** Raw: `experiments/c3_selection_power/calibration_c3a.json`.
 
-Design (calibration, small): 4 episodes per mode; modes `dev`, `two_stage`, `holdout`; dev/val per domain 2; val seeds 1; discovery budget 12; eval budget 12. Independent validation suite used disjoint salt.
+## 6. C3b second-order pilot (this branch; NOT SUPPORTED / INCONCLUSIVE)
+n = 8 episodes.
 
-| Mode | n | Realized validation gain mean | 95% CI | Reported dev improvement mean | False-accept rate | Mean accepted count |
-|---|---:|---:|---:|---:|---:|---:|
-| dev | 4 | +0.0070 | [-0.1135, 0.1275] | 0.2104 | 0.50 | 2.25 |
-| two_stage | 4 | -0.0942 | [-0.2876, 0.0992] | 0.1196 | 0.50 | 0.75 |
-| holdout | 4 | -0.1039 | [-0.2149, 0.0070] | 0.0891 | 0.75 | 2.25 |
+| Comparison | Metric | Mean | 95% CI | p |
+|---|---|---|---|---|
+| Selected policy vs frozen G0 | in-sample yield | −0.0436 | [−0.1228, +0.0355] | 0.413 |
+| Selected policy vs random policy | in-sample yield | +0.0184 | [−0.0998, +0.1366] | |
 
-**Result: INCONCLUSIVE / UNDERPOWERED CALIBRATION.** Reported dev improvements were larger than realized validation gains (overfit signal), but confidence intervals are wide and sample is too small to support a selection-rule claim.
+**The same file also records validated gain, which points the other way:** selected 0.0934, frozen G0 0.0610, random 0.0260, no-change −0.0562. That is +0.032 for selected vs G0 at n = 8, also inconclusive. The in-sample metric and the validated metric disagree in sign; see §4. Raw: `experiments/c3_selection_power/pilot_c3b.json`.
 
-## 6. C3 second-order pilot
+## 7. Statistical uncertainty and provenance caveats for C3
+- **The run's own record names commit 4d443f3,** but the C3 runs used the modified harness files that were only committed in c2e9b15. The recorded commit does not identify the code that ran. Exact code: c2e9b15.
+- **`PREREGISTRATION.md` for C3 was committed together with the results** (results 00:18:53–00:19:01; commit 00:20:30). It documents intent, but it is not a preregistration in the sense of being fixed before results existed. `DEVIATIONS.md` records the small n.
+- CI arrays in the C3 JSON are `[mean, low, high]`.
 
-Preregistration: `experiments/c3_selection_power/PREREGISTRATION.md`. Raw output: `experiments/c3_selection_power/pilot_c3b.json`.
+## 8. Failed or unsupported hypotheses
+- **"The G0–G5 lineage is reproducible":** **FAILED.** Re-executing `run_rsix.py` from `experiments/baseline_snapshot/code` reproduces the mechanism lineage but not the policy lineage. It diverges at G3: the re-run G5 policy is `pol_91ff9b2a`, the published one `pol_3f247f3d`. The snapshot code differs from its own checksum manifest in 4 files (`research/b731b1/dev/reexec_G0_G5/`).
+- **"Holdout / two-stage inner selection improves realized gain" (C3a):** not supported at n = 4.
+- **"The selected policy beats frozen G0 on in-sample yield" (C3b, campaign 2):** not supported.
 
-Design (pilot, small): 8 episodes; 4 policy candidates screened (1 screen episode each); selected vs frozen G0 vs random-policy vs no-change; dev/val per domain 2; val seeds 1; discovery budget 12; eval budget 12.
+## 9. Confirmed improvements
+**None confirmed.**
 
-| Comparison | Mean delta (yield) | 95% CI | p (normal approx) / note |
-|---|---:|---:|---:|
-| Selected vs frozen G0 | -0.0436 | [-0.1228, 0.0355] | p = 0.413 (normal approx) |
-| Selected vs random policy | +0.0184 | [-0.0998, 0.1366] | CI crosses 0 |
+Development lead (b731b1; exploratory, metric chosen after looking): on validated yield at equal discovery budget over 400 episodes,
+- G5 policy − G0: +0.0133 [+0.0016, +0.0250];
+- G9 policy − G0: +0.0153 [+0.0034, +0.0272].
 
-Policy-yield means (pilot): frozen G0 0.2042 (CI [0.1211,0.2873]), selected 0.1606 (CI [0.0959,0.2253]), random 0.1422 (CI [0.0638,0.2205]), no-change 0.1005 (CI [0.0258,0.1752]).
+Confirmatory test SO2 was preregistered and pushed (`research/b731b1` @ 1d79e95, 00:21:50Z) before its seed round, drand 6740310 (00:32:00Z). Its result will be published on that branch whatever it shows.
 
-**Result: NOT SUPPORTED / INCONCLUSIVE.** The pilot does not show second-order improvement. CIs cross zero; design is underpowered.
+## 10. Who did what
+| Component | Classification |
+|---|---|
+| 6 invention templates, candidate operators, policy knobs, evaluator, all gates and tests, C3 and SO2 designs | **human-authored** (people or AI sessions) |
+| Template instantiations with sampled parameters (`inv_*`) | **machine-generated candidates** |
+| G1 `inv_e9aeaa4853`, G10 `inv_ebc9546d87` | **machine-selected mechanisms**, chosen by dev/holdout score |
+| `propose_policy_mutation` knob changes | **machine-applied mutations** (bounded numeric) |
+| Policy adoptions at G2, G3, G4, G9 | **second-order self-modification**, adopted on an in-sample metric |
+| Independently replicated results | **none** |
 
-## 7. Statistical uncertainty
+Bounded numeric mutation of human-defined knobs is **not** autonomous invention.
 
-- C3a/C3b are small pilot/calibration runs (4–8 episodes, 1–2 validation seeds, tiny task suites). They are directionally useful for instrumentation only.
-- Original second-order evidence remains inconclusive (CI crosses 0).
-- No multiple-comparison correction is claimed; no confirmatory power target was met.
-- No external replication exists.
+## 11. Unresolved bottlenecks
+Ranked in `research/b731b1/RSIX_BOTTLENECK_MAP.md`:
+1. in-sample meta-objective;
+2. underpowered adoption tests;
+3. human-template ceiling;
+4. single lineage;
+5. narrow policy space;
+6. transfer families share a generator;
+7. unversioned historical code.
 
-## 8. Failed / unsupported hypotheses
-
-- **Selected mutated policy improves over frozen G0 (C3b pilot): NOT SUPPORTED.** Delta -0.0436, 95% CI [-0.1228,0.0355], p=0.413.
-- **Holdout/two-stage inner selection improves realized validation gain in C3a calibration: NOT SUPPORTED / INCONCLUSIVE.** Means were negative for two-stage/holdout in this tiny sample; CIs wide.
-- **Prior claim (G0-G10): second-order RSI established: NOT SUPPORTED.**
-
-## 9. Confirmed improvements (bounded)
-
-- Audit artifacts identify and evidence-link the main bottleneck (selection noise/overfit + underpowered second-order measurement).
-- `evaluate_policy` now supports holdout-aware/two-stage inner selection modes (instrumentation for future confirmatory tests). Default remains `dev`.
-- Invention engine supports bounded AST mutation over validated archive with explicit provenance. This expands search locally but remains inside human-authored constraints.
-- Preregistered C3 runner and raw outputs are published (including negative/inconclusive results).
-
-## 10. Unresolved bottlenecks
-
-- Underpowered second-order measurement (needs preregistered power-sized N).
-- Selection generalization under equal compute not demonstrated.
-- Invention bounded by 6 human-authored grammar templates + bounded AST mutation operator.
-- No real-world/external benchmark transfer.
-- No independent external replication.
-- No sustained compounding evidence after G5.
-
-## 11. Reproduction commands
-
-Run from repo root on this branch:
-
-```bash
-# Verify published evidence (read-only)
-python3 verification/offline_verifier.py --root .
-python3 verification/tamper_tests/tamper_test.py --root .
-
-# Inspect C3 preregistration and raw outputs
-cat experiments/c3_selection_power/PREREGISTRATION.md
-cat experiments/c3_selection_power/DEVIATIONS.md
-python3 -m json.tool experiments/c3_selection_power/calibration_c3a.json | head
-python3 -m json.tool experiments/c3_selection_power/pilot_c3b.json | head
-
-# Re-run small C3 pilot/calibration (writes only under experiments/c3_selection_power/)
-python3 experiments/c3_selection_power/run_c3.py --mode c3a --episodes 4 --dev-per-domain 2 --val-per-domain 2 --val-seeds 1 --discovery-budget 12 --eval-budget 12 --out experiments/c3_selection_power/calibration_c3a_rerun.json
-python3 experiments/c3_selection_power/run_c3.py --mode c3b --power-episodes 8 --screen-episodes 1 --policy-candidates 4 --dev-per-domain 2 --val-per-domain 2 --val-seeds 1 --discovery-budget 12 --eval-budget 12 --out experiments/c3_selection_power/pilot_c3b_rerun.json
+## 12. Reproduction
 ```
+git clone https://github.com/cainstudio/cain-42-rsi-x.git && cd cain-42-rsi-x
+git checkout research/audit-and-c2plus
+python3 verification/offline_verifier.py            # 65 consistency checks (no re-execution)
+python3 verification/tamper_tests/tamper_test.py    # 3 tamper cases
+python3 experiments/c3_selection_power/run_c3.py --help
+git checkout research/b731b1
+python3 -I -B research/b731b1/so2/so2.py <BEACON_HEX> 2000 raw.json && python3 -I -B research/b731b1/so2/analyze_so2.py raw.json an.json
+```
+**Do not run `run_campaign2.py` in place: it rewrites campaign artifacts.**
 
-Do **not** rerun `run_campaign2.py` for verification/publication; it mutates campaign artifacts.
+## 13. Verification results (this branch at c2e9b15, session b731b1, 19 Dec)
+- `offline_verifier.py`: ok, 65 checks, 0 errors.
+- `tamper_test.py`: 3/3 detected.
+- No file under `generations/`, `experiments/baseline_snapshot/`, `experiments/campaign2/`, `results/` or `reports/` differs from `main`.
+- Secret scan: none found.
+- These checks show internal consistency, not correctness.
 
-## 12. Verification results
+The commit that adds this document is recorded in the publication report.
 
-- `python3 verification/offline_verifier.py --root .` — PASS (65 checks, 0 errors) on local research package before publication of this update.
-- `python3 verification/tamper_tests/tamper_test.py --root .` — PASS (baseline ok; summary tamper detected; lineage tamper detected; missing invention detected).
-- `verification/SHA256SUMS.txt` refreshed to include modified/new research-branch files.
-
-## 13. Exact Git / publication details
-
-- Remote: `https://github.com/cainstudio/cain-42-rsi-x`
-- Branch: `research/audit-and-c2plus`
-- `main` unchanged at: `4d443f380f23ded0d206a48cffe9a691cac7385f`
-- Prior research commit (already published): `c2e9b15f45e039c68f8cd2fe01522b07a823a8d9` (GitHub Actions verify-evidence success: https://github.com/cainstudio/cain-42-rsi-x/actions/runs/50417298233)
-- This update commit: recorded in the final publication report / git log after push (must be verified by remote SHA).
-
-## 14. Next confirmatory research requirements
-
-1. **Power/confirmatory design (preregistered):** compute N from observed delta variance; set stopping rule and primary endpoint before run.
-2. **Equal-compute controls:** frozen G0, selected policy, random-policy mutation, no-change, and additional-compute baseline under identical budgets.
-3. **Disjoint evaluation:** separate dev/hold/confirmatory task salts and seeds; no calibration reuse.
-4. **Selection rule test:** confirm whether two-stage/holdout inner selection reduces false accepts on a powered sample.
-5. **Second-order claim gate:** only claim “better improver / second-order RSI supported” if preregistered confirmatory CI excludes 0 and controls pass.
-6. **External replication package:** clean instructions + environment-free verifier run by an independent party.
-7. **Invention boundary audit:** keep human-authored vs machine-authored provenance explicit; do not label bounded AST mutation as autonomous invention.
-
-## Provenance / authorship boundary
-
-- **Human-authored:** grammar templates, validators, evaluator, AST mutation operator, experiment harness, preregistration, analysis scripts, reports.
-- **Machine-generated/applied (bounded):** template selection, parameter sampling, AST numeric mutation, candidate instantiation, policy/candidate selection within fixed harness.
-- **Not established:** autonomous invention of new unbounded mechanisms, autonomous research agenda, independent replication, AGI/full RSI.
+## 14. Next confirmatory requirements
+1. **SO2 confirmatory** (preregistered, N = 2000, drand 6740310): validated yield of the G5 and G9 policies vs G0, with random-edit and 2× compute controls; Holm over the 2 primary tests.
+2. **SO3:** lineages that select and adopt policies on validated yield with a sequential paired test, at equal total compute (extra evaluation charged), versus the original in-sample rule, a frozen G0 and a random-edit lineage. 16 independent lineages, G1–G6. Preregistered with a power analysis from SO2's variance.
+3. **C3 at adequate N:** about 200+ episodes per mode for the SD seen. Preregister before running, and record the exact code commit.
+4. **Beyond templates:** a typed program space with novelty measured separately from usefulness.
+5. **Transfer:** a different task generator.
+6. **External reproduction package** that does not take CAIN-42's conclusions as ground truth.

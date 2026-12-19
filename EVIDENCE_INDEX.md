@@ -108,6 +108,11 @@ This index links major claims to concrete evidence artifacts in this repository.
 | Baseline runner | [run_rsix.py](run_rsix.py) |
 | Campaign 2 runner | [run_campaign2.py](run_campaign2.py) |
 
+## Research branch additions
+- C3 pilots: [experiments/c3_selection_power/](experiments/c3_selection_power/)
+- Research update: [RSIX_RESEARCH_UPDATE_2026-12-18.md](RSIX_RESEARCH_UPDATE_2026-12-18.md) (written by another session)
+- Non-author re-execution: [experiments/independent_reexecution_la90ab58/REPORT.md](experiments/independent_reexecution_la90ab58/REPORT.md)
+
 ## 11. Research-branch bottleneck audit + C3 pilot (inconclusive)
 
 | Item | Evidence |
@@ -133,3 +138,10 @@ C3b (8 episodes, pilot): selected-vs-frozen-G0 -0.0436 (95% CI [-0.1228,0.0355],
 | C4 preregistration (confirmatory second-order test) | [experiments/c4_second_order_confirmatory/PREREGISTRATION.md](experiments/c4_second_order_confirmatory/PREREGISTRATION.md) |
 | C4 runner (do not generate confirmatory data before commit) | [experiments/c4_second_order_confirmatory/run_c4.py](experiments/c4_second_order_confirmatory/run_c4.py) |
 | C4 deviations log | [experiments/c4_second_order_confirmatory/DEVIATIONS.md](experiments/c4_second_order_confirmatory/DEVIATIONS.md) |
+
+## 12. C4 confirmatory second-order test (preregistered, NO data yet)
+| Item | Evidence |
+|---|---|
+| Preregistration | [experiments/c4_second_order_confirmatory/PREREGISTRATION.md](experiments/c4_second_order_confirmatory/PREREGISTRATION.md) |
+| Runner | [experiments/c4_second_order_confirmatory/run_c4.py](experiments/c4_second_order_confirmatory/run_c4.py) |
+| Deviations | [experiments/c4_second_order_confirmatory/DEVIATIONS.md](experiments/c4_second_order_confirmatory/DEVIATIONS.md) |

@@ -28,7 +28,7 @@ def main():
             "better_improver": {"status": "IMPLEMENTED, NOT VALIDATED", "evidence": ["improver/", "experiments/campaign2/second_order_campaign2.json"]},
             "second_order_rsi": {"status": "INCONCLUSIVE / NOT SUPPORTED", "evidence": ["experiments/campaign2/second_order_campaign2.json"]},
             "autonomous_invention": {"status": "PARTIAL", "evidence": ["inventions/INVENTION_PROVENANCE.json"]},
-            "generational_inheritance": {"status": "REPRODUCED LOCALLY", "evidence": ["generations/", "verification/offline_verifier.py"]},
+            "generational_inheritance": {"status": "PARTIAL", "note": "sealed scores re-execute; G2-G5 policy lineage does not re-execute from preserved baseline_snapshot code", "evidence": ["generations/", "verification/offline_verifier.py", "experiments/independent_reexecution_la90ab58/REPORT.md"]},
             "sustained_compounding": {"status": "NOT ESTABLISHED", "evidence": ["experiments/campaign2/compounding_g0_g10.json"]},
             "cross_domain_transfer": {"status": "PARTIAL, SYNTHETIC", "evidence": ["experiments/campaign2/cross_domain_transfer.json"]},
             "autonomous_research": {"status": "PARTIAL", "evidence": ["reports/PLATEAU_DIAGNOSIS.md", "experiments/ps1_objective_repair/ps1_results.json"]},
