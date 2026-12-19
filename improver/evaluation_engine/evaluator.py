@@ -176,39 +176,65 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
             "oracle_calls": sum(r["used"] for r in rows)}
 
 def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, seeds: List[int] = None) -> Dict[str, Any]:
-    """Evaluate an improver policy by how good a mechanism it discovers on a dev suite.
-    This is the metric for second-order improvement."""
+    """Evaluate an improver policy by how good a mechanism it discovers.
+
+    inner_selection (policy knob, default 'dev'):
+      - 'dev': accept on dev score only (original; prone to overfit)
+      - 'holdout': accept on holdout score only (costlier signal)
+      - 'two_stage': accept only if dev improves AND holdout >= incumbent holdout - margin
+    This is the metric for second-order improvement experiments.
+    """
     from improver.candidate_generation.generator import generate_candidates
     from improver.adaptive_selection.selector import AdaptiveSelector
     from improver.invention_engine.invent import invent_mechanisms
     if seeds is None:
         seeds = [0, 1]
     dev_tasks = make_task_suite(salt, "dev", dev_per_domain, budget=policy.get("eval_budget", 16))
+    hold_tasks = make_task_suite(salt, "hold", max(2, dev_per_domain // 2), budget=policy.get("eval_budget", 16))
     sel_seeds = seeds[:1]
+    inner = policy.get("inner_selection", "dev")
+    hold_margin = float(policy.get("holdout_margin", 0.0))
     # start from baseline mechanism
     incumbent = {"id": "baseline", "strategy": "epsilon_greedy", "epsilon": 0.3, "ucb_c": 1.0, "prior": 0.5, "warmup": 1, "kind": "param"}
-    inc_score = evaluate_mechanism(incumbent, dev_tasks, sel_seeds)["mean_quality"]
+    inc_dev = evaluate_mechanism(incumbent, dev_tasks, sel_seeds)["mean_quality"]
+    inc_hold = evaluate_mechanism(incumbent, hold_tasks, sel_seeds)["mean_quality"] if inner != "dev" else None
     selector = AdaptiveSelector(policy)
-    rng = _rng("policy", salt, policy.get("id",""))
+    rng = _rng("policy", salt, policy.get("id", ""))
     budget = int(policy.get("discovery_budget", 24))  # number of candidate evaluations
     inventions = int(policy.get("invention_quota", 4))
-    best = incumbent; best_score = inc_score; history = []
+    best = incumbent; best_dev = inc_dev; best_hold = inc_hold
+    history = []
     # generate invented candidates
-    invented = invent_mechanisms(rng, inventions, salt=salt)
-    # interleave generation and evaluation so adaptive selector can influence later candidates
+    invented = invent_mechanisms(rng, inventions, salt=salt, archive=[incumbent])
     remaining = budget - len(invented)
     pool_fixed = list(invented)  # inventions first (fixed)
     evals = 0
+
     def _eval_cand(cand):
-        nonlocal evals, best, best_score
-        if evals >= budget: return
-        sc = evaluate_mechanism(cand, dev_tasks, sel_seeds)["mean_quality"]
+        nonlocal evals, best, best_dev, best_hold
+        if evals >= budget:
+            return
+        sc_dev = evaluate_mechanism(cand, dev_tasks, sel_seeds)["mean_quality"]
         evals += 1
-        accepted = sc > best_score + float(policy.get("accept_margin", 0.0))
-        selector.observe(cand.get("origin","unknown"), sc - best_score)
-        history.append({"cand": cand.get("id"), "origin": cand.get("origin"), "score": sc, "delta": sc-best_score, "accepted": accepted})
-        if accepted:
-            best, best_score = cand, sc
+        margin = float(policy.get("accept_margin", 0.0))
+        accept = sc_dev > best_dev + margin
+        sc_hold = None
+        if inner in ("holdout", "two_stage"):
+            sc_hold = evaluate_mechanism(cand, hold_tasks, sel_seeds)["mean_quality"]
+            if inner == "holdout":
+                accept = sc_hold > (best_hold if best_hold is not None else -1) + margin
+            else:  # two_stage
+                accept = (sc_dev > best_dev + margin) and (sc_hold >= (best_hold if best_hold is not None else sc_hold) - hold_margin)
+        reward = (sc_hold - (best_hold or 0.0)) if (sc_hold is not None and best_hold is not None) else (sc_dev - best_dev)
+        selector.observe(cand.get("origin", "unknown"), reward)
+        history.append({"cand": cand.get("id"), "origin": cand.get("origin"), "score_dev": sc_dev, "score_hold": sc_hold, "delta_dev": sc_dev - best_dev, "accepted": accept})
+        if accept:
+            best, best_dev = cand, sc_dev
+            if sc_hold is not None:
+                best_hold = sc_hold
+            elif inner == "dev":
+                best_hold = None
+
     for cand in pool_fixed:
         _eval_cand(cand)
     # generate adaptively in small batches
@@ -220,6 +246,8 @@ def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, 
         for cand in cands:
             _eval_cand(cand)
         produced += n
-    return {"policy_id": policy.get("id"), "baseline": inc_score, "best_score": best_score,
-            "improvement": best_score - inc_score, "evals": evals, "accepted": sum(1 for h in history if h["accepted"]),
-            "best_mechanism": best, "history": history, "selector_stats": selector.stats()}
+    # final validation score on dev suite (backward-compatible field name)
+    return {"policy_id": policy.get("id"), "baseline": inc_dev, "best_score": best_dev,
+            "improvement": best_dev - inc_dev, "evals": evals, "accepted": sum(1 for h in history if h["accepted"]),
+            "best_mechanism": best, "history": history, "selector_stats": selector.stats(),
+            "inner_selection": inner, "baseline_holdout": inc_hold, "best_score_holdout": best_hold}

@@ -16,6 +16,7 @@ POLICY_BOUNDS = {
     "invention_quota": (0, 12),
     "accept_margin": (0.0, 0.05),
     "selection_ucb_c": (0.0, 2.0),
+    "holdout_margin": (0.0, 0.05),
 }
 
 DEFAULT_POLICY = {
@@ -25,6 +26,8 @@ DEFAULT_POLICY = {
     "invention_quota": 2,
     "accept_margin": 0.0,
     "selection_ucb_c": 0.5,
+    "inner_selection": "dev",  # dev | holdout | two_stage
+    "holdout_margin": 0.0,
     "operator_weights": {
         "mutate_param": 1.0, "crossover": 0.5, "strategy_switch": 0.8,
         "novelty": 0.4, "local_refine": 0.6, "compose_hybrid": 0.7,
@@ -44,7 +47,7 @@ def propose_policy_mutation(parent: Dict[str,Any], rng: random.Random, n: int = 
         p["parent"] = parent.get("id")
         p["origin"] = "self_modification"
         # mutate 1-2 knobs
-        knobs = ["discovery_budget","invention_quota","accept_margin","selection_ucb_c","operator_weights","eval_budget"]
+        knobs = ["discovery_budget","invention_quota","accept_margin","selection_ucb_c","operator_weights","eval_budget","inner_selection","holdout_margin"]
         for knob in rng.sample(knobs, k=rng.randint(1,2)):
             if knob == "operator_weights":
                 op = rng.choice(list(p["operator_weights"].keys()))
@@ -52,6 +55,8 @@ def propose_policy_mutation(parent: Dict[str,Any], rng: random.Random, n: int = 
                 # occasionally boost invention by favoring novelty
                 if rng.random() < 0.3:
                     p["operator_weights"]["novelty"] = clamp(p["operator_weights"]["novelty"] + rng.uniform(0,0.5), 0.05, 3.0)
+            elif knob == "inner_selection":
+                p["inner_selection"] = rng.choice(["dev","holdout","two_stage"])
             elif knob in ("discovery_budget","invention_quota","eval_budget"):
                 lo,hi = POLICY_BOUNDS[knob]
                 step = 2 if knob!="invention_quota" else 1

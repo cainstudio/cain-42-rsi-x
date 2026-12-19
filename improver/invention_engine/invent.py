@@ -161,29 +161,67 @@ def _sample_params(template: str, rng: random.Random) -> Dict[str, Any]:
         "drop_frac_inv": rng.choice([2,3,4]),
     }
 
-def invent_mechanisms(rng: random.Random, n: int, salt: str = "") -> List[Dict[str,Any]]:
+def _mutate_program(code: str, rng: random.Random) -> str:
+    """Bounded AST numeric mutation over an existing validated program (machine-applied, bounded)."""
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return code
+    nums = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+            nums.append(node)
+    if not nums:
+        return code
+    node = rng.choice(nums)
+    v = node.value
+    if isinstance(v, int):
+        delta = rng.choice([-2, -1, 1, 2])
+        node.value = int(max(0, v + delta))
+    else:
+        factor = rng.choice([0.5, 0.8, 1.25, 1.5])
+        node.value = float(max(0.0001, v * factor))
+    try:
+        return ast.unparse(tree) + "\n"
+    except Exception:
+        return code
+
+
+def invent_mechanisms(rng: random.Random, n: int, salt: str = "", archive: List[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
     out = []
     names = list(GRAMMAR.keys())
-    for k in range(n * 3):  # over-generate then filter
-        if len(out) >= n: break
-        name = names[k % len(names)] if k < len(names) else rng.choice(names)
-        tmpl = GRAMMAR[name]
-        params = _sample_params(name, rng)
-        try:
-            code = tmpl.format(**params)
-        except Exception:
-            continue
+    archive = [a for a in (archive or []) if a.get('kind') == 'program' and a.get('code') and a.get('validated', True)]
+    for k in range(n * 4):  # over-generate then filter
+        if len(out) >= n:
+            break
+        mode = 'template'
+        if archive and rng.random() < 0.35:
+            mode = 'mutate_archive'
+        if mode == 'mutate_archive':
+            parent = rng.choice(archive)
+            code = _mutate_program(parent['code'], rng)
+            name = parent.get('template', 'mutated_program')
+            params = {'mutated_from': parent.get('id')}
+        else:
+            name = names[k % len(names)] if k < len(names) else rng.choice(names)
+            tmpl = GRAMMAR[name]
+            params = _sample_params(name, rng)
+            try:
+                code = tmpl.format(**params)
+            except Exception:
+                continue
         ok, reason = validate_program(code)
-        cid = "inv_" + hashlib.sha256((code+salt+str(k)).encode()).hexdigest()[:10]
+        cid = "inv_" + hashlib.sha256((code + salt + str(k) + mode).encode()).hexdigest()[:10]
         rec = {
             "id": cid, "kind": "program", "origin": "invention_engine", "template": name,
             "params": params, "code": code, "validated": ok, "validation": reason,
             "provenance": {
-                "generator": "invention_engine.v1",
+                "generator": "invention_engine.v2",
+                "mode": mode,
                 "grammar_template": name,
                 "salt": salt,
-                "human_authored": ["grammar_templates","validator","evaluator"],
-                "machine_authored": ["template_selection","parameter_sampling","code_instantiation"],
+                "human_authored": ["grammar_templates", "validator", "evaluator", "ast_mutation_operator"],
+                "machine_authored": ["template_or_archive_choice", "parameter_sampling_or_ast_mutation", "code_instantiation", "selection"],
             }
         }
         if ok:
