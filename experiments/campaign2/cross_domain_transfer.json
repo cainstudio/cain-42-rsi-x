@@ -1,0 +1,63 @@
+{
+  "note": "Cross-domain transfer uses different task families SCHED/ROUTE (different n/noise/structure) not in original REPAIR/MATH/CAUSAL. Still synthetic.",
+  "domains": [
+    "SCHED",
+    "ROUTE"
+  ],
+  "g_scores": [
+    {
+      "generation": "G0",
+      "cross_domain_transfer_mean": 0.5814749235046056
+    },
+    {
+      "generation": "G1",
+      "cross_domain_transfer_mean": 0.7529988598730869
+    },
+    {
+      "generation": "G2",
+      "cross_domain_transfer_mean": 0.7529988598730869
+    },
+    {
+      "generation": "G3",
+      "cross_domain_transfer_mean": 0.7529988598730869
+    },
+    {
+      "generation": "G4",
+      "cross_domain_transfer_mean": 0.7529988598730869
+    },
+    {
+      "generation": "G5",
+      "cross_domain_transfer_mean": 0.7529988598730869
+    },
+    {
+      "generation": "G6",
+      "cross_domain_transfer_mean": 0.7529988598730869
+    },
+    {
+      "generation": "G7",
+      "cross_domain_transfer_mean": 0.7529988598730869
+    },
+    {
+      "generation": "G8",
+      "cross_domain_transfer_mean": 0.7529988598730869
+    },
+    {
+      "generation": "G9",
+      "cross_domain_transfer_mean": 0.7529988598730869
+    },
+    {
+      "generation": "G10",
+      "cross_domain_transfer_mean": 0.7395830844270579
+    }
+  ],
+  "random_control_mean": 0.5138075368036454,
+  "random_control_per_seed": [
+    0.6636091745495282,
+    0.40895536513261826,
+    0.6176988548877698,
+    0.4085102984449151,
+    0.47026399100339583
+  ],
+  "g10_vs_g0_delta": 0.15810816092245228,
+  "g10_vs_g5_delta": -0.01341577544602901
+}

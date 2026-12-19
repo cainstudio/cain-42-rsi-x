@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "base_meta_dev_yield": 0.2305189027547959,
+    "best_meta_dev_yield": 0.2636889024472287,
+    "base_meta_hold_yield": 0.22304508499695133,
+    "cand_meta_hold_yield": 0.24638403808819132,
+    "adopted": true,
+    "n_dev_episodes": 3,
+    "n_hold_episodes": 3
+  },
+  "candidates": [
+    {
+      "policy_id": "pol_78bc797e",
+      "yield": 0.23148784954029153,
+      "delta": 0.0009689467854956391,
+      "accepted": true,
+      "knobs": {
+        "invention_quota": 2,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.7182587745675411,
+          "strategy_switch": 0.8,
+          "novelty": 0.8017520776289956,
+          "local_refine": 0.6
+        }
+      }
+    },
+    {
+      "policy_id": "pol_7b814ccb",
+      "yield": 0.24306166424657696,
+      "delta": 0.011573814706285435,
+      "accepted": true,
+      "knobs": {
+        "invention_quota": 1,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.2539,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6
+        }
+      }
+    },
+    {
+      "policy_id": "pol_9445205f",
+      "yield": 0.23832106808434328,
+      "delta": -0.0047405961622336845,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 2,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6
+        }
+      }
+    },
+    {
+      "policy_id": "pol_fe25cf68",
+      "yield": 0.2428767479249979,
+      "delta": -0.00018491632157907612,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 1,
+        "accept_margin": 0.001,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6
+        }
+      }
+    },
+    {
+      "policy_id": "pol_53a5b217",
+      "yield": 0.2636889024472287,
+      "delta": 0.020627238200651737,
+      "accepted": true,
+      "knobs": {
+        "invention_quota": 2,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6
+        }
+      }
+    },
+    {
+      "policy_id": "pol_dbb5d718",
+      "yield": 0.23109029634354408,
+      "delta": -0.03259860610368462,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 2,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6
+        }
+      }
+    },
+    {
+      "policy_id": "pol_fa967b15",
+      "yield": 0.20309291367462637,
+      "delta": -0.06059598877260233,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 2,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.7336,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6
+        }
+      }
+    },
+    {
+      "policy_id": "pol_f233f794",
+      "yield": 0.23952096492981814,
+      "delta": -0.02416793751741056,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 2,
+        "accept_margin": 0.0085,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6
+        }
+      }
+    }
+  ]
+}

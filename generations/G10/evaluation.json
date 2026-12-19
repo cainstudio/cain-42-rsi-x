@@ -1,0 +1,54 @@
+{
+  "sealed": {
+    "mechanism_id": "inv_ebc9546d87",
+    "mean_quality": 0.6639589430440022,
+    "mean_normalized": 0.7418957621419302,
+    "mean_regret": 0.23054281882714286,
+    "by_domain": {
+      "REPAIR": 0.6296557094245443,
+      "MATH": 0.5850727276367251,
+      "CAUSAL": 0.7771483920707369
+    },
+    "n_evals": 75,
+    "oracle_calls": 1200
+  },
+  "parent_sealed": {
+    "mechanism_id": "inv_e9aeaa4853",
+    "mean_quality": 0.5807626780357725,
+    "mean_normalized": 0.6488152612642384,
+    "mean_regret": 0.3137390838353725,
+    "by_domain": {
+      "REPAIR": 0.5665138671488384,
+      "MATH": 0.4629270720431946,
+      "CAUSAL": 0.7128470949152844
+    },
+    "n_evals": 75,
+    "oracle_calls": 1200
+  },
+  "manifest": {
+    "generation": 10,
+    "salt": "RSIX-C2-2026-12-18",
+    "parent_mechanism": "inv_e9aeaa4853",
+    "adopted_mechanism": "inv_ebc9546d87",
+    "mechanism_adopted": true,
+    "parent_hold_quality": 0.696996685740128,
+    "best_hold_quality": 0.7258578578275403,
+    "dev_incumbent_quality": 0.6821442285920324,
+    "dev_best_quality": 0.688381054570975,
+    "policy_before": "pol_704f87a5",
+    "policy_after": "pol_704f87a5",
+    "policy_adopted": false,
+    "n_candidates_evaluated": 24,
+    "n_invented": 3,
+    "n_invented_accepted": 1,
+    "n_accepted": 1,
+    "sealed_quality_mean": 0.6639589430440022,
+    "sealed_quality_by_domain": {
+      "REPAIR": 0.6296557094245443,
+      "MATH": 0.5850727276367251,
+      "CAUSAL": 0.7771483920707369
+    },
+    "parent_sealed_quality_mean": 0.5807626780357725,
+    "delta_vs_parent_sealed": 0.08319626500822963
+  }
+}

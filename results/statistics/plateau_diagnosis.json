@@ -1,0 +1,57 @@
+[
+  {
+    "generation": 1,
+    "dev_best": 0.6309771086424288,
+    "hold_best": 0.5600326433005443,
+    "hold_parent": 0.4219061411160139,
+    "hold_minus_parent": 0.13812650218453038,
+    "sealed": 0.5648257647895929,
+    "adopted": true,
+    "n_accepted": 1,
+    "n_candidates": 24
+  },
+  {
+    "generation": 2,
+    "dev_best": 0.6583871617213547,
+    "hold_best": 0.5824855929319065,
+    "hold_parent": 0.6091591266765894,
+    "hold_minus_parent": -0.026673533744682953,
+    "sealed": 0.5648257647895929,
+    "adopted": false,
+    "n_accepted": 1,
+    "n_candidates": 24
+  },
+  {
+    "generation": 3,
+    "dev_best": 0.6537447585854516,
+    "hold_best": 0.593753808373229,
+    "hold_parent": 0.6698613032897536,
+    "hold_minus_parent": -0.07610749491652458,
+    "sealed": 0.5648257647895929,
+    "adopted": false,
+    "n_accepted": 1,
+    "n_candidates": 24
+  },
+  {
+    "generation": 4,
+    "dev_best": 0.6374834636522779,
+    "hold_best": 0.6778105498087136,
+    "hold_parent": 0.6778105498087136,
+    "hold_minus_parent": 0.0,
+    "sealed": 0.5648257647895929,
+    "adopted": false,
+    "n_accepted": 0,
+    "n_candidates": 24
+  },
+  {
+    "generation": 5,
+    "dev_best": 0.6476799030809278,
+    "hold_best": 0.6294495035462003,
+    "hold_parent": 0.6294495035462003,
+    "hold_minus_parent": 0.0,
+    "sealed": 0.5648257647895929,
+    "adopted": false,
+    "n_accepted": 0,
+    "n_candidates": 24
+  }
+]

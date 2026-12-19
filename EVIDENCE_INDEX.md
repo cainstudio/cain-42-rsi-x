@@ -1,0 +1,109 @@
+# Evidence Index
+
+This index links major claims to concrete evidence artifacts in this repository. Status labels must be read with [ACCEPTANCE_MATRIX.md](ACCEPTANCE_MATRIX.md) and [LIMITATIONS.md](LIMITATIONS.md).
+
+## Status labels
+- **Locally verified**: passed included verifier/tamper checks in the original local run (not independent replication).
+- **Published**: contained in this repository.
+- **Independently reproduced**: none documented (count = 0).
+- **Experimental/inconclusive**: result exists but does not support a strong claim.
+
+## Core claims and evidence
+
+| Claim / question | Status | Evidence |
+|---|---|---|
+| G0–G10 generation lineage exists | REPRODUCED LOCALLY / PUBLISHED | [generations/](generations/), [TIMELINE.md](TIMELINE.md), [inheritance](experiments/inheritance/inheritance.json) |
+| Solver improved over G0 in synthetic sealed suite | PARTIAL | [G0-G10 stats](results/statistics/generational_comparison_g0_g10.json), [G5 vs G0](results/statistics/g5_vs_g0.json), [Campaign 2 report](reports/CAMPAIGN2_REPORT.md) |
+| Second-order RSI (improver improves itself measurably) | INCONCLUSIVE / NOT SUPPORTED | [30-episode confirmatory](experiments/campaign2/second_order_campaign2.json), [baseline 2nd-order](experiments/second_order/g0_vs_g5_policy_yield.json) |
+| Autonomous invention (scoped) | PARTIAL | [invention engine](improver/invention_engine/invent.py), [provenance JSON](inventions/INVENTION_PROVENANCE.json), [provenance MD](inventions/INVENTION_PROVENANCE.md), [candidates](inventions/candidates/), [validated](inventions/validated/) |
+| Sustained compounding | NOT ESTABLISHED | [compounding G0-G10](experiments/campaign2/compounding_g0_g10.json), [compounding baseline](experiments/compounding/compounding.json) |
+| Transfer (synthetic) | PARTIAL, SYNTHETIC | [original transfer](experiments/transfer/transfer_results.json), [cross-domain SCHED/ROUTE](experiments/campaign2/cross_domain_transfer.json) |
+| PS1 objective-repair (gate tradeoff; separate from campaign) | EXPLORATORY / NOT VALIDATED | [PS1 results](experiments/ps1_objective_repair/ps1_results.json), [PS1 report](reports/PS1_OBJECTIVE_REPAIR_REPORT.md) |
+| Offline verification passes locally | LOCALLY VERIFIED | [verifier](verification/offline_verifier.py), [SHA256SUMS](verification/SHA256SUMS.txt), [REPRODUCIBILITY](REPRODUCIBILITY.md) |
+| Tamper detection passes locally | LOCALLY VERIFIED | [tamper test](verification/tamper_tests/tamper_test.py) |
+| Independent external replication | NOT ESTABLISHED (0) | [CURRENT_STATUS.md](CURRENT_STATUS.md), [status.json](status.json) |
+
+## Generations (G0–G10)
+
+| Generation | Config | Mechanism | Policy before/after | Candidates | Evaluation | Lineage | Invented code |
+|---|---|---|---|---|---|---|---|
+| G0 | [config](generations/G0/config.json) | [mechanism](generations/G0/mechanism.json) | [before](generations/G0/policy_before.json) / [after](generations/G0/policy_after.json) | n/a | [evaluation](generations/G0/evaluation.json) | [lineage](generations/G0/lineage.json) | n/a |
+| G1 | [config](generations/G1/config.json) | [mechanism](generations/G1/mechanism.json) | [before](generations/G1/policy_before.json) / [after](generations/G1/policy_after.json) | [candidates](generations/G1/candidates.json) | [evaluation](generations/G1/evaluation.json) | [lineage](generations/G1/lineage.json) | [invented](generations/G1/invented/) |
+| G2 | [config](generations/G2/config.json) | [mechanism](generations/G2/mechanism.json) | [before](generations/G2/policy_before.json) / [after](generations/G2/policy_after.json) | [candidates](generations/G2/candidates.json) | [evaluation](generations/G2/evaluation.json) | [lineage](generations/G2/lineage.json) | [invented](generations/G2/invented/) |
+| G3 | [config](generations/G3/config.json) | [mechanism](generations/G3/mechanism.json) | [before](generations/G3/policy_before.json) / [after](generations/G3/policy_after.json) | [candidates](generations/G3/candidates.json) | [evaluation](generations/G3/evaluation.json) | [lineage](generations/G3/lineage.json) | [invented](generations/G3/invented/) |
+| G4 | [config](generations/G4/config.json) | [mechanism](generations/G4/mechanism.json) | [before](generations/G4/policy_before.json) / [after](generations/G4/policy_after.json) | [candidates](generations/G4/candidates.json) | [evaluation](generations/G4/evaluation.json) | [lineage](generations/G4/lineage.json) | [invented](generations/G4/invented/) |
+| G5 | [config](generations/G5/config.json) | [mechanism](generations/G5/mechanism.json) | [before](generations/G5/policy_before.json) / [after](generations/G5/policy_after.json) | [candidates](generations/G5/candidates.json) | [evaluation](generations/G5/evaluation.json) | [lineage](generations/G5/lineage.json) | [invented](generations/G5/invented/) |
+| G6 | [config](generations/G6/config.json) | [mechanism](generations/G6/mechanism.json) | [before](generations/G6/policy_before.json) / [after](generations/G6/policy_after.json) | [candidates](generations/G6/candidates.json) | [evaluation](generations/G6/evaluation.json) | [lineage](generations/G6/lineage.json) | [invented](generations/G6/invented/) |
+| G7 | [config](generations/G7/config.json) | [mechanism](generations/G7/mechanism.json) | [before](generations/G7/policy_before.json) / [after](generations/G7/policy_after.json) | [candidates](generations/G7/candidates.json) | [evaluation](generations/G7/evaluation.json) | [lineage](generations/G7/lineage.json) | [invented](generations/G7/invented/) |
+| G8 | [config](generations/G8/config.json) | [mechanism](generations/G8/mechanism.json) | [before](generations/G8/policy_before.json) / [after](generations/G8/policy_after.json) | [candidates](generations/G8/candidates.json) | [evaluation](generations/G8/evaluation.json) | [lineage](generations/G8/lineage.json) | [invented](generations/G8/invented/) |
+| G9 | [config](generations/G9/config.json) | [mechanism](generations/G9/mechanism.json) | [before](generations/G9/policy_before.json) / [after](generations/G9/policy_after.json) | [candidates](generations/G9/candidates.json) | [evaluation](generations/G9/evaluation.json) | [lineage](generations/G9/lineage.json) | [invented](generations/G9/invented/) |
+| G10 | [config](generations/G10/config.json) | [mechanism](generations/G10/mechanism.json) | [before](generations/G10/policy_before.json) / [after](generations/G10/policy_after.json) | [candidates](generations/G10/candidates.json) | [evaluation](generations/G10/evaluation.json) | [lineage](generations/G10/lineage.json) | [invented](generations/G10/invented/) |
+
+## Experiments / preregistrations
+
+| Item | Evidence |
+|---|---|
+| Baseline preregistration | [experiments/preregistrations/preregistration.json](experiments/preregistrations/preregistration.json) |
+| Campaign 2 preregistration | [experiments/campaign2/preregistration_campaign2.json](experiments/campaign2/preregistration_campaign2.json) |
+| Second-order (baseline) | [experiments/second_order/g0_vs_g5_policy_yield.json](experiments/second_order/g0_vs_g5_policy_yield.json) |
+| Second-order (campaign 2, 30 confirmatory episodes) | [experiments/campaign2/second_order_campaign2.json](experiments/campaign2/second_order_campaign2.json) |
+| Equal-compute random control | [experiments/equal_compute/random_search_control.json](experiments/equal_compute/random_search_control.json) |
+| Compounding (baseline) | [experiments/compounding/compounding.json](experiments/compounding/compounding.json) |
+| Compounding (G0-G10) | [experiments/campaign2/compounding_g0_g10.json](experiments/campaign2/compounding_g0_g10.json) |
+| Inheritance | [experiments/inheritance/inheritance.json](experiments/inheritance/inheritance.json) |
+| Transfer (original synthetic) | [experiments/transfer/transfer_results.json](experiments/transfer/transfer_results.json) |
+| Cross-domain transfer (SCHED/ROUTE) | [experiments/campaign2/cross_domain_transfer.json](experiments/campaign2/cross_domain_transfer.json) |
+| PS1 objective-repair (exploratory) | [experiments/ps1_objective_repair/ps1_results.json](experiments/ps1_objective_repair/ps1_results.json) |
+| Baseline snapshot (frozen G0-G5) | [experiments/baseline_snapshot/](experiments/baseline_snapshot/) |
+
+## Results / statistics / ablations / failures
+
+| Item | Evidence |
+|---|---|
+| Generational comparison (G0-G5) | [JSON](results/statistics/generational_comparison.json), [CSV](results/statistics/generational_comparison.csv) |
+| Generational comparison (G0-G10) | [JSON](results/statistics/generational_comparison_g0_g10.json) |
+| G5 vs G0 | [results/statistics/g5_vs_g0.json](results/statistics/g5_vs_g0.json) |
+| Second-order stats | [results/statistics/second_order.json](results/statistics/second_order.json) |
+| Plateau diagnosis | [JSON](results/statistics/plateau_diagnosis.json), [report](reports/PLATEAU_DIAGNOSIS.md) |
+| Frozen policy ablation | [results/ablations/frozen_policy_ablation.json](results/ablations/frozen_policy_ablation.json) |
+| No-inheritance ablation | [results/ablations/no_inheritance_ablation.json](results/ablations/no_inheritance_ablation.json) |
+| Known failures | [results/failures/known_failures.json](results/failures/known_failures.json) |
+
+## Reports / status
+
+| Item | Evidence |
+|---|---|
+| Main status page | [README.md](README.md) |
+| Current status | [CURRENT_STATUS.md](CURRENT_STATUS.md) |
+| Research overview | [RESEARCH_OVERVIEW.md](RESEARCH_OVERVIEW.md) |
+| Acceptance matrix | [ACCEPTANCE_MATRIX.md](ACCEPTANCE_MATRIX.md) |
+| Limitations | [LIMITATIONS.md](LIMITATIONS.md) |
+| Reproducibility | [REPRODUCIBILITY.md](REPRODUCIBILITY.md) |
+| Timeline | [TIMELINE.md](TIMELINE.md) |
+| Campaign 2 report | [reports/CAMPAIGN2_REPORT.md](reports/CAMPAIGN2_REPORT.md) |
+| RSI progress report | [reports/RSI_PROGRESS.md](reports/RSI_PROGRESS.md) |
+| Generational comparison report | [reports/GENERATIONAL_COMPARISON.md](reports/GENERATIONAL_COMPARISON.md) |
+| PS1 objective-repair report | [reports/PS1_OBJECTIVE_REPAIR_REPORT.md](reports/PS1_OBJECTIVE_REPAIR_REPORT.md) |
+| Machine-readable status | [status.json](status.json) |
+
+## Verification / integrity
+
+| Item | Evidence |
+|---|---|
+| Offline verifier | [verification/offline_verifier.py](verification/offline_verifier.py) |
+| Tamper tests | [verification/tamper_tests/tamper_test.py](verification/tamper_tests/tamper_test.py) |
+| SHA-256 manifest | [verification/SHA256SUMS.txt](verification/SHA256SUMS.txt) |
+| Status generation script | [scripts/generate_status.py](scripts/generate_status.py) |
+| CI workflow | [.github/workflows/verify.yml](.github/workflows/verify.yml) |
+
+## Source code
+
+| Component | Path |
+|---|---|
+| Candidate generation | [improver/candidate_generation/generator.py](improver/candidate_generation/generator.py) |
+| Invention engine | [improver/invention_engine/invent.py](improver/invention_engine/invent.py) |
+| Adaptive selection | [improver/adaptive_selection/selector.py](improver/adaptive_selection/selector.py) |
+| Self-modification | [improver/self_modification/self_modify.py](improver/self_modification/self_modify.py) |
+| Evaluation engine | [improver/evaluation_engine/evaluator.py](improver/evaluation_engine/evaluator.py) |
+| Baseline runner | [run_rsix.py](run_rsix.py) |
+| Campaign 2 runner | [run_campaign2.py](run_campaign2.py) |

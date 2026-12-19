@@ -1,0 +1,64 @@
+{
+  "salt": "RSIX-PS1-OBJREPAIR-2026-12-18",
+  "n_episodes": 20,
+  "n_candidates_per_episode": 20,
+  "summary": {
+    "original": {
+      "n": 400,
+      "n_accepted": 194,
+      "accept_rate": 0.485,
+      "false_accept_rate_among_accepted": 0.5103092783505154,
+      "false_reject_rate_among_true_good": 0.5177664974619289,
+      "mean_true_gain_of_accepted": 0.011321496129897142,
+      "total_cost_units": 14400,
+      "cost_per_accept": 74.22680412371135,
+      "tp": 95,
+      "fp": 99,
+      "fn": 102,
+      "tn": 104
+    },
+    "two_stage": {
+      "n": 400,
+      "n_accepted": 102,
+      "accept_rate": 0.255,
+      "false_accept_rate_among_accepted": 0.46078431372549017,
+      "false_reject_rate_among_true_good": 0.7208121827411168,
+      "mean_true_gain_of_accepted": 0.02241787122375511,
+      "total_cost_units": 21384,
+      "cost_per_accept": 209.64705882352942,
+      "tp": 55,
+      "fp": 47,
+      "fn": 142,
+      "tn": 156
+    },
+    "random": {
+      "n": 400,
+      "n_accepted": 88,
+      "accept_rate": 0.22,
+      "false_accept_rate_among_accepted": 0.4772727272727273,
+      "false_reject_rate_among_true_good": 0.766497461928934,
+      "mean_true_gain_of_accepted": 0.0003312671471240926,
+      "total_cost_units": 0,
+      "cost_per_accept": 0.0,
+      "tp": 46,
+      "fp": 42,
+      "fn": 151,
+      "tn": 161
+    },
+    "no_change": {
+      "n": 400,
+      "n_accepted": 0,
+      "accept_rate": 0.0,
+      "false_accept_rate_among_accepted": null,
+      "false_reject_rate_among_true_good": 1.0,
+      "mean_true_gain_of_accepted": 0.0,
+      "total_cost_units": 0,
+      "cost_per_accept": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 197,
+      "tn": 203
+    }
+  },
+  "note": "Judges compared on same candidates. Validation uses independent val suite+seeds. Cost units are mechanism-evaluation calls (suite*seeds) proxy."
+}

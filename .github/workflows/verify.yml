@@ -1,0 +1,64 @@
+name: verify-evidence
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Generate status.json from evidence
+        run: python3 scripts/generate_status.py
+      - name: Check generated status.json matches committed status.json
+        run: |
+          git diff --exit-code -- status.json
+      - name: Offline verifier
+        run: python3 verification/offline_verifier.py --root .
+      - name: Tamper tests
+        run: python3 verification/tamper_tests/tamper_test.py --root .
+      - name: Validate key JSON artifacts
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          files = [
+            'status.json','reports/summary.json','reports/campaign2_summary.json',
+            'inventions/INVENTION_PROVENANCE.json',
+            'results/statistics/generational_comparison_g0_g10.json',
+            'experiments/campaign2/second_order_campaign2.json',
+            'experiments/campaign2/cross_domain_transfer.json',
+            'experiments/campaign2/compounding_g0_g10.json',
+            'experiments/ps1_objective_repair/ps1_results.json',
+            'experiments/preregistrations/preregistration.json',
+            'experiments/campaign2/preregistration_campaign2.json'
+          ]
+          for f in files:
+              json.loads(pathlib.Path(f).read_text())
+              print('ok', f)
+          PY
+      - name: Check required evidence files exist
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          req = [
+            'README.md','CURRENT_STATUS.md','EVIDENCE_INDEX.md','TIMELINE.md','RESEARCH_OVERVIEW.md',
+            'ACCEPTANCE_MATRIX.md','LIMITATIONS.md','REPRODUCIBILITY.md','status.json',
+            'reports/PS1_OBJECTIVE_REPAIR_REPORT.md','reports/PLATEAU_DIAGNOSIS.md','reports/CAMPAIGN2_REPORT.md',
+            'verification/offline_verifier.py','verification/tamper_tests/tamper_test.py','verification/SHA256SUMS.txt'
+          ]
+          missing=[p for p in req if not Path(p).exists()]
+          for g in range(0,11):
+              for name in ['config.json','mechanism.json','lineage.json','policy_before.json','policy_after.json','evaluation.json']:
+                  p=f'generations/G{g}/{name}'
+                  if not Path(p).exists(): missing.append(p)
+          if missing:
+              print('MISSING')
+              for m in missing: print(m)
+              raise SystemExit(1)
+          print('all required files present')
+          PY
