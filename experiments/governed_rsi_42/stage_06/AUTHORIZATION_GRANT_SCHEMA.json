@@ -1,0 +1,1 @@
+{"schema":"cain42.stage6.grant.v1","fields":{"grant_id":"string unique","campaign_id":"string","scope":"string","max_operations":"int >=0","max_generations":"int >=0","expires_utc_epoch":"number","revoked":"0|1","consumed_operations":"int"},"notes":"Finite, explicit limits. No self-expansion."}
