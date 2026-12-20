@@ -115,5 +115,11 @@ python3 experiments/campaign4f1/tests/test_authorization_gate.py
 ## Next milestone (authorized work only; no compute/holdout access now)
 Verify C4D-FRESH implementation completeness, lifecycle instrumentation, false-promotion calc, synthetic known-answer analysis validation, compute/seed matching, prereg integrity, auditable execution plan. **No experiment launch. No holdout access.**
 
+## Evidence navigation
+- Full claim→artifact index: [docs/evidence_index/CLAIM_EVIDENCE_INDEX.md](docs/evidence_index/CLAIM_EVIDENCE_INDEX.md)
+- Campaign 4B raw: `experiments/campaign4b/dev_trials.json`, `dev_summary.json` (on `campaign4c-instrumented-discovery-2026-12-20`)
+- Campaign 4G audit: `experiments/campaign4g/CAMPAIGN4B_STAT_AUDIT.json` (same branch)
+- C4D-FRESH prereg: `experiments/campaign4d_fresh/C4D_FRESH_DEV_PREREGISTRATION.json` (on `campaign4d-fresh-dev-freeze-2026-12-20`)
+
 ## Claim boundaries
 AGI NOT ESTABLISHED. RSI EXPERIMENTAL. BOUNDED/FULL/SECOND-ORDER/RECURSIVE RSI NOT ESTABLISHED. INDEPENDENT EXTERNAL REPLICATION: 0. Same-operator reproduction ≠ independent replication.
