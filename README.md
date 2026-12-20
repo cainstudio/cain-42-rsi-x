@@ -48,6 +48,8 @@ All results below are from the included synthetic harness (constructed REPAIR/MA
 
 ## Read this first
 
+- [RSI_EVIDENCE_BRIEF.md](RSI_EVIDENCE_BRIEF.md) — **investor/technical evidence brief (honest status, raw links, what is NOT proven)**
+
 - [CURRENT_STATUS.md](CURRENT_STATUS.md) — plain-language current status
 - [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) — direct links to every major claim/artifact
 - [ACCEPTANCE_MATRIX.md](ACCEPTANCE_MATRIX.md) — claim-by-claim status gates
