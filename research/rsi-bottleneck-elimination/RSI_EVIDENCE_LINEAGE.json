@@ -1,0 +1,12 @@
+{
+  "generated_utc": "2026-12-20",
+  "status": "evidence-backed summary; not a claim of RSI",
+  "lineage": [
+    {"id":"LIB-1","role":"G0 baseline improver","commit":"d5005f4","branch":"la-lib1-90ab58","verdict":"INHERITANCE_SPECIFIC_BUT_COMPUTE_EXPLAINED","promotion":"REJECT(retrospective)"},
+    {"id":"PGATE-1","role":"cost-aware gate candidate","commit":"758e3d4","branch":"la-pgate1-90ab58","verdict":"COSTGATE_REMOVES_HARM_BUT_COMPUTE_EXPLAINED","promotion":"REJECT"},
+    {"id":"PGATE-2","role":"MDL/SCHED candidates","commit":"3747373","confirm_64_worlds":true,"drand_round":6744742,"verdict":"HARMFUL_OR_COMPUTE_EXPLAINED","promotion":"REJECT_BOTH","verification":"PASS+tamper10/10+4reruns_identical"},
+    {"id":"HF-1","role":"real-task improver comparison","commit":"e293aaf","prereg":"30d1a0b","verdict":"REJECTED","promotion":"NO_G2_QUALIFICATION"}
+  ],
+  "promoted_improver": "LIB-1 baseline remains G0; no promoted successor",
+  "independent_replication": 0
+}

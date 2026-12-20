@@ -1,0 +1,11 @@
+{
+  "generated_utc": "2026-12-20",
+  "gaps": [
+    {"id":"GAP-001","gap":"No improver beats matched-compute baseline with unseen/structural transfer","evidence":["LIB-1","PGATE-1","PGATE-2","HF-1"],"priority":"P0"},
+    {"id":"GAP-002","gap":"Dev screening mispredicts unseen performance (harmful promotions)","evidence":["HF-1"],"priority":"P0"},
+    {"id":"GAP-003","gap":"HF-2 not frozen/executed (registries/power/generator freeze incomplete)","evidence":["hf2_draft","hf2_freeze"],"priority":"P0"},
+    {"id":"GAP-004","gap":"No second-order/recursive improvement demonstrated","evidence":["PGATE lineage","HF-1","RSI-X second-order inconclusive"],"priority":"P1"},
+    {"id":"GAP-005","gap":"Independent external replication absent","evidence":["repo status"],"priority":"P1"},
+    {"id":"GAP-006","gap":"EVB-1/G1 artifact recovery for some requested experiments not found locally","evidence":["phase6 recovery report"],"priority":"P2"}
+  ]
+}
