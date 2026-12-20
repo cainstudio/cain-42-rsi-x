@@ -1,0 +1,13 @@
+{
+  "schema": "rsix.campaign4f7b.v1",
+  "workflows": [
+    {
+      "path": ".github/workflows/verify.yml",
+      "workflow_dispatch": true,
+      "push": true,
+      "pull_request": true,
+      "schedule": false,
+      "runs_compute_like": true
+    }
+  ]
+}

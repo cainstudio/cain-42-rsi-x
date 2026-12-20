@@ -1,0 +1,5 @@
+{
+  "schema": "rsix.campaign4f7b.v1",
+  "note": "static only; no runtime mutation tests",
+  "verdict": "BLOCKED"
+}

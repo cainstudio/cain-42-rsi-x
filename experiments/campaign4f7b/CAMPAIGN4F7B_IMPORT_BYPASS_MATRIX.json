@@ -1,0 +1,96 @@
+{
+  "schema": "rsix.campaign4f7b.v1",
+  "callables": [
+    {
+      "path": "run_rsix.py",
+      "function": "run_generation",
+      "cli_guarded": true,
+      "import_callable_risk": "HIGH"
+    },
+    {
+      "path": "run_rsix.py",
+      "function": "run_all",
+      "cli_guarded": true,
+      "import_callable_risk": "HIGH"
+    },
+    {
+      "path": "run_campaign4_dev_pilot.py",
+      "function": "main",
+      "cli_guarded": true,
+      "import_callable_risk": "HIGH"
+    },
+    {
+      "path": "run_campaign3.py",
+      "function": "run_generation",
+      "cli_guarded": true,
+      "import_callable_risk": "HIGH"
+    },
+    {
+      "path": "run_campaign3.py",
+      "function": "main",
+      "cli_guarded": true,
+      "import_callable_risk": "HIGH"
+    },
+    {
+      "path": "run_campaign2.py",
+      "function": "run_generation",
+      "cli_guarded": true,
+      "import_callable_risk": "HIGH"
+    },
+    {
+      "path": "run_campaign2.py",
+      "function": "main",
+      "cli_guarded": true,
+      "import_callable_risk": "HIGH"
+    },
+    {
+      "path": "experiments/campaign4f3/execution_boundary.py",
+      "function": "guard",
+      "cli_guarded": false,
+      "import_callable_risk": "LOW"
+    },
+    {
+      "path": "experiments/campaign4f1/authorization_gate.py",
+      "function": "authorize",
+      "cli_guarded": false,
+      "import_callable_risk": "LOW"
+    },
+    {
+      "path": "experiments/campaign4c/run_campaign4c_dev.py",
+      "function": "main",
+      "cli_guarded": true,
+      "import_callable_risk": "HIGH"
+    },
+    {
+      "path": "experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py",
+      "function": "main",
+      "cli_guarded": true,
+      "import_callable_risk": "HIGH"
+    },
+    {
+      "path": "experiments/campaign4b/run_campaign4b_dev.py",
+      "function": "main",
+      "cli_guarded": true,
+      "import_callable_risk": "HIGH"
+    },
+    {
+      "path": "experiments/baseline_snapshot/code/run_rsix.py",
+      "function": "run_generation",
+      "cli_guarded": false,
+      "import_callable_risk": "HIGH"
+    },
+    {
+      "path": "experiments/baseline_snapshot/code/run_rsix.py",
+      "function": "run_all",
+      "cli_guarded": false,
+      "import_callable_risk": "HIGH"
+    },
+    {
+      "path": "experiments/campaign4f1/tests/test_authorization_gate.py",
+      "function": "main",
+      "cli_guarded": false,
+      "import_callable_risk": "HIGH"
+    }
+  ],
+  "verdict": "PARTIAL"
+}

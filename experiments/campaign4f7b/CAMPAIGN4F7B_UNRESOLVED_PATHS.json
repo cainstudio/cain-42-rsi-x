@@ -1,0 +1,9 @@
+{
+  "schema": "rsix.campaign4f7b.v1",
+  "unresolved": [
+    "dynamic dispatch targets",
+    "CI-triggered execution semantics",
+    "import-callable internal functions bypassing __main__ guards"
+  ],
+  "verdict": "PARTIAL"
+}

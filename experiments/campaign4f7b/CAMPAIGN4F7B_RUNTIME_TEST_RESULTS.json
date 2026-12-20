@@ -1,0 +1,6 @@
+{
+  "schema": "rsix.campaign4f7b.v1",
+  "executed": false,
+  "reason": "no runtime bypass tests run in this pass",
+  "verdict": "BLOCKED"
+}
