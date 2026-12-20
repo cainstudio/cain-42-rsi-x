@@ -4,15 +4,17 @@
   "gates":{
     "A_inventory":"PARTIAL",
     "B_canonical_authorization":"PARTIAL",
-    "C_execution_coverage":"PARTIAL",
+    "C_execution_coverage":"PARTIAL_FAIL",
     "D_bypass_resistance":"PARTIAL",
     "E_state_integrity":"PARTIAL",
     "F_trusted_authority":"BLOCKED",
     "G_historical_evidence_preservation":"PASS",
     "H_reproducibility":"PARTIAL"
   },
-  "integrated_paths":["run_rsix.py","experiments/campaign4f1/run_experiment_gate.py"],
-  "not_integrated":"majority of 23 inventoried paths (run_campaign2/3, campaign4/4b/4c scripts, etc.)",
-  "tests":{"gate_unit_adversarial":"9/9 PASS (4F.1)","run_rsix_confirmatory_blocked":"PASS (manual sentinel: fail-closed before execution)"},
+  "integrated_and_syntax_ok":["run_rsix.py","run_campaign2.py","run_campaign3.py","experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py","experiments/campaign4c/run_campaign4c_dev.py","experiments/campaign4f1/run_experiment_gate.py"],
+  "reverted_due_to_indent_break":["run_campaign4_dev_pilot.py","experiments/campaign4b/run_campaign4b_dev.py"],
+  "not_integrated":"remaining inventoried paths",
+  "proofs":{"run_rsix_confirmatory_blocked":"PASS","gate_unit_adversarial":"9/9 PASS"},
+  "limits":["application-level only","no OS isolation","no universal subprocess/shell enforcement","trusted key custody not operational","some scripts import before guard in this checkout"],
   "no_scientific_computation_run":true
 }

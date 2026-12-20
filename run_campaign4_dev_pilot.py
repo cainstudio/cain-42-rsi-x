@@ -131,4 +131,5 @@ def main():
     (out/'reports'/'CAMPAIGN4_DEV_PILOT_REPORT.md').write_text('\n'.join(md)+"\n")
     print(json.dumps({k:v for k,v in summary.items() if k!='trials'}, indent=2))
     print('DONE')
-if __name__=='__main__': main()
+if __name__=='__main__':
+ main()

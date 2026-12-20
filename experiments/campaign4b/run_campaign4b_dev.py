@@ -126,4 +126,5 @@ def main():
     print(json.dumps({k:v for k,v in summary.items() if k!='trials'}, indent=2))
     print('DONE')
 
-if __name__=='__main__': main()
+if __name__=='__main__':
+ main()
