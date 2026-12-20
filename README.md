@@ -128,6 +128,7 @@ Stage tests (see reports): `python3 experiments/campaign4f10/test_auth_ledger.py
 
 ## Evidence links
 
+- **Master evidence index (42-stage): [GOVERNED_RSI_42_EVIDENCE_INDEX.md](GOVERNED_RSI_42_EVIDENCE_INDEX.md)**
 - Repo: https://github.com/cainstudio/cain-42-rsi-x
 - Stage 1–2: `campaign-governed-rsi-stage1-2026-12-20`, `campaign-governed-rsi-stage2-2026-12-20`
 - Stage 3–5: `campaign-governed-rsi-stage3-2026-12-20`
