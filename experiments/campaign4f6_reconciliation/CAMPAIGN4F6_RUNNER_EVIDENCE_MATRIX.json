@@ -1,0 +1,58 @@
+{
+  "7eed17b": {
+    "commit": "7eed17b2c030070ff283497111648bd0b6732afc",
+    "branch": "campaign4f6-fail-closed-runner-enforcement-audit-2026-12-20",
+    "parent": "9d06c33a8032744a41eb66914b93f50b44b9754a",
+    "author": "CAIN-42 Audit Agent",
+    "files_changed": [
+      "experiments/campaign4f6/fail_closed_guard.py",
+      "experiments/campaign4f6/test_real_runner_block.py",
+      "experiments/campaign4f6/CAMPAIGN4F6_STATUS.json",
+      "experiments/campaign4f6/SHA256SUMS.txt",
+      "run_rsix.py",
+      "run_campaign2.py",
+      "run_campaign3.py",
+      "run_campaign4_dev_pilot.py",
+      "experiments/campaign4b/run_campaign4b_dev.py",
+      "experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py",
+      "experiments/campaign4c/run_campaign4c_dev.py",
+      "experiments/campaign4b_confirmatory/run_promotion_gate_validation.py"
+    ],
+    "guard_impl": "new fail_closed_guard.py (HMAC structural, fail-closed all modes, no permissive dev default)",
+    "runners_integrated": 8,
+    "runners_integrated_list": [
+      "run_rsix.py",
+      "run_campaign2.py",
+      "run_campaign3.py",
+      "run_campaign4_dev_pilot.py",
+      "experiments/campaign4b/run_campaign4b_dev.py",
+      "experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py",
+      "experiments/campaign4c/run_campaign4c_dev.py",
+      "experiments/campaign4b_confirmatory/run_promotion_gate_validation.py"
+    ],
+    "runtime_rejection_test_evidence": true,
+    "runtime_test": {
+      "script": "experiments/campaign4f6/test_real_runner_block.py",
+      "result": "8/8 PASS",
+      "denial_reason": "AUTHORIZATION_REQUIRED_NO_PERMISSIVE_DEFAULT"
+    }
+  },
+  "f00b7d4": {
+    "commit": "f00b7d4f9f017631a49ab5ac562bf2e4b894e987",
+    "branch": "campaign4f6-fail-closed-runner-enforcement-2026-12-20 (remote)",
+    "parent": "3ee8ee2a445841c860e370f312b120e53aeca7ca",
+    "author": "cainstudio",
+    "files_changed": [
+      "experiments/campaign4f3/execution_boundary.py",
+      "experiments/campaign4f6/CAMPAIGN4F6_STATUS.md"
+    ],
+    "guard_impl": "execution_boundary.guard() now fail-closed for all modes (including development) \u2014 code change present",
+    "runners_integrated": 2,
+    "runners_integrated_list": [
+      "run_campaign4_dev_pilot.py",
+      "experiments/campaign4b/run_campaign4b_dev.py"
+    ],
+    "runtime_rejection_test_evidence": false,
+    "notes": "Only 2 runners wired (inherited from 3ee8ee2). No runtime test script. Status is markdown only."
+  }
+}
