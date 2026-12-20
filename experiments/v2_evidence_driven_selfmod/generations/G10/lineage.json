@@ -1,0 +1,10 @@
+{
+  "generation": 10,
+  "parent_generation": 9,
+  "inherited_mechanism": "inv_e9aeaa4853",
+  "inherited_policy": "pol_704f87a5",
+  "adopted_mechanism": "inv_ebc9546d87",
+  "adopted_policy": "pol_704f87a5",
+  "mechanism_changed": true,
+  "policy_changed": false
+}

@@ -1,0 +1,76 @@
+{
+  "note": "Transfer uses unseen split and different budget (24 vs 16). Cross-family transfer uses SCHED/ROUTE (different task structure). Constructed tasks; not real-world transfer.",
+  "g_scores": [
+    {
+      "generation": "G0",
+      "transfer_mean_quality": 0.48532910951379693
+    },
+    {
+      "generation": "G1",
+      "transfer_mean_quality": 0.7192263507607802
+    },
+    {
+      "generation": "G2",
+      "transfer_mean_quality": 0.7192263507607802
+    },
+    {
+      "generation": "G3",
+      "transfer_mean_quality": 0.7192263507607802
+    },
+    {
+      "generation": "G4",
+      "transfer_mean_quality": 0.7192263507607802
+    },
+    {
+      "generation": "G5",
+      "transfer_mean_quality": 0.7192263507607802
+    }
+  ],
+  "random_control_mean": 0.49989243733231775,
+  "random_control_per_seed": [
+    0.4979223544537109,
+    0.48572380644449736,
+    0.5131916740105473,
+    0.5241273859082457,
+    0.47849696584458756
+  ],
+  "g5_vs_g0_delta": 0.2338972412469833,
+  "cross_family": {
+    "tasks": "SCHED+ROUTE (different structure)",
+    "g_scores": [
+      {
+        "generation": "G0",
+        "transfer_family_mean_quality": 0.49581986422350227
+      },
+      {
+        "generation": "G1",
+        "transfer_family_mean_quality": 0.740080713741646
+      },
+      {
+        "generation": "G2",
+        "transfer_family_mean_quality": 0.740080713741646
+      },
+      {
+        "generation": "G3",
+        "transfer_family_mean_quality": 0.740080713741646
+      },
+      {
+        "generation": "G4",
+        "transfer_family_mean_quality": 0.740080713741646
+      },
+      {
+        "generation": "G5",
+        "transfer_family_mean_quality": 0.740080713741646
+      }
+    ],
+    "random_control_mean": 0.5637704622296758,
+    "random_control_per_seed": [
+      0.5451517440407678,
+      0.610560592566729,
+      0.6137882472148147,
+      0.5594420704642383,
+      0.48990965686182864
+    ],
+    "g5_vs_g0_delta": 0.2442608495181437
+  }
+}

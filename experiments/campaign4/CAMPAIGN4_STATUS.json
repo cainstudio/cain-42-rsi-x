@@ -1,0 +1,46 @@
+{
+  "schema": "rsix.campaign4.status.v1",
+  "date": "2026-12-20",
+  "status": "DEVELOPMENT_PILOT_COMPLETE_NO_CREDIBLE_ADVANTAGE",
+  "agi_status": "NOT ESTABLISHED",
+  "rsi_status": "EXPERIMENTAL",
+  "full_rsi_status": "NOT ESTABLISHED",
+  "second_order_rsi": "NOT ESTABLISHED",
+  "campaign3_audit": {
+    "reproduced": true,
+    "legacy_preserved": true,
+    "verifier_ok": true,
+    "conclusion": "Campaign 3 confirmed; selected G9 within random-policy range; not second-order RSI success"
+  },
+  "campaign4_dev_pilot": {
+    "completed": true,
+    "confirmatory": false,
+    "n_trials": 10,
+    "total_episode_evals_per_method_per_trial": 18,
+    "holdout_delta_guided_minus_random": {
+      "mean": -0.014055678228731858,
+      "ci95_lo": -0.043596901608263,
+      "ci95_hi": 0.01181160814409991,
+      "p_one_sided": 0.849,
+      "win_rate": 0.3
+    },
+    "confirm_delta_guided_minus_random": {
+      "mean": -0.05894222932416464,
+      "ci95_lo": -0.0887057793380123,
+      "ci95_hi": -0.023020100001113104,
+      "p_one_sided": 0.99925,
+      "win_rate": 0.1
+    },
+    "verdict": "NO_CREDIBLE_ADVANTAGE_REDESIGN",
+    "interpretation": "Guided policy-discovery mechanism (successive halving + knob-credit + diversity + conservative ranking) did NOT outperform matched-budget random search over same frozen policy space. It performed worse on average. No confirmatory resources spent. Mechanism must be redesigned."
+  },
+  "confirmatory_preregistration_frozen": false,
+  "confirmatory_executed": false,
+  "github_published": false,
+  "blockers": [
+    "No authorized GitHub credentials/push authorization shown",
+    "LSD Engine source not present in workspace",
+    "No confirmatory prereg freeze/authorization",
+    "Dev pilot shows no credible advantage - redesign required before confirmatory"
+  ]
+}

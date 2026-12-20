@@ -1,0 +1,32 @@
+{
+  "id": "inv_182b7b5af1",
+  "kind": "program",
+  "origin": "invention_engine",
+  "template": "softmax_boltzmann",
+  "params": {
+    "warmup": 2,
+    "ucb_c": 2.288,
+    "prior": 0.224,
+    "eps0": 0.214,
+    "decay": 0.445,
+    "tau": 0.125,
+    "drop_frac_inv": 4
+  },
+  "validated": true,
+  "validation": "ok",
+  "provenance": {
+    "generator": "invention_engine.v1",
+    "grammar_template": "softmax_boltzmann",
+    "salt": "c2g8",
+    "human_authored": [
+      "grammar_templates",
+      "validator",
+      "evaluator"
+    ],
+    "machine_authored": [
+      "template_selection",
+      "parameter_sampling",
+      "code_instantiation"
+    ]
+  }
+}

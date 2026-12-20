@@ -1,0 +1,200 @@
+[
+  {
+    "candidate_id": "inv_0529688399",
+    "origin": "invention_engine",
+    "kind": "program",
+    "dev_score": 0.3376714558129068,
+    "delta_vs_incumbent": -0.42090861017580405,
+    "accepted": false,
+    "template": "ucb_variant",
+    "code_sha256": "8180be622456eb4b6fad775a11c820df07a7c57f4fd33f9502f4a89f69496132"
+  },
+  {
+    "candidate_id": "inv_2fcdfcd8f4",
+    "origin": "invention_engine",
+    "kind": "program",
+    "dev_score": 0.5509264855548199,
+    "delta_vs_incumbent": -0.20765358043389093,
+    "accepted": false,
+    "template": "epsilon_decay",
+    "code_sha256": "3a72c0e754797bcdcd082aac998e6d2be052ca8ae6feac7e5b5dd731de8b9791"
+  },
+  {
+    "candidate_id": "inv_bcfd2d5dff",
+    "origin": "invention_engine",
+    "kind": "program",
+    "dev_score": 0.5977954887759056,
+    "delta_vs_incumbent": -0.16078457721280526,
+    "accepted": false,
+    "template": "softmax_boltzmann",
+    "code_sha256": "f72af8d28e6be6c14d9db78403f7e8ff82de54d0f181392c56367acc372e93ad"
+  },
+  {
+    "candidate_id": "mut_2dc0f0f3",
+    "origin": "mutate_param",
+    "kind": "param",
+    "dev_score": 0.3715673971488172,
+    "delta_vs_incumbent": -0.38701266883989366,
+    "accepted": false
+  },
+  {
+    "candidate_id": "switch_65f4df69",
+    "origin": "strategy_switch",
+    "kind": "param",
+    "dev_score": 0.42916955111410654,
+    "delta_vs_incumbent": -0.3294105148746043,
+    "accepted": false
+  },
+  {
+    "candidate_id": "ref_ace67b92",
+    "origin": "local_refine",
+    "kind": "param",
+    "dev_score": 0.4848459483355456,
+    "delta_vs_incumbent": -0.27373411765316524,
+    "accepted": false
+  },
+  {
+    "candidate_id": "switch_4245893d",
+    "origin": "strategy_switch",
+    "kind": "param",
+    "dev_score": 0.44111698340751637,
+    "delta_vs_incumbent": -0.3174630825811945,
+    "accepted": false
+  },
+  {
+    "candidate_id": "mut_63ac784f",
+    "origin": "mutate_param",
+    "kind": "param",
+    "dev_score": 0.38366731435413776,
+    "delta_vs_incumbent": -0.3749127516345731,
+    "accepted": false
+  },
+  {
+    "candidate_id": "ref_5692f678",
+    "origin": "local_refine",
+    "kind": "param",
+    "dev_score": 0.4720183167938541,
+    "delta_vs_incumbent": -0.2865617491948568,
+    "accepted": false
+  },
+  {
+    "candidate_id": "nov_4ad4ce58",
+    "origin": "novelty",
+    "kind": "param",
+    "dev_score": 0.4511223100349868,
+    "delta_vs_incumbent": -0.30745775595372404,
+    "accepted": false
+  },
+  {
+    "candidate_id": "xover_c9e1cf64",
+    "origin": "crossover",
+    "kind": "param",
+    "dev_score": 0.4169549374194664,
+    "delta_vs_incumbent": -0.3416251285692445,
+    "accepted": false
+  },
+  {
+    "candidate_id": "switch_5436874d",
+    "origin": "strategy_switch",
+    "kind": "param",
+    "dev_score": 0.44331202662878016,
+    "delta_vs_incumbent": -0.3152680393599307,
+    "accepted": false
+  },
+  {
+    "candidate_id": "ref_675a76da",
+    "origin": "local_refine",
+    "kind": "param",
+    "dev_score": 0.5128643468485733,
+    "delta_vs_incumbent": -0.24571571914013757,
+    "accepted": false
+  },
+  {
+    "candidate_id": "switch_be022afa",
+    "origin": "strategy_switch",
+    "kind": "param",
+    "dev_score": 0.44953164538889134,
+    "delta_vs_incumbent": -0.3090484205998195,
+    "accepted": false
+  },
+  {
+    "candidate_id": "ref_c3367dd0",
+    "origin": "local_refine",
+    "kind": "param",
+    "dev_score": 0.5454918987765683,
+    "delta_vs_incumbent": -0.21308816721214252,
+    "accepted": false
+  },
+  {
+    "candidate_id": "switch_9cafe412",
+    "origin": "strategy_switch",
+    "kind": "param",
+    "dev_score": 0.5423647812829979,
+    "delta_vs_incumbent": -0.21621528470571294,
+    "accepted": false
+  },
+  {
+    "candidate_id": "ref_0ef4f737",
+    "origin": "local_refine",
+    "kind": "param",
+    "dev_score": 0.4411510126565345,
+    "delta_vs_incumbent": -0.31742905333217636,
+    "accepted": false
+  },
+  {
+    "candidate_id": "switch_d2d9713c",
+    "origin": "strategy_switch",
+    "kind": "param",
+    "dev_score": 0.44235808842602964,
+    "delta_vs_incumbent": -0.3162219775626812,
+    "accepted": false
+  },
+  {
+    "candidate_id": "switch_f3a2c3d2",
+    "origin": "strategy_switch",
+    "kind": "param",
+    "dev_score": 0.5269460234127931,
+    "delta_vs_incumbent": -0.2316340425759178,
+    "accepted": false
+  },
+  {
+    "candidate_id": "nov_d70a09ea",
+    "origin": "novelty",
+    "kind": "param",
+    "dev_score": 0.46597940331477883,
+    "delta_vs_incumbent": -0.29260066267393203,
+    "accepted": false
+  },
+  {
+    "candidate_id": "xover_1a00deab",
+    "origin": "crossover",
+    "kind": "param",
+    "dev_score": 0.40340523927769234,
+    "delta_vs_incumbent": -0.3551748267110185,
+    "accepted": false
+  },
+  {
+    "candidate_id": "mut_03490ba3",
+    "origin": "mutate_param",
+    "kind": "param",
+    "dev_score": 0.49316517593607956,
+    "delta_vs_incumbent": -0.2654148900526313,
+    "accepted": false
+  },
+  {
+    "candidate_id": "mut_c4508b1b",
+    "origin": "mutate_param",
+    "kind": "param",
+    "dev_score": 0.4936367630765357,
+    "delta_vs_incumbent": -0.26494330291217516,
+    "accepted": false
+  },
+  {
+    "candidate_id": "switch_131bb10c",
+    "origin": "strategy_switch",
+    "kind": "param",
+    "dev_score": 0.4265905368748597,
+    "delta_vs_incumbent": -0.33198952911385116,
+    "accepted": false
+  }
+]

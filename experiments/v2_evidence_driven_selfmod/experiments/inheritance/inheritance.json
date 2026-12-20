@@ -1,0 +1,96 @@
+{
+  "lineage": [
+    {
+      "generation": 0,
+      "parent_generation": null,
+      "inherited_mechanism": null,
+      "inherited_policy": null,
+      "adopted_mechanism": "baseline_g0",
+      "adopted_policy": "policy_g0",
+      "mechanism_changed": false,
+      "policy_changed": false
+    },
+    {
+      "generation": 1,
+      "parent_generation": 0,
+      "inherited_mechanism": "baseline_g0",
+      "inherited_policy": "policy_g0",
+      "adopted_mechanism": "inv_e9aeaa4853",
+      "adopted_policy": "policy_g0",
+      "mechanism_changed": true,
+      "policy_changed": false
+    },
+    {
+      "generation": 2,
+      "parent_generation": 1,
+      "inherited_mechanism": "inv_e9aeaa4853",
+      "inherited_policy": "policy_g0",
+      "adopted_mechanism": "inv_e9aeaa4853",
+      "adopted_policy": "policy_g0",
+      "mechanism_changed": false,
+      "policy_changed": false
+    },
+    {
+      "generation": 3,
+      "parent_generation": 2,
+      "inherited_mechanism": "inv_e9aeaa4853",
+      "inherited_policy": "policy_g0",
+      "adopted_mechanism": "inv_e9aeaa4853",
+      "adopted_policy": "pol_e366fcb2",
+      "mechanism_changed": false,
+      "policy_changed": true
+    },
+    {
+      "generation": 4,
+      "parent_generation": 3,
+      "inherited_mechanism": "inv_e9aeaa4853",
+      "inherited_policy": "pol_e366fcb2",
+      "adopted_mechanism": "inv_e9aeaa4853",
+      "adopted_policy": "pol_91ff9b2a",
+      "mechanism_changed": false,
+      "policy_changed": true
+    },
+    {
+      "generation": 5,
+      "parent_generation": 4,
+      "inherited_mechanism": "inv_e9aeaa4853",
+      "inherited_policy": "pol_91ff9b2a",
+      "adopted_mechanism": "inv_e9aeaa4853",
+      "adopted_policy": "pol_91ff9b2a",
+      "mechanism_changed": false,
+      "policy_changed": false
+    }
+  ],
+  "retention_checks": [
+    {
+      "generation": "G0",
+      "adopted_mechanism": "baseline_g0",
+      "inherited_by_next": "baseline_g0"
+    },
+    {
+      "generation": "G1",
+      "adopted_mechanism": "inv_e9aeaa4853",
+      "inherited_by_next": "inv_e9aeaa4853"
+    },
+    {
+      "generation": "G2",
+      "adopted_mechanism": "inv_e9aeaa4853",
+      "inherited_by_next": "inv_e9aeaa4853"
+    },
+    {
+      "generation": "G3",
+      "adopted_mechanism": "inv_e9aeaa4853",
+      "inherited_by_next": "inv_e9aeaa4853"
+    },
+    {
+      "generation": "G4",
+      "adopted_mechanism": "inv_e9aeaa4853",
+      "inherited_by_next": "inv_e9aeaa4853"
+    },
+    {
+      "generation": "G5",
+      "adopted_mechanism": "inv_e9aeaa4853",
+      "inherited_by_next": null
+    }
+  ]
+}

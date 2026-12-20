@@ -1,0 +1,79 @@
+{
+  "schema": "rsix.campaign4b.frozen_dev.v1",
+  "status": "FROZEN_DEV_RUN_NOT_CONFIRMATORY",
+  "date": "2026-12-20",
+  "n_trials": 20,
+  "config": {
+    "n_candidates": 6,
+    "screen_episodes": 1,
+    "finalist_k": 2,
+    "full_episodes": 2,
+    "confirm_episodes": 2,
+    "dev_per_domain": 3,
+    "seeds": [
+      7,
+      8
+    ],
+    "use_all_seeds": true,
+    "salt_base": "RSIX-C4B-FROZENDEV-2026-12-20"
+  },
+  "mean_base": 0.1704600319565403,
+  "mean_guided": 0.17238685891923136,
+  "mean_random": 0.1596872322747467,
+  "mean_rel": 0.18573102857587084,
+  "d_guided_base": {
+    "mean": 0.0019268269626910432,
+    "ci95_lo": -0.03520335914712639,
+    "ci95_hi": 0.040542188025008516,
+    "p_one_sided_positive": 0.46175,
+    "n": 20
+  },
+  "d_random_base": {
+    "mean": -0.01077279968179362,
+    "ci95_lo": -0.03834384451433247,
+    "ci95_hi": 0.014415408703327515,
+    "p_one_sided_positive": 0.7835,
+    "n": 20
+  },
+  "d_rel_base": {
+    "mean": 0.01527099661933053,
+    "ci95_lo": -0.015009355704551447,
+    "ci95_hi": 0.047699226076148224,
+    "p_one_sided_positive": 0.17525,
+    "n": 20
+  },
+  "d_guided_random": {
+    "mean": 0.012699626644484662,
+    "ci95_lo": -0.02229836476617881,
+    "ci95_hi": 0.05227862297263487,
+    "p_one_sided_positive": 0.2565,
+    "n": 20
+  },
+  "d_rel_random": {
+    "mean": 0.026043796301124144,
+    "ci95_lo": -0.004971502574554959,
+    "ci95_hi": 0.054232415876176276,
+    "p_one_sided_positive": 0.0515,
+    "n": 20
+  },
+  "d_rel_guided": {
+    "mean": 0.013344169656639485,
+    "ci95_lo": -0.023041495812510894,
+    "ci95_hi": 0.048626200331785406,
+    "p_one_sided_positive": 0.23275,
+    "n": 20
+  },
+  "rel_promotions": 10,
+  "rel_rejections": 10,
+  "rel_reasons": {
+    "INSUFFICIENT_EVIDENCE": 1,
+    "PROMOTED": 10,
+    "REJECTED_BELOW_BASELINE": 6,
+    "REJECTED_DEGRADATION": 2,
+    "REJECTED_UNCERTAIN": 1
+  },
+  "budget_matched": true,
+  "honesty": "Dev study only. Not confirmatory. Power still limited (20 paired dev trials < ~76 recommended for 0.02 effect). No promotion without confirmatory prereg + untouched confirm.",
+  "promotion_gate_pass": false,
+  "verdict": "DEV_NOT_CONFIRMED_NO_PROMOTION"
+}

@@ -1,0 +1,702 @@
+{
+  "schema": "rsix.invention_provenance.v1",
+  "scope": "Synthesized mechanism programs from human-authored grammar; machine-selected params/instantiation; validated by AST+sandbox probe; selected by measured holdout improvement.",
+  "human_authored": [
+    "grammar_templates",
+    "AST_validator",
+    "sandbox_probe",
+    "task_evaluator",
+    "acceptance_rule"
+  ],
+  "machine_authored": [
+    "template_choice",
+    "parameter_sampling",
+    "code_instantiation",
+    "candidate_ranking",
+    "adoption_decision"
+  ],
+  "n_total_invented": 20,
+  "n_adopted_as_generation_mechanism": 1,
+  "inventions": [
+    {
+      "id": "inv_e0455d68dd",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "ucb_variant",
+      "params": {
+        "warmup": 2,
+        "ucb_c": 1.633,
+        "prior": 0.372,
+        "eps0": 0.461,
+        "decay": 0.392,
+        "tau": 1.179,
+        "drop_frac_inv": 4
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "ucb_variant",
+        "salt": "g1",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G1",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_e9aeaa4853",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "epsilon_decay",
+      "params": {
+        "warmup": 2,
+        "ucb_c": 2.481,
+        "prior": 0.768,
+        "eps0": 0.75,
+        "decay": 0.492,
+        "tau": 1.177,
+        "drop_frac_inv": 4
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "epsilon_decay",
+        "salt": "g1",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G1",
+      "adopted_as_generation_mechanism": true
+    },
+    {
+      "id": "inv_0fd41a9caa",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "epsilon_decay",
+      "params": {
+        "warmup": 2,
+        "ucb_c": 1.392,
+        "prior": 0.711,
+        "eps0": 0.33,
+        "decay": 0.39,
+        "tau": 1.216,
+        "drop_frac_inv": 2
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "epsilon_decay",
+        "salt": "g2",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G2",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_64f9252f6e",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "ucb_variant",
+      "params": {
+        "warmup": 2,
+        "ucb_c": 2.469,
+        "prior": 0.636,
+        "eps0": 0.299,
+        "decay": 0.46,
+        "tau": 1.432,
+        "drop_frac_inv": 2
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "ucb_variant",
+        "salt": "g2",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G2",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_368c0ee599",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "epsilon_decay",
+      "params": {
+        "warmup": 3,
+        "ucb_c": 1.594,
+        "prior": 0.728,
+        "eps0": 0.408,
+        "decay": 0.39,
+        "tau": 0.538,
+        "drop_frac_inv": 2
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "epsilon_decay",
+        "salt": "g3",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G3",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_b131399dbc",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "ucb_variant",
+      "params": {
+        "warmup": 1,
+        "ucb_c": 0.385,
+        "prior": 0.359,
+        "eps0": 0.525,
+        "decay": 0.436,
+        "tau": 0.479,
+        "drop_frac_inv": 3
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "ucb_variant",
+        "salt": "g3",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G3",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_0af6ab9133",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "ucb_variant",
+      "params": {
+        "warmup": 2,
+        "ucb_c": 1.714,
+        "prior": 0.364,
+        "eps0": 0.312,
+        "decay": 0.194,
+        "tau": 1.117,
+        "drop_frac_inv": 3
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "ucb_variant",
+        "salt": "g4",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G4",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_17d4a32ddf",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "softmax_boltzmann",
+      "params": {
+        "warmup": 1,
+        "ucb_c": 1.927,
+        "prior": 0.528,
+        "eps0": 0.826,
+        "decay": 0.44,
+        "tau": 0.645,
+        "drop_frac_inv": 4
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "softmax_boltzmann",
+        "salt": "g4",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G4",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_539d7e3763",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "greedy_then_ucb",
+      "params": {
+        "warmup": 1,
+        "ucb_c": 1.614,
+        "prior": 0.248,
+        "eps0": 0.56,
+        "decay": 0.027,
+        "tau": 0.591,
+        "drop_frac_inv": 2
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "greedy_then_ucb",
+        "salt": "g4",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G4",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_9d9bf8b54b",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "successive_reject",
+      "params": {
+        "warmup": 1,
+        "ucb_c": 0.484,
+        "prior": 0.629,
+        "eps0": 0.593,
+        "decay": 0.417,
+        "tau": 0.116,
+        "drop_frac_inv": 2
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "successive_reject",
+        "salt": "g4",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G4",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_b001bd5e86",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "epsilon_decay",
+      "params": {
+        "warmup": 2,
+        "ucb_c": 1.277,
+        "prior": 0.25,
+        "eps0": 0.724,
+        "decay": 0.143,
+        "tau": 0.664,
+        "drop_frac_inv": 3
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "epsilon_decay",
+        "salt": "g4",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G4",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_ba5523bc15",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "ucb_tuned",
+      "params": {
+        "warmup": 2,
+        "ucb_c": 1.429,
+        "prior": 0.449,
+        "eps0": 0.641,
+        "decay": 0.322,
+        "tau": 0.296,
+        "drop_frac_inv": 2
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "ucb_tuned",
+        "salt": "g4",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G4",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_33d0a3e35f",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "greedy_then_ucb",
+      "params": {
+        "warmup": 3,
+        "ucb_c": 0.28,
+        "prior": 0.224,
+        "eps0": 0.71,
+        "decay": 0.146,
+        "tau": 1.35,
+        "drop_frac_inv": 3
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "greedy_then_ucb",
+        "salt": "g5",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G5",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_381c2c4201",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "greedy_then_ucb",
+      "params": {
+        "warmup": 3,
+        "ucb_c": 1.631,
+        "prior": 0.425,
+        "eps0": 0.639,
+        "decay": 0.346,
+        "tau": 1.271,
+        "drop_frac_inv": 4
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "greedy_then_ucb",
+        "salt": "g5",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G5",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_6e600f4373",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "softmax_boltzmann",
+      "params": {
+        "warmup": 3,
+        "ucb_c": 0.641,
+        "prior": 0.338,
+        "eps0": 0.536,
+        "decay": 0.329,
+        "tau": 0.642,
+        "drop_frac_inv": 3
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "softmax_boltzmann",
+        "salt": "g5",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G5",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_753b061a75",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "successive_reject",
+      "params": {
+        "warmup": 2,
+        "ucb_c": 0.549,
+        "prior": 0.47,
+        "eps0": 0.845,
+        "decay": 0.328,
+        "tau": 0.857,
+        "drop_frac_inv": 3
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "successive_reject",
+        "salt": "g5",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G5",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_cb6bf1c6bf",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "softmax_boltzmann",
+      "params": {
+        "warmup": 3,
+        "ucb_c": 2.443,
+        "prior": 0.308,
+        "eps0": 0.474,
+        "decay": 0.314,
+        "tau": 1.305,
+        "drop_frac_inv": 4
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "softmax_boltzmann",
+        "salt": "g5",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G5",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_d3b1ac118b",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "epsilon_decay",
+      "params": {
+        "warmup": 3,
+        "ucb_c": 0.375,
+        "prior": 0.298,
+        "eps0": 0.502,
+        "decay": 0.243,
+        "tau": 0.854,
+        "drop_frac_inv": 4
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "epsilon_decay",
+        "salt": "g5",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G5",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_d803e46f0c",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "ucb_variant",
+      "params": {
+        "warmup": 1,
+        "ucb_c": 1.086,
+        "prior": 0.701,
+        "eps0": 0.271,
+        "decay": 0.45,
+        "tau": 1.441,
+        "drop_frac_inv": 2
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "ucb_variant",
+        "salt": "g5",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G5",
+      "adopted_as_generation_mechanism": false
+    },
+    {
+      "id": "inv_e410812d04",
+      "kind": "program",
+      "origin": "invention_engine",
+      "template": "ucb_tuned",
+      "params": {
+        "warmup": 2,
+        "ucb_c": 0.662,
+        "prior": 0.794,
+        "eps0": 0.651,
+        "decay": 0.358,
+        "tau": 0.71,
+        "drop_frac_inv": 3
+      },
+      "validated": true,
+      "validation": "ok",
+      "provenance": {
+        "generator": "invention_engine.v1",
+        "grammar_template": "ucb_tuned",
+        "salt": "g5",
+        "human_authored": [
+          "grammar_templates",
+          "validator",
+          "evaluator"
+        ],
+        "machine_authored": [
+          "template_selection",
+          "parameter_sampling",
+          "code_instantiation"
+        ]
+      },
+      "generation": "G5",
+      "adopted_as_generation_mechanism": false
+    }
+  ]
+}

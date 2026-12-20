@@ -1,0 +1,32 @@
+{
+  "schema": "rsix.campaign2.prereg.v1",
+  "date": "2026-12-18",
+  "salt": "RSIX-C2-2026-12-18",
+  "purpose": "Post-G5 plateau attack and stronger second-order test.",
+  "primary_second_order": "Mean discovery-yield improvement of best post-campaign policy vs frozen G0 policy over 30 independent meta-episodes (equal discovery budget).",
+  "secondary": [
+    "G6-G10 sealed quality vs G5",
+    "cross-domain transfer (SCHED,ROUTE)",
+    "invention adoption rate",
+    "regressions"
+  ],
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "discovery_seeds": [
+    7,
+    8
+  ],
+  "meta_episodes": 30,
+  "decision_rule": "Second-order SUPPORTED only if delta>0 and 95% bootstrap CI lower bound > 0. Otherwise INCONCLUSIVE/NOT SUPPORTED.",
+  "controls": [
+    "frozen G0 policy",
+    "random search baseline",
+    "no-inheritance baseline"
+  ],
+  "honesty": "No claim of AGI/full RSI; synthetic domains only; grammar human-authored."
+}

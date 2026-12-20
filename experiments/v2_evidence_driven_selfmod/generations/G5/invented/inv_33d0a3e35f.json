@@ -1,0 +1,32 @@
+{
+  "id": "inv_33d0a3e35f",
+  "kind": "program",
+  "origin": "invention_engine",
+  "template": "greedy_then_ucb",
+  "params": {
+    "warmup": 3,
+    "ucb_c": 0.28,
+    "prior": 0.224,
+    "eps0": 0.71,
+    "decay": 0.146,
+    "tau": 1.35,
+    "drop_frac_inv": 3
+  },
+  "validated": true,
+  "validation": "ok",
+  "provenance": {
+    "generator": "invention_engine.v1",
+    "grammar_template": "greedy_then_ucb",
+    "salt": "g5",
+    "human_authored": [
+      "grammar_templates",
+      "validator",
+      "evaluator"
+    ],
+    "machine_authored": [
+      "template_selection",
+      "parameter_sampling",
+      "code_instantiation"
+    ]
+  }
+}

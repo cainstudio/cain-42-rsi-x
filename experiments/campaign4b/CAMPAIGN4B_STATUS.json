@@ -1,0 +1,49 @@
+{
+  "schema": "rsix.campaign4b.status.v1",
+  "date": "2026-12-20",
+  "status": "DEVELOPMENT_ONLY_UNDERPOWERED_NO_PROMOTION",
+  "agi_status": "NOT ESTABLISHED",
+  "rsi_status": "EXPERIMENTAL",
+  "full_rsi_status": "NOT ESTABLISHED",
+  "second_order_rsi": "NOT ESTABLISHED",
+  "campaign4b_dev": {
+    "completed": true,
+    "confirmatory": false,
+    "n_trials": 6,
+    "underpowered": true,
+    "power_reference": "~70-76 paired trials for mde=0.02 sd~0.067 alpha=0.05 one-sided power=0.8",
+    "methods": [
+      "random",
+      "guided_c4",
+      "conservative_lcb",
+      "reliability_first"
+    ],
+    "key_observations": {
+      "winner_curse_gap_random_mean": 0.06179984041529605,
+      "winner_curse_gap_reliability_first_mean": -0.010515549954329706,
+      "conservative_lcb_delta_vs_baseline_mean": 0.04908989766632239,
+      "conservative_lcb_delta_vs_baseline_ci95": [
+        0.016057679134662616,
+        0.08212211619798217
+      ],
+      "reliability_first_delta_vs_baseline_mean": 0.02629833239731927,
+      "reliability_first_delta_vs_baseline_ci95": [
+        0.013524382121748113,
+        0.03688310691727942
+      ],
+      "random_delta_vs_baseline_mean": 0.012685845281914071,
+      "guided_c4_delta_vs_baseline_mean": 0.012797769674586549
+    },
+    "interpretation": "DEV-ONLY signal: conservative LCB and reliability-first showed positive deltas vs baseline in this small N=6 dev sample; reliability-first reduced winner's curse gap vs random. BUT N=6 is underpowered, bootstrap CIs on 6 points are unstable, no confirmatory freeze, no transfer gate, no independent replication. NO PROMOTION. Result is hypothesis-generating only.",
+    "promotion_gate_passed": false
+  },
+  "confirmatory_preregistration_frozen": false,
+  "confirmatory_executed": false,
+  "github_published": false,
+  "completed": [
+    "Campaign 4B instrumented dev pilot executed (v2 mutation wired) - REDESIGN, lower winner-curse shrinkage observed (PDE 0.0283 vs RPS 0.0735, n=5 dev)"
+  ],
+  "partial": [
+    "Winner-curse shrinkage diagnostic signal (PDE<RPS) on small dev sample; not confirmatory"
+  ]
+}

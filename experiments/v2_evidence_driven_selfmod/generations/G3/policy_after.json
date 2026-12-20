@@ -1,0 +1,18 @@
+{
+  "id": "pol_e366fcb2",
+  "discovery_budget": 24,
+  "eval_budget": 16,
+  "invention_quota": 6,
+  "accept_margin": 0.0,
+  "selection_ucb_c": 0.8,
+  "operator_weights": {
+    "mutate_param": 1.0,
+    "crossover": 0.5,
+    "strategy_switch": 0.8400000000000001,
+    "novelty": 0.42000000000000004,
+    "local_refine": 0.6,
+    "compose_hybrid": 0.7
+  },
+  "parent": "policy_g0",
+  "origin": "self_modification_evidence_driven_bestguess"
+}

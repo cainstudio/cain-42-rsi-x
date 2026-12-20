@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "base_meta_dev_yield": 0.13202885186309435,
+    "best_meta_dev_yield": 0.1798822478026135,
+    "base_meta_hold_yield": 0.19684243732727041,
+    "cand_meta_hold_yield": 0.16086958036911936,
+    "adopted": false,
+    "n_dev_episodes": 5,
+    "n_hold_episodes": 5,
+    "use_all_seeds": true,
+    "evidence_driven": true,
+    "evidence": {
+      "selector_stats": {
+        "invention_engine": {
+          "n": 2,
+          "mean_reward": -0.1178163533649387,
+          "ucb": 0.5124667011379515
+        },
+        "local_refine": {
+          "n": 5,
+          "mean_reward": -0.1916259152126186,
+          "ucb": 0.2070000893548171
+        },
+        "mutate_param": {
+          "n": 7,
+          "mean_reward": -0.18722119706156712,
+          "ucb": 0.1496792667440303
+        },
+        "novelty": {
+          "n": 3,
+          "mean_reward": -0.19081574338961904,
+          "ucb": 0.32380821562867435
+        },
+        "compose_hybrid": {
+          "n": 3,
+          "mean_reward": -0.21971299805604202,
+          "ucb": 0.29491096096225133
+        },
+        "strategy_switch": {
+          "n": 3,
+          "mean_reward": -0.19329671837212525,
+          "ucb": 0.32132724064616813
+        },
+        "crossover": {
+          "n": 1,
+          "mean_reward": -0.122643281039299,
+          "ucb": 0.768711562772629
+        }
+      },
+      "accept_rate": 0.041666666666666664,
+      "n_candidates": 24,
+      "best_by_domain": {
+        "REPAIR": 0.6290857026417903,
+        "MATH": 0.6681415625616991,
+        "CAUSAL": 0.6779342199605748
+      },
+      "dev_improvement": 0.048423561356869316
+    }
+  },
+  "candidates": [
+    {
+      "policy_id": "pol_7fd5d312",
+      "yield": 0.1614222209160249,
+      "delta": 0.02939336905293055,
+      "accepted": true,
+      "origin": "self_modification_evidence_driven_bestguess",
+      "knobs": {
+        "invention_quota": 4,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.8,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6,
+          "compose_hybrid": 0.7
+        }
+      }
+    },
+    {
+      "policy_id": "pol_3c8dae25",
+      "yield": 0.15205865852085795,
+      "delta": -0.009363562395166947,
+      "accepted": false,
+      "origin": "self_modification_evidence_driven",
+      "knobs": {
+        "invention_quota": 2,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.8017520776289956,
+          "local_refine": 1.1579215991111083,
+          "compose_hybrid": 0.7
+        }
+      }
+    },
+    {
+      "policy_id": "pol_7b814ccb",
+      "yield": 0.1586681145775842,
+      "delta": -0.0027541063384406983,
+      "accepted": false,
+      "origin": "self_modification_evidence_driven",
+      "knobs": {
+        "invention_quota": 3,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.7461,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6,
+          "compose_hybrid": 0.7
+        }
+      }
+    },
+    {
+      "policy_id": "pol_9445205f",
+      "yield": 0.13655754457461305,
+      "delta": -0.024864676341411845,
+      "accepted": false,
+      "origin": "self_modification_evidence_driven",
+      "knobs": {
+        "invention_quota": 2,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6,
+          "compose_hybrid": 0.7
+        }
+      }
+    },
+    {
+      "policy_id": "pol_fe25cf68",
+      "yield": 0.1798822478026135,
+      "delta": 0.0184600268865886,
+      "accepted": true,
+      "origin": "self_modification_evidence_driven",
+      "knobs": {
+        "invention_quota": 3,
+        "accept_margin": 0.001,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6,
+          "compose_hybrid": 0.7
+        }
+      }
+    },
+    {
+      "policy_id": "pol_53a5b217",
+      "yield": 0.14171649452062812,
+      "delta": -0.038165753281985376,
+      "accepted": false,
+      "origin": "self_modification_evidence_driven",
+      "knobs": {
+        "invention_quota": 2,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6,
+          "compose_hybrid": 0.7
+        }
+      }
+    },
+    {
+      "policy_id": "pol_dbb5d718",
+      "yield": 0.16106113871208297,
+      "delta": -0.01882110909053053,
+      "accepted": false,
+      "origin": "self_modification_evidence_driven",
+      "knobs": {
+        "invention_quota": 2,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6,
+          "compose_hybrid": 0.7
+        }
+      }
+    },
+    {
+      "policy_id": "pol_fa967b15",
+      "yield": 0.1375494412274306,
+      "delta": -0.0423328065751829,
+      "accepted": false,
+      "origin": "self_modification_evidence_driven",
+      "knobs": {
+        "invention_quota": 2,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.7336,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6,
+          "compose_hybrid": 0.7
+        }
+      }
+    }
+  ]
+}

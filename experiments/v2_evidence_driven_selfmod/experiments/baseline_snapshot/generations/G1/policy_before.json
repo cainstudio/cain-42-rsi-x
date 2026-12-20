@@ -1,0 +1,15 @@
+{
+  "id": "policy_g0",
+  "discovery_budget": 24,
+  "eval_budget": 16,
+  "invention_quota": 2,
+  "accept_margin": 0.0,
+  "selection_ucb_c": 0.5,
+  "operator_weights": {
+    "mutate_param": 1.0,
+    "crossover": 0.5,
+    "strategy_switch": 0.8,
+    "novelty": 0.4,
+    "local_refine": 0.6
+  }
+}
