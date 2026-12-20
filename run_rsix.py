@@ -43,13 +43,12 @@ def _authorize_write_batch(operation, target_state, generation=0):
         res=gm.authorize_and_consume_grant(grant_id, operation=operation, experiment_id=_os.environ.get('RSIX_EXPERIMENT_ID','rsix'), generation=generation, target_state=str(target_state), now_utc=float(_os.environ['RSIX_AUTH_NOW_UTC']) if _os.environ.get('RSIX_AUTH_NOW_UTC') else None)
     if not res.get('ok'):
         raise SystemExit(json.dumps({'ok':False,'error':res.get('error'),'protected_mutation':operation,'target':str(target_state)}))
-    _GOVERNED_WRITE_OK = True
     return res
 
-def jdump(path: Path, obj):
+def jdump(path: Path, obj, *, op_name='write_artifact', generation=99):
     import os as _osj
-    if _osj.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') == '1' and not _GOVERNED_WRITE_OK:
-        raise SystemExit(json.dumps({'ok':False,'error':'unguarded_write_blocked','path':str(path)}))
+    if _osj.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') == '1':
+        _authorize_write_batch(op_name, path, generation=generation)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
@@ -89,10 +88,10 @@ def paired_bootstrap_ci(diffs, n=4000, alpha=0.05, seed=0):
     p = sum(1 for v in sams if v <= 0) / len(sams)
     return (m, lo, hi, p)
 
-def write_csv(path: Path, rows, fieldnames=None):
+def write_csv(path: Path, rows, fieldnames=None, *, op_name='write_csv_artifact', generation=99):
     import os as _osj
-    if _osj.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') == '1' and not _GOVERNED_WRITE_OK:
-        raise SystemExit(json.dumps({'ok':False,'error':'unguarded_write_blocked','path':str(path)}))
+    if _osj.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') == '1':
+        _authorize_write_batch(op_name, path, generation=generation)
     path.parent.mkdir(parents=True, exist_ok=True)
     if not rows:
         path.write_text("")

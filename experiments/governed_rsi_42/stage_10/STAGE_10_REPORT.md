@@ -15,3 +15,8 @@ Baseline: c8e1e74 (Stage 9 line). Date: 2026-12-20.
 
 ## Verdict
 **PARTIAL**.
+
+## Continuation update (this commit)
+- `jdump`/`write_csv` now consume per-artifact authorization in guarded mode (no shared batch flag).
+- Added `stage_10/reconcile_run.py` (basic ledger-vs-artifact reconciliation).
+- Still partial: no full restart/concurrency suite on real run_all, 4F.14 unresolved, post-run artifact set still coarse in naming.
