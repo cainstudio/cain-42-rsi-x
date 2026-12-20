@@ -1,0 +1,16 @@
+{
+  "schema": "cain42.campaign5.a2.fresh_task_prereg.v1",
+  "status": "PREREGISTERED_DRAFT_NOT_EXECUTED",
+  "hypothesis": "CAIN-guided improvement yields higher sealed/fresh-holdout quality than frozen baseline and matched random search under equal compute on untouched tasks.",
+  "primary_endpoint": "paired delta (CAIN_guided - frozen_baseline) on sealed untouched tasks; MDE=0.02",
+  "controls": ["frozen_baseline","matched_random_search","frozen_improvement_procedure_control","human_designed_improvement_control_optional"],
+  "design": {
+    "splits": ["train_dev","selection_dev","sealed_test_untouched","transfer_untouched"],
+    "seeds": "preregistered list; sealed seeds fixed before run",
+    "compute_match": "equal candidate evaluations, equal wall-clock budget class, equal episode counts",
+    "leakage_checks": ["hash-partition manifest","no sealed-task access during tuning","access log"]
+  },
+  "statistics": {"ci":"95% bootstrap paired","test":"one-sided preregistered + two-sided reported","power":"target 0.8 for MDE 0.02"},
+  "failure_conditions": ["CI crosses 0","MDE not met","budget mismatch","leakage detected","regression > prereg threshold"],
+  "execution_gate": "NO AUTHORIZATION -> NO EXECUTION. Sealed holdout access prohibited until authorized."
+}

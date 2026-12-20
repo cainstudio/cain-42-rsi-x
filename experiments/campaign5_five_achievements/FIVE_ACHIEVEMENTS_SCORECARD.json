@@ -1,0 +1,52 @@
+{
+  "schema": "cain42.campaign5.scorecard.v1",
+  "date_utc": "2026-12-20",
+  "statuses_used": ["NOT_STARTED","IN_PROGRESS","DEV_ONLY","PREREGISTERED","INTERNAL_RESULT","INDEPENDENT_REVIEW_PENDING","INDEPENDENTLY_VERIFIED","FAILED","BLOCKED","PARTIAL"],
+  "achievements": [
+    {
+      "id": "A1_independent_replication",
+      "name": "Independent Replication",
+      "status": "NOT_STARTED",
+      "internal_evidence": ["v2 verifier/tamper PASS (same operator)","C3 verifier PASS (local)"],
+      "independent_evidence": [],
+      "blockers": ["No unaffiliated team engaged","No external replication package published as protocol for independent impl"],
+      "next_artifact": "EXTERNAL_REPLICATION_PROTOCOL.md"
+    },
+    {
+      "id": "A2_fresh_task_superiority",
+      "name": "Fresh-Task Superiority",
+      "status": "PREREGISTERED",
+      "internal_evidence": ["C4D-FRESH prereg frozen cf4c734 SHA e1222f77 (dev freeze, not executed)","C4/C4B/C4C dev results show no reliable superiority"],
+      "independent_evidence": [],
+      "blockers": ["No authorized execution","No sealed untouched confirmatory run","Transfer holdout must remain protected"],
+      "next_artifact": "FRESH_TASK_PREREGISTRATION.json"
+    },
+    {
+      "id": "A3_second_order_improvement",
+      "name": "Second-Order Improvement",
+      "status": "DEV_ONLY",
+      "internal_evidence": ["C3/C4/4B/4C show inconclusive/redesign; v2 second-order CI crosses 0"],
+      "independent_evidence": [],
+      "blockers": ["No preregistered meta-improvement confirmatory test","Selection procedure not shown to improve discovery under matched compute on untouched tasks"],
+      "next_artifact": "SECOND_ORDER_PREREGISTRATION.json"
+    },
+    {
+      "id": "A4_generational_transfer",
+      "name": "Generational Transfer",
+      "status": "DEV_ONLY",
+      "internal_evidence": ["G0-G5 lineage exists in v2 bundle; transfer synthetic/cross-family reported; no multi-generation confirmatory transfer"],
+      "independent_evidence": [],
+      "blockers": ["No frozen multi-generation preregistered transfer experiment executed","No independent replication","No regression/collapse criteria tested across generations"],
+      "next_artifact": "GENERATIONAL_TRANSFER_PREREGISTRATION.json"
+    },
+    {
+      "id": "A5_independent_security_verification",
+      "name": "Independent Security Verification",
+      "status": "PARTIAL",
+      "internal_evidence": ["HMAC gate 9/9 PASS (component)","fail-closed dev default added","8/23 runners integrated+syntax-ok","runtime block proofs for 2 runners + gate","4F.5R reconciliation published"],
+      "independent_evidence": [],
+      "blockers": ["No unaffiliated security reviewer","Universal enforcement NOT ESTABLISHED","~15 known unprotected paths; 0 disabled fail-closed","No atomic durable consume; no external key custody/independent approval","State transitions unprotected"],
+      "next_artifact": "SECURITY_VERIFICATION_PLAN.md"
+    }
+  ]
+}

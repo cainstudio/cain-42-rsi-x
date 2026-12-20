@@ -1,0 +1,11 @@
+{
+  "schema": "cain42.campaign5.a3.second_order_prereg.v1",
+  "status": "PREREGISTERED_DRAFT_NOT_EXECUTED",
+  "question": "Does a modified improvement procedure improve downstream discovery capability under matched compute on untouched tasks?",
+  "comparisons": ["original_frozen_procedure","modified_procedure","randomly_modified_procedure","human_designed_procedure","compute_matched_control","ablated_meta_mechanism"],
+  "primary_endpoint": "downstream improvement yield delta (modified - original) on untouched evaluation tasks, equal budget",
+  "metrics": ["discovery_success_rate","quality_of_discovered_improvements","generalization_unseen","improvement_per_compute","search_efficiency","regression_frequency","transfer"],
+  "controls": {"matched_compute":true,"frozen_baseline":true,"no_privileged_dev_info_on_sealed":true},
+  "failure_conditions": ["no gain on untouched tasks","gain explained by extra compute","gain disappears after ablation"],
+  "note": "Procedure-producing-more-candidates is not success; downstream quality under equal budget is."
+}

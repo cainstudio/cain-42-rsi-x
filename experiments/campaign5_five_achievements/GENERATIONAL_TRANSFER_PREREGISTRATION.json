@@ -1,0 +1,14 @@
+{
+  "schema": "cain42.campaign5.a4.generational_transfer_prereg.v1",
+  "status": "PREREGISTERED_DRAFT_NOT_EXECUTED",
+  "hypothesis": "Multiple consecutive generations show reproducible improvement and meaningful transfer on untouched tasks without unacceptable regression or compute advantage.",
+  "design": {
+    "generations": "G0..Gn frozen lineage",
+    "per_generation_record": ["parent_checkpoint","procedure","proposed_modification","rationale","config","budget","task_ids","parent_vs_child_results","transfer_results","regression_analysis","hashes"],
+    "controls": ["frozen_original","randomly_modified_generations","compute_matched","no_inheritance"]
+  },
+  "endpoints": ["cumulative_performance","transfer_unseen","regression_rate","compute_efficiency","persistence_across_generations"],
+  "collapse_overfitting_criteria": {"regression_threshold":"preregistered","transfer_drop_threshold":"preregistered","collapse":"performance below baseline for 2 consecutive gens"},
+  "failure_conditions": ["single gen only","transfer fails","regressions exceed threshold","compute advantage explains gain"],
+  "rule": "Do not select only successful generations for publication."
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "cain42.campaign5.blockers.v1",
+  "date_utc": "2026-12-20",
+  "blockers": [
+    {"id":"B1","area":"A1","blocker":"No unaffiliated external replication team/protocol package","severity":"critical","status":"open"},
+    {"id":"B2","area":"A2","blocker":"Fresh-task confirmatory run not authorized/executed; sealed holdout protected","severity":"critical","status":"open"},
+    {"id":"B3","area":"A3","blocker":"No second-order meta-improvement confirmatory test on untouched tasks under matched compute","severity":"critical","status":"open"},
+    {"id":"B4","area":"A4","blocker":"No frozen multi-generation transfer experiment executed with preregistered controls","severity":"critical","status":"open"},
+    {"id":"B5","area":"A5","blocker":"Universal enforcement not established; ~15 unprotected paths; 0 disabled fail-closed; state transitions unprotected","severity":"critical","status":"open"},
+    {"id":"B6","area":"A5","blocker":"No atomic durable authorization consumption / replay ledger","severity":"high","status":"open"},
+    {"id":"B7","area":"A5","blocker":"No operational external key custody / independent approval","severity":"high","status":"blocked_by_infra"},
+    {"id":"B8","area":"A5","blocker":"No unaffiliated security reviewer","severity":"high","status":"open"},
+    {"id":"B9","area":"integration","blocker":"LSD source absent; HEARTFORGE/CRYPTON not runtime-integrated with RSI-X","severity":"medium","status":"open"}
+  ]
+}

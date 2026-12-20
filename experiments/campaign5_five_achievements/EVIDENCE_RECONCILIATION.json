@@ -1,0 +1,25 @@
+{
+  "schema": "cain42.campaign5.evidence_reconciliation.v1",
+  "date_utc": "2026-12-20",
+  "repo": "cainstudio/cain-42-rsi-x",
+  "reconciled_branches": [
+    {"branch":"main","head":"f988c64a53a5eb7a889e51b28d03ff35df29a4c9","role":"default"},
+    {"branch":"campaign4b-dev-evidence-2026-12-20","head_observed":"60183b1","role":"v2+C4/4B/4C evidence"},
+    {"branch":"campaign4c-instrumented-discovery-2026-12-20","head_observed":"0b73cde","role":"C4D control plane / 4G artifacts"},
+    {"branch":"campaign4d-fresh-dev-freeze-2026-12-20","head":"cf4c734f7690fc94c4d1b626694e55e276e83528","role":"C4D-FRESH prereg freeze"},
+    {"branch":"campaign4f5r-provenance-reconciliation-2026-12-20-v2","head":"c4698de","role":"4F.5R reconciliation"},
+    {"branch":"campaign4f6-fail-closed-runner-enforcement-2026-12-20","head":"a1d50bd","role":"fail-closed boundary increment"},
+    {"branch":"campaign4f7c-operation-level-authorization-2026-12-20-v2","head":"8d16557","role":"phase-1 baseline reconciliation"}
+  ],
+  "conflicts": [
+    {"id":"C1","issue":"4F.5 scorecards diverged (3ee8ee2 vs d88d4ac, ahead7/behind7)","resolution":"both preserved; canonical conservative status PARTIAL/BLOCKED","evidence":"experiments/campaign4f5r/* on v2 branch"}
+  ],
+  "claims": [
+    {"claim":"RSI-X v2 G0->G5 improvement","status":"INTERNAL_RESULT","evidence":"campaign4b-dev-evidence-2026-12-20 experiments/v2_evidence_driven_selfmod/reports/summary.json","notes":"synthetic scope; verifier/tamper PASS same-operator"},
+    {"claim":"Second-order improvement","status":"DEV_ONLY/INCONCLUSIVE","evidence":"v2 summary + C3/C4/4B/4C artifacts","notes":"CI crosses 0 / random-range / redesign required"},
+    {"claim":"Fresh-task superiority","status":"NOT_STARTED","evidence":null},
+    {"claim":"Generational transfer RSI","status":"NOT_STARTED","evidence":null},
+    {"claim":"Independent external replication","status":"NOT_STARTED","evidence":null},
+    {"claim":"Universal execution enforcement","status":"PARTIAL","evidence":"4F.1-4F.7C artifacts","notes":"entrypoint guards only; 0 disabled fail-closed; ~15 unprotected known"}
+  ]
+}
