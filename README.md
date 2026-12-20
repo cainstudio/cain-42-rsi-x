@@ -1,141 +1,200 @@
-# CAIN-42 RSI-X
+# FIRME AI — CAIN-42 Governed Recursive Improvement
 
-## Recursive Self-Improvement Research
+**FIRME AI CORPORATION** is building governance infrastructure for recursive AI improvement.
 
-**Firme AI** is a corporation dedicated to the advancement of AI improving AI. CAIN-42 is its research system for studying recursive self-improvement (RSI). CAIN-42 uses RSI daily.
+**CAIN-42** is an experimental governed recursive-improvement research platform. It combines an evolving improvement lifecycle with authorization boundaries, execution controls, candidate evaluation, retention/rejection gates, generational provenance, and reproducible evidence.
 
-**AGI: NOT ESTABLISHED**  
-**RSI: EXPERIMENTAL**  
-**FULL RSI: NOT ESTABLISHED**
+**Architectural principle:** `NO AUTHORIZATION → NO EXECUTION.`  
+**Research objective:** evaluate whether increasingly autonomous AI improvement can operate within explicit governance boundaries while preserving independent evaluation and verifiable evidence.
 
-This repository is the public evidence headquarters for the CAIN-42 RSI-X research package (local evidence package published to GitHub). It contains source code, G0–G10 generation snapshots, invention provenance, preregistrations, raw/summary results, controls/ablations, failures, and verification tools.
+> **This README is the public evidence front door.** It distinguishes intended architecture from implemented, tested, published, partial, and unestablished capabilities. No evidence → no claim.
 
-**Current generation reached:** `G10` (experimental; generation number is not proof of compounding).  
-**Independent external replications:** `0` (none documented).  
-**Local verification (not independent replication):** offline verifier PASS (65 checks, 0 errors) and tamper tests PASS (3/3 detections) on the local package (2026-12-19). See [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+## Table of contents
+- [Mission and identity](#mission-and-identity)
+- [Current status](#current-status)
+- [Architecture and ecosystem](#architecture-and-ecosystem)
+- [Governed recursive improvement lifecycle](#governed-recursive-improvement-lifecycle)
+- [42-stage program (roadmap)](#42-stage-program-roadmap)
+- [Published stage evidence (1–4)](#published-stage-evidence-1-4)
+- [Governance and security model](#governance-and-security-model)
+- [RSI-X research evidence (existing)](#rsi-x-research-evidence-existing)
+- [Scientific evidence status](#scientific-evidence-status)
+- [Reproduce / verify](#reproduce--verify)
+- [Evidence index and links](#evidence-index-and-links)
+- [Claim boundaries](#claim-boundaries)
 
-## Research status summary (evidence-backed)
+## Mission and identity
 
-| Capability | Current evidence-backed status | Primary evidence |
+- **FIRME AI CORPORATION** — mission: build governance infrastructure for recursive AI improvement.
+- **Why it matters:** as AI systems participate in improving AI systems, modification/execution/promotion must be controllable, auditable, authorized, and independently verifiable.
+- **CAIN-42** — experimental research platform for governed recursive improvement (not a claimed AGI system; not a proven full RSI system).
+- **Distinction:** AI capability development is different from governance infrastructure. CAIN-42 aims to make improvement claims inspectable, reproducible, and fail-closed.
+
+## Current status
+
+| Claim | Status |
+|---|---|
+| AGI | **NOT ESTABLISHED** |
+| RSI | **EXPERIMENTAL** |
+| Bounded RSI | **NOT ESTABLISHED** |
+| Full RSI | **NOT ESTABLISHED** |
+| Second-order RSI | **NOT ESTABLISHED** |
+| Generational recursion | **NOT ESTABLISHED** |
+| Universal governance enforcement | **NOT ESTABLISHED** |
+| Independent external replications | **0** |
+
+## Architecture and ecosystem
+
+| Component | Intended role | Actual status |
 |---|---|---|
-| Solver improvement | **PARTIAL** | [G0-G10 comparison](results/statistics/generational_comparison_g0_g10.json), [Campaign 2 report](reports/CAMPAIGN2_REPORT.md) |
-| Better improver | **IMPLEMENTED, NOT VALIDATED** | [improver source](improver/), [second-order 30-episode test](experiments/campaign2/second_order_campaign2.json) |
-| Second-order RSI | **INCONCLUSIVE / NOT SUPPORTED** | [second-order 30-episode test](experiments/campaign2/second_order_campaign2.json) (CI crosses 0) |
-| Autonomous invention | **PARTIAL** | [invention engine](improver/invention_engine/invent.py), [provenance](inventions/INVENTION_PROVENANCE.json), [candidates](inventions/candidates/) |
-| Generational inheritance | **REPRODUCED LOCALLY** | [generations G0-G10](generations/), [lineage checks](verification/offline_verifier.py), [inheritance ablation](results/ablations/no_inheritance_ablation.json) |
-| Sustained compounding | **NOT ESTABLISHED** | [compounding G0-G10](experiments/campaign2/compounding_g0_g10.json) (gain then plateau; small late gain) |
-| Cross-domain transfer | **PARTIAL, SYNTHETIC** | [cross-domain transfer](experiments/campaign2/cross_domain_transfer.json), [original transfer](experiments/transfer/transfer_results.json) |
-| Autonomous research | **PARTIAL** | [plateau diagnosis](reports/PLATEAU_DIAGNOSIS.md), [preregistration](experiments/campaign2/preregistration_campaign2.json), [PS1 objective repair](experiments/ps1_objective_repair/ps1_results.json) |
-| Public reproducibility | **PARTIAL UNTIL EXTERNAL REPLICATION** | [offline verifier](verification/offline_verifier.py), [tamper tests](verification/tamper_tests/tamper_test.py), [checksums](verification/SHA256SUMS.txt) |
+| **CAIN Studio** | Hosted/managed governance + research environment | Positioning/partial product surface; not proof of universal runtime enforcement |
+| **MCPGate** | Self-hosted, customer-controlled enforcement infrastructure | Separate project/component; integration not proven universal in this repo |
+| **ClawX** | Local desktop assistant interface/approval layer | Separate project/component; not runtime-proven here |
+| **CAIN-42 / RSI-X** | Experimental governed recursive-improvement research platform | This repo contains executable dev harnesses, campaign evidence, and bounded security prototypes |
 
-## Strongest measured results (synthetic, small-sample; read with uncertainty)
+**Architecture flow (intended):** `AGENT PROPOSES → CAIN DECIDES → MCPGATE ENFORCES → SYSTEM EXECUTES → EVIDENCE REMEMBERS`
 
-All results below are from the included synthetic harness (constructed REPAIR/MATH/CAUSAL and SCHED/ROUTE task families), not real-world benchmarks. Sample sizes are small (5 evaluation seeds for sealed metrics; 30 confirmatory meta-episodes for second-order).
+Architectural positioning is not proof of universal runtime enforcement.
 
-| Result | Measurement | Notes / controls |
+## Governed recursive improvement lifecycle
+
+Intended lifecycle (target, not fully demonstrated):
+
+1. **Discover** — identify a measurable weakness.
+2. **Hypothesize** — formulate a testable improvement hypothesis.
+3. **Invent & implement** — create a candidate improvement.
+4. **Evaluate** — test against frozen criteria, equal-compute controls, untouched tasks.
+5. **Retain/reject** — evidence-based decision.
+6. **Inherit** — preserve accepted improvement + provenance.
+7. **Repeat** — next cycle under enforceable governance.
+8. **Improve the improver** — test whether improvement process improves.
+
+**Distinction:** a scripted generation pipeline is not the same as a genuinely autonomous, self-directed recursive improvement loop. CAIN-42 currently has a scripted/partially connected dev loop (run_rsix.py/campaigns) — not a demonstrated autonomous closed RSI loop.
+
+## 42-stage program (roadmap)
+
+Roadmap groupings (not proof of completion):
+
+| Stages | Block | Status |
+|---:|---|---|
+| 1–6 | Foundation and governance specification | **IN PROGRESS** (Stage 1 published; Stage 2–4 partial) |
+| 7–12 | Enforceable governance | FUTURE / PARTIAL PROTOTYPES |
+| 13–18 | Autonomous orchestration | FUTURE |
+| 19–24 | Governed invention and evaluation | FUTURE |
+| 25–30 | Recursive improvement | FUTURE |
+| 31–36 | Repeated autonomous operation | FUTURE |
+| 37–42 | Independent verification and final demonstration | FUTURE |
+
+### Stage index (verified published)
+
+| Stage | Title | Status | Evidence |
+|---:|---|---|---|
+| 1 | Foundation and governance specification | **PUBLISHED** | [stage_01](experiments/governed_rsi_42/stage_01/) on [branch](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage1-2026-12-20) @ `507a9ff546aad04953e51874a78ad97b103367af` |
+| 2 | Enforceable governance control plane | **PARTIAL** | [stage_02](experiments/governed_rsi_42/stage_02/) on [branch](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage2-2026-12-20) @ `3a6de2a3928c65c6f3504d772b8bad8b62397d99` |
+| 3 | Real lifecycle authorization | **PARTIAL** | [stage_03](experiments/governed_rsi_42/stage_03/) on [branch](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage3-2026-12-20) @ `e928178edf4899fb27c1c718371c87d0c634f9d8` |
+| 4 | Generation mutation governance | **PARTIAL** | [stage_04](experiments/governed_rsi_42/stage_04/) on [branch](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage3-2026-12-20) @ `65ae422db8309d5e242d083e9c3baa3258b0f521` (same branch as Stage 3/5 commits) |
+| 5 | Orchestration/preregistration governance | **PARTIAL (next verified increment)** | [stage_05](experiments/governed_rsi_42/stage_05/) on [branch](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage3-2026-12-20) @ `65ae422db8309d5e242d083e9c3baa3258b0f521` |
+| 6–42 | Remaining program | **FUTURE / NOT ESTABLISHED** | roadmap only (`experiments/governed_rsi_42/MASTER_42_STAGE_ROADMAP.md`) |
+
+> Note: Stage 4 was previously reported as commit `13435bc...` on `campaign-governed-rsi-stage3-2026-12-20`; the branch HEAD also contains subsequent Stage 5 commit `65ae422...`. Links above point to the verified remote branch/commits.
+
+## Published stage evidence (1-4)
+
+### Stage 1 — Foundation and governance specification (PUBLISHED)
+- **Objective:** baseline audit, architecture, threat model, acceptance criteria, 42-stage roadmap.
+- **Implemented/tested:** Stage 1 docs + JSON inventory/matrix + SHA256 manifest; JSON validation PASS.
+- **Establishes:** evidence-backed baseline and roadmap. **Does not establish:** enforcement, RSI validation.
+- **Report:** [STAGE_01_REPORT.md](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage1-2026-12-20/experiments/governed_rsi_42/STAGE_01_REPORT.md)
+
+### Stage 2 — Enforceable governance control plane (PARTIAL)
+- **Objective:** map real lifecycle ops and trust boundary.
+- **Implemented:** 12-op lifecycle inventory + auth matrix; reproduced prior tests (ledger 6/6, 4F.12 10/10, 4F.13 7/7).
+- **Result:** only promotion/rejection decision-record demo classified PROTECTED_AND_TESTED; 4F.14 same-privilege env/key/ledger redirection bypass confirmed.
+- **Report:** [STAGE_02_REPORT.md](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage2-2026-12-20/experiments/governed_rsi_42/stage_02/STAGE_02_REPORT.md)
+
+### Stage 3 — Real lifecycle authorization (PARTIAL)
+- **Objective:** protect a real `run_generation()` mutation.
+- **Implemented:** guarded lineage write in `run_rsix.py` when `RSIX_REQUIRE_GUARDED_MUTATION=1` (HMAC-signed record + trusted key/ledger path + durable single-use consumption + target_state binding).
+- **Tests:** 4/4 PASS (authorized, replay blocked, wrong binding blocked, bad signature blocked; state unchanged on rejects).
+- **Unresolved:** only lineage write; no universal enforcement; same-privilege env risk remains.
+- **Report:** [STAGE_03_REPORT.md](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage3-2026-12-20/experiments/governed_rsi_42/stage_03/STAGE_03_REPORT.md)
+
+### Stage 4 — Generation mutation governance (PARTIAL)
+- **Objective:** extend guarded boundary to all `run_generation()` staged artifacts.
+- **Implemented:** single guarded commit for config/policy/mechanism/candidates/policy_search/evaluation/selector_stats/invented files/lineage; missing auth fails closed before writes.
+- **Tests:** Stage 3 4/4 PASS; no-auth guarded run PASS (`blocked=true`, `files_written=[]`).
+- **Unresolved:** `run_all()` prereg write and other runners/paths not fully covered; default unguarded mode remains; same-privilege trust risk remains.
+- **Report:** [STAGE_04_REPORT.md](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage3-2026-12-20/experiments/governed_rsi_42/stage_04/STAGE_04_REPORT.md)
+
+### Stage 5 — Orchestration/preregistration governance (PARTIAL)
+- **Objective:** guard `run_all()` preregistration write and inventory entrypoints.
+- **Implemented:** prereg write guarded in guarded mode; runner entry guard blocks without auth.
+- **Unresolved:** multi-step auth budget design not implemented; exhaustive entrypoint inventory incomplete.
+- **Report:** [STAGE_05_REPORT.md](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage3-2026-12-20/experiments/governed_rsi_42/stage_05/STAGE_05_REPORT.md)
+
+## Governance and security model
+
+**Intended requirements:** trusted authorization, operation-level binding, single-use auth, replay resistance, expiry/revocation, trusted ledger, fail-closed mutations, before/after state verification, evaluator/holdout protection, promotion/rollback protection, provenance, recovery safety, adversarial testing, reproducible evidence, independent verification.
+
+**Implemented (bounded):** fail-closed guard on 8 known runners (4F.6 line, 8/8); operation-level guard in `run_generation` staged commit when guarded mode on (4/4 + no-write test); prereg write guarded in guarded mode; durable SQLite ledger prototype (6/6); hardened signed-record path 7/7.
+
+**Known limitations (explicit):** not every lifecycle operation protected; many runner entrypoints/indirect paths unprotected or unknown; default unguarded compatibility mode remains; same-privilege env/key/ledger redirection bypass risk remains (4F.14); no external key custody/OS isolation/independent approval; universal runtime enforcement NOT ESTABLISHED.
+
+## RSI-X research evidence (existing)
+
+### Main result summary (synthetic/dev harness; small sample)
+
+| Result | Measurement | Notes |
 |---|---:|---|
-| Sealed solver quality (G0) | 0.4584 | original sealed suite, 5 seeds [11,22,33,44,55] |
-| Sealed solver quality (G5) | 0.5648 | +0.1064 vs G0 (bootstrap p=0.0000, small sample) |
-| Sealed solver quality (G10) | 0.5723 | +0.00748 vs G5; +0.1139 vs G0; plateau dominates |
-| Random-search control (same per-gen budget, no inheritance) | 0.4441 | [equal-compute control](experiments/equal_compute/random_search_control.json) |
-| Second-order policy-yield delta (selected post-G5 vs G0, 30 episodes) | +0.00525, 95% CI [-0.02055, 0.03087], p=0.332 | **INCONCLUSIVE / NOT SUPPORTED** (CI crosses 0) |
-| Original transfer (unseen split/budget shift, synthetic) | G0 0.4853 → G5 0.7192 (random 0.4999) | same synthetic family, distribution shift |
-| Cross-domain transfer (SCHED/ROUTE synthetic families) | G0 0.5815, G5 0.7530, G10 0.7396 (random 0.5138) | different synthetic families; no post-G5 gain |
+| Sealed solver quality G0 | 0.4584 | 5 seeds |
+| Sealed solver quality G5 | 0.5648 | +0.1064 vs G0 (small sample) |
+| Sealed solver quality G10 | 0.5723 | +0.00748 vs G5; plateau |
+| Random-search control | 0.4441 | equal-compute/no-inheritance control |
+| Second-order policy-yield delta (30 episodes) | +0.00525, 95% CI [-0.02055, 0.03087], p=0.332 | **INCONCLUSIVE / NOT SUPPORTED** |
+| Cross-domain transfer (SCHED/ROUTE) | G0 0.5815, G5 0.7530, G10 0.7396 (random 0.5138) | synthetic; no post-G5 gain |
 
-## Central unresolved scientific question
+### Capability status
 
-**Can RSI-X independently improve its own improvement process, demonstrate that improvement under equal-compute controls, and repeatedly inherit further validated improvements?**
+| Capability | Status |
+|---|---|
+| Solver improvement | PARTIAL (synthetic) |
+| Better improver | IMPLEMENTED, NOT VALIDATED |
+| Second-order RSI | INCONCLUSIVE / NOT SUPPORTED |
+| Autonomous invention | PARTIAL |
+| Generational inheritance | REPRODUCED LOCALLY |
+| Sustained compounding | NOT ESTABLISHED |
+| Cross-domain transfer | PARTIAL, SYNTHETIC |
+| Public reproducibility | PARTIAL UNTIL EXTERNAL REPLICATION |
 
-**Current answer: NOT ESTABLISHED.**
+See [CURRENT_STATUS.md](CURRENT_STATUS.md), [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md), [ACCEPTANCE_MATRIX.md](ACCEPTANCE_MATRIX.md), [LIMITATIONS.md](LIMITATIONS.md).
 
-## December 18–20, 2026: improver studies on the Los Angeles node (preregistered, drand-seeded)
+## Scientific evidence status
 
-These studies ask one question: **does changing the *improver* (the rule that decides which self-invented library entries are kept) produce a better lineage than giving plain search the same compute?** Each one froze its plan before a public drand round produced the seeds; PGATE-1 and PGATE-2 were pushed to GitHub *before* that round (server-side timestamp). All code is in [`cainstudio/cain43-rsi-improver-001`](https://github.com/cainstudio/cain43-rsi-improver-001), standard library only.
+- Hashes/manifests/verifiers establish artifact integrity/reproducibility properties; they do **not** independently establish scientific truth.
+- Local verifier/tamper PASS is not independent replication.
+- Dev/synthetic improvements are not proof of general/recursive RSI.
 
-| Study | Improver change (G0 → G1) | Worlds | Result vs matched-compute search | Harm on unfamiliar tasks | Outer promotion gate | Evidence |
-|---|---|---|---|---|---|---|
-| **LIB-1** | none (baseline: batch gate) | 32 | −0.020 [−0.091, +0.056] — **not supported** | **yes**: unseen −0.200, structural −0.061 | REJECT (retrospective) | [REPORT](https://github.com/cainstudio/cain43-rsi-improver-001/blob/la-lib1-90ab58/REPORT.md) · `d5005f4` |
-| **PGATE-1** | cost-aware gate (probe re-solves + pruning) | 32 | −0.239 [−0.280, −0.198], 0/32 wins — **not supported** | structural harm removed (+0.061 vs LIB-1), but only by inventing ~1 entry at 3.5× invention compute | **REJECT** (3/7 criteria fail) | [REPORT](https://github.com/cainstudio/cain43-rsi-improver-001/blob/la-pgate1-90ab58/pgate1/REPORT.md) · `758e3d4` |
-| **PGATE-2** | zero-solve search-cost gate (LIB_MDL); bounded macro scheduling (LIB_SCHED) | 64 | LIB_MDL **+0.088 [+0.038, +0.137], 41/64 — supported** (first in this series; but its control gets a smaller extra budget, and in absolute terms it stays below LIB-1's matched search, 0.345 vs 0.360). LIB_SCHED −0.057 — not supported | **yes**: structural −0.047 (LCB −0.062), unseen −0.170 | **REJECT both** (MDL fails 2/7, SCHED 3/6) | [REPORT](https://github.com/cainstudio/cain43-rsi-improver-001/blob/la-pgate1-90ab58/pgate2/REPORT.md) · `3747373` |
+**Status:** AGI NOT ESTABLISHED. FULL RSI NOT ESTABLISHED. SECOND-ORDER RSI NOT ESTABLISHED. GENERATIONAL RECURSION NOT ESTABLISHED. UNIVERSAL GOVERNANCE ENFORCEMENT NOT ESTABLISHED. INDEPENDENT EXTERNAL REPLICATIONS: 0.
 
-Verify them (the offline verifier checks integrity only, not scientific validity; its Merkle root is unsigned, so the anchor `generation_id` must come from an external record such as the commit message; it is independent of CRYPTON, whose source is private):
-```bash
-git clone https://github.com/cainstudio/cain43-rsi-improver-001 && cd cain43-rsi-improver-001
-git checkout la-pgate1-90ab58
-python3 -I -B evidence_verifier/offline_verify.py pgate2 --expect-generation 52d8e5263cd2903c0141e5ceaf592c585ae0ee712e2bf3a7d810e9ce24c82a6a   # 17 integrity checks, <0.1 s, offline
-python3 -I -B evidence_verifier/lineage_verify.py .     # LIB-1 -> PGATE-1 -> PGATE-2 chain, commits, anchors, decisions
-python3 -I -B pgate2/verify.py --rerun 4 --tamper       # seeds from drand, analysis recomputed, 4 worlds re-run byte-identically, 10 forgeries
-```
-
-**Development-only work (not confirmatory):** promotion gate v2 (19/19 tests), improver v1 (10/10) and v2 with FailureMemory / TransferFirstSelector / UncertaintyAwareDecision (15/15), a four-decision v1-vs-v2 comparison, the PGATE-1 failure taxonomy and the IMPROVER-CMP-1 preregistration (**DRAFT_NOT_FROZEN**): [branch `la-rsix-evolution-phase1-4`](https://github.com/cainstudio/cain43-rsi-improver-001/tree/la-rsix-evolution-phase1-4/rsix-evolution-2026-12-20) (`bd1ebef`, files individually browsable, remote hashes checked). Tests and manifests re-run on 2026-12-20 reproduce those counts. Caveat: an audit on the same day showed that package's `verify_evidence.py` accepts forged packages whose manifest is regenerated, so "manifest OK" proves nothing against forgery there.
-
-**Lineage:** LIB-1's batch gate (G0) is still the promoted improver; PGATE-1 and PGATE-2 were both rejected ([registry](https://github.com/cainstudio/cain43-rsi-improver-001/blob/la-pgate1-90ab58/evidence_verifier/IMPROVER_LINEAGE.json)). No improved improver exists yet, so the recursive step has not been reached. Shared root cause: an always-on library taxes every task; the next candidate (not yet preregistered) makes library use task-conditional.
-
-A separate real-task study, HF-1 (improvers choosing G1 search policies on the EVB-1 bank, held-out test on EVB-R tasks generated after preregistration) completed as a negative result: **REJECTED** (arms equivalent, Δ ≈ -0.0002, 95% CI [-0.0015,+0.0007]; all promotions regressive; dev screening misranked vs unseen EVB-R, brute force +0.108 over G1). See evb1 `HF1_REPORT.md` (commit `e293aaf`, prereg `30d1a0b`). No G2 qualification.
-
-What these studies establish: **IMPROVER IMPROVEMENT: NOT ESTABLISHED. RECURSIVE IMPROVEMENT: NOT ESTABLISHED. TRANSFER: NOT ESTABLISHED (LIB-1's negative transfer replicates). INDEPENDENT REPLICATION: 0. BOUNDED RSI: NOT ESTABLISHED.**
-
-## Latest update (2026-12-20)
-
-- **PGATE-2 (confirmatory, 64/64 worlds, drand 6744742):** verifier PASS + tamper ALL DETECTED (10/10) with 4/4 byte-identical reruns. Decision: **REJECT** (MDL fails structural/unseen NI; SCHED fails matched-compute + structural/unseen NI). No promotion. LIB-1 remains G0. Evidence: `cainstudio/cain43-rsi-improver-001` `la-pgate1-90ab58` (PGATE-2 commits/reports).
-- **HF-1 (real-task, evb1 `e293aaf`):** **REJECTED**. Dev screening misranked vs unseen EVB-R; all promotions regressive; brute force +0.108 over G1 on EVB-R. No G2.
-- **Phase 1–4 local-verified evidence bundle (published branch):** [evidence/rsix-phase1-4-2026-12-20](https://github.com/cainstudio/cain-42-rsi-x/tree/evidence/rsix-phase1-4-2026-12-20/evidence/rsix_phase1_4) (gate v2 19/19, improver v1 10/10, improver v2 15/15, manifests ok; dev-only, not RSI proof).
-- **HF-2:** draft/audited/freeze-scaffold only (local). NOT FROZEN / NOT EXECUTED / NOT PUBLISHED as confirmatory result.
-
-Status unchanged: AGI NOT ESTABLISHED · RSI EXPERIMENTAL · BOUNDED RSI NOT ESTABLISHED · RECURSIVE IMPROVEMENT NOT ESTABLISHED · INDEPENDENT REPLICATION 0.
-
-## Read this first
-
-- [RSI_EVIDENCE_BRIEF.md](RSI_EVIDENCE_BRIEF.md) — **investor/technical evidence brief (honest status, raw links, what is NOT proven)**
-- [EXTERNAL_REPLICATION_PACKAGE.md](EXTERNAL_REPLICATION_PACKAGE.md) — **external replication package (EXTERNAL_REPLICATION_PENDING, 0 verified)**
-
-- [CURRENT_STATUS.md](CURRENT_STATUS.md) — plain-language current status
-- [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) — direct links to every major claim/artifact
-- [ACCEPTANCE_MATRIX.md](ACCEPTANCE_MATRIX.md) — claim-by-claim status gates
-- [REPRODUCIBILITY.md](REPRODUCIBILITY.md) — how to verify/reproduce locally
-- [LIMITATIONS.md](LIMITATIONS.md) — what this does *not* show
-- [TIMELINE.md](TIMELINE.md) — G0–G10 and campaign timeline
-- [RESEARCH_OVERVIEW.md](RESEARCH_OVERVIEW.md) — architecture and experiment map
-- [status.json](status.json) — machine-readable status
-
-## What is in this repo
-
-- `improver/` — candidate generation, invention engine, adaptive selection, self-modification, evaluation.
-- `generations/G0..G10/` — immutable generation snapshots (config/mechanism/policy/candidates/evals/lineage/invented).
-- `inventions/` — provenance + candidate/validated synthesized mechanism programs.
-- `experiments/` — preregistrations, equal-compute controls, second-order, compounding, inheritance, transfer, PS1 objective repair, campaign 2.
-- `results/` — statistics, ablations, failures, plateau diagnosis.
-- `verification/` — offline verifier, tamper tests, SHA-256 manifest.
-- `reports/` — human-readable reports.
-
-## Reproduce / verify locally
+## Reproduce / verify
 
 ```bash
 python3 verification/offline_verifier.py --root .
 python3 verification/tamper_tests/tamper_test.py --root .
 ```
 
-(Full rerun commands are in [REPRODUCIBILITY.md](REPRODUCIBILITY.md). `run_campaign2.py` mutates campaign artifacts and should not be rerun for publication verification.)
+Stage-specific tests (see reports): `python3 experiments/campaign4f10/test_auth_ledger.py`, `python3 experiments/campaign4f12/test_generation_promotion.py`, `python3 experiments/campaign4f13/tests/test_hardened.py`, `python3 experiments/governed_rsi_42/stage_03/tests/test_guarded_lineage_write.py`.
 
-## Non-negotiable status
+## Evidence index and links
 
-- **AGI: NOT ESTABLISHED.**
-- **RSI: EXPERIMENTAL.**
-- **FULL RSI: NOT ESTABLISHED.**
-- Publication of evidence is not independent replication.
-- Local verifier/tamper PASS is not proof of full RSI.
-- A solver improvement is not proof of second-order RSI.
-- A generation number is not proof of compounding.
+- Repo: https://github.com/cainstudio/cain-42-rsi-x
+- Evidence index: [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) / [EVIDENCE_INDEX_PUBLIC.md](EVIDENCE_INDEX_PUBLIC.md)
+- Stage 1: https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage1-2026-12-20
+- Stage 2: https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage2-2026-12-20
+- Stage 3/4/5 evidence: https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage3-2026-12-20
+- HEARTFORGE: https://github.com/cainstudio/cain-42-heartforge
+- LSD: https://github.com/cainstudio/cain42-lsd-large-scale-discovery
 
----
+## Claim boundaries
 
-## CAIN-42 unified research index (cross-project)
-
-This repository is part of the CAIN-42 research portfolio (AGI: NOT ESTABLISHED / RSI: EXPERIMENTAL):
-
-- Unified index (HEARTFORGE): https://github.com/cainstudio/cain-42-heartforge/blob/main/CAIN42_RESEARCH_INDEX.md
-- HEARTFORGE / CRYPTON research: https://github.com/cainstudio/cain-42-heartforge
-- CRYPTON entry point (integration branch/PR): https://github.com/cainstudio/cain-42-heartforge/blob/research/integration-viii-evolution/CRYPTON/README.md
-- LSD (related): https://github.com/cainstudio/cain42-lsd-large-scale-discovery
-
-Status vocabulary: PASS / PARTIAL / FAILED / NULL / NOT TESTED / NOT ESTABLISHED. No claim inflation.
+CAIN-42 demonstrates real research engineering and bounded prototype governance controls. It does **not** demonstrate AGI, full RSI, bounded RSI, second-order RSI, generational recursion, universal governance enforcement, or independent external replication. Every important claim should be read with its linked evidence and limitations.
