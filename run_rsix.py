@@ -78,6 +78,31 @@ def baseline_policy():
     p.setdefault("operator_weights", {})["compose_hybrid"] = p.get("operator_weights",{}).get("compose_hybrid",0.7)
     return p
 
+def _guarded_commit_generation(gdir: Path, files: dict, *, experiment_id: str, source_commit: str, config_hash: str):
+    """Fail-closed: verify+consume auth once, then commit staged files atomically-ish."""
+    import os as _os, importlib.util as _iu, json as _json
+    from pathlib import Path as _P
+    if _os.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') != '1':
+        for rel, content in files.items():
+            p=gdir/rel; p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(content) if isinstance(content,str) else p.write_bytes(content)
+        return {'ok':True,'mutated':True,'mode':'unguarded'}
+    gp = _P(__file__).resolve().parent/'experiments/governed_rsi_42/stage_03/src/guarded_mutation.py'
+    spec=_iu.spec_from_file_location('_gm',str(gp)); gm=_iu.module_from_spec(spec); spec.loader.exec_module(gm)
+    auth_path=_os.environ.get('RSIX_AUTH_RECORD_PATH','')
+    if not auth_path:
+        raise SystemExit(json.dumps({'ok':False,'error':'missing_RSIX_AUTH_RECORD_PATH','protected_mutation':'commit_generation','target':str(gdir)}))
+    rec=_json.loads(_P(auth_path).read_text())
+    # consume once for the whole generation commit (target_state = generation dir)
+    res=gm.authorize_and_consume(rec, operation='commit_generation', experiment_id=experiment_id, config_hash=config_hash, source_commit=source_commit, target_state=str(gdir), now_utc=float(_os.environ['RSIX_AUTH_NOW_UTC']) if _os.environ.get('RSIX_AUTH_NOW_UTC') else None)
+    if not res.get('ok'):
+        raise SystemExit(json.dumps({'ok':False,'error':res.get('error'),'protected_mutation':'commit_generation','target':str(gdir)}))
+    # write only after successful consume
+    for rel, content in files.items():
+        p=gdir/rel; p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(content) if isinstance(content,str) else p.write_bytes(content)
+    return {'ok':True,'mutated':True,'mode':'guarded','auth_id':res.get('auth_id')}
+
 def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path, seeds, discovery_seeds):
     """Run one generation: discover better mechanism, then (for gen>=2) self-modify policy."""
     gdir = outdir / "generations" / f"G{gen}"
@@ -184,46 +209,30 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         "parent_sealed_quality_mean": parent_sealed["mean_quality"],
         "delta_vs_parent_sealed": sealed_score["mean_quality"] - parent_sealed["mean_quality"],
     }
-    jdump(gdir/"config.json", {"generation": gen, "policy": policy_after, "mechanism": adopted_mech,
-                               "parent_mechanism_id": parent_mech.get("id"), "parent_policy_id": parent_policy.get("id"),
-                               "salt": salt})
-    jdump(gdir/"policy_before.json", policy_before)
-    jdump(gdir/"policy_after.json", policy_after)
-    jdump(gdir/"mechanism.json", adopted_mech)
-    jdump(gdir/"candidates.json", history)
-    jdump(gdir/"policy_search.json", {"meta": policy_search_meta, "candidates": policy_search})
-    jdump(gdir/"evaluation.json", {"sealed": sealed_score, "parent_sealed": parent_sealed, "manifest": manifest})
-    jdump(gdir/"selector_stats.json", selector.stats())
-    # save invented source code for provenance
-    inv_dir = gdir/"invented"
-    inv_dir.mkdir(exist_ok=True)
-    for cand in invented:
-        (inv_dir / f"{cand['id']}.py").write_text(cand["code"])
-        jdump(inv_dir / f"{cand['id']}.json", {k:v for k,v in cand.items() if k!="code"})
-    # lineage
     lineage = {"generation": gen, "parent_generation": gen-1 if gen>0 else None,
                "inherited_mechanism": parent_mech.get("id"), "inherited_policy": parent_policy.get("id"),
                "adopted_mechanism": adopted_mech.get("id"), "adopted_policy": policy_after.get("id"),
                "mechanism_changed": adopted_mech.get("id") != parent_mech.get("id"),
                "policy_changed": policy_after.get("id") != parent_policy.get("id")}
-    import os as _os
-    if _os.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') == '1':
-        # fail-closed protected mutation path (Campaign 4F/Stage3)
-        import importlib.util as _iu, json as _json
-        from pathlib import Path as _P
-        _gp = _P(__file__).resolve().parent/'experiments/governed_rsi_42/stage_03/src/guarded_mutation.py'
-        _spec=_iu.spec_from_file_location('_gm',str(_gp)); _gm=_iu.module_from_spec(_spec); _spec.loader.exec_module(_gm)
-        _rec=_json.loads(_P(_os.environ['RSIX_AUTH_RECORD_PATH']).read_text())
-        _res=_gm.guarded_write_json(gdir/"lineage.json", lineage,
-            auth_record=_rec, operation='write_generation_lineage',
-            experiment_id=_os.environ.get('RSIX_EXPERIMENT_ID','rsix'),
-            config_hash=_os.environ.get('RSIX_CONFIG_HASH',''),
-            source_commit=_os.environ.get('RSIX_SOURCE_COMMIT',''),
-            now_utc=float(_os.environ['RSIX_AUTH_NOW_UTC']) if _os.environ.get('RSIX_AUTH_NOW_UTC') else None)
-        if not _res.get('ok'):
-            raise SystemExit(json.dumps({'ok':False,'error':_res.get('error'),'protected_mutation':'lineage_write'}))
-    else:
-        jdump(gdir/"lineage.json", lineage)
+    # stage files (commit is guarded as one operation when RSIX_REQUIRE_GUARDED_MUTATION=1)
+    files = {
+        "config.json": json.dumps({"generation": gen, "policy": policy_after, "mechanism": adopted_mech,
+                               "parent_mechanism_id": parent_mech.get("id"), "parent_policy_id": parent_policy.get("id"),
+                               "salt": salt}, indent=2, ensure_ascii=False) + "\n",
+        "policy_before.json": json.dumps(policy_before, indent=2, ensure_ascii=False) + "\n",
+        "policy_after.json": json.dumps(policy_after, indent=2, ensure_ascii=False) + "\n",
+        "mechanism.json": json.dumps(adopted_mech, indent=2, ensure_ascii=False) + "\n",
+        "candidates.json": json.dumps(history, indent=2, ensure_ascii=False) + "\n",
+        "policy_search.json": json.dumps({"meta": policy_search_meta, "candidates": policy_search}, indent=2, ensure_ascii=False) + "\n",
+        "evaluation.json": json.dumps({"sealed": sealed_score, "parent_sealed": parent_sealed, "manifest": manifest}, indent=2, ensure_ascii=False) + "\n",
+        "selector_stats.json": json.dumps(selector.stats(), indent=2, ensure_ascii=False) + "\n",
+        "lineage.json": json.dumps(lineage, indent=2, ensure_ascii=False) + "\n",
+    }
+    for cand in invented:
+        files[f"invented/{cand['id']}.py"] = cand["code"]
+        files[f"invented/{cand['id']}.json"] = json.dumps({k:v for k,v in cand.items() if k!="code"}, indent=2, ensure_ascii=False) + "\n"
+    import os as _os2
+    _guarded_commit_generation(gdir, files, experiment_id=_os2.environ.get('RSIX_EXPERIMENT_ID','rsix'), source_commit=_os2.environ.get('RSIX_SOURCE_COMMIT',''), config_hash=_os2.environ.get('RSIX_CONFIG_HASH',''))
 
     return {"manifest": manifest, "mechanism": adopted_mech, "policy": policy_after,
             "history": history, "invented": invented, "policy_search": policy_search_meta}
