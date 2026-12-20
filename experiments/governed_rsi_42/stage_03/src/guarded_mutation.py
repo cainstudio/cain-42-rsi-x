@@ -90,5 +90,18 @@ def guarded_write_json(path, obj, *, auth_record=None, operation, experiment_id,
     before = Path(path).read_bytes() if Path(path).exists() else b''
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     data=json.dumps(obj,indent=2,ensure_ascii=False)+"\n"
+    # register manifest in grant mode
+    grant_id=os.environ.get('RSIX_GRANT_ID')
+    if grant_id:
+        try:
+            gl=_load_grant_ledger()
+            gl.register_manifest(grant_id, operation=operation, target_state=target_state, generation=generation, artifacts=[{'path':target_state,'sha256':_sha(data.encode())}])
+        except Exception as e:
+            return {'ok':False,'mutated':False,'error':f'manifest_registration_failed:{e}'}
     tmp=Path(str(path)+'.tmp'); tmp.write_text(data); os.replace(str(tmp), str(path))
+    if grant_id:
+        try:
+            gl.mark_artifact_committed(grant_id, operation=operation, artifact_path=target_state, generation=generation, sha256=_sha(data.encode()))
+        except Exception:
+            pass
     return {'ok':True,'mutated':True,'before_hash':_sha(before),'after_hash':_sha(data.encode())}
