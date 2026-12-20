@@ -1,0 +1,33 @@
+{
+  "schema": "rsix.campaign4f7c.canonical_baseline.v1",
+  "date": "2026-12-20",
+  "commits": {
+    "7eed17b": {
+      "sha": "7eed17b2c030070ff283497111648bd0b6732afc",
+      "desc": "8 runners wired with fail_closed_guard + 8/8 runtime block tests",
+      "has_runner_guards": true
+    },
+    "c1ee713": {
+      "sha": "c1ee713d5c2778528f9502f102f900d4e193ba6a",
+      "desc": "4F.7A static inventory (remote line)",
+      "has_runner_guards": false
+    },
+    "08b0659": {
+      "sha": "08b0659bd3dfff71f1de24c961919b8ebc665164",
+      "desc": "4F.7B static audit (remote line, contains c1ee713)",
+      "has_runner_guards": false
+    },
+    "b8e9569": {
+      "sha": "b8e95698f9209222372c3a25e08564aa9a48f9ce",
+      "desc": "my 4F.7B audit (based on c1ee713)",
+      "has_runner_guards": false
+    },
+    "a1d50bd": {
+      "sha": null,
+      "desc": "NOT FOUND"
+    }
+  },
+  "finding": "7eed17b line contains fail-closed runner guards; c1ee713/08b0659/b8e9569 line does not. Branch divergence explains conflicting reports.",
+  "canonical_security_baseline": "7eed17b2c030070ff283497111648bd0b6732afc",
+  "phase2_4_status": "NOT_IMPLEMENTED (operation-level guard inside callable functions not wired; only CLI/main guards; no subprocess/atomic-consumption/state-mutation runtime gating). PARTIAL/BLOCKED."
+}
