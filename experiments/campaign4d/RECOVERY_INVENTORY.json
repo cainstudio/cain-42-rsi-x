@@ -1,0 +1,406 @@
+{
+  "schema": "rsix.campaign4d.recovery_inventory.v1",
+  "generated_at": "2026-12-20",
+  "public_baseline": {
+    "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+    "branch": "campaign4b-dev-evidence-2026-12-20",
+    "commit": "9ae1ccd0048c58e809d1d6edb5be5c08b837cb8d",
+    "parent": "ff76188"
+  },
+  "items": [
+    {
+      "path": "experiments/campaign3/preregistration_campaign3.json",
+      "sha256": "e7b34aeb20aa1032f556cd1ce15937743eda5490092482283cc98967472f7adc",
+      "exists": true,
+      "experiment": "campaign3",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "C3 reproduced; rerun matched saved results"
+    },
+    {
+      "path": "experiments/campaign3/second_order_campaign3.json",
+      "sha256": "6d087f960dbbe13daf0643f9f0d51041e4b0ba53dc003c331a37d065ab34cf4c",
+      "exists": true,
+      "experiment": "campaign3",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "C3 reproduced; rerun matched saved results"
+    },
+    {
+      "path": "experiments/campaign3/random_policy_null.json",
+      "sha256": "45f481c7097671ef69682aee17b4f4c20c40ddecef6b29a6b2be80628d575221",
+      "exists": true,
+      "experiment": "campaign3",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "C3 reproduced; rerun matched saved results"
+    },
+    {
+      "path": "experiments/campaign3/variance_comparison.json",
+      "sha256": "58dc47b3d567e08a079aadaad45a70bd1e21b5afdc57986af17fda730b595d67",
+      "exists": true,
+      "experiment": "campaign3",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "C3 reproduced; rerun matched saved results"
+    },
+    {
+      "path": "experiments/campaign3/verification.json",
+      "sha256": "a96cf08df1d73bb35909ed3b09acea148ac29c5e9a8d6978c364f40a4b72a24c",
+      "exists": true,
+      "experiment": "campaign3",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "C3 reproduced; rerun matched saved results"
+    },
+    {
+      "path": "experiments/campaign3/manifest_sha256.json",
+      "sha256": "5234c22ca6d1470e17ef95d801a2e122fbf9eda1c7c058a3f7f48cf06c5b700f",
+      "exists": true,
+      "experiment": "campaign3",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "C3 reproduced; rerun matched saved results"
+    },
+    {
+      "path": "reports/CAMPAIGN3_REPORT.md",
+      "sha256": "8ae5959dec7fe587cb7f89ef1c4e4ef10ce812983a88969a80fcb686f6ad3003",
+      "exists": true,
+      "experiment": "campaign3",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "C3 reproduced; rerun matched saved results"
+    },
+    {
+      "path": "run_campaign3.py",
+      "sha256": "28d4d84027f781fbf90bfb86117811f4390ee60d13738da3bbd7d97608c48364",
+      "exists": true,
+      "experiment": "campaign3",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "C3 reproduced; rerun matched saved results"
+    },
+    {
+      "path": "scripts/verify_campaign3.py",
+      "sha256": "8500ab5c5e4a636aa511bd6b34651a8b69f5daa85bc382500d445e9fa743c458",
+      "exists": true,
+      "experiment": "campaign3",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "C3 reproduced; rerun matched saved results"
+    },
+    {
+      "path": "experiments/campaign4/CAMPAIGN4_PREREGISTRATION_DRAFT.json",
+      "sha256": "5522006c3a35070ea4a87ea0ce0378db243f044d24a87f09bc6727f078d18093",
+      "exists": true,
+      "experiment": "campaign4_dev",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Local dev pilot: no credible advantage vs random"
+    },
+    {
+      "path": "experiments/campaign4/CAMPAIGN3_AUDIT.md",
+      "sha256": "2df1ead692012b2a523eee2ad9724c2451a5e4f4fed3fc6fea6ce256bb0f59bc",
+      "exists": true,
+      "experiment": "campaign4_dev",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Local dev pilot: no credible advantage vs random"
+    },
+    {
+      "path": "experiments/campaign4_dev/dev_pilot_results.json",
+      "sha256": "0496ebc6d4b022ae01cba9e8644b1e806171b442c05069544ff814bedbf31ee8",
+      "exists": true,
+      "experiment": "campaign4_dev",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Local dev pilot: no credible advantage vs random"
+    },
+    {
+      "path": "reports/CAMPAIGN4_DEV_PILOT_REPORT.md",
+      "sha256": "95c7d48693921b9b54066ded43367a53157d65c49250b56563492d0bc91c171a",
+      "exists": true,
+      "experiment": "campaign4_dev",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Local dev pilot: no credible advantage vs random"
+    },
+    {
+      "path": "run_campaign4_dev_pilot.py",
+      "sha256": "d34ad76a123e413a924d7f06dd00456100a1755153b02d86497d807e374f6150",
+      "exists": true,
+      "experiment": "campaign4_dev",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Local dev pilot: no credible advantage vs random"
+    },
+    {
+      "path": "improver/policy_search/search.py",
+      "sha256": "09bab8c5506c2706123fd6100d99b87116f2eba6aa2511199a94c1dc272a11e8",
+      "exists": true,
+      "experiment": "campaign4_dev",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Local dev pilot: no credible advantage vs random"
+    },
+    {
+      "path": "improver/policy_search/space.py",
+      "sha256": "b6245da900694c64b85b1303d361f73757e0d8aa1cb4839063ce9d38c8a890a0",
+      "exists": true,
+      "experiment": "campaign4_dev",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Local dev pilot: no credible advantage vs random"
+    },
+    {
+      "path": "experiments/campaign4b/dev_trials.json",
+      "sha256": "75e5001fa6800ed6c6e66996e756533ccde8700560091216276966770e14a397",
+      "exists": true,
+      "experiment": "campaign4b_frozen_dev",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Frozen dev N=20; hash verified 339304da..."
+    },
+    {
+      "path": "experiments/campaign4b/dev_summary.json",
+      "sha256": "0990cedaab223bc5bbabfecede1469c772337413bb26dfd5b4301808e924b868",
+      "exists": true,
+      "experiment": "campaign4b_frozen_dev",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Frozen dev N=20; hash verified 339304da..."
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_PREREGISTRATION_FROZEN_DEV.json",
+      "sha256": "339304da58ed364d444d1adf6db1cd925fb5bc6762e06bea7614b89032bad095",
+      "exists": true,
+      "experiment": "campaign4b_frozen_dev",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Frozen dev N=20; hash verified 339304da..."
+    },
+    {
+      "path": "experiments/campaign4b/dev_diagnostic_summary.json",
+      "sha256": "0e4ac1d98f369a7b158d9e80980c20dfd9414e1aa4e73702db775a7776a9b7f9",
+      "exists": true,
+      "experiment": "campaign4b_frozen_dev",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Frozen dev N=20; hash verified 339304da..."
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_DIAGNOSTIC.json",
+      "sha256": "963c7ebca69a269376a087a73045b94147ba5244818d07c19b7b136b419cd7da",
+      "exists": true,
+      "experiment": "campaign4b_frozen_dev",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Frozen dev N=20; hash verified 339304da..."
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_RESULTS.json",
+      "sha256": "fd7b68d96b504c39f899a90541ac4bbd9b7cbe0dca5364db82a6a564eb9ddc17",
+      "exists": true,
+      "experiment": "campaign4b_mydev",
+      "verification_status": "LOCAL_AND_VERIFIED_DEV_ONLY",
+      "publication_status": "LOCAL_ONLY",
+      "safe_to_reuse": true,
+      "note": "My N=6 dev run; underpowered; not same as frozen N=20 package"
+    },
+    {
+      "path": "experiments/campaign4b/run_campaign4b_dev.py",
+      "sha256": "8a80cbc1c39856c548720971a3dd7642df3786319f00222e3172061269f4b712",
+      "exists": true,
+      "experiment": "campaign4b_mydev",
+      "verification_status": "LOCAL_AND_VERIFIED_DEV_ONLY",
+      "publication_status": "LOCAL_ONLY",
+      "safe_to_reuse": true,
+      "note": "My N=6 dev run; underpowered; not same as frozen N=20 package"
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_REPORT.md",
+      "sha256": "e9f4fffb9654b0020831652d97ea6da63efcddff6aa0008e8a5672a7cb01cec0",
+      "exists": true,
+      "experiment": "campaign4b_mydev",
+      "verification_status": "LOCAL_AND_VERIFIED_DEV_ONLY",
+      "publication_status": "LOCAL_ONLY",
+      "safe_to_reuse": true,
+      "note": "My N=6 dev run; underpowered; not same as frozen N=20 package"
+    },
+    {
+      "path": "experiments/campaign4b_confirmatory/CONFIRMATORY_POWER_REPORT.json",
+      "sha256": "31330096afc15c298dbb2a6caf6eb408268e2e2b178839465d975b28c1f4ba45",
+      "exists": true,
+      "experiment": "campaign4b_confirmatory_readiness",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Readiness only; synthetic gate validation diagnostic"
+    },
+    {
+      "path": "experiments/campaign4b_confirmatory/PROMOTION_GATE_VALIDATION_RESULTS.json",
+      "sha256": "4a2944bc08b7659a83eeca65f0cb638595bd33b915a6590abec4f302dd65b6f7",
+      "exists": true,
+      "experiment": "campaign4b_confirmatory_readiness",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Readiness only; synthetic gate validation diagnostic"
+    },
+    {
+      "path": "experiments/campaign4b_confirmatory/run_promotion_gate_validation.py",
+      "sha256": "72c2ff57dc3410e476b81bdc9e0bb1a98be373b23b6d07b5ae728f8acbdf2798",
+      "exists": true,
+      "experiment": "campaign4b_confirmatory_readiness",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Readiness only; synthetic gate validation diagnostic"
+    },
+    {
+      "path": "experiments/campaign4c/CAMPAIGN4C_RESULTS.json",
+      "sha256": "d1c11a8f48c87bced279557725ed7e0f5e698d513119f0f82ab83b3683009218",
+      "exists": true,
+      "experiment": "campaign4c_dev",
+      "verification_status": "LOCAL_AND_VERIFIED_DEV_ONLY",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "N=5 dev only; no advantage vs random"
+    },
+    {
+      "path": "experiments/campaign4c/CAMPAIGN4C_CANDIDATE_LIFECYCLE.json",
+      "sha256": "5dc8bcb8fc27b278d22c852a6012c5e1f0995f42a32b0da9a239f34e3f0e1ffe",
+      "exists": true,
+      "experiment": "campaign4c_dev",
+      "verification_status": "LOCAL_AND_VERIFIED_DEV_ONLY",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "N=5 dev only; no advantage vs random"
+    },
+    {
+      "path": "experiments/campaign4c/CAMPAIGN4C_INVENTION_HISTORY.json",
+      "sha256": "ca800a7bf2d5082478a727a19a0f15e3172da5b0436ebd0c37201efdd4033ff8",
+      "exists": true,
+      "experiment": "campaign4c_dev",
+      "verification_status": "LOCAL_AND_VERIFIED_DEV_ONLY",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "N=5 dev only; no advantage vs random"
+    },
+    {
+      "path": "experiments/campaign4c/verify_campaign4c.py",
+      "sha256": "c4869973e8ae8cfbe540a2a42c5f6dbdd345fe7a87bbc8a3d5e2695791c72396",
+      "exists": true,
+      "experiment": "campaign4c_dev",
+      "verification_status": "LOCAL_AND_VERIFIED_DEV_ONLY",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "N=5 dev only; no advantage vs random"
+    },
+    {
+      "path": "experiments/campaign4c/CAMPAIGN4C_REPORT.md",
+      "sha256": "66a29cc0bc41c2b0163bdc7f772e36a87106757bf794310e8c0d83c834d19b32",
+      "exists": true,
+      "experiment": "campaign4c_dev",
+      "verification_status": "LOCAL_AND_VERIFIED_DEV_ONLY",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "N=5 dev only; no advantage vs random"
+    },
+    {
+      "path": "experiments/campaign2/second_order_campaign2.json",
+      "sha256": "3219cab9999d9cbb3c75e8d2268a9ce6e3d33decbe5e5c8db1436fb61d8e2cd2",
+      "exists": true,
+      "experiment": "campaign2",
+      "verification_status": "HISTORICAL_PRESERVED",
+      "publication_status": "PUBLIC_BASELINE_OR_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Historical evidence preserved"
+    },
+    {
+      "path": "experiments/campaign2/compounding_g0_g10.json",
+      "sha256": "c14b6064e2e669278582d2adba5326756c0a44631e874e0d45e662b9eb7497b2",
+      "exists": true,
+      "experiment": "campaign2",
+      "verification_status": "HISTORICAL_PRESERVED",
+      "publication_status": "PUBLIC_BASELINE_OR_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Historical evidence preserved"
+    },
+    {
+      "path": "experiments/campaign2/cross_domain_transfer.json",
+      "sha256": "e5596f699979571ab49f6a09eed191824a2f538dcca6d459bde8355551664453",
+      "exists": true,
+      "experiment": "campaign2",
+      "verification_status": "HISTORICAL_PRESERVED",
+      "publication_status": "PUBLIC_BASELINE_OR_BRANCH",
+      "safe_to_reuse": true,
+      "note": "Historical evidence preserved"
+    },
+    {
+      "path": "improver/evaluation_engine/evaluator.py",
+      "sha256": "0f5b8fd55168dc71ab0d18f274c683bf3680eddfdc76ca9eace11dbfdb002dd6",
+      "exists": true,
+      "experiment": "core_fix",
+      "verification_status": "LOCAL_AND_VERIFIED",
+      "publication_status": "PUBLISHED_ON_RESEARCH_BRANCH",
+      "safe_to_reuse": true,
+      "note": "use_all_seeds default False preserves legacy"
+    }
+  ],
+  "summary": {
+    "PUBLICLY_VERIFIED": [
+      "campaign4b-dev-evidence branch commit 9ae1ccd (remote verified)",
+      "v2 bundle verifier 65/65 on that branch"
+    ],
+    "LOCAL_AND_VERIFIED": [
+      "C3 repro+verifier",
+      "C4 local dev pilot",
+      "C4B frozen dev audit (hash+recompute)",
+      "C4B readiness power/gate synthetic diagnostic",
+      "C4C dev run+verifier"
+    ],
+    "LOCAL_AND_UNVERIFIED": [],
+    "INCOMPLETE": [
+      "Campaign 4C instrumentation full lifecycle",
+      "Campaign 4D full controller UI",
+      "real gate ground-truth validation"
+    ],
+    "FAILED": [
+      "C4 guided > random (local dev)",
+      "C4C failure-conditioned > random (N=5 dev)"
+    ],
+    "BLOCKED": [
+      "Confirmatory 73-80 paired trials (authorization/compute)",
+      "LSD engine source integration",
+      "HEARTFORGE/CRYPTON runtime contracts",
+      "independent external replication"
+    ],
+    "NOT_TESTED": [
+      "Transfer-gated confirmatory",
+      "power-sized confirmatory",
+      "real false-promotion rate on labeled real candidates"
+    ]
+  }
+}

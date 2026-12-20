@@ -1,0 +1,16 @@
+{
+  "schema": "rsix.campaign4d.status.v1",
+  "date": "2026-12-20",
+  "status": "PARTIAL_LOCAL_DEV_CONTROL_PLANE",
+  "published": "PARTIAL (research branches pushed; not main; no PR merge)",
+  "confirmatory": "BLOCKED",
+  "claims": {
+    "agi": "NOT ESTABLISHED",
+    "rsi": "EXPERIMENTAL",
+    "bounded_rsi": "NOT ESTABLISHED",
+    "full_rsi": "NOT ESTABLISHED",
+    "second_order_rsi": "NOT ESTABLISHED",
+    "recursive_improvement": "NOT ESTABLISHED",
+    "independent_external_replication": 0
+  }
+}

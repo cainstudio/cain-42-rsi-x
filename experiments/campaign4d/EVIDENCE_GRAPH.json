@@ -1,0 +1,115 @@
+{
+  "schema": "rsix.campaign4d.evidence_graph.v1",
+  "generated_at": "2026-12-20",
+  "nodes": [
+    {
+      "id": "claim.v2.g0_g5",
+      "type": "claim",
+      "status": "SUPPORTED_SYNTHETIC_SCOPE",
+      "text": "G0->G5 +0.106428 CI [+0.029574,+0.183282]",
+      "evidence": [
+        "reports/summary.json",
+        "experiments/campaign2/compounding_g0_g10.json"
+      ],
+      "note": "v2 bundle also published on remote campaign4b-dev-evidence-2026-12-20; local canonical refs listed"
+    },
+    {
+      "id": "claim.v2.second_order",
+      "type": "claim",
+      "status": "INCONCLUSIVE_NOT_SUPPORTED",
+      "text": "second-order +0.035042 CI [-0.003952,+0.073828]",
+      "evidence": [
+        "experiments/campaign2/second_order_campaign2.json",
+        "reports/CAMPAIGN2_REPORT.md"
+      ],
+      "note": "v2 bundle published on remote; local campaign2 refs listed"
+    },
+    {
+      "id": "claim.c3.second_order",
+      "type": "claim",
+      "status": "INCONCLUSIVE_NOT_SUPPORTED",
+      "text": "C3 G9 vs G0 +0.021264 CI [-0.009066,+0.050186]; within random-policy range",
+      "evidence": [
+        "experiments/campaign3/second_order_campaign3.json",
+        "experiments/campaign3/random_policy_null.json",
+        "experiments/campaign3/verification.json"
+      ]
+    },
+    {
+      "id": "claim.c4.local_dev",
+      "type": "claim",
+      "status": "NO_CREDIBLE_ADVANTAGE_REDESIGN",
+      "text": "Local C4 dev guided worse than random holdout delta -0.01406",
+      "evidence": [
+        "experiments/campaign4_dev/dev_pilot_results.json"
+      ]
+    },
+    {
+      "id": "claim.c4b.frozen_dev",
+      "type": "claim",
+      "status": "DEV_NOT_CONFIRMED_NO_PROMOTION",
+      "text": "Frozen N=20 rel-base +0.01527 CI [-0.01501,+0.04770]; 10 promoted/10 rejected",
+      "evidence": [
+        "experiments/campaign4b/dev_trials.json",
+        "experiments/campaign4b/dev_summary.json",
+        "experiments/campaign4b/CAMPAIGN4B_PREREGISTRATION_FROZEN_DEV.json"
+      ]
+    },
+    {
+      "id": "claim.c4c.dev",
+      "type": "claim",
+      "status": "INSUFFICIENT_EVIDENCE_REDESIGN",
+      "text": "C4C N=5 failure-conditioned did not beat random on holdout",
+      "evidence": [
+        "experiments/campaign4c/CAMPAIGN4C_RESULTS.json",
+        "experiments/campaign4c/CAMPAIGN4C_CANDIDATE_LIFECYCLE.json"
+      ]
+    },
+    {
+      "id": "claim.confirmatory",
+      "type": "claim",
+      "status": "BLOCKED_NOT_READY",
+      "text": "Confirmatory not ready: underpowered, gate unvalidated, transfer untested, authorization needed",
+      "evidence": [
+        "experiments/campaign4b_confirmatory/CONFIRMATORY_POWER_REPORT.json",
+        "experiments/campaign4b_confirmatory/PROMOTION_GATE_VALIDATION_RESULTS.json"
+      ]
+    },
+    {
+      "id": "claim.agi",
+      "type": "status",
+      "status": "NOT_ESTABLISHED",
+      "text": "AGI not established",
+      "evidence": []
+    },
+    {
+      "id": "claim.rsi",
+      "type": "status",
+      "status": "EXPERIMENTAL",
+      "text": "RSI experimental; bounded/full/second-order/recursive not established",
+      "evidence": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "experiments/campaign3/verification.json",
+      "to": "claim.c3.second_order",
+      "rel": "supports_status"
+    },
+    {
+      "from": "experiments/campaign4b/dev_trials.json",
+      "to": "claim.c4b.frozen_dev",
+      "rel": "raw_evidence"
+    },
+    {
+      "from": "claim.c4b.frozen_dev",
+      "to": "claim.confirmatory",
+      "rel": "blocks"
+    },
+    {
+      "from": "claim.c3.second_order",
+      "to": "claim.rsi",
+      "rel": "informs"
+    }
+  ]
+}
