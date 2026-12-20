@@ -45,3 +45,30 @@ def record_generation_decision(*, ledger, auth_id: str, experiment_id: str, oper
         state['rejections'].append(rec)
     after_hash = save_state_atomic(sp, state)
     return {'ok':True,'mutated':True,'before_hash':before_hash,'after_hash':after_hash,'state_path':str(sp)}
+
+def _cli():
+    import argparse, os, sys
+    # add auth_ledger path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'campaign4f10'))
+    from auth_ledger import AuthLedger
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--ledger-db', required=True)
+    ap.add_argument('--auth-id', required=True)
+    ap.add_argument('--experiment-id', required=True)
+    ap.add_argument('--operation', default='promote')
+    ap.add_argument('--config-hash', required=True)
+    ap.add_argument('--source-commit', required=True)
+    ap.add_argument('--state-path', required=True)
+    ap.add_argument('--generation', type=int, required=True)
+    ap.add_argument('--candidate-id', required=True)
+    ap.add_argument('--decision', choices=['promote','reject'], required=True)
+    ap.add_argument('--evidence-json', default='{}')
+    ap.add_argument('--now-utc', type=float, required=True)
+    args=ap.parse_args()
+    ledger=AuthLedger(args.ledger_db)
+    r=record_generation_decision(ledger=ledger, auth_id=args.auth_id, experiment_id=args.experiment_id, operation=args.operation, config_hash=args.config_hash, source_commit=args.source_commit, state_path=args.state_path, generation=args.generation, candidate_id=args.candidate_id, decision=args.decision, evidence=json.loads(args.evidence_json), now_utc=args.now_utc)
+    print(json.dumps(r))
+    raise SystemExit(0 if r.get('ok') else 2)
+
+if __name__=='__main__':
+    _cli()
