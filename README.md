@@ -85,3 +85,16 @@ python3 verification/tamper_tests/tamper_test.py --root .
 - Local verifier/tamper PASS is not proof of full RSI.
 - A solver improvement is not proof of second-order RSI.
 - A generation number is not proof of compounding.
+
+---
+
+## CAIN-42 unified research index (cross-project)
+
+This repository is part of the CAIN-42 research portfolio (AGI: NOT ESTABLISHED / RSI: EXPERIMENTAL):
+
+- Unified index (HEARTFORGE): https://github.com/cainstudio/cain-42-heartforge/blob/main/CAIN42_RESEARCH_INDEX.md
+- HEARTFORGE / CRYPTON research: https://github.com/cainstudio/cain-42-heartforge
+- CRYPTON entry point (integration branch/PR): https://github.com/cainstudio/cain-42-heartforge/blob/research/integration-viii-evolution/CRYPTON/README.md
+- LSD (related): https://github.com/cainstudio/cain42-lsd-large-scale-discovery
+
+Status vocabulary: PASS / PARTIAL / FAILED / NULL / NOT TESTED / NOT ESTABLISHED. No claim inflation.
