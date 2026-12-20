@@ -1,0 +1,35 @@
+{
+  "schema": "rsix.closed_loop.blockers.v1",
+  "blockers": [
+    {
+      "id": "B1",
+      "blocker": "No explicit bounded authorization for autonomous scientific execution",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "B2",
+      "blocker": "Universal execution-boundary enforcement not established",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "B3",
+      "blocker": "Atomic durable auth consumption / external key custody missing",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "B4",
+      "blocker": "Fresh-task sealed holdout protection not operational",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "B5",
+      "blocker": "No independently verified second-order/generational RSI evidence",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "B6",
+      "blocker": "Independent external replication = 0",
+      "status": "BLOCKED"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "status": "DRAFT",
+  "max_compute": "TBD",
+  "max_wall_time": "TBD",
+  "max_generations": "TBD",
+  "max_candidates_per_generation": "TBD",
+  "emergency_stop": true
+}

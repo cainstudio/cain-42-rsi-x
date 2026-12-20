@@ -1,0 +1,6 @@
+{
+  "status": "ARCHITECTURE_ONLY",
+  "reason": "No authorized autonomous scientific execution performed; prerequisites blocked.",
+  "autonomous_generations_completed": 0,
+  "human_intervention_between_generations": null
+}

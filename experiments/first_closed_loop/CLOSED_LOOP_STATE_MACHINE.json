@@ -1,0 +1,27 @@
+{
+  "schema": "rsix.closed_loop.state_machine.v1",
+  "status": "SPEC_ONLY",
+  "states": [
+    "INIT",
+    "BASELINE_EVAL",
+    "IDENTIFY_LIMITATION",
+    "HYPOTHESIZE",
+    "DESIGN_EXPERIMENT",
+    "AUTH_CHECK",
+    "IMPLEMENT_CANDIDATE",
+    "RUN_EVAL",
+    "ANALYZE",
+    "SELECT_OR_REJECT",
+    "INHERIT",
+    "ROLLBACK",
+    "REPEAT",
+    "HALT_BLOCKED",
+    "HALT_COMPLETE"
+  ],
+  "rules": {
+    "no_auth_no_execution": true,
+    "no_holdout_access_before_authorized_eval": true,
+    "human_scientific_selection_forbidden_during_authorized_run": true,
+    "rollback_on_regression": true
+  }
+}
