@@ -1,0 +1,1 @@
+{"schema":"rsix.campaign4f10.unresolved.v1","status":"PARTIAL","items":["remaining 4F.7A inventory paths not reviewed","state-mutation ops (promote/inherit/memory/evidence writes) not operation-guarded","dynamic/import-callable bypass paths","CI/workflow triggers","subprocess/worker isolation","atomic durable consume/replay"]}

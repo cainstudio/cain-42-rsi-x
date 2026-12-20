@@ -3,6 +3,29 @@
 Constructs labeled cases where ground truth is known by construction.
 This validates gate behavior on synthetic cases, NOT real-world false-promotion rate.
 """
+
+# CAMPAIGN 4F.10: fail-closed boundary (no unprotected execution)
+import argparse as _ap, importlib.util as _iu
+from pathlib import Path as _Path
+_pre=_ap.ArgumentParser(add_help=False)
+_pre.add_argument('--execution-mode', default='development')
+_pre.add_argument('--experiment-id', default='promotion_gate_validation')
+_pre.add_argument('--auth-record', default='')
+_pre.add_argument('--prereg', default='')
+_pre.add_argument('--config-hash-file', default='')
+_pre.add_argument('--requested-budget', type=float, default=0.0)
+_known,_rest=_pre.parse_known_args()
+_root=_Path(__file__).resolve()
+_found=False
+for _up in [_root.parent,_root.parent.parent,_root.parent.parent.parent,_root.parent.parent.parent.parent]:
+    _cand=_up/'experiments/campaign4f3/execution_boundary.py'
+    if _cand.exists():
+        _spec=_iu.spec_from_file_location('_eb',str(_cand)); _eb=_iu.module_from_spec(_spec); _spec.loader.exec_module(_eb)
+        _eb.guard(mode=_known.execution_mode, experiment_id=_known.experiment_id, prereg_path=_known.prereg, config_path=_known.config_hash_file, requested_budget=_known.requested_budget, auth_record_path=_known.auth_record, runner_id='run_promotion_gate_validation.py')
+        _found=True; break
+if not _found:
+    raise SystemExit('{"ok":false,"error":"execution_boundary_not_found_fail_closed"}')
+
 import json, random, math, statistics
 from pathlib import Path
 

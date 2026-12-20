@@ -1,0 +1,19 @@
+{
+  "schema":"rsix.campaign4f10.named_paths.v1",
+  "note":"Bounded increment; based on 4F.7A static inventory. Not exhaustive.",
+  "paths":[
+    {"path":"run_rsix.py","disposition":"INTEGRATED_FAIL_CLOSED","runtime_test":"prior_proof"},
+    {"path":"run_campaign2.py","disposition":"INTEGRATED_FAIL_CLOSED","runtime_test":"static+prior_line"},
+    {"path":"run_campaign3.py","disposition":"INTEGRATED_FAIL_CLOSED","runtime_test":"static+prior_line"},
+    {"path":"run_campaign4_dev_pilot.py","disposition":"INTEGRATED_FAIL_CLOSED","runtime_test":"prior_proof"},
+    {"path":"experiments/campaign4b/run_campaign4b_dev.py","disposition":"INTEGRATED_FAIL_CLOSED","runtime_test":"static+prior_line"},
+    {"path":"experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py","disposition":"INTEGRATED_FAIL_CLOSED","runtime_test":"static+prior_line"},
+    {"path":"experiments/campaign4c/run_campaign4c_dev.py","disposition":"INTEGRATED_FAIL_CLOSED","runtime_test":"static+prior_line"},
+    {"path":"experiments/campaign4b_confirmatory/run_promotion_gate_validation.py","disposition":"DISABLED_FAIL_CLOSED_GUARD","runtime_test":"PASS_missing_auth"},
+    {"path":"scripts/generate_status.py","disposition":"DISABLED_FAIL_CLOSED_GUARD","runtime_test":"PASS_missing_auth"},
+    {"path":"scripts/verify_campaign3.py","disposition":"UNRESOLVED_NOT_TESTED","runtime_test":"none"},
+    {"path":"verification/offline_verifier.py","disposition":"UNRESOLVED_NOT_TESTED","runtime_test":"none"},
+    {"path":"verification/tamper_tests/tamper_test.py","disposition":"UNRESOLVED_NOT_TESTED","runtime_test":"none"}
+  ],
+  "summary":{"integrated_or_disabled_with_proof":10,"unresolved_named":3,"other_inventory_paths_unreviewed":"~10+","unknown": "possible"}
+}

@@ -1,0 +1,7 @@
+{
+  "schema":"rsix.campaign4f10.runtime.v1",
+  "tests":[
+    {"path":"experiments/campaign4b_confirmatory/run_promotion_gate_validation.py","test":"missing_auth_direct_invocation","command":"python3 experiments/campaign4b_confirmatory/run_promotion_gate_validation.py","expected":"blocked_before_execution","actual":"blocked","output_tail":"{\"ok\": false, \"error\": \"AUTHORIZATION_REQUIRED_FAIL_CLOSED\", \"mode\": \"development\"}","result":"PASS"},
+    {"path":"scripts/generate_status.py","test":"missing_auth_direct_invocation","command":"python3 scripts/generate_status.py","expected":"blocked_before_execution","actual":"blocked","output_tail":"{\"ok\": false, \"error\": \"AUTHORIZATION_REQUIRED_FAIL_CLOSED\", \"mode\": \"development\"}","result":"PASS"}
+  ]
+}
