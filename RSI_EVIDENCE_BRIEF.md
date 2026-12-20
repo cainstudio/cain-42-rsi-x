@@ -57,3 +57,7 @@ python3 experiments/higher_order_rerun_2026-12-20/independent_recompute.py
 - Reproducibility: `REPRODUCIBILITY.md`
 - Preregistration: `experiments/preregistrations/preregistration.json`
 - Higher-order rerun report: `experiments/higher_order_rerun_2026-12-20/REPORT.md`
+- Preregistered higher-order protocol (prereg before runs, 5-run raw + independent recompute): `experiments/higher_order_protocol_2026-12-20/REPORT.md`
+- External replication package (PENDING, 0 verified): `EXTERNAL_REPLICATION_PACKAGE.md`
+- Quick verify (measured, specific checks only): `QUICK_VERIFY.md` / `./quick_verify.sh`
+- Unified CAIN-42 index: https://github.com/cainstudio/cain-42-heartforge/blob/main/CAIN42_RESEARCH_INDEX.md
