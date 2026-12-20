@@ -1,0 +1,11 @@
+{
+  "schema":"cain42.stage10.mutation_inventory.v1","date":"2026-12-20","scope":"run_all() + run_generation() guarded mode",
+  "mutations":[
+    {"op":"write_preregistration","file":"run_rsix.py:run_all","target":"experiments/preregistrations/preregistration.json","guarded_mode":"PROTECTED (guarded_write_json, single auth)","unguarded_mode":"UNPROTECTED"},
+    {"op":"commit_generation(Gn)","file":"run_rsix.py:run_generation/_guarded_commit_generation","target":"generations/Gn/* (config,policy_before,policy_after,mechanism,candidates,policy_search,evaluation,selector_stats,lineage,invented/*)","guarded_mode":"PROTECTED (single auth per generation commit, staged then written)","unguarded_mode":"UNPROTECTED"},
+    {"op":"write_postrun_results_batch","file":"run_rsix.py:run_all","target":"experiments/equal_compute/*, results/ablations/*, experiments/second_order/*, results/statistics/*, transfer outputs, summary","guarded_mode":"PROTECTED by batch auth gate (_authorize_write_batch) — coarse single-consumption for batch","unguarded_mode":"UNPROTECTED"},
+    {"op":"G0 direct jdump (legacy)","file":"run_rsix.py:run_all","target":"generations/G0/*","guarded_mode":"FIXED in Stage 9 (routed through guarded commit)","unguarded_mode":"was unguarded"},
+    {"op":"runner entry","file":"run_rsix.py","target":"process start","guarded_mode":"PARTIALLY_GUARDED (entry guard / grant precheck)","unguarded_mode":"compatibility"}
+  ],
+  "notes":"Post-run batch is coarse-grained (one auth for many files). Per-file accounting not implemented. Indirect helper writes covered by jdump/write_csv global gate in guarded mode."
+}
