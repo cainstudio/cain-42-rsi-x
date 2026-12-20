@@ -1,0 +1,16 @@
+{
+  "schema":"rsix.campaign4f3.execution_path_inventory.v1","date":"2026-12-20",
+  "paths":[
+    {"path":"run_rsix.py","entry":"__main__","can_launch_compute":true,"can_mutate_state":false,"can_promote":false,"canonical_gate_invoked":false,"disposition":"UNPROTECTED"},
+    {"path":"run_campaign2.py","entry":"__main__","can_launch_compute":true,"can_mutate_state":false,"can_promote":false,"canonical_gate_invoked":false,"disposition":"UNPROTECTED"},
+    {"path":"run_campaign3.py","entry":"__main__","can_launch_compute":true,"can_mutate_state":false,"can_promote":false,"canonical_gate_invoked":false,"disposition":"UNPROTECTED"},
+    {"path":"run_campaign4_dev_pilot.py","entry":"__main__","can_launch_compute":true,"can_mutate_state":false,"can_promote":false,"canonical_gate_invoked":false,"disposition":"UNPROTECTED"},
+    {"path":"experiments/campaign4b/run_campaign4b_dev.py","entry":"__main__","can_launch_compute":true,"can_mutate_state":false,"can_promote":false,"canonical_gate_invoked":false,"disposition":"UNPROTECTED"},
+    {"path":"experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py","entry":"__main__","can_launch_compute":true,"can_mutate_state":false,"can_promote":false,"canonical_gate_invoked":false,"disposition":"UNPROTECTED"},
+    {"path":"experiments/campaign4c/run_campaign4c_dev.py","entry":"__main__","can_launch_compute":true,"can_mutate_state":false,"can_promote":false,"canonical_gate_invoked":false,"disposition":"UNPROTECTED"},
+    {"path":"experiments/campaign4b_confirmatory/run_promotion_gate_validation.py","entry":"__main__","can_launch_compute":true,"can_mutate_state":false,"can_promote":false,"canonical_gate_invoked":false,"disposition":"UNPROTECTED"},
+    {"path":"experiments/campaign4f1/run_experiment_gate.py","entry":"__main__","can_launch_compute":true,"can_mutate_state":false,"can_promote":false,"canonical_gate_invoked":true,"disposition":"PROTECTED_AND_TESTED_GATE_LEVEL"},
+    {"path":"experiments/campaign4f3/execution_boundary.py","entry":"enforce_cli()","can_launch_compute":true,"can_mutate_state":false,"can_promote":false,"canonical_gate_invoked":true,"disposition":"PROTECTED_AND_TESTED_GATE_LEVEL"}
+  ],
+  "summary":{"total_known":10,"protected_gate_level":2,"unprotected_compute_runners":8,"unknown":"possible additional paths not inventoried"}
+}

@@ -1,0 +1,17 @@
+{
+  "schema":"rsix.campaign4f3.status.v1","date":"2026-12-20","status":"PARTIAL_BLOCKED",
+  "gates":{
+    "A_inventory":"PARTIAL (known paths inventoried; full repo search not exhaustively proven)",
+    "B_canonical_authorization":"PARTIAL (4F1 HMAC gate selected as canonical candidate; unified boundary module added)",
+    "C_execution_coverage":"FAIL/PARTIAL (boundary not wired into all compute runners; direct scripts remain unprotected)",
+    "D_bypass_resistance":"PARTIAL (boundary unit/adversarial tests pass 10/10; real runner bypass not eliminated system-wide)",
+    "E_state_integrity":"PARTIAL (policy docs only; no runtime promotion/inheritance hooks wired)",
+    "F_trusted_authority":"BLOCKED (no operational external key custody/issuer/revocation service)",
+    "G_historical_evidence_preservation":"PASS (no historical scientific artifacts modified)",
+    "H_reproducibility":"PARTIAL (same-operator; clean-checkout security suite not fully packaged)"
+  },
+  "tests":{"execution_boundary_adversarial":{"passed":10,"total":10}},
+  "known_unprotected_compute_paths":["run_rsix.py","run_campaign2.py","run_campaign3.py","run_campaign4_dev_pilot.py","experiments/campaign4b/run_campaign4b_dev.py","experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py","experiments/campaign4c/run_campaign4c_dev.py","experiments/campaign4b_confirmatory/run_promotion_gate_validation.py"],
+  "scientific_compute_launched":false,
+  "confirmatory_ready":false
+}
