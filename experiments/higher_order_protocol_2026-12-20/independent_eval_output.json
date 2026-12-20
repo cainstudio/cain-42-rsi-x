@@ -1,0 +1,290 @@
+{
+  "protocol": "experiments/higher_order_protocol_2026-12-20/PREREGISTRATION.md",
+  "n_runs": 5,
+  "per_run": [
+    {
+      "run": 1,
+      "second_order_delta_mean": 0.04247922445230662,
+      "second_order_ci95_reported": [
+        0.004028910279825415,
+        0.08090958157830788
+      ],
+      "second_order_ci95_bootstrap_independent": [
+        0.004023127989459851,
+        0.08299506009410532
+      ],
+      "second_order_p_one_sided_reported": 0.01675,
+      "first_order_g0": 0.4583977367476354,
+      "first_order_g5": 0.5648257647895928,
+      "first_order_delta": 0.10642802804195743,
+      "compounding_step_deltas": [
+        0.10642802804195739,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "run": 2,
+      "second_order_delta_mean": 0.04247922445230662,
+      "second_order_ci95_reported": [
+        0.004028910279825415,
+        0.08090958157830788
+      ],
+      "second_order_ci95_bootstrap_independent": [
+        0.004023127989459851,
+        0.08299506009410532
+      ],
+      "second_order_p_one_sided_reported": 0.01675,
+      "first_order_g0": 0.4583977367476354,
+      "first_order_g5": 0.5648257647895928,
+      "first_order_delta": 0.10642802804195743,
+      "compounding_step_deltas": [
+        0.10642802804195739,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "run": 3,
+      "second_order_delta_mean": 0.04247922445230662,
+      "second_order_ci95_reported": [
+        0.004028910279825415,
+        0.08090958157830788
+      ],
+      "second_order_ci95_bootstrap_independent": [
+        0.004023127989459851,
+        0.08299506009410532
+      ],
+      "second_order_p_one_sided_reported": 0.01675,
+      "first_order_g0": 0.4583977367476354,
+      "first_order_g5": 0.5648257647895928,
+      "first_order_delta": 0.10642802804195743,
+      "compounding_step_deltas": [
+        0.10642802804195739,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "run": 4,
+      "second_order_delta_mean": 0.04247922445230662,
+      "second_order_ci95_reported": [
+        0.004028910279825415,
+        0.08090958157830788
+      ],
+      "second_order_ci95_bootstrap_independent": [
+        0.004023127989459851,
+        0.08299506009410532
+      ],
+      "second_order_p_one_sided_reported": 0.01675,
+      "first_order_g0": 0.4583977367476354,
+      "first_order_g5": 0.5648257647895928,
+      "first_order_delta": 0.10642802804195743,
+      "compounding_step_deltas": [
+        0.10642802804195739,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "run": 5,
+      "second_order_delta_mean": 0.04247922445230662,
+      "second_order_ci95_reported": [
+        0.004028910279825415,
+        0.08090958157830788
+      ],
+      "second_order_ci95_bootstrap_independent": [
+        0.004023127989459851,
+        0.08299506009410532
+      ],
+      "second_order_p_one_sided_reported": 0.01675,
+      "first_order_g0": 0.4583977367476354,
+      "first_order_g5": 0.5648257647895928,
+      "first_order_delta": 0.10642802804195743,
+      "compounding_step_deltas": [
+        0.10642802804195739,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "aggregate": {
+    "delta_mean_values": [
+      0.04247922445230662,
+      0.04247922445230662,
+      0.04247922445230662,
+      0.04247922445230662,
+      0.04247922445230662
+    ],
+    "median_delta": 0.04247922445230662,
+    "mean_delta": 0.04247922445230662,
+    "min_delta": 0.04247922445230662,
+    "max_delta": 0.04247922445230662,
+    "positive_runs": 5,
+    "ci95_lo_positive_runs": 5
+  },
+  "criteria": {
+    "crit1": true,
+    "crit2": true,
+    "crit3": true,
+    "crit4": true,
+    "crit5": true,
+    "all_met": true
+  },
+  "checks": [
+    {
+      "check": "run1_delta_recompute_match",
+      "ok": true,
+      "detail": "re=0.04247922445230662 reported=0.04247922445230662"
+    },
+    {
+      "check": "run1_g5_delta_match",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "run2_delta_recompute_match",
+      "ok": true,
+      "detail": "re=0.04247922445230662 reported=0.04247922445230662"
+    },
+    {
+      "check": "run2_g5_delta_match",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "run3_delta_recompute_match",
+      "ok": true,
+      "detail": "re=0.04247922445230662 reported=0.04247922445230662"
+    },
+    {
+      "check": "run3_g5_delta_match",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "run4_delta_recompute_match",
+      "ok": true,
+      "detail": "re=0.04247922445230662 reported=0.04247922445230662"
+    },
+    {
+      "check": "run4_g5_delta_match",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "run5_delta_recompute_match",
+      "ok": true,
+      "detail": "re=0.04247922445230662 reported=0.04247922445230662"
+    },
+    {
+      "check": "run5_g5_delta_match",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "crit1_80pct_runs_positive_delta",
+      "ok": true,
+      "detail": "positive=5/5 deltas=[0.04247922445230662, 0.04247922445230662, 0.04247922445230662, 0.04247922445230662, 0.04247922445230662]"
+    },
+    {
+      "check": "crit2_median_delta_positive",
+      "ok": true,
+      "detail": "median=0.04247922445230662"
+    },
+    {
+      "check": "crit3_recompute_matches",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "crit4_no_first_order_regression",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "crit5_ci95_lo_gt0_in_3of5",
+      "ok": true,
+      "detail": "ci_los=[0.004023127989459851, 0.004023127989459851, 0.004023127989459851, 0.004023127989459851, 0.004023127989459851]"
+    }
+  ],
+  "verdict": "SUPPORTED_SYNTHETIC_PROTOCOL",
+  "interpretation": {
+    "higher_order_rsi_proven": false,
+    "independent_external_replication": false,
+    "scope": "synthetic_only",
+    "note": "Even if SUPPORTED_SYNTHETIC_PROTOCOL, this is not proof of general/higher-order RSI and not external replication."
+  },
+  "raw_file_sha256": {
+    "raw/run_1/ablations/frozen_policy_ablation.json": "5eed2c50771a6e6554d24fda651a9919d19cf7d81697ac974b998b5dfcf249ed",
+    "raw/run_1/ablations/no_inheritance_ablation.json": "21eb0d31ab0de5aa114e27c227b9b8964cb15f09e6a4655613a0eb8c480e274e",
+    "raw/run_1/compounding/compounding.json": "aaaeb370e556f3d3f391d03062e6633bdcec8600909b522e04364b96a3dfe959",
+    "raw/run_1/equal_compute/random_search_control.json": "7acd5eb7fc0b5ea4c73e10eb6532f840bc719e5ee0d1fcf29af2169e96d77417",
+    "raw/run_1/inheritance/inheritance.json": "56a175088fb0548b9a7210ff288ea8097c8ca8573bc2bfb208791374df3a16ce",
+    "raw/run_1/preregistrations/preregistration.json": "9db6842091ae73334d1270c46bbc4213f0b85beb57ed2ec450350c9f232d74d4",
+    "raw/run_1/second_order/g0_vs_g5_policy_yield.json": "9865b3450f609a34ee348c09640461d3944368f36c6f64f23339bbcef3d91870",
+    "raw/run_1/statistics/g5_vs_g0.json": "717557778dbb5466c7a89c981b17a75976cd28061f76ba76475a0552e4223784",
+    "raw/run_1/statistics/generational_comparison.json": "c378c5f6acb39cd550563a265a2e659e77ed495f5a1d97499b3560c32ca5345f",
+    "raw/run_1/statistics/second_order.json": "9865b3450f609a34ee348c09640461d3944368f36c6f64f23339bbcef3d91870",
+    "raw/run_1/summary.json": "58e3da7eba954c7b934975550cf4ad8eb569fe2f542e18e90266da2adcee62c6",
+    "raw/run_1/transfer/transfer_results.json": "c188d267085c13dc2aa21d08a40af0c3b8ffcac805eeada2455e8e0b15ec86a1",
+    "raw/run_2/ablations/frozen_policy_ablation.json": "5eed2c50771a6e6554d24fda651a9919d19cf7d81697ac974b998b5dfcf249ed",
+    "raw/run_2/ablations/no_inheritance_ablation.json": "21eb0d31ab0de5aa114e27c227b9b8964cb15f09e6a4655613a0eb8c480e274e",
+    "raw/run_2/compounding/compounding.json": "aaaeb370e556f3d3f391d03062e6633bdcec8600909b522e04364b96a3dfe959",
+    "raw/run_2/equal_compute/random_search_control.json": "7acd5eb7fc0b5ea4c73e10eb6532f840bc719e5ee0d1fcf29af2169e96d77417",
+    "raw/run_2/inheritance/inheritance.json": "56a175088fb0548b9a7210ff288ea8097c8ca8573bc2bfb208791374df3a16ce",
+    "raw/run_2/preregistrations/preregistration.json": "9db6842091ae73334d1270c46bbc4213f0b85beb57ed2ec450350c9f232d74d4",
+    "raw/run_2/second_order/g0_vs_g5_policy_yield.json": "9865b3450f609a34ee348c09640461d3944368f36c6f64f23339bbcef3d91870",
+    "raw/run_2/statistics/g5_vs_g0.json": "717557778dbb5466c7a89c981b17a75976cd28061f76ba76475a0552e4223784",
+    "raw/run_2/statistics/generational_comparison.json": "c378c5f6acb39cd550563a265a2e659e77ed495f5a1d97499b3560c32ca5345f",
+    "raw/run_2/statistics/second_order.json": "9865b3450f609a34ee348c09640461d3944368f36c6f64f23339bbcef3d91870",
+    "raw/run_2/summary.json": "697b8001fd712d42818b214385ac4e05dd30848997b633d5c10600c70d6d240c",
+    "raw/run_2/transfer/transfer_results.json": "c188d267085c13dc2aa21d08a40af0c3b8ffcac805eeada2455e8e0b15ec86a1",
+    "raw/run_3/ablations/frozen_policy_ablation.json": "5eed2c50771a6e6554d24fda651a9919d19cf7d81697ac974b998b5dfcf249ed",
+    "raw/run_3/ablations/no_inheritance_ablation.json": "21eb0d31ab0de5aa114e27c227b9b8964cb15f09e6a4655613a0eb8c480e274e",
+    "raw/run_3/compounding/compounding.json": "aaaeb370e556f3d3f391d03062e6633bdcec8600909b522e04364b96a3dfe959",
+    "raw/run_3/equal_compute/random_search_control.json": "7acd5eb7fc0b5ea4c73e10eb6532f840bc719e5ee0d1fcf29af2169e96d77417",
+    "raw/run_3/inheritance/inheritance.json": "56a175088fb0548b9a7210ff288ea8097c8ca8573bc2bfb208791374df3a16ce",
+    "raw/run_3/preregistrations/preregistration.json": "9db6842091ae73334d1270c46bbc4213f0b85beb57ed2ec450350c9f232d74d4",
+    "raw/run_3/second_order/g0_vs_g5_policy_yield.json": "9865b3450f609a34ee348c09640461d3944368f36c6f64f23339bbcef3d91870",
+    "raw/run_3/statistics/g5_vs_g0.json": "717557778dbb5466c7a89c981b17a75976cd28061f76ba76475a0552e4223784",
+    "raw/run_3/statistics/generational_comparison.json": "c378c5f6acb39cd550563a265a2e659e77ed495f5a1d97499b3560c32ca5345f",
+    "raw/run_3/statistics/second_order.json": "9865b3450f609a34ee348c09640461d3944368f36c6f64f23339bbcef3d91870",
+    "raw/run_3/summary.json": "0d990dedc1fd64363f8c1d247fb24da4a5bbc20d4bd137f2da267521293a59aa",
+    "raw/run_3/transfer/transfer_results.json": "c188d267085c13dc2aa21d08a40af0c3b8ffcac805eeada2455e8e0b15ec86a1",
+    "raw/run_4/ablations/frozen_policy_ablation.json": "5eed2c50771a6e6554d24fda651a9919d19cf7d81697ac974b998b5dfcf249ed",
+    "raw/run_4/ablations/no_inheritance_ablation.json": "21eb0d31ab0de5aa114e27c227b9b8964cb15f09e6a4655613a0eb8c480e274e",
+    "raw/run_4/compounding/compounding.json": "aaaeb370e556f3d3f391d03062e6633bdcec8600909b522e04364b96a3dfe959",
+    "raw/run_4/equal_compute/random_search_control.json": "7acd5eb7fc0b5ea4c73e10eb6532f840bc719e5ee0d1fcf29af2169e96d77417",
+    "raw/run_4/inheritance/inheritance.json": "56a175088fb0548b9a7210ff288ea8097c8ca8573bc2bfb208791374df3a16ce",
+    "raw/run_4/preregistrations/preregistration.json": "9db6842091ae73334d1270c46bbc4213f0b85beb57ed2ec450350c9f232d74d4",
+    "raw/run_4/second_order/g0_vs_g5_policy_yield.json": "9865b3450f609a34ee348c09640461d3944368f36c6f64f23339bbcef3d91870",
+    "raw/run_4/statistics/g5_vs_g0.json": "717557778dbb5466c7a89c981b17a75976cd28061f76ba76475a0552e4223784",
+    "raw/run_4/statistics/generational_comparison.json": "c378c5f6acb39cd550563a265a2e659e77ed495f5a1d97499b3560c32ca5345f",
+    "raw/run_4/statistics/second_order.json": "9865b3450f609a34ee348c09640461d3944368f36c6f64f23339bbcef3d91870",
+    "raw/run_4/summary.json": "1e689b029724204be472c9ad5b903e4db1f1779abb84245d1f77a2e6686da9ae",
+    "raw/run_4/transfer/transfer_results.json": "c188d267085c13dc2aa21d08a40af0c3b8ffcac805eeada2455e8e0b15ec86a1",
+    "raw/run_5/ablations/frozen_policy_ablation.json": "5eed2c50771a6e6554d24fda651a9919d19cf7d81697ac974b998b5dfcf249ed",
+    "raw/run_5/ablations/no_inheritance_ablation.json": "21eb0d31ab0de5aa114e27c227b9b8964cb15f09e6a4655613a0eb8c480e274e",
+    "raw/run_5/compounding/compounding.json": "aaaeb370e556f3d3f391d03062e6633bdcec8600909b522e04364b96a3dfe959",
+    "raw/run_5/equal_compute/random_search_control.json": "7acd5eb7fc0b5ea4c73e10eb6532f840bc719e5ee0d1fcf29af2169e96d77417",
+    "raw/run_5/inheritance/inheritance.json": "56a175088fb0548b9a7210ff288ea8097c8ca8573bc2bfb208791374df3a16ce",
+    "raw/run_5/preregistrations/preregistration.json": "9db6842091ae73334d1270c46bbc4213f0b85beb57ed2ec450350c9f232d74d4",
+    "raw/run_5/second_order/g0_vs_g5_policy_yield.json": "9865b3450f609a34ee348c09640461d3944368f36c6f64f23339bbcef3d91870",
+    "raw/run_5/statistics/g5_vs_g0.json": "717557778dbb5466c7a89c981b17a75976cd28061f76ba76475a0552e4223784",
+    "raw/run_5/statistics/generational_comparison.json": "c378c5f6acb39cd550563a265a2e659e77ed495f5a1d97499b3560c32ca5345f",
+    "raw/run_5/statistics/second_order.json": "9865b3450f609a34ee348c09640461d3944368f36c6f64f23339bbcef3d91870",
+    "raw/run_5/summary.json": "64a4d8b31700bd7277af9f67ebcaad7eb3a1f069e8e06ff10e56a26ff3ca78d8",
+    "raw/run_5/transfer/transfer_results.json": "c188d267085c13dc2aa21d08a40af0c3b8ffcac805eeada2455e8e0b15ec86a1"
+  }
+}
