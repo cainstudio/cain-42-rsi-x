@@ -1,35 +1,83 @@
 {
-  "schema": "rsix.closed_loop.blockers.v1",
+  "schema": "rsix.first_closed_loop.blockers.v1",
+  "date": "2026-12-20",
   "blockers": [
     {
       "id": "B1",
-      "blocker": "No explicit bounded authorization for autonomous scientific execution",
-      "status": "BLOCKED"
+      "severity": "CRITICAL",
+      "description": "No explicit bounded authorization for autonomous scientific execution",
+      "evidence": "no auth record; NO AUTHORIZATION -> NO EXECUTION",
+      "dependency": [],
+      "work": "prepare frozen campaign auth package",
+      "verification": "signed auth record + gate dry-run",
+      "unauthorized": "any scientific execution",
+      "close_when": "explicit external authorization issued for bounded scope"
     },
     {
       "id": "B2",
-      "blocker": "Universal execution-boundary enforcement not established",
-      "status": "BLOCKED"
+      "severity": "CRITICAL",
+      "description": "Universal execution-boundary enforcement not established",
+      "evidence": "4F.6: 8 runners guarded, 8/8 block tests; inventory incomplete; import-callable bypass unresolved on 4F.7A line",
+      "dependency": [
+        "B1"
+      ],
+      "work": "complete inventory, wire/disable all paths, runtime tests",
+      "verification": "per-path runtime bypass tests + offline verifier",
+      "unauthorized": "claiming universal enforcement",
+      "close_when": "all discovered paths protected/disabled with runtime evidence"
     },
     {
       "id": "B3",
-      "blocker": "Atomic durable auth consumption / external key custody missing",
-      "status": "BLOCKED"
+      "severity": "HIGH",
+      "description": "Atomic durable auth consumption / external key custody missing",
+      "evidence": "4F.6 status BLOCKED",
+      "dependency": [
+        "B2"
+      ],
+      "work": "durable consumed-auth ledger, concurrency tests, external custody",
+      "verification": "concurrency+restart tests; custody audit",
+      "unauthorized": "production key claims",
+      "close_when": "durable atomic consumption tested and external custody operational"
     },
     {
       "id": "B4",
-      "blocker": "Fresh-task sealed holdout protection not operational",
-      "status": "BLOCKED"
+      "severity": "HIGH",
+      "description": "Fresh-task sealed holdout protection not operational",
+      "evidence": "SCHED/ROUTE exposure risk; no one-time access control",
+      "dependency": [
+        "B1"
+      ],
+      "work": "sealed partition + access log + one-time gate",
+      "verification": "access audit log",
+      "unauthorized": "holdout access",
+      "close_when": "sealed gate enforced and audited"
     },
     {
       "id": "B5",
-      "blocker": "No independently verified second-order/generational RSI evidence",
-      "status": "BLOCKED"
+      "severity": "HIGH",
+      "description": "No independently verified second-order/generational RSI evidence",
+      "evidence": "C3/C4 inconclusive; C4B CI crosses zero",
+      "dependency": [
+        "B2",
+        "B4"
+      ],
+      "work": "preregistered matched-compute fresh-task studies",
+      "verification": "independent rerun/review",
+      "unauthorized": "RSI claims",
+      "close_when": "preregistered criteria met on untouched tasks"
     },
     {
       "id": "B6",
-      "blocker": "Independent external replication = 0",
-      "status": "BLOCKED"
+      "severity": "MEDIUM",
+      "description": "Independent external replication = 0",
+      "evidence": "no unaffiliated run",
+      "dependency": [
+        "B5"
+      ],
+      "work": "external replication package + third-party run",
+      "verification": "published external report",
+      "unauthorized": "replication claim",
+      "close_when": "unaffiliated team reproduces and publishes"
     }
   ]
 }

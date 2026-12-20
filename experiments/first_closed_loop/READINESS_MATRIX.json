@@ -1,0 +1,69 @@
+{
+  "schema": "rsix.first_closed_loop.readiness.v1",
+  "date": "2026-12-20",
+  "dimensions": {
+    "architecture": {
+      "status": "SPEC_ONLY",
+      "evidence": [
+        "AUTONOMOUS_LOOP_ARCHITECTURE.md",
+        "CLOSED_LOOP_STATE_MACHINE.json"
+      ]
+    },
+    "implementation": {
+      "status": "PARTIAL",
+      "evidence": [
+        "RSI-X harness exists; fail-closed guard prototype on 8 runners (4F.6 line)"
+      ],
+      "gaps": [
+        "no closed autonomous loop implemented"
+      ]
+    },
+    "runtime_verification": {
+      "status": "PARTIAL",
+      "evidence": [
+        "8/8 runner missing-auth block tests"
+      ],
+      "gaps": [
+        "no exhaustive path coverage; no state-mutation runtime gating; no atomic consumption"
+      ]
+    },
+    "scientific_experimentation": {
+      "status": "NOT_AUTHORIZED",
+      "evidence": []
+    },
+    "fresh_task_validation": {
+      "status": "NOT_READY",
+      "evidence": [
+        "C4D-FRESH prereg draft exists"
+      ],
+      "gaps": [
+        "sealed holdout protection not operational; no authorized run"
+      ]
+    },
+    "second_order_validation": {
+      "status": "NOT_READY",
+      "evidence": [
+        "C3/C4 inconclusive dev results"
+      ],
+      "gaps": [
+        "no preregistered confirmatory test"
+      ]
+    },
+    "generational_transfer": {
+      "status": "NOT_READY",
+      "evidence": [],
+      "gaps": [
+        "no frozen multi-generation transfer study"
+      ]
+    },
+    "external_replication": {
+      "status": "NOT_STARTED",
+      "evidence": []
+    },
+    "independent_security_verification": {
+      "status": "NOT_STARTED",
+      "evidence": []
+    }
+  },
+  "overall": "NOT_PASS (no dimension collapsed)"
+}
