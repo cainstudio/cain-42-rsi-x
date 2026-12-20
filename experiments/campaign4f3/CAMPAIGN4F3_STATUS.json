@@ -1,0 +1,18 @@
+{
+  "schema":"rsix.campaign4f3.status.v1",
+  "date_utc":"2026-12-20",
+  "gates":{
+    "A_inventory":"PARTIAL",
+    "B_canonical_authorization":"PARTIAL",
+    "C_execution_coverage":"PARTIAL",
+    "D_bypass_resistance":"PARTIAL",
+    "E_state_integrity":"PARTIAL",
+    "F_trusted_authority":"BLOCKED",
+    "G_historical_evidence_preservation":"PASS",
+    "H_reproducibility":"PARTIAL"
+  },
+  "integrated_paths":["run_rsix.py","experiments/campaign4f1/run_experiment_gate.py"],
+  "not_integrated":"majority of 23 inventoried paths (run_campaign2/3, campaign4/4b/4c scripts, etc.)",
+  "tests":{"gate_unit_adversarial":"9/9 PASS (4F.1)","run_rsix_confirmatory_blocked":"PASS (manual sentinel: fail-closed before execution)"},
+  "no_scientific_computation_run":true
+}

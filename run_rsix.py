@@ -613,9 +613,21 @@ Evaluates final inherited mechanism on unseen transfer split (different budget) 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run"])
+    ap.add_argument("cmd", choices=["run"]) 
     ap.add_argument("--out", default=".")
+    ap.add_argument("--execution-mode", default="development", choices=["development","dry_run","confirmatory","promotion","inheritance","state_mutation","baseline_modification"])
+    ap.add_argument("--experiment-id", default="rsix-main")
+    ap.add_argument("--auth-record", default="")
+    ap.add_argument("--prereg", default="")
+    ap.add_argument("--config-hash-file", default="")
+    ap.add_argument("--requested-budget", type=float, default=0.0)
     args = ap.parse_args()
+    # Campaign 4F.3 universal execution boundary (fail-closed for protected modes)
+    import importlib.util as _iu
+    _spec=_iu.spec_from_file_location('_eb', str(Path(__file__).resolve().parent/'experiments/campaign4f3/execution_boundary.py'))
+    _eb=_iu.module_from_spec(_spec); _spec.loader.exec_module(_eb)
+    _eb.guard(mode=args.execution_mode, experiment_id=args.experiment_id, prereg_path=args.prereg, config_path=args.config_hash_file,
+              requested_budget=args.requested_budget, auth_record_path=args.auth_record, runner_id='run_rsix.py')
     out = Path(args.out).resolve()
     run_all(out)
     print("DONE")
