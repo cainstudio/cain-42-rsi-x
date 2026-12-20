@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-20",
+  "matrix": {
+    "run_rsix.py": {
+      "protected": false,
+      "disabled_fail_closed": false,
+      "direct_invocation_test": false,
+      "adversarial_test": false,
+      "notes": "not wired to canonical gate"
+    },
+    "run_campaign2.py": {
+      "protected": false,
+      "disabled_fail_closed": false,
+      "direct_invocation_test": false,
+      "adversarial_test": false,
+      "notes": "not wired to canonical gate"
+    },
+    "run_campaign3.py": {
+      "protected": false,
+      "disabled_fail_closed": false,
+      "direct_invocation_test": false,
+      "adversarial_test": false,
+      "notes": "not wired to canonical gate"
+    },
+    "run_campaign4_dev_pilot.py": {
+      "protected": false,
+      "disabled_fail_closed": false,
+      "direct_invocation_test": false,
+      "adversarial_test": false,
+      "notes": "not wired to canonical gate"
+    },
+    "experiments/campaign4b/run_campaign4b_dev.py": {
+      "protected": false,
+      "disabled_fail_closed": false,
+      "direct_invocation_test": false,
+      "adversarial_test": false,
+      "notes": "not wired to canonical gate"
+    },
+    "experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py": {
+      "protected": false,
+      "disabled_fail_closed": false,
+      "direct_invocation_test": false,
+      "adversarial_test": false,
+      "notes": "not wired to canonical gate"
+    },
+    "experiments/campaign4c/run_campaign4c_dev.py": {
+      "protected": false,
+      "disabled_fail_closed": false,
+      "direct_invocation_test": false,
+      "adversarial_test": false,
+      "notes": "not wired to canonical gate"
+    },
+    "experiments/campaign4b_confirmatory/run_promotion_gate_validation.py": {
+      "protected": false,
+      "disabled_fail_closed": false,
+      "direct_invocation_test": false,
+      "adversarial_test": false,
+      "notes": "not wired to canonical gate"
+    }
+  },
+  "gate_level_only": [
+    "experiments/campaign4f1/run_experiment_gate.py",
+    "experiments/campaign4f3/execution_boundary.py"
+  ]
+}
