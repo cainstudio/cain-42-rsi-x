@@ -1,0 +1,13 @@
+{
+  "status": "EXTERNAL_REPLICATION_PENDING",
+  "verified_independent_external_replications": 0,
+  "reports": [],
+  "primary_target": {
+    "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+    "protocol": "experiments/higher_order_protocol_2026-12-20/PREREGISTRATION.md",
+    "report": "experiments/higher_order_protocol_2026-12-20/REPORT.md",
+    "raw": "experiments/higher_order_protocol_2026-12-20/raw",
+    "independent_recompute": "experiments/higher_order_protocol_2026-12-20/independent_eval.py"
+  },
+  "claim_policy": "No independent-replication claim until a qualifying third-party report is verified."
+}

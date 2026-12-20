@@ -49,6 +49,7 @@ All results below are from the included synthetic harness (constructed REPAIR/MA
 ## Read this first
 
 - [RSI_EVIDENCE_BRIEF.md](RSI_EVIDENCE_BRIEF.md) — **investor/technical evidence brief (honest status, raw links, what is NOT proven)**
+- [EXTERNAL_REPLICATION_PACKAGE.md](EXTERNAL_REPLICATION_PACKAGE.md) — **external replication package (EXTERNAL_REPLICATION_PENDING, 0 verified)**
 
 - [CURRENT_STATUS.md](CURRENT_STATUS.md) — plain-language current status
 - [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) — direct links to every major claim/artifact
