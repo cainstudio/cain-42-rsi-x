@@ -1,0 +1,15 @@
+{
+  "schema":"rsix.campaign4f5r.discrepancies.v1",
+  "commits":{
+    "c4f4_base":"83ed563ae72e94b9ab7c2cf9d447f34989bfa5cf",
+    "threeee8ee2":"3ee8ee2a445841c860e370f312b120e53aeca7ca",
+    "sixec5608":"6ec5608",
+    "d88d4ac":"d88d4acd9ad8105580f7b5473a0ec6ab16a43f17"
+  },
+  "ancestry":{"3ee8ee2_vs_6ec5608":"ahead_1_behind_0","3ee8ee2_vs_d88d4ac":"diverged_ahead_7_behind_7"},
+  "reports":[
+    {"commit":"d88d4ac","branch":"campaign4f5-real-runner-enforcement-2026-12-20","paths":10,"integrated":0,"disabled_fail_closed":0,"unprotected_known":8,"runtime_runner_tests":0,"status":"PARTIAL/BLOCKED"},
+    {"commit":"3ee8ee2","branch":"campaign4f3-universal-execution-boundary-2026-12-20","paths":23,"integrated_syntax_ok":8,"runtime_block_proofs":2,"disabled_fail_closed":0,"unprotected_known":15,"gate_tests":"9/9 PASS","status":"PARTIAL"}
+  ],
+  "canonical_conservative":{"inventory_complete":false,"universal_enforcement":"NOT_ESTABLISHED","disabled_fail_closed":0,"replay_atomic_durable":false,"state_transitions_protected":false,"trusted_key_custody":"BLOCKED","label":"PARTIAL/BLOCKED"}
+}
