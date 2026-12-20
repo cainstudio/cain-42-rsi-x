@@ -1,0 +1,10 @@
+{
+  "schema": "rsix.campaign4c.seeds.v1",
+  "discovery_seeds": [
+    7,
+    8
+  ],
+  "use_all_seeds": true,
+  "dev_salt_prefix": "RSIX-C4C-DEV-2026-12-20",
+  "confirmatory_seeds": "TBD at freeze"
+}

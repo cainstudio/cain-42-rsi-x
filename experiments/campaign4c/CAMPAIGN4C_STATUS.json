@@ -1,0 +1,13 @@
+{
+  "schema": "rsix.campaign4c.status.v1",
+  "date": "2026-12-20",
+  "status": "DEVELOPMENT_ONLY_PARTIAL_UNDERPOWERED_NO_PROMOTION",
+  "n_trials": 5,
+  "decision": "REDESIGN_REQUIRED",
+  "primary_outcome": "No validated improvement demonstrated; failure-conditioned method did not beat random on holdout in this small dev run.",
+  "notes": [
+    "Instrumentation partial but lifecycle records generated.",
+    "All comparators matched budget.",
+    "No confirmatory/promotion."
+  ]
+}
