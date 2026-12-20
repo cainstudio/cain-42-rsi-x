@@ -1,0 +1,7 @@
+{
+  "processes": 8,
+  "ok": 1,
+  "failed": 7,
+  "budget_respected": true,
+  "note": "8 independent OS processes competed for grant with max_operations=1; exactly 1 succeeded, 7 got operation_budget_exhausted"
+}
