@@ -1,0 +1,84 @@
+{
+  "schema": "cain42.stage2.lifecycle_inventory.v1",
+  "date": "2026-12-20",
+  "baseline_commit": "507a9ff546aad04953e51874a78ad97b103367af",
+  "operations": [
+    {
+      "op": "candidate_creation",
+      "file": "improver/candidate_generation/generator.py / invention_engine/invent.py",
+      "type": "compute+state",
+      "auth_status": "UNPROTECTED",
+      "notes": "in-process generation"
+    },
+    {
+      "op": "candidate_code_modification",
+      "file": "improver/self_modification/self_modify.py",
+      "type": "compute+state",
+      "auth_status": "UNPROTECTED"
+    },
+    {
+      "op": "experiment_execution",
+      "file": "run_rsix.py / run_all / run_generation",
+      "type": "execution+file_writes",
+      "auth_status": "PARTIALLY_PROTECTED",
+      "notes": "4F.6/4F.9 guard on 8 runners (CLI/op-level in patched line); not universal"
+    },
+    {
+      "op": "evaluation_execution",
+      "file": "improver/evaluation_engine/evaluator.py",
+      "type": "compute",
+      "auth_status": "UNPROTECTED"
+    },
+    {
+      "op": "evaluation_result_recording",
+      "file": "run_rsix.py jdump() writes",
+      "type": "persistent_state_mutation",
+      "auth_status": "UNPROTECTED"
+    },
+    {
+      "op": "candidate_promotion_decision_record",
+      "file": "experiments/campaign4f12/generation_promotion.py:record_generation_decision",
+      "type": "persistent_state_mutation",
+      "auth_status": "PROTECTED_AND_TESTED",
+      "notes": "ledger-gated; 10/10 tests; demo/real function but not wired into legacy runners"
+    },
+    {
+      "op": "candidate_rejection_record",
+      "file": "experiments/campaign4f12/generation_promotion.py",
+      "type": "persistent_state_mutation",
+      "auth_status": "PROTECTED_AND_TESTED",
+      "notes": "same function"
+    },
+    {
+      "op": "generation_creation/artifact_write",
+      "file": "run_rsix.py run_generation writes generation dir",
+      "type": "persistent_state_mutation",
+      "auth_status": "UNPROTECTED"
+    },
+    {
+      "op": "generation_inheritance",
+      "file": "run_rsix.py run_all passes adopted mech/policy",
+      "type": "in-process+file_writes",
+      "auth_status": "UNPROTECTED"
+    },
+    {
+      "op": "policy_orchestrator_modification",
+      "file": "run_rsix.py / self_modification",
+      "type": "code/config state",
+      "auth_status": "UNPROTECTED"
+    },
+    {
+      "op": "governance_config_modification",
+      "file": "auth key/ledger/env paths",
+      "type": "trust_boundary",
+      "auth_status": "UNPROTECTED_SAME_PRIVILEGE_RISK",
+      "notes": "4F.14 env redirect bypass demonstrated"
+    },
+    {
+      "op": "rollback_recovery",
+      "file": "none (no real rollback op)",
+      "type": "state_mutation",
+      "auth_status": "NOT_IMPLEMENTED"
+    }
+  ]
+}

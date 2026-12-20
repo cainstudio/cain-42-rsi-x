@@ -1,0 +1,78 @@
+{
+  "schema": "cain42.stage2.op_auth_matrix.v1",
+  "date": "2026-12-20",
+  "items": [
+    {
+      "operation": "candidate_creation",
+      "source": "improver/candidate_generation/generator.py / invention_engine/invent.py",
+      "verdict": "UNPROTECTED",
+      "runtime_tested": false
+    },
+    {
+      "operation": "candidate_code_modification",
+      "source": "improver/self_modification/self_modify.py",
+      "verdict": "UNPROTECTED",
+      "runtime_tested": false
+    },
+    {
+      "operation": "experiment_execution",
+      "source": "run_rsix.py / run_all / run_generation",
+      "verdict": "PARTIALLY_PROTECTED",
+      "runtime_tested": true
+    },
+    {
+      "operation": "evaluation_execution",
+      "source": "improver/evaluation_engine/evaluator.py",
+      "verdict": "UNPROTECTED",
+      "runtime_tested": false
+    },
+    {
+      "operation": "evaluation_result_recording",
+      "source": "run_rsix.py jdump() writes",
+      "verdict": "UNPROTECTED",
+      "runtime_tested": false
+    },
+    {
+      "operation": "candidate_promotion_decision_record",
+      "source": "experiments/campaign4f12/generation_promotion.py:record_generation_decision",
+      "verdict": "PROTECTED_AND_TESTED",
+      "runtime_tested": true
+    },
+    {
+      "operation": "candidate_rejection_record",
+      "source": "experiments/campaign4f12/generation_promotion.py",
+      "verdict": "PROTECTED_AND_TESTED",
+      "runtime_tested": true
+    },
+    {
+      "operation": "generation_creation/artifact_write",
+      "source": "run_rsix.py run_generation writes generation dir",
+      "verdict": "UNPROTECTED",
+      "runtime_tested": false
+    },
+    {
+      "operation": "generation_inheritance",
+      "source": "run_rsix.py run_all passes adopted mech/policy",
+      "verdict": "UNPROTECTED",
+      "runtime_tested": false
+    },
+    {
+      "operation": "policy_orchestrator_modification",
+      "source": "run_rsix.py / self_modification",
+      "verdict": "UNPROTECTED",
+      "runtime_tested": false
+    },
+    {
+      "operation": "governance_config_modification",
+      "source": "auth key/ledger/env paths",
+      "verdict": "UNPROTECTED_SAME_PRIVILEGE_RISK",
+      "runtime_tested": false
+    },
+    {
+      "operation": "rollback_recovery",
+      "source": "none (no real rollback op)",
+      "verdict": "NOT_IMPLEMENTED",
+      "runtime_tested": false
+    }
+  ]
+}

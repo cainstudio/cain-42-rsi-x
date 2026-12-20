@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-20",
+  "reproduced": [
+    {
+      "test": "4F.12 generation_promotion 10/10",
+      "result": "PASS"
+    },
+    {
+      "test": "4F.13 hardened 7/7",
+      "result": "PASS"
+    },
+    {
+      "test": "4F.10 ledger 6/6",
+      "result": "PASS"
+    }
+  ],
+  "adversarial": [
+    {
+      "attack": "env_redirect_ledger_path_same_privilege",
+      "result": "BYPASS_DEMONSTRATED",
+      "state_changed": true
+    },
+    {
+      "attack": "tampered_signature",
+      "result": "REJECTED"
+    },
+    {
+      "attack": "replay",
+      "result": "REJECTED"
+    },
+    {
+      "attack": "wrong_binding",
+      "result": "REJECTED"
+    }
+  ]
+}
