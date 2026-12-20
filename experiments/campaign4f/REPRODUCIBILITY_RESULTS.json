@@ -1,0 +1,22 @@
+{
+  "schema":"rsix.campaign4f.repro.v1",
+  "date_utc":"2026-12-20",
+  "target_branch":"campaign4c-instrumented-discovery-2026-12-20",
+  "target_commit":"8b1a7c6f63adc9ddb6603291be18a5bc549e90c5",
+  "independent_external_replication":false,
+  "checks":[
+    {"name":"clean_clone","result":"PASS"},
+    {"name":"evidence_graph_verifier","result":"PASS","details":{"ok":true,"n_nodes":9,"n_edges":4}},
+    {"name":"research_controller_baseline","result":"PASS"},
+    {"name":"C3_raw_recompute","result":"REPRODUCED","delta_match":true},
+    {"name":"C4_raw_recompute_on_branch","result":"BLOCKED","reason":"artifact on other branch"},
+    {"name":"C4B_raw_recompute_on_branch","result":"BLOCKED","reason":"artifact on other branch"},
+    {"name":"C4C_raw_recompute_on_branch","result":"BLOCKED","reason":"artifact on other branch"},
+    {"name":"adversarial_confirmatory_no_auth","result":"PASS"},
+    {"name":"adversarial_published_no_remote","result":"PASS"},
+    {"name":"adversarial_verified_verifier_failed","result":"PASS"},
+    {"name":"adversarial_strong_claim_no_evidence","result":"PASS"},
+    {"name":"execution_boundary_auth_enforcement","result":"PARTIAL","reason":"validator only, no runner boundary"},
+    {"name":"independent_external_replication","result":"BLOCKED"}
+  ]
+}
