@@ -1,12 +1,16 @@
 {
+  "experiments/pilot_sealed_holdout_2026_12_20/INDEPENDENT_REPLICATION_REQUEST.md": "5f4676233be96eecd10d609c7e1bc28ad4b38f7f8603ad4f70dc8bab7ee77edd",
   "experiments/pilot_sealed_holdout_2026_12_20/POLICY_YIELD_REPORT.md": "bcfb048d39deb902609c7d12615efe890051a4352028ea2681804c72daff776e",
   "experiments/pilot_sealed_holdout_2026_12_20/REPORT.md": "e8c8ab1f193f85d719c62bceb3e740bd28d7e64b391abf81e168c4ef0652f496",
-  "experiments/pilot_sealed_holdout_2026_12_20/manifest_sha256.json": "eb43854f61820bde16d78bf84cb0e82a85ead2434f27758f7c2d55d2967cc610",
+  "experiments/pilot_sealed_holdout_2026_12_20/manifest_sha256.json": "641755eb43f19761dd305955aa2a09a8d99cec9532b6695acca216276081144b",
   "experiments/pilot_sealed_holdout_2026_12_20/policy_yield_preregistration.json": "cddd9fa26eb1ca41ce2aeca67ca831d74987bcb1348f052cebf01a0f23c96ab7",
   "experiments/pilot_sealed_holdout_2026_12_20/policy_yield_result.json": "248c1e8b4c778c62948da0b5a4cf390dc9795fd350fc501b6df0c7dc8bbeb40d",
+  "experiments/pilot_sealed_holdout_2026_12_20/policy_yield_v2_preregistration.json": "5bcc79f323a704b6425d2bcea413829049d0481c3db6795d33d8eb05d280dcdf",
+  "experiments/pilot_sealed_holdout_2026_12_20/policy_yield_v2_result.json": "95dc189e8211e2d6f87540882ca143eeae8fe7ef1bcbbfb99f679c9a5a8fa287",
   "experiments/pilot_sealed_holdout_2026_12_20/preregistration.json": "b53b77062330cb95855fe440d041f6d63c1b67d740af5d6e0f26b890753c9d5c",
   "experiments/pilot_sealed_holdout_2026_12_20/recompute.py": "a2068c3850f2e478058dcfef101e23271fc1578a0d7ef1ccccb3da24f4afd887",
   "experiments/pilot_sealed_holdout_2026_12_20/result.json": "9e43384ece41f1378642a3bfee0307c72c89bd5d247d5c2df739d3f8bf67bd21",
   "experiments/pilot_sealed_holdout_2026_12_20/run_pilot.py": "5288cf2c471f02248e8a90aac413802ed2eecb63fe8320af2b20488e711d54c2",
-  "experiments/pilot_sealed_holdout_2026_12_20/run_policy_yield_pilot.py": "78cf8ae3f8a37d0ba19f5eaff53771591ccc0aef19783fa3378a17571fbf8889"
+  "experiments/pilot_sealed_holdout_2026_12_20/run_policy_yield_pilot.py": "78cf8ae3f8a37d0ba19f5eaff53771591ccc0aef19783fa3378a17571fbf8889",
+  "experiments/pilot_sealed_holdout_2026_12_20/run_policy_yield_pilot_v2.py": "15616c0e451e9fcedfdf7e5f9c2ead95c7743e04d8e0dce8689ca45fa3f1bacd"
 }

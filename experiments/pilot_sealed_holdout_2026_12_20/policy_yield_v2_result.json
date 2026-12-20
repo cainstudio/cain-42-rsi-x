@@ -1,0 +1,229 @@
+{
+  "preregistration": {
+    "title": "Policy-yield pilot v2 (more episodes)",
+    "date_utc": "2026-12-20",
+    "primary_endpoint": "selected_mechanism_holdout_mean_normalized_quality",
+    "episodes": 20,
+    "episode_seeds": [
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020
+    ],
+    "discovery_budget": 12,
+    "dev_suite": {
+      "salt": "pilot_policy_dev_v2_2026_12_20",
+      "split": "dev",
+      "per_domain": 10,
+      "budget": 16
+    },
+    "holdout_suite": {
+      "salt": "pilot_policy_holdout_v2_2026_12_20",
+      "split": "holdout_sealed",
+      "per_domain": 15,
+      "budget": 16
+    },
+    "not_a_claim_of": [
+      "higher-order RSI proof",
+      "independent external replication",
+      "AGI"
+    ]
+  },
+  "environment": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "timestamp_utc": "2026-12-20T01:25:17Z"
+  },
+  "episodes": [
+    {
+      "episode_seed": 2001,
+      "g0_holdout": 0.49822028123207013,
+      "g10_holdout": 0.49822028123207013,
+      "delta": 0.0,
+      "g0_origin": "mutate_param",
+      "g10_origin": "mutate_param"
+    },
+    {
+      "episode_seed": 2002,
+      "g0_holdout": 0.47393335068536535,
+      "g10_holdout": 0.47393335068536535,
+      "delta": 0.0,
+      "g0_origin": "novelty",
+      "g10_origin": "novelty"
+    },
+    {
+      "episode_seed": 2003,
+      "g0_holdout": 0.5482566202335362,
+      "g10_holdout": 0.5482566202335362,
+      "delta": 0.0,
+      "g0_origin": "strategy_switch",
+      "g10_origin": "strategy_switch"
+    },
+    {
+      "episode_seed": 2004,
+      "g0_holdout": 0.5540609563044405,
+      "g10_holdout": 0.5540609563044405,
+      "delta": 0.0,
+      "g0_origin": "local_refine",
+      "g10_origin": "local_refine"
+    },
+    {
+      "episode_seed": 2005,
+      "g0_holdout": 0.48226028498025736,
+      "g10_holdout": 0.4771076344909674,
+      "delta": -0.005152650489289978,
+      "g0_origin": "crossover",
+      "g10_origin": "local_refine"
+    },
+    {
+      "episode_seed": 2006,
+      "g0_holdout": 0.4606599295163962,
+      "g10_holdout": 0.4606599295163962,
+      "delta": 0.0,
+      "g0_origin": "strategy_switch",
+      "g10_origin": "strategy_switch"
+    },
+    {
+      "episode_seed": 2007,
+      "g0_holdout": 0.5262341116371285,
+      "g10_holdout": 0.5262341116371285,
+      "delta": 0.0,
+      "g0_origin": "strategy_switch",
+      "g10_origin": "strategy_switch"
+    },
+    {
+      "episode_seed": 2008,
+      "g0_holdout": 0.5363614131583905,
+      "g10_holdout": 0.5035787753901988,
+      "delta": -0.03278263776819168,
+      "g0_origin": "mutate_param",
+      "g10_origin": "strategy_switch"
+    },
+    {
+      "episode_seed": 2009,
+      "g0_holdout": 0.5206562948529102,
+      "g10_holdout": 0.5773291162871769,
+      "delta": 0.05667282143426666,
+      "g0_origin": "crossover",
+      "g10_origin": "strategy_switch"
+    },
+    {
+      "episode_seed": 2010,
+      "g0_holdout": 0.5136485651478827,
+      "g10_holdout": 0.5506326475634817,
+      "delta": 0.03698408241559903,
+      "g0_origin": "novelty",
+      "g10_origin": "local_refine"
+    },
+    {
+      "episode_seed": 2011,
+      "g0_holdout": 0.5305925628503684,
+      "g10_holdout": 0.5305925628503684,
+      "delta": 0.0,
+      "g0_origin": "baseline",
+      "g10_origin": "baseline"
+    },
+    {
+      "episode_seed": 2012,
+      "g0_holdout": 0.5491714828136274,
+      "g10_holdout": 0.5491714828136274,
+      "delta": 0.0,
+      "g0_origin": "strategy_switch",
+      "g10_origin": "strategy_switch"
+    },
+    {
+      "episode_seed": 2013,
+      "g0_holdout": 0.5267784297323678,
+      "g10_holdout": 0.571694013050332,
+      "delta": 0.04491558331796419,
+      "g0_origin": "mutate_param",
+      "g10_origin": "local_refine"
+    },
+    {
+      "episode_seed": 2014,
+      "g0_holdout": 0.4930263366716154,
+      "g10_holdout": 0.4930263366716154,
+      "delta": 0.0,
+      "g0_origin": "baseline",
+      "g10_origin": "baseline"
+    },
+    {
+      "episode_seed": 2015,
+      "g0_holdout": 0.547428764761309,
+      "g10_holdout": 0.49490456720736453,
+      "delta": -0.05252419755394444,
+      "g0_origin": "mutate_param",
+      "g10_origin": "mutate_param"
+    },
+    {
+      "episode_seed": 2016,
+      "g0_holdout": 0.4934575898964724,
+      "g10_holdout": 0.4865184941721117,
+      "delta": -0.006939095724360744,
+      "g0_origin": "local_refine",
+      "g10_origin": "crossover"
+    },
+    {
+      "episode_seed": 2017,
+      "g0_holdout": 0.5492584598341067,
+      "g10_holdout": 0.5492584598341067,
+      "delta": 0.0,
+      "g0_origin": "mutate_param",
+      "g10_origin": "mutate_param"
+    },
+    {
+      "episode_seed": 2018,
+      "g0_holdout": 0.4840254757369826,
+      "g10_holdout": 0.4840254757369826,
+      "delta": 0.0,
+      "g0_origin": "strategy_switch",
+      "g10_origin": "strategy_switch"
+    },
+    {
+      "episode_seed": 2019,
+      "g0_holdout": 0.467967583973344,
+      "g10_holdout": 0.5713067412571184,
+      "delta": 0.10333915728377446,
+      "g0_origin": "strategy_switch",
+      "g10_origin": "local_refine"
+    },
+    {
+      "episode_seed": 2020,
+      "g0_holdout": 0.5186229404762173,
+      "g10_holdout": 0.5237400090236882,
+      "delta": 0.00511706854747096,
+      "g0_origin": "strategy_switch",
+      "g10_origin": "local_refine"
+    }
+  ],
+  "g0_mean": 0.5137310717247394,
+  "g10_mean": 0.5212125782979038,
+  "comparison": {
+    "mean": 0.007481506573164423,
+    "ci95_lo": -0.005739721585987331,
+    "ci95_hi": 0.02246093119790636,
+    "n": 20,
+    "bootstrap_n": 5000,
+    "bootstrap_seed": 999
+  },
+  "decision": {
+    "verdict": "INCONCLUSIVE",
+    "interpretation": "Second-order-style policy-yield pilot v2. NOT higher-order RSI proof. NOT independent replication."
+  }
+}
