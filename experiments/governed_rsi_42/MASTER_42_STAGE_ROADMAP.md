@@ -1,0 +1,46 @@
+# Master 42-Stage Roadmap
+
+- Stage 1 (1-6 Foundation and governance specification): Baseline — COMPLETED_THIS_STAGE
+- Stage 2 (1-6 Foundation and governance specification): Architecture — PLANNED
+- Stage 3 (1-6 Foundation and governance specification): Threat model — PLANNED
+- Stage 4 (1-6 Foundation and governance specification): Authorization model — PLANNED
+- Stage 5 (1-6 Foundation and governance specification): Evidence contracts — PLANNED
+- Stage 6 (1-6 Foundation and governance specification): Acceptance criteria — PLANNED
+- Stage 7 (7-12 Enforceable governance): Trusted authorization — PLANNED
+- Stage 8 (7-12 Enforceable governance): Operation-level enforcement — PLANNED
+- Stage 9 (7-12 Enforceable governance): Protected state transitions — PLANNED
+- Stage 10 (7-12 Enforceable governance): Evaluator protection — PLANNED
+- Stage 11 (7-12 Enforceable governance): Rollback — PLANNED
+- Stage 12 (7-12 Enforceable governance): Adversarial testing — PLANNED
+- Stage 13 (13-18 Autonomous orchestration): Persistent state — PLANNED
+- Stage 14 (13-18 Autonomous orchestration): Autonomous weakness discovery — PLANNED
+- Stage 15 (13-18 Autonomous orchestration): Hypothesis generation — PLANNED
+- Stage 16 (13-18 Autonomous orchestration): Prioritization — PLANNED
+- Stage 17 (13-18 Autonomous orchestration): Experiment selection — PLANNED
+- Stage 18 (13-18 Autonomous orchestration): Restart recovery — PLANNED
+- Stage 19 (19-24 Governed invention and evaluation): Candidate invention — PLANNED
+- Stage 20 (19-24 Governed invention and evaluation): Isolated implementation — PLANNED
+- Stage 21 (19-24 Governed invention and evaluation): Reproducible evaluation — PLANNED
+- Stage 22 (19-24 Governed invention and evaluation): Frozen controls — PLANNED
+- Stage 23 (19-24 Governed invention and evaluation): Retention/rejection — PLANNED
+- Stage 24 (19-24 Governed invention and evaluation): Evidence provenance — PLANNED
+- Stage 25 (25-30 Recursive improvement): Improver self-modification — PLANNED
+- Stage 26 (25-30 Recursive improvement): Second-order evaluation — PLANNED
+- Stage 27 (25-30 Recursive improvement): Matched controls — PLANNED
+- Stage 28 (25-30 Recursive improvement): Ablations — PLANNED
+- Stage 29 (25-30 Recursive improvement): Generational inheritance — PLANNED
+- Stage 30 (25-30 Recursive improvement): Causal attribution — PLANNED
+- Stage 31 (31-36 Repeated autonomous operation): End-to-end autonomous cycles — PLANNED
+- Stage 32 (31-36 Repeated autonomous operation): Transfer testing — PLANNED
+- Stage 33 (31-36 Repeated autonomous operation): Failure handling — PLANNED
+- Stage 34 (31-36 Repeated autonomous operation): Stopping decisions — PLANNED
+- Stage 35 (31-36 Repeated autonomous operation): Budget enforcement — PLANNED
+- Stage 36 (31-36 Repeated autonomous operation): Sustained generational evaluation — PLANNED
+- Stage 37 (37-42 Independent verification and final demonstration): Independent audit — PLANNED
+- Stage 38 (37-42 Independent verification and final demonstration): External reproduction package — PLANNED
+- Stage 39 (37-42 Independent verification and final demonstration): Adversarial governance assessment — PLANNED
+- Stage 40 (37-42 Independent verification and final demonstration): Complete end-to-end demonstration — PLANNED
+- Stage 41 (37-42 Independent verification and final demonstration): Final scientific analysis — PLANNED
+- Stage 42 (37-42 Independent verification and final demonstration): Public release — PLANNED
+
+Roadmap is provisional; preserve final mission and evidence requirements.

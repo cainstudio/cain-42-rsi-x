@@ -1,0 +1,75 @@
+{
+  "schema": "cain42.stage1.baseline_inventory.v1",
+  "date": "2026-12-20",
+  "commit": "979518a587b7a411afd2927221d181af8c5d420f",
+  "branch": "campaign4f13-trust-boundary-hardening-audit-2026-12-20",
+  "components": [
+    {
+      "component": "run_rsix.py / run_all / run_generation",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "evidence": "dev runs C2/C3 executed; produces lineage artifacts",
+      "notes": "scripted G0-G5; not open-ended autonomous loop"
+    },
+    {
+      "component": "invention_engine",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "evidence": "improver/invention_engine/invent.py; used in C2/C3",
+      "notes": "human-authored grammar/templates disclosed"
+    },
+    {
+      "component": "evaluation_engine",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "evidence": "improver/evaluation_engine/evaluator.py; deterministic seeded tasks"
+    },
+    {
+      "component": "policy self-modification",
+      "status": "IMPLEMENTED_NOT_INTEGRATED",
+      "evidence": "improver/self_modification/self_modify.py; C2/C3 inconclusive",
+      "notes": "executes but no validated second-order gain"
+    },
+    {
+      "component": "autonomous orchestrator (persistent next-cycle selection)",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "none",
+      "notes": "fixed script only"
+    },
+    {
+      "component": "generation inheritance/provenance records",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": "generation config/lineage json written by run_rsix",
+      "notes": "not a full guarded lifecycle"
+    },
+    {
+      "component": "durable auth ledger prototype",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "evidence": "experiments/campaign4f10/auth_ledger.py (6/6 tests)"
+    },
+    {
+      "component": "operation-level state mutation guard (one op)",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "evidence": "experiments/campaign4f12/generation_promotion.py (10/10 tests)",
+      "notes": "not wired to all real ops"
+    },
+    {
+      "component": "trust-boundary hardened variant",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "evidence": "experiments/campaign4f13 (7/7)",
+      "notes": "same-privilege env/key bypass remains possible"
+    },
+    {
+      "component": "universal execution enforcement",
+      "status": "FAILED",
+      "evidence": "4F.4-4F.7 audits; 8 runners guarded on 4F.6 line only; many paths unresolved"
+    },
+    {
+      "component": "sealed holdout/transfer gate enforcement",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "policy in prereg drafts only"
+    },
+    {
+      "component": "independent external replication",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "0"
+    }
+  ]
+}

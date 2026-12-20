@@ -1,4 +1,24 @@
 # RSI-X (CAIN-42 RSI-X proof-of-work)
+## About FIRME AI / CAIN-42
+
+FIRME AI is developing CAIN-42, an experimental governed recursive self-improvement research platform.
+
+CAIN-42 combines an evolving improvement lifecycle with authorization boundaries, execution controls, candidate evaluation, retention/rejection gates, generational provenance, and reproducible evidence.
+
+Its architectural principle is: **NO AUTHORIZATION → NO EXECUTION.**
+
+Its research objective is to evaluate whether increasingly autonomous AI improvement can operate within explicit governance boundaries while preserving independent evaluation and verifiable evidence.
+
+The platform investigates five connected capabilities:
+1. Governed modification and execution (scoped/prototype controls; not universal enforcement).
+2. Evidence-based candidate evaluation and retention/rejection gates.
+3. Recursive improvement of the improvement process.
+4. Generational inheritance and reproducibility.
+5. Independent verification and bounded autonomy.
+
+**Current status:** experimental/prototype evidence only; no demonstrated autonomous closed RSI, no validated second-order/generational RSI, no universal enforcement, no independent external replication.
+
+See: `experiments/governed_rsi_42/` (Stage 1 baseline/spec) and `EVIDENCE_INDEX_PUBLIC.md`.
 
 **AGI: NOT ESTABLISHED. FULL RSI: NOT ESTABLISHED. Scoped evidence only.**
 

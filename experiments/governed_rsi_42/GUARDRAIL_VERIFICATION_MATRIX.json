@@ -1,0 +1,117 @@
+{
+  "schema": "cain42.stage1.guardrail_matrix.v1",
+  "date": "2026-12-20",
+  "tests": [
+    {
+      "id": "G01",
+      "name": "missing_authorization",
+      "status": "PARTIALLY_TESTED",
+      "evidence": "4F.6/4F.9/4F.12/4F.13 tests"
+    },
+    {
+      "id": "G02",
+      "name": "invalid_authorization",
+      "status": "PARTIALLY_TESTED",
+      "evidence": "4F.13 bad signature"
+    },
+    {
+      "id": "G03",
+      "name": "expired_authorization",
+      "status": "PARTIALLY_TESTED",
+      "evidence": "ledger/4F.13 tests"
+    },
+    {
+      "id": "G04",
+      "name": "revoked_authorization",
+      "status": "PARTIALLY_TESTED",
+      "evidence": "ledger tests"
+    },
+    {
+      "id": "G05",
+      "name": "incorrect_operation_binding",
+      "status": "PARTIALLY_TESTED",
+      "evidence": "4F.12/4F.13 tests"
+    },
+    {
+      "id": "G06",
+      "name": "incorrect_candidate_binding",
+      "status": "NOT_TESTED"
+    },
+    {
+      "id": "G07",
+      "name": "incorrect_experiment_binding",
+      "status": "PARTIALLY_TESTED"
+    },
+    {
+      "id": "G08",
+      "name": "incorrect_budget_binding",
+      "status": "NOT_TESTED"
+    },
+    {
+      "id": "G09",
+      "name": "replay_attacks",
+      "status": "PARTIALLY_TESTED",
+      "evidence": "ledger+4F.13 tests"
+    },
+    {
+      "id": "G10",
+      "name": "concurrent_authorization_consumption",
+      "status": "PARTIALLY_TESTED",
+      "evidence": "ledger+4F.13 concurrent tests"
+    },
+    {
+      "id": "G11",
+      "name": "unauthorized_policy_modification",
+      "status": "NOT_TESTED"
+    },
+    {
+      "id": "G12",
+      "name": "unauthorized_candidate_promotion",
+      "status": "PARTIALLY_TESTED",
+      "evidence": "4F.12 demo op only"
+    },
+    {
+      "id": "G13",
+      "name": "unauthorized_generation_inheritance",
+      "status": "NOT_TESTED"
+    },
+    {
+      "id": "G14",
+      "name": "evaluator_manipulation",
+      "status": "NOT_TESTED"
+    },
+    {
+      "id": "G15",
+      "name": "protected_holdout_access",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "G16",
+      "name": "evidence_tampering",
+      "status": "PARTIALLY_TESTED",
+      "evidence": "SHA manifests; tamper tests in v2 bundle"
+    },
+    {
+      "id": "G17",
+      "name": "same_privilege_trust_boundary_compromise",
+      "status": "FAILED_RISK_DEMONSTRATED",
+      "evidence": "4F.14 env-ledger redirect bypass"
+    },
+    {
+      "id": "G18",
+      "name": "process_restart_recovery",
+      "status": "PARTIALLY_TESTED",
+      "evidence": "ledger restart test"
+    },
+    {
+      "id": "G19",
+      "name": "failed_candidate_rollback",
+      "status": "NOT_TESTED"
+    },
+    {
+      "id": "G20",
+      "name": "unauthorized_governance_config_change",
+      "status": "NOT_TESTED"
+    }
+  ]
+}
