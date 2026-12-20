@@ -1,0 +1,12 @@
+{
+  "baseline": "6f23d4f56e5c7bc7f0ee828773966740fca7455f",
+  "test": "real_process_sigkill_after_g0_lineage_detected",
+  "result": "process terminated; G0+G1 already committed at kill time; no duplicate consumption; manifest entries all COMMITTED; filesystem consistent with manifest",
+  "limitations": [
+    "kill timing not precisely at G0-only boundary (G1 also completed before kill)",
+    "single scenario",
+    "no restart/resume proof",
+    "4F.14 unresolved"
+  ],
+  "verdict": "PARTIAL"
+}
