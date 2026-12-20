@@ -1,0 +1,29 @@
+{
+  "run": {
+    "blocked": "{\"ok\": false, \"error\": \"operation_budget_exhausted\", \"protected_mutation\": \"commit_generation\", \"target\": \"/tmp/tmpjmyvghmz/run/generations/G3\"}",
+    "consumptions": 4,
+    "artifacts": 33,
+    "manifest": 32,
+    "reconcile_ok": false,
+    "unaccounted": 1,
+    "missing": 0,
+    "hash_mismatch": 0
+  },
+  "reconciliation": {
+    "ok": false,
+    "verdict": "FAIL",
+    "artifacts_count": 33,
+    "consumptions_count": 4,
+    "manifest_count": 32,
+    "missing_expected_artifacts": [],
+    "unaccounted_artifacts": [
+      {
+        "path": "/tmp/tmpjmyvghmz/run/experiments/preregistrations/preregistration.json",
+        "sha256": "9db6842091ae73334d1270c46bbc4213f0b85beb57ed2ec450350c9f232d74d4",
+        "bytes": 1168
+      }
+    ],
+    "hash_mismatch": [],
+    "note": "Per-artifact when manifest exists; coarse fallback otherwise."
+  }
+}
