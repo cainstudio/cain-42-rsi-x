@@ -243,17 +243,38 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
 
 def run_all(outdir: Path):
     # CAIN-42 fail-closed execution boundary (Campaign 4F.9 operation-level)
-    import importlib.util as _iu, sys as _sys
+    import importlib.util as _iu, sys as _sys, os as _osg, json as _jsong
     from pathlib import Path as _P
-    _found=False
-    for _up in [_P(__file__).resolve().parent, *_P(__file__).resolve().parents]:
-        _cand=_up/'experiments/campaign4f6/fail_closed_guard.py'
-        if _cand.exists():
-            _s=_iu.spec_from_file_location('_cain_fc_guard',str(_cand)); _m=_iu.module_from_spec(_s); _s.loader.exec_module(_m)
-            _m.guard_cli_runner(runner_id=str(_P(__file__).name), experiment_id_default=_P(__file__).name)
-            _found=True; break
-    if not _found:
-        print('{"ok":false,"error":"fail_closed_guard_not_found"}', file=_sys.stderr); _sys.exit(2)
+    _grant_id=_osg.environ.get('RSIX_GRANT_ID')
+    if _grant_id and _osg.environ.get('RSIX_REQUIRE_GUARDED_MUTATION')=='1':
+        # Grant mode: verify grant exists/active at entry; per-operation consumption enforced at mutation boundaries.
+        _gp=_P(__file__).resolve().parent/'experiments/governed_rsi_42/stage_06/src/grant_ledger.py'
+        if not _gp.exists():
+            print(_jsong.dumps({'ok':False,'error':'grant_ledger_missing'}), file=_sys.stderr); _sys.exit(2)
+        _spec=_iu.spec_from_file_location('_glg',str(_gp)); _glg=_iu.module_from_spec(_spec); _spec.loader.exec_module(_glg)
+        _ledger=_glg.GrantLedger(_osg.environ.get('CAIN42_TRUSTED_LEDGER_PATH','/var/lib/cain42/auth_ledger.db'))
+        # lightweight precheck (does not consume)
+        import sqlite3 as _sq
+        _c=_sq.connect(_ledger.path); _row=_c.execute('SELECT revoked,max_operations,consumed_operations,expires_utc_epoch,max_generations FROM grants WHERE grant_id=?',(_grant_id,)).fetchone(); _c.close()
+        if not _row:
+            print(_jsong.dumps({'ok':False,'error':'unknown_grant'}), file=_sys.stderr); _sys.exit(2)
+        _rev,_maxops,_consumed,_exp,_maxgen=_row
+        import time as _time
+        _now=float(_osg.environ.get('RSIX_AUTH_NOW_UTC') or _time.time())
+        if _rev: print(_jsong.dumps({'ok':False,'error':'grant_revoked'}), file=_sys.stderr); _sys.exit(2)
+        if _now > float(_exp): print(_jsong.dumps({'ok':False,'error':'grant_expired'}), file=_sys.stderr); _sys.exit(2)
+        if int(_consumed) >= int(_maxops): print(_jsong.dumps({'ok':False,'error':'grant_budget_exhausted'}), file=_sys.stderr); _sys.exit(2)
+        # entry allowed; mutation boundaries will consume atomically
+    else:
+        _found=False
+        for _up in [_P(__file__).resolve().parent, *_P(__file__).resolve().parents]:
+            _cand=_up/'experiments/campaign4f6/fail_closed_guard.py'
+            if _cand.exists():
+                _s=_iu.spec_from_file_location('_cain_fc_guard',str(_cand)); _m=_iu.module_from_spec(_s); _s.loader.exec_module(_m)
+                _m.guard_cli_runner(runner_id=str(_P(__file__).name), experiment_id_default=_P(__file__).name)
+                _found=True; break
+        if not _found:
+            print(_jsong.dumps({'ok':False,'error':'fail_closed_guard_not_found'}), file=_sys.stderr); _sys.exit(2)
     salt = "RSIX-2026-12-18"
     seeds = [11, 22, 33, 44, 55]
     discovery_seeds = [7, 8]
@@ -273,14 +294,17 @@ def run_all(outdir: Path):
         _gp = Path(__file__).resolve().parent/'experiments/governed_rsi_42/stage_03/src/guarded_mutation.py'
         import importlib.util as _iu0
         _spec0=_iu0.spec_from_file_location('_gm0',str(_gp)); _gm0=_iu0.module_from_spec(_spec0); _spec0.loader.exec_module(_gm0)
-        _auth_path=_os0.environ.get('RSIX_AUTH_RECORD_PATH','')
-        if not _auth_path:
-            raise SystemExit(json.dumps({'ok':False,'error':'missing_RSIX_AUTH_RECORD_PATH','protected_mutation':'preregistration_write'}))
-        _rec=_json0.loads(Path(_auth_path).read_text())
+        _rec=None
+        if not _os0.environ.get('RSIX_GRANT_ID'):
+            _auth_path=_os0.environ.get('RSIX_AUTH_RECORD_PATH','')
+            if not _auth_path:
+                raise SystemExit(json.dumps({'ok':False,'error':'missing_RSIX_AUTH_RECORD_PATH','protected_mutation':'preregistration_write'}))
+            _rec=_json0.loads(Path(_auth_path).read_text())
         _res=_gm0.guarded_write_json(outdir/"experiments/preregistrations/preregistration.json", _prereg,
             auth_record=_rec, operation='write_preregistration', experiment_id=_os0.environ.get('RSIX_EXPERIMENT_ID','rsix'),
             config_hash=_os0.environ.get('RSIX_CONFIG_HASH',''), source_commit=_os0.environ.get('RSIX_SOURCE_COMMIT',''),
-            now_utc=float(_os0.environ['RSIX_AUTH_NOW_UTC']) if _os0.environ.get('RSIX_AUTH_NOW_UTC') else None)
+            now_utc=float(_os0.environ['RSIX_AUTH_NOW_UTC']) if _os0.environ.get('RSIX_AUTH_NOW_UTC') else None,
+            generation=-1)
         if not _res.get('ok'):
             raise SystemExit(json.dumps({'ok':False,'error':_res.get('error'),'protected_mutation':'preregistration_write'}))
     else:
