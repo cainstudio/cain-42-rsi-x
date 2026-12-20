@@ -1,0 +1,78 @@
+{
+  "schema": "rsix.campaign4f2.execution_path_inventory.v1",
+  "generated_at": "2026-12-20",
+  "paths": [
+    {
+      "path": "run_campaign3.py",
+      "entry": "__main__",
+      "can_launch_compute": true,
+      "can_modify_state": false,
+      "can_promote": false,
+      "protected_by_canonical_gate": false,
+      "enforcement": "NONE",
+      "note": "direct script"
+    },
+    {
+      "path": "run_campaign4_dev_pilot.py",
+      "entry": "__main__",
+      "can_launch_compute": true,
+      "can_modify_state": false,
+      "can_promote": false,
+      "protected_by_canonical_gate": false,
+      "enforcement": "NONE"
+    },
+    {
+      "path": "experiments/campaign4b/run_campaign4b_dev.py",
+      "entry": "__main__",
+      "can_launch_compute": true,
+      "can_modify_state": false,
+      "can_promote": false,
+      "protected_by_canonical_gate": false,
+      "enforcement": "NONE"
+    },
+    {
+      "path": "experiments/campaign4c/run_campaign4c_dev.py",
+      "entry": "__main__",
+      "can_launch_compute": true,
+      "can_modify_state": false,
+      "can_promote": false,
+      "protected_by_canonical_gate": false,
+      "enforcement": "NONE"
+    },
+    {
+      "path": "experiments/campaign4f/execution_gate/runner_gate.py",
+      "entry": "main()",
+      "can_launch_compute": true,
+      "can_modify_state": false,
+      "can_promote": false,
+      "protected_by_canonical_gate": "PARTIAL (self is a gate; not HMAC canonical)",
+      "enforcement": "runner_gate (non-HMAC)"
+    },
+    {
+      "path": "experiments/campaign4f1/authorization_gate.py",
+      "entry": "authorize()",
+      "can_launch_compute": false,
+      "can_modify_state": false,
+      "can_promote": false,
+      "protected_by_canonical_gate": "IS_GATE_CANDIDATE",
+      "enforcement": "HMAC gate module (not wired into runners)"
+    },
+    {
+      "path": "experiments/campaign4f1/run_experiment_gate.py",
+      "entry": "__main__",
+      "can_launch_compute": true,
+      "can_modify_state": false,
+      "can_promote": false,
+      "protected_by_canonical_gate": "USES_4F1_GATE",
+      "enforcement": "4f1 gate wrapper"
+    }
+  ],
+  "summary": {
+    "total_known": 7,
+    "protected": 1,
+    "partial": 2,
+    "unprotected_compute_paths": 4,
+    "unknown_paths": "LIKELY MORE (full repo audit not completed)"
+  },
+  "status": "PARTIAL_NOT_SYSTEM_WIDE"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "rsix.campaign4f2.branch_provenance.v1",
+  "generated_at": "2026-12-20",
+  "remote": "https://github.com/cainstudio/cain-42-rsi-x.git",
+  "verified_remote_branches": {
+    "main": "f988c64a53a5eb7a889e51b28d03ff35df29a4c9",
+    "campaign4b-dev-evidence-2026-12-20": "9ae1ccd0048c58e809d1d6edb5be5c08b837cb8d",
+    "campaign4c-instrumented-discovery-2026-12-20": "505ebe36f1368ed622ebf473afc97eea879ff1fb",
+    "campaign4f-repro-audit-2026-12-20": "541f3a9b859a3e5f0f32e112e91a8720cf4c054a",
+    "campaign4f1-auth-gate-2026-12-20": "7eb669292d056ccc594a76ed54bec6dc6d96a337",
+    "research/campaign4b-dev-2026-12-20": "3bec041078c7b8c4d3ce25c45ae7ce30e0fa655b"
+  },
+  "reported_not_found_on_remote": [
+    "60183b1 (full hash not found)"
+  ],
+  "notes": [
+    "Branches are not linear; 4f1 and 4f repro-audit are separate branches off earlier bases.",
+    "campaign4c-instrumented-discovery-2026-12-20 contains 4D/4F work published by this session; 4f1 contains HMAC gate by another commit."
+  ]
+}

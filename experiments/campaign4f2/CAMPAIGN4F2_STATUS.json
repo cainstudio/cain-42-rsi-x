@@ -1,0 +1,17 @@
+{
+  "schema":"rsix.campaign4f2.status.v1","date":"2026-12-20","status":"PARTIAL_BLOCKED",
+  "gates":{
+    "A_implementation_reconciliation":"PARTIAL",
+    "B_execution_coverage":"PARTIAL_FAIL_RISK (known unprotected compute paths)",
+    "C_trusted_authority":"BLOCKED (no operational external key custody/issuer service tested)",
+    "D_adversarial_security":"PARTIAL (gate-level tests exist; system-wide bypass tests incomplete)",
+    "E_evidence_lineage":"PARTIAL (minimal graph; full C3-C4C lineage incomplete)",
+    "F_research_memory":"PARTIAL",
+    "G_resource_planning":"PARTIAL (estimate recomputed from frozen dev SD; raw-trial audit limited)",
+    "H_external_reproduction_readiness":"PARTIAL (package exists; no independent replication)"
+  },
+  "canonical_gate":"experiments/campaign4f1/authorization_gate.py (HMAC, candidate)",
+  "legacy_gate":"experiments/campaign4f/execution_gate/runner_gate.py",
+  "independent_external_replication":0,
+  "confirmatory_ready":false
+}
