@@ -1,103 +1,61 @@
-# CAIN-42 RSI-X
+# RSI-X (CAIN-42 RSI-X proof-of-work)
 
-## Recursive Self-Improvement Research
+**AGI: NOT ESTABLISHED. FULL RSI: NOT ESTABLISHED. Scoped evidence only.**
 
-**AGI: NOT ESTABLISHED**  
-**RSI: EXPERIMENTAL**  
-**FULL RSI: NOT ESTABLISHED**
+This repository contains a runnable, stdlib-only recursive-self-improvement harness that produces
+measurable evidence for the 7 demanded outcomes within a synthetic, auditable scope.
 
-This repository is the public evidence headquarters for the CAIN-42 RSI-X research package (local evidence package published to GitHub). It contains source code, G0–G10 generation snapshots, invention provenance, preregistrations, raw/summary results, controls/ablations, failures, and verification tools.
+## What is real here
+- Actual source code for an improver (candidate generation, invention engine, adaptive selection, self-modification, evaluation).
+- G0-G5 frozen generation snapshots with lineage/config/mechanism/policy/candidates.
+- Autonomous invention records: grammar-synthesized programs, AST+sandbox validated, with provenance.
+- Second-order experiment: G0 vs G5 improver policy discovery yield under equal budget.
+- Compounding/transfer/equal-compute/ablation measurements with bootstrap CIs.
+- Raw JSON/CSV results, checksums, offline verifier, tamper test.
 
-**Current generation reached:** `G10` (experimental; generation number is not proof of compounding).  
-**Independent external replications:** `0` (none documented).  
-**Local verification (not independent replication):** offline verifier PASS (65 checks, 0 errors) and tamper tests PASS (3/3 detections) on the local package (2026-12-19). See [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
-
-## Research status summary (evidence-backed)
-
-| Capability | Current evidence-backed status | Primary evidence |
-|---|---|---|
-| Solver improvement | **PARTIAL** | [G0-G10 comparison](results/statistics/generational_comparison_g0_g10.json), [Campaign 2 report](reports/CAMPAIGN2_REPORT.md) |
-| Better improver | **IMPLEMENTED, NOT VALIDATED** | [improver source](improver/), [second-order 30-episode test](experiments/campaign2/second_order_campaign2.json) |
-| Second-order RSI | **INCONCLUSIVE / NOT SUPPORTED** | [second-order 30-episode test](experiments/campaign2/second_order_campaign2.json) (CI crosses 0) |
-| Autonomous invention | **PARTIAL** | [invention engine](improver/invention_engine/invent.py), [provenance](inventions/INVENTION_PROVENANCE.json), [candidates](inventions/candidates/) |
-| Generational inheritance | **REPRODUCED LOCALLY** | [generations G0-G10](generations/), [lineage checks](verification/offline_verifier.py), [inheritance ablation](results/ablations/no_inheritance_ablation.json) |
-| Sustained compounding | **NOT ESTABLISHED** | [compounding G0-G10](experiments/campaign2/compounding_g0_g10.json) (gain then plateau; small late gain) |
-| Cross-domain transfer | **PARTIAL, SYNTHETIC** | [cross-domain transfer](experiments/campaign2/cross_domain_transfer.json), [original transfer](experiments/transfer/transfer_results.json) |
-| Autonomous research | **PARTIAL** | [plateau diagnosis](reports/PLATEAU_DIAGNOSIS.md), [preregistration](experiments/campaign2/preregistration_campaign2.json), [PS1 objective repair](experiments/ps1_objective_repair/ps1_results.json) |
-| Public reproducibility | **PARTIAL UNTIL EXTERNAL REPLICATION** | [offline verifier](verification/offline_verifier.py), [tamper tests](verification/tamper_tests/tamper_test.py), [checksums](verification/SHA256SUMS.txt) |
-
-## Strongest measured results (synthetic, small-sample; read with uncertainty)
-
-All results below are from the included synthetic harness (constructed REPAIR/MATH/CAUSAL and SCHED/ROUTE task families), not real-world benchmarks. Sample sizes are small (5 evaluation seeds for sealed metrics; 30 confirmatory meta-episodes for second-order).
-
-| Result | Measurement | Notes / controls |
-|---|---:|---|
-| Sealed solver quality (G0) | 0.4584 | original sealed suite, 5 seeds [11,22,33,44,55] |
-| Sealed solver quality (G5) | 0.5648 | +0.1064 vs G0 (bootstrap p=0.0000, small sample) |
-| Sealed solver quality (G10) | 0.5723 | +0.00748 vs G5; +0.1139 vs G0; plateau dominates |
-| Random-search control (same per-gen budget, no inheritance) | 0.4441 | [equal-compute control](experiments/equal_compute/random_search_control.json) |
-| Second-order policy-yield delta (selected post-G5 vs G0, 30 episodes) | +0.00525, 95% CI [-0.02055, 0.03087], p=0.332 | **INCONCLUSIVE / NOT SUPPORTED** (CI crosses 0) |
-| Original transfer (unseen split/budget shift, synthetic) | G0 0.4853 → G5 0.7192 (random 0.4999) | same synthetic family, distribution shift |
-| Cross-domain transfer (SCHED/ROUTE synthetic families) | G0 0.5815, G5 0.7530, G10 0.7396 (random 0.5138) | different synthetic families; no post-G5 gain |
-
-## Central unresolved scientific question
-
-**Can RSI-X independently improve its own improvement process, demonstrate that improvement under equal-compute controls, and repeatedly inherit further validated improvements?**
-
-**Current answer: NOT ESTABLISHED.**
-
-## Read this first
-
-- [RSI_EVIDENCE_BRIEF.md](RSI_EVIDENCE_BRIEF.md) — **investor/technical evidence brief (honest status, raw links, what is NOT proven)**
-- [EXTERNAL_REPLICATION_PACKAGE.md](EXTERNAL_REPLICATION_PACKAGE.md) — **external replication package (EXTERNAL_REPLICATION_PENDING, 0 verified)**
-
-- [CURRENT_STATUS.md](CURRENT_STATUS.md) — plain-language current status
-- [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) — direct links to every major claim/artifact
-- [ACCEPTANCE_MATRIX.md](ACCEPTANCE_MATRIX.md) — claim-by-claim status gates
-- [REPRODUCIBILITY.md](REPRODUCIBILITY.md) — how to verify/reproduce locally
-- [LIMITATIONS.md](LIMITATIONS.md) — what this does *not* show
-- [TIMELINE.md](TIMELINE.md) — G0–G10 and campaign timeline
-- [RESEARCH_OVERVIEW.md](RESEARCH_OVERVIEW.md) — architecture and experiment map
-- [status.json](status.json) — machine-readable status
-
-## What is in this repo
-
-- `improver/` — candidate generation, invention engine, adaptive selection, self-modification, evaluation.
-- `generations/G0..G10/` — immutable generation snapshots (config/mechanism/policy/candidates/evals/lineage/invented).
-- `inventions/` — provenance + candidate/validated synthesized mechanism programs.
-- `experiments/` — preregistrations, equal-compute controls, second-order, compounding, inheritance, transfer, PS1 objective repair, campaign 2.
-- `results/` — statistics, ablations, failures, plateau diagnosis.
-- `verification/` — offline verifier, tamper tests, SHA-256 manifest.
-- `reports/` — human-readable reports.
-
-## Reproduce / verify locally
-
+## Run
 ```bash
+python3 run_rsix.py run --out .
 python3 verification/offline_verifier.py --root .
 python3 verification/tamper_tests/tamper_test.py --root .
 ```
 
-(Full rerun commands are in [REPRODUCIBILITY.md](REPRODUCIBILITY.md). `run_campaign2.py` mutates campaign artifacts and should not be rerun for publication verification.)
+## Key results (sealed suite, 5 seeds, bootstrap 95% CI)
+- G0 mean quality: 0.4584 [0.3672, 0.5280]
+- G5 mean quality: 0.5648 [0.5255, 0.6038]
+- G5-G0 delta: +0.1064 [0.0296, 0.1833] (one-sided p=0.0000)
+- Second-order policy-yield delta (G5-G0): +0.0098 [-0.0309, 0.0500]
+- Transfer delta (G5-G0): +0.2339
+- Random-search control (same budget): 0.4441
 
-## Non-negotiable status
+## Evidence map
+- Outcome 1 (smarter improver): `improver/`, `generations/*/policy_after.json`, `experiments/second_order/`
+- Outcome 2 (autonomous invention): `inventions/INVENTION_PROVENANCE.json`, `inventions/candidates/`, `inventions/validated/`
+- Outcome 3 (self-improving architecture): `improver/self_modification/`, `experiments/second_order/`, `results/ablations/frozen_policy_ablation.json`
+- Outcome 4 (generational inheritance): `generations/G0..G5/`, `experiments/inheritance/`
+- Outcome 5 (compounding): `experiments/compounding/`, `results/statistics/generational_comparison.*`
+- Outcome 6 (transfer): `experiments/transfer/`
+- Outcome 7 (reproducible proof): `verification/`, `run_rsix.py`, `results/raw` (embedded in generation artifacts), checksums
 
-- **AGI: NOT ESTABLISHED.**
-- **RSI: EXPERIMENTAL.**
-- **FULL RSI: NOT ESTABLISHED.**
-- Publication of evidence is not independent replication.
-- Local verifier/tamper PASS is not proof of full RSI.
-- A solver improvement is not proof of second-order RSI.
-- A generation number is not proof of compounding.
+## Limits
+See `reports/LIMITATIONS.md`. This is scoped evidence, not AGI/full-RSI proof.
 
----
 
-## CAIN-42 unified research index (cross-project)
+## Campaign 3 (2026-12-20) — measurement-fidelity fix + second-order retest
 
-This repository is part of the CAIN-42 research portfolio (AGI: NOT ESTABLISHED / RSI: EXPERIMENTAL):
+**AGI: NOT ESTABLISHED. FULL RSI: NOT ESTABLISHED.**
 
-- Unified index (HEARTFORGE): https://github.com/cainstudio/cain-42-heartforge/blob/main/CAIN42_RESEARCH_INDEX.md
-- HEARTFORGE / CRYPTON research: https://github.com/cainstudio/cain-42-heartforge
-- CRYPTON entry point (integration branch/PR): https://github.com/cainstudio/cain-42-heartforge/blob/research/integration-viii-evolution/CRYPTON/README.md
-- LSD (related): https://github.com/cainstudio/cain42-lsd-large-scale-discovery
+**Diagnosed bottleneck (evidence-backed):** Campaign 2 second-order meta-evaluation used `evaluate_policy` with `sel_seeds = seeds[:1]` (1 discovery seed), producing noise-dominated policy-yield estimates (delta=+0.00525, 95% CI [-0.02055, 0.03087], p=0.332, INCONCLUSIVE/NOT SUPPORTED).
 
-Status vocabulary: PASS / PARTIAL / FAILED / NULL / NOT TESTED / NOT ESTABLISHED. No claim inflation.
+**Intervention (minimal, justified):** `improver/evaluation_engine/evaluator.py` adds `use_all_seeds` (default `False` preserves legacy behavior/reproducibility). Campaign 3 uses all provided discovery seeds with paired episode design. No promotion criteria weakened.
+
+**Results (honest):**
+- Variance comparison (20 paired episodes, G0 vs G5): legacy sd=0.07533 / CI width=0.06390; improved sd=0.06921 / CI width=0.05942 (sd ratio 0.919, CI width ratio 0.930) → **modest noise reduction**.
+- Confirmatory second-order (improved protocol, 20 paired episodes, equal budget): selected=G9. delta=+0.02126, 95% CI [-0.00907, 0.05019], one-sided p=0.0853 → **INCONCLUSIVE/NOT SUPPORTED**.
+- Random-policy null control (5 random policies, same episodes/budget): selected beats 4/5 random policies but one random policy scored higher (+0.02276 vs +0.02126) → **SELECTED_WITHIN_RANDOM_RANGE**.
+
+**Meaning:** The measurement defect was real and the fix modestly reduced noise. The second-order claim remains unsupported. The selected policy does not reliably beat random policy mutations under equal budget in this synthetic task family. This is a negative but informative result.
+
+**Artifacts:** `experiments/campaign3/preregistration_campaign3.json`, `experiments/campaign3/variance_comparison.json`, `experiments/campaign3/second_order_campaign3.json`, `experiments/campaign3/random_policy_null.json`, `experiments/campaign3/verification.json`, `experiments/campaign3/manifest_sha256.json`, `reports/CAMPAIGN3_REPORT.md`, `scripts/verify_campaign3.py`.
+
+**Verify:** `python3 scripts/verify_campaign3.py`

@@ -1,0 +1,460 @@
+{
+  "schema": "rsix.campaign4b.dev.v1",
+  "status": "DEVELOPMENT_ONLY_UNDERPOWERED",
+  "salt": "RSIX-C4B-DEV-2026-12-20",
+  "seeds": [
+    7,
+    8
+  ],
+  "n_trials": 6,
+  "n_candidates": 8,
+  "episodes_per_candidate": 2,
+  "confirm_episodes": 2,
+  "note": "Development/calibration only. Underpowered for confirmatory (see CAMPAIGN4B_POWER_REPORT.json).",
+  "random": {
+    "hold_mean": 0.1959730327336718,
+    "hold_sd": 0.07400461431386643,
+    "delta_vs_baseline_mean": 0.012685845281914071,
+    "delta_vs_baseline_ci95_lo": -0.024094653550579197,
+    "delta_vs_baseline_ci95_hi": 0.052590555589451506,
+    "p_one_sided_vs_baseline": 0.27075,
+    "win_rate_vs_baseline": 0.5,
+    "mean_winners_curse_gap": 0.06179984041529605,
+    "gap_sd": 0.07677895634276515
+  },
+  "guided_c4": {
+    "hold_mean": 0.19608495712634424,
+    "hold_sd": 0.047761305972597964,
+    "delta_vs_baseline_mean": 0.012797769674586549,
+    "delta_vs_baseline_ci95_lo": -0.012932239523136416,
+    "delta_vs_baseline_ci95_hi": 0.038527778872309515,
+    "p_one_sided_vs_baseline": 0.173,
+    "win_rate_vs_baseline": 0.5,
+    "mean_winners_curse_gap": -0.015645931771942276,
+    "gap_sd": 0.05011462532252169
+  },
+  "conservative_lcb": {
+    "hold_mean": 0.2323770851180801,
+    "hold_sd": 0.06908896069892155,
+    "delta_vs_baseline_mean": 0.04908989766632239,
+    "delta_vs_baseline_ci95_lo": 0.016057679134662616,
+    "delta_vs_baseline_ci95_hi": 0.08212211619798217,
+    "p_one_sided_vs_baseline": 0.00175,
+    "win_rate_vs_baseline": 0.8333333333333334,
+    "mean_winners_curse_gap": 0.025121150475655624,
+    "gap_sd": 0.08015754836427924
+  },
+  "reliability_first": {
+    "hold_mean": 0.209585519849077,
+    "hold_sd": 0.041030250409922676,
+    "delta_vs_baseline_mean": 0.02629833239731927,
+    "delta_vs_baseline_ci95_lo": 0.013524382121748113,
+    "delta_vs_baseline_ci95_hi": 0.03688310691727942,
+    "p_one_sided_vs_baseline": 0.0,
+    "win_rate_vs_baseline": 1.0,
+    "mean_winners_curse_gap": -0.010515549954329706,
+    "gap_sd": 0.05004505222294042
+  },
+  "guided_c4_minus_random": {
+    "mean": 0.00011192439267247722,
+    "ci95_lo": -0.03181526345603961,
+    "ci95_hi": 0.029568633384016513,
+    "p_one_sided": 0.46825,
+    "win_rate": 0.6666666666666666
+  },
+  "conservative_lcb_minus_random": {
+    "mean": 0.03640405238440832,
+    "ci95_lo": 0.014123613379386965,
+    "ci95_hi": 0.06181535797980817,
+    "p_one_sided": 0.0,
+    "win_rate": 0.8333333333333334
+  },
+  "reliability_first_minus_random": {
+    "mean": 0.013612487115405197,
+    "ci95_lo": -0.028040018205812377,
+    "ci95_hi": 0.05476207906656202,
+    "p_one_sided": 0.26775,
+    "win_rate": 0.6666666666666666
+  },
+  "reliability_first_minus_guided": {
+    "mean": 0.01350056272273272,
+    "ci95_lo": -0.007525421001404363,
+    "ci95_hi": 0.036191230037681814,
+    "p_one_sided": 0.11475,
+    "win_rate": 0.5
+  },
+  "trials": [
+    {
+      "trial": 0,
+      "methods": {
+        "random": {
+          "selected": "rand_c3",
+          "screen_mean": 0.2750680165228517,
+          "confirm_mean": 0.23090149250190603,
+          "hold_mean": 0.1572984369144513,
+          "hold_ys": [
+            0.13947118573521505,
+            0.17512568809368756
+          ],
+          "delta_vs_baseline": -0.04151520659423391,
+          "winners_curse_gap_screen_minus_hold": 0.11776957960840037,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "guided_c4": {
+          "selected": "guided_c5",
+          "screen_mean": 0.17646646799792715,
+          "confirm_mean": 0.2663505095209977,
+          "hold_mean": 0.17306912815630002,
+          "hold_ys": [
+            0.2041023080636643,
+            0.14203594824893573
+          ],
+          "delta_vs_baseline": -0.0257445153523852,
+          "winners_curse_gap_screen_minus_hold": 0.0033973398416271283,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "conservative_lcb": {
+          "selected": "lcb_c6",
+          "screen_mean": 0.2442810136539794,
+          "confirm_mean": 0.192816474267916,
+          "hold_mean": 0.25160986178013545,
+          "hold_ys": [
+            0.2629484276409933,
+            0.24027129591927754
+          ],
+          "delta_vs_baseline": 0.05279621827145023,
+          "winners_curse_gap_screen_minus_hold": -0.007328848126156057,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "reliability_first": {
+          "selected": "rf_c4_r0",
+          "screen_mean": 0.21344396479958522,
+          "confirm_mean": 0.15999970006120573,
+          "hold_mean": 0.2293158427054621,
+          "hold_ys": [
+            0.26364011265069726,
+            0.19499157276022694
+          ],
+          "delta_vs_baseline": 0.03050219919677688,
+          "winners_curse_gap_screen_minus_hold": -0.01587187790587688,
+          "promotion_decision": "INSUFFICIENT_EVIDENCE",
+          "total_episode_evals": 18
+        }
+      },
+      "baseline_hold_mean": 0.19881364350868522
+    },
+    {
+      "trial": 1,
+      "methods": {
+        "random": {
+          "selected": "rand_c2",
+          "screen_mean": 0.23515592161906382,
+          "confirm_mean": 0.03174512146164454,
+          "hold_mean": 0.28747988498427346,
+          "hold_ys": [
+            0.13490096340554014,
+            0.44005880656300683
+          ],
+          "delta_vs_baseline": 0.047895670527916795,
+          "winners_curse_gap_screen_minus_hold": -0.05232396336520964,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "guided_c4": {
+          "selected": "guided_c2",
+          "screen_mean": 0.19694613429610508,
+          "confirm_mean": 0.09030591631634458,
+          "hold_mean": 0.22002858565948438,
+          "hold_ys": [
+            0.0743796689606292,
+            0.36567750235833957
+          ],
+          "delta_vs_baseline": -0.019555628796872282,
+          "winners_curse_gap_screen_minus_hold": -0.023082451363379303,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "conservative_lcb": {
+          "selected": "lcb_c7",
+          "screen_mean": 0.23462207729842816,
+          "confirm_mean": 0.1445911399428424,
+          "hold_mean": 0.2831425227339577,
+          "hold_ys": [
+            0.17425778725719587,
+            0.39202725821071954
+          ],
+          "delta_vs_baseline": 0.043558308277601016,
+          "winners_curse_gap_screen_minus_hold": -0.048520445435529524,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "reliability_first": {
+          "selected": "rf_c4",
+          "screen_mean": 0.20055889891891474,
+          "confirm_mean": 0.116332017799327,
+          "hold_mean": 0.24063611842582375,
+          "hold_ys": [
+            0.14779322222128488,
+            0.3334790146303626
+          ],
+          "delta_vs_baseline": 0.0010519039694670829,
+          "winners_curse_gap_screen_minus_hold": -0.04007721950690901,
+          "promotion_decision": "INSUFFICIENT_EVIDENCE",
+          "total_episode_evals": 18
+        }
+      },
+      "baseline_hold_mean": 0.23958421445635666
+    },
+    {
+      "trial": 2,
+      "methods": {
+        "random": {
+          "selected": "rand_c2",
+          "screen_mean": 0.27904833305779286,
+          "confirm_mean": 0.27801460599312244,
+          "hold_mean": 0.23877602828947542,
+          "hold_ys": [
+            0.283829685881992,
+            0.19372237069695886
+          ],
+          "delta_vs_baseline": 0.08783016241541136,
+          "winners_curse_gap_screen_minus_hold": 0.040272304768317446,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "guided_c4": {
+          "selected": "guided_c5",
+          "screen_mean": 0.17429968299048126,
+          "confirm_mean": 0.19271248269681496,
+          "hold_mean": 0.20318372247586924,
+          "hold_ys": [
+            0.23742007044501756,
+            0.16894737450672093
+          ],
+          "delta_vs_baseline": 0.05223785660180519,
+          "winners_curse_gap_screen_minus_hold": -0.02888403948538798,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "conservative_lcb": {
+          "selected": "lcb_c1",
+          "screen_mean": 0.22970454445499724,
+          "confirm_mean": 0.10401680238129216,
+          "hold_mean": 0.253214840710164,
+          "hold_ys": [
+            0.2248292754486707,
+            0.28160040597165725
+          ],
+          "delta_vs_baseline": 0.10226897483609992,
+          "winners_curse_gap_screen_minus_hold": -0.023510296255166735,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "reliability_first": {
+          "selected": "rf_c2",
+          "screen_mean": 0.20936246110840298,
+          "confirm_mean": 0.1890794479403558,
+          "hold_mean": 0.1827570547230058,
+          "hold_ys": [
+            0.2684019114484809,
+            0.09711219799753068
+          ],
+          "delta_vs_baseline": 0.03181118884894174,
+          "winners_curse_gap_screen_minus_hold": 0.026605406385397184,
+          "promotion_decision": "CANDIDATE_PASSES_DEV_GATE",
+          "total_episode_evals": 18
+        }
+      },
+      "baseline_hold_mean": 0.15094586587406406
+    },
+    {
+      "trial": 3,
+      "methods": {
+        "random": {
+          "selected": "rand_c1",
+          "screen_mean": 0.25654740832676626,
+          "confirm_mean": 0.13960889270093682,
+          "hold_mean": 0.27311757940020465,
+          "hold_ys": [
+            0.25019436396511097,
+            0.29604079483529827
+          ],
+          "delta_vs_baseline": 0.04663575578837387,
+          "winners_curse_gap_screen_minus_hold": -0.01657017107343839,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "guided_c4": {
+          "selected": "guided_c7",
+          "screen_mean": 0.1840390777526578,
+          "confirm_mean": 0.10599504168485202,
+          "hold_mean": 0.2833238780471059,
+          "hold_ys": [
+            0.3278850697979112,
+            0.23876268629630054
+          ],
+          "delta_vs_baseline": 0.056842054435275124,
+          "winners_curse_gap_screen_minus_hold": -0.09928480029444811,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "conservative_lcb": {
+          "selected": "lcb_c2",
+          "screen_mean": 0.27874122790357186,
+          "confirm_mean": 0.24727450038349805,
+          "hold_mean": 0.3224019340951517,
+          "hold_ys": [
+            0.33650859843779923,
+            0.30829526975250415
+          ],
+          "delta_vs_baseline": 0.09592011048332094,
+          "winners_curse_gap_screen_minus_hold": -0.04366070619157986,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "reliability_first": {
+          "selected": "rf_c4",
+          "screen_mean": 0.16999135116696823,
+          "confirm_mean": 0.30166250312463755,
+          "hold_mean": 0.27341814435525014,
+          "hold_ys": [
+            0.26752909494087274,
+            0.2793071937696275
+          ],
+          "delta_vs_baseline": 0.04693632074341936,
+          "winners_curse_gap_screen_minus_hold": -0.1034267931882819,
+          "promotion_decision": "CANDIDATE_PASSES_DEV_GATE",
+          "total_episode_evals": 18
+        }
+      },
+      "baseline_hold_mean": 0.22648182361183078
+    },
+    {
+      "trial": 4,
+      "methods": {
+        "random": {
+          "selected": "rand_c0",
+          "screen_mean": 0.2545905207800535,
+          "confirm_mean": 0.12704389103156277,
+          "hold_mean": 0.12143771791084806,
+          "hold_ys": [
+            0.11965306821937077,
+            0.12322236760232536
+          ],
+          "delta_vs_baseline": -0.022252730420167954,
+          "winners_curse_gap_screen_minus_hold": 0.13315280286920544,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "guided_c4": {
+          "selected": "guided_c5",
+          "screen_mean": 0.14547216555697523,
+          "confirm_mean": 0.06309269901834622,
+          "hold_mean": 0.16232755511169372,
+          "hold_ys": [
+            0.09160203443739207,
+            0.23305307578599538
+          ],
+          "delta_vs_baseline": 0.018637106780677704,
+          "winners_curse_gap_screen_minus_hold": -0.016855389554718492,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "conservative_lcb": {
+          "selected": "lcb_c6",
+          "screen_mean": 0.2998350027343003,
+          "confirm_mean": 0.1216289147252611,
+          "hold_mean": 0.16193009632013294,
+          "hold_ys": [
+            0.09481439253260132,
+            0.22904580010766457
+          ],
+          "delta_vs_baseline": 0.018239647989116925,
+          "winners_curse_gap_screen_minus_hold": 0.13790490641416736,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "reliability_first": {
+          "selected": "rf_c5_r0",
+          "screen_mean": 0.19345911372825322,
+          "confirm_mean": 0.14789881454025888,
+          "hold_mean": 0.15862252397076698,
+          "hold_ys": [
+            0.10796734779853018,
+            0.2092777001430038
+          ],
+          "delta_vs_baseline": 0.014932075639750964,
+          "winners_curse_gap_screen_minus_hold": 0.03483658975748624,
+          "promotion_decision": "CANDIDATE_PASSES_DEV_GATE",
+          "total_episode_evals": 18
+        }
+      },
+      "baseline_hold_mean": 0.14369044833101602
+    },
+    {
+      "trial": 5,
+      "methods": {
+        "random": {
+          "selected": "rand_c1",
+          "screen_mean": 0.24622703858727896,
+          "confirm_mean": 0.1623134075566341,
+          "hold_mean": 0.09772854890277788,
+          "hold_ys": [
+            0.08238333322847302,
+            0.11307376457708274
+          ],
+          "delta_vs_baseline": -0.042478580025815726,
+          "winners_curse_gap_screen_minus_hold": 0.14849848968450108,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "guided_c4": {
+          "selected": "guided_c1",
+          "screen_mean": 0.20541062353226547,
+          "confirm_mean": 0.18283689272495876,
+          "hold_mean": 0.13457687330761237,
+          "hold_ys": [
+            0.12690982103125992,
+            0.14224392558396481
+          ],
+          "delta_vs_baseline": -0.005630255620981239,
+          "winners_curse_gap_screen_minus_hold": 0.0708337502246531,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "conservative_lcb": {
+          "selected": "lcb_c3",
+          "screen_mean": 0.25780554751713747,
+          "confirm_mean": 0.2877658487130116,
+          "hold_mean": 0.1219632550689389,
+          "hold_ys": [
+            0.1334362887844619,
+            0.11049022135341591
+          ],
+          "delta_vs_baseline": -0.018243873859654702,
+          "winners_curse_gap_screen_minus_hold": 0.13584229244819856,
+          "promotion_decision": null,
+          "total_episode_evals": 18
+        },
+        "reliability_first": {
+          "selected": "rf_c0_base",
+          "screen_mean": 0.20760402964635932,
+          "confirm_mean": 0.16622700862598078,
+          "hold_mean": 0.1727634349141532,
+          "hold_ys": [
+            0.20906578266520737,
+            0.13646108716309902
+          ],
+          "delta_vs_baseline": 0.032556305985559586,
+          "winners_curse_gap_screen_minus_hold": 0.03484059473220613,
+          "promotion_decision": "CANDIDATE_PASSES_DEV_GATE",
+          "total_episode_evals": 18
+        }
+      },
+      "baseline_hold_mean": 0.1402071289285936
+    }
+  ]
+}

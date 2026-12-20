@@ -175,16 +175,21 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
             "mean_regret": mean_regret, "by_domain": by_domain, "n_evals": len(rows),
             "oracle_calls": sum(r["used"] for r in rows)}
 
-def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, seeds: List[int] = None) -> Dict[str, Any]:
+def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, seeds: List[int] = None, use_all_seeds: bool = False) -> Dict[str, Any]:
     """Evaluate an improver policy by how good a mechanism it discovers on a dev suite.
-    This is the metric for second-order improvement."""
+    This is the metric for second-order improvement.
+
+    use_all_seeds=False (default) preserves legacy behavior (seeds[:1]) for
+    reproducibility of prior campaigns. Campaign 3+ should pass use_all_seeds=True
+    to reduce selection noise (a diagnosed bottleneck in campaign 2).
+    """
     from improver.candidate_generation.generator import generate_candidates
     from improver.adaptive_selection.selector import AdaptiveSelector
     from improver.invention_engine.invent import invent_mechanisms
     if seeds is None:
         seeds = [0, 1]
     dev_tasks = make_task_suite(salt, "dev", dev_per_domain, budget=policy.get("eval_budget", 16))
-    sel_seeds = seeds[:1]
+    sel_seeds = list(seeds) if use_all_seeds else seeds[:1]
     # start from baseline mechanism
     incumbent = {"id": "baseline", "strategy": "epsilon_greedy", "epsilon": 0.3, "ucb_c": 1.0, "prior": 0.5, "warmup": 1, "kind": "param"}
     inc_score = evaluate_mechanism(incumbent, dev_tasks, sel_seeds)["mean_quality"]

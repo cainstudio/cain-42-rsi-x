@@ -1,0 +1,183 @@
+{
+  "schema": "cain42.ecosystem_evidence_index.v1",
+  "generated_at": "2026-12-20",
+  "scope": "Local workspace evidence index. Not a claim of AGI, full RSI, or production integration.",
+  "systems": {
+    "RSI-X": {
+      "path": "/root/RSI-X",
+      "status": "EXPERIMENTAL",
+      "latest_verified_campaign": "campaign3",
+      "key_artifacts": {
+        "status": "/root/RSI-X/status.json",
+        "campaign3_report": "/root/RSI-X/reports/CAMPAIGN3_REPORT.md",
+        "campaign3_verification": "/root/RSI-X/experiments/campaign3/verification.json",
+        "campaign3_manifest": "/root/RSI-X/experiments/campaign3/manifest_sha256.json",
+        "campaign2_second_order": "/root/RSI-X/experiments/campaign2/second_order_campaign2.json",
+        "baseline_summary": "/root/RSI-X/reports/summary.json"
+      },
+      "claims": {
+        "agi": "NOT ESTABLISHED",
+        "full_rsi": "NOT ESTABLISHED",
+        "second_order_rsi": "INCONCLUSIVE/NOT SUPPORTED",
+        "compounding": "NOT ESTABLISHED"
+      },
+      "artifact_checks": {
+        "status": {
+          "path": "/root/RSI-X/status.json",
+          "exists": true,
+          "sha256": "3dff30cf6f41fd62652d3140adce3dd912851e450b9f8698b2b0a9505a13cd99"
+        },
+        "campaign3_report": {
+          "path": "/root/RSI-X/reports/CAMPAIGN3_REPORT.md",
+          "exists": true,
+          "sha256": "8ae5959dec7fe587cb7f89ef1c4e4ef10ce812983a88969a80fcb686f6ad3003"
+        },
+        "campaign3_verification": {
+          "path": "/root/RSI-X/experiments/campaign3/verification.json",
+          "exists": true,
+          "sha256": "a96cf08df1d73bb35909ed3b09acea148ac29c5e9a8d6978c364f40a4b72a24c"
+        },
+        "campaign3_manifest": {
+          "path": "/root/RSI-X/experiments/campaign3/manifest_sha256.json",
+          "exists": true,
+          "sha256": "2cd872a9cc646bb59e5b25e9a2874db85d61d3a4762e8cacfd645f59de114852"
+        },
+        "campaign2_second_order": {
+          "path": "/root/RSI-X/experiments/campaign2/second_order_campaign2.json",
+          "exists": true,
+          "sha256": "3219cab9999d9cbb3c75e8d2268a9ce6e3d33decbe5e5c8db1436fb61d8e2cd2"
+        },
+        "baseline_summary": {
+          "path": "/root/RSI-X/reports/summary.json",
+          "exists": true,
+          "sha256": "0716bc04929c8d94cab94e989a84924a3888972bb12d05081f73ef79b73cd4dd"
+        }
+      }
+    },
+    "HEARTFORGE": {
+      "path": "/tmp/opencode/cain-42-heartforge",
+      "status": "RESEARCH PACKAGE PRESENT (not modified this iteration)",
+      "key_artifacts": {
+        "status": "/tmp/opencode/cain-42-heartforge/STATUS.json",
+        "readme": "/tmp/opencode/cain-42-heartforge/README.md",
+        "acceptance_matrix": "/tmp/opencode/cain-42-heartforge/ACCEPTANCE_MATRIX.md"
+      },
+      "claims": {
+        "agi": "NOT ESTABLISHED (per package docs; not re-evaluated here)"
+      },
+      "artifact_checks": {
+        "status": {
+          "path": "/tmp/opencode/cain-42-heartforge/STATUS.json",
+          "exists": true,
+          "sha256": "c29bb36b5dc934d4e4a14cd51702e0d71fab898788466708df02a020583c9de2"
+        },
+        "readme": {
+          "path": "/tmp/opencode/cain-42-heartforge/README.md",
+          "exists": true,
+          "sha256": "7a72fad60254e5f478f0080b43301d72d29531f48b82726e55fdc9effd013452"
+        },
+        "acceptance_matrix": {
+          "path": "/tmp/opencode/cain-42-heartforge/ACCEPTANCE_MATRIX.md",
+          "exists": true,
+          "sha256": "0c75d8f11d918d2aaeb53dec808847656439a248fcc7459699848d0777a746e9"
+        }
+      }
+    },
+    "CRYPTON_GENESIS": {
+      "path": "/root/cain-42-crypton-genesis",
+      "status": "RESEARCH PACKAGE PRESENT (not modified this iteration)",
+      "key_artifacts": {
+        "status": "/root/cain-42-crypton-genesis/STATUS.json",
+        "readme": "/root/cain-42-crypton-genesis/README.md",
+        "manifest": "/root/cain-42-crypton-genesis/manifests/evidence_manifest_sha256.json",
+        "summary_report": "/root/cain-42-crypton-genesis/reports/summary.json"
+      },
+      "claims": {
+        "scope": "cryptanalysis/hypothesis-generation research package; no AGI claim"
+      },
+      "artifact_checks": {
+        "status": {
+          "path": "/root/cain-42-crypton-genesis/STATUS.json",
+          "exists": true,
+          "sha256": "dc0559195d41859f3b0f76cfa89466a285b80398774e6c1056e6d0df29033f55"
+        },
+        "readme": {
+          "path": "/root/cain-42-crypton-genesis/README.md",
+          "exists": true,
+          "sha256": "d5df96fe03d6bf6ac3fed19c130c775902a2cb0ebaba68ae2c54a9bbb4d9aa0e"
+        },
+        "manifest": {
+          "path": "/root/cain-42-crypton-genesis/manifests/evidence_manifest_sha256.json",
+          "exists": true,
+          "sha256": "f9b75323ff9363a4718e3dbe967df0ed5426f9f1dea9054a1ff17da46f66bcd4"
+        },
+        "summary_report": {
+          "path": "/root/cain-42-crypton-genesis/reports/summary.json",
+          "exists": true,
+          "sha256": "5aa3d6c7d07c77815455a1667624daa92ea9d3853a599e4bd0bfbe8df3ef81cc"
+        }
+      }
+    },
+    "CAIN42_SUPERORGANISM": {
+      "path": "/tmp/opencode/CAIN-42-Superorganism",
+      "status": "EVIDENCE/PAPER PACKAGE PRESENT (not modified this iteration)",
+      "key_artifacts": {
+        "ledger": "/tmp/opencode/CAIN-42-Superorganism/RSI_EVIDENCE_LEDGER.md",
+        "claims": "/tmp/opencode/CAIN-42-Superorganism/CLAIMS.md",
+        "verification": "/tmp/opencode/CAIN-42-Superorganism/VERIFICATION.md"
+      },
+      "claims": {
+        "agi": "NOT ESTABLISHED",
+        "rsi": "EXPERIMENTAL",
+        "level_e": "NOT ESTABLISHED"
+      },
+      "artifact_checks": {
+        "ledger": {
+          "path": "/tmp/opencode/CAIN-42-Superorganism/RSI_EVIDENCE_LEDGER.md",
+          "exists": true,
+          "sha256": "021327d753ccb188e451efcb494ebefe8243c8421bb7787a138e1c4302c56463"
+        },
+        "claims": {
+          "path": "/tmp/opencode/CAIN-42-Superorganism/CLAIMS.md",
+          "exists": true,
+          "sha256": "d39069036de5ecb70bceb4c9d8e2884b6a009929d47648a9cdf6193407a5380f"
+        },
+        "verification": {
+          "path": "/tmp/opencode/CAIN-42-Superorganism/VERIFICATION.md",
+          "exists": true,
+          "sha256": "20aafc8d2c4c91a8e10e8462a8e4af4504727625b7a3fb573db7bbf128d29239"
+        }
+      }
+    },
+    "LSD_ENGINE": {
+      "path": null,
+      "status": "SOURCE NOT PRESENT IN WORKSPACE (README only in atlas copies)",
+      "key_artifacts": {
+        "atlas_readme": "/root/la-rsix-2026-12-18/20_experiments/atlas/research/LSD-ENGINE/README.md"
+      },
+      "missing_dependency": "Actual LSD engine source repo (cainstudio/cain42-lsd-large-scale-discovery, commit e34b591 per README) not cloned in this environment; cannot run or integrate code.",
+      "claims": {
+        "l1": "DEMONSTRATED per README",
+        "l2_l6": "NOT ESTABLISHED per README"
+      },
+      "artifact_checks": {
+        "atlas_readme": {
+          "path": "/root/la-rsix-2026-12-18/20_experiments/atlas/research/LSD-ENGINE/README.md",
+          "exists": true,
+          "sha256": "b0f850486df9f146871b9315fefae34f157bf3bc332633fdd0a0d64ce56ee052"
+        }
+      }
+    }
+  },
+  "integration_notes": {
+    "realized_this_iteration": [
+      "RSI-X campaign3: measurement-fidelity fix + controlled retest + independent consistency verification + hash manifest.",
+      "Cross-system evidence index (this file) with artifact existence checks."
+    ],
+    "not_realized": [
+      "No runtime API integration between RSI-X/HEARTFORGE/CRYPTON/LSD (different codebases/schemas; LSD source missing).",
+      "No external replication.",
+      "No AGI/full-RSI claim."
+    ]
+  }
+}

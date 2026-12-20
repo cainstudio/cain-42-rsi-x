@@ -1,0 +1,72 @@
+{
+  "schema": "rsix.campaign4b.dev.manifest.v1",
+  "generated_at": "2026-12-20",
+  "status": "DEVELOPMENT_ONLY_UNDERPOWERED",
+  "artifacts": [
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_RESEARCH_PLAN.md",
+      "sha256": "f2aa3a81796b473290c3e928e4f13453342baaedb911ef37c18f7b4130666f8a",
+      "bytes": 1838
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_PREREGISTRATION_DRAFT.json",
+      "sha256": "339304da58ed364d444d1adf6db1cd925fb5bc6762e06bea7614b89032bad095",
+      "bytes": 1112
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_STATISTICAL_DESIGN.md",
+      "sha256": "2d3e9c83756d483f8470e3a4b2a0d1a39e168561ca324277f57e7d7df4ac8e0d",
+      "bytes": 578
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_POWER_ANALYSIS.py",
+      "sha256": "604b109782aafb6f32a8e92d7a8ed75da0ac036e061ad53ff5b5abd8574275d3",
+      "bytes": 1693
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_POWER_REPORT.json",
+      "sha256": "bb9f32e9fd86539d15db916fe15c6d543e99a8872ba95cd35d2ce7d1a46d2b4d",
+      "bytes": 2849
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_FAILURE_TAXONOMY.md",
+      "sha256": "59eff7b9f350568a20f6b0bc315dcae93fae15d245dfe0e2918a419cc2de945f",
+      "bytes": 592
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_RELIABILITY_SPECIFICATION.md",
+      "sha256": "707ef2d48e7283695020b6ba6bf644d599d4e40ab99bc4c3e2ce0f9a413616e7",
+      "bytes": 1259
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_RESULTS.json",
+      "sha256": "fd7b68d96b504c39f899a90541ac4bbd9b7cbe0dca5364db82a6a564eb9ddc17",
+      "bytes": 15758
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_REPORT.md",
+      "sha256": "da94a875287ec9f3e0af8aaf2892a8135488e263c1cea2646d2637465db46371",
+      "bytes": 1435
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_LIMITATIONS.md",
+      "sha256": "725a5b65ba8ec2059f118d2a2001b8e6b692c5e7bcf28a1987f7b22086f151c0",
+      "bytes": 505
+    },
+    {
+      "path": "experiments/campaign4b/run_campaign4b_dev.py",
+      "sha256": "8a80cbc1c39856c548720971a3dd7642df3786319f00222e3172061269f4b712",
+      "bytes": 7770
+    },
+    {
+      "path": "improver/policy_search/search.py",
+      "sha256": "30c313e2168994e60dd38dfeb1d630f3bf2e53c0e35effb055fd6499b6fa40d7",
+      "bytes": 16765
+    },
+    {
+      "path": "improver/policy_search/space.py",
+      "sha256": "b6245da900694c64b85b1303d361f73757e0d8aa1cb4839063ce9d38c8a890a0",
+      "bytes": 4484
+    }
+  ]
+}

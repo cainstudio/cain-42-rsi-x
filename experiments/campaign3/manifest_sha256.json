@@ -1,0 +1,57 @@
+{
+  "schema": "rsix.campaign3.manifest.v1",
+  "generated_at": "2026-12-20",
+  "note": "Manifest regenerated after fixing verify_campaign3.py to use relative path (provenance fix; verifier logic unchanged).",
+  "artifacts": [
+    {
+      "path": "experiments/campaign3/preregistration_campaign3.json",
+      "sha256": "e7b34aeb20aa1032f556cd1ce15937743eda5490092482283cc98967472f7adc",
+      "bytes": 1264
+    },
+    {
+      "path": "experiments/campaign3/variance_comparison.json",
+      "sha256": "58dc47b3d567e08a079aadaad45a70bd1e21b5afdc57986af17fda730b595d67",
+      "bytes": 6870
+    },
+    {
+      "path": "experiments/campaign3/second_order_campaign3.json",
+      "sha256": "6d087f960dbbe13daf0643f9f0d51041e4b0ba53dc003c331a37d065ab34cf4c",
+      "bytes": 2498
+    },
+    {
+      "path": "experiments/campaign3/random_policy_null.json",
+      "sha256": "45f481c7097671ef69682aee17b4f4c20c40ddecef6b29a6b2be80628d575221",
+      "bytes": 4739
+    },
+    {
+      "path": "experiments/campaign3/campaign3_summary.json",
+      "sha256": "f0a86f82ca4c81adcb69b428f2bbf9d3ac732dca1a56614fa8e1f1340141a191",
+      "bytes": 8658
+    },
+    {
+      "path": "experiments/campaign3/verification.json",
+      "sha256": "a96cf08df1d73bb35909ed3b09acea148ac29c5e9a8d6978c364f40a4b72a24c",
+      "bytes": 971
+    },
+    {
+      "path": "reports/CAMPAIGN3_REPORT.md",
+      "sha256": "8ae5959dec7fe587cb7f89ef1c4e4ef10ce812983a88969a80fcb686f6ad3003",
+      "bytes": 2096
+    },
+    {
+      "path": "run_campaign3.py",
+      "sha256": "28d4d84027f781fbf90bfb86117811f4390ee60d13738da3bbd7d97608c48364",
+      "bytes": 20991
+    },
+    {
+      "path": "improver/evaluation_engine/evaluator.py",
+      "sha256": "0f5b8fd55168dc71ab0d18f274c683bf3680eddfdc76ca9eace11dbfdb002dd6",
+      "bytes": 11230
+    },
+    {
+      "path": "scripts/verify_campaign3.py",
+      "sha256": "8500ab5c5e4a636aa511bd6b34651a8b69f5daa85bc382500d445e9fa743c458",
+      "bytes": 2726
+    }
+  ]
+}
