@@ -12,5 +12,6 @@
   "experiments/pilot_sealed_holdout_2026_12_20/result.json": "9e43384ece41f1378642a3bfee0307c72c89bd5d247d5c2df739d3f8bf67bd21",
   "experiments/pilot_sealed_holdout_2026_12_20/run_pilot.py": "5288cf2c471f02248e8a90aac413802ed2eecb63fe8320af2b20488e711d54c2",
   "experiments/pilot_sealed_holdout_2026_12_20/run_policy_yield_pilot.py": "78cf8ae3f8a37d0ba19f5eaff53771591ccc0aef19783fa3378a17571fbf8889",
-  "experiments/pilot_sealed_holdout_2026_12_20/run_policy_yield_pilot_v2.py": "15616c0e451e9fcedfdf7e5f9c2ead95c7743e04d8e0dce8689ca45fa3f1bacd"
+  "experiments/pilot_sealed_holdout_2026_12_20/run_policy_yield_pilot_v2.py": "15616c0e451e9fcedfdf7e5f9c2ead95c7743e04d8e0dce8689ca45fa3f1bacd",
+  "experiments/pilot_sealed_holdout_2026_12_20/tamper_test_quick.py": "4fc3f6e83258dccb3def28975ec1c6b9011dad82de56dae0a4df8d206ee970e6"
 }
