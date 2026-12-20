@@ -69,9 +69,18 @@ python3 -I -B pgate2/verify.py --rerun 4 --tamper       # seeds from drand, anal
 
 **Lineage:** LIB-1's batch gate (G0) is still the promoted improver; PGATE-1 and PGATE-2 were both rejected ([registry](https://github.com/cainstudio/cain43-rsi-improver-001/blob/la-pgate1-90ab58/evidence_verifier/IMPROVER_LINEAGE.json)). No improved improver exists yet, so the recursive step has not been reached. Shared root cause: an always-on library taxes every task; the next candidate (not yet preregistered) makes library use task-conditional.
 
-A separate real-task study, HF-1 (improvers choosing G1 search policies on the EVB-1 bank, held-out test on tasks generated after its preregistration), is in progress by another session and will report separately.
+A separate real-task study, HF-1 (improvers choosing G1 search policies on the EVB-1 bank, held-out test on EVB-R tasks generated after preregistration) completed as a negative result: **REJECTED** (arms equivalent, Δ ≈ -0.0002, 95% CI [-0.0015,+0.0007]; all promotions regressive; dev screening misranked vs unseen EVB-R, brute force +0.108 over G1). See evb1 `HF1_REPORT.md` (commit `e293aaf`, prereg `30d1a0b`). No G2 qualification.
 
 What these studies establish: **IMPROVER IMPROVEMENT: NOT ESTABLISHED. RECURSIVE IMPROVEMENT: NOT ESTABLISHED. TRANSFER: NOT ESTABLISHED (LIB-1's negative transfer replicates). INDEPENDENT REPLICATION: 0. BOUNDED RSI: NOT ESTABLISHED.**
+
+## Latest update (2026-12-20)
+
+- **PGATE-2 (confirmatory, 64/64 worlds, drand 6744742):** verifier PASS + tamper ALL DETECTED (10/10) with 4/4 byte-identical reruns. Decision: **REJECT** (MDL fails structural/unseen NI; SCHED fails matched-compute + structural/unseen NI). No promotion. LIB-1 remains G0. Evidence: `cainstudio/cain43-rsi-improver-001` `la-pgate1-90ab58` (PGATE-2 commits/reports).
+- **HF-1 (real-task, evb1 `e293aaf`):** **REJECTED**. Dev screening misranked vs unseen EVB-R; all promotions regressive; brute force +0.108 over G1 on EVB-R. No G2.
+- **Phase 1–4 local-verified evidence bundle (published branch):** [evidence/rsix-phase1-4-2026-12-20](https://github.com/cainstudio/cain-42-rsi-x/tree/evidence/rsix-phase1-4-2026-12-20/evidence/rsix_phase1_4) (gate v2 19/19, improver v1 10/10, improver v2 15/15, manifests ok; dev-only, not RSI proof).
+- **HF-2:** draft/audited/freeze-scaffold only (local). NOT FROZEN / NOT EXECUTED / NOT PUBLISHED as confirmatory result.
+
+Status unchanged: AGI NOT ESTABLISHED · RSI EXPERIMENTAL · BOUNDED RSI NOT ESTABLISHED · RECURSIVE IMPROVEMENT NOT ESTABLISHED · INDEPENDENT REPLICATION 0.
 
 ## Read this first
 
