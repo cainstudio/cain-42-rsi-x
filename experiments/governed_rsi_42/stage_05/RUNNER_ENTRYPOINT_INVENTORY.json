@@ -1,0 +1,9 @@
+{"date":"2026-12-20","entries":[
+ {"path":"run_rsix.py","classification":"PARTIALLY_GUARDED","notes":"entry guard + guarded prereg/gen commit in guarded mode"},
+ {"path":"run_campaign2.py","classification":"PARTIALLY_GUARDED","notes":"entry guard; internal writes not fully guarded"},
+ {"path":"run_campaign3.py","classification":"PARTIALLY_GUARDED","notes":"entry guard; internal writes not fully guarded"},
+ {"path":"run_campaign4_dev_pilot.py","classification":"PARTIALLY_GUARDED","notes":"entry guard; internal writes not fully guarded"},
+ {"path":"experiments/campaign4b/run_campaign4b_dev.py","classification":"PARTIALLY_GUARDED","notes":"entry guard"},
+ {"path":"experiments/campaign4c/run_campaign4c_dev.py","classification":"PARTIALLY_GUARDED","notes":"entry guard"},
+ {"path":"others","classification":"UNKNOWN","notes":"not exhaustively inventoried"}
+]}

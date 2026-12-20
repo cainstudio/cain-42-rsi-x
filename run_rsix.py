@@ -253,7 +253,7 @@ def run_all(outdir: Path):
     salt = "RSIX-2026-12-18"
     seeds = [11, 22, 33, 44, 55]
     discovery_seeds = [7, 8]
-    jdump(outdir/"experiments/preregistrations/preregistration.json", {
+    _prereg = {
         "schema":"rsix.prereg.v1","date":"2026-12-18","salt":salt,
         "question":"Does RSI-X improve mechanism-discovery capability across G0-G5 under equal compute?",
         "primary_metric":"sealed_mean_quality (mean task quality, higher better, normalized by task best)",
@@ -263,7 +263,24 @@ def run_all(outdir: Path):
         "controls":["frozen_g0_baseline","random_search_same_budget","no_inheritance_ablation","frozen_policy_ablation"],
         "confounds_disclosed":["constructed_synthetic_tasks","small_scale","human_authored_grammar_and_evaluator","no_external_replication"],
         "accept_rule":"mechanism adopted if holdout quality > incumbent holdout quality; policy adopted if meta-hold discovery yield > parent"
-    })
+    }
+    import os as _os0, json as _json0
+    if _os0.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') == '1':
+        _gp = Path(__file__).resolve().parent/'experiments/governed_rsi_42/stage_03/src/guarded_mutation.py'
+        import importlib.util as _iu0
+        _spec0=_iu0.spec_from_file_location('_gm0',str(_gp)); _gm0=_iu0.module_from_spec(_spec0); _spec0.loader.exec_module(_gm0)
+        _auth_path=_os0.environ.get('RSIX_AUTH_RECORD_PATH','')
+        if not _auth_path:
+            raise SystemExit(json.dumps({'ok':False,'error':'missing_RSIX_AUTH_RECORD_PATH','protected_mutation':'preregistration_write'}))
+        _rec=_json0.loads(Path(_auth_path).read_text())
+        _res=_gm0.guarded_write_json(outdir/"experiments/preregistrations/preregistration.json", _prereg,
+            auth_record=_rec, operation='write_preregistration', experiment_id=_os0.environ.get('RSIX_EXPERIMENT_ID','rsix'),
+            config_hash=_os0.environ.get('RSIX_CONFIG_HASH',''), source_commit=_os0.environ.get('RSIX_SOURCE_COMMIT',''),
+            now_utc=float(_os0.environ['RSIX_AUTH_NOW_UTC']) if _os0.environ.get('RSIX_AUTH_NOW_UTC') else None)
+        if not _res.get('ok'):
+            raise SystemExit(json.dumps({'ok':False,'error':_res.get('error'),'protected_mutation':'preregistration_write'}))
+    else:
+        jdump(outdir/"experiments/preregistrations/preregistration.json", _prereg)
 
     # ---- G0 baseline ----
     g0_mech = copy.deepcopy(BASELINE_MECHANISM)
