@@ -1,0 +1,17 @@
+{
+  "schema":"cain42.first_closed_loop.blockers.v1",
+  "date_utc":"2026-12-20",
+  "blockers":[
+    {"id":"BLK-001","severity":"critical","title":"No canonical enforced baseline across diverged security branches","evidence":["4F.7C COMMIT_LINEAGE_MATRIX.json","7eed17b NO_GUARD vs c1ee713 GUARD markers"],"work":"select canonical line, port fixes, publish single baseline","test":"guard-presence+runtime matrix matches","closes_when":"one canonical branch/commit passes inventory+runtime tests"},
+    {"id":"BLK-002","severity":"critical","title":"Inventory incomplete / dynamic paths unresolved","evidence":["4F.7A UNRESOLVED_PATHS.json"],"work":"dynamic import/callgraph/CI/workflow enumeration","test":"inventory verifier + unresolved list reviewed","closes_when":"all discovered paths accounted; unknowns documented"},
+    {"id":"BLK-003","severity":"critical","title":"Operation-level auth missing (CLI/import-callable bypass risk)","evidence":["4F.7B static audit","execution_boundary is entrypoint-level"],"work":"enforce auth inside protected ops","test":"direct internal call without auth => no compute/state change","closes_when":"runtime tests pass for protected ops"},
+    {"id":"BLK-004","severity":"critical","title":"~15 known unprotected runners / 0 disabled fail-closed","evidence":["4F.4/4F.6 reports"],"work":"integrate or disable fail-closed each path","test":"per-path runtime rejection proof","closes_when":"0 unprotected in declared scope"},
+    {"id":"BLK-005","severity":"critical","title":"State-transition/promotion/inheritance/memory/evidence auth missing","evidence":["OPERATION_AUTHORIZATION_MATRIX.json UNPROTECTED"],"work":"guard state mutation APIs","test":"unauthorized promote/inherit/write denied","closes_when":"state mutation tests pass"},
+    {"id":"BLK-006","severity":"high","title":"No atomic durable authorization consumption","evidence":["4F.6/4F.7C status"],"work":"single-use ledger with lock/CAS","test":"concurrent/restart replay denied","closes_when":"replay tests pass"},
+    {"id":"BLK-007","severity":"high","title":"Subprocess/worker isolation not enforced","evidence":["4F.7B dynamic signals"],"work":"launcher boundary + OS/container isolation","test":"subprocess/nested/background bypass denied","closes_when":"isolation tests pass"},
+    {"id":"BLK-008","severity":"high","title":"External key custody / independent approval blocked","evidence":["AUTHORIZATION_SECURITY_REPORT.md"],"work":"HSM/service + separate approver","test":"external approval flow; key non-exposure","closes_when":"operational custody verified"},
+    {"id":"BLK-009","severity":"high","title":"No independent adversarial/security review","evidence":["replication status 0"],"work":"external reviewer package","test":"published third-party report","closes_when":"review completed"},
+    {"id":"BLK-010","severity":"critical","title":"No fresh-task/second-order/generational confirmatory evidence","evidence":["C4/C4B/C4C REDESIGN_REQUIRED; C4D-FRESH not executed"],"work":"run authorized preregistered studies","test":"frozen gates/metrices pass","closes_when":"preregistered results+verifier published"},
+    {"id":"BLK-011","severity":"medium","title":"LSD/HEARTFORGE/CRYPTON not runtime-integrated","evidence":["README/claim index"],"work":"obtain source, define interfaces, test","test":"integration tests","closes_when":"tested runtime interfaces"}
+  ]
+}

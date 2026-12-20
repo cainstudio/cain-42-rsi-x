@@ -1,0 +1,12 @@
+{
+  "schema":"cain42.first_closed_loop.resource_limits.v1",
+  "status":"DRAFT_NOT_AUTHORIZED",
+  "max_wall_clock_seconds": 3600,
+  "max_candidate_evals_per_generation": 24,
+  "max_generations_per_campaign": 5,
+  "max_parallel_workers": 1,
+  "max_disk_mb": 2048,
+  "network_scientific_fetch": "disabled_by_default",
+  "sealed_holdout_access": "requires_separate_authorization",
+  "emergency_stop": "required"
+}

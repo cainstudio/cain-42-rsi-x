@@ -1,0 +1,24 @@
+{
+  "schema":"cain42.first_closed_loop.state_machine.v1",
+  "status":"ARCHITECTURE_ONLY",
+  "states":["IDLE","AUTHORIZED","OBSERVE","IDENTIFY","HYPOTHESIZE","DESIGN","IMPLEMENT","TEST","EVALUATE","SELECT","INHERIT","IMPROVE_IMPROVER","RECORD","HALT_BLOCKED","ROLLBACK"],
+  "transitions":[
+    {"from":"IDLE","to":"AUTHORIZED","guard":"external_authorization_record_valid"},
+    {"from":"AUTHORIZED","to":"OBSERVE","guard":"budget_and_scope_ok"},
+    {"from":"OBSERVE","to":"IDENTIFY","guard":"baseline_metrics_recorded"},
+    {"from":"IDENTIFY","to":"HYPOTHESIZE","guard":"weakness_measured"},
+    {"from":"HYPOTHESIZE","to":"DESIGN","guard":"falsifiable_hypothesis"},
+    {"from":"DESIGN","to":"IMPLEMENT","guard":"experiment_within_scope"},
+    {"from":"IMPLEMENT","to":"TEST","guard":"change_tracked_hashes"},
+    {"from":"TEST","to":"EVALUATE","guard":"controls_matched_compute"},
+    {"from":"EVALUATE","to":"SELECT","guard":"metrics_complete"},
+    {"from":"SELECT","to":"INHERIT","guard":"passes_prespecified_criteria"},
+    {"from":"SELECT","to":"RECORD","guard":"rejected_or_inconclusive"},
+    {"from":"INHERIT","to":"IMPROVE_IMPROVER","guard":"inheritance_authorized_and_logged"},
+    {"from":"IMPROVE_IMPROVER","to":"RECORD","guard":"second_order_measured"},
+    {"from":"RECORD","to":"OBSERVE","guard":"budget_remaining_and_authorized"},
+    {"from":"*","to":"HALT_BLOCKED","guard":"auth_missing_or_scope_violation_or_error"},
+    {"from":"*","to":"ROLLBACK","guard":"regression_or_safety_violation"}
+  ],
+  "invariants":["no_self_authorization","no_sealed_holdout_access_without_auth","no_promotion_without_gate_pass","append_only_evidence"]
+}

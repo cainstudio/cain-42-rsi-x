@@ -1,0 +1,15 @@
+{
+  "schema":"cain42.first_closed_loop.readiness.v1",
+  "status":"ARCHITECTURE_ONLY",
+  "dimensions":{
+    "architecture":{"status":"DRAFT","evidence":["experiments/first_closed_loop/AUTONOMOUS_LOOP_ARCHITECTURE.md","CLOSED_LOOP_STATE_MACHINE.json"]},
+    "implementation":{"status":"PARTIAL","evidence":["v2/4F artifacts exist","no closed autonomous loop runtime"]},
+    "runtime_verification":{"status":"PARTIAL","evidence":["gate 9/9 PASS","2 runner block proofs","universal enforcement NOT ESTABLISHED"]},
+    "scientific_experimentation":{"status":"DEV_ONLY","evidence":["C4/C4B/C4C ran; C4D-FRESH frozen not executed"]},
+    "fresh_task_validation":{"status":"NOT_STARTED","evidence":[]},
+    "second_order_validation":{"status":"DEV_ONLY_INCONCLUSIVE","evidence":["v2/C3/C4 results"]},
+    "generational_transfer":{"status":"DEV_ONLY","evidence":["G0-G5 internal lineage only"]},
+    "external_replication":{"status":"NOT_STARTED","evidence":[]},
+    "independent_security_verification":{"status":"NOT_STARTED","evidence":[]}
+  }
+}
