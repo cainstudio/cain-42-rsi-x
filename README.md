@@ -46,6 +46,33 @@ All results below are from the included synthetic harness (constructed REPAIR/MA
 
 **Current answer: NOT ESTABLISHED.**
 
+## December 18–20, 2026: improver studies on the Los Angeles node (preregistered, drand-seeded)
+
+These studies ask one question: **does changing the *improver* (the rule that decides which self-invented library entries are kept) produce a better lineage than giving plain search the same compute?** Each one froze its plan before a public drand round produced the seeds; PGATE-1 and PGATE-2 were pushed to GitHub *before* that round (server-side timestamp). All code is in [`cainstudio/cain43-rsi-improver-001`](https://github.com/cainstudio/cain43-rsi-improver-001), standard library only.
+
+| Study | Improver change (G0 → G1) | Worlds | Result vs matched-compute search | Harm on unfamiliar tasks | Outer promotion gate | Evidence |
+|---|---|---|---|---|---|---|
+| **LIB-1** | none (baseline: batch gate) | 32 | −0.020 [−0.091, +0.056] — **not supported** | **yes**: unseen −0.200, structural −0.061 | REJECT (retrospective) | [REPORT](https://github.com/cainstudio/cain43-rsi-improver-001/blob/la-lib1-90ab58/REPORT.md) · `d5005f4` |
+| **PGATE-1** | cost-aware gate (probe re-solves + pruning) | 32 | −0.239 [−0.280, −0.198], 0/32 wins — **not supported** | structural harm removed (+0.061 vs LIB-1), but only by inventing ~1 entry at 3.5× invention compute | **REJECT** (3/7 criteria fail) | [REPORT](https://github.com/cainstudio/cain43-rsi-improver-001/blob/la-pgate1-90ab58/pgate1/REPORT.md) · `758e3d4` |
+| **PGATE-2** | zero-solve search-cost gate (LIB_MDL); bounded macro scheduling (LIB_SCHED) | 64 | LIB_MDL **+0.088 [+0.038, +0.137], 41/64 — supported** (first in this series; but its control gets a smaller extra budget, and in absolute terms it stays below LIB-1's matched search, 0.345 vs 0.360). LIB_SCHED −0.057 — not supported | **yes**: structural −0.047 (LCB −0.062), unseen −0.170 | **REJECT both** (MDL fails 2/7, SCHED 3/6) | [REPORT](https://github.com/cainstudio/cain43-rsi-improver-001/blob/la-pgate1-90ab58/pgate2/REPORT.md) · `3747373` |
+
+Verify them (the offline verifier checks integrity only, not scientific validity; its Merkle root is unsigned, so the anchor `generation_id` must come from an external record such as the commit message; it is independent of CRYPTON, whose source is private):
+```bash
+git clone https://github.com/cainstudio/cain43-rsi-improver-001 && cd cain43-rsi-improver-001
+git checkout la-pgate1-90ab58
+python3 -I -B evidence_verifier/offline_verify.py pgate2 --expect-generation 52d8e5263cd2903c0141e5ceaf592c585ae0ee712e2bf3a7d810e9ce24c82a6a   # 17 integrity checks, <0.1 s, offline
+python3 -I -B evidence_verifier/lineage_verify.py .     # LIB-1 -> PGATE-1 -> PGATE-2 chain, commits, anchors, decisions
+python3 -I -B pgate2/verify.py --rerun 4 --tamper       # seeds from drand, analysis recomputed, 4 worlds re-run byte-identically, 10 forgeries
+```
+
+**Development-only work (not confirmatory):** promotion gate v2 (19/19 tests), improver v1 (10/10) and v2 with FailureMemory / TransferFirstSelector / UncertaintyAwareDecision (15/15), a four-decision v1-vs-v2 comparison, the PGATE-1 failure taxonomy and the IMPROVER-CMP-1 preregistration (**DRAFT_NOT_FROZEN**): [branch `la-rsix-evolution-phase1-4`](https://github.com/cainstudio/cain43-rsi-improver-001/tree/la-rsix-evolution-phase1-4/rsix-evolution-2026-12-20) (`bd1ebef`, files individually browsable, remote hashes checked). Tests and manifests re-run on 2026-12-20 reproduce those counts. Caveat: an audit on the same day showed that package's `verify_evidence.py` accepts forged packages whose manifest is regenerated, so "manifest OK" proves nothing against forgery there.
+
+**Lineage:** LIB-1's batch gate (G0) is still the promoted improver; PGATE-1 and PGATE-2 were both rejected ([registry](https://github.com/cainstudio/cain43-rsi-improver-001/blob/la-pgate1-90ab58/evidence_verifier/IMPROVER_LINEAGE.json)). No improved improver exists yet, so the recursive step has not been reached. Shared root cause: an always-on library taxes every task; the next candidate (not yet preregistered) makes library use task-conditional.
+
+A separate real-task study, HF-1 (improvers choosing G1 search policies on the EVB-1 bank, held-out test on tasks generated after its preregistration), is in progress by another session and will report separately.
+
+What these studies establish: **IMPROVER IMPROVEMENT: NOT ESTABLISHED. RECURSIVE IMPROVEMENT: NOT ESTABLISHED. TRANSFER: NOT ESTABLISHED (LIB-1's negative transfer replicates). INDEPENDENT REPLICATION: 0. BOUNDED RSI: NOT ESTABLISHED.**
+
 ## Read this first
 
 - [RSI_EVIDENCE_BRIEF.md](RSI_EVIDENCE_BRIEF.md) — **investor/technical evidence brief (honest status, raw links, what is NOT proven)**
