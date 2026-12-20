@@ -1,0 +1,163 @@
+{
+  "generated_at_utc": "2026-12-20T01:43:00Z",
+  "generator": "OpenCode audit session (manual+scripted, no secrets)",
+  "source_of_truth": "GitHub remote API + git ls-remote (queried live)",
+  "organization": "cainstudio",
+  "repos": {
+    "cain-42-rsi-x": {
+      "url": "https://github.com/cainstudio/cain-42-rsi-x",
+      "visibility": "public",
+      "default_branch": "main",
+      "published_default_branch_head_sha": "4d443f380f23ded0d206a48cffe9a691cac7385f",
+      "published_default_branch_head_subject": "Publish RSI-X G0-G10 evidence package (experimental, locally verified)",
+      "research_branches": {
+        "research/audit-and-c2plus": "c430266acc117c82b399e3de457535a258ce2726",
+        "research/b731b1": "1d79e9555eba4a4c04765d5da2c45fc6a90858aa",
+        "research/la90ab58-c5": "51f7958cdb68e010ef821a1fea5794196700f3f2"
+      },
+      "open_prs": [
+        {
+          "number": 1,
+          "url": "https://github.com/cainstudio/cain-42-rsi-x/pull/1",
+          "title": "Docs: cross-link RSI-X to unified CAIN-42 research index"
+        },
+        {
+          "number": 3,
+          "url": "https://github.com/cainstudio/cain-42-rsi-x/pull/3",
+          "title": "Pilot: preregistered fresh sealed-holdout re-eval (NOT higher-order RSI proof)"
+        }
+      ],
+      "releases": [],
+      "tags": [],
+      "evidence_entry_points": {
+        "readme": "https://github.com/cainstudio/cain-42-rsi-x/blob/main/README.md",
+        "evidence_index": "https://github.com/cainstudio/cain-42-rsi-x/blob/main/EVIDENCE_INDEX.md",
+        "current_status": "https://github.com/cainstudio/cain-42-rsi-x/blob/main/CURRENT_STATUS.md",
+        "reproducibility": "https://github.com/cainstudio/cain-42-rsi-x/blob/main/REPRODUCIBILITY.md",
+        "acceptance_matrix": "https://github.com/cainstudio/cain-42-rsi-x/blob/main/ACCEPTANCE_MATRIX.md",
+        "offline_verifier": "https://github.com/cainstudio/cain-42-rsi-x/blob/main/verification/offline_verifier.py"
+      },
+      "local_verification_run": {
+        "offline_verifier": {
+          "ok": true,
+          "n_checks": 65,
+          "n_errors": 0
+        },
+        "tamper_tests": {
+          "ok": true,
+          "tamper_summary_detected": true,
+          "tamper_lineage_detected": true,
+          "tamper_missing_invention_detected": true
+        },
+        "notes": "Local verification confirms internal consistency only; not independent external replication."
+      }
+    },
+    "cain-42-heartforge": {
+      "url": "https://github.com/cainstudio/cain-42-heartforge",
+      "visibility": "public",
+      "default_branch": "main",
+      "published_default_branch_head_sha": "ee2c1c9aeb0d391d8f6587dad6c079c6e6709b93",
+      "published_default_branch_head_subject": "Docs: link main README to research evidence branch (discovery entry point)",
+      "research_branches": {
+        "research/crypton-genesis": "d92b7d1b7e8b31f1238f2926f5d6527f14c7a4e4",
+        "research/crypton-genesis-iv": "255904702335d4b3a1222371bf0b2a5f9a973a31",
+        "research/crypton-genesis-vi": "8cdbdc2be56f557910f1d0ee2120d909f2a26b1d",
+        "research/crypton-genesis-vii": "178b4422998b228ec95d7f4f483decdf685b3a67",
+        "research/integration-viii-evolution": "050057edfb47ecc46d0407319eb31cdc1864fd05"
+      },
+      "open_prs": [
+        {
+          "number": 1,
+          "url": "https://github.com/cainstudio/cain-42-heartforge/pull/1",
+          "title": "Research integration: CAIN-42/CRYPTON evidence, governance verifier, and unified index"
+        },
+        {
+          "number": 3,
+          "url": "https://github.com/cainstudio/cain-42-heartforge/pull/3",
+          "title": "Add CRYPTON V2 local reproduction receipt (verifier PASS)"
+        }
+      ],
+      "releases": [],
+      "tags": [],
+      "evidence_entry_points": {
+        "readme": "https://github.com/cainstudio/cain-42-heartforge/blob/main/README.md",
+        "main_status": "https://github.com/cainstudio/cain-42-heartforge/blob/main/STATUS.json",
+        "main_acceptance_matrix": "https://github.com/cainstudio/cain-42-heartforge/blob/main/ACCEPTANCE_MATRIX.md",
+        "research_evidence_index_vii": "https://github.com/cainstudio/cain-42-heartforge/blob/research/crypton-genesis-vii/RESEARCH_EVIDENCE_INDEX.md",
+        "research_evidence_index_viii": "https://github.com/cainstudio/cain-42-heartforge/blob/research/integration-viii-evolution/EVIDENCE_INDEX.md",
+        "crypton_readme_vii": "https://github.com/cainstudio/cain-42-heartforge/blob/research/crypton-genesis-vii/CRYPTON_README.md"
+      },
+      "local_verification_run": {
+        "smoke_tests": {
+          "passed": 4,
+          "total": 4
+        },
+        "baseline_run_reproduction": {
+          "completed": true,
+          "steps": 30,
+          "candidates": 3,
+          "seed": 0,
+          "winner_by_val": "cand_adam",
+          "promotion_eligible": true,
+          "notes": "Small local reproduction run; not a new published baseline claim."
+        },
+        "notes": "Main-branch smoke tests pass locally. Research-branch crypton V2 verified separately."
+      }
+    }
+  },
+  "crypton": {
+    "location": "Inside HEARTFORGE repository (research branches), not a separate repository",
+    "separate_repo_justified": false,
+    "separate_repo_reason": "CRYPTON code/evidence is tightly coupled to HEARTFORGE branches; a separate repo would duplicate history without adding verification value. A dedicated entry point/index is required instead.",
+    "v2_baseline": {
+      "branch": "research/crypton-genesis-vi",
+      "commit": "8cdbdc2be56f557910f1d0ee2120d909f2a26b1d",
+      "preregistration": "crypton/reports/benchmark_v2/PREREGISTRATION.md",
+      "result": "crypton/reports/benchmark_v2/result.json",
+      "analysis": "crypton/reports/benchmark_v2/ANALYSIS.md",
+      "verifier": "crypton/verify_benchmark_v2.py",
+      "reproduce_command": "python3 -m crypton.benchmark_v2"
+    },
+    "v2_local_reproduction": {
+      "original_manifest_verify": {
+        "status": "PASS",
+        "manifest_ok": true,
+        "manifest_bad": [],
+        "manifest_missing": [],
+        "recalc_mismatches": []
+      },
+      "reproduction_run": {
+        "completed": true,
+        "identical_except_runtime_timestamp": true,
+        "aggregate_metrics_match": true,
+        "reproduced_manifest_verify": {
+          "status": "PASS"
+        }
+      },
+      "conclusion": "CRYPTON V2 preregistered 3-seed ToySPN benchmark reproduced locally; per-seed/per-instance results identical except runtime/timestamp. Independent recalculation verifier PASS on original and reproduced artifacts."
+    }
+  },
+  "discrepancies": [
+    {
+      "item": "HEARTFORGE publication status stale commit reference",
+      "detail": "GITHUB_PUBLICATION_STATUS.json on research/crypton-genesis-vii and research/integration-viii-evolution records local_head/remote_head as 3143a371a0e80496d24569aedfd26dd70638b293, but actual remote heads observed are 178b4422998b228ec95d7f4f483decdf685b3a67 (crypton-genesis-vii) and e37afbe861955f70ec70ce1fb7e8f53c0cc425fa (integration-viii-evolution). The 3143a371 commit is not present in the currently fetched remote refs.",
+      "status": "DISCREPANCY_CONFIRMED"
+    }
+  ],
+  "scientific_status": {
+    "AGI": "NOT_ESTABLISHED",
+    "RSI": "EXPERIMENTAL",
+    "full_RSI": "NOT_ESTABLISHED",
+    "second_order_RSI": "INCONCLUSIVE_NOT_SUPPORTED (per RSI-X evidence)",
+    "independent_external_replications": 0,
+    "crypton_real_world_break_claim": "NONE"
+  },
+  "limitations": [
+    "This status file was generated from live remote metadata and local verification runs in this session; it is not an external attestation.",
+    "Local verifier PASS indicates internal consistency, not scientific truth or independent replication.",
+    "No GitHub releases/tags exist for either repo at audit time.",
+    "No open PRs existed at audit time.",
+    "HEARTFORGE research is spread across multiple research branches; main does not contain full research evidence.",
+    "Status snapshot; re-run validate_publication_status.py for live check. PRs/heads may change."
+  ]
+}
