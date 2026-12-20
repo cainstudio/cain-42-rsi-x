@@ -1,0 +1,26 @@
+{
+  "schema": "rsix.campaign4c.prereg.draft.v1",
+  "status": "DRAFT_NOT_FROZEN",
+  "date": "2026-12-20",
+  "primary_endpoint": "paired holdout delta vs frozen baseline for full discovery procedure (validated-improvement rate)",
+  "comparators": [
+    "frozen_baseline",
+    "random",
+    "guided_c4",
+    "reliability_first_c4b",
+    "failure_conditioned_c4c"
+  ],
+  "budget_fairness": "matched candidate opportunities/evals/seeds/task exposure/stop rules",
+  "dev_run_observed": {
+    "n_trials": 5,
+    "status": "underpowered",
+    "decision": "REDESIGN_REQUIRED"
+  },
+  "confirmatory_requirements": [
+    "freeze prereg",
+    "power-sized N (~73-80 for mde 0.02)",
+    "untouched transfer families",
+    "validated gate",
+    "explicit authorization"
+  ]
+}
