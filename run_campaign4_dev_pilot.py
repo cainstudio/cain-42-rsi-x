@@ -132,4 +132,27 @@ def main():
     print(json.dumps({k:v for k,v in summary.items() if k!='trials'}, indent=2))
     print('DONE')
 if __name__=='__main__':
- main()
+    # Campaign 4F.3 universal execution boundary (fail-closed for protected modes)
+    import argparse as _ap, importlib.util as _iu
+    _pre=_ap.ArgumentParser(add_help=False)
+    _pre.add_argument('--execution-mode', default='development')
+    _pre.add_argument('--experiment-id', default='run_campaign4_dev_pilot.py')
+    _pre.add_argument('--auth-record', default='')
+    _pre.add_argument('--prereg', default='')
+    _pre.add_argument('--config-hash-file', default='')
+    _pre.add_argument('--requested-budget', type=float, default=0.0)
+    _known,_rest=_pre.parse_known_args()
+    from pathlib import Path as _Path
+    _root = _Path(__file__).resolve()
+    _found=False
+    for _up in [_root.parent, _root.parent.parent, _root.parent.parent.parent, _root.parent.parent.parent.parent]:
+        _cand = _up/'experiments/campaign4f3/execution_boundary.py'
+        if _cand.exists():
+            _spec=_iu.spec_from_file_location('_eb', str(_cand)); _eb=_iu.module_from_spec(_spec); _spec.loader.exec_module(_eb)
+            _eb.guard(mode=_known.execution_mode, experiment_id=_known.experiment_id, prereg_path=_known.prereg, config_path=_known.config_hash_file,
+                      requested_budget=_known.requested_budget, auth_record_path=_known.auth_record, runner_id='run_campaign4_dev_pilot.py')
+            _found=True; break
+    if not _found:
+        raise SystemExit('{"ok":false,"error":"execution_boundary_not_found_fail_closed"}')
+
+    main()
