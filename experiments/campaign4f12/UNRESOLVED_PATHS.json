@@ -1,0 +1,1 @@
+{"unresolved":["All other CAIN-42 state-mutation operations not wired to this ledger","No external key custody/independent approval","No OS/process isolation","Ledger not integrated into runner execution paths","Exhaustive execution-path inventory incomplete","Atomicity relies on SQLite WAL assumptions (documented)"],"status":"PARTIAL"}

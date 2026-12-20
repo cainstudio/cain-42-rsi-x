@@ -1,0 +1,1 @@
+{"operation":"record_generation_decision","file":"experiments/campaign4f12/generation_promotion.py","state_mutated":"generation promotion/rejection ledger JSON","auth":"SQLite durable ledger consumption (experiments/campaign4f10/auth_ledger.py)","fail_closed":true,"universal":false}

@@ -1,0 +1,1 @@
+{"suite":"test_generation_promotion.py","passed":10,"total":10,"tests":["authorized_succeeds","missing_auth_rejected","wrong_operation_rejected","wrong_experiment_rejected","expired_rejected","revoked_rejected","replay_rejected","concurrent_single_mutation","restart_no_restore","state_integrity_on_rejections"],"all_rejected_leave_state_unchanged":true}

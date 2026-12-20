@@ -59,3 +59,17 @@ See `reports/LIMITATIONS.md`. This is scoped evidence, not AGI/full-RSI proof.
 **Artifacts:** `experiments/campaign3/preregistration_campaign3.json`, `experiments/campaign3/variance_comparison.json`, `experiments/campaign3/second_order_campaign3.json`, `experiments/campaign3/random_policy_null.json`, `experiments/campaign3/verification.json`, `experiments/campaign3/manifest_sha256.json`, `reports/CAMPAIGN3_REPORT.md`, `scripts/verify_campaign3.py`.
 
 **Verify:** `python3 scripts/verify_campaign3.py`
+
+## CAIN-42 EXECUTION AUTHORIZATION AND STATE-INTEGRITY EVIDENCE
+
+**Status: PARTIAL (one protected operation demonstrated; NOT universal enforcement).**
+
+- Protected real operation: `record_generation_decision()` (`experiments/campaign4f12/generation_promotion.py`) — mutates generation promotion/rejection ledger only after durable SQLite auth-ledger consumption.
+- Integration report: `experiments/campaign4f12/INTEGRATION_REPORT.md`
+- Runtime/state-integrity tests: `experiments/campaign4f12/RUNTIME_TEST_RESULTS.json`, `experiments/campaign4f12/STATE_INTEGRITY_RESULTS.json` (10/10 pass: missing/wrong/expired/revoked/replay/concurrent/restart blocked; rejected attempts leave state unchanged).
+- Auth ledger prototype: `experiments/campaign4f10/auth_ledger.py` (6/6 tests).
+- Offline verifier: `experiments/campaign4f12/OFFLINE_VERIFIER.py`
+- Reproduction: `experiments/campaign4f12/REPRODUCTION.md`
+- Remaining unprotected operations: `experiments/campaign4f12/UNRESOLVED_PATHS.json` (many; universal enforcement NOT ESTABLISHED).
+
+This is defensive security evidence only — not RSI/AGI evidence.
