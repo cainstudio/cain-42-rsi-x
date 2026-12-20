@@ -1,0 +1,1 @@
+{"schema":"rsix.campaign4f13.status.v1","baseline_4f12_11_11":"PASS_REPRODUCED","manifest_fix":"PASS","bypass_confirmed":"PASS","hardened_boundary":"IMPLEMENTED_PARTIAL","hardened_tests":"6_6_PASS","production_integration":"NOT_DONE","external_key_custody":"BLOCKED","concurrent_race_test":"NOT_DONE","verdict":"PARTIAL"}
