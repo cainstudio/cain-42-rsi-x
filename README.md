@@ -2,7 +2,7 @@
 
 ## Recursive Self-Improvement Research
 
-**Firme AI** is a corporation dedicated to the advancement of AI improving AI. CAIN-42 is its research system for studying recursive self-improvement (RSI).
+**Firme AI** is a corporation dedicated to the advancement of AI improving AI. CAIN-42 is its research system for studying recursive self-improvement (RSI). CAIN-42 uses RSI daily.
 
 **AGI: NOT ESTABLISHED**  
 **RSI: EXPERIMENTAL**  
