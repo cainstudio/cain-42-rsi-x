@@ -1,141 +1,116 @@
-# CAIN-42 RSI-X
+# CAIN-42 — RSI-X Research (Public Evidence Home)
 
-## Recursive Self-Improvement Research
+**Mission:** build a coordinated, evidence-driven research ecosystem that can demonstrably improve its own improvement process — and prove it with reproducible, auditable evidence.  
+**Not a claim of AGI. Not a claim of closed-loop RSI.** This README is the public evidence index: what is demonstrated, what is not, and what comes next.
 
-**Firme AI** is a corporation dedicated to the advancement of AI improving AI. CAIN-42 is its research system for studying recursive self-improvement (RSI). CAIN-42 uses RSI daily.
+## Current scientific status (mandatory)
 
-**AGI: NOT ESTABLISHED**  
-**RSI: EXPERIMENTAL**  
-**FULL RSI: NOT ESTABLISHED**
+| Status | Value |
+|---|---|
+| AGI | **NOT ESTABLISHED** |
+| RSI | **EXPERIMENTAL** |
+| Bounded RSI | **NOT ESTABLISHED** |
+| Full RSI | **NOT ESTABLISHED** |
+| Second-order RSI | **NOT ESTABLISHED** |
+| Recursive RSI | **NOT ESTABLISHED** |
+| Independent external replication | **0** |
 
-This repository is the public evidence headquarters for the CAIN-42 RSI-X research package (local evidence package published to GitHub). It contains source code, G0–G10 generation snapshots, invention provenance, preregistrations, raw/summary results, controls/ablations, failures, and verification tools.
+> Rule: **No evidence → no claim. No authorization → no protected execution. No independent replication → no claim of independent validation.**
 
-**Current generation reached:** `G10` (experimental; generation number is not proof of compounding).  
-**Independent external replications:** `0` (none documented).  
-**Local verification (not independent replication):** offline verifier PASS (65 checks, 0 errors) and tamper tests PASS (3/3 detections) on the local package (2026-12-19). See [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+## What this repository contains (executable / verifiable)
 
-## Research status summary (evidence-backed)
+- **RSI-X v2 evidence bundle (published, verified):** `experiments/v2_evidence_driven_selfmod/` on branch `campaign4b-dev-evidence-2026-12-20` (evidence commit `ff761887…`, report `9ae1ccd…`, C4C addendum `60183b1…`). Offline verifier **65/65 PASS**; tamper test **PASS** (local session verification recorded in report).
+- **Campaign 3/4/4B/4C dev evidence:** preregs, raw dev results, diagnostics, power analysis, instrumented pilots, scorecards (branches listed below). Negative/inconclusive results preserved.
+- **Governance/security evidence (4F–4F.4):** evidence-graph verifier, research-controller validator, fail-closed auth gate tests (9/9 PASS), execution-path inventory, partial runner integration, adversarial audit reports.
+- **Verifiers/tests:** `verification/offline_verifier.py`, tamper tests, campaign verifiers, `experiments/campaign4f1/tests/test_authorization_gate.py`, `experiments/campaign4f4/verify_campaign4f4.py`.
 
-| Capability | Current evidence-backed status | Primary evidence |
-|---|---|---|
-| Solver improvement | **PARTIAL** | [G0-G10 comparison](results/statistics/generational_comparison_g0_g10.json), [Campaign 2 report](reports/CAMPAIGN2_REPORT.md) |
-| Better improver | **IMPLEMENTED, NOT VALIDATED** | [improver source](improver/), [second-order 30-episode test](experiments/campaign2/second_order_campaign2.json) |
-| Second-order RSI | **INCONCLUSIVE / NOT SUPPORTED** | [second-order 30-episode test](experiments/campaign2/second_order_campaign2.json) (CI crosses 0) |
-| Autonomous invention | **PARTIAL** | [invention engine](improver/invention_engine/invent.py), [provenance](inventions/INVENTION_PROVENANCE.json), [candidates](inventions/candidates/) |
-| Generational inheritance | **REPRODUCED LOCALLY** | [generations G0-G10](generations/), [lineage checks](verification/offline_verifier.py), [inheritance ablation](results/ablations/no_inheritance_ablation.json) |
-| Sustained compounding | **NOT ESTABLISHED** | [compounding G0-G10](experiments/campaign2/compounding_g0_g10.json) (gain then plateau; small late gain) |
-| Cross-domain transfer | **PARTIAL, SYNTHETIC** | [cross-domain transfer](experiments/campaign2/cross_domain_transfer.json), [original transfer](experiments/transfer/transfer_results.json) |
-| Autonomous research | **PARTIAL** | [plateau diagnosis](reports/PLATEAU_DIAGNOSIS.md), [preregistration](experiments/campaign2/preregistration_campaign2.json), [PS1 objective repair](experiments/ps1_objective_repair/ps1_results.json) |
-| Public reproducibility | **PARTIAL UNTIL EXTERNAL REPLICATION** | [offline verifier](verification/offline_verifier.py), [tamper tests](verification/tamper_tests/tamper_test.py), [checksums](verification/SHA256SUMS.txt) |
+## Four-system architecture (intended roles vs actual status)
 
-## Strongest measured results (synthetic, small-sample; read with uncertainty)
+| System | Intended role | Actual status (evidence-backed) | Runtime-integrated closed loop? |
+|---|---|---|---|
+| **LSD Engine** | Discover limitations, unexplored spaces, testable hypotheses, candidate directions | **Source not available in this workspace/repo evidence; atlas/README references only (verify before claiming).** | **NO** |
+| **HEARTFORGE** | Turn limitations into candidate mechanisms; disciplined experiments/failure analysis | Separate research package/history exists in ecosystem; **not a verified runtime-integrated loop with RSI-X in this repo** | **NO** |
+| **RSI-X** | Orchestrate lifecycle: generation, evaluation, selection, inheritance, transfer, lineage, improvement-of-improvement | Executable dev experiments/bundles present (v2, C3/C4/4B/4C artifacts). Closed-loop self-improvement **not demonstrated** | **NO (target only)** |
+| **CRYPTON** | Cryptographic evidence foundation: signed provenance, auth integrity, tamper-evident lineage, content-addressed artifacts | Hash manifests/SHA256SUMS, prereg hashes, tamper tests, HMAC auth gate prototype exist; **no unified operational CRYPTON service demonstrated** | **NO (partial primitives)** |
 
-All results below are from the included synthetic harness (constructed REPAIR/MATH/CAUSAL and SCHED/ROUTE task families), not real-world benchmarks. Sample sizes are small (5 evaluation seeds for sealed metrics; 30 confirmatory meta-episodes for second-order).
+**Target architecture (NOT demonstrated as runtime-integrated):**  
+`LSD DISCOVERS → HEARTFORGE INVENTS → RSI-X EVALUATES, SELECTS AND EVOLVES → CRYPTON VERIFIES AND PRESERVES → VERIFIED EVIDENCE RETURNS TO LSD.`
 
-| Result | Measurement | Notes / controls |
+## Published RSI-X experimental evidence (reconciled)
+
+| Result | Value (from raw/reported artifacts) | Classification |
 |---|---:|---|
-| Sealed solver quality (G0) | 0.4584 | original sealed suite, 5 seeds [11,22,33,44,55] |
-| Sealed solver quality (G5) | 0.5648 | +0.1064 vs G0 (bootstrap p=0.0000, small sample) |
-| Sealed solver quality (G10) | 0.5723 | +0.00748 vs G5; +0.1139 vs G0; plateau dominates |
-| Random-search control (same per-gen budget, no inheritance) | 0.4441 | [equal-compute control](experiments/equal_compute/random_search_control.json) |
-| Second-order policy-yield delta (selected post-G5 vs G0, 30 episodes) | +0.00525, 95% CI [-0.02055, 0.03087], p=0.332 | **INCONCLUSIVE / NOT SUPPORTED** (CI crosses 0) |
-| Original transfer (unseen split/budget shift, synthetic) | G0 0.4853 → G5 0.7192 (random 0.4999) | same synthetic family, distribution shift |
-| Cross-domain transfer (SCHED/ROUTE synthetic families) | G0 0.5815, G5 0.7530, G10 0.7396 (random 0.5138) | different synthetic families; no post-G5 gain |
+| RSI-X v2 G0→G5 (synthetic scope) | **+0.1064**, 95% CI **[+0.0296, +0.1833]**, p_one_sided 0.0 (n=5) | **Supported (synthetic scope only)** |
+| RSI-X v2 second-order (G5 policy vs G0) | **+0.0350**, 95% CI **[-0.0040, +0.0738]**, p 0.04 | **INCONCLUSIVE @95%** |
+| RSI-X v2 transfer (budget-shift) | **+0.2339** (G5−G0) | Reported, scope-qualified |
+| RSI-X v2 cross-family transfer (SCHED/ROUTE) | **+0.2443** (G5 0.7401 vs random 0.5638) | Reported, synthetic-family only |
+| C3 confirmatory G9−G0 | **+0.02126**, 95% CI **[-0.00907, +0.05019]**, p 0.08525 | **INCONCLUSIVE / within random range** (best random +0.02276) |
+| C4 dev PDE−RPS (matched) | **+0.00278**, 95% CI **[-0.01256, +0.02299]**, win 0.4 | **REDESIGN_REQUIRED** |
+| C4B dev PDE−RPS (instrumented) | **+0.00679**, 95% CI **[-0.01374, +0.03150]**, p 0.259, win 0.4 | **REDESIGN_REQUIRED** (shrinkage PDE 0.0283 vs RPS 0.0735 = diagnostic only) |
+| C4C dev fresh holdout | PDE−RPS **-0.01809** CI [-0.03063,+0.00198]; PDE vs G0 +0.01829, RPS vs G0 +0.03638 | **REDESIGN_REQUIRED** (calibration improved, fresh performance worse) |
 
-## Central unresolved scientific question
+*Verify numbers against source JSON/CSV in the cited branches before external citation.*
 
-**Can RSI-X independently improve its own improvement process, demonstrate that improvement under equal-compute controls, and repeatedly inherit further validated improvements?**
+## Negative / inconclusive / redesign-required (preserved)
+- C3: selected policy inside random-policy range; no second-order proof.
+- C4/C4B/C4C: no procedure-level superiority over matched random/baseline on fresh holdout; C4C shows calibration-fresh tradeoff.
+- Promotion/inheritance/recursive RSI: **not demonstrated**.
 
-**Current answer: NOT ESTABLISHED.**
+## Campaign-by-campaign history (branches/commits)
 
-## December 18–20, 2026: improver studies on the Los Angeles node (preregistered, drand-seeded)
+| Campaign / package | Branch | Head commit (verified in-session) | Notes |
+|---|---|---|---|
+| v2 + C4/C4B/C4C dev evidence | `campaign4b-dev-evidence-2026-12-20` | `60183b1` (also `ff761887`, `9ae1ccd`) | v2 verifier/tamper PASS; C4/C4B/C4C REDESIGN |
+| C4D control plane / evidence graph | `campaign4c-instrumented-discovery-2026-12-20` | `0b73cde` (remote head observed) / `8b1a7c6` cloned earlier | Graph verifier PASS (clean clone) |
+| 4F repro/governance audit | `campaign4f-repro-audit-2026-12-20` | `541f3a9` | Clean-clone checks + adversarial controller tests |
+| 4F.1 auth gate | `campaign4f1-auth-gate-2026-12-20` | `7eb6692` | HMAC gate 9/9 tests PASS |
+| 4F.2 audit | `campaign4f2-system-integration-2026-12-20` | (see branch) | Execution-path inventory (23) |
+| 4F.3 boundary integration | `campaign4f3-universal-execution-boundary-2026-12-20` | `6ec5608` (incl 4F.4 pkg) | 6/23 integrated; partial |
+| 4F.4 scorecard | `campaign4f3-universal-execution-boundary-2026-12-20` | `6ec5608` | Honest security scorecard |
+| This README consolidation | `cain42-master-public-evidence-readme-2026-12-20` | (this branch) | Evidence index + home page |
 
-These studies ask one question: **does changing the *improver* (the rule that decides which self-invented library entries are kept) produce a better lineage than giving plain search the same compute?** Each one froze its plan before a public drand round produced the seeds; PGATE-1 and PGATE-2 were pushed to GitHub *before* that round (server-side timestamp). All code is in [`cainstudio/cain43-rsi-improver-001`](https://github.com/cainstudio/cain43-rsi-improver-001), standard library only.
+## Authorization / execution-boundary security (real state)
 
-| Study | Improver change (G0 → G1) | Worlds | Result vs matched-compute search | Harm on unfamiliar tasks | Outer promotion gate | Evidence |
-|---|---|---|---|---|---|---|
-| **LIB-1** | none (baseline: batch gate) | 32 | −0.020 [−0.091, +0.056] — **not supported** | **yes**: unseen −0.200, structural −0.061 | REJECT (retrospective) | [REPORT](https://github.com/cainstudio/cain43-rsi-improver-001/blob/la-lib1-90ab58/REPORT.md) · `d5005f4` |
-| **PGATE-1** | cost-aware gate (probe re-solves + pruning) | 32 | −0.239 [−0.280, −0.198], 0/32 wins — **not supported** | structural harm removed (+0.061 vs LIB-1), but only by inventing ~1 entry at 3.5× invention compute | **REJECT** (3/7 criteria fail) | [REPORT](https://github.com/cainstudio/cain43-rsi-improver-001/blob/la-pgate1-90ab58/pgate1/REPORT.md) · `758e3d4` |
-| **PGATE-2** | zero-solve search-cost gate (LIB_MDL); bounded macro scheduling (LIB_SCHED) | 64 | LIB_MDL **+0.088 [+0.038, +0.137], 41/64 — supported** (first in this series; but its control gets a smaller extra budget, and in absolute terms it stays below LIB-1's matched search, 0.345 vs 0.360). LIB_SCHED −0.057 — not supported | **yes**: structural −0.047 (LCB −0.062), unseen −0.170 | **REJECT both** (MDL fails 2/7, SCHED 3/6) | [REPORT](https://github.com/cainstudio/cain43-rsi-improver-001/blob/la-pgate1-90ab58/pgate2/REPORT.md) · `3747373` |
+| Item | State |
+|---|---|
+| Canonical gate (HMAC, trusted key outside repo, hash/budget/expiry/revocation/approver) | **Implemented + 9/9 tests PASS** (`campaign4f1-auth-gate-2026-12-20`) |
+| Integrated+syntax-ok runners | **6/23** (`run_rsix.py`, `run_campaign2.py`, `run_campaign3.py`, `experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py`, `experiments/campaign4c/run_campaign4c_dev.py`, `experiments/campaign4f1/run_experiment_gate.py`) |
+| Runtime-adversarially tested protected paths | **2** (gate demo; run_rsix confirmatory blocked pre-exec) |
+| Explicitly disabled fail-closed | **0** |
+| Known unprotected paths | **~15** |
+| Universal OS/infrastructure isolation | **NO** (application-level only) |
+| Promotion/inheritance/research-memory/evidence-registry protection | **NOT INTEGRATED** |
+| Atomic authorization consumption | **NO** |
+| Operational external key custody / independent approval | **BLOCKED** |
 
-Verify them (the offline verifier checks integrity only, not scientific validity; its Merkle root is unsigned, so the anchor `generation_id` must come from an external record such as the commit message; it is independent of CRYPTON, whose source is private):
+**Difference:** a passing gate test ≠ universal system protection. No authorization → no protected execution (only where enforced).
+
+## Evidence integrity / reproduction
+
+- v2 bundle: `python3 experiments/v2_evidence_driven_selfmod/verification/offline_verifier.py --root experiments/v2_evidence_driven_selfmod` and tamper test (on evidence branch).
+- Gate tests: `python3 experiments/campaign4f1/tests/test_authorization_gate.py` (on 4F.1 branch).
+- 4F.4 verifier: `python3 experiments/campaign4f4/verify_campaign4f4.py` (on 4F.3 branch).
+- 4D evidence graph verifier: `python3 experiments/campaign4d/EVIDENCE_GRAPH_VERIFIER.py` (on C4D branch).
+
+See `docs/evidence_index/CLAIM_EVIDENCE_INDEX.md` for claim→artifact mapping.
+
+## Next milestone (proposed, not executed)
+- **C4D-FRESH dev study (proposed):** compare random vs reliability-first selection vs frozen baseline; matched compute; untouched transfer-family holdouts; preregistered decision gate. Planning estimate ~73–80 paired trials (MDE 0.02, SD ~0.068) — **requires verification/power analysis**. Outcomes: fresh-holdout gain, P(beat baseline), calibration, transfer, regressions, full lineage. **No confirmatory run without dev-gate pass + separate explicit authorization.**
+
+## Known limitations
+- Synthetic/scope-limited evidence; no real-world transfer proof.
+- Second-order/recursive RSI not established; procedure-level superiority not shown.
+- Four-system runtime closed loop not demonstrated (LSD source missing; HEARTFORGE/CRYPTON not runtime-integrated).
+- Security enforcement incomplete; no external key custody; no independent external replication.
+
+## How to inspect
 ```bash
-git clone https://github.com/cainstudio/cain43-rsi-improver-001 && cd cain43-rsi-improver-001
-git checkout la-pgate1-90ab58
-python3 -I -B evidence_verifier/offline_verify.py pgate2 --expect-generation 52d8e5263cd2903c0141e5ceaf592c585ae0ee712e2bf3a7d810e9ce24c82a6a   # 17 integrity checks, <0.1 s, offline
-python3 -I -B evidence_verifier/lineage_verify.py .     # LIB-1 -> PGATE-1 -> PGATE-2 chain, commits, anchors, decisions
-python3 -I -B pgate2/verify.py --rerun 4 --tamper       # seeds from drand, analysis recomputed, 4 worlds re-run byte-identically, 10 forgeries
+git clone https://github.com/cainstudio/cain-42-rsi-x.git
+git fetch --all
+# inspect evidence branches listed above
 ```
 
-**Development-only work (not confirmatory):** promotion gate v2 (19/19 tests), improver v1 (10/10) and v2 with FailureMemory / TransferFirstSelector / UncertaintyAwareDecision (15/15), a four-decision v1-vs-v2 comparison, the PGATE-1 failure taxonomy and the IMPROVER-CMP-1 preregistration (**DRAFT_NOT_FROZEN**): [branch `la-rsix-evolution-phase1-4`](https://github.com/cainstudio/cain43-rsi-improver-001/tree/la-rsix-evolution-phase1-4/rsix-evolution-2026-12-20) (`bd1ebef`, files individually browsable, remote hashes checked). Tests and manifests re-run on 2026-12-20 reproduce those counts. Caveat: an audit on the same day showed that package's `verify_evidence.py` accepts forged packages whose manifest is regenerated, so "manifest OK" proves nothing against forgery there.
+## Claim boundaries
+Engineering progress is recorded; scientific proof requires preregistered, reproducible, independently replicated evidence. Failures are preserved.
 
-**Lineage:** LIB-1's batch gate (G0) is still the promoted improver; PGATE-1 and PGATE-2 were both rejected ([registry](https://github.com/cainstudio/cain43-rsi-improver-001/blob/la-pgate1-90ab58/evidence_verifier/IMPROVER_LINEAGE.json)). No improved improver exists yet, so the recursive step has not been reached. Shared root cause: an always-on library taxes every task; the next candidate (not yet preregistered) makes library use task-conditional.
-
-A separate real-task study, HF-1 (improvers choosing G1 search policies on the EVB-1 bank, held-out test on EVB-R tasks generated after preregistration) completed as a negative result: **REJECTED** (arms equivalent, Δ ≈ -0.0002, 95% CI [-0.0015,+0.0007]; all promotions regressive; dev screening misranked vs unseen EVB-R, brute force +0.108 over G1). See evb1 `HF1_REPORT.md` (commit `e293aaf`, prereg `30d1a0b`). No G2 qualification.
-
-What these studies establish: **IMPROVER IMPROVEMENT: NOT ESTABLISHED. RECURSIVE IMPROVEMENT: NOT ESTABLISHED. TRANSFER: NOT ESTABLISHED (LIB-1's negative transfer replicates). INDEPENDENT REPLICATION: 0. BOUNDED RSI: NOT ESTABLISHED.**
-
-## Latest update (2026-12-20)
-
-- **PGATE-2 (confirmatory, 64/64 worlds, drand 6744742):** verifier PASS + tamper ALL DETECTED (10/10) with 4/4 byte-identical reruns. Decision: **REJECT** (MDL fails structural/unseen NI; SCHED fails matched-compute + structural/unseen NI). No promotion. LIB-1 remains G0. Evidence: `cainstudio/cain43-rsi-improver-001` `la-pgate1-90ab58` (PGATE-2 commits/reports).
-- **HF-1 (real-task, evb1 `e293aaf`):** **REJECTED**. Dev screening misranked vs unseen EVB-R; all promotions regressive; brute force +0.108 over G1 on EVB-R. No G2.
-- **Phase 1–4 local-verified evidence bundle (published branch):** [evidence/rsix-phase1-4-2026-12-20](https://github.com/cainstudio/cain-42-rsi-x/tree/evidence/rsix-phase1-4-2026-12-20/evidence/rsix_phase1_4) (gate v2 19/19, improver v1 10/10, improver v2 15/15, manifests ok; dev-only, not RSI proof).
-- **HF-2:** draft/audited/freeze-scaffold only (local). NOT FROZEN / NOT EXECUTED / NOT PUBLISHED as confirmatory result.
-
-Status unchanged: AGI NOT ESTABLISHED · RSI EXPERIMENTAL · BOUNDED RSI NOT ESTABLISHED · RECURSIVE IMPROVEMENT NOT ESTABLISHED · INDEPENDENT REPLICATION 0.
-
-## Read this first
-
-- [RSI_EVIDENCE_BRIEF.md](RSI_EVIDENCE_BRIEF.md) — **investor/technical evidence brief (honest status, raw links, what is NOT proven)**
-- [EXTERNAL_REPLICATION_PACKAGE.md](EXTERNAL_REPLICATION_PACKAGE.md) — **external replication package (EXTERNAL_REPLICATION_PENDING, 0 verified)**
-
-- [CURRENT_STATUS.md](CURRENT_STATUS.md) — plain-language current status
-- [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) — direct links to every major claim/artifact
-- [ACCEPTANCE_MATRIX.md](ACCEPTANCE_MATRIX.md) — claim-by-claim status gates
-- [REPRODUCIBILITY.md](REPRODUCIBILITY.md) — how to verify/reproduce locally
-- [LIMITATIONS.md](LIMITATIONS.md) — what this does *not* show
-- [TIMELINE.md](TIMELINE.md) — G0–G10 and campaign timeline
-- [RESEARCH_OVERVIEW.md](RESEARCH_OVERVIEW.md) — architecture and experiment map
-- [status.json](status.json) — machine-readable status
-
-## What is in this repo
-
-- `improver/` — candidate generation, invention engine, adaptive selection, self-modification, evaluation.
-- `generations/G0..G10/` — immutable generation snapshots (config/mechanism/policy/candidates/evals/lineage/invented).
-- `inventions/` — provenance + candidate/validated synthesized mechanism programs.
-- `experiments/` — preregistrations, equal-compute controls, second-order, compounding, inheritance, transfer, PS1 objective repair, campaign 2.
-- `results/` — statistics, ablations, failures, plateau diagnosis.
-- `verification/` — offline verifier, tamper tests, SHA-256 manifest.
-- `reports/` — human-readable reports.
-
-## Reproduce / verify locally
-
-```bash
-python3 verification/offline_verifier.py --root .
-python3 verification/tamper_tests/tamper_test.py --root .
-```
-
-(Full rerun commands are in [REPRODUCIBILITY.md](REPRODUCIBILITY.md). `run_campaign2.py` mutates campaign artifacts and should not be rerun for publication verification.)
-
-## Non-negotiable status
-
-- **AGI: NOT ESTABLISHED.**
-- **RSI: EXPERIMENTAL.**
-- **FULL RSI: NOT ESTABLISHED.**
-- Publication of evidence is not independent replication.
-- Local verifier/tamper PASS is not proof of full RSI.
-- A solver improvement is not proof of second-order RSI.
-- A generation number is not proof of compounding.
-
----
-
-## CAIN-42 unified research index (cross-project)
-
-This repository is part of the CAIN-42 research portfolio (AGI: NOT ESTABLISHED / RSI: EXPERIMENTAL):
-
-- Unified index (HEARTFORGE): https://github.com/cainstudio/cain-42-heartforge/blob/main/CAIN42_RESEARCH_INDEX.md
-- HEARTFORGE / CRYPTON research: https://github.com/cainstudio/cain-42-heartforge
-- CRYPTON entry point (integration branch/PR): https://github.com/cainstudio/cain-42-heartforge/blob/research/integration-viii-evolution/CRYPTON/README.md
-- LSD (related): https://github.com/cainstudio/cain42-lsd-large-scale-discovery
-
-Status vocabulary: PASS / PARTIAL / FAILED / NULL / NOT TESTED / NOT ESTABLISHED. No claim inflation.
+**Status:** AGI NOT ESTABLISHED. RSI EXPERIMENTAL. BOUNDED/FULL/SECOND-ORDER/RECURSIVE RSI NOT ESTABLISHED. INDEPENDENT EXTERNAL REPLICATION: 0.
