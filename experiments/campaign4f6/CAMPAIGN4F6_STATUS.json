@@ -1,0 +1,15 @@
+{
+  "schema":"rsix.campaign4f6.status.v1","date":"2026-12-20","status":"PARTIAL_BLOCKED",
+  "starting_points":{"reconciliation":"9d06c33a8032744a41eb66914b93f50b44b9754a","guard_impl_ref":"3ee8ee2a445841c860e370f312b120e53aeca7ca","audit_ref":"d88d4acd9ad8105580f7b5473a0ec6ab16a43f17"},
+  "known_runners_wired_fail_closed":8,
+  "known_runners_unprotected":0,
+  "real_runner_direct_invocation_block_tests":{"passed":8,"total":8},
+  "permissive_dev_default_removed":true,
+  "atomic_durable_consumption":"BLOCKED_NOT_IMPLEMENTED",
+  "trusted_key_custody":"BLOCKED",
+  "os_process_isolation":"BLOCKED",
+  "state_transition_runtime_gating":"PARTIAL_UNKNOWN",
+  "inventory_exhaustive":false,
+  "scientific_compute_launched":false,
+  "historical_evidence_modified":false
+}

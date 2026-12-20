@@ -255,4 +255,17 @@ def main(outdir: Path):
     print('DONE campaign2')
 
 if __name__=='__main__':
+    # CAIN-42 fail-closed execution boundary (Campaign 4F.6)
+    import importlib.util as _iu, sys as _sys
+    from pathlib import Path as _P
+    _found=False
+    for _up in [_P(__file__).resolve().parent, *_P(__file__).resolve().parents]:
+        _cand=_up/'experiments/campaign4f6/fail_closed_guard.py'
+        if _cand.exists():
+            _s=_iu.spec_from_file_location('_cain_fc_guard',str(_cand)); _m=_iu.module_from_spec(_s); _s.loader.exec_module(_m)
+            _m.guard_cli_runner(runner_id=str(_P(__file__).name), experiment_id_default=_P(__file__).name)
+            _found=True; break
+    if not _found:
+        print('{"ok":false,"error":"fail_closed_guard_not_found"}', file=_sys.stderr); _sys.exit(2)
+
     main(Path('.').resolve())
