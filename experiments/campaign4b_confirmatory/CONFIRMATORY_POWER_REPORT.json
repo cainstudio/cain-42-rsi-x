@@ -1,0 +1,19 @@
+{
+  "schema": "rsix.campaign4b_confirmatory.power.v1",
+  "source": "experiments/campaign4b/dev_trials.json (N=20 frozen dev)",
+  "alpha_one_sided": 0.05,
+  "power": 0.8,
+  "observed": {
+    "rel_minus_base_mean": 0.01527099661933053,
+    "rel_minus_base_sd": 0.07152349004361437,
+    "rel_minus_random_mean": 0.026043796301124144,
+    "rel_minus_random_sd": 0.06857874524368994
+  },
+  "required_n_paired_trials": {
+    "rel_vs_base_mde_0.02": 80,
+    "rel_vs_base_mde_0.015": 141,
+    "rel_vs_random_mde_0.02": 73,
+    "rel_vs_random_mde_0.015": 130
+  },
+  "decision": "NOT READY - observed rel-base mean 0.01527 < MDE 0.02 and CI crosses zero; need ~73-80 paired trials for MDE=0.02."
+}
