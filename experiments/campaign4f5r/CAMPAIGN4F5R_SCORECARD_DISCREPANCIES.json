@@ -1,0 +1,82 @@
+{
+  "schema": "rsix.campaign4f5r.reconciliation.v1",
+  "date": "2026-12-20",
+  "commits": {
+    "c4f4": "83ed563ae72e94b9ab7c2cf9d447f34989bfa5cf",
+    "3ee8ee2": "3ee8ee2a445841c860e370f312b120e53aeca7ca",
+    "3ee8ee2_parent_6ec5608": "6ec5608ba7620892a76e4aff80ae13bc2b0f4cdc",
+    "d88d4acd": "d88d4acd9ad8105580f7b5473a0ec6ab16a43f17",
+    "common_ancestor_3ee8ee2_d88d4acd": "8b1a7c6f63adc9ddb6603291be18a5bc549e90c5"
+  },
+  "ancestry": {
+    "3ee8ee2": "on campaign4f3-universal-execution-boundary-2026-12-20; parent 6ec5608; NOT ancestor/descendant of d88d4acd",
+    "d88d4acd": "on campaign4f5-real-runner-enforcement-2026-12-20; parent 83ed563; NOT ancestor/descendant of 3ee8ee2",
+    "relation": "DIFFERENT_BRANCHES_DIVERGED_FROM_8b1a7c6"
+  },
+  "what_each_contains": {
+    "3ee8ee2": {
+      "files": [
+        "experiments/campaign4b/run_campaign4b_dev.py",
+        "run_campaign4_dev_pilot.py",
+        "experiments/campaign4f5/CAMPAIGN4F5_STATUS.json"
+      ],
+      "claim": "integrated guard into 2 reverted runners",
+      "actual": "adds guard() call to 2 runners; guard allows development mode without auth (permissive default) and blocks protected modes only"
+    },
+    "d88d4acd": {
+      "files": [
+        "experiments/campaign4f5/CAMPAIGN4F5_REPORT.md",
+        "EXECUTION_PATH_INVENTORY.json",
+        "RUNNER_INTEGRATION_MATRIX.json",
+        "REPRODUCIBILITY.md",
+        "SHA256SUMS.txt"
+      ],
+      "claim": "honest inventory/matrix; no runner integrations",
+      "actual": "audit-only report; no code integrations"
+    }
+  },
+  "scorecard_discrepancies": [
+    {
+      "metric": "starting_commit",
+      "3ee8ee2_line": "6ec5608",
+      "d88d4acd_line": "83ed563",
+      "canonical": "different lineages; both real"
+    },
+    {
+      "metric": "execution_paths",
+      "3ee8ee2_line": "status says 23/unknown",
+      "d88d4acd_line": "10 known (non-exhaustive)",
+      "canonical": "incomplete inventory in both; repo scan needed"
+    },
+    {
+      "metric": "protected_runners",
+      "3ee8ee2_line": "2 partially integrated (dev-mode permissive)",
+      "d88d4acd_line": "0",
+      "canonical": "2 have guard calls but guard permits development by default => NOT protected against unauthorized dev compute; 0 universally protected"
+    },
+    {
+      "metric": "disabled_fail_closed",
+      "both": "0",
+      "canonical": "0"
+    },
+    {
+      "metric": "direct_invocation_tests",
+      "both": "0 real-runner runtime tests shown",
+      "canonical": "0"
+    },
+    {
+      "metric": "gate_unit_tests",
+      "3ee8ee2_line": "9/9 PASS limited scope",
+      "d88d4acd_line": "10/10 boundary + 6/6 controller prior",
+      "canonical": "gate-level tests exist; not runner integration proof"
+    }
+  ],
+  "canonical_status": "PARTIAL/BLOCKED \u2014 no universal enforcement. 3ee8ee2 guard is permissive for development mode (fails user requirement: no permissive default). d88d4acd made no integration claims. 8 named compute runners remain effectively unprotected for dev execution; protected modes untested at runtime on real runners.",
+  "next_required": [
+    "fail-closed guard for ALL modes (including development) or explicit disable",
+    "wire into every real runner",
+    "runtime direct-invocation bypass tests per runner",
+    "atomic durable auth consumption",
+    "external key custody"
+  ]
+}
