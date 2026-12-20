@@ -1,0 +1,201 @@
+{
+  "schema": "rsix.campaign4f2.exec_inventory.v1",
+  "n": 23,
+  "items": [
+    {
+      "path": "experiments/baseline_snapshot/code/run_rsix.py",
+      "signals": [
+        "argparse",
+        "cli_entry",
+        "mentions_confirm",
+        "run_function"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_DIAGNOSTIC_FROM_C3.py",
+      "signals": [
+        "mentions_confirm",
+        "mentions_promote"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_POWER_ANALYSIS.py",
+      "signals": [
+        "mentions_confirm"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "experiments/campaign4b/run_campaign4b_dev.py",
+      "signals": [
+        "cli_entry",
+        "mentions_confirm",
+        "mentions_promote"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py",
+      "signals": [
+        "cli_entry",
+        "mentions_confirm"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "experiments/campaign4b_confirmatory/run_promotion_gate_validation.py",
+      "signals": [
+        "mentions_confirm",
+        "mentions_promote"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "experiments/campaign4c/run_campaign4c_dev.py",
+      "signals": [
+        "cli_entry",
+        "mentions_confirm",
+        "mentions_promote"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "experiments/campaign4c/verify_campaign4c.py",
+      "signals": [
+        "mentions_promote"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "experiments/campaign4d/EVIDENCE_GRAPH_VERIFIER.py",
+      "signals": [
+        "mentions_confirm"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "experiments/campaign4d/RESEARCH_CONTROLLER.py",
+      "signals": [
+        "argparse",
+        "cli_entry",
+        "mentions_auth",
+        "mentions_confirm"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "experiments/campaign4f1/RESOURCE_PLANNER.py",
+      "signals": [
+        "cli_entry",
+        "mentions_auth",
+        "mentions_confirm"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "experiments/campaign4f1/authorization_gate.py",
+      "signals": [
+        "mentions_auth"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "experiments/campaign4f1/run_experiment_gate.py",
+      "signals": [
+        "argparse",
+        "cli_entry",
+        "mentions_auth",
+        "mentions_confirm"
+      ],
+      "canonical_gate_integrated": true
+    },
+    {
+      "path": "experiments/campaign4f1/tests/test_authorization_gate.py",
+      "signals": [
+        "cli_entry",
+        "mentions_auth",
+        "mentions_confirm",
+        "run_function"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "improver/policy_search/search.py",
+      "signals": [
+        "mentions_confirm",
+        "mentions_promote"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "run_campaign2.py",
+      "signals": [
+        "cli_entry",
+        "mentions_confirm",
+        "run_function"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "run_campaign3.py",
+      "signals": [
+        "cli_entry",
+        "mentions_confirm",
+        "run_function"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "run_campaign4_dev_pilot.py",
+      "signals": [
+        "cli_entry",
+        "mentions_confirm",
+        "mentions_promote"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "run_rsix.py",
+      "signals": [
+        "argparse",
+        "cli_entry",
+        "mentions_confirm",
+        "run_function"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "scripts/generate_status.py",
+      "signals": [
+        "cli_entry",
+        "mentions_confirm"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "scripts/verify_campaign3.py",
+      "signals": [
+        "mentions_confirm"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "verification/offline_verifier.py",
+      "signals": [
+        "argparse",
+        "cli_entry"
+      ],
+      "canonical_gate_integrated": false
+    },
+    {
+      "path": "verification/tamper_tests/tamper_test.py",
+      "signals": [
+        "argparse",
+        "cli_entry"
+      ],
+      "canonical_gate_integrated": false
+    }
+  ]
+}
