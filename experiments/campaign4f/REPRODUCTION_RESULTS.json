@@ -1,0 +1,52 @@
+{
+  "schema": "rsix.campaign4f.reproduction.v1",
+  "generated_at": "2026-12-20",
+  "type": "CLEAN_ENVIRONMENT_REPRODUCTION_SAME_OPERATOR",
+  "not_independent_replication": true,
+  "clean_checkout": {
+    "branch": "campaign4c-instrumented-discovery-2026-12-20",
+    "commit": "505ebe36f1368ed622ebf473afc97eea879ff1fb"
+  },
+  "checks": [
+    {
+      "name": "campaign3_verifier",
+      "result": "PASS",
+      "detail": "scripts/verify_campaign3.py ok=true"
+    },
+    {
+      "name": "campaign3_delta_recompute",
+      "result": "PASS",
+      "detail": "recomputed mean delta == stored delta_mean"
+    },
+    {
+      "name": "campaign4c_verifier",
+      "result": "PASS_AFTER_FIX",
+      "detail": "initial clean checkout caught __pycache__ in SHA256SUMS; fixed in 505ebe3; now passes"
+    },
+    {
+      "name": "evidence_graph_verifier",
+      "result": "PASS",
+      "detail": "ok=true"
+    },
+    {
+      "name": "research_controller_validate",
+      "result": "PASS",
+      "detail": "ok=true"
+    },
+    {
+      "name": "controller_adversarial_tests",
+      "result": "PASS",
+      "detail": "6/6 fail-closed tests passed"
+    },
+    {
+      "name": "campaign4b_frozen_hash",
+      "result": "PASS",
+      "detail": "339304da... verified previously"
+    },
+    {
+      "name": "independent_external_replication",
+      "result": "NOT_TESTED",
+      "detail": "requires different operator/machine"
+    }
+  ]
+}
