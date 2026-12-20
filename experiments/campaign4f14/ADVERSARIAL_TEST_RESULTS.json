@@ -1,0 +1,15 @@
+{
+  "schema":"rsix.campaign4f14.adversarial.v1",
+  "date":"2026-12-20",
+  "baseline_commit":"979518a587b7a411afd2927221d181af8c5d420f",
+  "baseline_reproduction":{"test_hardened_7of7":"PASS"},
+  "attacks":[
+    {"attack":"env_redirect_ledger_path_same_privilege","succeeded":true,"state_changed":true,"class":"trust_boundary_bypass_same_privilege","note":"Caller with env control points CAIN42_TRUSTED_LEDGER_PATH to own ledger containing self-registered auth; mutation succeeds."},
+    {"attack":"env_redirect_key_path_same_privilege","succeeded":false,"state_changed":false,"class":"setup_mismatch_in_test","note":"Test setup left ledger env pointing at attacker_db while registering in original db; not proof of protection. If attacker controls both env vars, bypass is expected."},
+    {"attack":"replace_key_file_same_privilege","succeeded":false,"state_changed":false,"class":"setup_mismatch_in_test","note":"Same setup caveat as above."},
+    {"attack":"tampered_signature","succeeded":false,"state_changed":false,"class":"crypto_integrity","note":"Rejected."},
+    {"attack":"replay","succeeded":false,"state_changed":false,"class":"replay_protection","note":"First use succeeded; second rejected; state unchanged."},
+    {"attack":"wrong_binding","succeeded":false,"state_changed":false,"class":"binding_enforcement","note":"Rejected; state unchanged."}
+  ],
+  "key_finding":"4F.13 closes caller-supplied-ledger-object bypass but remains bypassable by a same-privilege caller who controls process environment (ledger/key paths). This is a documented same-privilege limitation, not an external-trust boundary."
+}
