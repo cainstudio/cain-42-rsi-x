@@ -1,0 +1,7 @@
+{
+  "schema":"cain42.stage10_2.results.v1","date":"2026-12-20","baseline":"c35e9d41f7f047a0d706eba1e7b3e142851823b5",
+  "fresh_governed_run":{"grant_max_operations":4,"max_generations":5,"prereg_written":true,"gens_committed":["G0","G1","G2"],"blocked_at":"G3 operation_budget_exhausted","g3_files_committed":0},
+  "reconciliation":{"artifacts_on_disk":33,"ledger_consumptions":4,"consumption_targets":["preregistration.json","G0","G1","G2"],"unaccounted_artifacts_count":32,"missing_artifacts":0,"finding":"Coarse-grain accounting: consumption recorded per generation-dir/prereg target, not per artifact file. Per-artifact reconciliation flags files as unaccounted. Budget enforcement held."},
+  "trust_boundary_4f14":"UNRESOLVED (same-privilege env/key/ledger redirection)",
+  "verdict":"PARTIAL"
+}
