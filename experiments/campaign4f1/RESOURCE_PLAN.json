@@ -1,0 +1,31 @@
+{
+  "schema": "rsix.campaign4f1.resource_plan.v1",
+  "source": "C3 paired diffs",
+  "observed_sd": 0.06782811659345003,
+  "observed_mean": 0.021264498115106414,
+  "observed_n": 20,
+  "mde": 0.02,
+  "alpha_one_sided": 0.05,
+  "power": 0.8,
+  "required_paired_episodes": 72,
+  "sensitivity": [
+    {
+      "mde": 0.01,
+      "n_required": 285
+    },
+    {
+      "mde": 0.02,
+      "n_required": 72
+    },
+    {
+      "mde": 0.03,
+      "n_required": 32
+    },
+    {
+      "mde": 0.05,
+      "n_required": 12
+    }
+  ],
+  "classification": "CONFIRMATORY_AUTHORIZATION_REQUIRED",
+  "note": "Planner does not launch experiments. Confirmatory blocked without external authorization + frozen prereg."
+}

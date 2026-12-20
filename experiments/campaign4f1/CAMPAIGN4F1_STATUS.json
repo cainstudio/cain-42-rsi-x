@@ -1,0 +1,16 @@
+{
+  "schema":"rsix.campaign4f1.status.v1",
+  "date_utc":"2026-12-20",
+  "components":{
+    "provenance_manifest":"IMPLEMENTED_AND_TESTED",
+    "execution_boundary_auth_gate":"IMPLEMENTED_AND_TESTED",
+    "resource_planner":"IMPLEMENTED_AND_TESTED",
+    "evidence_graph_full_expansion":"PARTIAL",
+    "research_memory_runtime":"DESIGNED_NOT_IMPLEMENTED",
+    "adversarial_suite_full_system":"PARTIAL",
+    "independent_external_replication":"BLOCKED"
+  },
+  "tests":{"authorization_gate":"9/9 PASS"},
+  "no_confirmatory_execution":true,
+  "no_promotion":true
+}

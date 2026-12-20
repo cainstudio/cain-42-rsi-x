@@ -1,0 +1,14 @@
+{
+  "schema":"rsix.campaign4f1.provenance.v1",
+  "date_utc":"2026-12-20",
+  "branches":{
+    "campaign4b-dev-evidence-2026-12-20":{"head_reported_in_session":"9ae1ccd0048c58e809d1d6edb5be5c08b837cb8d","contains":["v2_evidence_bundle","campaign4_dev_pilot","campaign4b_diagnostics","campaign4c_dev_results"]},
+    "campaign4c-instrumented-discovery-2026-12-20":{"head_verified_clean_clone":"8b1a7c6f63adc9ddb6603291be18a5bc549e90c5","contains":["campaign4d_control_plane","evidence_graph_verifier","research_controller_validator"]},
+    "campaign4f-repro-audit-2026-12-20":{"head_published_this_session":"541f3a9","contains":["campaign4f_reproducibility_audit"]}
+  },
+  "notes":[
+    "60183b1 exists on campaign4b-dev-evidence branch (C4C dev result publish), not C4D control-plane branch.",
+    "a2635dc referenced as prior C4C head by user report; not re-verified by API in this pass.",
+    "Cross-branch reconciliation is documented; no historical evidence rewritten."
+  ]
+}
