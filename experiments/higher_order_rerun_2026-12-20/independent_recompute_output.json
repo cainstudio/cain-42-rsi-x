@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "check": "g5_delta_matches_mean_diffs",
+      "ok": true,
+      "detail": "re=0.10642802804195743 reported=0.10642802804195743"
+    },
+    {
+      "check": "g5_mean_matches",
+      "ok": true,
+      "detail": "re=0.5648257647895928 reported=0.5648257647895928"
+    },
+    {
+      "check": "g5_ci95_recomputed_bootstrap",
+      "ok": true,
+      "detail": "bootstrap_lo=0.029573667075028932 hi=0.1832823890088859 reported_lo=0.029573667075028932 reported_hi=0.1832823890088859 (method may differ)"
+    },
+    {
+      "check": "second_order_delta_matches",
+      "ok": true,
+      "detail": "re=0.04247922445230662 reported=0.04247922445230662"
+    },
+    {
+      "check": "second_order_means_match",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "second_order_ci95_recomputed_bootstrap",
+      "ok": true,
+      "detail": "bootstrap_lo=0.0038917148573239246 hi=0.08084010638894358 reported_lo=0.004028910279825415 reported_hi=0.08090958157830788 (method may differ)"
+    },
+    {
+      "check": "compounding_step_G0_G1",
+      "ok": true,
+      "detail": "re=0.10642802804195739 reported=0.10642802804195739"
+    },
+    {
+      "check": "compounding_step_G1_G2",
+      "ok": true,
+      "detail": "re=0.0 reported=0.0"
+    },
+    {
+      "check": "compounding_step_G2_G3",
+      "ok": true,
+      "detail": "re=0.0 reported=0.0"
+    },
+    {
+      "check": "compounding_step_G3_G4",
+      "ok": true,
+      "detail": "re=0.0 reported=0.0"
+    },
+    {
+      "check": "compounding_step_G4_G5",
+      "ok": true,
+      "detail": "re=0.0 reported=0.0"
+    },
+    {
+      "check": "transfer_delta_matches",
+      "ok": true,
+      "detail": "re=0.2338972412469833 reported=0.2338972412469833"
+    },
+    {
+      "check": "summary_matches_g5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "summary_matches_second_order",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "raw_file_sha256": {
+    "compounding/compounding.json": "aaaeb370e556f3d3f391d03062e6633bdcec8600909b522e04364b96a3dfe959",
+    "equal_compute/random_search_control.json": "7acd5eb7fc0b5ea4c73e10eb6532f840bc719e5ee0d1fcf29af2169e96d77417",
+    "inheritance/inheritance.json": "56a175088fb0548b9a7210ff288ea8097c8ca8573bc2bfb208791374df3a16ce",
+    "preregistration.json": "9db6842091ae73334d1270c46bbc4213f0b85beb57ed2ec450350c9f232d74d4",
+    "results/ablations/frozen_policy_ablation.json": "5eed2c50771a6e6554d24fda651a9919d19cf7d81697ac974b998b5dfcf249ed",
+    "results/ablations/no_inheritance_ablation.json": "21eb0d31ab0de5aa114e27c227b9b8964cb15f09e6a4655613a0eb8c480e274e",
+    "results/failures/known_failures.json": "4b0127119d47bef6d20955abcf5b64a0064512b02af15b8b0728f660ce8bc1e6",
+    "results/statistics/g5_vs_g0.json": "717557778dbb5466c7a89c981b17a75976cd28061f76ba76475a0552e4223784",
+    "results/statistics/generational_comparison.json": "c378c5f6acb39cd550563a265a2e659e77ed495f5a1d97499b3560c32ca5345f",
+    "results/statistics/second_order.json": "9865b3450f609a34ee348c09640461d3944368f36c6f64f23339bbcef3d91870",
+    "second_order/g0_vs_g5_policy_yield.json": "9865b3450f609a34ee348c09640461d3944368f36c6f64f23339bbcef3d91870",
+    "summary.json": "cab6e13c671d27f1fe5b91b9f77a6ea02240d48a3ea0f935e848abd35e01b446",
+    "transfer/transfer_results.json": "c188d267085c13dc2aa21d08a40af0c3b8ffcac805eeada2455e8e0b15ec86a1"
+  },
+  "verdict": {
+    "first_order": "SUPPORTED_narrow_synthetic_scope",
+    "second_order": "MIXED_UNSTABLE_ACROSS_RUNS",
+    "sustained_compounding_after_g1": "NOT_SUPPORTED",
+    "higher_order_RSI_proven": "NO"
+  }
+}
