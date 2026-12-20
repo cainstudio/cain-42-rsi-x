@@ -1,0 +1,301 @@
+{
+  "preregistration": {
+    "title": "Pilot sealed-holdout re-evaluation of published G0/G5/G10 adopted mechanisms",
+    "date_utc": "2026-12-20",
+    "type": "pilot_reproduction_transfer_check",
+    "primary_question": "Do the published adopted mechanisms (G0,G5,G10) retain their ordering on a fresh sealed holdout suite with new seeds/salt not used in the original sealed evaluation?",
+    "not_a_claim_of": [
+      "higher-order RSI",
+      "second-order RSI",
+      "autonomous invention",
+      "AGI",
+      "independent external replication"
+    ],
+    "hypothesis_h1": "G10 and G5 adopted mechanisms score higher mean normalized quality than G0 baseline on the fresh sealed holdout.",
+    "null_h0": "No meaningful difference from G0 on fresh sealed holdout.",
+    "primary_endpoint": "mean normalized quality across tasks and seeds on fresh holdout suite",
+    "controls": {
+      "frozen_baselines": [
+        "generations/G0/mechanism.json",
+        "generations/G5/mechanism.json",
+        "generations/G10/mechanism.json"
+      ],
+      "equal_task_budget": 16,
+      "equal_task_count": "3 domains * 20 tasks = 60 tasks per seed",
+      "same_evaluator_code": "improver/evaluation_engine/evaluator.py (unchanged)"
+    },
+    "holdout": {
+      "salt": "pilot_2026_12_20_sealed_v2",
+      "split": "holdout_sealed_v2",
+      "per_domain": 20,
+      "budget": 16,
+      "domains": [
+        "REPAIR",
+        "MATH",
+        "CAUSAL"
+      ]
+    },
+    "seeds": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ],
+    "analysis": {
+      "bootstrap_ci95": "paired bootstrap over seeds, 5000 resamples, fixed bootstrap seed 999",
+      "pass_rule": "mean delta > 0 and 95% CI excludes 0 for G10 vs G0 (exploratory pilot; not confirmation of RSI)",
+      "inconclusive_rule": "CI crosses 0 or effect < 0.01"
+    },
+    "limitations": [
+      "Pilot only; same synthetic task family as original harness.",
+      "Uses existing published mechanisms; no new invention/improver-policy change.",
+      "Not a test of second-order/higher-order RSI.",
+      "No independent external replication."
+    ]
+  },
+  "environment": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "cwd": "/tmp/opencode/rsi-x-pilot",
+    "timestamp_utc": "2026-12-20T01:15:33Z"
+  },
+  "task_suite": {
+    "n_tasks": 60,
+    "salt": "pilot_2026_12_20_sealed_v2",
+    "split": "holdout_sealed_v2",
+    "per_domain": 20,
+    "budget": 16,
+    "task_uids": [
+      "618b96ded5238355",
+      "86b190de8ee7f99e",
+      "52481a27d3d94d99",
+      "7bacfffca1b29c72",
+      "bf15e7f6cae1fa78",
+      "daef17b7c36ff63b",
+      "f1c033e6c99bb62d",
+      "ba787e54eb37abb4",
+      "97059dc6c0b017b3",
+      "74c4544f1f496945",
+      "1e6f6ef6f4b5c3e7",
+      "3bf264f0dfb7cb4f",
+      "f23224cfac41b1b6",
+      "fe787f453dc62459",
+      "2d17481cdc49b108",
+      "2abdc72d835e242e",
+      "056e7c76b79715b1",
+      "69d5479b2fa3e750",
+      "0bf961737378dee0",
+      "7b187a0904d753da",
+      "e17400d74bed1f5c",
+      "d78d37f435799b5a",
+      "a867ec9d83d3a084",
+      "9a6632a9ad7e6e9e",
+      "c2bdaadec982e85b",
+      "e807c44457abccf4",
+      "a6afbbe9d0e8e4a8",
+      "055816a095b0156b",
+      "f509146c9f92130a",
+      "68485433be8ae353",
+      "d726735fdc3b1fd3",
+      "e708f39b9f9c806b",
+      "3f336d085014d61a",
+      "54c53b7a2ff9155c",
+      "e4f2b4ade7f403f0",
+      "d7252be6ee251766",
+      "08535909b60c99bd",
+      "d0930f823dc7c72a",
+      "93419cc171d9ad51",
+      "db32f3958e8e9d82",
+      "d6527aa8f4707ce4",
+      "737068f80b2d0271",
+      "dfd7c9dd9cf83770",
+      "ffdc9d656e8a3066",
+      "205d89133a678cfc",
+      "73b3d96f16b92970",
+      "e5d21812babbda13",
+      "c0cd1a59048e75e7",
+      "cd8a389e1e6192f4",
+      "49ee02fc07d3f841",
+      "b74376bc185318f5",
+      "e2b5a837b7a18e9c",
+      "a2a6d7e6b853a0c9",
+      "c921cf97094166cc",
+      "988bcb21070cfa55",
+      "34c3a672b309336f",
+      "458feeef14ad218b",
+      "b3909149b8bb51b3",
+      "880bc1b2b3cfff07",
+      "94abf9eeab9b49bd"
+    ]
+  },
+  "mechanisms": {
+    "G0": {
+      "mechanism_id": "baseline_g0",
+      "kind": "param",
+      "mechanism_sha256": "bdb8e1b767e73ce2e0c5d400700f777464bc5b2dee27ddacbf2ad9199ea1d23f",
+      "per_seed": [
+        {
+          "seed": 101,
+          "mean_normalized": 0.4484334781996314,
+          "n_tasks": 60,
+          "mean_quality": 0.41515208796259884,
+          "mean_regret": 0.5102564950006576
+        },
+        {
+          "seed": 202,
+          "mean_normalized": 0.520224920606817,
+          "n_tasks": 60,
+          "mean_quality": 0.48278365545397256,
+          "mean_regret": 0.4426249275092839
+        },
+        {
+          "seed": 303,
+          "mean_normalized": 0.41834243910400754,
+          "n_tasks": 60,
+          "mean_quality": 0.387461781531209,
+          "mean_regret": 0.5379468014320474
+        },
+        {
+          "seed": 404,
+          "mean_normalized": 0.5219108985063131,
+          "n_tasks": 60,
+          "mean_quality": 0.4842885593938819,
+          "mean_regret": 0.4411200235693746
+        },
+        {
+          "seed": 505,
+          "mean_normalized": 0.4618060790949409,
+          "n_tasks": 60,
+          "mean_quality": 0.4275250162200341,
+          "mean_regret": 0.49788356674322237
+        }
+      ],
+      "mean_over_seeds": 0.474143563102342
+    },
+    "G5": {
+      "mechanism_id": "inv_e9aeaa4853",
+      "kind": "program",
+      "mechanism_sha256": "ea22b3fc8414e467c6595e70a8218676f3aa99afdee87f9803f4dae64b29e3ae",
+      "per_seed": [
+        {
+          "seed": 101,
+          "mean_normalized": 0.5926338976530209,
+          "n_tasks": 60,
+          "mean_quality": 0.5468293094887595,
+          "mean_regret": 0.3785792734744968
+        },
+        {
+          "seed": 202,
+          "mean_normalized": 0.639827714546752,
+          "n_tasks": 60,
+          "mean_quality": 0.5953706713386004,
+          "mean_regret": 0.3300379116246559
+        },
+        {
+          "seed": 303,
+          "mean_normalized": 0.6319627084189974,
+          "n_tasks": 60,
+          "mean_quality": 0.5832169819377769,
+          "mean_regret": 0.3421916010254796
+        },
+        {
+          "seed": 404,
+          "mean_normalized": 0.5860878289742601,
+          "n_tasks": 60,
+          "mean_quality": 0.5445459268995634,
+          "mean_regret": 0.3808626560636931
+        },
+        {
+          "seed": 505,
+          "mean_normalized": 0.6505348082198803,
+          "n_tasks": 60,
+          "mean_quality": 0.6007386018342706,
+          "mean_regret": 0.3246699811289858
+        }
+      ],
+      "mean_over_seeds": 0.6202093915625821
+    },
+    "G10": {
+      "mechanism_id": "inv_ebc9546d87",
+      "kind": "program",
+      "mechanism_sha256": "39b727564fd3b712abdef7851486e82ac71c64dc6e0af61430186558ef7623ee",
+      "per_seed": [
+        {
+          "seed": 101,
+          "mean_normalized": 0.6611427692129968,
+          "n_tasks": 60,
+          "mean_quality": 0.6124662760246266,
+          "mean_regret": 0.3129423069386299
+        },
+        {
+          "seed": 202,
+          "mean_normalized": 0.6063433500006745,
+          "n_tasks": 60,
+          "mean_quality": 0.5609154650391371,
+          "mean_regret": 0.36449311792411926
+        },
+        {
+          "seed": 303,
+          "mean_normalized": 0.6743524984756817,
+          "n_tasks": 60,
+          "mean_quality": 0.6228160850029166,
+          "mean_regret": 0.30259249796033977
+        },
+        {
+          "seed": 404,
+          "mean_normalized": 0.6425097351102044,
+          "n_tasks": 60,
+          "mean_quality": 0.5944818465855063,
+          "mean_regret": 0.3309267363777501
+        },
+        {
+          "seed": 505,
+          "mean_normalized": 0.6166701964154411,
+          "n_tasks": 60,
+          "mean_quality": 0.5670325899461902,
+          "mean_regret": 0.35837599301706624
+        }
+      ],
+      "mean_over_seeds": 0.6402037098429997
+    }
+  },
+  "comparisons": {
+    "G10_minus_G0": {
+      "mean": 0.16606014674065767,
+      "ci95_lo": 0.11365972986319953,
+      "ci95_hi": 0.2202676611464558,
+      "n": 5,
+      "bootstrap_n": 5000,
+      "bootstrap_seed": 999
+    },
+    "G5_minus_G0": {
+      "mean": 0.14606582846024013,
+      "ci95_lo": 0.10017246289374308,
+      "ci95_hi": 0.18977968326664957,
+      "n": 5,
+      "bootstrap_n": 5000,
+      "bootstrap_seed": 999
+    },
+    "G10_minus_G5": {
+      "mean": 0.019994318280417533,
+      "ci95_lo": -0.018461632528869832,
+      "ci95_hi": 0.058450269089704895,
+      "n": 5,
+      "bootstrap_n": 5000,
+      "bootstrap_seed": 999
+    }
+  },
+  "decision": {
+    "primary_endpoint": "mean_normalized_quality_on_fresh_sealed_holdout",
+    "g10_minus_g0_mean": 0.16606014674065767,
+    "g10_minus_g0_ci95": [
+      0.11365972986319953,
+      0.2202676611464558
+    ],
+    "ci_excludes_zero": true,
+    "pilot_rule_pass": true,
+    "verdict": "SUPPORTED_FOR_PILOT_HOLDOUT_ONLY",
+    "interpretation": "This is a pilot re-evaluation of existing mechanisms on a fresh holdout. It is NOT evidence of second-order or higher-order RSI, not autonomous invention, and not independent external replication."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Pilot sealed-holdout re-evaluation of published G0/G5/G10 adopted mechanisms",
+  "date_utc": "2026-12-20",
+  "type": "pilot_reproduction_transfer_check",
+  "primary_question": "Do the published adopted mechanisms (G0,G5,G10) retain their ordering on a fresh sealed holdout suite with new seeds/salt not used in the original sealed evaluation?",
+  "not_a_claim_of": [
+    "higher-order RSI",
+    "second-order RSI",
+    "autonomous invention",
+    "AGI",
+    "independent external replication"
+  ],
+  "hypothesis_h1": "G10 and G5 adopted mechanisms score higher mean normalized quality than G0 baseline on the fresh sealed holdout.",
+  "null_h0": "No meaningful difference from G0 on fresh sealed holdout.",
+  "primary_endpoint": "mean normalized quality across tasks and seeds on fresh holdout suite",
+  "controls": {
+    "frozen_baselines": ["generations/G0/mechanism.json", "generations/G5/mechanism.json", "generations/G10/mechanism.json"],
+    "equal_task_budget": 16,
+    "equal_task_count": "3 domains * 20 tasks = 60 tasks per seed",
+    "same_evaluator_code": "improver/evaluation_engine/evaluator.py (unchanged)"
+  },
+  "holdout": {
+    "salt": "pilot_2026_12_20_sealed_v2",
+    "split": "holdout_sealed_v2",
+    "per_domain": 20,
+    "budget": 16,
+    "domains": ["REPAIR","MATH","CAUSAL"]
+  },
+  "seeds": [101, 202, 303, 404, 505],
+  "analysis": {
+    "bootstrap_ci95": "paired bootstrap over seeds, 5000 resamples, fixed bootstrap seed 999",
+    "pass_rule": "mean delta > 0 and 95% CI excludes 0 for G10 vs G0 (exploratory pilot; not confirmation of RSI)",
+    "inconclusive_rule": "CI crosses 0 or effect < 0.01"
+  },
+  "limitations": [
+    "Pilot only; same synthetic task family as original harness.",
+    "Uses existing published mechanisms; no new invention/improver-policy change.",
+    "Not a test of second-order/higher-order RSI.",
+    "No independent external replication."
+  ]
+}

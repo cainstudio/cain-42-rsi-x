@@ -1,0 +1,7 @@
+{
+  "experiments/pilot_sealed_holdout_2026_12_20/REPORT.md": "e8c8ab1f193f85d719c62bceb3e740bd28d7e64b391abf81e168c4ef0652f496",
+  "experiments/pilot_sealed_holdout_2026_12_20/preregistration.json": "b53b77062330cb95855fe440d041f6d63c1b67d740af5d6e0f26b890753c9d5c",
+  "experiments/pilot_sealed_holdout_2026_12_20/recompute.py": "a2068c3850f2e478058dcfef101e23271fc1578a0d7ef1ccccb3da24f4afd887",
+  "experiments/pilot_sealed_holdout_2026_12_20/result.json": "9e43384ece41f1378642a3bfee0307c72c89bd5d247d5c2df739d3f8bf67bd21",
+  "experiments/pilot_sealed_holdout_2026_12_20/run_pilot.py": "5288cf2c471f02248e8a90aac413802ed2eecb63fe8320af2b20488e711d54c2"
+}
