@@ -1,0 +1,5 @@
+{
+  "schema":"rsix.campaign4d_fresh.candidate_lifecycle.v1",
+  "states":["DISCOVERED","SCREENED","SELECTED","REJECTED","FRESHLY_EVALUATED","PROMOTED","NOT_PROMOTED","INHERITED","NOT_INHERITED"],
+  "required_fields":["candidate_id","parent_id","policy","generation","discovery_mechanism","hypothesis","config_hash","compute_consumed","screening_score","screening_uncertainty","fresh_score","selection_decision","rejection_reason","screening_to_fresh_shrinkage","promotion_outcome","false_promotion","transfer_outcome","lineage_decision"]
+}

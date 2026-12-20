@@ -1,0 +1,51 @@
+{
+  "schema": "rsix.campaign4d_fresh.dev_prereg.v1",
+  "title": "C4D-FRESH Development Preregistration (freeze only; no execution)",
+  "date_utc": "2026-12-20",
+  "status": "FROZEN_DEV_PREREG_NO_EXECUTION",
+  "objective": "Determine whether conservative-LCB and/or RPS can produce better candidates than frozen baseline under matched compute on protected fresh/transfer evaluation.",
+  "hypotheses": {
+    "H1": "A selection procedure (conservative-LCB or RPS) yields positive paired fresh-evaluation improvement over frozen baseline with preregistered LCB/MDE gate met.",
+    "H0": "No procedure exceeds frozen baseline by MDE under matched compute on fresh holdout.",
+    "H2": "Conservative-LCB reduces false-promotion / screening-to-fresh shrinkage vs RPS while maintaining or improving fresh improvement."
+  },
+  "arms": ["frozen_baseline","matched_random_search","rps","conservative_lcb"],
+  "primary_endpoint": "paired fresh-evaluation performance difference vs frozen baseline (per paired episode/trial unit as preregistered)",
+  "mde": 0.02,
+  "power_analysis": {
+    "source_sd": 0.06782811659345003,
+    "source": "Campaign 3 paired diffs (n=20) observed SD; recalculated",
+    "alpha_one_sided": 0.05,
+    "power": 0.8,
+    "required_paired_episodes": 72,
+    "formula": "normal approx n=ceil(((z_alpha+z_beta)*sd/mde)^2), z_alpha=1.64485, z_beta=0.84162",
+    "sensitivity":[{"mde":0.01,"n":285},{"mde":0.02,"n":72},{"mde":0.03,"n":32},{"mde":0.05,"n":12}]
+  },
+  "sample_size_target": {"paired_episodes_min":72,"note":"development sample; confirmatory requires separate frozen prereg+authorization"},
+  "budget_fairness": {
+    "equal_candidate_access": true,
+    "equal_total_compute_budget": true,
+    "equal_evaluation_opportunities": true,
+    "matched_seed_assignments": true,
+    "identical_evaluation_protocol": true
+  },
+  "partitions": {
+    "development": "dev salts/episodes only",
+    "fresh_holdout": "independent fresh salt partition, not used for tuning",
+    "transfer_protected": ["SCHED","ROUTE"],
+    "transfer_policy": "auditable one-time evaluation only; no iterative tuning; if exposed => EXPLORATORY"
+  },
+  "statistics": {
+    "primary_test": "one-sided paired bootstrap/delta for improvement; also report two-sided 95% CI",
+    "mde_gate": "preregistered lower confidence bound must exceed +0.02 for baseline-improvement gate",
+    "multiplicity": "primary vs baseline; secondary comparisons reported with Holm/FDR note as preregistered at analysis time",
+    "missing_data": "report all missing/invalid; no silent exclusion; sensitivity analysis if any",
+    "report": ["paired_diffs","sd","ci95","exact_or_bootstrap_p","effect_sizes","deviations"]
+  },
+  "endpoints_secondary": ["improvement_vs_random","improvement_vs_rps","false_promotion_rate","candidate_diversity","screening_to_fresh_shrinkage","degradation_rate","compute_efficiency","protected_transfer_performance"],
+  "false_promotion_rate_definition": "numerator=candidates promoted by screening that fail frozen fresh-evaluation promotion criteria; denominator=candidates actually promoted and freshly evaluated; report numerator, denominator, uncertainty interval, missing observations.",
+  "stopping_rules": {"dev":"fixed planned n; no optional stopping for significance","confirmatory":"NOT AUTHORIZED"},
+  "gates": ["statistical_integrity","baseline_improvement_mde","random_search_superiority","transfer_non_regression","reliability_limits","compute_fairness","reproducibility","inheritance_separately_evaluated"],
+  "decision_rule": "All gates pass => CONFIRMATORY_READY_PENDING_SEPARATE_AUTHORIZATION. Any fail/inconclusive => NO PROMOTION.",
+  "integrity": ["no transfer tuning","no threshold changes post-freeze","preserve all trials including failures","no confirmatory execution","separate auth required"]
+}
