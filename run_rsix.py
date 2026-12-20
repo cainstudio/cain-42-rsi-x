@@ -206,7 +206,24 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
                "adopted_mechanism": adopted_mech.get("id"), "adopted_policy": policy_after.get("id"),
                "mechanism_changed": adopted_mech.get("id") != parent_mech.get("id"),
                "policy_changed": policy_after.get("id") != parent_policy.get("id")}
-    jdump(gdir/"lineage.json", lineage)
+    import os as _os
+    if _os.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') == '1':
+        # fail-closed protected mutation path (Campaign 4F/Stage3)
+        import importlib.util as _iu, json as _json
+        from pathlib import Path as _P
+        _gp = _P(__file__).resolve().parent/'experiments/governed_rsi_42/stage_03/src/guarded_mutation.py'
+        _spec=_iu.spec_from_file_location('_gm',str(_gp)); _gm=_iu.module_from_spec(_spec); _spec.loader.exec_module(_gm)
+        _rec=_json.loads(_P(_os.environ['RSIX_AUTH_RECORD_PATH']).read_text())
+        _res=_gm.guarded_write_json(gdir/"lineage.json", lineage,
+            auth_record=_rec, operation='write_generation_lineage',
+            experiment_id=_os.environ.get('RSIX_EXPERIMENT_ID','rsix'),
+            config_hash=_os.environ.get('RSIX_CONFIG_HASH',''),
+            source_commit=_os.environ.get('RSIX_SOURCE_COMMIT',''),
+            now_utc=float(_os.environ['RSIX_AUTH_NOW_UTC']) if _os.environ.get('RSIX_AUTH_NOW_UTC') else None)
+        if not _res.get('ok'):
+            raise SystemExit(json.dumps({'ok':False,'error':_res.get('error'),'protected_mutation':'lineage_write'}))
+    else:
+        jdump(gdir/"lineage.json", lineage)
 
     return {"manifest": manifest, "mechanism": adopted_mech, "policy": policy_after,
             "history": history, "invented": invented, "policy_search": policy_search_meta}
