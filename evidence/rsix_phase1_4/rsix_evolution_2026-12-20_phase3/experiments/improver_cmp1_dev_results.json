@@ -1,0 +1,418 @@
+{
+  "label": "DEV_ONLY_NOT_CONFIRMATORY",
+  "prereg": "IMPROVER-CMP-1 DRAFT_NOT_FROZEN",
+  "n_decisions": 4,
+  "budget": 2,
+  "candidates": [
+    {
+      "candidate": "PGATE-1 LIB_COSTGATE (cost-aware promotion gate) - PILOT SCREEN",
+      "known_failures": [
+        "beats_matched_compute",
+        "unseen_transfer_noninferior"
+      ]
+    },
+    {
+      "candidate": "NOVEL_ALTERNATIVE_A",
+      "known_failures": []
+    },
+    {
+      "candidate": "NOVEL_ALTERNATIVE_B",
+      "known_failures": []
+    },
+    {
+      "candidate": "PGATE-1 LIB_COSTGATE variant2",
+      "known_failures": [
+        "beats_matched_compute"
+      ]
+    }
+  ],
+  "arms": [
+    {
+      "arm": "A_v1_frozen",
+      "per_decision": [
+        {
+          "decision": "pgate1_tol_0.0_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "beats_matched_compute",
+            "kind": "superiority"
+          },
+          "n_actions": 5,
+          "has_memory": false,
+          "has_uncertainty": false
+        },
+        {
+          "decision": "pgate1_tol_0.10_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "beats_matched_compute",
+            "kind": "superiority"
+          },
+          "n_actions": 5,
+          "has_memory": false,
+          "has_uncertainty": false
+        },
+        {
+          "decision": "pgate1_tol_0.25_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "beats_matched_compute",
+            "kind": "superiority"
+          },
+          "n_actions": 5,
+          "has_memory": false,
+          "has_uncertainty": false
+        },
+        {
+          "decision": "pgate1_tol_1e9_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "beats_matched_compute",
+            "kind": "superiority"
+          },
+          "n_actions": 5,
+          "has_memory": false,
+          "has_uncertainty": false
+        }
+      ],
+      "allocation": [
+        {
+          "candidate": "PGATE-1 LIB_COSTGATE (cost-aware promotion gate) - PILOT SCREEN",
+          "allocated": true,
+          "skipped_by_memory": null
+        },
+        {
+          "candidate": "NOVEL_ALTERNATIVE_A",
+          "allocated": true,
+          "skipped_by_memory": null
+        },
+        {
+          "candidate": "NOVEL_ALTERNATIVE_B",
+          "allocated": false,
+          "skipped_by_memory": null
+        },
+        {
+          "candidate": "PGATE-1 LIB_COSTGATE variant2",
+          "allocated": false,
+          "skipped_by_memory": null
+        }
+      ],
+      "wasted_on_known_bad": 1
+    },
+    {
+      "arm": "B_v2_full",
+      "per_decision": [
+        {
+          "decision": "pgate1_tol_0.0_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "independently_verified",
+            "kind": "verification"
+          },
+          "n_actions": 5,
+          "has_memory": true,
+          "has_uncertainty": true
+        },
+        {
+          "decision": "pgate1_tol_0.10_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "independently_verified",
+            "kind": "verification"
+          },
+          "n_actions": 5,
+          "has_memory": true,
+          "has_uncertainty": true
+        },
+        {
+          "decision": "pgate1_tol_0.25_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "independently_verified",
+            "kind": "verification"
+          },
+          "n_actions": 5,
+          "has_memory": true,
+          "has_uncertainty": true
+        },
+        {
+          "decision": "pgate1_tol_1e9_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "independently_verified",
+            "kind": "verification"
+          },
+          "n_actions": 5,
+          "has_memory": true,
+          "has_uncertainty": true
+        }
+      ],
+      "allocation": [
+        {
+          "candidate": "PGATE-1 LIB_COSTGATE (cost-aware promotion gate) - PILOT SCREEN",
+          "allocated": false,
+          "skipped_by_memory": "known failure signature 6d80c437af3c overlaps ['beats_matched_compute', 'unseen_transfer_noninferior']"
+        },
+        {
+          "candidate": "NOVEL_ALTERNATIVE_A",
+          "allocated": true,
+          "skipped_by_memory": null
+        },
+        {
+          "candidate": "NOVEL_ALTERNATIVE_B",
+          "allocated": true,
+          "skipped_by_memory": null
+        },
+        {
+          "candidate": "PGATE-1 LIB_COSTGATE variant2",
+          "allocated": false,
+          "skipped_by_memory": "known failure signature 6d80c437af3c overlaps ['beats_matched_compute']"
+        }
+      ],
+      "wasted_on_known_bad": 0
+    },
+    {
+      "arm": "C_v2_no_memory",
+      "per_decision": [
+        {
+          "decision": "pgate1_tol_0.0_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "independently_verified",
+            "kind": "verification"
+          },
+          "n_actions": 5,
+          "has_memory": false,
+          "has_uncertainty": true
+        },
+        {
+          "decision": "pgate1_tol_0.10_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "independently_verified",
+            "kind": "verification"
+          },
+          "n_actions": 5,
+          "has_memory": false,
+          "has_uncertainty": true
+        },
+        {
+          "decision": "pgate1_tol_0.25_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "independently_verified",
+            "kind": "verification"
+          },
+          "n_actions": 5,
+          "has_memory": false,
+          "has_uncertainty": true
+        },
+        {
+          "decision": "pgate1_tol_1e9_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "independently_verified",
+            "kind": "verification"
+          },
+          "n_actions": 5,
+          "has_memory": false,
+          "has_uncertainty": true
+        }
+      ],
+      "allocation": [
+        {
+          "candidate": "PGATE-1 LIB_COSTGATE (cost-aware promotion gate) - PILOT SCREEN",
+          "allocated": true,
+          "skipped_by_memory": null
+        },
+        {
+          "candidate": "NOVEL_ALTERNATIVE_A",
+          "allocated": true,
+          "skipped_by_memory": null
+        },
+        {
+          "candidate": "NOVEL_ALTERNATIVE_B",
+          "allocated": false,
+          "skipped_by_memory": null
+        },
+        {
+          "candidate": "PGATE-1 LIB_COSTGATE variant2",
+          "allocated": false,
+          "skipped_by_memory": null
+        }
+      ],
+      "wasted_on_known_bad": 1
+    },
+    {
+      "arm": "D_v2_no_transfer_first",
+      "per_decision": [
+        {
+          "decision": "pgate1_tol_0.0_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "beats_matched_compute",
+            "kind": "superiority"
+          },
+          "n_actions": 5,
+          "has_memory": true,
+          "has_uncertainty": true
+        },
+        {
+          "decision": "pgate1_tol_0.10_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "beats_matched_compute",
+            "kind": "superiority"
+          },
+          "n_actions": 5,
+          "has_memory": true,
+          "has_uncertainty": true
+        },
+        {
+          "decision": "pgate1_tol_0.25_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "beats_matched_compute",
+            "kind": "superiority"
+          },
+          "n_actions": 5,
+          "has_memory": true,
+          "has_uncertainty": true
+        },
+        {
+          "decision": "pgate1_tol_1e9_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "beats_matched_compute",
+            "kind": "superiority"
+          },
+          "n_actions": 5,
+          "has_memory": true,
+          "has_uncertainty": true
+        }
+      ],
+      "allocation": [
+        {
+          "candidate": "PGATE-1 LIB_COSTGATE (cost-aware promotion gate) - PILOT SCREEN",
+          "allocated": false,
+          "skipped_by_memory": "known failure signature 6d80c437af3c overlaps ['beats_matched_compute', 'unseen_transfer_noninferior']"
+        },
+        {
+          "candidate": "NOVEL_ALTERNATIVE_A",
+          "allocated": true,
+          "skipped_by_memory": null
+        },
+        {
+          "candidate": "NOVEL_ALTERNATIVE_B",
+          "allocated": true,
+          "skipped_by_memory": null
+        },
+        {
+          "candidate": "PGATE-1 LIB_COSTGATE variant2",
+          "allocated": false,
+          "skipped_by_memory": "known failure signature 6d80c437af3c overlaps ['beats_matched_compute']"
+        }
+      ],
+      "wasted_on_known_bad": 0
+    },
+    {
+      "arm": "E_v2_no_uncertainty",
+      "per_decision": [
+        {
+          "decision": "pgate1_tol_0.0_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "independently_verified",
+            "kind": "verification"
+          },
+          "n_actions": 5,
+          "has_memory": true,
+          "has_uncertainty": false
+        },
+        {
+          "decision": "pgate1_tol_0.10_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "independently_verified",
+            "kind": "verification"
+          },
+          "n_actions": 5,
+          "has_memory": true,
+          "has_uncertainty": false
+        },
+        {
+          "decision": "pgate1_tol_0.25_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "independently_verified",
+            "kind": "verification"
+          },
+          "n_actions": 5,
+          "has_memory": true,
+          "has_uncertainty": false
+        },
+        {
+          "decision": "pgate1_tol_1e9_decision.json",
+          "first_fail": {
+            "cost": 1,
+            "criterion": "independently_verified",
+            "kind": "verification"
+          },
+          "n_actions": 5,
+          "has_memory": true,
+          "has_uncertainty": false
+        }
+      ],
+      "allocation": [
+        {
+          "candidate": "PGATE-1 LIB_COSTGATE (cost-aware promotion gate) - PILOT SCREEN",
+          "allocated": false,
+          "skipped_by_memory": "known failure signature 6d80c437af3c overlaps ['beats_matched_compute', 'unseen_transfer_noninferior']"
+        },
+        {
+          "candidate": "NOVEL_ALTERNATIVE_A",
+          "allocated": true,
+          "skipped_by_memory": null
+        },
+        {
+          "candidate": "NOVEL_ALTERNATIVE_B",
+          "allocated": true,
+          "skipped_by_memory": null
+        },
+        {
+          "candidate": "PGATE-1 LIB_COSTGATE variant2",
+          "allocated": false,
+          "skipped_by_memory": "known failure signature 6d80c437af3c overlaps ['beats_matched_compute']"
+        }
+      ],
+      "wasted_on_known_bad": 0
+    }
+  ],
+  "notes": [
+    "Known-failure controls only; not unseen confirmatory evidence.",
+    "No world-runs executed; harness measures decision/allocation behavior on existing artifacts.",
+    "Does not establish improver improvement or RSI."
+  ],
+  "summary": {
+    "A_v1_frozen": {
+      "wasted_on_known_bad": 1,
+      "mean_first_fail_cost": 1.0
+    },
+    "B_v2_full": {
+      "wasted_on_known_bad": 0,
+      "mean_first_fail_cost": 1.0
+    },
+    "C_v2_no_memory": {
+      "wasted_on_known_bad": 1,
+      "mean_first_fail_cost": 1.0
+    },
+    "D_v2_no_transfer_first": {
+      "wasted_on_known_bad": 0,
+      "mean_first_fail_cost": 1.0
+    },
+    "E_v2_no_uncertainty": {
+      "wasted_on_known_bad": 0,
+      "mean_first_fail_cost": 1.0
+    }
+  }
+}

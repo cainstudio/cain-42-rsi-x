@@ -1,0 +1,102 @@
+{
+  "metadata": {
+    "package": "rsix-heartforge-crypton-evolution-2026-12-20",
+    "node": "LA",
+    "note": "Local evidence package. No GitHub push performed. No compromised token used.",
+    "references": {
+      "lib1_report": "/root/la-rsix-2026-12-18/20_experiments/lib1/REPORT.md",
+      "lib1_analysis": "/root/la-rsix-2026-12-18/20_experiments/lib1/confirm/ANALYSIS.json",
+      "lib1_verify": "/root/la-rsix-2026-12-18/20_experiments/lib1/confirm/VERIFY_OUTPUT.txt",
+      "lib1_commit": "d5005f4 (la-lib1-90ab58)",
+      "pgate1_gate": "/root/la-rsix-2026-12-18/10_working/pgate1/pgate1/code/promotion_gate.py",
+      "rsix_repo": "/root/la-rsix-2026-12-18/10_working/cain-42-rsi-x (HEAD ba2188b, branch research/b731b1)"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "../../REPORT.md",
+      "sha256": "609d8489175981f95fdaa0cc3ed94ae039f65f732cfb42ca7444e98118f4198f",
+      "bytes": 9859
+    },
+    {
+      "path": "../../code/gate_improver.py",
+      "sha256": "d2d920c742a4302ef158ba5836f6fc06fbb5a3afcb155a6976d3653e232ce55c",
+      "bytes": 7011
+    },
+    {
+      "path": "../../code/promotion_gate_v2.py",
+      "sha256": "21cd15612ac58db12c64dae670ff4a87a08022a41f269f3684ae14000f1c4b5d",
+      "bytes": 11450
+    },
+    {
+      "path": "../../code/test_gate_improver.py",
+      "sha256": "72f1bbfaf8353b8e45d6033eebc3fa1080da5f89c86a2bc6339581cd284e1096",
+      "bytes": 2803
+    },
+    {
+      "path": "../../code/test_promotion_gate_v2.py",
+      "sha256": "0f12f67b7f538efbe2f11c2508dfc5331af0b31adb05fffcdf8ce5c07173e187",
+      "bytes": 5229
+    },
+    {
+      "path": "../../code/verify_evidence.py",
+      "sha256": "8659943fdf3b5e2df1d3a801460fcc784f7d9bced0c2c182fedbdebf87401a40",
+      "bytes": 2068
+    },
+    {
+      "path": "../baseline/PGATE1_CONFIRMATORY_PREREG_DRAFT.md",
+      "sha256": "073fa55162e2ed371d43d71d0f2e87969f8a2f1c0db5398e3f6842bf518da10e",
+      "bytes": 2143
+    },
+    {
+      "path": "../baseline/baseline_inventory.json",
+      "sha256": "750bd3bd9f8926ec99c53903979f17245beded92432a3ed0d7f39ea956e03829",
+      "bytes": 2145
+    },
+    {
+      "path": "../decisions/lib1_policy_gen1.json",
+      "sha256": "c5afb32f1acc0e6a6916765ff9f596fd8ff616b20895bbf43a57ad1d28e2a900",
+      "bytes": 2978
+    },
+    {
+      "path": "../decisions/lib1_retro_decision.json",
+      "sha256": "688005cb8106e57ac1f5c8244dbb6819a49f76e0a0a8508ca894f40b77e15655",
+      "bytes": 2389
+    },
+    {
+      "path": "../decisions/pgate1_tol_0.0_decision.json",
+      "sha256": "b65c6f732e1470e0c076dc130c78f1715f309afd98b43d3d4d74d1c1395dd840",
+      "bytes": 2438
+    },
+    {
+      "path": "../decisions/pgate1_tol_0.10_decision.json",
+      "sha256": "4dbdeab3fbe901ab4e85c757a7158d777df69b37fbf94b147459f78eb9c20205",
+      "bytes": 2439
+    },
+    {
+      "path": "../decisions/pgate1_tol_0.25_decision.json",
+      "sha256": "4dbdeab3fbe901ab4e85c757a7158d777df69b37fbf94b147459f78eb9c20205",
+      "bytes": 2439
+    },
+    {
+      "path": "../decisions/pgate1_tol_1e9_decision.json",
+      "sha256": "4dbdeab3fbe901ab4e85c757a7158d777df69b37fbf94b147459f78eb9c20205",
+      "bytes": 2439
+    },
+    {
+      "path": "../../policies/lib1_retro_policy_v2.json",
+      "sha256": "c33bd2a810d97b073509f701f16c63c86ea162ccd9908886d4741b2eea808415",
+      "bytes": 989
+    },
+    {
+      "path": "../../policies/pgate1_confirmatory_policy_v2_DRAFT.json",
+      "sha256": "0651381300caebde87649b987c279fec118f5abca663053f6785dc1fbd3f7ccb",
+      "bytes": 1089
+    },
+    {
+      "path": "../../policies/pgate1_pilot_policy_v2.json",
+      "sha256": "6f66571ee55ae38217176c6cb2291d82a0a9cc6e30fa267c117ab09e436f542d",
+      "bytes": 1049
+    }
+  ]
+}

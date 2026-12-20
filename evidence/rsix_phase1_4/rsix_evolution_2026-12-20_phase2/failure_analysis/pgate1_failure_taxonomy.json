@@ -1,0 +1,445 @@
+{
+  "phase": "rsix_evolution_2026-12-20_phase2",
+  "source_decisions": [
+    "pgate1_tol_0.0_decision.json",
+    "pgate1_tol_0.10_decision.json",
+    "pgate1_tol_0.25_decision.json",
+    "pgate1_tol_1e9_decision.json"
+  ],
+  "n_variants": 4,
+  "all_rejected": true,
+  "taxonomy": [
+    {
+      "variant": "tol_0.0",
+      "criterion": "beats_matched_compute",
+      "kind": "superiority",
+      "passed": false,
+      "reason": "mean -0.1950 vs delta 0.05, p=1, Holm=fail",
+      "classification": "A_genuine_candidate_performance_deficiency",
+      "detail": "Candidate underperforms matched-compute control (negative mean, p_boot ~1.0).",
+      "mean": -0.195,
+      "p_boot": 1.0,
+      "ci95": [
+        -0.27,
+        -0.11500000000000002
+      ]
+    },
+    {
+      "variant": "tol_0.0",
+      "criterion": "beats_memorisation_cache",
+      "kind": "superiority",
+      "passed": false,
+      "reason": "mean +0.0250 vs delta 0.05, p=0.346, Holm=fail",
+      "classification": "A_genuine_candidate_performance_deficiency",
+      "detail": "No significant advantage over cache/memorization baseline.",
+      "mean": 0.025,
+      "p_boot": 0.346,
+      "ci95": [
+        0.0,
+        0.075
+      ]
+    },
+    {
+      "variant": "tol_0.0",
+      "criterion": "structural_noninferior",
+      "kind": "noninferiority",
+      "passed": true,
+      "reason": "LCB95 -0.029999999999999992 vs -0.05",
+      "classification": "B_or_A_marginal",
+      "detail": "Structural NI near boundary; passed margin in some variants but not robust.",
+      "lcb95": -0.029999999999999992,
+      "ci95": [
+        -0.029999999999999992,
+        0.019999999999999997
+      ]
+    },
+    {
+      "variant": "tol_0.0",
+      "criterion": "unseen_transfer_noninferior",
+      "kind": "noninferiority",
+      "passed": false,
+      "reason": "LCB95 -0.33999999999999997 vs -0.05",
+      "classification": "A_genuine_candidate_performance_deficiency",
+      "detail": "Negative transfer to unseen motif tasks (large negative LCB).",
+      "lcb95": -0.33999999999999997,
+      "ci95": [
+        -0.35,
+        -0.16
+      ]
+    },
+    {
+      "variant": "tol_0.0",
+      "criterion": "compute_within_budget",
+      "kind": "cost_ratio",
+      "passed": true,
+      "reason": "compute ratio 1.0171 vs max 1.1",
+      "classification": "A_or_B_compute",
+      "ratio": 1.0171255954273686
+    },
+    {
+      "variant": "tol_0.0",
+      "criterion": "seed_coverage",
+      "kind": "seed_coverage",
+      "passed": true,
+      "reason": "seeds/worlds=10 need >= 10",
+      "classification": "unclassified",
+      "observed": 10
+    },
+    {
+      "variant": "tol_0.0",
+      "criterion": "independently_verified",
+      "kind": "verification",
+      "passed": false,
+      "reason": "no passing verifier record",
+      "classification": "D_missing_or_invalid_evidence",
+      "detail": "Pilot run had no verifier/tamper/rerun bundle; gate correctly fail-closed."
+    },
+    {
+      "variant": "tol_0.0",
+      "criterion": "byte_identical_reexecution",
+      "kind": "reproducibility",
+      "passed": false,
+      "reason": "0 identical, 0 different (need >= 4)",
+      "classification": "D_missing_or_invalid_evidence",
+      "detail": "Pilot run had no verifier/tamper/rerun bundle; gate correctly fail-closed.",
+      "reran_identical": 0,
+      "different": 0
+    },
+    {
+      "variant": "tol_0.10",
+      "criterion": "beats_matched_compute",
+      "kind": "superiority",
+      "passed": false,
+      "reason": "mean -0.1600 vs delta 0.05, p=1, Holm=fail",
+      "classification": "A_genuine_candidate_performance_deficiency",
+      "detail": "Candidate underperforms matched-compute control (negative mean, p_boot ~1.0).",
+      "mean": -0.16,
+      "p_boot": 1.0,
+      "ci95": [
+        -0.23000000000000004,
+        -0.085
+      ]
+    },
+    {
+      "variant": "tol_0.10",
+      "criterion": "beats_memorisation_cache",
+      "kind": "superiority",
+      "passed": false,
+      "reason": "mean +0.0350 vs delta 0.05, p=0.1252, Holm=fail",
+      "classification": "A_genuine_candidate_performance_deficiency",
+      "detail": "No significant advantage over cache/memorization baseline.",
+      "mean": 0.035,
+      "p_boot": 0.1252,
+      "ci95": [
+        -0.02499999999999999,
+        0.10500000000000001
+      ]
+    },
+    {
+      "variant": "tol_0.10",
+      "criterion": "structural_noninferior",
+      "kind": "noninferiority",
+      "passed": true,
+      "reason": "LCB95 -0.04499999999999999 vs -0.05",
+      "classification": "B_or_A_marginal",
+      "detail": "Structural NI near boundary; passed margin in some variants but not robust.",
+      "lcb95": -0.04499999999999999,
+      "ci95": [
+        -0.045000000000000005,
+        0.019999999999999993
+      ]
+    },
+    {
+      "variant": "tol_0.10",
+      "criterion": "unseen_transfer_noninferior",
+      "kind": "noninferiority",
+      "passed": false,
+      "reason": "LCB95 -0.35 vs -0.05",
+      "classification": "A_genuine_candidate_performance_deficiency",
+      "detail": "Negative transfer to unseen motif tasks (large negative LCB).",
+      "lcb95": -0.35,
+      "ci95": [
+        -0.37,
+        -0.19
+      ]
+    },
+    {
+      "variant": "tol_0.10",
+      "criterion": "compute_within_budget",
+      "kind": "cost_ratio",
+      "passed": true,
+      "reason": "compute ratio 1.0654 vs max 1.1",
+      "classification": "A_or_B_compute",
+      "ratio": 1.0654100736812973
+    },
+    {
+      "variant": "tol_0.10",
+      "criterion": "seed_coverage",
+      "kind": "seed_coverage",
+      "passed": true,
+      "reason": "seeds/worlds=10 need >= 10",
+      "classification": "unclassified",
+      "observed": 10
+    },
+    {
+      "variant": "tol_0.10",
+      "criterion": "independently_verified",
+      "kind": "verification",
+      "passed": false,
+      "reason": "no passing verifier record",
+      "classification": "D_missing_or_invalid_evidence",
+      "detail": "Pilot run had no verifier/tamper/rerun bundle; gate correctly fail-closed."
+    },
+    {
+      "variant": "tol_0.10",
+      "criterion": "byte_identical_reexecution",
+      "kind": "reproducibility",
+      "passed": false,
+      "reason": "0 identical, 0 different (need >= 4)",
+      "classification": "D_missing_or_invalid_evidence",
+      "detail": "Pilot run had no verifier/tamper/rerun bundle; gate correctly fail-closed.",
+      "reran_identical": 0,
+      "different": 0
+    },
+    {
+      "variant": "tol_0.25",
+      "criterion": "beats_matched_compute",
+      "kind": "superiority",
+      "passed": false,
+      "reason": "mean -0.1600 vs delta 0.05, p=1, Holm=fail",
+      "classification": "A_genuine_candidate_performance_deficiency",
+      "detail": "Candidate underperforms matched-compute control (negative mean, p_boot ~1.0).",
+      "mean": -0.16,
+      "p_boot": 1.0,
+      "ci95": [
+        -0.23000000000000004,
+        -0.085
+      ]
+    },
+    {
+      "variant": "tol_0.25",
+      "criterion": "beats_memorisation_cache",
+      "kind": "superiority",
+      "passed": false,
+      "reason": "mean +0.0350 vs delta 0.05, p=0.1252, Holm=fail",
+      "classification": "A_genuine_candidate_performance_deficiency",
+      "detail": "No significant advantage over cache/memorization baseline.",
+      "mean": 0.035,
+      "p_boot": 0.1252,
+      "ci95": [
+        -0.02499999999999999,
+        0.10500000000000001
+      ]
+    },
+    {
+      "variant": "tol_0.25",
+      "criterion": "structural_noninferior",
+      "kind": "noninferiority",
+      "passed": true,
+      "reason": "LCB95 -0.04499999999999999 vs -0.05",
+      "classification": "B_or_A_marginal",
+      "detail": "Structural NI near boundary; passed margin in some variants but not robust.",
+      "lcb95": -0.04499999999999999,
+      "ci95": [
+        -0.045000000000000005,
+        0.019999999999999993
+      ]
+    },
+    {
+      "variant": "tol_0.25",
+      "criterion": "unseen_transfer_noninferior",
+      "kind": "noninferiority",
+      "passed": false,
+      "reason": "LCB95 -0.35 vs -0.05",
+      "classification": "A_genuine_candidate_performance_deficiency",
+      "detail": "Negative transfer to unseen motif tasks (large negative LCB).",
+      "lcb95": -0.35,
+      "ci95": [
+        -0.37,
+        -0.19
+      ]
+    },
+    {
+      "variant": "tol_0.25",
+      "criterion": "compute_within_budget",
+      "kind": "cost_ratio",
+      "passed": true,
+      "reason": "compute ratio 1.0654 vs max 1.1",
+      "classification": "A_or_B_compute",
+      "ratio": 1.0654100736812973
+    },
+    {
+      "variant": "tol_0.25",
+      "criterion": "seed_coverage",
+      "kind": "seed_coverage",
+      "passed": true,
+      "reason": "seeds/worlds=10 need >= 10",
+      "classification": "unclassified",
+      "observed": 10
+    },
+    {
+      "variant": "tol_0.25",
+      "criterion": "independently_verified",
+      "kind": "verification",
+      "passed": false,
+      "reason": "no passing verifier record",
+      "classification": "D_missing_or_invalid_evidence",
+      "detail": "Pilot run had no verifier/tamper/rerun bundle; gate correctly fail-closed."
+    },
+    {
+      "variant": "tol_0.25",
+      "criterion": "byte_identical_reexecution",
+      "kind": "reproducibility",
+      "passed": false,
+      "reason": "0 identical, 0 different (need >= 4)",
+      "classification": "D_missing_or_invalid_evidence",
+      "detail": "Pilot run had no verifier/tamper/rerun bundle; gate correctly fail-closed.",
+      "reran_identical": 0,
+      "different": 0
+    },
+    {
+      "variant": "tol_1e9",
+      "criterion": "beats_matched_compute",
+      "kind": "superiority",
+      "passed": false,
+      "reason": "mean -0.1600 vs delta 0.05, p=1, Holm=fail",
+      "classification": "A_genuine_candidate_performance_deficiency",
+      "detail": "Candidate underperforms matched-compute control (negative mean, p_boot ~1.0).",
+      "mean": -0.16,
+      "p_boot": 1.0,
+      "ci95": [
+        -0.23000000000000004,
+        -0.085
+      ]
+    },
+    {
+      "variant": "tol_1e9",
+      "criterion": "beats_memorisation_cache",
+      "kind": "superiority",
+      "passed": false,
+      "reason": "mean +0.0350 vs delta 0.05, p=0.1252, Holm=fail",
+      "classification": "A_genuine_candidate_performance_deficiency",
+      "detail": "No significant advantage over cache/memorization baseline.",
+      "mean": 0.035,
+      "p_boot": 0.1252,
+      "ci95": [
+        -0.02499999999999999,
+        0.10500000000000001
+      ]
+    },
+    {
+      "variant": "tol_1e9",
+      "criterion": "structural_noninferior",
+      "kind": "noninferiority",
+      "passed": true,
+      "reason": "LCB95 -0.04499999999999999 vs -0.05",
+      "classification": "B_or_A_marginal",
+      "detail": "Structural NI near boundary; passed margin in some variants but not robust.",
+      "lcb95": -0.04499999999999999,
+      "ci95": [
+        -0.045000000000000005,
+        0.019999999999999993
+      ]
+    },
+    {
+      "variant": "tol_1e9",
+      "criterion": "unseen_transfer_noninferior",
+      "kind": "noninferiority",
+      "passed": false,
+      "reason": "LCB95 -0.35 vs -0.05",
+      "classification": "A_genuine_candidate_performance_deficiency",
+      "detail": "Negative transfer to unseen motif tasks (large negative LCB).",
+      "lcb95": -0.35,
+      "ci95": [
+        -0.37,
+        -0.19
+      ]
+    },
+    {
+      "variant": "tol_1e9",
+      "criterion": "compute_within_budget",
+      "kind": "cost_ratio",
+      "passed": true,
+      "reason": "compute ratio 1.0654 vs max 1.1",
+      "classification": "A_or_B_compute",
+      "ratio": 1.0654100736812973
+    },
+    {
+      "variant": "tol_1e9",
+      "criterion": "seed_coverage",
+      "kind": "seed_coverage",
+      "passed": true,
+      "reason": "seeds/worlds=10 need >= 10",
+      "classification": "unclassified",
+      "observed": 10
+    },
+    {
+      "variant": "tol_1e9",
+      "criterion": "independently_verified",
+      "kind": "verification",
+      "passed": false,
+      "reason": "no passing verifier record",
+      "classification": "D_missing_or_invalid_evidence",
+      "detail": "Pilot run had no verifier/tamper/rerun bundle; gate correctly fail-closed."
+    },
+    {
+      "variant": "tol_1e9",
+      "criterion": "byte_identical_reexecution",
+      "kind": "reproducibility",
+      "passed": false,
+      "reason": "0 identical, 0 different (need >= 4)",
+      "classification": "D_missing_or_invalid_evidence",
+      "detail": "Pilot run had no verifier/tamper/rerun bundle; gate correctly fail-closed.",
+      "reran_identical": 0,
+      "different": 0
+    }
+  ],
+  "summary": {
+    "A_genuine_candidate_performance_deficiency": 12,
+    "D_missing_or_invalid_evidence": 8,
+    "B_experimental_design_deficiency": 0,
+    "C_insufficient_sample_size": 1,
+    "E_implementation_defects": 0,
+    "F_promotion_policy_calibration": 0,
+    "G_fundamental_improver_limitation": 1
+  },
+  "root_causes": [
+    {
+      "id": "RC1",
+      "class": "A",
+      "finding": "All tol variants fail P1 (beats_matched_compute): means -0.020 to -0.160, p_boot ~1.0. Cost-aware gate does not beat equal-compute plain search on motif tasks.",
+      "evidence": "pgate1 pilot ANALYSIS.json contrasts P1_costgate_vs_matched_cost"
+    },
+    {
+      "id": "RC2",
+      "class": "A",
+      "finding": "All tol variants fail P5 unseen transfer NI: means around -0.19 to -0.28, LCB far below -0.05. Strong negative transfer to unseen motifs.",
+      "evidence": "P5_costgate_vs_matched_cost_unseen_NI"
+    },
+    {
+      "id": "RC3",
+      "class": "A",
+      "finding": "All variants fail S1 cache/memorization superiority: means near 0, not significant (p_boot ~0.09-0.13). No evidence of abstraction over memorization.",
+      "evidence": "S1_costgate_vs_cache_cost"
+    },
+    {
+      "id": "RC4",
+      "class": "D",
+      "finding": "No verifier/tamper/rerun bundle attached to pilot runs; gate correctly rejects on missing evidence.",
+      "evidence": "decision criteria independently_verified/byte_identical_reexecution"
+    },
+    {
+      "id": "RC5",
+      "class": "C/G",
+      "finding": "Pilot n=10 (dev seeds 1001-1010) is underpowered for confirmatory claims; but observed effect direction is adverse (not borderline positive), so more power unlikely to rescue current candidate.",
+      "evidence": "n_worlds=10 in analyses"
+    },
+    {
+      "id": "RC6",
+      "class": "G",
+      "finding": "Current improver/gate mechanism (cost-aware probe gate + pruning) addresses branching-cost harm but does not create capability gain over matched compute; suggests need for mechanism that changes search allocation/representation, not only filtering.",
+      "evidence": "LIB-1 + pgate1 pilot combined"
+    }
+  ],
+  "safety_policy_note": "No safety/transfer/matched-compute/evidence thresholds loosened. Original policy preserved."
+}

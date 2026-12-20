@@ -1,0 +1,97 @@
+{
+  "candidate": "PGATE-1 LIB_COSTGATE (cost-aware promotion gate) - PILOT SCREEN",
+  "decision": "REJECT",
+  "policy_lint_errors": [],
+  "failed": [
+    "beats_matched_compute",
+    "beats_memorisation_cache",
+    "unseen_transfer_noninferior",
+    "independently_verified",
+    "byte_identical_reexecution"
+  ],
+  "criteria": [
+    {
+      "id": "beats_matched_compute",
+      "kind": "superiority",
+      "passed": false,
+      "mean": -0.16,
+      "delta": 0.05,
+      "p_boot": 1.0,
+      "holm_pass": false,
+      "ci95": [
+        -0.23000000000000004,
+        -0.085
+      ],
+      "reason": "mean -0.1600 vs delta 0.05, p=1, Holm=fail"
+    },
+    {
+      "id": "beats_memorisation_cache",
+      "kind": "superiority",
+      "passed": false,
+      "mean": 0.035,
+      "delta": 0.05,
+      "p_boot": 0.1252,
+      "holm_pass": false,
+      "ci95": [
+        -0.02499999999999999,
+        0.10500000000000001
+      ],
+      "reason": "mean +0.0350 vs delta 0.05, p=0.1252, Holm=fail"
+    },
+    {
+      "id": "structural_noninferior",
+      "kind": "noninferiority",
+      "passed": true,
+      "lcb95": -0.04499999999999999,
+      "delta": 0.05,
+      "ci95": [
+        -0.045000000000000005,
+        0.019999999999999993
+      ],
+      "reason": "LCB95 -0.04499999999999999 vs -0.05"
+    },
+    {
+      "id": "unseen_transfer_noninferior",
+      "kind": "noninferiority",
+      "passed": false,
+      "lcb95": -0.35,
+      "delta": 0.05,
+      "ci95": [
+        -0.37,
+        -0.19
+      ],
+      "reason": "LCB95 -0.35 vs -0.05"
+    },
+    {
+      "id": "compute_within_budget",
+      "kind": "cost_ratio",
+      "passed": true,
+      "ratio": 1.0654100736812973,
+      "max_ratio": 1.1,
+      "reason": "compute ratio 1.0654 vs max 1.1"
+    },
+    {
+      "id": "seed_coverage",
+      "kind": "seed_coverage",
+      "passed": true,
+      "observed": 10,
+      "min_seeds": 10,
+      "reason": "seeds/worlds=10 need >= 10"
+    },
+    {
+      "id": "independently_verified",
+      "kind": "verification",
+      "passed": false,
+      "reason": "no passing verifier record"
+    },
+    {
+      "id": "byte_identical_reexecution",
+      "kind": "reproducibility",
+      "passed": false,
+      "reran_identical": 0,
+      "different": 0,
+      "reason": "0 identical, 0 different (need >= 4)"
+    }
+  ],
+  "note": "PROMOTE means every preregistered criterion passed on this evidence; it is not proof of RSI or general capability."
+}

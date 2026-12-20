@@ -1,0 +1,76 @@
+{
+  "id": "IMPROVER-CMP-1",
+  "status": "DRAFT_NOT_FROZEN",
+  "created_utc": "2026-12-20",
+  "hypothesis": {
+    "H1": "Under identical candidate pools, evaluator rules, and computational budgets, gate_improver_v2 produces more valid accepted improvements per unit of resource than gate_improver_v1, without increasing false acceptance, regressions, or negative transfer.",
+    "H0": "v2 provides no meaningful improvement over v1 under matched-resource conditions."
+  },
+  "arms": {
+    "A": {"name":"v1_frozen","source":"../rsix_evolution_2026-12-20/code/gate_improver.py"},
+    "B": {"name":"v2_full","source":"../rsix_evolution_2026-12-20_phase2/code/gate_improver_v2.py","mechanisms":["M1_failure_memory","M2_transfer_first","M3_uncertainty"]},
+    "C": {"name":"v2_no_memory","ablation":"M1_failure_memory"},
+    "D": {"name":"v2_no_transfer_first","ablation":"M2_transfer_first"},
+    "E": {"name":"v2_no_uncertainty","ablation":"M3_uncertainty"}
+  },
+  "frozen_inputs": {
+    "evaluator":"../rsix_evolution_2026-12-20/code/promotion_gate_v2.py",
+    "policy":"../rsix_evolution_2026-12-20/policies/pgate1_pilot_policy_v2.json",
+    "dev_known_failure_decisions":"../rsix_evolution_2026-12-20/evidence/decisions/pgate1_tol_*_decision.json",
+    "note":"Pilot decisions are DEV/KNOWN-FAILURE controls only, not unseen confirmatory evidence."
+  },
+  "primary_outcomes": [
+    "valid_accepted_improvements_per_fixed_budget",
+    "cost_per_valid_accepted_improvement",
+    "false_acceptance_rate",
+    "regression_rate",
+    "rejected_valid_improvements",
+    "total_compute_consumed",
+    "decision_latency_or_eval_overhead"
+  ],
+  "secondary_outcomes": [
+    "negative_transfer_avoidance",
+    "held_out_task_performance",
+    "ood_generalization",
+    "candidate_diversity",
+    "repeated_failure_avoidance",
+    "uncertainty_calibration",
+    "reproducibility_across_seeds"
+  ],
+  "budgets": {
+    "max_world_runs": "TBD - must be fixed before freeze",
+    "max_candidates_per_arm": "TBD",
+    "compute_parity": "identical candidate pool, opportunities, evaluator, hardware/normalized accounting"
+  },
+  "seeds": {
+    "dev_seeds": "1001-1010 (existing pilot; dev-only)",
+    "confirmatory_seeds": "TBD - drand-derived, frozen before run",
+    "allocation": "dev/confirmatory split must be disjoint"
+  },
+  "analysis_plan": {
+    "effect_sizes": true,
+    "confidence_intervals": true,
+    "raw_observations": true,
+    "multiple_comparison_correction": "Holm where applicable",
+    "missing_data": "report as failed/inconclusive; no silent drop"
+  },
+  "stopping_rules": [
+    "stop if evaluator integrity compromised",
+    "stop if arm receives unequal budget/info",
+    "stop if candidate pool leaks confirmatory labels"
+  ],
+  "inconclusive_conditions": [
+    "insufficient sample size/power",
+    "no credible unseen candidate pool",
+    "resource accounting mismatch",
+    "evaluator or manifest verification failure"
+  ],
+  "freeze_requirements_before_confirmatory": [
+    "freeze v1/v2/ablation source hashes",
+    "freeze candidate pool and generation protocol",
+    "freeze seed allocation",
+    "freeze evaluator config and policy",
+    "freeze budgets and stopping rules",
+    "hash preregistration"
+  ]
+}

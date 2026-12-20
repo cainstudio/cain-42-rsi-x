@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "package": "rsix_evolution_2026-12-20_phase2",
+    "baseline": "../rsix_evolution_2026-12-20 (manifest ok n=17, reverified PASS)",
+    "note": "Dev-only phase2. No confirmatory RSI claim. No push. No LSD access."
+  },
+  "artifacts": [
+    {
+      "path": "../REPORT.md",
+      "sha256": "c588197f6430820b8b4ead4770f759a5ae91008a90a94611349e36279b20ff65",
+      "bytes": 4879
+    },
+    {
+      "path": "../code/gate_improver_v2.py",
+      "sha256": "ff18f35a8b28633131ba035a033a3dd934341b84645a6875e3323614f6b348e0",
+      "bytes": 8641
+    },
+    {
+      "path": "../experiments/improver_v1_vs_v2_harness.py",
+      "sha256": "0ca89135796b51a98e1283474f2614d35978eec33dc26d75a73f37c54b31cf00",
+      "bytes": 4793
+    },
+    {
+      "path": "../experiments/v1_vs_v2_dev_results.json",
+      "sha256": "cf4bf777fb4320e63f9c74e95bece052e548b0ccf0c2cdc7931c0233c70c2124",
+      "bytes": 3835
+    },
+    {
+      "path": "../failure_analysis/PGATE1_FAILURE_ANALYSIS.md",
+      "sha256": "0b0138bba91c9f468b4c09e6da9541867dccb3890f47ee08f1374154c2753969",
+      "bytes": 1870
+    },
+    {
+      "path": "../failure_analysis/pgate1_failure_taxonomy.json",
+      "sha256": "c7558c9002905c7d7fd7afcebb99f60bfa32c20ac0b63903d61164dc7757ad83",
+      "bytes": 14796
+    },
+    {
+      "path": "../tests/test_gate_improver_v2.py",
+      "sha256": "2bfd8b271750a4a0bf33737f21fd2253b6c34278bb9e89069e3e16d45a717ca5",
+      "bytes": 4189
+    }
+  ]
+}

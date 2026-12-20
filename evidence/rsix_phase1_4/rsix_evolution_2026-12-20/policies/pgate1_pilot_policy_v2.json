@@ -1,0 +1,16 @@
+{
+  "candidate": "PGATE-1 LIB_COSTGATE (cost-aware promotion gate) - PILOT SCREEN",
+  "generation": 0,
+  "alpha": 0.05,
+  "matched_control": "MATCHED_COST",
+  "criteria": [
+    {"id":"beats_matched_compute","kind":"superiority","contrast":"P1_costgate_vs_matched_cost","delta":0.05},
+    {"id":"beats_memorisation_cache","kind":"superiority","contrast":"S1_costgate_vs_cache_cost","delta":0.05},
+    {"id":"structural_noninferior","kind":"noninferiority","contrast":"P4_costgate_vs_base_struct_NI","delta":0.05,"tag":"struct"},
+    {"id":"unseen_transfer_noninferior","kind":"noninferiority","contrast":"P5_costgate_vs_matched_cost_unseen_NI","delta":0.05,"tag":"unseen"},
+    {"id":"compute_within_budget","kind":"cost_ratio","compute_key":"compute_incl_invention","candidate":"LIB_COSTGATE","reference":"MATCHED_COST","max_ratio":1.10},
+    {"id":"seed_coverage","kind":"seed_coverage","min_seeds":10},
+    {"id":"independently_verified","kind":"verification"},
+    {"id":"byte_identical_reexecution","kind":"reproducibility","min_rerun":4}
+  ]
+}

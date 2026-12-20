@@ -1,0 +1,138 @@
+{
+  "type": "development_harness_not_confirmatory",
+  "n_decisions": 4,
+  "comparisons": [
+    {
+      "decision": "pgate1_tol_0.0_decision.json",
+      "v1": {
+        "n_actions": 5,
+        "generation": 1,
+        "has_memory": false,
+        "has_uncertainty": false,
+        "has_transfer_first": false,
+        "first_fail_cost_original_order": 1
+      },
+      "v2": {
+        "n_actions": 5,
+        "generation": 1,
+        "has_memory": true,
+        "has_uncertainty": true,
+        "has_transfer_first": true,
+        "first_fail_cost_transfer_first": 1,
+        "first_fail_id": "independently_verified",
+        "first_fail_kind": "verification"
+      },
+      "delta": {
+        "fail_fast_cost_reduction": 0,
+        "memory_gain": true,
+        "uncertainty_gain": true
+      }
+    },
+    {
+      "decision": "pgate1_tol_0.10_decision.json",
+      "v1": {
+        "n_actions": 5,
+        "generation": 1,
+        "has_memory": false,
+        "has_uncertainty": false,
+        "has_transfer_first": false,
+        "first_fail_cost_original_order": 1
+      },
+      "v2": {
+        "n_actions": 5,
+        "generation": 1,
+        "has_memory": true,
+        "has_uncertainty": true,
+        "has_transfer_first": true,
+        "first_fail_cost_transfer_first": 1,
+        "first_fail_id": "independently_verified",
+        "first_fail_kind": "verification"
+      },
+      "delta": {
+        "fail_fast_cost_reduction": 0,
+        "memory_gain": true,
+        "uncertainty_gain": true
+      }
+    },
+    {
+      "decision": "pgate1_tol_0.25_decision.json",
+      "v1": {
+        "n_actions": 5,
+        "generation": 1,
+        "has_memory": false,
+        "has_uncertainty": false,
+        "has_transfer_first": false,
+        "first_fail_cost_original_order": 1
+      },
+      "v2": {
+        "n_actions": 5,
+        "generation": 1,
+        "has_memory": true,
+        "has_uncertainty": true,
+        "has_transfer_first": true,
+        "first_fail_cost_transfer_first": 1,
+        "first_fail_id": "independently_verified",
+        "first_fail_kind": "verification"
+      },
+      "delta": {
+        "fail_fast_cost_reduction": 0,
+        "memory_gain": true,
+        "uncertainty_gain": true
+      }
+    },
+    {
+      "decision": "pgate1_tol_1e9_decision.json",
+      "v1": {
+        "n_actions": 5,
+        "generation": 1,
+        "has_memory": false,
+        "has_uncertainty": false,
+        "has_transfer_first": false,
+        "first_fail_cost_original_order": 1
+      },
+      "v2": {
+        "n_actions": 5,
+        "generation": 1,
+        "has_memory": true,
+        "has_uncertainty": true,
+        "has_transfer_first": true,
+        "first_fail_cost_transfer_first": 1,
+        "first_fail_id": "independently_verified",
+        "first_fail_kind": "verification"
+      },
+      "delta": {
+        "fail_fast_cost_reduction": 0,
+        "memory_gain": true,
+        "uncertainty_gain": true
+      }
+    }
+  ],
+  "budget_allocation": {
+    "budget": 2,
+    "n_candidates": 4,
+    "v1": {
+      "allocated": [
+        "PGATE-1 LIB_COSTGATE (cost-aware promotion gate) - PILOT SCREEN",
+        "NOVEL_ALTERNATIVE_A"
+      ],
+      "wasted_on_known_bad": 1
+    },
+    "v2": {
+      "allocated": [
+        "NOVEL_ALTERNATIVE_A"
+      ],
+      "skipped_known_bad": [
+        "PGATE-1 LIB_COSTGATE (cost-aware promotion gate) - PILOT SCREEN"
+      ],
+      "wasted_on_known_bad": 0
+    },
+    "note": "Dev-only. Shows memory avoids re-spending budget on known-failed candidate class."
+  },
+  "summary": {
+    "v2_fail_fast_equal_or_better_all_cases": true,
+    "v2_memory_blocks_known_bad": true,
+    "v2_flags_underpowered": true,
+    "verdict": "DEV_IMPROVEMENT_OBSERVED_ON_KNOWN_FAILURES",
+    "caveat": "Not confirmatory RSI. Not improver-vs-improver on unseen targets. Small fixed decision set."
+  }
+}

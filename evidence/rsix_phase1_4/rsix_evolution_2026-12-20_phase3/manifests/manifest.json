@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "package": "rsix_evolution_2026-12-20_phase3",
+    "status": "DRAFT_DEV_ONLY",
+    "note": "No confirmatory claim. No push."
+  },
+  "artifacts": [
+    {
+      "path": "../REPORT.md",
+      "sha256": "50d688c3e4ca4c66b387ec5ceba2019db5dd39a0dcf25944262855dc2e87a5cb",
+      "bytes": 2232
+    },
+    {
+      "path": "../experiments/improver_cmp1_dev_harness.py",
+      "sha256": "6c0a4cd39d213d3d8b8ce4153b00eaecefad4eb592d0ca3bd2100992ed611878",
+      "bytes": 5250
+    },
+    {
+      "path": "../experiments/improver_cmp1_dev_results.json",
+      "sha256": "7567bd666678af1f893a508c6cf71b2e827d4a0276d614985b5233ae6dd7b331",
+      "bytes": 11800
+    },
+    {
+      "path": "../preregistration/IMPROVER_CMP_1_PREREGISTRATION.json",
+      "sha256": "b21168ee7c8154d80cd29ad141417f7d3c089455501b0252033bddc13049a681",
+      "bytes": 3225
+    },
+    {
+      "path": "../preregistration/IMPROVER_CMP_1_PREREGISTRATION.md",
+      "sha256": "b16f040cf9321395176d5e1291a000092bdfbc865c9769bcba7b4eb8f23dcad6",
+      "bytes": 2524
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "timestamp_utc": "2026-12-20T12:43:12.448073+00:00",
+  "node": "LA",
+  "baseline": {
+    "lib1": {
+      "path": "/root/la-rsix-2026-12-18/20_experiments/lib1",
+      "branch": "master",
+      "head": "d5005f4",
+      "verdict": "INHERITANCE_SPECIFIC_BUT_COMPUTE_EXPLAINED",
+      "verify": "PASS_6of6_tamper"
+    },
+    "lib1_review": {
+      "path": "/root/la-rsix-2026-12-18/10_working/lib1-review",
+      "branch": "la-lib1-90ab58",
+      "head": "47bf21c"
+    },
+    "pgate1": {
+      "path": "/root/la-rsix-2026-12-18/10_working/pgate1",
+      "branch": "la-pgate1-90ab58",
+      "head": "d5005f4",
+      "untracked": [
+        "pgate1/"
+      ]
+    },
+    "cain_42_rsi_x": {
+      "path": "/root/la-rsix-2026-12-18/10_working/cain-42-rsi-x",
+      "branch": "research/b731b1",
+      "head": "ba2188b",
+      "remote": "https://github.com/cainstudio/cain-42-rsi-x.git"
+    },
+    "rsix_hq": {
+      "path": "/root/la-rsix-2026-12-18/10_working/rsix-hq",
+      "branch": "main",
+      "head": "8371bd7",
+      "remote": "https://github.com/cainstudio/cain43-rsi-improver-001.git"
+    },
+    "heartforge_crypton": {
+      "path": "/tmp/cain42-pr4",
+      "branch": "research/rsi-policy-selection-v2",
+      "head": "3160491",
+      "remote": "https://github.com/cainstudio/cain-42-heartforge.git"
+    }
+  },
+  "missing_or_blocked": {
+    "RSIX-ADAPTIVE-IMPROVER-002": {
+      "status": "NOT_FOUND",
+      "search": "filename/content/commit search under /root/la-rsix-2026-12-18 and /tmp; no exact match",
+      "closest": [
+        "improver3 (PS1/PS2)",
+        "RSIX_ADAPTIVE_SELECTION_ROADMAP.md"
+      ]
+    },
+    "LSD_repo": {
+      "status": "NOT_PRESENT_LOCALLY",
+      "repo": "cainstudio/cain42-lsd-large-scale-discovery",
+      "constraint": "protected IP/no-license/publication restriction; no compromised token; no unauthorized distribution"
+    }
+  },
+  "pgate1_pilot_screen": {
+    "tol_0.0": "REJECT",
+    "tol_0.10": "REJECT",
+    "tol_0.25": "REJECT",
+    "tol_1e9": "REJECT",
+    "note": "pilot n=10 seeds 1001-1010; not confirmatory; fails matched-compute + unseen transfer + verification evidence requirements"
+  }
+}
