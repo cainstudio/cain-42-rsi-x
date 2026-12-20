@@ -1,0 +1,33 @@
+{
+  "schema": "rsix.campaign4b.dev_diagnostic.v1",
+  "status": "DEV_DIAGNOSTIC_NOT_CONFIRMATORY",
+  "n_trials": 3,
+  "config": {
+    "n_candidates": 6,
+    "screen_episodes": 1,
+    "finalist_k": 2,
+    "full_episodes": 2,
+    "dev_per_domain": 3,
+    "seeds": [
+      7,
+      8
+    ],
+    "use_all_seeds": true,
+    "diversity_min": 0.05
+  },
+  "mean_base": 0.1169592887382289,
+  "mean_guided": 0.15212337420774977,
+  "mean_random": 0.2076401853848359,
+  "mean_rel": 0.16601503981251894,
+  "mean_d_guided_base": 0.035164085469520885,
+  "mean_d_random_base": 0.09068089664660701,
+  "mean_d_rel_base": 0.049055751074290034,
+  "rel_promotions": 2,
+  "rel_reasons": [
+    "REJECTED_BELOW_BASELINE",
+    "PROMOTED",
+    "PROMOTED"
+  ],
+  "budget_matched": true,
+  "honesty": "N=3 underpowered diagnostic only. Not confirmatory. No promotion."
+}
