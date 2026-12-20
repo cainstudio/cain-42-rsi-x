@@ -78,7 +78,7 @@ def baseline_policy():
     p.setdefault("operator_weights", {})["compose_hybrid"] = p.get("operator_weights",{}).get("compose_hybrid",0.7)
     return p
 
-def _guarded_commit_generation(gdir: Path, files: dict, *, experiment_id: str, source_commit: str, config_hash: str):
+def _guarded_commit_generation(gdir: Path, files: dict, *, experiment_id: str, source_commit: str, config_hash: str, generation: int = 0):
     """Fail-closed: verify+consume auth once, then commit staged files atomically-ish."""
     import os as _os, importlib.util as _iu, json as _json
     from pathlib import Path as _P
@@ -89,19 +89,23 @@ def _guarded_commit_generation(gdir: Path, files: dict, *, experiment_id: str, s
         return {'ok':True,'mutated':True,'mode':'unguarded'}
     gp = _P(__file__).resolve().parent/'experiments/governed_rsi_42/stage_03/src/guarded_mutation.py'
     spec=_iu.spec_from_file_location('_gm',str(gp)); gm=_iu.module_from_spec(spec); spec.loader.exec_module(gm)
-    auth_path=_os.environ.get('RSIX_AUTH_RECORD_PATH','')
-    if not auth_path:
-        raise SystemExit(json.dumps({'ok':False,'error':'missing_RSIX_AUTH_RECORD_PATH','protected_mutation':'commit_generation','target':str(gdir)}))
-    rec=_json.loads(_P(auth_path).read_text())
-    # consume once for the whole generation commit (target_state = generation dir)
-    res=gm.authorize_and_consume(rec, operation='commit_generation', experiment_id=experiment_id, config_hash=config_hash, source_commit=source_commit, target_state=str(gdir), now_utc=float(_os.environ['RSIX_AUTH_NOW_UTC']) if _os.environ.get('RSIX_AUTH_NOW_UTC') else None)
+    grant_id=_os.environ.get('RSIX_GRANT_ID')
+    rec=None
+    if not grant_id:
+        auth_path=_os.environ.get('RSIX_AUTH_RECORD_PATH','')
+        if not auth_path:
+            raise SystemExit(json.dumps({'ok':False,'error':'missing_RSIX_AUTH_RECORD_PATH','protected_mutation':'commit_generation','target':str(gdir)}))
+        rec=_json.loads(_P(auth_path).read_text())
+        res=gm.authorize_and_consume(rec, operation='commit_generation', experiment_id=experiment_id, config_hash=config_hash, source_commit=source_commit, target_state=str(gdir), now_utc=float(_os.environ['RSIX_AUTH_NOW_UTC']) if _os.environ.get('RSIX_AUTH_NOW_UTC') else None)
+    else:
+        res=gm.authorize_and_consume_grant(grant_id, operation='commit_generation', experiment_id=experiment_id, generation=generation, target_state=str(gdir), now_utc=float(_os.environ['RSIX_AUTH_NOW_UTC']) if _os.environ.get('RSIX_AUTH_NOW_UTC') else None)
     if not res.get('ok'):
         raise SystemExit(json.dumps({'ok':False,'error':res.get('error'),'protected_mutation':'commit_generation','target':str(gdir)}))
     # write only after successful consume
     for rel, content in files.items():
         p=gdir/rel; p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(content) if isinstance(content,str) else p.write_bytes(content)
-    return {'ok':True,'mutated':True,'mode':'guarded','auth_id':res.get('auth_id')}
+    return {'ok':True,'mutated':True,'mode':'guarded','auth_id':res.get('auth_id') or res.get('grant_id')}
 
 def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path, seeds, discovery_seeds):
     """Run one generation: discover better mechanism, then (for gen>=2) self-modify policy."""
@@ -232,7 +236,7 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         files[f"invented/{cand['id']}.py"] = cand["code"]
         files[f"invented/{cand['id']}.json"] = json.dumps({k:v for k,v in cand.items() if k!="code"}, indent=2, ensure_ascii=False) + "\n"
     import os as _os2
-    _guarded_commit_generation(gdir, files, experiment_id=_os2.environ.get('RSIX_EXPERIMENT_ID','rsix'), source_commit=_os2.environ.get('RSIX_SOURCE_COMMIT',''), config_hash=_os2.environ.get('RSIX_CONFIG_HASH',''))
+    _guarded_commit_generation(gdir, files, experiment_id=_os2.environ.get('RSIX_EXPERIMENT_ID','rsix'), source_commit=_os2.environ.get('RSIX_SOURCE_COMMIT',''), config_hash=_os2.environ.get('RSIX_CONFIG_HASH',''), generation=gen)
 
     return {"manifest": manifest, "mechanism": adopted_mech, "policy": policy_after,
             "history": history, "invented": invented, "policy_search": policy_search_meta}

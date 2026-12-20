@@ -60,10 +60,31 @@ def authorize_and_consume(record, *, operation, experiment_id, config_hash, sour
         return {'ok':False,'error':f'exception:{e}'}
     finally: c.close()
 
-def guarded_write_json(path, obj, *, auth_record, operation, experiment_id, config_hash, source_commit, now_utc=None):
+def _load_grant_ledger():
+    import importlib.util as _iu
+    from pathlib import Path as _P
+    gp=_P(__file__).resolve().parents[2]/'stage_06/src/grant_ledger.py'
+    spec=_iu.spec_from_file_location('_gl',str(gp)); mod=_iu.module_from_spec(spec); spec.loader.exec_module(mod)
+    ledger_path=os.environ.get('CAIN42_TRUSTED_LEDGER_PATH','/var/lib/cain42/auth_ledger.db')
+    return mod.GrantLedger(ledger_path)
+
+def authorize_and_consume_grant(grant_id, *, operation, experiment_id, generation, target_state, now_utc=None, consumer='rsix'):
+    try:
+        gl=_load_grant_ledger()
+    except Exception as e:
+        return {'ok':False,'error':f'grant_ledger_unavailable:{e}'}
+    return gl.consume(grant_id, operation=operation, target_state=target_state, experiment_id=experiment_id, generation=generation, now_utc=now_utc, consumer=consumer)
+
+def guarded_write_json(path, obj, *, auth_record=None, operation, experiment_id, config_hash, source_commit, now_utc=None, generation=0):
     """Fail-closed: no mutation before successful auth consume."""
     target_state=str(path)
-    res=authorize_and_consume(auth_record, operation=operation, experiment_id=experiment_id, config_hash=config_hash, source_commit=source_commit, target_state=target_state, now_utc=now_utc)
+    grant_id=os.environ.get('RSIX_GRANT_ID')
+    if grant_id:
+        res=authorize_and_consume_grant(grant_id, operation=operation, experiment_id=experiment_id, generation=generation, target_state=target_state, now_utc=now_utc)
+    else:
+        if auth_record is None:
+            return {'ok':False,'mutated':False,'error':'missing_auth_record'}
+        res=authorize_and_consume(auth_record, operation=operation, experiment_id=experiment_id, config_hash=config_hash, source_commit=source_commit, target_state=target_state, now_utc=now_utc)
     if not res.get('ok'):
         return {'ok':False,'mutated':False,'error':res.get('error')}
     before = Path(path).read_bytes() if Path(path).exists() else b''
