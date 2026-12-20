@@ -19,7 +19,37 @@ from improver.invention_engine.invent import invent_mechanisms, GRAMMAR
 from improver.adaptive_selection.selector import AdaptiveSelector
 from improver.self_modification.self_modify import propose_policy_mutation, DEFAULT_POLICY
 
+_GOVERNED_WRITE_OK = False  # when True, jdump allowed in guarded mode (auth already consumed by caller)
+
+def _authorize_write_batch(operation, target_state, generation=0):
+    """Consume one grant/auth for a batch of post-run writes, then enable writes."""
+    global _GOVERNED_WRITE_OK
+    import os as _os, importlib.util as _iu, json as _json
+    from pathlib import Path as _P
+    if _os.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') != '1':
+        _GOVERNED_WRITE_OK = True
+        return {'ok':True,'mode':'unguarded'}
+    gp = _P(__file__).resolve().parent/'experiments/governed_rsi_42/stage_03/src/guarded_mutation.py'
+    spec=_iu.spec_from_file_location('_gm2',str(gp)); gm=_iu.module_from_spec(spec); spec.loader.exec_module(gm)
+    grant_id=_os.environ.get('RSIX_GRANT_ID')
+    rec=None
+    if not grant_id:
+        auth_path=_os.environ.get('RSIX_AUTH_RECORD_PATH','')
+        if not auth_path:
+            raise SystemExit(json.dumps({'ok':False,'error':'missing_RSIX_AUTH_RECORD_PATH','protected_mutation':operation}))
+        rec=_json.loads(_P(auth_path).read_text())
+        res=gm.authorize_and_consume(rec, operation=operation, experiment_id=_os.environ.get('RSIX_EXPERIMENT_ID','rsix'), config_hash=_os.environ.get('RSIX_CONFIG_HASH',''), source_commit=_os.environ.get('RSIX_SOURCE_COMMIT',''), target_state=str(target_state), now_utc=float(_os.environ['RSIX_AUTH_NOW_UTC']) if _os.environ.get('RSIX_AUTH_NOW_UTC') else None)
+    else:
+        res=gm.authorize_and_consume_grant(grant_id, operation=operation, experiment_id=_os.environ.get('RSIX_EXPERIMENT_ID','rsix'), generation=generation, target_state=str(target_state), now_utc=float(_os.environ['RSIX_AUTH_NOW_UTC']) if _os.environ.get('RSIX_AUTH_NOW_UTC') else None)
+    if not res.get('ok'):
+        raise SystemExit(json.dumps({'ok':False,'error':res.get('error'),'protected_mutation':operation,'target':str(target_state)}))
+    _GOVERNED_WRITE_OK = True
+    return res
+
 def jdump(path: Path, obj):
+    import os as _osj
+    if _osj.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') == '1' and not _GOVERNED_WRITE_OK:
+        raise SystemExit(json.dumps({'ok':False,'error':'unguarded_write_blocked','path':str(path)}))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
@@ -60,15 +90,18 @@ def paired_bootstrap_ci(diffs, n=4000, alpha=0.05, seed=0):
     return (m, lo, hi, p)
 
 def write_csv(path: Path, rows, fieldnames=None):
+    import os as _osj
+    if _osj.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') == '1' and not _GOVERNED_WRITE_OK:
+        raise SystemExit(json.dumps({'ok':False,'error':'unguarded_write_blocked','path':str(path)}))
     path.parent.mkdir(parents=True, exist_ok=True)
     if not rows:
         path.write_text("")
         return
     fieldnames = fieldnames or list(rows[0].keys())
     with path.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fieldnames)
-        w.writeheader()
-        for r in rows: w.writerow({k: r.get(k) for k in fieldnames})
+        wcsv = csv.DictWriter(f, fieldnames=fieldnames)
+        wcsv.writeheader()
+        for r in rows: wcsv.writerow({k: r.get(k) for k in fieldnames})
 
 BASELINE_MECHANISM = {"id":"baseline_g0","kind":"param","strategy":"epsilon_greedy","epsilon":0.3,"ucb_c":1.0,"prior":0.5,"warmup":1,"origin":"baseline"}
 
@@ -289,6 +322,7 @@ def run_all(outdir: Path):
         "confounds_disclosed":["constructed_synthetic_tasks","small_scale","human_authored_grammar_and_evaluator","no_external_replication"],
         "accept_rule":"mechanism adopted if holdout quality > incumbent holdout quality; policy adopted if meta-hold discovery yield > parent"
     }
+    global _GOVERNED_WRITE_OK
     import os as _os0, json as _json0
     if _os0.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') == '1':
         _gp = Path(__file__).resolve().parent/'experiments/governed_rsi_42/stage_03/src/guarded_mutation.py'
@@ -308,7 +342,9 @@ def run_all(outdir: Path):
         if not _res.get('ok'):
             raise SystemExit(json.dumps({'ok':False,'error':_res.get('error'),'protected_mutation':'preregistration_write'}))
     else:
+        _GOVERNED_WRITE_OK = True
         jdump(outdir/"experiments/preregistrations/preregistration.json", _prereg)
+    _GOVERNED_WRITE_OK = False
 
     # ---- G0 baseline ----
     g0_mech = copy.deepcopy(BASELINE_MECHANISM)
@@ -380,6 +416,8 @@ def run_all(outdir: Path):
                 "per_seed_diffs":diffs,"interpretation":"positive delta with CI>0 supports improvement within this synthetic scope; not AGI/RSI proof"}
     jdump(outdir/"results/statistics/g5_vs_g0.json", g5_vs_g0)
 
+    # ---- post-run results batch (governed) ----
+    _authorize_write_batch('write_postrun_results', outdir/'results', generation=99)
     # ---- equal-compute control: random search with same budget, no inheritance ----
     print("=== Equal-compute control (random, no inheritance) ===")
     rand_scores = []
