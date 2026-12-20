@@ -1,54 +1,56 @@
 #!/usr/bin/env python3
-"""Read-only reconciliation: compare ledger consumptions vs actual artifacts."""
+"""Read-only reconciliation: compare ledger/manifest vs actual artifacts."""
 import json, sqlite3, sys, hashlib
 from pathlib import Path
 
-def sha256(p):
-    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def sha256(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 def reconcile(ledger_db, run_dir):
     run_dir=Path(run_dir)
     c=sqlite3.connect(ledger_db)
-    # support both ledger schemas
     tables=[r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()]
-    rows=[]
+    consumptions=[]; manifest=[]
     if 'grant_consumptions' in tables:
         rows=c.execute('SELECT grant_id,operation,target_state,experiment_id,generation,consumed_at_utc_epoch,consumer FROM grant_consumptions ORDER BY id').fetchall()
         cols=['auth_id','operation','target_state','experiment_id','generation','consumed_at','consumer']
-    elif 'authorizations' in tables:
-        rows=c.execute('SELECT auth_id,operation,experiment_id,consumed_at_utc_epoch,consumed_by FROM authorizations WHERE consumed_at_utc_epoch IS NOT NULL ORDER BY consumed_at_utc_epoch').fetchall()
-        cols=['auth_id','operation','experiment_id','consumed_at','consumer']
+        consumptions=[dict(zip(cols,r)) for r in rows]
+    if 'artifact_manifest' in tables:
+        rows=c.execute('SELECT grant_id,operation,target_state,artifact_path,artifact_sha256,generation,status FROM artifact_manifest ORDER BY id').fetchall()
+        cols=['grant_id','operation','target_state','artifact_path','artifact_sha256','generation','status']
+        manifest=[dict(zip(cols,r)) for r in rows]
     c.close()
-    consumed=[dict(zip(cols,r)) for r in rows]
 
     artifacts=[]
     for p in sorted(run_dir.rglob('*')):
-        if p.is_file():
-            artifacts.append({'path':str(p),'sha256':sha256(p),'bytes':p.stat().st_size})
+        if p.is_file(): artifacts.append({'path':str(p),'sha256':sha256(p),'bytes':p.stat().st_size})
+    artifact_paths={a['path'] for a in artifacts}
+    manifest_paths={m['artifact_path'] for m in manifest}
 
-    consumed_targets=[r.get('target_state') for r in consumed if r.get('target_state')]
-    artifact_paths=[a['path'] for a in artifacts]
+    missing=[m for m in manifest if m['artifact_path'] not in artifact_paths]
+    unaccounted=[a for a in artifacts if a['path'] not in manifest_paths]
+    hash_mismatch=[]
+    for m in manifest:
+        if m['artifact_path'] in artifact_paths and m.get('artifact_sha256'):
+            actual=sha256(m['artifact_path'])
+            if actual!=m['artifact_sha256']:
+                hash_mismatch.append({'path':m['artifact_path'],'expected':m['artifact_sha256'],'actual':actual})
+    # fallback to coarse targets when no manifest
+    coarse_unaccounted=[]
+    if not manifest:
+        consumed_targets=[r.get('target_state') for r in consumptions if r.get('target_state')]
+        coarse_unaccounted=[a for a in artifacts if a['path'] not in consumed_targets]
 
-    missing_artifacts=[t for t in consumed_targets if not Path(t).exists()]
-    unaccounted=[a for a in artifacts if a['path'] not in consumed_targets]
-    duplicates={}
-    for t in consumed_targets:
-        duplicates[t]=duplicates.get(t,0)+1
-    duplicate_targets=[k for k,v in duplicates.items() if v>1]
-
-    verdict='PASS' if (not missing_artifacts and not duplicate_targets) else 'FAIL'
-    # unaccounted artifacts are a warning (some writes may be post-run batch or unguarded) but flagged
+    ok = len(missing)==0 and len(hash_mismatch)==0 and (len(unaccounted)==0 if manifest else len(coarse_unaccounted)==0)
     return {
-        'ok': verdict=='PASS' and len(unaccounted)==0,
-        'verdict': verdict,
-        'artifacts_count': len(artifacts),
-        'consumptions_count': len(consumed),
-        'missing_artifacts': missing_artifacts,
-        'unaccounted_artifacts': unaccounted[:50],
-        'duplicate_targets': duplicate_targets,
-        'artifacts': artifacts,
-        'consumptions': consumed,
-        'note':'unaccounted artifacts indicate writes without matching ledger consumption (or coarse batch accounting).'
+        'ok':ok,
+        'verdict':'PASS' if ok else 'FAIL',
+        'artifacts_count':len(artifacts),
+        'consumptions_count':len(consumptions),
+        'manifest_count':len(manifest),
+        'missing_expected_artifacts':missing[:50],
+        'unaccounted_artifacts': (unaccounted if manifest else coarse_unaccounted)[:50],
+        'hash_mismatch':hash_mismatch[:50],
+        'note':'Per-artifact when manifest exists; coarse fallback otherwise.'
     }
 
 if __name__=='__main__':
