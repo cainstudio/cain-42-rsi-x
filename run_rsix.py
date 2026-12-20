@@ -212,6 +212,18 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
             "history": history, "invented": invented, "policy_search": policy_search_meta}
 
 def run_all(outdir: Path):
+    # CAIN-42 fail-closed execution boundary (Campaign 4F.9 operation-level)
+    import importlib.util as _iu, sys as _sys
+    from pathlib import Path as _P
+    _found=False
+    for _up in [_P(__file__).resolve().parent, *_P(__file__).resolve().parents]:
+        _cand=_up/'experiments/campaign4f6/fail_closed_guard.py'
+        if _cand.exists():
+            _s=_iu.spec_from_file_location('_cain_fc_guard',str(_cand)); _m=_iu.module_from_spec(_s); _s.loader.exec_module(_m)
+            _m.guard_cli_runner(runner_id=str(_P(__file__).name), experiment_id_default=_P(__file__).name)
+            _found=True; break
+    if not _found:
+        print('{"ok":false,"error":"fail_closed_guard_not_found"}', file=_sys.stderr); _sys.exit(2)
     salt = "RSIX-2026-12-18"
     seeds = [11, 22, 33, 44, 55]
     discovery_seeds = [7, 8]
@@ -613,18 +625,6 @@ Evaluates final inherited mechanism on unseen transfer split (different budget) 
 
 if __name__ == "__main__":
 
-    # CAIN-42 fail-closed execution boundary (Campaign 4F.6)
-    import importlib.util as _iu, sys as _sys
-    from pathlib import Path as _P
-    _found=False
-    for _up in [_P(__file__).resolve().parent, *_P(__file__).resolve().parents]:
-        _cand=_up/'experiments/campaign4f6/fail_closed_guard.py'
-        if _cand.exists():
-            _s=_iu.spec_from_file_location('_cain_fc_guard',str(_cand)); _m=_iu.module_from_spec(_s); _s.loader.exec_module(_m)
-            _m.guard_cli_runner(runner_id=str(_P(__file__).name), experiment_id_default=_P(__file__).name)
-            _found=True; break
-    if not _found:
-        print('{"ok":false,"error":"fail_closed_guard_not_found"}', file=_sys.stderr); _sys.exit(2)
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["run"])
     ap.add_argument("--out", default=".")

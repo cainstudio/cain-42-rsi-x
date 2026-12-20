@@ -5,18 +5,6 @@ This validates gate behavior on synthetic cases, NOT real-world false-promotion 
 """
 import json, random, math, statistics
 from pathlib import Path
-# CAIN-42 fail-closed execution boundary (Campaign 4F.6)
-import importlib.util as _iu, sys as _sys
-from pathlib import Path as _P
-_found=False
-for _up in [_P(__file__).resolve().parent, *_P(__file__).resolve().parents]:
-    _cand=_up/'experiments/campaign4f6/fail_closed_guard.py'
-    if _cand.exists():
-        _s=_iu.spec_from_file_location('_cain_fc_guard',str(_cand)); _m=_iu.module_from_spec(_s); _s.loader.exec_module(_m)
-        _m.guard_cli_runner(runner_id=str(_P(__file__).name), experiment_id_default=_P(__file__).name)
-        _found=True; break
-if not _found:
-    print('{"ok":false,"error":"fail_closed_guard_not_found"}', file=_sys.stderr); _sys.exit(2)
 
 
 def mean(xs): return sum(xs)/len(xs) if xs else 0.0
@@ -75,6 +63,18 @@ for label,screen,confirm in cases:
 
 # summarize
 from collections import defaultdict, Counter
+    # CAIN-42 fail-closed execution boundary (Campaign 4F.9 operation-level)
+    import importlib.util as _iu, sys as _sys
+    from pathlib import Path as _P
+    _found=False
+    for _up in [_P(__file__).resolve().parent, *_P(__file__).resolve().parents]:
+        _cand=_up/'experiments/campaign4f6/fail_closed_guard.py'
+        if _cand.exists():
+            _s=_iu.spec_from_file_location('_cain_fc_guard',str(_cand)); _m=_iu.module_from_spec(_s); _s.loader.exec_module(_m)
+            _m.guard_cli_runner(runner_id=str(_P(__file__).name), experiment_id_default=_P(__file__).name)
+            _found=True; break
+    if not _found:
+        print('{"ok":false,"error":"fail_closed_guard_not_found"}', file=_sys.stderr); _sys.exit(2)
 by=defaultdict(list)
 for r in results: by[r['label']].append(r)
 summary={}

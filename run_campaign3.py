@@ -13,7 +13,7 @@ AGI: NOT ESTABLISHED. FULL RSI: NOT ESTABLISHED.
 """
 from __future__ import annotations
 
-# CAIN-42 fail-closed execution boundary (Campaign 4F.6)
+# CAIN-42 fail-closed execution boundary (Campaign 4F.9 operation-level)
 import importlib.util as _iu, sys as _sys
 from pathlib import Path as _P
 _found=False
@@ -25,6 +25,7 @@ for _up in [_P(__file__).resolve().parent, *_P(__file__).resolve().parents]:
         _found=True; break
 if not _found:
     print('{"ok":false,"error":"fail_closed_guard_not_found"}', file=_sys.stderr); _sys.exit(2)
+
 import copy, csv, hashlib, json, math, random, statistics, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent

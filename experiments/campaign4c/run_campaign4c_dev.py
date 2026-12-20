@@ -115,6 +115,18 @@ def eval_fresh(policy,salt,n_episodes):
     return [eval_policy_on_episode(policy,salt,k) for k in range(n_episodes)]
 
 def main():
+    # CAIN-42 fail-closed execution boundary (Campaign 4F.9 operation-level)
+    import importlib.util as _iu, sys as _sys
+    from pathlib import Path as _P
+    _found=False
+    for _up in [_P(__file__).resolve().parent, *_P(__file__).resolve().parents]:
+        _cand=_up/'experiments/campaign4f6/fail_closed_guard.py'
+        if _cand.exists():
+            _s=_iu.spec_from_file_location('_cain_fc_guard',str(_cand)); _m=_iu.module_from_spec(_s); _s.loader.exec_module(_m)
+            _m.guard_cli_runner(runner_id=str(_P(__file__).name), experiment_id_default=_P(__file__).name)
+            _found=True; break
+    if not _found:
+        print('{"ok":false,"error":"fail_closed_guard_not_found"}', file=_sys.stderr); _sys.exit(2)
     out=ROOT/'experiments'/'campaign4c'/'dev_results.json'
     rng=random.Random(hashlib.sha256(SALT.encode()).hexdigest())
     parent=baseline_policy()
@@ -202,17 +214,5 @@ DEV ONLY. Not confirmatory. Small n (underpowered for MDE=0.02). No promotion.
 """)
     print(json.dumps({k:v for k,v in summary.items() if k not in ('trials','candidate_lifecycles')}, indent=2))
 if __name__=='__main__':
-    # CAIN-42 fail-closed execution boundary (Campaign 4F.6)
-    import importlib.util as _iu, sys as _sys
-    from pathlib import Path as _P
-    _found=False
-    for _up in [_P(__file__).resolve().parent, *_P(__file__).resolve().parents]:
-        _cand=_up/'experiments/campaign4f6/fail_closed_guard.py'
-        if _cand.exists():
-            _s=_iu.spec_from_file_location('_cain_fc_guard',str(_cand)); _m=_iu.module_from_spec(_s); _s.loader.exec_module(_m)
-            _m.guard_cli_runner(runner_id=str(_P(__file__).name), experiment_id_default=_P(__file__).name)
-            _found=True; break
-    if not _found:
-        print('{"ok":false,"error":"fail_closed_guard_not_found"}', file=_sys.stderr); _sys.exit(2)
 
     main()

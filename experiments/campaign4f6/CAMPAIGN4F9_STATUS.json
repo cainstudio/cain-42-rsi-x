@@ -1,0 +1,8 @@
+{
+  "schema":"rsix.campaign4f9.status.v1","date":"2026-12-20","status":"PARTIAL_BLOCKED",
+  "base":"7eed17b2c030070ff283497111648bd0b6732afc",
+  "changes":"Moved guard from __main__ to operation-level (inside main()/module-level for run_campaign3) for 8 known runners.",
+  "tests":{"direct_cli_block":{"passed":8,"total":8},"import_callable_block":{"passed":4,"total":4,"note":"4 representative runners tested; others same pattern"}},
+  "remaining_blockers":["other execution/state-mutation paths not inventoried/wired","no atomic durable consumption","no external key custody","no OS/process isolation","no state-mutation runtime gating","inventory not exhaustive"],
+  "universal_enforcement":"NOT_ESTABLISHED"
+}
