@@ -1,0 +1,116 @@
+{
+  "schema": "rsix.campaign4f4.execution_path_inventory.v1",
+  "date": "2026-12-20",
+  "search_method": "rglob *.py filtered by __main__/run_/runner/gate name; not exhaustive for shell/CI/agent tools",
+  "count": 18,
+  "paths": [
+    {
+      "path": "experiments/baseline_snapshot/code/run_rsix.py",
+      "has_main": true,
+      "has_subprocess": false,
+      "name": "run_rsix.py"
+    },
+    {
+      "path": "experiments/campaign4b/run_campaign4b_dev.py",
+      "has_main": true,
+      "has_subprocess": false,
+      "name": "run_campaign4b_dev.py"
+    },
+    {
+      "path": "experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py",
+      "has_main": true,
+      "has_subprocess": false,
+      "name": "run_campaign4b_dev_pilot_instrumented.py"
+    },
+    {
+      "path": "experiments/campaign4b_confirmatory/run_promotion_gate_validation.py",
+      "has_main": false,
+      "has_subprocess": false,
+      "name": "run_promotion_gate_validation.py"
+    },
+    {
+      "path": "experiments/campaign4c/run_campaign4c_dev.py",
+      "has_main": true,
+      "has_subprocess": false,
+      "name": "run_campaign4c_dev.py"
+    },
+    {
+      "path": "experiments/campaign4d/RESEARCH_CONTROLLER.py",
+      "has_main": true,
+      "has_subprocess": false,
+      "name": "RESEARCH_CONTROLLER.py"
+    },
+    {
+      "path": "experiments/campaign4f/execution_gate/runner_gate.py",
+      "has_main": true,
+      "has_subprocess": true,
+      "name": "runner_gate.py"
+    },
+    {
+      "path": "experiments/campaign4f/tests/test_execution_gate.py",
+      "has_main": false,
+      "has_subprocess": true,
+      "name": "test_execution_gate.py"
+    },
+    {
+      "path": "experiments/campaign4f2/canonical_gate/authorization_gate.py",
+      "has_main": false,
+      "has_subprocess": false,
+      "name": "authorization_gate.py"
+    },
+    {
+      "path": "experiments/campaign4f2/canonical_gate/run_experiment_gate.py",
+      "has_main": true,
+      "has_subprocess": false,
+      "name": "run_experiment_gate.py"
+    },
+    {
+      "path": "experiments/campaign4f3/execution_boundary.py",
+      "has_main": true,
+      "has_subprocess": true,
+      "name": "execution_boundary.py"
+    },
+    {
+      "path": "run_campaign2.py",
+      "has_main": true,
+      "has_subprocess": false,
+      "name": "run_campaign2.py"
+    },
+    {
+      "path": "run_campaign3.py",
+      "has_main": true,
+      "has_subprocess": false,
+      "name": "run_campaign3.py"
+    },
+    {
+      "path": "run_campaign4_dev_pilot.py",
+      "has_main": true,
+      "has_subprocess": false,
+      "name": "run_campaign4_dev_pilot.py"
+    },
+    {
+      "path": "run_rsix.py",
+      "has_main": true,
+      "has_subprocess": false,
+      "name": "run_rsix.py"
+    },
+    {
+      "path": "scripts/generate_status.py",
+      "has_main": true,
+      "has_subprocess": false,
+      "name": "generate_status.py"
+    },
+    {
+      "path": "verification/offline_verifier.py",
+      "has_main": true,
+      "has_subprocess": false,
+      "name": "offline_verifier.py"
+    },
+    {
+      "path": "verification/tamper_tests/tamper_test.py",
+      "has_main": true,
+      "has_subprocess": true,
+      "name": "tamper_test.py"
+    }
+  ]
+}

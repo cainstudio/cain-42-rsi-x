@@ -1,0 +1,16 @@
+{
+  "schema":"rsix.campaign4f4.status.v1","date":"2026-12-20","status":"PARTIAL_BLOCKED_NO_UNIVERSAL_ENFORCEMENT",
+  "summary":{
+    "execution_paths_discovered_python_entrypoints":18,
+    "protected_and_adversarially_tested_real_runners":0,
+    "protected_gate_level_only":2,
+    "disabled_fail_closed":0,
+    "unprotected_known_compute_runners":8,
+    "unknown_paths":"possible shell/CI/agent/import paths not fully inventoried",
+    "scientific_compute_launched":false,
+    "historical_scientific_artifacts_modified":false
+  },
+  "gates":{"A_inventory":"PARTIAL","B_canonical_authorization":"PARTIAL","C_execution_coverage":"FAIL","D_bypass_resistance":"FAIL (direct runner bypass remains)","E_state_integrity":"PARTIAL","F_trusted_authority":"BLOCKED","G_historical_evidence_preservation":"PASS","H_reproducibility":"PARTIAL"},
+  "single_most_important_blocker":"No universal enforcement: real compute runners are not wired to canonical HMAC gate; no OS-level isolation; no operational external key custody/revocation service.",
+  "scientific_status":{"AGI":"NOT ESTABLISHED","RSI":"EXPERIMENTAL","BOUNDED_RSI":"NOT ESTABLISHED","FULL_RSI":"NOT ESTABLISHED","SECOND_ORDER_RSI":"NOT ESTABLISHED","RECURSIVE_RSI":"NOT ESTABLISHED","INDEPENDENT_EXTERNAL_REPLICATION":0}
+}
