@@ -317,14 +317,18 @@ def run_all(outdir: Path):
     g0_dir.mkdir(parents=True, exist_ok=True)
     sealed0 = make_task_suite(f"{salt}_sealed","sealed",5,16)
     g0_eval = evaluate_mechanism(g0_mech, sealed0, seeds)
-    jdump(g0_dir/"config.json", {"generation":0,"policy":g0_policy,"mechanism":g0_mech,"note":"frozen baseline"})
-    jdump(g0_dir/"policy_before.json", g0_policy)
-    jdump(g0_dir/"policy_after.json", g0_policy)
-    jdump(g0_dir/"mechanism.json", g0_mech)
-    jdump(g0_dir/"evaluation.json", {"sealed": g0_eval})
-    jdump(g0_dir/"lineage.json", {"generation":0,"parent_generation":None,"inherited_mechanism":None,"inherited_policy":None,
+    g0_files = {
+        "config.json": json.dumps({"generation":0,"policy":g0_policy,"mechanism":g0_mech,"note":"frozen baseline"}, indent=2, ensure_ascii=False) + "\n",
+        "policy_before.json": json.dumps(g0_policy, indent=2, ensure_ascii=False) + "\n",
+        "policy_after.json": json.dumps(g0_policy, indent=2, ensure_ascii=False) + "\n",
+        "mechanism.json": json.dumps(g0_mech, indent=2, ensure_ascii=False) + "\n",
+        "evaluation.json": json.dumps({"sealed": g0_eval}, indent=2, ensure_ascii=False) + "\n",
+        "lineage.json": json.dumps({"generation":0,"parent_generation":None,"inherited_mechanism":None,"inherited_policy":None,
                                   "adopted_mechanism":g0_mech["id"],"adopted_policy":g0_policy["id"],
-                                  "mechanism_changed":False,"policy_changed":False})
+                                  "mechanism_changed":False,"policy_changed":False}, indent=2, ensure_ascii=False) + "\n",
+    }
+    import os as _osg0
+    _guarded_commit_generation(g0_dir, g0_files, experiment_id=_osg0.environ.get('RSIX_EXPERIMENT_ID','rsix'), source_commit=_osg0.environ.get('RSIX_SOURCE_COMMIT',''), config_hash=_osg0.environ.get('RSIX_CONFIG_HASH',''), generation=0)
 
     # ---- G1-G5 ----
     results = []
