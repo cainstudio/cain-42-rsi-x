@@ -1,0 +1,88 @@
+{
+  "schema": "c4f7b.import_bypass.v1",
+  "date": "2026-12-20",
+  "base_commit": "c1ee713d5c2778528f9502f102f900d4e193ba6a",
+  "note": "No compute executed; static inspection only. On this base branch no fail-closed guard is present.",
+  "rows": [
+    {
+      "runner": "run_rsix.py",
+      "exists": true,
+      "has_auth_guard": false,
+      "has_callable_main": false,
+      "cli_guarded": false,
+      "import_callable_bypass": "MODULE_LEVEL_CODE_UNGUARDED",
+      "direct_cli_unguarded": true,
+      "runtime_test": "static_inspection_only_no_compute"
+    },
+    {
+      "runner": "run_campaign2.py",
+      "exists": true,
+      "has_auth_guard": false,
+      "has_callable_main": true,
+      "cli_guarded": false,
+      "import_callable_bypass": "YES_CALLABLE_MAIN_UNGUARDED",
+      "direct_cli_unguarded": true,
+      "runtime_test": "static_inspection_only_no_compute"
+    },
+    {
+      "runner": "run_campaign3.py",
+      "exists": true,
+      "has_auth_guard": false,
+      "has_callable_main": true,
+      "cli_guarded": false,
+      "import_callable_bypass": "YES_CALLABLE_MAIN_UNGUARDED",
+      "direct_cli_unguarded": true,
+      "runtime_test": "static_inspection_only_no_compute"
+    },
+    {
+      "runner": "run_campaign4_dev_pilot.py",
+      "exists": true,
+      "has_auth_guard": false,
+      "has_callable_main": true,
+      "cli_guarded": false,
+      "import_callable_bypass": "YES_CALLABLE_MAIN_UNGUARDED",
+      "direct_cli_unguarded": true,
+      "runtime_test": "static_inspection_only_no_compute"
+    },
+    {
+      "runner": "experiments/campaign4b/run_campaign4b_dev.py",
+      "exists": true,
+      "has_auth_guard": false,
+      "has_callable_main": true,
+      "cli_guarded": false,
+      "import_callable_bypass": "YES_CALLABLE_MAIN_UNGUARDED",
+      "direct_cli_unguarded": true,
+      "runtime_test": "static_inspection_only_no_compute"
+    },
+    {
+      "runner": "experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py",
+      "exists": true,
+      "has_auth_guard": false,
+      "has_callable_main": true,
+      "cli_guarded": false,
+      "import_callable_bypass": "YES_CALLABLE_MAIN_UNGUARDED",
+      "direct_cli_unguarded": true,
+      "runtime_test": "static_inspection_only_no_compute"
+    },
+    {
+      "runner": "experiments/campaign4c/run_campaign4c_dev.py",
+      "exists": true,
+      "has_auth_guard": false,
+      "has_callable_main": true,
+      "cli_guarded": false,
+      "import_callable_bypass": "YES_CALLABLE_MAIN_UNGUARDED",
+      "direct_cli_unguarded": true,
+      "runtime_test": "static_inspection_only_no_compute"
+    },
+    {
+      "runner": "experiments/campaign4b_confirmatory/run_promotion_gate_validation.py",
+      "exists": true,
+      "has_auth_guard": false,
+      "has_callable_main": false,
+      "cli_guarded": false,
+      "import_callable_bypass": "MODULE_LEVEL_CODE_UNGUARDED",
+      "direct_cli_unguarded": true,
+      "runtime_test": "static_inspection_only_no_compute"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "c4f7b.state_mutation.v1",
+  "date": "2026-12-20",
+  "note": "Static inspection only. No runtime mutation tests executed.",
+  "rows": [
+    {
+      "path": "runner scripts",
+      "mutation": "write results/jsonl/summary files",
+      "guarded": false,
+      "risk": "HIGH"
+    },
+    {
+      "path": "git operations (manual/CI)",
+      "mutation": "publish evidence",
+      "guarded": false,
+      "risk": "MEDIUM"
+    }
+  ]
+}

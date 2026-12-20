@@ -1,0 +1,13 @@
+{
+  "schema": "c4f7b.runtime_tests.v1",
+  "date": "2026-12-20",
+  "tests": [
+    {
+      "id": "static-import-surface",
+      "method": "static inspection (no import execution of main, no compute)",
+      "result": "NO_BYPASS_FOUND_WITHIN_TESTED_SCOPE for guard-bypass because no guards exist on this base; direct and import-callable execution both UNGUARDED",
+      "verdict": "BYPASS_DEMONSTRATED"
+    }
+  ],
+  "note": "No scientific compute launched. No main() called."
+}

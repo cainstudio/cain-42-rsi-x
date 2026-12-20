@@ -1,0 +1,12 @@
+{
+  "schema": "c4f7b.unresolved.v1",
+  "date": "2026-12-20",
+  "unresolved": [
+    "Dynamic dispatch in invention_engine/evaluator uses exec/import patterns for candidate evaluation (internal, not CLI entrypoint)",
+    "Full call graph not exhaustively resolved",
+    "No guard on this base branch for any runner",
+    "State-mutation functions not fully enumerated",
+    "Plugin/entrypoint discovery not present but not proven absent in all deps"
+  ],
+  "inventory_completeness": "PARTIAL"
+}
