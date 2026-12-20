@@ -1,0 +1,18 @@
+{
+  "schema":"rsix.campaign4f7c.lineage.v1",
+  "commits":{
+    "a1d50bd":{"sha":"a1d50bd0dd025f971cf551d1fcdd3b6c9d86100a","branch":"campaign4f3-universal-execution-boundary-2026-12-20","note":"4F.6 increment; base differs so runner paths may not exist at this ref"},
+    "7eed17b":{"sha":"7eed17b2c030070ff283497111648bd0b6732afc","branch":"campaign4f6-fail-closed-runner-enforcement-audit-2026-12-20","note":"audit line; runners present but no 4F.3 guard marker"},
+    "c1ee713":{"sha":"c1ee713d5c2778528f9502f102f900d4e193ba6a","branch":"campaign4f7a-complete-execution-inventory-2026-12-20","note":"inventory line; guard markers present in 8 runners"},
+    "08b0659":{"sha":"08b0659bd3dfff71f1de24c961919b8ebc665164","branch":"campaign4f7b-dynamic-execution-bypass-audit-2026-12-20","note":"7B static audit; guard markers present"},
+    "b8e9569":{"sha":"b8e95698f9209222372c3a25e08564aa9a48f9ce","branch":"campaign4f7b-dynamic-execution-bypass-audit-a1-2026-12-20","note":"parallel 7B line; guard markers present"}
+  },
+  "guard_presence_8_runners":{
+    "a1d50bd":{"run_rsix.py":"MISSING","run_campaign2.py":"MISSING","run_campaign3.py":"MISSING","run_campaign4_dev_pilot.py":"MISSING","experiments/campaign4b/run_campaign4b_dev.py":"MISSING","experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py":"MISSING","experiments/campaign4c/run_campaign4c_dev.py":"MISSING","experiments/campaign4f1/run_experiment_gate.py":"MISSING"},
+    "7eed17b":{"run_rsix.py":"NO_GUARD","run_campaign2.py":"NO_GUARD","run_campaign3.py":"NO_GUARD","run_campaign4_dev_pilot.py":"NO_GUARD","experiments/campaign4b/run_campaign4b_dev.py":"NO_GUARD","experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py":"NO_GUARD","experiments/campaign4c/run_campaign4c_dev.py":"NO_GUARD","experiments/campaign4f1/run_experiment_gate.py":"MISSING"},
+    "c1ee713":{"run_rsix.py":"GUARD","run_campaign2.py":"GUARD","run_campaign3.py":"GUARD","run_campaign4_dev_pilot.py":"GUARD","experiments/campaign4b/run_campaign4b_dev.py":"GUARD","experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py":"GUARD","experiments/campaign4c/run_campaign4c_dev.py":"GUARD","experiments/campaign4f1/run_experiment_gate.py":"GUARD"},
+    "08b0659":{"run_rsix.py":"GUARD","run_campaign2.py":"GUARD","run_campaign3.py":"GUARD","run_campaign4_dev_pilot.py":"GUARD","experiments/campaign4b/run_campaign4b_dev.py":"GUARD","experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py":"GUARD","experiments/campaign4c/run_campaign4c_dev.py":"GUARD","experiments/campaign4f1/run_experiment_gate.py":"GUARD"},
+    "b8e9569":{"run_rsix.py":"GUARD","run_campaign2.py":"GUARD","run_campaign3.py":"GUARD","run_campaign4_dev_pilot.py":"GUARD","experiments/campaign4b/run_campaign4b_dev.py":"GUARD","experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py":"GUARD","experiments/campaign4c/run_campaign4c_dev.py":"GUARD","experiments/campaign4f1/run_experiment_gate.py":"GUARD"}
+  },
+  "canonical_baseline_recommendation":"c1ee713/08b0659 line has guard markers present; 7eed17b is audit line without guards; a1d50bd is different-base commit where those paths are missing. CANONICAL_BASELINE_NOT_ESTABLISHED for universal enforcement (operation-level/runtime proofs still missing)."
+}

@@ -1,0 +1,1 @@
+{"schema":"rsix.campaign4f7c.operation_authz.v1","status":"NOT_IMPLEMENTED","operations":{"experiment_execution":"ENTRYPOINT_GUARD_ONLY","generation_execution":"UNKNOWN","candidate_promotion":"UNPROTECTED","generation_inheritance":"UNPROTECTED","research_memory_mutation":"UNPROTECTED","evidence_registry_mutation":"UNPROTECTED","experiment_state_transition":"UNPROTECTED"}}
