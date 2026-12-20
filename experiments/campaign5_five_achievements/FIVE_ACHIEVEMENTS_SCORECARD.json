@@ -1,0 +1,33 @@
+{
+  "schema": "rsix.campaign5.five_achievements.v1",
+  "date": "2026-12-20",
+  "commit": "3b1aea87b651b0e075325f480bac90861b75ed0d",
+  "achievements": [
+    {
+      "id": "A1_independent_replication",
+      "status": "NOT_STARTED",
+      "note": "No unaffiliated team replication. Package/protocol to be prepared."
+    },
+    {
+      "id": "A2_fresh_task_superiority",
+      "status": "DEV_ONLY",
+      "note": "Dev signals exist but no preregistered confirmatory fresh-task superiority over matched controls with MDE met."
+    },
+    {
+      "id": "A3_second_order_improvement",
+      "status": "DEV_ONLY",
+      "note": "C3/C4 tests inconclusive; no demonstrated reliable improvement of discovery procedure on untouched tasks."
+    },
+    {
+      "id": "A4_generational_transfer",
+      "status": "NOT_STARTED",
+      "note": "No frozen multi-generation transfer study demonstrating consecutive gains on untouched tasks."
+    },
+    {
+      "id": "A5_independent_security_verification",
+      "status": "NOT_STARTED",
+      "note": "Internal gate tests exist; no unaffiliated security reviewer verification."
+    }
+  ],
+  "overall": "NO ACHIEVEMENT INDEPENDENTLY VERIFIED"
+}

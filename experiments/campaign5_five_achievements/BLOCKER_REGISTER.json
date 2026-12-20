@@ -1,0 +1,42 @@
+{
+  "schema": "rsix.campaign5.blockers.v1",
+  "date": "2026-12-20",
+  "blockers": [
+    {
+      "id": "B1",
+      "blocker": "No unaffiliated external replication",
+      "impact": "A1 blocked",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "B2",
+      "blocker": "No fresh-task confirmatory superiority with MDE met",
+      "impact": "A2 blocked",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "B3",
+      "blocker": "No second-order improvement on untouched tasks",
+      "impact": "A3 blocked",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "B4",
+      "blocker": "No multi-generation transfer evidence",
+      "impact": "A4 blocked",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "B5",
+      "blocker": "Universal execution enforcement not established; no atomic consumption; no external key custody",
+      "impact": "A5 blocked",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "B6",
+      "blocker": "LSD source missing; no real 4-system runtime loop",
+      "impact": "architecture claim blocked",
+      "status": "BLOCKED"
+    }
+  ]
+}

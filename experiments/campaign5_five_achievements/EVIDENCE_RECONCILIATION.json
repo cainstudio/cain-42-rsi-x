@@ -1,0 +1,61 @@
+{
+  "schema": "rsix.campaign5.evidence_reconciliation.v1",
+  "date": "2026-12-20",
+  "branch": "campaign4f7c-operation-level-authorization-2026-12-20",
+  "commit": "3b1aea87b651b0e075325f480bac90861b75ed0d",
+  "status": "INTERNAL_RECONCILIATION_ONLY",
+  "evidence": [
+    {
+      "id": "C3",
+      "claim": "second-order improvement over G0",
+      "status_class": "DEV_ONLY",
+      "result": "INCONCLUSIVE/NOT SUPPORTED",
+      "independent_replication": false
+    },
+    {
+      "id": "C4_local",
+      "claim": "guided beats random/baseline",
+      "status_class": "DEV_ONLY",
+      "result": "NO_CREDIBLE_ADVANTAGE/REDESIGN",
+      "independent_replication": false
+    },
+    {
+      "id": "C4B_frozen",
+      "claim": "reliability-first beats baseline/random",
+      "status_class": "DEV_ONLY",
+      "result": "DEV_NOT_CONFIRMED_NO_PROMOTION (CI crosses 0)",
+      "independent_replication": false
+    },
+    {
+      "id": "C4C",
+      "claim": "failure-conditioned beats random",
+      "status_class": "DEV_ONLY",
+      "result": "INSUFFICIENT_EVIDENCE/REDESIGN",
+      "independent_replication": false
+    },
+    {
+      "id": "V2",
+      "claim": "G0->G5 solver improvement",
+      "status_class": "DEV_ONLY",
+      "result": "Supported in synthetic scope; not RSI proof",
+      "independent_replication": false
+    },
+    {
+      "id": "SEC_4F6",
+      "claim": "universal execution enforcement",
+      "status_class": "PARTIAL",
+      "result": "8 known runners block on missing auth; universal NOT ESTABLISHED",
+      "independent_replication": false
+    }
+  ],
+  "conflicts": [
+    {
+      "item": "4F.5 commits 3ee8ee2 vs d88d4acd",
+      "resolution": "different lineages; reconciled in 4F.5R"
+    },
+    {
+      "item": "C4B p=0.046 vs CI crossing zero",
+      "resolution": "one-sided p vs two-sided CI; do not claim significance"
+    }
+  ]
+}

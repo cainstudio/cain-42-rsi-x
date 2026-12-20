@@ -1,0 +1,26 @@
+{
+  "schema": "rsix.c5.fresh_task_prereg.draft.v1",
+  "status": "DRAFT_NOT_FROZEN",
+  "date": "2026-12-20",
+  "hypothesis": "CAIN-guided improvement yields higher fresh-task performance than frozen baseline and matched random search under equal compute.",
+  "design": {
+    "partitions": [
+      "dev",
+      "selection",
+      "sealed_fresh_test"
+    ],
+    "fresh_test_access": "one-time post-freeze only",
+    "seeds": "preregistered",
+    "controls": [
+      "frozen_baseline",
+      "matched_random_search",
+      "human_designed_control(optional)"
+    ]
+  },
+  "primary_endpoint": "paired delta on sealed fresh tasks vs frozen baseline",
+  "mde": 0.02,
+  "alpha": 0.05,
+  "power": 0.8,
+  "n_planning": "size from observed SD (>=73-80 paired trials reference)",
+  "execution": "NOT AUTHORIZED"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "rsix.c5.second_order_prereg.draft.v1",
+  "status": "DRAFT_NOT_FROZEN",
+  "date": "2026-12-20",
+  "hypothesis": "Modified improvement procedure produces better downstream discovered improvements than original frozen procedure under matched compute on untouched tasks.",
+  "comparisons": [
+    "original_frozen",
+    "modified",
+    "randomly_modified",
+    "compute_matched_control",
+    "ablated"
+  ],
+  "endpoints": [
+    "discovery_success_rate",
+    "quality_of_improvements",
+    "generalization",
+    "improvement_per_compute",
+    "regression_frequency"
+  ],
+  "execution": "NOT AUTHORIZED"
+}

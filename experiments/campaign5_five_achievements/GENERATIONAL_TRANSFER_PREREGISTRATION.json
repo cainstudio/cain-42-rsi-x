@@ -1,0 +1,26 @@
+{
+  "schema": "rsix.c5.generational_transfer_prereg.draft.v1",
+  "status": "DRAFT_NOT_FROZEN",
+  "date": "2026-12-20",
+  "hypothesis": "Sequential generations preserve and extend improvements on fresh tasks unavailable to prior generations without unacceptable regression.",
+  "comparisons": [
+    "sequential",
+    "frozen_original",
+    "randomly_modified",
+    "compute_matched",
+    "no_inheritance"
+  ],
+  "per_generation_record": [
+    "parent",
+    "modification",
+    "rationale",
+    "config",
+    "budget",
+    "task_ids",
+    "parent_child_results",
+    "transfer_results",
+    "regression",
+    "hashes"
+  ],
+  "execution": "NOT AUTHORIZED"
+}
