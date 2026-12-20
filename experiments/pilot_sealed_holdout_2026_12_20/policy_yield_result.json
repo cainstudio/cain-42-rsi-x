@@ -1,0 +1,216 @@
+{
+  "preregistration": {
+    "title": "Pilot: improver-policy yield comparison (G0 vs G10 policy)",
+    "date_utc": "2026-12-20",
+    "type": "second_order_style_policy_yield_pilot",
+    "primary_question": "Does G10 policy yield a better selected mechanism than G0 policy under equal candidate-search budget on fresh sealed holdout?",
+    "primary_endpoint": "selected_mechanism_holdout_mean_normalized_quality",
+    "not_a_claim_of": [
+      "higher-order RSI proof",
+      "AGI",
+      "independent external replication",
+      "sustained compounding"
+    ],
+    "policies": [
+      "generations/G0/policy_after.json",
+      "generations/G10/policy_after.json"
+    ],
+    "incumbent": "generations/G0/mechanism.json",
+    "episodes": 8,
+    "episode_seeds": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008
+    ],
+    "discovery_budget": 12,
+    "dev_suite": {
+      "salt": "pilot_policy_dev_2026_12_20",
+      "split": "dev",
+      "per_domain": 10,
+      "budget": 16
+    },
+    "holdout_suite": {
+      "salt": "pilot_policy_holdout_2026_12_20",
+      "split": "holdout_sealed",
+      "per_domain": 15,
+      "budget": 16
+    },
+    "analysis": {
+      "bootstrap_ci95": "paired over episodes, 5000 resamples, seed 999"
+    },
+    "limitations": [
+      "Small pilot (8 episodes), simplified (no invention engine/adaptive bandit state), synthetic family only.",
+      "Not proof of higher-order RSI."
+    ]
+  },
+  "environment": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "timestamp_utc": "2026-12-20T01:21:22Z"
+  },
+  "episodes": [
+    {
+      "episode_seed": 1001,
+      "g0": {
+        "selected_id": "ref_e714ba1f",
+        "selected_origin": "local_refine",
+        "selected_dev": 0.6142454901420343,
+        "selected_holdout": 0.5403248445084766,
+        "n_candidates": 13
+      },
+      "g10": {
+        "selected_id": "ref_e714ba1f",
+        "selected_origin": "local_refine",
+        "selected_dev": 0.6142454901420343,
+        "selected_holdout": 0.5403248445084766,
+        "n_candidates": 13
+      },
+      "delta_g10_minus_g0": 0.0
+    },
+    {
+      "episode_seed": 1002,
+      "g0": {
+        "selected_id": "mut_20b758be",
+        "selected_origin": "mutate_param",
+        "selected_dev": 0.5714490592962718,
+        "selected_holdout": 0.4849831332397666,
+        "n_candidates": 13
+      },
+      "g10": {
+        "selected_id": "switch_8c3a3a24",
+        "selected_origin": "strategy_switch",
+        "selected_dev": 0.5614344119103785,
+        "selected_holdout": 0.5267306209912073,
+        "n_candidates": 13
+      },
+      "delta_g10_minus_g0": 0.04174748775144066
+    },
+    {
+      "episode_seed": 1003,
+      "g0": {
+        "selected_id": "mut_6566a539",
+        "selected_origin": "mutate_param",
+        "selected_dev": 0.5538435661429648,
+        "selected_holdout": 0.5482297592926239,
+        "n_candidates": 13
+      },
+      "g10": {
+        "selected_id": "mut_6566a539",
+        "selected_origin": "mutate_param",
+        "selected_dev": 0.5538435661429648,
+        "selected_holdout": 0.5482297592926239,
+        "n_candidates": 13
+      },
+      "delta_g10_minus_g0": 0.0
+    },
+    {
+      "episode_seed": 1004,
+      "g0": {
+        "selected_id": "mut_3b9f96a9",
+        "selected_origin": "mutate_param",
+        "selected_dev": 0.5872953457773812,
+        "selected_holdout": 0.4702376017817421,
+        "n_candidates": 13
+      },
+      "g10": {
+        "selected_id": "switch_9195617d",
+        "selected_origin": "strategy_switch",
+        "selected_dev": 0.6033257176750009,
+        "selected_holdout": 0.422459622130488,
+        "n_candidates": 13
+      },
+      "delta_g10_minus_g0": -0.04777797965125413
+    },
+    {
+      "episode_seed": 1005,
+      "g0": {
+        "selected_id": "baseline_g0",
+        "selected_origin": "baseline",
+        "selected_dev": 0.5997174113461006,
+        "selected_holdout": 0.4764564150494891,
+        "n_candidates": 13
+      },
+      "g10": {
+        "selected_id": "baseline_g0",
+        "selected_origin": "baseline",
+        "selected_dev": 0.5997174113461006,
+        "selected_holdout": 0.4764564150494891,
+        "n_candidates": 13
+      },
+      "delta_g10_minus_g0": 0.0
+    },
+    {
+      "episode_seed": 1006,
+      "g0": {
+        "selected_id": "ref_0cfe88fd",
+        "selected_origin": "local_refine",
+        "selected_dev": 0.6093189854743915,
+        "selected_holdout": 0.5216162546081757,
+        "n_candidates": 13
+      },
+      "g10": {
+        "selected_id": "ref_0cfe88fd",
+        "selected_origin": "local_refine",
+        "selected_dev": 0.6093189854743915,
+        "selected_holdout": 0.5216162546081757,
+        "n_candidates": 13
+      },
+      "delta_g10_minus_g0": 0.0
+    },
+    {
+      "episode_seed": 1007,
+      "g0": {
+        "selected_id": "nov_5480fe1f",
+        "selected_origin": "novelty",
+        "selected_dev": 0.6074347647162165,
+        "selected_holdout": 0.5265883690088605,
+        "n_candidates": 13
+      },
+      "g10": {
+        "selected_id": "switch_89c792e2",
+        "selected_origin": "strategy_switch",
+        "selected_dev": 0.6296331945111259,
+        "selected_holdout": 0.49972992574845587,
+        "n_candidates": 13
+      },
+      "delta_g10_minus_g0": -0.026858443260404652
+    },
+    {
+      "episode_seed": 1008,
+      "g0": {
+        "selected_id": "switch_e2107e79",
+        "selected_origin": "strategy_switch",
+        "selected_dev": 0.6665220380098332,
+        "selected_holdout": 0.5038003443414655,
+        "n_candidates": 13
+      },
+      "g10": {
+        "selected_id": "switch_e2107e79",
+        "selected_origin": "strategy_switch",
+        "selected_dev": 0.6665220380098332,
+        "selected_holdout": 0.5038003443414655,
+        "n_candidates": 13
+      },
+      "delta_g10_minus_g0": 0.0
+    }
+  ],
+  "g0_mean_holdout": 0.509029590228825,
+  "g10_mean_holdout": 0.5049184733337977,
+  "comparison": {
+    "mean": -0.004111116895027266,
+    "ci95_lo": -0.02127404777677088,
+    "ci95_hi": 0.012298002499239666,
+    "n": 8,
+    "bootstrap_n": 5000,
+    "bootstrap_seed": 999
+  },
+  "decision": {
+    "verdict": "INCONCLUSIVE",
+    "interpretation": "Small second-order-style policy-yield pilot on synthetic family. NOT proof of higher-order RSI. NOT independent replication."
+  }
+}
