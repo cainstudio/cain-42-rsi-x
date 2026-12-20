@@ -18,6 +18,9 @@ SCHEMA = """CREATE TABLE IF NOT EXISTS grants (
 CREATE TABLE IF NOT EXISTS grant_consumptions (
  id INTEGER PRIMARY KEY AUTOINCREMENT, grant_id TEXT, operation TEXT, target_state TEXT, experiment_id TEXT,
  generation INTEGER, consumed_at_utc_epoch REAL, consumer TEXT, UNIQUE(grant_id, operation, target_state, generation)
+);
+CREATE TABLE IF NOT EXISTS artifact_manifest (
+ id INTEGER PRIMARY KEY AUTOINCREMENT, grant_id TEXT, operation TEXT, target_state TEXT, artifact_path TEXT, artifact_sha256 TEXT, generation INTEGER, status TEXT, UNIQUE(grant_id, operation, artifact_path, generation)
 );"""
 
 class GrantLedger:
@@ -27,6 +30,41 @@ class GrantLedger:
     def _conn(self):
         c=sqlite3.connect(self.path, timeout=10, isolation_level=None)
         c.execute('PRAGMA journal_mode=WAL'); c.execute('PRAGMA synchronous=FULL'); return c
+
+    def register_manifest(self, grant_id, *, operation, target_state, generation, artifacts):
+        """artifacts: list of {path, sha256}"""
+        c=self._conn()
+        try:
+            c.execute('BEGIN IMMEDIATE')
+            for a in artifacts:
+                c.execute('INSERT OR REPLACE INTO artifact_manifest(grant_id,operation,target_state,artifact_path,artifact_sha256,generation,status) VALUES(?,?,?,?,?,?,?)',
+                          (grant_id,operation,target_state,a['path'],a.get('sha256'),int(generation),'EXPECTED'))
+            c.execute('COMMIT')
+        except Exception:
+            c.execute('ROLLBACK'); raise
+        finally: c.close()
+
+    def mark_artifact_committed(self, grant_id, *, operation, artifact_path, generation, sha256):
+        c=self._conn()
+        try:
+            c.execute('BEGIN IMMEDIATE')
+            c.execute('UPDATE artifact_manifest SET status=?, artifact_sha256=? WHERE grant_id=? AND operation=? AND artifact_path=? AND generation=?',
+                      ('COMMITTED', sha256, grant_id, operation, artifact_path, int(generation)))
+            c.execute('COMMIT')
+        except Exception:
+            c.execute('ROLLBACK'); raise
+        finally: c.close()
+
+    def list_manifest(self, grant_id=None):
+        c=self._conn()
+        if grant_id:
+            rows=c.execute('SELECT grant_id,operation,target_state,artifact_path,artifact_sha256,generation,status FROM artifact_manifest WHERE grant_id=? ORDER BY id',(grant_id,)).fetchall()
+        else:
+            rows=c.execute('SELECT grant_id,operation,target_state,artifact_path,artifact_sha256,generation,status FROM artifact_manifest ORDER BY id').fetchall()
+        c.close()
+        cols=['grant_id','operation','target_state','artifact_path','artifact_sha256','generation','status']
+        return [dict(zip(cols,r)) for r in rows]
+
     def register_grant(self, grant):
         c=self._conn()
         try:

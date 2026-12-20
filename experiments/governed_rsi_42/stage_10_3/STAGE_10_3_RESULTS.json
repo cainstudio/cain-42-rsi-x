@@ -1,0 +1,9 @@
+{
+  "schema":"cain42.stage10_3.results.v1","date":"2026-12-20","baseline":"d68ecbd3f734a6804f143838de5eb703e5e95bb5",
+  "fresh_governed_run":{"grant_max_operations":4,"max_generations":5,"prereg_written":true,"gens_committed":["G0","G1","G2"],"blocked_at":"G3 operation_budget_exhausted"},
+  "ledger_consumptions":[["write_preregistration",-1],["commit_generation",0],["commit_generation",1],["commit_generation",2]],
+  "artifact_manifest":[{"generation":0,"status":"COMMITTED","count":6},{"generation":1,"status":"COMMITTED","count":13},{"generation":2,"status":"COMMITTED","count":13}],
+  "accounting":"per-artifact manifest recorded and marked COMMITTED for G0-G2; no G3 entries",
+  "limitations":["post-run batch writes still coarse","4F.14 unresolved","no restart/concurrency suite","no self-expansion suite"],
+  "verdict":"PARTIAL"
+}

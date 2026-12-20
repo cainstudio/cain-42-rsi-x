@@ -133,10 +133,36 @@ def _guarded_commit_generation(gdir: Path, files: dict, *, experiment_id: str, s
         res=gm.authorize_and_consume_grant(grant_id, operation='commit_generation', experiment_id=experiment_id, generation=generation, target_state=str(gdir), now_utc=float(_os.environ['RSIX_AUTH_NOW_UTC']) if _os.environ.get('RSIX_AUTH_NOW_UTC') else None)
     if not res.get('ok'):
         raise SystemExit(json.dumps({'ok':False,'error':res.get('error'),'protected_mutation':'commit_generation','target':str(gdir)}))
-    # write only after successful consume
+    # register manifest then write
+    _grant_id = _os.environ.get('RSIX_GRANT_ID')
+    if _grant_id:
+        import hashlib as _hl
+        _arts=[]
+        for rel, content in files.items():
+            ap=str((gdir/rel))
+            b=content.encode() if isinstance(content,str) else content
+            _arts.append({'path':ap,'sha256':_hl.sha256(b).hexdigest()})
+        try:
+            _gl=_load_grant_ledger() if False else None
+        except Exception:
+            _gl=None
+        # reuse ledger loader
+        try:
+            from pathlib import Path as _P2
+            _gp2=_P2(__file__).resolve().parent/'experiments/governed_rsi_42/stage_06/src/grant_ledger.py'
+            _sp2=_iu.spec_from_file_location('_gl2',str(_gp2)); _glmod=_iu.module_from_spec(_sp2); _sp2.loader.exec_module(_glmod)
+            _gl=_glmod.GrantLedger(_os.environ.get('CAIN42_TRUSTED_LEDGER_PATH','/var/lib/cain42/auth_ledger.db'))
+            _gl.register_manifest(_grant_id, operation='commit_generation', target_state=str(gdir), generation=generation, artifacts=_arts)
+        except Exception as _e:
+            raise SystemExit(json.dumps({'ok':False,'error':f'manifest_registration_failed:{_e}','protected_mutation':'commit_generation'}))
+    # write only after successful consume (+ manifest registration in grant mode)
     for rel, content in files.items():
         p=gdir/rel; p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(content) if isinstance(content,str) else p.write_bytes(content)
+        b=content.encode() if isinstance(content,str) else content
+        p.write_bytes(b) if isinstance(content,(bytes,bytearray)) else p.write_text(content)
+        if _grant_id:
+            import hashlib as _hl2
+            _gl.mark_artifact_committed(_grant_id, operation='commit_generation', artifact_path=str(p), generation=generation, sha256=_hl2.sha256(b).hexdigest())
     return {'ok':True,'mutated':True,'mode':'guarded','auth_id':res.get('auth_id') or res.get('grant_id')}
 
 def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path, seeds, discovery_seeds):
