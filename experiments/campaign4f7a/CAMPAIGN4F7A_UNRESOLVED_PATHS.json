@@ -1,0 +1,20 @@
+{
+  "schema": "rsix.campaign4f7a.inventory.v1",
+  "unresolved": [
+    {
+      "id": "U001",
+      "issue": "dynamic imports/call graphs not fully enumerated",
+      "risk": "unknown execution path"
+    },
+    {
+      "id": "U002",
+      "issue": "CI/workflows not exhaustively audited for execution triggers",
+      "risk": "external automation path"
+    },
+    {
+      "id": "U003",
+      "issue": "functions callable via import without __main__ guard",
+      "risk": "indirect invocation bypass"
+    }
+  ]
+}

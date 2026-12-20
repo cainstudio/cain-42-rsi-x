@@ -1,0 +1,273 @@
+{
+  "schema": "rsix.campaign4f7a.inventory.v1",
+  "paths": [
+    {
+      "id": "P001",
+      "path": "run_rsix.py",
+      "signals": [
+        "argparse",
+        "main_entry",
+        "run_like_def",
+        "state_transition_keyword",
+        "writes_state"
+      ],
+      "guard_marker_present": true,
+      "runtime_test_evidence": "confirmatory_block_probe",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P003",
+      "path": "run_campaign4_dev_pilot.py",
+      "signals": [
+        "argparse",
+        "main_entry",
+        "run_like_def",
+        "writes_state"
+      ],
+      "guard_marker_present": true,
+      "runtime_test_evidence": "confirmatory_block_probe",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P005",
+      "path": "run_campaign3.py",
+      "signals": [
+        "argparse",
+        "main_entry",
+        "run_like_def",
+        "state_transition_keyword",
+        "writes_state"
+      ],
+      "guard_marker_present": true,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P007",
+      "path": "run_campaign2.py",
+      "signals": [
+        "argparse",
+        "main_entry",
+        "run_like_def",
+        "state_transition_keyword",
+        "writes_state"
+      ],
+      "guard_marker_present": true,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P009",
+      "path": "verification/offline_verifier.py",
+      "signals": [
+        "argparse",
+        "main_entry",
+        "run_like_def",
+        "state_transition_keyword"
+      ],
+      "guard_marker_present": false,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P011",
+      "path": "scripts/generate_status.py",
+      "signals": [
+        "main_entry",
+        "run_like_def",
+        "state_transition_keyword",
+        "writes_state"
+      ],
+      "guard_marker_present": false,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P013",
+      "path": ".github/workflows/verify.yml",
+      "signals": [
+        "state_transition_keyword"
+      ],
+      "guard_marker_present": false,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P016",
+      "path": "experiments/campaign4f1/RESOURCE_PLANNER.py",
+      "signals": [
+        "main_entry",
+        "run_like_def",
+        "writes_state"
+      ],
+      "guard_marker_present": false,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P019",
+      "path": "experiments/campaign4d/RESEARCH_CONTROLLER.py",
+      "signals": [
+        "argparse",
+        "main_entry",
+        "run_like_def",
+        "writes_state"
+      ],
+      "guard_marker_present": false,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P021",
+      "path": "experiments/campaign4c/run_campaign4c_dev.py",
+      "signals": [
+        "argparse",
+        "main_entry",
+        "run_like_def",
+        "writes_state"
+      ],
+      "guard_marker_present": true,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P023",
+      "path": "experiments/campaign4b_confirmatory/run_promotion_gate_validation.py",
+      "signals": [
+        "state_transition_keyword",
+        "writes_state"
+      ],
+      "guard_marker_present": false,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P024",
+      "path": "experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py",
+      "signals": [
+        "argparse",
+        "main_entry",
+        "run_like_def",
+        "writes_state"
+      ],
+      "guard_marker_present": true,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P026",
+      "path": "experiments/campaign4b/run_campaign4b_dev.py",
+      "signals": [
+        "argparse",
+        "main_entry",
+        "run_like_def",
+        "writes_state"
+      ],
+      "guard_marker_present": true,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P028",
+      "path": "experiments/campaign4b/CAMPAIGN4B_POWER_ANALYSIS.py",
+      "signals": [
+        "writes_state"
+      ],
+      "guard_marker_present": false,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P029",
+      "path": "experiments/campaign4b/CAMPAIGN4B_DIAGNOSTIC_FROM_C3.py",
+      "signals": [
+        "writes_state"
+      ],
+      "guard_marker_present": false,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P030",
+      "path": "experiments/baseline_snapshot/code/run_rsix.py",
+      "signals": [
+        "argparse",
+        "main_entry",
+        "run_like_def",
+        "state_transition_keyword",
+        "writes_state"
+      ],
+      "guard_marker_present": false,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P032",
+      "path": "experiments/baseline_snapshot/code/improver/evaluation_engine/evaluator.py",
+      "signals": [
+        "state_transition_keyword"
+      ],
+      "guard_marker_present": false,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P033",
+      "path": "experiments/baseline_snapshot/code/improver/candidate_generation/generator.py",
+      "signals": [
+        "state_transition_keyword"
+      ],
+      "guard_marker_present": false,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P034",
+      "path": "experiments/campaign4f1/tests/test_authorization_gate.py",
+      "signals": [
+        "main_entry",
+        "run_like_def",
+        "subprocess_or_exec",
+        "writes_state"
+      ],
+      "guard_marker_present": false,
+      "runtime_test_evidence": "gate_9_9_PASS",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P036",
+      "path": "improver/evaluation_engine/evaluator.py",
+      "signals": [
+        "state_transition_keyword"
+      ],
+      "guard_marker_present": false,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P037",
+      "path": "improver/candidate_generation/generator.py",
+      "signals": [
+        "state_transition_keyword"
+      ],
+      "guard_marker_present": false,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    },
+    {
+      "id": "P038",
+      "path": "verification/tamper_tests/tamper_test.py",
+      "signals": [
+        "argparse",
+        "main_entry",
+        "run_like_def",
+        "state_transition_keyword",
+        "subprocess_or_exec",
+        "writes_state"
+      ],
+      "guard_marker_present": false,
+      "runtime_test_evidence": "none",
+      "category": "state_mutation_or_mixed"
+    }
+  ]
+}
