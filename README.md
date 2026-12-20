@@ -72,4 +72,6 @@ See `reports/LIMITATIONS.md`. This is scoped evidence, not AGI/full-RSI proof.
 - Reproduction: `experiments/campaign4f12/REPRODUCTION.md`
 - Remaining unprotected operations: `experiments/campaign4f12/UNRESOLVED_PATHS.json` (many; universal enforcement NOT ESTABLISHED).
 
+**4F.13 hardening (bounded):** `experiments/campaign4f13/` closes the caller-controlled-ledger bypass in tested scope (HMAC-signed record + trusted key/ledger paths; no caller-supplied ledger object). Tests 7/7 PASS including `caller_own_ledger_bypass_rejected`. Still PARTIAL: same-privilege env/key control, no external custody/approval, one operation only, universal enforcement NOT ESTABLISHED.
+
 This is defensive security evidence only — not RSI/AGI evidence.

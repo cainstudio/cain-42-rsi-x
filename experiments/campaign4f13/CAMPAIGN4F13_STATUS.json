@@ -1,0 +1,1 @@
+{"schema":"rsix.campaign4f13.status.v1","date":"2026-12-20","overall":"PARTIAL","tested_scope_pass":true,"tests":{"passed":7,"total":7},"closes_demonstrated_bypass":"caller_own_ledger_bypass_rejected","limitations":["same-privilege env/key control","no external custody/approval","one operation only","no universal enforcement"]}
