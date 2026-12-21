@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline verifier for the Stage 14 diagnostics (run from a fresh clone of the Stage 14 branch).
-Usage: python3 -I verify14_diag.py REPO_ROOT [--reexec K]
+Usage: python3 -I verify14_diag.py REPO_ROOT [--reexec K] [--with-transfer] [--with-tests]
 Checks:
  1. SHA-256 manifest of experiments/stage_14 (EVIDENCE_SHA256SUMS.txt).
  2. Replay data: 8 replicates x 6 conditions x 8 generations, unique, every row reports a hash-exact replay, replay oracle
@@ -10,6 +10,12 @@ Checks:
     checkpoint is self-hash-valid and chained; per-row retains agree with checkpoints.
  5. Counterfactual analysis (non-transfer parts) recomputed == published D14L_CF_ANALYSIS.json.
  6. Records analysis recomputed == published D14A_RECORDS.json.
+ 8. Accounting/quarantine: published counterfactual analysis is complete, no missing replicate, no quarantined row,
+    every pairwise statistic uses 32 replicates; n + missing == 32 for every variant.
+ 9. E1-E6 verdicts (verdicts14.py), the independent verdict audit (audit14_verdicts.py) and the L1-L3 verdicts
+    (lverdicts14.py) recomputed from raw data == published; audit verdict PASS.
+10. --with-tests: the analyze14_cf.py validation suite (test_analyze14_cf.py) re-run on the published data must PASS
+    (includes exact CDF-quantile bootstrap tests, quarantine tests, 1/2-replicate subsets, determinism, A/A execution).
  7. --reexec K: K generations (deterministic sample) re-executed with the frozen Stage 13 code; hash must equal the published
     checkpoint and the per-candidate truth gains must equal the published replay rows."""
 import copy
@@ -105,6 +111,37 @@ if "--with-transfer" in sys.argv:
 a, b = recompute("plateau14_records.py", lambda o: [str(RUN), str(o)], D / "D14A_RECORDS.json")
 a.pop("source", None); b.pop("source", None)
 check("records analysis recomputed == published", a == b)
+
+# 8. accounting / quarantine
+pub = json.loads((D / "D14L_CF_ANALYSIS.json").read_text())
+acct = pub.get("complete") is True and all(not v for v in pub["missing_replicates"].values()) and not pub.get("data_problems") \
+    and all(pd["replicates_used"] == 32 and not pd["replicates_excluded"] for pd in pub["paired_differences"].values()) \
+    and all(pub["primary_and_secondary_by_variant"][v]["n"] + len(pub["missing_replicates"][v]) == 32 for v in ("C_REPRO", "C_SCR", "C_EMPTY"))
+check("counterfactual accounting: complete, 0 missing, 0 quarantined, every pair uses 32 replicates", acct,
+      {"missing": pub.get("missing_replicates"), "problems": pub.get("data_problems")})
+
+# 9. verdicts, audit, L verdicts
+RP = list(map(str, sorted(DATA.glob("replay_*.jsonl"))))
+a, b = recompute("verdicts14.py", lambda o: [str(o), *RP], D / "D14V_VERDICTS.json")
+check("E1-E6 verdicts recomputed from raw replay rows == published (incl. bootstrap CIs)", a == b, a.get("verdicts"))
+a, b = recompute("audit14_verdicts.py", lambda o: [str(D / "D14V_VERDICTS.json"), str(o), *RP], D / "D14V_VERDICT_AUDIT.json")
+check("independent verdict audit recomputed == published, audit PASS", a == b and a.get("audit_verdict") == "PASS", a.get("audit_verdict"))
+a, b = recompute("lverdicts14.py", lambda o: [str(D / "D14L_CF_ANALYSIS.json"), str(o)], D / "D14L_VERDICTS.json")
+check("L1-L3 verdicts recomputed == published", a == b)
+
+# 10. validation suite on published data
+if "--with-tests" in sys.argv:
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t); r0 = t / "rep0"; r0.mkdir()
+        (r0 / "cf14_rows.jsonl").write_text("".join(json.dumps(r) + "\n" for r in cf if r["rep"] == 0))
+        for v in ("C_REPRO", "C_SCR", "C_EMPTY"):
+            dd = r0 / v / "phase_b/B13_LIB_FROZEN"; dd.mkdir(parents=True)
+            (dd / "rep0").symlink_to(DATA / "cf14" / v / "phase_b/B13_LIB_FROZEN/rep0")
+        pr = subprocess.run([sys.executable, "-I", "-B", str(D / "test_analyze14_cf.py"), str(S13), str(RUN), str(t / "tests.json"),
+                             "--rep0", str(r0), "--full", str(DATA / "cf14")], capture_output=True, text=True, cwd=t)
+        tr = json.loads((t / "tests.json").read_text()) if (t / "tests.json").exists() else {"verdict": "NO_OUTPUT", "tests": []}
+    check("analyze14_cf.py validation suite re-run on published data (rep 0 + full 96 lineages)", tr["verdict"] == "PASS",
+          {"n_pass": tr.get("n_pass"), "n_tests": tr.get("n_tests"), "failed": [x["test"] for x in tr["tests"] if not x["ok"]], "stderr": pr.stderr[-300:]})
 
 # 7. re-execution spot check
 if K:
