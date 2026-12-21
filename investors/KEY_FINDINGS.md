@@ -24,6 +24,26 @@ mechanism under 20 ids varies by **0.11-0.16**, because the evaluator seeds its 
 
 Reproduce: [`experiments/stage_11/E0_legacy_degeneracy.py`](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage11-2026-12-21/experiments/stage_11/E0_legacy_degeneracy.py) (Stage 11 branch).
 
+## 3b. Stage 12: the first direct test of second-order improvement (2026-12-21)
+
+[Status and full numbers](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage12-2026-12-21/experiments/stage_12/STAGE_12_STATUS.md). Preregistered and frozen before the run (commit `0a04043`).
+144 lineages at equal compute. In the second-order phase, fresh lineages on unseen domains start from scratch, and
+only knowledge is transplanted (process policy and/or library), never solutions.
+
+| Result | Verdict |
+|---|---|
+| Beats the best fixed baseline (+0.046, lower bound +0.035) | **Supported** |
+| Unseen-domain transfer with inherited knowledge (+0.014) | **Supported** |
+| Gate calibration on a valid null (5.0% false retains, power 0.92) | **Supported** |
+| Ed25519 authorization, SIGKILL recovery, tamper refusal | **Supported** |
+| Repeated improvement cycles (≥ 50% of lineages) | Not supported (3/12) |
+| Inherited knowledge raises the rate of later improvement cycles | Not supported after Holm correction (best raw p = 0.025) |
+| Placebo control | **Invalid:** the placebo inherited a validated library from another search arm |
+
+Verification. The original verifier gave 14/15; the one failure was a defect in the clean-tree check, and that result
+is preserved. A corrected procedure run from a fresh anonymous clone passes, and is published as a separate artifact.
+Stage 13 runs the decisive test: 32 paired lineages, six conditions, and an uncontaminated placebo.
+
 ## 4. Governance engineering that holds up under attack (Stages 10.13 and 10.14)
 - **10.12 failed, and that was disclosed**: restarts were rejected, and later runs deadlocked.
 - **10.13** fixed both root causes. In 3/3 real runs: the process is SIGKILLed between G0 and G1, a fresh process recovers G0
