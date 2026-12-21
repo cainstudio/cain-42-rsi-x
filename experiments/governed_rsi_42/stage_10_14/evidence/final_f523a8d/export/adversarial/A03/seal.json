@@ -1,0 +1,14 @@
+{
+  "anchors_sha256": "5e1a0299147248f6702b418de73a3c491f534c79c56e57230ff83f98d526e3da",
+  "authority_fpr": "e3874be36bdbd93f",
+  "harness_record_sha256": "f55aa89077f273f7fd94cc482de09160217de6dcfccb2b57d9351af510769165",
+  "issuer_fpr": "c1f34ab78e509e37",
+  "kind": "evidence_seal",
+  "ledger_sha256": "0e769f005baedee16963dd590105e1f1028bb00b301a24ce6fc8a21a3159e336",
+  "out_manifest_root": "d8c962d04f9272497948edd84992360b50e01a4f73417750bf192a2540e6f199",
+  "quarantine_manifest_root": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "run_id": "A03",
+  "schema": "cain42.stage10_14.v1",
+  "sealed_at": 1797854838.7309172,
+  "signature": "897fa25d4864fa1f723ad218d64265176562e82a30c388acdc440f47ff6a0d43be492fe58eea0ded9600bf8375fcdbc09f35976c923c87ff470270cf62c9950a"
+}

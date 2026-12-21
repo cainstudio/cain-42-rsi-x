@@ -1,0 +1,1 @@
+{"fork_before_parent": "{\"ok\": false, \"error\": \"peer_not_authorized\"}", "fork_while_parent_served": "{\"ok\": false, \"error\": \"peer_not_authorized\"}", "parent": "{\"execution_id\": \"58cc7795e6f5d17ccbc34efa\", \"ok\": true, \"outdir\": \"/srv/cain42-stage10_14/campaigns/final_f523a8d/runs/adversarial/A05/out\"}"}

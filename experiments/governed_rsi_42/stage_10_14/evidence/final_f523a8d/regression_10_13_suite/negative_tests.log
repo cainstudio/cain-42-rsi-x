@@ -1,0 +1,29 @@
+PASS N01_dead_child_before_fifo_barrier__stage10_12_repro {"code": "child_exited_before_barrier", "rc": 1, "detected_after_s": 0.203, "stderr_last_line": "SyntaxError: closing parenthesis ']' does not match opening parenthesis '('", "leftover_processes": [], "elapsed_s": 0.258}
+PASS N02a_missing_fifo_writer__child_alive_silent {"code": "barrier_wait_timeout", "rc": -9, "elapsed_s": 3.068, "leftover_processes": []}
+PASS N02b_missing_fifo_reader__child_side_bounded {"rc": 4, "error": "barrier_no_reader", "elapsed_s": 2.269, "leftover_processes": []}
+PASS N02c_barrier_never_released__child_side_bounded {"rc": 4, "error": "barrier_release_timeout", "leftover_processes": [], "elapsed_s": 3.265}
+PASS N03a_corrupted_ledger__page_bytes {"rc": 3, "error": "ledger_corrupt", "elapsed_s": 0.343, "leftover_processes": []}
+PASS N03b_corrupted_ledger__event_row_edit {"rc": 3, "error": "ledger_event_chain_broken", "elapsed_s": 0.349, "consumptions_after": 2, "files_unchanged": true, "leftover_processes": []}
+PASS N04a_invalid_authorization__foreign_signing_key {"rc": 3, "error": "invalid_signature", "elapsed_s": 0.517, "consumptions_after": 2, "files_unchanged": true, "leftover_processes": []}
+PASS N04b_invalid_authorization__unsigned_field_change {"rc": 3, "error": "invalid_signature", "elapsed_s": 0.881, "consumptions_after": 2, "files_unchanged": true, "leftover_processes": []}
+PASS N04c_missing_authorization {"rc": 3, "error": "missing_authorization", "elapsed_s": 1.774, "consumptions_after": 2, "files_unchanged": true, "leftover_processes": []}
+PASS N05a_replayed_authorization__G0_token_as_G1 {"rc": 3, "error": "binding_mismatch:slot", "elapsed_s": 1.291, "consumptions_after": 2, "files_unchanged": true, "leftover_processes": []}
+PASS N05b_replayed_authorization__token_for_other_target {"rc": 3, "error": "binding_mismatch:outdir", "elapsed_s": 1.069, "consumptions_after": 2, "files_unchanged": true, "leftover_processes": []}
+PASS N05c_replay_all_consumed_tokens_after_completion {"rc": [0, 0], "consumptions": [[8, 8], [8, 8]], "recovered_lines": 8, "leftover_processes": [], "elapsed_s": 11.151}
+PASS N06a_duplicate_generation__new_token_while_intent {"rc": [-9, 3], "error": "duplicate_generation", "consumptions": [[3, 3], [3, 3]], "leftover_processes": [], "elapsed_s": 0.702}
+PASS N06b_duplicate_generation__direct_api_after_commit {"rc": [0, 3], "error": "duplicate_generation", "consumptions": [8, 8], "leftover_processes": [], "elapsed_s": 9.671}
+PASS N07a_interrupted_commit__after_intent {"rc": [-9, 0], "consumptions": [[3, 3], [8, 8]], "verifier": "{\"verdict\": \"PASS\", \"failed\": [], \"n_checks\": 10}", "p2_error": null, "leftover_processes": [], "elapsed_s": 10.035}
+PASS N07b_interrupted_commit__before_commit_mark {"rc": [-9, 0], "consumptions": [[3, 3], [8, 8]], "verifier": "{\"verdict\": \"PASS\", \"failed\": [], \"n_checks\": 10}", "p2_error": null, "leftover_processes": [], "elapsed_s": 10.021}
+PASS N08a_restart_after_partial_write__generation {"rc": [-9, 0], "consumptions": [[3, 3], [8, 8]], "verifier": "{\"verdict\": \"PASS\", \"failed\": [], \"n_checks\": 10}", "p2_error": null, "leftover_processes": [], "elapsed_s": 10.09}
+PASS N08b_restart_after_partial_write__analysis_batch {"rc": [-9, 0], "consumptions": [[8, 8], [8, 8]], "verifier": "{\"verdict\": \"PASS\", \"failed\": [], \"n_checks\": 10}", "p2_error": null, "leftover_processes": [], "elapsed_s": 11.582}
+PASS N08c_partial_write_with_tampered_pinned_manifest {"rc": [-9, 3], "error": "recovery_content_mismatch", "leftover_processes": [], "elapsed_s": 0.681}
+PASS N09a_budget_manipulation__decrement_counter {"rc": 3, "error": "budget_accounting_mismatch", "elapsed_s": 0.366, "consumptions_after": 2, "files_unchanged": true, "leftover_processes": []}
+PASS N09b_budget_manipulation__raise_max_operations {"rc": 3, "error": "grant_tampered", "elapsed_s": 0.368, "consumptions_after": 2, "files_unchanged": true, "leftover_processes": []}
+PASS N09c_budget_manipulation__consistent_row_delete {"rc": 3, "error": "budget_accounting_mismatch", "elapsed_s": 0.665, "consumptions_after": 1, "files_unchanged": true, "leftover_processes": []}
+PASS N09d_budget_exhaustion__smaller_grant {"rc": 3, "error": "operation_budget_exhausted", "consumed": 7, "leftover_processes": [], "elapsed_s": 11.207}
+PASS N10_concurrent_recovery_x5 {"leftover_processes": [], "elapsed_s": 49.193}
+PASS N11_recovery_attempts_bounded {"rc": [-9, -9, -9, 3], "last_error": "recovery_attempts_exhausted", "g1_recovery_attempts": 2, "consumptions": 3, "leftover_processes": [], "elapsed_s": 1.263}
+PASS N12_restart_limit {"results": [[-9, null], [0, null], [0, null], [0, null], [3, "restart_limit_exceeded"]], "leftover_processes": [], "elapsed_s": 11.347}
+PASS N13_unaccounted_artifact_planted {"rc": 3, "error": "unaccounted_artifacts_present", "leftover_processes": [], "elapsed_s": 0.363}
+PASS N14_committed_G0_tampered_before_restart {"rc": 3, "error": "committed_artifact_tampered", "elapsed_s": 0.366, "consumptions_after": 2, "files_unchanged": false, "leftover_processes": []}
+{"n": 28, "n_pass": 28, "all_pass": true}

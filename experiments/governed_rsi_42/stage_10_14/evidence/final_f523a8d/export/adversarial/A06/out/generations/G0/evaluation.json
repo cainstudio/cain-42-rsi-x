@@ -1,0 +1,15 @@
+{
+  "sealed": {
+    "mechanism_id": "baseline_g0",
+    "mean_quality": 0.45839773674763545,
+    "mean_normalized": 0.4967670187792254,
+    "mean_regret": 0.46300221832895705,
+    "by_domain": {
+      "REPAIR": 0.3866993808243201,
+      "MATH": 0.5388497948640516,
+      "CAUSAL": 0.4496440345545345
+    },
+    "n_evals": 75,
+    "oracle_calls": 1200
+  }
+}

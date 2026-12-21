@@ -1,0 +1,3 @@
+ prereg: RECOVERED_COMMITTED
+ G0: RECOVERED_COMMITTED (verified against ledger manifest; not recomputed, no budget consumed)
+=== Running G1 ===

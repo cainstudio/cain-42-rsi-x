@@ -1,0 +1,114 @@
+{
+  "A01": {
+    "authority": "2fa0b0a87cd93982",
+    "supervisor": "496e416862fd6046"
+  },
+  "A02": {
+    "authority": "b287316f146570b6",
+    "supervisor": "85a91ed72a8b1a2a"
+  },
+  "A03": {
+    "authority": "e3874be36bdbd93f",
+    "supervisor": "c1f34ab78e509e37"
+  },
+  "A04": {
+    "authority": "c48f0123d7d495f5",
+    "supervisor": "b8fad4d3b1ab22d2"
+  },
+  "A04b": {
+    "authority": "82e76591be802330",
+    "supervisor": "23746c161b1d0014"
+  },
+  "A05": {
+    "authority": "19790b74b7582992",
+    "supervisor": "5b663ad5a6a07f7f"
+  },
+  "A06": {
+    "authority": "e2b94c6ea0370a2a",
+    "supervisor": "4ffe99bba926aeab"
+  },
+  "A07": {
+    "authority": "f5c0e065c555c541",
+    "supervisor": "59040539dafdaf00"
+  },
+  "A08": {
+    "authority": "a26f172368581d62",
+    "supervisor": "8006ddcd71a13d35"
+  },
+  "A09": {
+    "authority": "75d84b2c12fe5855",
+    "supervisor": "45282150b4735ef5"
+  },
+  "A10": {
+    "authority": "f9256d61b88c444f",
+    "supervisor": "6314535e82aa61f1"
+  },
+  "A11": {
+    "authority": "3c1ac9da33c92a41",
+    "supervisor": "b61015627b98485a"
+  },
+  "A12": {
+    "authority": "878ce91a94289ca1",
+    "supervisor": "56525c7e2f0447dd"
+  },
+  "A13": {
+    "authority": "a1793096d710d7cf",
+    "supervisor": "305cf396e2ac2a3c"
+  },
+  "A14": {
+    "authority": "84e707a6d99040ca",
+    "supervisor": "9e20991047f85411"
+  },
+  "A15": {
+    "authority": "cc5b031edb5d1490",
+    "supervisor": "6af8de402031549c"
+  },
+  "A15b": {
+    "authority": "43ea8d45971dbbec",
+    "supervisor": "cb9d1b6680910a89"
+  },
+  "A16": {
+    "authority": "509fded2346f016b",
+    "supervisor": "f209e62e3646faa0"
+  },
+  "A17": {
+    "authority": "f37fe4b612369250",
+    "supervisor": "0eb6dac4d3047c2b"
+  },
+  "A18": {
+    "authority": "1aa05feb33dc03db",
+    "supervisor": "968af268dbc19771"
+  },
+  "A18b": {
+    "authority": "c9ce477d3e99026b",
+    "supervisor": "0d9115ac0e55c77a"
+  },
+  "A19": {
+    "authority": "9894dcbe0d0ced27",
+    "supervisor": "543f2d9dae196f97"
+  },
+  "A20": {
+    "authority": "9c12949df8dab375",
+    "supervisor": "842513474df5fe12"
+  },
+  "A21": {
+    "authority": "30855aa3c941b148",
+    "supervisor": "0e15d342809f279e"
+  },
+  "A22": {
+    "authority": "6bebddba66f7a154",
+    "supervisor": "b44190a0acedd0e8"
+  },
+  "run1": {
+    "authority": "089c553214d261e3",
+    "supervisor": "069687d9a0927160"
+  },
+  "run2": {
+    "authority": "29fce580300ca5f7",
+    "supervisor": "e65274dab4d8ef63"
+  },
+  "run3": {
+    "authority": "cf56f3c5964d3a78",
+    "supervisor": "b4041add3df980c6"
+  }
+}

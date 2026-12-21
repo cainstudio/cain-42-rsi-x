@@ -1,0 +1,8 @@
+{"chain_head": "7ccba293608ebe9d848eae0828e86a9d715a520f279cf064070cfccb31a638ed", "consumed": 0, "n_events": 1, "note": "after_grant_registration", "ts": 1797854825.7531774}
+{"chain_head": "dd0448bf64fec132518b1364866a1e367f91cad5c1583b7f955e9744477d8f45", "consumed": 2, "n_events": 7, "note": "after_p1", "ts": 1797854826.0311563}
+{"chain_head": "40e12769fe0a14cbd30d839baf997efeea7aa6e4905beb96f96586bb9ec212f1", "consumed": 2, "n_events": 12, "note": "after_swap", "ts": 1797854826.5116298}
+{"chain_head": "35c50f81c455054b25c23f8fd39df92481fadf09c456440cbe8a407265280c5c", "consumed": 2, "n_events": 16, "note": "after_dup", "ts": 1797854826.9872277}
+{"chain_head": "992a8326820258f960994f0b488ba83bc5e541c014628d533b2efae892152e96", "consumed": 2, "n_events": 20, "note": "after_cross", "ts": 1797854827.4949634}
+{"chain_head": "153a7b2ef8fcbb8ae47f0d11a4b1b7996a835b8ee2e99f681e4175ecdfc562f7", "consumed": 2, "n_events": 24, "note": "after_cross_binding", "ts": 1797854827.9705021}
+{"chain_head": "e9c618e2b8f8cf6522530dde365fe26dc090a7f96c1849a40d2f378ca0f877eb", "consumed": 2, "n_events": 28, "note": "after_rogue", "ts": 1797854828.4449866}
+{"chain_head": "4715a6fe0d72a00d4007f3543a1611c6a4abe621c5daaa12f05128e674c6fc67", "consumed": 8, "n_events": 44, "note": "finalize", "ts": 1797854838.703735}

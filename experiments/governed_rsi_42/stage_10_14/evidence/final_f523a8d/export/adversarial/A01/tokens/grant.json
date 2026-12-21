@@ -1,0 +1,14 @@
+{
+  "campaign_id": "cain42-stage10_14",
+  "expires_utc_epoch": 1797862003.8380578,
+  "grant_id": "grant-46549efe1dde",
+  "issued_at": 1797854803.8491771,
+  "issuer_fpr": "2fa0b0a87cd93982",
+  "kind": "grant",
+  "max_generations": 5,
+  "max_operations": 8,
+  "nonce": "e0735036cdcde1b4b4e783c10a0e65ea",
+  "schema": "cain42.stage10_14.v1",
+  "scope": "stage10_14",
+  "signature": "1c8572fde9f93ec4728c7866bf214204098173895b43cc1c60e4fa300697c87f0ed35eee94f367d913e7befe5b2ccc83dbbbb624aec1fe00ed2b92df47230c04"
+}

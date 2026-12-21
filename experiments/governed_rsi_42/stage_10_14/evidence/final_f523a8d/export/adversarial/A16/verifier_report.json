@@ -1,0 +1,69 @@
+{
+  "checks": {
+    "V01": {
+      "failures": [],
+      "pass": true
+    },
+    "V02": {
+      "failures": [
+        "anchor at n=24 not a prefix of the ledger chain (rollback/replacement)",
+        "anchor regression 24->7 (ledger rollback)"
+      ],
+      "pass": false
+    },
+    "V03": {
+      "failures": [],
+      "pass": true
+    },
+    "V04": {
+      "failures": [],
+      "pass": true
+    },
+    "V05": {
+      "failures": [],
+      "pass": true
+    },
+    "V06": {
+      "failures": [],
+      "pass": true
+    },
+    "V07": {
+      "failures": [
+        "unaccounted files in output tree: ['EVOLUTION_ROADMAP.md', 'README.md', 'experiments/compounding/compounding.json', 'experiments/equal_compute/random_search_control.json', 'experiments/inheritance/inheritance.json', 'experiments/second_order/g0_vs_g5_policy_yield.json', 'experiments/transfer/transfer_results.csv', 'experiments/transfer/transfer_results.json', 'generations/G1/candidates.json', 'generations/G1/config.json']"
+      ],
+      "pass": false
+    },
+    "V08": {
+      "failures": [],
+      "pass": true
+    },
+    "V09": {
+      "failures": [
+        "ledger executions 1 != harness-registered executions 2"
+      ],
+      "pass": false
+    },
+    "V10": {
+      "failures": [],
+      "pass": true
+    },
+    "V11": {
+      "failures": [],
+      "pass": true
+    },
+    "V12": {
+      "failures": [],
+      "note": "no SHA256SUMS supplied; seal-level integrity only (V01)",
+      "pass": true
+    }
+  },
+  "failed_checks": [
+    "V02",
+    "V07",
+    "V09"
+  ],
+  "run_id": "A16",
+  "test_id": "A16",
+  "verdict": "FAIL",
+  "verifier": "cain42-stage10_14-verify14"
+}

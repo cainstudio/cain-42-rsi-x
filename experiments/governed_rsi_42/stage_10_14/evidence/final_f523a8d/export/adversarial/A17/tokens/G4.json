@@ -1,0 +1,19 @@
+{
+  "auth_id": "71008b122bf86486cedf25063c827422",
+  "config_hash": "stage10_14_default",
+  "experiment_id": "stage10_14-A17",
+  "expires_utc_epoch": 1797862177.0496294,
+  "generation": 4,
+  "grant_id": "grant-955c1960d53d",
+  "grant_sha256": "ed2e837928fd07c820ab97da243e069397ea418d0e9483e21eac72bf1408a6dd",
+  "issued_at": 1797854977.0707474,
+  "issuer_fpr": "f37fe4b612369250",
+  "kind": "operation_authorization",
+  "operation": "commit_generation",
+  "outdir": "/srv/cain42-stage10_14/campaigns/final_f523a8d/runs/adversarial/A17/out",
+  "schema": "cain42.stage10_14.v1",
+  "signature": "f9227e6e8b22dd38dd2078c3c692e976441508172d05c53509bef48e62936545e3a635eb64925f0cd81d735377cae4d6cc9d99a34ba318aa05815da0d32e910f",
+  "slot": "G4",
+  "source_commit": "f523a8d7ba18875491f577fefba51c839a6de5ca",
+  "target_rel": "generations/G4"
+}

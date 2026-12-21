@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "passed": 7,
+  "total": 7,
+  "results": [
+    [
+      "authorized_succeeds",
+      true
+    ],
+    [
+      "caller_own_ledger_bypass_rejected",
+      true
+    ],
+    [
+      "bad_signature_rejected",
+      true
+    ],
+    [
+      "replay_rejected",
+      true
+    ],
+    [
+      "wrong_binding_rejected",
+      true
+    ],
+    [
+      "expired_rejected",
+      true
+    ],
+    [
+      "concurrent_single_mutation",
+      true
+    ]
+  ]
+}

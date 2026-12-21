@@ -1,0 +1,44 @@
+{
+  "schema": "rsix.prereg.v1",
+  "date": "2026-12-18",
+  "salt": "RSIX-2026-12-18",
+  "question": "Does RSI-X improve mechanism-discovery capability across G0-G5 under equal compute?",
+  "primary_metric": "sealed_mean_quality (mean task quality, higher better, normalized by task best)",
+  "secondary": [
+    "improvement_over_baseline",
+    "second_order_policy_yield",
+    "invention_accept_rate",
+    "transfer_mean_quality",
+    "regressions"
+  ],
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "discovery_seeds": [
+    7,
+    8
+  ],
+  "fixed_budgets": {
+    "solver_oracle_budget_per_task": 16,
+    "discovery_budget_per_generation": 24,
+    "policy_discovery_budget": 24,
+    "meta_policy_candidates": 6
+  },
+  "controls": [
+    "frozen_g0_baseline",
+    "random_search_same_budget",
+    "no_inheritance_ablation",
+    "frozen_policy_ablation"
+  ],
+  "confounds_disclosed": [
+    "constructed_synthetic_tasks",
+    "small_scale",
+    "human_authored_grammar_and_evaluator",
+    "no_external_replication"
+  ],
+  "accept_rule": "mechanism adopted if holdout quality > incumbent holdout quality; policy adopted if meta-hold discovery yield > parent"
+}

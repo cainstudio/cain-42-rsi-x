@@ -1,0 +1,7 @@
+commit=f523a8d7ba18875491f577fefba51c839a6de5ca camp=final_f523a8d code=/srv/cain42-stage10_14/code/f523a8d7ba18875491f577fefba51c839a6de5ca start=2026-12-21T12:06:43Z
+Linux vultr 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 GNU/Linux
+Python 3.14.4
+cryptography 46.0.5
+sqlite 3.46.1
+setpriv from util-linux 2.41.3
+ptrace_scope=1

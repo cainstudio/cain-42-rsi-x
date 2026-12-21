@@ -1,0 +1,29 @@
+{
+  "failures": [
+    {
+      "id": "F1_no_real_world_tasks",
+      "status": "acknowledged",
+      "detail": "Tasks are synthetic constructed domains; transfer is within-synthetic-distribution shift only."
+    },
+    {
+      "id": "F2_human_authored_grammar",
+      "status": "acknowledged",
+      "detail": "Invention grammar and evaluator are human-authored; system invents within that grammar."
+    },
+    {
+      "id": "F3_small_scale",
+      "status": "acknowledged",
+      "detail": "5 seeds, 5 tasks/domain, small budgets; statistically limited."
+    },
+    {
+      "id": "F4_no_external_model_or_repo",
+      "status": "acknowledged",
+      "detail": "No external LLM/API used; not a reproduction of CAIN-42 historical E166/E179 runs."
+    },
+    {
+      "id": "F5_possible_local_optimum",
+      "status": "observable",
+      "detail": "Generations may plateau; see compounding curve."
+    }
+  ]
+}

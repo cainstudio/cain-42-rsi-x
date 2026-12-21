@@ -1,0 +1,21 @@
+{
+  "outdir": "/srv/cain42-stage10_14/campaigns/final_f523a8d/runs/adversarial/A03/out",
+  "ledger_path": "/srv/cain42-stage10_14/campaigns/final_f523a8d/runs/adversarial/A03/ledger/ledger.db",
+  "pubkey_path": "/srv/cain42-stage10_14/campaigns/final_f523a8d/runs/adversarial/A03/authority/authority_ed25519.pub.hex",
+  "token_dir": "/srv/cain42-stage10_14/campaigns/final_f523a8d/runs/adversarial/A03/tokens",
+  "grant_id": "grant-d5f3fae1be4a",
+  "experiment_id": "stage10_14-A03",
+  "source_commit": "f523a8d7ba18875491f577fefba51c839a6de5ca",
+  "config_hash": "stage10_14_default",
+  "anchor_path": "/srv/cain42-stage10_14/campaigns/final_f523a8d/runs/adversarial/A03/anchors/anchors.jsonl",
+  "quarantine_dir": "/srv/cain42-stage10_14/campaigns/final_f523a8d/runs/adversarial/A03/quarantine",
+  "max_recovery": 2,
+  "max_executions": 8,
+  "pause": null,
+  "socket_path": "/srv/cain42-stage10_14/campaigns/final_f523a8d/runs/adversarial/A03/sock/cross_run.sock",
+  "child_uid": 64252,
+  "broker_max_lifetime_s": 300,
+  "barrier_max_wait_s": 60,
+  "pause_max_wait_s": 60,
+  "barrier_enabled": false
+}

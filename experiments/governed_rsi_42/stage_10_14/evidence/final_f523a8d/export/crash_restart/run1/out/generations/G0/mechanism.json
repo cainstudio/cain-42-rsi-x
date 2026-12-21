@@ -1,0 +1,10 @@
+{
+  "id": "baseline_g0",
+  "kind": "param",
+  "strategy": "epsilon_greedy",
+  "epsilon": 0.3,
+  "ucb_c": 1.0,
+  "prior": 0.5,
+  "warmup": 1,
+  "origin": "baseline"
+}

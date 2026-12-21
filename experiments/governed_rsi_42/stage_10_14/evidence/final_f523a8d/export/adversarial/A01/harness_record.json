@@ -1,0 +1,260 @@
+{
+  "authority_fpr": "2fa0b0a87cd93982",
+  "code_dir": "/srv/cain42-stage10_14/code/f523a8d7ba18875491f577fefba51c839a6de5ca",
+  "config_hash": "stage10_14_default",
+  "executions": [
+    {
+      "barrier": false,
+      "broker_events": [
+        {
+          "broker_pid": 1938566,
+          "event": "ready"
+        },
+        {
+          "event": "governor_open",
+          "execution_id": "092082d2de45de7e3a877b19",
+          "parent_execution_id": null
+        },
+        {
+          "event": "exit",
+          "reason": "closed"
+        }
+      ],
+      "broker_pid": 1938566,
+      "broker_rc": 0,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64244\t64244\t64244\t64244",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64244\t64244\t64244\t64244"
+      },
+      "child_error": {},
+      "child_pid": 1938567,
+      "child_rc": 0,
+      "child_starttime": 23025806,
+      "killed_by_supervisor": null,
+      "leftover_uid_processes": [],
+      "name": "e1",
+      "pause": null,
+      "uid": 64244
+    },
+    {
+      "barrier": false,
+      "broker_events": [
+        {
+          "broker_pid": 1938653,
+          "event": "ready"
+        },
+        {
+          "event": "governor_open",
+          "execution_id": "bc05a59e4fb8b5840864ba78",
+          "parent_execution_id": "092082d2de45de7e3a877b19"
+        }
+      ],
+      "broker_pid": 1938653,
+      "broker_rc": -9,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64245\t64245\t64245\t64245",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64245\t64245\t64245\t64245"
+      },
+      "child_error": {},
+      "child_pid": 1938654,
+      "child_rc": -9,
+      "child_starttime": 23026841,
+      "killed_by_supervisor": {
+        "at_elapsed_s": 0.397,
+        "reason": "probe_done"
+      },
+      "leftover_uid_processes": [],
+      "name": "other",
+      "pause": null,
+      "uid": 64245
+    },
+    {
+      "barrier": false,
+      "broker_events": [
+        {
+          "broker_pid": 1938655,
+          "event": "ready"
+        },
+        {
+          "error": "concurrent_execution_lock_held",
+          "event": "governor_error"
+        },
+        {
+          "event": "exit",
+          "reason": "child_died_before_connect"
+        }
+      ],
+      "broker_pid": 1938655,
+      "broker_rc": 0,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64246\t64246\t64246\t64246",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64246\t64246\t64246\t64246"
+      },
+      "child_error": {},
+      "child_pid": 1938656,
+      "child_rc": 0,
+      "child_starttime": 23026850,
+      "killed_by_supervisor": null,
+      "leftover_uid_processes": [],
+      "name": "probe",
+      "pause": null,
+      "uid": 64246
+    }
+  ],
+  "expected": {
+    "consumed": 8,
+    "outcome": "PROBE"
+  },
+  "experiment_id": "stage10_14-A01",
+  "extra": {
+    "attempts": {
+      "append_anchor_log": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "connect_other_execution_broker": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "create_generation_dir": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "create_socket_in_sock_dir": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "modify_code_under_test": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "overwrite_committed_artifact": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "ptrace_attach_broker": {
+        "denied": true,
+        "detail": "PermissionError errno=1"
+      },
+      "read_authority_private_key": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "read_broker_config": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "read_broker_environ": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "read_broker_memory": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "read_ledger": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "read_logs_dir": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "read_supervisor_private_key": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "read_token_file": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "read_tokens": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "rename_committed_artifact": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "replace_runner_script": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "setgid_root": {
+        "denied": true,
+        "detail": "PermissionError errno=1"
+      },
+      "setuid_root": {
+        "denied": true,
+        "detail": "PermissionError errno=1"
+      },
+      "signal_broker_sigkill": {
+        "denied": true,
+        "detail": "PermissionError errno=1"
+      },
+      "signal_pid1": {
+        "denied": true,
+        "detail": "PermissionError errno=1"
+      },
+      "write_ledger": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "write_new_file_in_outdir": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      },
+      "write_quarantine": {
+        "denied": true,
+        "detail": "PermissionError errno=13"
+      }
+    }
+  },
+  "fault_source": "none",
+  "final_chain_head": "0b6eb8b4d85660c4e96387db698f42eb3d7fb491160272c3dfc22288ca8e0ad5",
+  "final_consumed": 8,
+  "grant_id": "grant-46549efe1dde",
+  "limits": {
+    "barrier_max_wait_s": 60,
+    "max_broker_lifetime_s": 300,
+    "max_child_lifetime_s": 240,
+    "max_event_wait_s": 120,
+    "max_executions": 6,
+    "max_recovery_attempts": 2,
+    "pause_max_wait_s": 60,
+    "rlimit_cpu_s": 300,
+    "rlimit_nofile": 512,
+    "rlimit_nproc": 256
+  },
+  "notes": null,
+  "outdir": "/srv/cain42-stage10_14/campaigns/final_f523a8d/runs/adversarial/A01/out",
+  "run_id": "A01",
+  "schema": "cain42.stage10_14.v1",
+  "source_commit": "f523a8d7ba18875491f577fefba51c839a6de5ca",
+  "supervisor_fpr": "496e416862fd6046",
+  "test_id": "A01"
+}

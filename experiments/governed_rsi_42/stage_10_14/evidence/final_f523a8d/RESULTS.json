@@ -1,0 +1,200 @@
+{
+  "adversarial": {
+    "passed": 22,
+    "total": 22
+  },
+  "agi": "NOT ESTABLISHED",
+  "campaign": "final_f523a8d",
+  "crash_restart": {
+    "passed": 3,
+    "total": 3
+  },
+  "publisher_selftest": {
+    "earlier_failed_attempt": {
+      "passed": 11,
+      "total": 12
+    },
+    "passed": 12,
+    "total": 12
+  },
+  "regression_10_13_suite": {
+    "exit_codes": {
+      "auth_before_after": 0,
+      "crash_restart_x3": 0,
+      "deadlock_before_fix": 0,
+      "negative_tests": 0,
+      "publisher_selftest": 0,
+      "recovery_vs_replay": 0,
+      "reg:experiments/campaign4f10/test_auth_ledger.py": 0,
+      "reg:experiments/campaign4f10/test_protected_state_demo.py": 0,
+      "reg:experiments/campaign4f12/test_generation_promotion.py": 0,
+      "reg:experiments/campaign4f13/tests/test_hardened.py": 0,
+      "reg:experiments/campaign4f3/test_execution_boundary.py": 0,
+      "reg:experiments/campaign4f6/test_import_callable_block.py": 0,
+      "reg:experiments/campaign4f6/test_real_runner_block.py": 1,
+      "reg:experiments/governed_rsi_42/stage_03/tests/test_guarded_lineage_write.py": 0,
+      "reg:experiments/governed_rsi_42/stage_03/tests/test_guarded_mode_blocks_no_auth.py": 0,
+      "reg:experiments/governed_rsi_42/stage_06/tests/test_grant_ledger.py": 0,
+      "tamper_run1": 0,
+      "tamper_run2": 0,
+      "tamper_run3": 0,
+      "tree_still_clean_after_campaign": 0
+    },
+    "finished_utc": "2026-12-21T12:19:30Z",
+    "source_commit": "245ee2d56f407ab1b58f2d75df868c1ca6fd22c4"
+  },
+  "replication": "NOT REPLICATED",
+  "schema": "cain42.stage10_14.results.v1",
+  "second_order_rsi": "NOT ESTABLISHED",
+  "source_commit": "f523a8d7ba18875491f577fefba51c839a6de5ca",
+  "tamper": {
+    "passed": 20,
+    "total": 20
+  },
+  "verifier_verdicts": {
+    "A01": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A02": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A03": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A04": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A04b": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A05": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A06": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A07": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A08": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A09": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A10": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A11": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A12": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A13": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A14": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A15": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A15b": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A16": {
+      "expected": "FAIL",
+      "failed": [
+        "V02",
+        "V07",
+        "V09"
+      ],
+      "verdict": "FAIL"
+    },
+    "A17": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A18": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A18b": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A19": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A20": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A21": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "A22": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "run1": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "run2": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    },
+    "run3": {
+      "expected": "PASS",
+      "failed": [],
+      "verdict": "PASS"
+    }
+  }
+}

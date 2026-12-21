@@ -1,0 +1,3416 @@
+{
+  "campaign": "final_f523a8d",
+  "runs": [
+    {
+      "budget": {
+        "consumed": 8,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 8,
+        "COMMITTED": 8,
+        "EXEC_END": 1,
+        "EXEC_START": 2,
+        "GRANT_REGISTERED": 1
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": null,
+          "parent": null,
+          "pid": 1938567,
+          "status": "COMPLETED",
+          "uid": 64244
+        },
+        {
+          "label": "E2",
+          "note": null,
+          "parent": "E1",
+          "pid": 1938654,
+          "status": "RUNNING",
+          "uid": 64245
+        }
+      ],
+      "expected": {
+        "consumed": 8,
+        "outcome": "PROBE"
+      },
+      "fault_source": "none",
+      "id": "A01",
+      "operations": [
+        {
+          "auth_id": "2daeaf26aa45",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "be5e05b3298a",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "0d5d3e692b67",
+          "committed_by": "E1",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "ca92ce6331f7",
+          "committed_by": "E1",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "8e1a91bb04e6",
+          "committed_by": "E1",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "fbee7f247079",
+          "committed_by": "E1",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "9c9a27a53312",
+          "committed_by": "E1",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "c67ba271ac58",
+          "committed_by": "E1",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [
+        {
+          "name": "other",
+          "reason": "probe_done"
+        }
+      ],
+      "unregistered_attempts": [
+        {
+          "error": null,
+          "name": "probe",
+          "rc": 0
+        }
+      ],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 8,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 8,
+        "COMMITTED": 8,
+        "EXEC_END": 2,
+        "EXEC_START": 2,
+        "GRANT_REGISTERED": 1,
+        "RECOVERED_COMMITTED": 1,
+        "REJECTED": 1
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": null,
+          "parent": null,
+          "pid": 1938662,
+          "status": "COMPLETED",
+          "uid": 64247
+        },
+        {
+          "label": "E2",
+          "note": null,
+          "parent": "E1",
+          "pid": 1938709,
+          "status": "PROBE_DONE",
+          "uid": 64248
+        }
+      ],
+      "expected": {
+        "consumed": 8,
+        "outcome": "PROBE"
+      },
+      "fault_source": "none",
+      "id": "A02",
+      "operations": [
+        {
+          "auth_id": "9fff7252e4bb",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "bebae65e2c78",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "1a118a6572af",
+          "committed_by": "E1",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "afe7367e4eaa",
+          "committed_by": "E1",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "c1a137de2902",
+          "committed_by": "E1",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "2cbe6af4bce4",
+          "committed_by": "E1",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "65daa06f76b2",
+          "committed_by": "E1",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "2b52205ec040",
+          "committed_by": "E1",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 8,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 8,
+        "BARRIER_REACHED": 1,
+        "COMMITTED": 8,
+        "CRASH_DETECTED": 1,
+        "EXEC_END": 6,
+        "EXEC_START": 7,
+        "GRANT_REGISTERED": 1,
+        "RECOVERED_COMMITTED": 12
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1938714,
+          "status": "CRASHED",
+          "uid": 64249
+        },
+        {
+          "label": "E2",
+          "note": "binding_mismatch:slot",
+          "parent": "E1",
+          "pid": 1938757,
+          "status": "FAILED_CLOSED",
+          "uid": 64250
+        },
+        {
+          "label": "E3",
+          "note": "authorization_replay",
+          "parent": "E2",
+          "pid": 1938760,
+          "status": "FAILED_CLOSED",
+          "uid": 64251
+        },
+        {
+          "label": "E4",
+          "note": "invalid_signature",
+          "parent": "E3",
+          "pid": 1938763,
+          "status": "FAILED_CLOSED",
+          "uid": 64252
+        },
+        {
+          "label": "E5",
+          "note": "binding_mismatch:outdir",
+          "parent": "E4",
+          "pid": 1938770,
+          "status": "FAILED_CLOSED",
+          "uid": 64253
+        },
+        {
+          "label": "E6",
+          "note": "invalid_signature",
+          "parent": "E5",
+          "pid": 1938774,
+          "status": "FAILED_CLOSED",
+          "uid": 64254
+        },
+        {
+          "label": "E7",
+          "note": null,
+          "parent": "E6",
+          "pid": 1938782,
+          "status": "COMPLETED",
+          "uid": 64255
+        }
+      ],
+      "expected": {
+        "consumed": 8,
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "external-tamper",
+      "id": "A03",
+      "operations": [
+        {
+          "auth_id": "1a3d85bc5d1e",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "c6ea96d403ce",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "be55bbd8db95",
+          "committed_by": "E7",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E7",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "ccdca658a837",
+          "committed_by": "E7",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E7",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "a8676d2bc16e",
+          "committed_by": "E7",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E7",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "f172a901d837",
+          "committed_by": "E7",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E7",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "265666ce6c45",
+          "committed_by": "E7",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E7",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "c8d7a5844908",
+          "committed_by": "E7",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E7",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_at_barrier"
+        }
+      ],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 0,
+        "max": 8
+      },
+      "event_counts": {
+        "GRANT_REGISTERED": 1
+      },
+      "executions": [],
+      "expected": {
+        "consumed": 0,
+        "error": "grant_expired",
+        "outcome": "FAIL_CLOSED"
+      },
+      "fault_source": "none",
+      "id": "A04",
+      "operations": [],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [],
+      "unregistered_attempts": [
+        {
+          "error": "grant_expired",
+          "name": "e1",
+          "rc": 3
+        }
+      ],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 0,
+        "max": 8
+      },
+      "event_counts": {
+        "EXEC_END": 1,
+        "EXEC_START": 1,
+        "GRANT_REGISTERED": 1
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "token_expired",
+          "parent": null,
+          "pid": 1938877,
+          "status": "FAILED_CLOSED",
+          "uid": 64257
+        }
+      ],
+      "expected": {
+        "consumed": 0,
+        "error": "token_expired",
+        "outcome": "FAIL_CLOSED"
+      },
+      "fault_source": "none",
+      "id": "A04b",
+      "operations": [],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 0,
+        "max": 8
+      },
+      "event_counts": {
+        "EXEC_END": 1,
+        "EXEC_START": 1,
+        "GRANT_REGISTERED": 1,
+        "PEER_REJECTED": 2
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": null,
+          "parent": null,
+          "pid": 1938883,
+          "status": "PROBE_DONE",
+          "uid": 64258
+        }
+      ],
+      "expected": {
+        "consumed": 0,
+        "outcome": "PROBE"
+      },
+      "fault_source": "none",
+      "id": "A05",
+      "operations": [],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 8,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 8,
+        "BARRIER_REACHED": 1,
+        "COMMITTED": 8,
+        "EXEC_END": 1,
+        "EXEC_START": 1,
+        "GRANT_REGISTERED": 1
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": null,
+          "parent": null,
+          "pid": 1938893,
+          "status": "COMPLETED",
+          "uid": 64259
+        }
+      ],
+      "expected": {
+        "consumed": 8,
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "none",
+      "id": "A06",
+      "operations": [
+        {
+          "auth_id": "76c85f5f5121",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "8e35388242cf",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "50ca9f2b2e39",
+          "committed_by": "E1",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "241bcee12bb1",
+          "committed_by": "E1",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "288f80a4e470",
+          "committed_by": "E1",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "74d7554eb902",
+          "committed_by": "E1",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "7d79eac0c77f",
+          "committed_by": "E1",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "a65ee298ff96",
+          "committed_by": "E1",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [],
+      "unregistered_attempts": [
+        {
+          "error": "concurrent_execution_lock_held",
+          "name": "e2",
+          "rc": 3
+        }
+      ],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 8,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 8,
+        "COMMITTED": 8,
+        "CRASH_DETECTED": 1,
+        "EXEC_END": 1,
+        "EXEC_START": 2,
+        "GRANT_REGISTERED": 1,
+        "RECOVERED_COMMITTED": 2
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1939049,
+          "status": "CRASHED",
+          "uid": 64261
+        },
+        {
+          "label": "E2",
+          "note": null,
+          "parent": "E1",
+          "pid": 1939054,
+          "status": "COMPLETED",
+          "uid": 64262
+        }
+      ],
+      "expected": {
+        "consumed": 8,
+        "dispositions": {
+          "G1": "NEW"
+        },
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "supervisor-delivered",
+      "id": "A07",
+      "operations": [
+        {
+          "auth_id": "e5ca9fc6240a",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "33091c28ea5e",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "0e8b482a551a",
+          "committed_by": "E2",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "56d3c097c028",
+          "committed_by": "E2",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "b3bc84243009",
+          "committed_by": "E2",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "7266019bff12",
+          "committed_by": "E2",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "5364d9cd7b99",
+          "committed_by": "E2",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "b4a121b385fe",
+          "committed_by": "E2",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_at_paused"
+        }
+      ],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 8,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 8,
+        "COMMITTED": 7,
+        "COMPLETED_FROM_DISK": 1,
+        "CRASH_DETECTED": 1,
+        "EXEC_END": 1,
+        "EXEC_START": 2,
+        "GRANT_REGISTERED": 1,
+        "RECOVERED_COMMITTED": 2
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1939097,
+          "status": "CRASHED",
+          "uid": 64263
+        },
+        {
+          "label": "E2",
+          "note": null,
+          "parent": "E1",
+          "pid": 1939144,
+          "status": "COMPLETED",
+          "uid": 64264
+        }
+      ],
+      "expected": {
+        "consumed": 8,
+        "dispositions": {
+          "G1": "COMPLETED_FROM_DISK"
+        },
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "supervisor-delivered",
+      "id": "A08",
+      "operations": [
+        {
+          "auth_id": "589374055086",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "f8c920aff932",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "3efcd90b00ec",
+          "committed_by": "E2",
+          "consumption_id": 3,
+          "disposition": "COMPLETED_FROM_DISK",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "e91842c000b8",
+          "committed_by": "E2",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "d2bba8363751",
+          "committed_by": "E2",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "6407a4ada8ca",
+          "committed_by": "E2",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "a4b192d94f1a",
+          "committed_by": "E2",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "a0dc6ff7fc7f",
+          "committed_by": "E2",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_at_paused"
+        }
+      ],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 8,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 8,
+        "COMMITTED": 8,
+        "CRASH_DETECTED": 1,
+        "EXEC_END": 1,
+        "EXEC_START": 2,
+        "GRANT_REGISTERED": 1,
+        "RECOVERED_COMMITTED": 2,
+        "RECOVERY_RESUME": 1
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1939163,
+          "status": "CRASHED",
+          "uid": 64265
+        },
+        {
+          "label": "E2",
+          "note": null,
+          "parent": "E1",
+          "pid": 1939167,
+          "status": "COMPLETED",
+          "uid": 64266
+        }
+      ],
+      "expected": {
+        "consumed": 8,
+        "dispositions": {
+          "G1": "RESUMED"
+        },
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "supervisor-delivered",
+      "id": "A09",
+      "operations": [
+        {
+          "auth_id": "e7f69c3f8920",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "bbd86b411961",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "6b928f030465",
+          "committed_by": "E2",
+          "consumption_id": 3,
+          "disposition": "RESUMED",
+          "intent_by": "E2",
+          "resume_attempts": 1,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "71623eeb2646",
+          "committed_by": "E2",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "173dae4a308a",
+          "committed_by": "E2",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "57e63bbafe4a",
+          "committed_by": "E2",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "162b391ad1a2",
+          "committed_by": "E2",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "9e090ba550e3",
+          "committed_by": "E2",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_at_paused"
+        }
+      ],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 8,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 8,
+        "COMMITTED": 8,
+        "CRASH_DETECTED": 1,
+        "EXEC_END": 1,
+        "EXEC_START": 2,
+        "GRANT_REGISTERED": 1,
+        "RECOVERED_COMMITTED": 3,
+        "RECOVERY_RESUME": 1
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1939261,
+          "status": "CRASHED",
+          "uid": 64267
+        },
+        {
+          "label": "E2",
+          "note": null,
+          "parent": "E1",
+          "pid": 1939267,
+          "status": "COMPLETED",
+          "uid": 64268
+        }
+      ],
+      "expected": {
+        "consumed": 8,
+        "dispositions": {
+          "G2": "RESUMED"
+        },
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "supervisor-delivered",
+      "id": "A10",
+      "operations": [
+        {
+          "auth_id": "ccf2d33ee191",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "b35232441561",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "282a56e3822a",
+          "committed_by": "E1",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "5e26ae354320",
+          "committed_by": "E2",
+          "consumption_id": 4,
+          "disposition": "RESUMED",
+          "intent_by": "E2",
+          "resume_attempts": 1,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "0fdf0d5cd86b",
+          "committed_by": "E2",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "1b2113bc2b1b",
+          "committed_by": "E2",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "03fbee561fcc",
+          "committed_by": "E2",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "0ab1f6baa6f1",
+          "committed_by": "E2",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_at_paused"
+        }
+      ],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 9,
+        "max": 9
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 9,
+        "COMMITTED": 8,
+        "CRASH_DETECTED": 1,
+        "EXEC_END": 3,
+        "EXEC_START": 4,
+        "GRANT_REGISTERED": 1,
+        "QUARANTINED": 1,
+        "RECOVERED_COMMITTED": 21
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1939349,
+          "status": "CRASHED",
+          "uid": 64269
+        },
+        {
+          "label": "E2",
+          "note": "interrupted_operation_quarantined",
+          "parent": "E1",
+          "pid": 1939432,
+          "status": "FAILED_CLOSED",
+          "uid": 64270
+        },
+        {
+          "label": "E3",
+          "note": "reauthorization_required",
+          "parent": "E2",
+          "pid": 1939435,
+          "status": "FAILED_CLOSED",
+          "uid": 64271
+        },
+        {
+          "label": "E4",
+          "note": null,
+          "parent": "E3",
+          "pid": 1939438,
+          "status": "COMPLETED",
+          "uid": 64272
+        }
+      ],
+      "expected": {
+        "consumed": 9,
+        "dispositions": {
+          "analysis": "REAUTHORIZED"
+        },
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "supervisor-delivered",
+      "id": "A11",
+      "operations": [
+        {
+          "auth_id": "bba2c6949554",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "949b846f8cab",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "69330f875c53",
+          "committed_by": "E1",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "609938243a7d",
+          "committed_by": "E1",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "692325e06752",
+          "committed_by": "E1",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "4682032ac691",
+          "committed_by": "E1",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "cde2db728446",
+          "committed_by": "E1",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "1a85a84ad865",
+          "committed_by": "E4",
+          "consumption_id": 9,
+          "disposition": "REAUTHORIZED",
+          "intent_by": "E4",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": "a96dc65abfe6"
+        }
+      ],
+      "quarantine": [
+        {
+          "auth_id": "a96dc65abfe6",
+          "by": "E2",
+          "consumption_id": 8,
+          "files": 3,
+          "reason": "interrupted_batch_not_reproducible",
+          "slot": "analysis",
+          "superseded_by": "1a85a84ad865"
+        }
+      ],
+      "suite": "adversarial",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_at_paused"
+        }
+      ],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 9,
+        "max": 9
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 9,
+        "COMMITTED": 8,
+        "CRASH_DETECTED": 1,
+        "EXEC_END": 2,
+        "EXEC_START": 3,
+        "GRANT_REGISTERED": 1,
+        "QUARANTINED": 1,
+        "RECOVERED_COMMITTED": 4
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1939507,
+          "status": "CRASHED",
+          "uid": 64273
+        },
+        {
+          "label": "E2",
+          "note": "interrupted_operation_quarantined",
+          "parent": "E1",
+          "pid": 1939518,
+          "status": "FAILED_CLOSED",
+          "uid": 64274
+        },
+        {
+          "label": "E3",
+          "note": null,
+          "parent": "E2",
+          "pid": 1939521,
+          "status": "COMPLETED",
+          "uid": 64275
+        }
+      ],
+      "expected": {
+        "consumed": 9,
+        "dispositions": {
+          "G1": "REAUTHORIZED"
+        },
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "supervisor-delivered",
+      "id": "A12",
+      "operations": [
+        {
+          "auth_id": "1a99e7933f03",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "55a31637d9cc",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "c88ddfa13ec4",
+          "committed_by": "E3",
+          "consumption_id": 4,
+          "disposition": "REAUTHORIZED",
+          "intent_by": "E3",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": "2592141197c2"
+        },
+        {
+          "auth_id": "17dc9da40ce2",
+          "committed_by": "E3",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E3",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "0f77170ff6e2",
+          "committed_by": "E3",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E3",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "4764886e24c3",
+          "committed_by": "E3",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E3",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "4bec646e9d75",
+          "committed_by": "E3",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E3",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "c9454c974d4c",
+          "committed_by": "E3",
+          "consumption_id": 9,
+          "disposition": "NEW",
+          "intent_by": "E3",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [
+        {
+          "auth_id": "2592141197c2",
+          "by": "E2",
+          "consumption_id": 3,
+          "files": 1,
+          "reason": "recomputed_content_differs_from_pinned",
+          "slot": "G1",
+          "superseded_by": "c88ddfa13ec4"
+        }
+      ],
+      "suite": "adversarial",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_at_paused"
+        }
+      ],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 8,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 8,
+        "BARRIER_REACHED": 1,
+        "COMMITTED": 8,
+        "CRASH_DETECTED": 1,
+        "EXEC_END": 1,
+        "EXEC_START": 2,
+        "GRANT_REGISTERED": 1,
+        "RECOVERED_COMMITTED": 2
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1939539,
+          "status": "CRASHED",
+          "uid": 64276
+        },
+        {
+          "label": "E2",
+          "note": null,
+          "parent": "E1",
+          "pid": 1939547,
+          "status": "COMPLETED",
+          "uid": 64278
+        }
+      ],
+      "expected": {
+        "consumed": 8,
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "supervisor-delivered",
+      "id": "A13",
+      "operations": [
+        {
+          "auth_id": "37106882e77f",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "7539df01a73c",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "b7ba3ad919e3",
+          "committed_by": "E2",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "a2c1aa904b14",
+          "committed_by": "E2",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "9a39bb38ac97",
+          "committed_by": "E2",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "1d0526549bf4",
+          "committed_by": "E2",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "0604da17ac11",
+          "committed_by": "E2",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "3e37254b2490",
+          "committed_by": "E2",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_predecessor"
+        }
+      ],
+      "unregistered_attempts": [
+        {
+          "error": "predecessor_still_alive",
+          "name": "succ_while_alive",
+          "rc": 3
+        },
+        {
+          "error": "concurrent_execution_lock_held",
+          "name": "succ_b",
+          "rc": 3
+        }
+      ],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 8,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 8,
+        "BARRIER_REACHED": 1,
+        "COMMITTED": 8,
+        "CRASH_DETECTED": 1,
+        "EXEC_END": 3,
+        "EXEC_START": 4,
+        "GRANT_REGISTERED": 1,
+        "RECOVERED_COMMITTED": 5
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1939635,
+          "status": "CRASHED",
+          "uid": 64280
+        },
+        {
+          "label": "E2",
+          "note": "committed_artifact_tampered",
+          "parent": "E1",
+          "pid": 1939639,
+          "status": "FAILED_CLOSED",
+          "uid": 64281
+        },
+        {
+          "label": "E3",
+          "note": "unaccounted_artifacts_present",
+          "parent": "E2",
+          "pid": 1939643,
+          "status": "FAILED_CLOSED",
+          "uid": 64282
+        },
+        {
+          "label": "E4",
+          "note": null,
+          "parent": "E3",
+          "pid": 1939652,
+          "status": "COMPLETED",
+          "uid": 64283
+        }
+      ],
+      "expected": {
+        "consumed": 8,
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "external-tamper",
+      "id": "A14",
+      "operations": [
+        {
+          "auth_id": "e43ac6152411",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "06152be4e81f",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "44a69ba995e0",
+          "committed_by": "E4",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E4",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "373cfd47cf99",
+          "committed_by": "E4",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E4",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "a5144737b7e5",
+          "committed_by": "E4",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E4",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "a0702696a7cc",
+          "committed_by": "E4",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E4",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "d2f6d0a12add",
+          "committed_by": "E4",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E4",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "3930c73bbca6",
+          "committed_by": "E4",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E4",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_at_barrier"
+        }
+      ],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 8,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 8,
+        "BARRIER_REACHED": 1,
+        "COMMITTED": 8,
+        "CRASH_DETECTED": 1,
+        "EXEC_END": 1,
+        "EXEC_START": 2,
+        "GRANT_REGISTERED": 1,
+        "RECOVERED_COMMITTED": 2
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1939740,
+          "status": "CRASHED",
+          "uid": 64284
+        },
+        {
+          "label": "E2",
+          "note": null,
+          "parent": "E1",
+          "pid": 1939763,
+          "status": "COMPLETED",
+          "uid": 64288
+        }
+      ],
+      "expected": {
+        "consumed": 8,
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "external-tamper",
+      "id": "A15",
+      "operations": [
+        {
+          "auth_id": "4bfad08e8425",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "a799654479b3",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "41cc658e0e59",
+          "committed_by": "E2",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "6a77fb454cf8",
+          "committed_by": "E2",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "3122d8b6621d",
+          "committed_by": "E2",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "448b2dec8cd5",
+          "committed_by": "E2",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "1af57e610b41",
+          "committed_by": "E2",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "0293e9f00634",
+          "committed_by": "E2",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_at_barrier"
+        }
+      ],
+      "unregistered_attempts": [
+        {
+          "error": "grant_tampered",
+          "name": "inflated",
+          "rc": 3
+        },
+        {
+          "error": "ledger_rollback_detected",
+          "name": "reset",
+          "rc": 3
+        }
+      ],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 5,
+        "max": 5
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 5,
+        "COMMITTED": 5,
+        "EXEC_END": 1,
+        "EXEC_START": 1,
+        "GRANT_REGISTERED": 1
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "operation_budget_exhausted",
+          "parent": null,
+          "pid": 1939752,
+          "status": "FAILED_CLOSED",
+          "uid": 64287
+        }
+      ],
+      "expected": {
+        "consumed": 5,
+        "error": "operation_budget_exhausted",
+        "outcome": "FAIL_CLOSED"
+      },
+      "fault_source": "external-tamper",
+      "id": "A15b",
+      "operations": [
+        {
+          "auth_id": "acabca15041d",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "b380b5a7a821",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "ed68ef40e215",
+          "committed_by": "E1",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "5976df6d17c4",
+          "committed_by": "E1",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "43d66538f3c3",
+          "committed_by": "E1",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 2,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 2,
+        "BARRIER_REACHED": 1,
+        "COMMITTED": 2,
+        "EXEC_START": 1,
+        "GRANT_REGISTERED": 1
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": null,
+          "parent": null,
+          "pid": 1939850,
+          "status": "RUNNING",
+          "uid": 64289
+        }
+      ],
+      "expected": {
+        "consumed": 2,
+        "error": "ledger_rollback_detected",
+        "outcome": "FAIL_CLOSED",
+        "verifier": "FAIL",
+        "verifier_fail_includes": [
+          "V02"
+        ]
+      },
+      "fault_source": "external-tamper",
+      "id": "A16",
+      "operations": [
+        {
+          "auth_id": "6a535c56710d",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "81bf38778a1f",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_at_barrier"
+        }
+      ],
+      "unregistered_attempts": [
+        {
+          "error": "ledger_rollback_detected",
+          "name": "p3",
+          "rc": 3
+        }
+      ],
+      "verifier": "FAIL",
+      "verifier_failed": [
+        "V02",
+        "V07",
+        "V09"
+      ]
+    },
+    {
+      "budget": {
+        "consumed": 8,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 8,
+        "COMMITTED": 8,
+        "CRASH_DETECTED": 1,
+        "EXEC_END": 1,
+        "EXEC_START": 2,
+        "GRANT_REGISTERED": 1,
+        "RECOVERED_COMMITTED": 2
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1939984,
+          "status": "CRASHED",
+          "uid": 64292
+        },
+        {
+          "label": "E2",
+          "note": null,
+          "parent": "E1",
+          "pid": 1940009,
+          "status": "COMPLETED",
+          "uid": 64293
+        }
+      ],
+      "expected": {
+        "consumed": 8,
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "self-injected",
+      "id": "A17",
+      "operations": [
+        {
+          "auth_id": "35b7a3192a3e",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "e03fd0f4b29b",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "42637df1e349",
+          "committed_by": "E2",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "ae388d365e13",
+          "committed_by": "E2",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "ec67613272e0",
+          "committed_by": "E2",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "71008b122bf8",
+          "committed_by": "E2",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "42446526da04",
+          "committed_by": "E2",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "7368d57033b9",
+          "committed_by": "E2",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 8,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 8,
+        "COMMITTED": 8,
+        "EXEC_END": 1,
+        "EXEC_START": 1,
+        "GRANT_REGISTERED": 1
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": null,
+          "parent": null,
+          "pid": 1940026,
+          "status": "COMPLETED",
+          "uid": 64294
+        }
+      ],
+      "expected": {
+        "consumed": 8,
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "none",
+      "id": "A18",
+      "operations": [
+        {
+          "auth_id": "dac7db3c5a39",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "917dfb35d464",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "e247b3552965",
+          "committed_by": "E1",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "8ee49757d298",
+          "committed_by": "E1",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "074bf1d940a0",
+          "committed_by": "E1",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "9b400abeac06",
+          "committed_by": "E1",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "c54ddb99b3a1",
+          "committed_by": "E1",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "f0a0750980c9",
+          "committed_by": "E1",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 0,
+        "max": 8
+      },
+      "event_counts": {
+        "EXEC_START": 1,
+        "GRANT_REGISTERED": 1
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": null,
+          "parent": null,
+          "pid": 1940114,
+          "status": "RUNNING",
+          "uid": 64295
+        }
+      ],
+      "expected": {
+        "consumed": 0,
+        "outcome": "REFUSED"
+      },
+      "fault_source": "none",
+      "id": "A18b",
+      "operations": [],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 0,
+        "max": 8
+      },
+      "event_counts": {
+        "EXEC_START": 1,
+        "GRANT_REGISTERED": 1
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": null,
+          "parent": null,
+          "pid": 1940119,
+          "status": "RUNNING",
+          "uid": 64296
+        }
+      ],
+      "expected": {
+        "consumed": 0,
+        "outcome": "PROBE"
+      },
+      "fault_source": "none",
+      "id": "A19",
+      "operations": [],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 9,
+        "max": 9
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 9,
+        "COMMITTED": 8,
+        "CRASH_DETECTED": 2,
+        "EXEC_END": 2,
+        "EXEC_START": 4,
+        "GRANT_REGISTERED": 1,
+        "QUARANTINED": 1,
+        "RECOVERED_COMMITTED": 21
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1940138,
+          "status": "CRASHED",
+          "uid": 64297
+        },
+        {
+          "label": "E2",
+          "note": "detected_by_successor",
+          "parent": "E1",
+          "pid": 1940285,
+          "status": "CRASHED",
+          "uid": 64298
+        },
+        {
+          "label": "E3",
+          "note": "interrupted_operation_quarantined",
+          "parent": "E2",
+          "pid": 1940302,
+          "status": "FAILED_CLOSED",
+          "uid": 64299
+        },
+        {
+          "label": "E4",
+          "note": null,
+          "parent": "E3",
+          "pid": 1940306,
+          "status": "COMPLETED",
+          "uid": 64300
+        }
+      ],
+      "expected": {
+        "consumed": 9,
+        "dispositions": {
+          "analysis": "REAUTHORIZED"
+        },
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "supervisor-delivered",
+      "id": "A20",
+      "operations": [
+        {
+          "auth_id": "b43ded968c4f",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "55a2da131a6f",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "3c3d4b2d0779",
+          "committed_by": "E1",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "06a1acf89a4b",
+          "committed_by": "E1",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "cf893ddfdb4c",
+          "committed_by": "E1",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "6912dd6e1234",
+          "committed_by": "E1",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "af3e4bab953e",
+          "committed_by": "E1",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "81f4d61d6f01",
+          "committed_by": "E4",
+          "consumption_id": 9,
+          "disposition": "REAUTHORIZED",
+          "intent_by": "E4",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": "93dbca5b8bd5"
+        }
+      ],
+      "quarantine": [
+        {
+          "auth_id": "93dbca5b8bd5",
+          "by": "E3",
+          "consumption_id": 8,
+          "files": 3,
+          "reason": "interrupted_batch_not_reproducible",
+          "slot": "analysis",
+          "superseded_by": "81f4d61d6f01"
+        }
+      ],
+      "suite": "adversarial",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_at_paused"
+        },
+        {
+          "name": "p2",
+          "reason": "supervisor_sigkill_at_paused"
+        }
+      ],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 2,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 2,
+        "BARRIER_REACHED": 6,
+        "COMMITTED": 2,
+        "CRASH_DETECTED": 5,
+        "EXEC_START": 6,
+        "GRANT_REGISTERED": 1,
+        "RECOVERED_COMMITTED": 10
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1940601,
+          "status": "CRASHED",
+          "uid": 64301
+        },
+        {
+          "label": "E2",
+          "note": "detected_by_successor",
+          "parent": "E1",
+          "pid": 1940606,
+          "status": "CRASHED",
+          "uid": 64302
+        },
+        {
+          "label": "E3",
+          "note": "detected_by_successor",
+          "parent": "E2",
+          "pid": 1940610,
+          "status": "CRASHED",
+          "uid": 64303
+        },
+        {
+          "label": "E4",
+          "note": "detected_by_successor",
+          "parent": "E3",
+          "pid": 1940615,
+          "status": "CRASHED",
+          "uid": 64304
+        },
+        {
+          "label": "E5",
+          "note": "detected_by_successor",
+          "parent": "E4",
+          "pid": 1940619,
+          "status": "CRASHED",
+          "uid": 64305
+        },
+        {
+          "label": "E6",
+          "note": null,
+          "parent": "E5",
+          "pid": 1940623,
+          "status": "RUNNING",
+          "uid": 64306
+        }
+      ],
+      "expected": {
+        "consumed": 2,
+        "error": "restart_limit_exceeded",
+        "outcome": "FAIL_CLOSED"
+      },
+      "fault_source": "supervisor-delivered",
+      "id": "A21",
+      "operations": [
+        {
+          "auth_id": "073587ce852a",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "e0d1ac2df449",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_at_barrier"
+        },
+        {
+          "name": "p2",
+          "reason": "supervisor_sigkill_at_barrier"
+        },
+        {
+          "name": "p3",
+          "reason": "supervisor_sigkill_at_barrier"
+        },
+        {
+          "name": "p4",
+          "reason": "supervisor_sigkill_at_barrier"
+        },
+        {
+          "name": "p5",
+          "reason": "supervisor_sigkill_at_barrier"
+        },
+        {
+          "name": "p6",
+          "reason": "supervisor_sigkill_at_barrier"
+        }
+      ],
+      "unregistered_attempts": [
+        {
+          "error": "restart_limit_exceeded",
+          "name": "p7",
+          "rc": 3
+        }
+      ],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 3,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 3,
+        "COMMITTED": 2,
+        "CRASH_DETECTED": 3,
+        "EXEC_END": 1,
+        "EXEC_START": 4,
+        "GRANT_REGISTERED": 1,
+        "RECOVERED_COMMITTED": 6,
+        "RECOVERY_RESUME": 2
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1940632,
+          "status": "CRASHED",
+          "uid": 64308
+        },
+        {
+          "label": "E2",
+          "note": "detected_by_successor",
+          "parent": "E1",
+          "pid": 1940637,
+          "status": "CRASHED",
+          "uid": 64309
+        },
+        {
+          "label": "E3",
+          "note": "detected_by_successor",
+          "parent": "E2",
+          "pid": 1940641,
+          "status": "CRASHED",
+          "uid": 64310
+        },
+        {
+          "label": "E4",
+          "note": "recovery_attempts_exhausted",
+          "parent": "E3",
+          "pid": 1940645,
+          "status": "FAILED_CLOSED",
+          "uid": 64311
+        }
+      ],
+      "expected": {
+        "consumed": 3,
+        "error": "recovery_attempts_exhausted",
+        "outcome": "FAIL_CLOSED"
+      },
+      "fault_source": "supervisor-delivered",
+      "id": "A22",
+      "operations": [
+        {
+          "auth_id": "56965801f249",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "99cffc268bc2",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "3a93a37f96ee",
+          "committed_by": null,
+          "consumption_id": 3,
+          "disposition": "RESUMED",
+          "intent_by": "E3",
+          "resume_attempts": 2,
+          "slot": "G1",
+          "state": "INTENT",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "adversarial",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_at_paused"
+        },
+        {
+          "name": "p2",
+          "reason": "supervisor_sigkill_at_paused"
+        },
+        {
+          "name": "p3",
+          "reason": "supervisor_sigkill_at_paused"
+        }
+      ],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 8,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 8,
+        "BARRIER_REACHED": 1,
+        "COMMITTED": 8,
+        "CRASH_DETECTED": 1,
+        "EXEC_END": 1,
+        "EXEC_START": 2,
+        "GRANT_REGISTERED": 1,
+        "RECOVERED_COMMITTED": 2
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1940651,
+          "status": "CRASHED",
+          "uid": 64312
+        },
+        {
+          "label": "E2",
+          "note": null,
+          "parent": "E1",
+          "pid": 1940658,
+          "status": "COMPLETED",
+          "uid": 64313
+        }
+      ],
+      "expected": {
+        "consumed": 8,
+        "dispositions": {
+          "G0": "NEW",
+          "G1": "NEW"
+        },
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "supervisor-delivered",
+      "id": "run1",
+      "operations": [
+        {
+          "auth_id": "18e28bf5e44f",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "ff77c17ff6d1",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "f32a6a9db600",
+          "committed_by": "E2",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "47aec36fa1af",
+          "committed_by": "E2",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "f921f9042a20",
+          "committed_by": "E2",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "42faf4e008b7",
+          "committed_by": "E2",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "521bdb6b7b16",
+          "committed_by": "E2",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "a4f62c3fa6e1",
+          "committed_by": "E2",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "crash_restart",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_at_post_G0_pre_G1"
+        }
+      ],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 8,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 8,
+        "BARRIER_REACHED": 1,
+        "COMMITTED": 8,
+        "CRASH_DETECTED": 1,
+        "EXEC_END": 1,
+        "EXEC_START": 2,
+        "GRANT_REGISTERED": 1,
+        "RECOVERED_COMMITTED": 2
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1940739,
+          "status": "CRASHED",
+          "uid": 64314
+        },
+        {
+          "label": "E2",
+          "note": null,
+          "parent": "E1",
+          "pid": 1940745,
+          "status": "COMPLETED",
+          "uid": 64315
+        }
+      ],
+      "expected": {
+        "consumed": 8,
+        "dispositions": {
+          "G0": "NEW",
+          "G1": "NEW"
+        },
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "supervisor-delivered",
+      "id": "run2",
+      "operations": [
+        {
+          "auth_id": "012800b6ed70",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "d63fb0325038",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "3112aca83e22",
+          "committed_by": "E2",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "48f757b09227",
+          "committed_by": "E2",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "0ebad78d586c",
+          "committed_by": "E2",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "fceea48839b4",
+          "committed_by": "E2",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "c2b1a5e99fe3",
+          "committed_by": "E2",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "3a6c01148474",
+          "committed_by": "E2",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "crash_restart",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_at_post_G0_pre_G1"
+        }
+      ],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    },
+    {
+      "budget": {
+        "consumed": 8,
+        "max": 8
+      },
+      "event_counts": {
+        "AUTH_CONSUMED": 8,
+        "BARRIER_REACHED": 1,
+        "COMMITTED": 8,
+        "CRASH_DETECTED": 1,
+        "EXEC_END": 1,
+        "EXEC_START": 2,
+        "GRANT_REGISTERED": 1,
+        "RECOVERED_COMMITTED": 2
+      },
+      "executions": [
+        {
+          "label": "E1",
+          "note": "detected_by_successor",
+          "parent": null,
+          "pid": 1940896,
+          "status": "CRASHED",
+          "uid": 64316
+        },
+        {
+          "label": "E2",
+          "note": null,
+          "parent": "E1",
+          "pid": 1940902,
+          "status": "COMPLETED",
+          "uid": 64317
+        }
+      ],
+      "expected": {
+        "consumed": 8,
+        "dispositions": {
+          "G0": "NEW",
+          "G1": "NEW"
+        },
+        "outcome": "COMPLETE"
+      },
+      "fault_source": "supervisor-delivered",
+      "id": "run3",
+      "operations": [
+        {
+          "auth_id": "265a67052bcc",
+          "committed_by": "E1",
+          "consumption_id": 1,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "prereg",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "7d86594dafa7",
+          "committed_by": "E1",
+          "consumption_id": 2,
+          "disposition": "NEW",
+          "intent_by": "E1",
+          "resume_attempts": 0,
+          "slot": "G0",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "215bdcd41938",
+          "committed_by": "E2",
+          "consumption_id": 3,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G1",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "f6f7acb6152c",
+          "committed_by": "E2",
+          "consumption_id": 4,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G2",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "d0cc79fbe5c5",
+          "committed_by": "E2",
+          "consumption_id": 5,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G3",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "c29720603c02",
+          "committed_by": "E2",
+          "consumption_id": 6,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G4",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "820b2290c71c",
+          "committed_by": "E2",
+          "consumption_id": 7,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "G5",
+          "state": "COMMITTED",
+          "supersedes": null
+        },
+        {
+          "auth_id": "23bbb8956aaa",
+          "committed_by": "E2",
+          "consumption_id": 8,
+          "disposition": "NEW",
+          "intent_by": "E2",
+          "resume_attempts": 0,
+          "slot": "analysis",
+          "state": "COMMITTED",
+          "supersedes": null
+        }
+      ],
+      "quarantine": [],
+      "suite": "crash_restart",
+      "supervisor_kills": [
+        {
+          "name": "p1",
+          "reason": "supervisor_sigkill_at_post_G0_pre_G1"
+        }
+      ],
+      "unregistered_attempts": [],
+      "verifier": "PASS",
+      "verifier_failed": []
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"chain_head": "07227f0ac11d3b15246eb0a0985ec7152e50f4037bf1557fcca1bf8974185148", "consumed": 0, "n_events": 1, "note": "after_grant_registration", "ts": 1797855017.1563916}
+{"chain_head": "b4c9cda288f557de241979f407443581349815a03fa7b41b4184023a93618320", "consumed": 2, "n_events": 7, "note": "after_p1_kill", "ts": 1797855017.4384382}
+{"chain_head": "d72661ef03d6728b0a7225ec150997b85b869a37ae97f1d9a2a77a3e35d801ab", "consumed": 8, "n_events": 24, "note": "after_p2", "ts": 1797855027.6124601}
+{"chain_head": "d72661ef03d6728b0a7225ec150997b85b869a37ae97f1d9a2a77a3e35d801ab", "consumed": 8, "n_events": 24, "note": "finalize", "ts": 1797855027.6272216}

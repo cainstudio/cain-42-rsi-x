@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "passed": 4,
+  "total": 4,
+  "results": [
+    [
+      "authorized_write",
+      true
+    ],
+    [
+      "replay_blocked_state_unchanged",
+      true
+    ],
+    [
+      "wrong_binding_blocked",
+      true
+    ],
+    [
+      "bad_signature_blocked",
+      true
+    ]
+  ]
+}

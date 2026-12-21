@@ -1,0 +1,58 @@
+{
+  "checks": {
+    "V01": {
+      "failures": [],
+      "pass": true
+    },
+    "V02": {
+      "failures": [],
+      "pass": true
+    },
+    "V03": {
+      "failures": [],
+      "pass": true
+    },
+    "V04": {
+      "failures": [],
+      "pass": true
+    },
+    "V05": {
+      "failures": [],
+      "pass": true
+    },
+    "V06": {
+      "failures": [],
+      "pass": true
+    },
+    "V07": {
+      "failures": [],
+      "pass": true
+    },
+    "V08": {
+      "failures": [],
+      "pass": true
+    },
+    "V09": {
+      "failures": [],
+      "pass": true
+    },
+    "V10": {
+      "failures": [],
+      "pass": true
+    },
+    "V11": {
+      "failures": [],
+      "pass": true
+    },
+    "V12": {
+      "failures": [],
+      "note": "no SHA256SUMS supplied; seal-level integrity only (V01)",
+      "pass": true
+    }
+  },
+  "failed_checks": [],
+  "run_id": "A14",
+  "test_id": "A14",
+  "verdict": "PASS",
+  "verifier": "cain42-stage10_14-verify14"
+}

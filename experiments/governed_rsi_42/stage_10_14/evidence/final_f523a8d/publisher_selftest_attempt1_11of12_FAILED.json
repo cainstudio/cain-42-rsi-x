@@ -1,0 +1,108 @@
+{
+  "suite": "publisher_selftest",
+  "passed": 11,
+  "total": 12,
+  "results": [
+    {
+      "id": "P00",
+      "case": "control: clean campaign + real commit is STAGED",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "P01",
+      "case": "DEV source commit refused (G1)",
+      "pass": true,
+      "detail": [
+        "G1: DEV (uncommitted) campaign cannot be published as evidence"
+      ]
+    },
+    {
+      "id": "P02",
+      "case": "tampered evidence refused (G2 verifier)",
+      "pass": true,
+      "detail": [
+        "G2: run2 verifier FAIL (expected PASS) ['V01', 'V07']"
+      ]
+    },
+    {
+      "id": "P03",
+      "case": "incomplete results refused (G3)",
+      "pass": true,
+      "detail": [
+        "G3: adversarial_results.json 21/22"
+      ]
+    },
+    {
+      "id": "P04",
+      "case": "token-format string refused (G4)",
+      "pass": true,
+      "detail": [
+        "G4: secret scan hits: [('/tmp/pub14test_yhw3dmqo/c4/notes.txt', 'github-token-format fpr=d0437aca19f0')]"
+      ]
+    },
+    {
+      "id": "P05",
+      "case": "*.key file refused (G4)",
+      "pass": true,
+      "detail": [
+        "G4: secret scan hits: [('/tmp/pub14test_yhw3dmqo/c4b/authority_ed25519.key', 'private-key-file')]"
+      ]
+    },
+    {
+      "id": "P06",
+      "case": "re-staging over existing evidence refused (G5)",
+      "pass": true,
+      "detail": [
+        "G5: /tmp/pub14test_yhw3dmqo/clone/experiments/governed_rsi_42/stage_10_14/evidence/c0 already exists (historical evidence is never overwritten)"
+      ]
+    },
+    {
+      "id": "P07",
+      "case": "push to main refused; only PUBLISH_FAILED",
+      "pass": true,
+      "detail": [
+        1,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "P08",
+      "case": "failed git push -> PUBLISH_FAILED only",
+      "pass": true,
+      "detail": [
+        1,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "P09",
+      "case": "successful push -> PUBLISH_OK only after remote == local",
+      "pass": false,
+      "detail": [
+        1,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "P10",
+      "case": "reuse of a log dir with an existing marker refused",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "id": "P11",
+      "case": "dirty working tree refused",
+      "pass": true,
+      "detail": [
+        1,
+        false,
+        true
+      ]
+    }
+  ]
+}

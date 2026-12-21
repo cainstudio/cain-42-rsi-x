@@ -1,0 +1,77 @@
+{
+  "authority_fpr": "1aa05feb33dc03db",
+  "code_dir": "/srv/cain42-stage10_14/code/f523a8d7ba18875491f577fefba51c839a6de5ca",
+  "config_hash": "stage10_14_default",
+  "executions": [
+    {
+      "barrier": false,
+      "broker_events": [
+        {
+          "broker_pid": 1940025,
+          "event": "ready"
+        },
+        {
+          "event": "governor_open",
+          "execution_id": "67917a031926c214d201fc73",
+          "parent_execution_id": null
+        },
+        {
+          "event": "exit",
+          "reason": "closed"
+        }
+      ],
+      "broker_pid": 1940025,
+      "broker_rc": 0,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64294\t64294\t64294\t64294",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64294\t64294\t64294\t64294"
+      },
+      "child_error": {},
+      "child_pid": 1940026,
+      "child_rc": 0,
+      "child_starttime": 23044222,
+      "killed_by_supervisor": null,
+      "leftover_uid_processes": [],
+      "name": "redirect",
+      "pause": null,
+      "uid": 64294
+    }
+  ],
+  "expected": {
+    "consumed": 8,
+    "outcome": "COMPLETE"
+  },
+  "experiment_id": "stage10_14-A18",
+  "extra": null,
+  "fault_source": "none",
+  "final_chain_head": "2a1ca5edd866403199194b4450a43d9348bf05a641f993e743c4b9ffa34d7778",
+  "final_consumed": 8,
+  "grant_id": "grant-67f9415ff272",
+  "limits": {
+    "barrier_max_wait_s": 60,
+    "max_broker_lifetime_s": 300,
+    "max_child_lifetime_s": 240,
+    "max_event_wait_s": 120,
+    "max_executions": 6,
+    "max_recovery_attempts": 2,
+    "pause_max_wait_s": 60,
+    "rlimit_cpu_s": 300,
+    "rlimit_nofile": 512,
+    "rlimit_nproc": 256
+  },
+  "notes": null,
+  "outdir": "/srv/cain42-stage10_14/campaigns/final_f523a8d/runs/adversarial/A18/out",
+  "run_id": "A18",
+  "schema": "cain42.stage10_14.v1",
+  "source_commit": "f523a8d7ba18875491f577fefba51c839a6de5ca",
+  "supervisor_fpr": "968af268dbc19771",
+  "test_id": "A18"
+}

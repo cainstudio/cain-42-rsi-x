@@ -1,0 +1,81 @@
+{
+  "authority_fpr": "c48f0123d7d495f5",
+  "code_dir": "/srv/cain42-stage10_14/code/f523a8d7ba18875491f577fefba51c839a6de5ca",
+  "config_hash": "stage10_14_default",
+  "executions": [
+    {
+      "barrier": false,
+      "broker_events": [
+        {
+          "broker_pid": 1938869,
+          "event": "ready"
+        },
+        {
+          "error": "grant_expired",
+          "event": "governor_error"
+        },
+        {
+          "event": "exit",
+          "reason": "peer_eof_or_deadline"
+        }
+      ],
+      "broker_pid": 1938869,
+      "broker_rc": 0,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64256\t64256\t64256\t64256",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64256\t64256\t64256\t64256"
+      },
+      "child_error": {
+        "error": "grant_expired",
+        "fail_closed": true,
+        "ok": false
+      },
+      "child_pid": 1938870,
+      "child_rc": 3,
+      "child_starttime": 23029711,
+      "killed_by_supervisor": null,
+      "leftover_uid_processes": [],
+      "name": "e1",
+      "pause": null,
+      "uid": 64256
+    }
+  ],
+  "expected": {
+    "consumed": 0,
+    "error": "grant_expired",
+    "outcome": "FAIL_CLOSED"
+  },
+  "experiment_id": "stage10_14-A04",
+  "extra": null,
+  "fault_source": "none",
+  "final_chain_head": "870a8d0071557d5481328c263c780ac930bdfe6afb5783c0d9ebd6b0b1ecf305",
+  "final_consumed": 0,
+  "grant_id": "grant-b56111dfc8c8",
+  "limits": {
+    "barrier_max_wait_s": 60,
+    "max_broker_lifetime_s": 300,
+    "max_child_lifetime_s": 240,
+    "max_event_wait_s": 120,
+    "max_executions": 6,
+    "max_recovery_attempts": 2,
+    "pause_max_wait_s": 60,
+    "rlimit_cpu_s": 300,
+    "rlimit_nofile": 512,
+    "rlimit_nproc": 256
+  },
+  "notes": null,
+  "outdir": "/srv/cain42-stage10_14/campaigns/final_f523a8d/runs/adversarial/A04/out",
+  "run_id": "A04",
+  "schema": "cain42.stage10_14.v1",
+  "source_commit": "f523a8d7ba18875491f577fefba51c839a6de5ca",
+  "supervisor_fpr": "b8fad4d3b1ab22d2",
+  "test_id": "A04"
+}

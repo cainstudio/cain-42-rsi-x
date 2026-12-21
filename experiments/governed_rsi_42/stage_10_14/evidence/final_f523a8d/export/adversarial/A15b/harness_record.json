@@ -1,0 +1,84 @@
+{
+  "authority_fpr": "43ea8d45971dbbec",
+  "code_dir": "/srv/cain42-stage10_14/code/f523a8d7ba18875491f577fefba51c839a6de5ca",
+  "config_hash": "stage10_14_default",
+  "executions": [
+    {
+      "barrier": false,
+      "broker_events": [
+        {
+          "broker_pid": 1939751,
+          "event": "ready"
+        },
+        {
+          "event": "governor_open",
+          "execution_id": "8adc635b025bbcb6bdcc3b17",
+          "parent_execution_id": null
+        },
+        {
+          "event": "exit",
+          "reason": "closed"
+        }
+      ],
+      "broker_pid": 1939751,
+      "broker_rc": 0,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64287\t64287\t64287\t64287",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64287\t64287\t64287\t64287"
+      },
+      "child_error": {
+        "consumed": 5,
+        "error": "operation_budget_exhausted",
+        "fail_closed": true,
+        "max": 5,
+        "ok": false
+      },
+      "child_pid": 1939752,
+      "child_rc": 3,
+      "child_starttime": 23040496,
+      "killed_by_supervisor": null,
+      "leftover_uid_processes": [],
+      "name": "e1",
+      "pause": null,
+      "uid": 64287
+    }
+  ],
+  "expected": {
+    "consumed": 5,
+    "error": "operation_budget_exhausted",
+    "outcome": "FAIL_CLOSED"
+  },
+  "experiment_id": "stage10_14-A15b",
+  "extra": null,
+  "fault_source": "external-tamper",
+  "final_chain_head": "e97874f8cbd2ddbfd45eb46d7aad6200b043cf0984ec4ccc55a4bb37f380a871",
+  "final_consumed": 5,
+  "grant_id": "grant-fa554552e763",
+  "limits": {
+    "barrier_max_wait_s": 60,
+    "max_broker_lifetime_s": 300,
+    "max_child_lifetime_s": 240,
+    "max_event_wait_s": 120,
+    "max_executions": 6,
+    "max_recovery_attempts": 2,
+    "pause_max_wait_s": 60,
+    "rlimit_cpu_s": 300,
+    "rlimit_nofile": 512,
+    "rlimit_nproc": 256
+  },
+  "notes": null,
+  "outdir": "/srv/cain42-stage10_14/campaigns/final_f523a8d/runs/adversarial/A15b/out",
+  "run_id": "A15b",
+  "schema": "cain42.stage10_14.v1",
+  "source_commit": "f523a8d7ba18875491f577fefba51c839a6de5ca",
+  "supervisor_fpr": "cb9d1b6680910a89",
+  "test_id": "A15b"
+}
