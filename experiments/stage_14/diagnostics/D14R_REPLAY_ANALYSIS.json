@@ -1,0 +1,787 @@
+{
+ "all_lineages_complete": true,
+ "by_arm_phase": {
+  "B13_FULL|after_first_retain": {
+   "any_cand_gain_gt_0.02": {
+    "n": 53,
+    "rate": 0.0755
+   },
+   "clone_rejection_rate": {
+    "mean": 0.29,
+    "median": 0.2857,
+    "n": 53
+   },
+   "libop_share": {
+    "mean": 0.2956,
+    "median": 0.2916666666666667,
+    "n": 53
+   },
+   "max_truth_gain": {
+    "mean": 0.00489,
+    "median": 0.002309,
+    "n": 53
+   },
+   "precision_retained_truth_gt_0": {
+    "n": 2,
+    "rate": 1.0
+   },
+   "retained": {
+    "n": 53,
+    "rate": 0.0377
+   }
+  },
+  "B13_FULL|before_first_retain": {
+   "any_cand_gain_gt_0.02": {
+    "n": 11,
+    "rate": 1.0
+   },
+   "clone_rejection_rate": {
+    "mean": 0.54817,
+    "median": 0.6308,
+    "n": 11
+   },
+   "libop_share": {
+    "mean": 0.30682,
+    "median": 0.25,
+    "n": 11
+   },
+   "max_truth_gain": {
+    "mean": 0.0802,
+    "median": 0.078189,
+    "n": 11
+   },
+   "precision_retained_truth_gt_0": {
+    "n": 8,
+    "rate": 1.0
+   },
+   "retained": {
+    "n": 11,
+    "rate": 0.7273
+   }
+  },
+  "B13_LIB_FROZEN|after_first_retain": {
+   "any_cand_gain_gt_0.02": {
+    "n": 54,
+    "rate": 0.2778
+   },
+   "clone_rejection_rate": {
+    "mean": 0.32884,
+    "median": 0.3143,
+    "n": 54
+   },
+   "libop_share": {
+    "mean": 0.27238,
+    "median": 0.25,
+    "n": 54
+   },
+   "max_truth_gain": {
+    "mean": 0.01225,
+    "median": 0.006954,
+    "n": 54
+   },
+   "precision_retained_truth_gt_0": {
+    "n": 3,
+    "rate": 0.6667
+   },
+   "retained": {
+    "n": 54,
+    "rate": 0.0556
+   }
+  },
+  "B13_LIB_FROZEN|before_first_retain": {
+   "any_cand_gain_gt_0.02": {
+    "n": 10,
+    "rate": 1.0
+   },
+   "clone_rejection_rate": {
+    "mean": 0.58373,
+    "median": 0.625,
+    "n": 10
+   },
+   "libop_share": {
+    "mean": 0.2625,
+    "median": 0.3333333333333333,
+    "n": 10
+   },
+   "max_truth_gain": {
+    "mean": 0.08683,
+    "median": 0.091702,
+    "n": 10
+   },
+   "precision_retained_truth_gt_0": {
+    "n": 8,
+    "rate": 1.0
+   },
+   "retained": {
+    "n": 10,
+    "rate": 0.8
+   }
+  },
+  "B13_META|after_first_retain": {
+   "any_cand_gain_gt_0.02": {
+    "n": 47,
+    "rate": 0.1277
+   },
+   "clone_rejection_rate": {
+    "mean": 0.26932,
+    "median": 0.2647,
+    "n": 47
+   },
+   "libop_share": {
+    "mean": 0.23848,
+    "median": 0.20833333333333334,
+    "n": 47
+   },
+   "max_truth_gain": {
+    "mean": 0.00623,
+    "median": 0.004346,
+    "n": 47
+   },
+   "precision_retained_truth_gt_0": {
+    "n": 1,
+    "rate": 0.0
+   },
+   "retained": {
+    "n": 47,
+    "rate": 0.0213
+   }
+  },
+  "B13_META|before_first_retain": {
+   "any_cand_gain_gt_0.02": {
+    "n": 17,
+    "rate": 0.8824
+   },
+   "clone_rejection_rate": {
+    "mean": 0.53506,
+    "median": 0.5,
+    "n": 17
+   },
+   "libop_share": {
+    "mean": 0.05147,
+    "median": 0.0,
+    "n": 17
+   },
+   "max_truth_gain": {
+    "mean": 0.06459,
+    "median": 0.050522,
+    "n": 17
+   },
+   "precision_retained_truth_gt_0": {
+    "n": 7,
+    "rate": 0.8571
+   },
+   "retained": {
+    "n": 17,
+    "rate": 0.4118
+   }
+  },
+  "B13_NONE_ADAPT|after_first_retain": {
+   "any_cand_gain_gt_0.02": {
+    "n": 47,
+    "rate": 0.1277
+   },
+   "clone_rejection_rate": {
+    "mean": 0.24974,
+    "median": 0.2258,
+    "n": 47
+   },
+   "libop_share": {
+    "mean": 0.21986,
+    "median": 0.20833333333333334,
+    "n": 47
+   },
+   "max_truth_gain": {
+    "mean": 0.00527,
+    "median": 0.002684,
+    "n": 47
+   },
+   "precision_retained_truth_gt_0": null,
+   "retained": {
+    "n": 47,
+    "rate": 0.0
+   }
+  },
+  "B13_NONE_ADAPT|before_first_retain": {
+   "any_cand_gain_gt_0.02": {
+    "n": 17,
+    "rate": 0.6471
+   },
+   "clone_rejection_rate": {
+    "mean": 0.65191,
+    "median": 0.6667,
+    "n": 17
+   },
+   "libop_share": {
+    "mean": 0.0,
+    "median": 0.0,
+    "n": 17
+   },
+   "max_truth_gain": {
+    "mean": 0.04746,
+    "median": 0.038158,
+    "n": 17
+   },
+   "precision_retained_truth_gt_0": {
+    "n": 8,
+    "rate": 1.0
+   },
+   "retained": {
+    "n": 17,
+    "rate": 0.4706
+   }
+  },
+  "B13_NONE_FROZEN|after_first_retain": {
+   "any_cand_gain_gt_0.02": {
+    "n": 54,
+    "rate": 0.1296
+   },
+   "clone_rejection_rate": {
+    "mean": 0.32198,
+    "median": 0.3514,
+    "n": 54
+   },
+   "libop_share": {
+    "mean": 0.25309,
+    "median": 0.25,
+    "n": 54
+   },
+   "max_truth_gain": {
+    "mean": 0.00676,
+    "median": 0.002564,
+    "n": 54
+   },
+   "precision_retained_truth_gt_0": {
+    "n": 1,
+    "rate": 1.0
+   },
+   "retained": {
+    "n": 54,
+    "rate": 0.0185
+   }
+  },
+  "B13_NONE_FROZEN|before_first_retain": {
+   "any_cand_gain_gt_0.02": {
+    "n": 10,
+    "rate": 1.0
+   },
+   "clone_rejection_rate": {
+    "mean": 0.70727,
+    "median": 0.7778,
+    "n": 10
+   },
+   "libop_share": {
+    "mean": 0.0,
+    "median": 0.0,
+    "n": 10
+   },
+   "max_truth_gain": {
+    "mean": 0.07564,
+    "median": 0.063906,
+    "n": 10
+   },
+   "precision_retained_truth_gt_0": {
+    "n": 8,
+    "rate": 1.0
+   },
+   "retained": {
+    "n": 10,
+    "rate": 0.8
+   }
+  },
+  "B13_SCRAMBLED|after_first_retain": {
+   "any_cand_gain_gt_0.02": {
+    "n": 40,
+    "rate": 0.05
+   },
+   "clone_rejection_rate": {
+    "mean": 0.34251,
+    "median": 0.3333,
+    "n": 40
+   },
+   "libop_share": {
+    "mean": 0.21458,
+    "median": 0.20833333333333334,
+    "n": 40
+   },
+   "max_truth_gain": {
+    "mean": 0.00189,
+    "median": 0.000127,
+    "n": 40
+   },
+   "precision_retained_truth_gt_0": {
+    "n": 2,
+    "rate": 0.5
+   },
+   "retained": {
+    "n": 40,
+    "rate": 0.05
+   }
+  },
+  "B13_SCRAMBLED|before_first_retain": {
+   "any_cand_gain_gt_0.02": {
+    "n": 24,
+    "rate": 0.5417
+   },
+   "clone_rejection_rate": {
+    "mean": 0.53847,
+    "median": 0.5636,
+    "n": 24
+   },
+   "libop_share": {
+    "mean": 0.27951,
+    "median": 0.2916666666666667,
+    "n": 24
+   },
+   "max_truth_gain": {
+    "mean": 0.0338,
+    "median": 0.028383,
+    "n": 24
+   },
+   "precision_retained_truth_gt_0": {
+    "n": 7,
+    "rate": 1.0
+   },
+   "retained": {
+    "n": 24,
+    "rate": 0.2917
+   }
+  }
+ },
+ "by_phase": {
+  "after_first_retain": {
+   "any_cand_gain_gt_0.0": {
+    "n": 295,
+    "rate": 0.6746
+   },
+   "any_cand_gain_gt_0.01": {
+    "n": 295,
+    "rate": 0.2915
+   },
+   "any_cand_gain_gt_0.02": {
+    "n": 295,
+    "rate": 0.1356
+   },
+   "any_cand_gain_gt_0.03": {
+    "n": 295,
+    "rate": 0.0644
+   },
+   "clone_rejection_rate": {
+    "mean": 0.30037,
+    "median": 0.2941,
+    "n": 295
+   },
+   "dup_screen_vs_earlier": {
+    "mean": 3.37288,
+    "median": 3,
+    "n": 295
+   },
+   "dup_screen_vs_incumbent": {
+    "mean": 0.78644,
+    "median": 0,
+    "n": 295
+   },
+   "finalist_truth_gain": {
+    "mean": -0.01111,
+    "median": -0.005991,
+    "n": 590
+   },
+   "finalist_val_diff": {
+    "mean": -0.00859,
+    "median": -0.00328,
+    "n": 590
+   },
+   "given_any_gt_0.01:best_good_finalist": {
+    "n": 86,
+    "rate": 0.5698
+   },
+   "given_any_gt_0.01:best_good_refined": {
+    "n": 86,
+    "rate": 0.7674
+   },
+   "given_any_gt_0.01:retained": {
+    "n": 86,
+    "rate": 0.0698
+   },
+   "given_any_gt_0.01:retained_a_good_one": {
+    "n": 86,
+    "rate": 0.0233
+   },
+   "given_any_gt_0.02:best_good_finalist": {
+    "n": 40,
+    "rate": 0.525
+   },
+   "given_any_gt_0.02:best_good_refined": {
+    "n": 40,
+    "rate": 0.75
+   },
+   "given_any_gt_0.02:retained": {
+    "n": 40,
+    "rate": 0.05
+   },
+   "given_any_gt_0.02:retained_a_good_one": {
+    "n": 40,
+    "rate": 0.025
+   },
+   "given_any_gt_0.03:best_good_finalist": {
+    "n": 19,
+    "rate": 0.4737
+   },
+   "given_any_gt_0.03:best_good_refined": {
+    "n": 19,
+    "rate": 0.5789
+   },
+   "given_any_gt_0.03:retained": {
+    "n": 19,
+    "rate": 0.1053
+   },
+   "given_any_gt_0.03:retained_a_good_one": {
+    "n": 19,
+    "rate": 0.0526
+   },
+   "given_any_gt_0.0:best_good_finalist": {
+    "n": 199,
+    "rate": 0.6533
+   },
+   "given_any_gt_0.0:best_good_refined": {
+    "n": 199,
+    "rate": 0.8492
+   },
+   "given_any_gt_0.0:retained": {
+    "n": 199,
+    "rate": 0.0352
+   },
+   "given_any_gt_0.0:retained_a_good_one": {
+    "n": 199,
+    "rate": 0.0302
+   },
+   "libop_share": {
+    "mean": 0.25141,
+    "median": 0.25,
+    "n": 295
+   },
+   "max_truth_gain": {
+    "mean": 0.00645,
+    "median": 0.002684,
+    "n": 295
+   },
+   "mean_truth_gain": {
+    "mean": -0.18441,
+    "median": -0.18120033333333332,
+    "n": 295
+   },
+   "n_cands_gain_gt_0.0": {
+    "mean": 2.0339,
+    "median": 1,
+    "n": 295
+   },
+   "n_cands_gain_gt_0.01": {
+    "mean": 0.81356,
+    "median": 0,
+    "n": 295
+   },
+   "n_cands_gain_gt_0.02": {
+    "mean": 0.34237,
+    "median": 0,
+    "n": 295
+   },
+   "n_cands_gain_gt_0.03": {
+    "mean": 0.14237,
+    "median": 0,
+    "n": 295
+   },
+   "null_like_gen_retained": {
+    "n": 96,
+    "rate": 0.0208
+   },
+   "oracle_runs_on_screen_duplicates": {
+    "mean": 254.42712,
+    "median": 160,
+    "n": 295
+   },
+   "pads": {
+    "mean": 0.0,
+    "median": 0,
+    "n": 295
+   },
+   "precision_retained_truth_gt_0": {
+    "n": 9,
+    "rate": 0.6667
+   },
+   "recall_finalists_truth_gt_0.02": {
+    "n": 26,
+    "rate": 0.0385
+   },
+   "retained": {
+    "n": 295,
+    "rate": 0.0305
+   },
+   "retained_truth_gain": {
+    "mean": 0.00711,
+    "median": 0.007335,
+    "n": 9
+   },
+   "truth_identical_to_incumbent": {
+    "mean": 0.23051,
+    "median": 0,
+    "n": 295
+   }
+  },
+  "before_first_retain": {
+   "any_cand_gain_gt_0.0": {
+    "n": 89,
+    "rate": 0.8652
+   },
+   "any_cand_gain_gt_0.01": {
+    "n": 89,
+    "rate": 0.8202
+   },
+   "any_cand_gain_gt_0.02": {
+    "n": 89,
+    "rate": 0.7865
+   },
+   "any_cand_gain_gt_0.03": {
+    "n": 89,
+    "rate": 0.7079
+   },
+   "clone_rejection_rate": {
+    "mean": 0.58474,
+    "median": 0.6129,
+    "n": 89
+   },
+   "dup_screen_vs_earlier": {
+    "mean": 6.40449,
+    "median": 6,
+    "n": 89
+   },
+   "dup_screen_vs_incumbent": {
+    "mean": 2.06742,
+    "median": 1,
+    "n": 89
+   },
+   "finalist_truth_gain": {
+    "mean": 0.04375,
+    "median": 0.035624,
+    "n": 178
+   },
+   "finalist_val_diff": {
+    "mean": 0.04549,
+    "median": 0.031249,
+    "n": 178
+   },
+   "given_any_gt_0.01:best_good_finalist": {
+    "n": 73,
+    "rate": 0.9178
+   },
+   "given_any_gt_0.01:best_good_refined": {
+    "n": 73,
+    "rate": 0.9589
+   },
+   "given_any_gt_0.01:retained": {
+    "n": 73,
+    "rate": 0.6301
+   },
+   "given_any_gt_0.01:retained_a_good_one": {
+    "n": 73,
+    "rate": 0.6027
+   },
+   "given_any_gt_0.02:best_good_finalist": {
+    "n": 70,
+    "rate": 0.9143
+   },
+   "given_any_gt_0.02:best_good_refined": {
+    "n": 70,
+    "rate": 0.9429
+   },
+   "given_any_gt_0.02:retained": {
+    "n": 70,
+    "rate": 0.6429
+   },
+   "given_any_gt_0.02:retained_a_good_one": {
+    "n": 70,
+    "rate": 0.6
+   },
+   "given_any_gt_0.03:best_good_finalist": {
+    "n": 63,
+    "rate": 0.9048
+   },
+   "given_any_gt_0.03:best_good_refined": {
+    "n": 63,
+    "rate": 0.9365
+   },
+   "given_any_gt_0.03:retained": {
+    "n": 63,
+    "rate": 0.6508
+   },
+   "given_any_gt_0.03:retained_a_good_one": {
+    "n": 63,
+    "rate": 0.619
+   },
+   "given_any_gt_0.0:best_good_finalist": {
+    "n": 77,
+    "rate": 0.9481
+   },
+   "given_any_gt_0.0:best_good_refined": {
+    "n": 77,
+    "rate": 0.961
+   },
+   "given_any_gt_0.0:retained": {
+    "n": 77,
+    "rate": 0.5974
+   },
+   "given_any_gt_0.0:retained_a_good_one": {
+    "n": 77,
+    "rate": 0.5844
+   },
+   "libop_share": {
+    "mean": 0.15262,
+    "median": 0.08333333333333333,
+    "n": 89
+   },
+   "max_truth_gain": {
+    "mean": 0.05868,
+    "median": 0.049272,
+    "n": 89
+   },
+   "mean_truth_gain": {
+    "mean": -0.21315,
+    "median": -0.22169345833333334,
+    "n": 89
+   },
+   "n_cands_gain_gt_0.0": {
+    "mean": 4.8764,
+    "median": 3,
+    "n": 89
+   },
+   "n_cands_gain_gt_0.01": {
+    "mean": 4.25843,
+    "median": 3,
+    "n": 89
+   },
+   "n_cands_gain_gt_0.02": {
+    "mean": 3.58427,
+    "median": 3,
+    "n": 89
+   },
+   "n_cands_gain_gt_0.03": {
+    "mean": 2.93258,
+    "median": 2,
+    "n": 89
+   },
+   "null_like_gen_retained": {
+    "n": 12,
+    "rate": 0.0
+   },
+   "oracle_runs_on_screen_duplicates": {
+    "mean": 373.48315,
+    "median": 328,
+    "n": 89
+   },
+   "pads": {
+    "mean": 0.0,
+    "median": 0,
+    "n": 89
+   },
+   "precision_retained_truth_gt_0": {
+    "n": 46,
+    "rate": 0.9783
+   },
+   "recall_finalists_truth_gt_0.02": {
+    "n": 111,
+    "rate": 0.3784
+   },
+   "retained": {
+    "n": 89,
+    "rate": 0.5169
+   },
+   "retained_truth_gain": {
+    "mean": 0.07871,
+    "median": 0.078491,
+    "n": 46
+   },
+   "truth_identical_to_incumbent": {
+    "mean": 1.42697,
+    "median": 1,
+    "n": 89
+   }
+  }
+ },
+ "clone_rate_vs_search_quality_within_generation": [
+  {
+   "corr_clone_rate_vs_max_truth_gain": -0.488,
+   "g": 0,
+   "n": 48,
+   "phase": "before_first_retain"
+  },
+  {
+   "corr_clone_rate_vs_max_truth_gain": -0.411,
+   "g": 1,
+   "n": 15,
+   "phase": "before_first_retain"
+  },
+  {
+   "corr_clone_rate_vs_max_truth_gain": 0.264,
+   "g": 1,
+   "n": 33,
+   "phase": "after_first_retain"
+  },
+  {
+   "corr_clone_rate_vs_max_truth_gain": -0.084,
+   "g": 2,
+   "n": 42,
+   "phase": "after_first_retain"
+  },
+  {
+   "corr_clone_rate_vs_max_truth_gain": -0.259,
+   "g": 3,
+   "n": 44,
+   "phase": "after_first_retain"
+  },
+  {
+   "corr_clone_rate_vs_max_truth_gain": 0.129,
+   "g": 4,
+   "n": 44,
+   "phase": "after_first_retain"
+  },
+  {
+   "corr_clone_rate_vs_max_truth_gain": 0.108,
+   "g": 5,
+   "n": 44,
+   "phase": "after_first_retain"
+  },
+  {
+   "corr_clone_rate_vs_max_truth_gain": -0.232,
+   "g": 6,
+   "n": 44,
+   "phase": "after_first_retain"
+  },
+  {
+   "corr_clone_rate_vs_max_truth_gain": -0.118,
+   "g": 7,
+   "n": 44,
+   "phase": "after_first_retain"
+  }
+ ],
+ "diagnostic_oracle_runs": {
+  "replay": 632832,
+  "truth": 3840000
+ },
+ "exploratory": true,
+ "finalist_val_vs_truth_corr": {
+  "corr": 0.773,
+  "n": 768
+ },
+ "generations": 384,
+ "lineages": 48,
+ "replay_hash_mismatches": [],
+ "replay_runs_equal_recorded": true,
+ "replicates_included": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ]
+}

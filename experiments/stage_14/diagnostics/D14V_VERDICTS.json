@@ -1,0 +1,263 @@
+{
+ "ci95_lineage_bootstrap": {
+  "after.TR": [
+   0.0,
+   0.0107
+  ],
+  "after.clone": [
+   0.2789,
+   0.3232
+  ],
+  "after.dup_inc": [
+   0.568,
+   1.026
+  ],
+  "after.dup_prev": [
+   2.7666,
+   4.0034
+  ],
+  "after.f1": [
+   0.0812,
+   0.2021
+  ],
+  "after.f2": [
+   0.3667,
+   0.6735
+  ],
+  "after.f3": [
+   0.0,
+   0.1765
+  ],
+  "after.libop": [
+   0.231,
+   0.2728
+  ],
+  "after.n_gens": null,
+  "after.n_null_like": null,
+  "after.n_retained": null,
+  "after.null_like_retain_rate": [
+   0.0,
+   0.0532
+  ],
+  "after.precision": [
+   0.3333,
+   1.0
+  ],
+  "after.retain_rate": [
+   0.0129,
+   0.0522
+  ],
+  "before.TR": [
+   0.3333,
+   0.6765
+  ],
+  "before.clone": [
+   0.5331,
+   0.6469
+  ],
+  "before.dup_inc": [
+   1.2278,
+   3.0935
+  ],
+  "before.dup_prev": [
+   4.7429,
+   8.0968
+  ],
+  "before.f1": [
+   0.6604,
+   0.9367
+  ],
+  "before.f2": [
+   0.8406,
+   0.9821
+  ],
+  "before.f3": [
+   0.5,
+   0.8302
+  ],
+  "before.libop": [
+   0.0876,
+   0.2168
+  ],
+  "before.n_gens": null,
+  "before.n_null_like": null,
+  "before.n_retained": null,
+  "before.null_like_retain_rate": [
+   0.0,
+   0.0
+  ],
+  "before.precision": [
+   0.9318,
+   1.0
+  ],
+  "before.retain_rate": [
+   0.3739,
+   0.7273
+  ],
+  "corr_clone_maxgain_after": [
+   -0.1681,
+   0.1058
+  ],
+  "corr_clone_maxgain_before": [
+   -0.5872,
+   -0.316
+  ],
+  "diff_clone": [
+   -0.3515,
+   -0.2276
+  ],
+  "diff_dup_inc": [
+   -2.3279,
+   -0.41
+  ],
+  "diff_dup_prev": [
+   -4.7738,
+   -1.3133
+  ],
+  "diff_libop": [
+   0.0357,
+   0.1635
+  ],
+  "ratio_TR": [
+   0.0,
+   0.025
+  ],
+  "ratio_f1": [
+   0.1013,
+   0.2673
+  ],
+  "ratio_f2": [
+   0.3995,
+   0.7396
+  ],
+  "ratio_f3": [
+   0.0,
+   0.2735
+  ],
+  "share_f1": [
+   0.2789,
+   0.5357
+  ],
+  "share_f2": [
+   0.0637,
+   0.1973
+  ],
+  "share_f3": [
+   0.3127,
+   0.62
+  ]
+ },
+ "delta": 0.02,
+ "e5_metrics_with_shift": [
+  "libop",
+  "dup_inc",
+  "dup_prev",
+  "clone"
+ ],
+ "e6_phases_negative": [
+  "before"
+ ],
+ "exploratory": true,
+ "generations": 384,
+ "lineages": 48,
+ "n_boot": 10000,
+ "point": {
+  "after.TR": 0.00339,
+  "after.clone": 0.30037,
+  "after.dup_inc": 0.78644,
+  "after.dup_prev": 3.37288,
+  "after.f1": 0.13559,
+  "after.f2": 0.525,
+  "after.f3": 0.04762,
+  "after.libop": 0.25141,
+  "after.n_gens": 295,
+  "after.n_null_like": 96,
+  "after.n_retained": 9,
+  "after.null_like_retain_rate": 0.02083,
+  "after.precision": 0.66667,
+  "after.retain_rate": 0.03051,
+  "before.TR": 0.47191,
+  "before.clone": 0.58474,
+  "before.dup_inc": 2.06742,
+  "before.dup_prev": 6.40449,
+  "before.f1": 0.78652,
+  "before.f2": 0.91429,
+  "before.f3": 0.65625,
+  "before.libop": 0.15262,
+  "before.n_gens": 89,
+  "before.n_null_like": 12,
+  "before.n_retained": 46,
+  "before.null_like_retain_rate": 0.0,
+  "before.precision": 0.97826,
+  "before.retain_rate": 0.51685,
+  "corr_clone_maxgain_after": -0.03572,
+  "corr_clone_maxgain_before": -0.48029,
+  "diff_clone": -0.28437,
+  "diff_dup_inc": -1.28098,
+  "diff_dup_prev": -3.03161,
+  "diff_libop": 0.09879,
+  "ratio_TR": 0.00718,
+  "ratio_f1": 0.1724,
+  "ratio_f2": 0.57422,
+  "ratio_f3": 0.07256,
+  "share_f1": 0.35615,
+  "share_f2": 0.11239,
+  "share_f3": 0.53146
+ },
+ "replicates": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "sensitivity_other_deltas_point_only": {
+  "0.0": {
+   "after.f1": 0.6746,
+   "after.f3": 0.0462,
+   "before.f1": 0.8652,
+   "before.f3": 0.6164,
+   "ratio_f1": 0.7797,
+   "ratio_f2": 0.6891,
+   "ratio_f3": 0.0749,
+   "share_f1": 0.0774,
+   "share_f2": 0.1159,
+   "share_f3": 0.8067
+  },
+  "0.01": {
+   "after.f1": 0.2915,
+   "after.f3": 0.0408,
+   "before.f1": 0.8202,
+   "before.f3": 0.6567,
+   "ratio_f1": 0.3554,
+   "ratio_f2": 0.6208,
+   "ratio_f3": 0.0622,
+   "share_f1": 0.2412,
+   "share_f2": 0.1111,
+   "share_f3": 0.6477
+  },
+  "0.03": {
+   "after.f1": 0.0644,
+   "after.f3": 0.1111,
+   "before.f1": 0.7079,
+   "before.f3": 0.6842,
+   "ratio_f1": 0.091,
+   "ratio_f2": 0.5235,
+   "ratio_f3": 0.1624,
+   "share_f1": 0.493,
+   "share_f2": 0.1331,
+   "share_f3": 0.3739
+  }
+ },
+ "verdicts": {
+  "E1": "UNRESOLVED (main condition met; share CI straddles 0.5)",
+  "E2": "UNRESOLVED (main condition met; share CI straddles 0.5)",
+  "E3": "UNRESOLVED",
+  "E4": "UNRESOLVED",
+  "E5": "SUPPORTED (descriptive shift; not causal on its own)",
+  "E6": "PARTIALLY SUPPORTED"
+ }
+}
