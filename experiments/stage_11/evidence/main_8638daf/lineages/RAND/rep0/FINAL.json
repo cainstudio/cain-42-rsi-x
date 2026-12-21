@@ -1,0 +1,21 @@
+{
+ "arm": "RAND",
+ "final_hash": "faae76f84390cdb2ea820c848377fdec933213251ca0c2b03d091225add10528",
+ "incumbent": {
+  "F": [
+   "f",
+   "m"
+  ],
+  "S": [
+   "f",
+   "m"
+  ],
+  "id": "p11_bc314d238684",
+  "kind": "dsl",
+  "lib_used": {},
+  "name": "greedy",
+  "origin": "seed"
+ },
+ "library": {},
+ "rep": 0
+}

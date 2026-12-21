@@ -1,0 +1,74 @@
+{
+ "verdict": "PASS",
+ "n_checks": 11,
+ "failed": [],
+ "checks": [
+  {
+   "check": "prereg file exists in the run's commit",
+   "ok": true,
+   "detail": "8638daf02b226e6ca60804c8e6cde01cd8278e4b"
+  },
+  {
+   "check": "prereg hash recorded by run == committed prereg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "run tree was clean (frozen code)",
+   "ok": true,
+   "detail": "git_dirty=False"
+  },
+  {
+   "check": "run commit is an ancestor of repository HEAD",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "all DSL lineage hash chains valid",
+   "ok": true,
+   "detail": "40 chains"
+  },
+  {
+   "check": "untouched test salt absent from all lineage artifacts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "independent re-scoring of DSL finals + DSL baselines matches exactly",
+   "ok": true,
+   "detail": "43 programs, 0 mismatches; legacy mechanisms not re-scored"
+  },
+  {
+   "check": "per-replicate arm means recomputed from raw scores",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "H1-H5 mean differences recomputed",
+   "ok": true,
+   "detail": {
+    "H1_S11_vs_best_fixed": 0.03677,
+    "H2_S11_vs_LEGACY": 0.00383,
+    "H3_S11_vs_RAND": 0.02156,
+    "H4_S11_vs_NOLIB": 0.0088,
+    "H5_S11_vs_NOTARGET": 0.01386
+   }
+  },
+  {
+   "check": "H6 counts recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "equal compute across all arms and replicates (candidate evals, dev runs, val runs)",
+   "ok": true,
+   "detail": [
+    [
+     384,
+     47040,
+     2880
+    ]
+   ]
+  }
+ ]
+}

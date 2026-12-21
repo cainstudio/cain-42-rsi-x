@@ -1,0 +1,49 @@
+{
+ "arm": "NOLIB",
+ "final_hash": "0fb45e3fc37c773cfab85af3e8a6fba8260e42b23e70fc383cd2f9da2aff0935",
+ "incumbent": {
+  "F": [
+   "f",
+   "m"
+  ],
+  "S": [
+   "sub",
+   [
+    "mul",
+    [
+     "f",
+     "r"
+    ],
+    [
+     "f",
+     "m"
+    ]
+   ],
+   [
+    "max",
+    [
+     "c",
+     1.4643
+    ],
+    [
+     "min",
+     [
+      "f",
+      "t"
+     ],
+     [
+      "f",
+      "p"
+     ]
+    ]
+   ]
+  ],
+  "id": "p11_43dcd63fbb5e",
+  "kind": "dsl",
+  "lib_used": {},
+  "origin": "S:subtree",
+  "parent": "p11_dd8f1bbe56ff"
+ },
+ "library": {},
+ "rep": 2
+}

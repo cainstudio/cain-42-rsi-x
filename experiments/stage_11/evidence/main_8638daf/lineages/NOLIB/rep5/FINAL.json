@@ -1,0 +1,42 @@
+{
+ "arm": "NOLIB",
+ "final_hash": "454d47fd28959560a4ded22c80663fb5f24a36cb75a397adbe92d35d4d470318",
+ "incumbent": {
+  "F": [
+   "f",
+   "m"
+  ],
+  "S": [
+   "max",
+   [
+    "mul",
+    [
+     "c",
+     0.9987
+    ],
+    [
+     "c",
+     0.1185
+    ]
+   ],
+   [
+    "add",
+    [
+     "f",
+     "m"
+    ],
+    [
+     "f",
+     "sd"
+    ]
+   ]
+  ],
+  "id": "p11_eaf4d977ac6e",
+  "kind": "dsl",
+  "lib_used": {},
+  "origin": "S:point",
+  "parent": "p11_07f28d717e0a"
+ },
+ "library": {},
+ "rep": 5
+}

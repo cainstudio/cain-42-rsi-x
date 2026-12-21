@@ -1,0 +1,127 @@
+{
+ "arm": "LEGACY",
+ "generations": [
+  {
+   "adopted": true,
+   "candidate": "inv_3266d2f224",
+   "candidates_evaluated": 48,
+   "dev_best": 0.6168083907070334,
+   "dev_runs": 5880,
+   "generation": 0,
+   "hold_best": 0.6308890065239038,
+   "hold_parent": 0.4826394864606979,
+   "val_runs": 360
+  },
+  {
+   "adopted": true,
+   "candidate": "inv_77b18a9c1c",
+   "candidates_evaluated": 48,
+   "dev_best": 0.5872354022062948,
+   "dev_runs": 5880,
+   "generation": 1,
+   "hold_best": 0.6309357052890519,
+   "hold_parent": 0.5571509380300417,
+   "val_runs": 360
+  },
+  {
+   "adopted": true,
+   "candidate": "inv_db66fe09b7",
+   "candidates_evaluated": 48,
+   "dev_best": 0.5752057990107934,
+   "dev_runs": 5880,
+   "generation": 2,
+   "hold_best": 0.6417869577987187,
+   "hold_parent": 0.620215820205524,
+   "val_runs": 360
+  },
+  {
+   "adopted": false,
+   "candidate": "inv_db66fe09b7",
+   "candidates_evaluated": 48,
+   "dev_best": 0.5882964018666857,
+   "dev_runs": 5880,
+   "generation": 3,
+   "hold_best": 0.5759793942810573,
+   "hold_parent": 0.5759793942810573,
+   "val_runs": 360
+  },
+  {
+   "adopted": false,
+   "candidate": "inv_ad28660647",
+   "candidates_evaluated": 48,
+   "dev_best": 0.5839504226126409,
+   "dev_runs": 5880,
+   "generation": 4,
+   "hold_best": 0.5958856711493191,
+   "hold_parent": 0.6250396215228,
+   "val_runs": 360
+  },
+  {
+   "adopted": true,
+   "candidate": "inv_3fd70974cb",
+   "candidates_evaluated": 48,
+   "dev_best": 0.5499180132914127,
+   "dev_runs": 5880,
+   "generation": 5,
+   "hold_best": 0.6295577097897738,
+   "hold_parent": 0.59310138360057,
+   "val_runs": 360
+  },
+  {
+   "adopted": false,
+   "candidate": "inv_3fd70974cb",
+   "candidates_evaluated": 48,
+   "dev_best": 0.6568066868299752,
+   "dev_runs": 5880,
+   "generation": 6,
+   "hold_best": 0.6217293169193271,
+   "hold_parent": 0.6217293169193271,
+   "val_runs": 360
+  },
+  {
+   "adopted": true,
+   "candidate": "inv_c5a0395908",
+   "candidates_evaluated": 48,
+   "dev_best": 0.7432515018791978,
+   "dev_runs": 5880,
+   "generation": 7,
+   "hold_best": 0.588490459900271,
+   "hold_parent": 0.55433331619956,
+   "val_runs": 360
+  }
+ ],
+ "incumbent": {
+  "code": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.293 / (1.0 + 0.22 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.697))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n",
+  "id": "inv_c5a0395908",
+  "kind": "program",
+  "origin": "invention_engine",
+  "params": {
+   "decay": 0.22,
+   "drop_frac_inv": 2,
+   "eps0": 0.293,
+   "prior": 0.697,
+   "tau": 0.371,
+   "ucb_c": 1.301,
+   "warmup": 1
+  },
+  "provenance": {
+   "generator": "invention_engine.v1",
+   "grammar_template": "epsilon_decay",
+   "human_authored": [
+    "grammar_templates",
+    "validator",
+    "evaluator"
+   ],
+   "machine_authored": [
+    "template_selection",
+    "parameter_sampling",
+    "code_instantiation"
+   ],
+   "salt": "g7"
+  },
+  "template": "epsilon_decay",
+  "validated": true,
+  "validation": "ok"
+ },
+ "rep": 2
+}

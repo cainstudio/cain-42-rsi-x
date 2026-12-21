@@ -1,0 +1,21 @@
+{
+ "arm": "NOLIB",
+ "final_hash": "16d36313c1f60ee05e8cf8dae348a27562996766368e145aa98bb8e324e475da",
+ "incumbent": {
+  "F": [
+   "f",
+   "m"
+  ],
+  "S": [
+   "f",
+   "m"
+  ],
+  "id": "p11_bc314d238684",
+  "kind": "dsl",
+  "lib_used": {},
+  "name": "greedy",
+  "origin": "seed"
+ },
+ "library": {},
+ "rep": 0
+}

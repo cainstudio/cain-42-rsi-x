@@ -1,0 +1,59 @@
+{
+ "arm": "NOLIB",
+ "final_hash": "cfac5213edb290c469303cd2ad9993fd5085bf589c10b82389d9cb5c1c84d087",
+ "incumbent": {
+  "F": [
+   "f",
+   "m"
+  ],
+  "S": [
+   "mul",
+   [
+    "max",
+    [
+     "max",
+     [
+      "max",
+      [
+       "log",
+       [
+        "div",
+        [
+         "f",
+         "u"
+        ],
+        [
+         "c",
+         0.1479
+        ]
+       ]
+      ],
+      [
+       "f",
+       "m"
+      ]
+     ],
+     [
+      "f",
+      "m"
+     ]
+    ],
+    [
+     "f",
+     "sd"
+    ]
+   ],
+   [
+    "f",
+    "m"
+   ]
+  ],
+  "id": "p11_6e53223e79b8",
+  "kind": "dsl",
+  "lib_used": {},
+  "origin": "S:cross",
+  "parent": "p11_dcd1f7b18b95"
+ },
+ "library": {},
+ "rep": 3
+}

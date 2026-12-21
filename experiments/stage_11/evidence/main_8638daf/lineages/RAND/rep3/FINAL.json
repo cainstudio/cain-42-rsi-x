@@ -1,0 +1,62 @@
+{
+ "arm": "RAND",
+ "final_hash": "4b906eef877e145a15d89c1f1d8f4eed80e5f4e0ab4d541d96ec8cc488732657",
+ "incumbent": {
+  "F": [
+   "f",
+   "m"
+  ],
+  "S": [
+   "mul",
+   [
+    "sqrt",
+    [
+     "f",
+     "m"
+    ]
+   ],
+   [
+    "sub",
+    [
+     "mul",
+     [
+      "f",
+      "t"
+     ],
+     [
+      "c",
+      1.0
+     ]
+    ],
+    [
+     "mul",
+     [
+      "min",
+      [
+       "f",
+       "p"
+      ],
+      [
+       "f",
+       "p"
+      ]
+     ],
+     [
+      "sqrt",
+      [
+       "f",
+       "m"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "id": "p11_6f421763a0e7",
+  "kind": "dsl",
+  "lib_used": {},
+  "origin": "random",
+  "parent": "p11_26c192e7310a"
+ },
+ "library": {},
+ "rep": 3
+}

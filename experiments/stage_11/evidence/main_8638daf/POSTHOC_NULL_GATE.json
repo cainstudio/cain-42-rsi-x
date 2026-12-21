@@ -1,0 +1,21 @@
+{
+ "posthoc": true,
+ "results": {
+  "greedy": {
+   "n_null_pairs": 200,
+   "run_level_bootstrap_false_retains": 16,
+   "rate": 0.08,
+   "task_clustered_bootstrap_false_retains": 7,
+   "clustered_rate": 0.035,
+   "nominal_alpha": 0.05
+  },
+  "S11_rep2_final": {
+   "n_null_pairs": 200,
+   "run_level_bootstrap_false_retains": 9,
+   "rate": 0.045,
+   "task_clustered_bootstrap_false_retains": 7,
+   "clustered_rate": 0.035,
+   "nominal_alpha": 0.05
+  }
+ }
+}

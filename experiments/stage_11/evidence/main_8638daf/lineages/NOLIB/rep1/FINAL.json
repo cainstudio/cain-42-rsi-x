@@ -1,0 +1,52 @@
+{
+ "arm": "NOLIB",
+ "final_hash": "43f08bd6f2844c1737be9acc1e30b023105d79d3b3fb5cfc42f3622baba064b7",
+ "incumbent": {
+  "F": [
+   "f",
+   "m"
+  ],
+  "S": [
+   "add",
+   [
+    "mul",
+    [
+     "f",
+     "m"
+    ],
+    [
+     "ifpos",
+     [
+      "c",
+      1.3151
+     ],
+     [
+      "f",
+      "m"
+     ],
+     [
+      "f",
+      "sd"
+     ]
+    ]
+   ],
+   [
+    "sqrt",
+    [
+     "neg",
+     [
+      "f",
+      "sd"
+     ]
+    ]
+   ]
+  ],
+  "id": "p11_2c81ed9c9630",
+  "kind": "dsl",
+  "lib_used": {},
+  "origin": "S:subtree",
+  "parent": "p11_885be9a8ca3d"
+ },
+ "library": {},
+ "rep": 1
+}

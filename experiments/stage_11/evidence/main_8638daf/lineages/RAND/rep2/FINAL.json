@@ -1,0 +1,42 @@
+{
+ "arm": "RAND",
+ "final_hash": "d864c11a8a445594ef67dbbe106cbdbc6bc0e40b296a196a60ae6568be73906e",
+ "incumbent": {
+  "F": [
+   "f",
+   "m"
+  ],
+  "S": [
+   "add",
+   [
+    "log",
+    [
+     "f",
+     "sd"
+    ]
+   ],
+   [
+    "ifpos",
+    [
+     "c",
+     0.3063
+    ],
+    [
+     "f",
+     "m"
+    ],
+    [
+     "c",
+     0.9799
+    ]
+   ]
+  ],
+  "id": "p11_e2e8e5c93d34",
+  "kind": "dsl",
+  "lib_used": {},
+  "origin": "random",
+  "parent": "p11_bc314d238684"
+ },
+ "library": {},
+ "rep": 2
+}

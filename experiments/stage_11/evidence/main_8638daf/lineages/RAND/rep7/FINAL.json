@@ -1,0 +1,42 @@
+{
+ "arm": "RAND",
+ "final_hash": "984622db8efcd9b01c1c2da32b0a9368cf062690b036d6f596297391ded56255",
+ "incumbent": {
+  "F": [
+   "f",
+   "m"
+  ],
+  "S": [
+   "max",
+   [
+    "f",
+    "u"
+   ],
+   [
+    "mul",
+    [
+     "max",
+     [
+      "f",
+      "t"
+     ],
+     [
+      "f",
+      "m"
+     ]
+    ],
+    [
+     "f",
+     "m"
+    ]
+   ]
+  ],
+  "id": "p11_4d16fe69c771",
+  "kind": "dsl",
+  "lib_used": {},
+  "origin": "random",
+  "parent": "p11_3bcae413fa9f"
+ },
+ "library": {},
+ "rep": 7
+}
