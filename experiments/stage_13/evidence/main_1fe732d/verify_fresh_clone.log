@@ -1,0 +1,6 @@
+clone_head=4f87520a75b07bfcab59f5c409c0f193d0a3acfa
+pre_porcelain=0
+recovery_manifest_ok
+post_porcelain=0
+15/16 frozen entries match at 4f87520; only STAGE_13_STATUS.md differs (edited in the recovery commit)
+16/16 match at freeze commit 1fe732d

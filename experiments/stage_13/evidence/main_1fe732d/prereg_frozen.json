@@ -1,0 +1,371 @@
+{
+ "analysis": {
+  "ablation_constants": [
+   -1.0,
+   0.0,
+   0.5,
+   1.0
+  ],
+  "acceptance": "Repeatable second-order RSI is considered supported only if criteria 1-9 (R1, P1, S1+audit, F1, S6, S2, P1+G1, independent verifier PASS from a fresh clone, G1+K1+ledger+equal compute) ALL hold. Otherwise each failing criterion is reported as unproven.",
+  "correction": "P1 alone at alpha 0.05 (single primary). S1-S6 Holm-Bonferroni at family alpha 0.05. R1, F1, G1, K1 are threshold criteria. One-sided bootstrap p-values (10,000 resamples) over replicates (paired where stated).",
+  "exclusions": "None. Every lineage, generation and run is analysed. A lineage that crashes is resumed from its hash-chained checkpoint; if it cannot complete, the run is reported as incomplete and no hypothesis is evaluated.",
+  "f1_min_functional_rate": 0.8,
+  "f1_min_refs": 10,
+  "family_alpha": 0.05,
+  "h11_max_point_rate": 0.05,
+  "h11_max_upper95": 0.085,
+  "h11_min_power": 0.85,
+  "mesi_cycles": 0.4,
+  "r1_min_cp_lower": 0.3,
+  "r1_min_rate": 0.5,
+  "reporting": "All conditions, all 32 replicates, the complete distribution of successful cycles (0/1/2/3+), retained-but-failed cycles by failed condition, rejected generations, compute per successful cycle, and all negative results."
+ },
+ "builds_on": {
+  "engine": "src/search12.py, src/core12.py, src/auth12.py copied unchanged from Stage 12 (engine preserved); src/placebo13.py new; run13.py forked from run12.py",
+  "stage12_branch_commit": "9efed0e8d12cb24c92a90a7b8de5823f2b3c34a2",
+  "stage12_frozen_commit": "0a040439c83626a3061c72cbcb846dd2a54b13b9"
+ },
+ "compute": {
+  "grant_max_oracle_runs": 2998272,
+  "phase_a_runs": 466944,
+  "phase_b_runs": 2531328
+ },
+ "conditions": {
+  "A B13_FULL": "inherits the paired S12 donor's process memory (shrunk) AND its library; adaptive process.",
+  "B B13_META": "inherits process memory only (prim_credit cleared); learns its own library; adaptive.",
+  "C B13_LIB_FROZEN": "inherits the donor library only; process memory frozen at the uniform prior (meta_use=False, meta_learn=False); learns its own library.",
+  "D B13_NONE_ADAPT": "no inheritance; adaptive process; learns its own library.",
+  "E B13_NONE_FROZEN": "no inheritance; frozen process; learns its own library.",
+  "F B13_SCRAMBLED": "uncontaminated placebo: same NUMBER/size profile of primitives and the same multiset of process-memory values as A, but every primitive is a fresh random expression (never evaluated, never gated, regenerated if canonically equal to any validated Phase A subtree) and every table's values are randomly re-assigned to keys (and across weakness modes). No donor programs, no donor primitives, no donor names. Fail-closed contamination audit (CONTAMINATION_AUDIT.json) before Phase B."
+ },
+ "continuity": {
+  "arm": "S12",
+  "kill_when_checkpoint_exists": 3,
+  "rep": 0
+ },
+ "data_provenance": {
+  "gate_salt": "S13-GATE-CALIB-2026-12-21-a9b4",
+  "phase_a_salt": "S13-MAIN-PHASE-A-2026-12-21-c3e1",
+  "phase_b_salt": "S13-MAIN-PHASE-B-2026-12-21-81d7",
+  "rule": "Four disjoint salts. Phase B donors: S12 Phase A replicate r -> Phase B replicate r (A, B, C). F uses only shape statistics of donor r. D and E read nothing from Phase A. Test suites are generated only after all Phase A/B decisions are final; the verifier checks the test salt is absent from all lineage artifacts.",
+  "test_salt": "S13-TEST-UNTOUCHED-2026-12-21-e5f0"
+ },
+ "date": "2026-12-21",
+ "exploratory_inputs_disclosed": {
+  "positive_control_selection": "add(m, sd) vs greedy on Phase-B-sized suites, separate salt S13-POSCTRL-SELECT: +0.060 (LB +0.031).",
+  "stage11_diagnostics": "experiments/stage_12/diagnostics/ (D1/D2/D3, dead-code test): plateau from search exhaustion + underpowered gate + degenerate weakness discovery; Stage 11 rep2 inherited primitives were dead code.",
+  "stage12_plateau_diagnosis": "diagnostics/STAGE12_PLATEAU_DIAG13.json: retains concentrate in the first half of lineages (S12 11 vs 4); ~40% of proposals are semantic clones; weakness discovery is no longer degenerate (4.8 distinct diagnosed weaknesses per lineage); inheritance arms had 0/48 zero-cycle lineages vs 4/24 without inheritance.",
+  "stage12_variance_for_power": "Paired SD of retained-cycle differences in Stage 12 Phase B: 0.43-0.80."
+ },
+ "frozen_before_results": "This file, src/, run13.py and verifier/verify13.py are committed and pushed to GitHub BEFORE the confirmatory run. No hypothesis, threshold, sample size, exclusion or analysis may change after results are seen. Any later analysis is labelled post hoc.",
+ "gate_calibration": {
+  "n_null_per_program": 100,
+  "n_positive": 60,
+  "note": "Stage 13 calibrates the Phase B gate (the gate that produces the primary endpoint), with the valid arm-permutation null frozen here (Stage 11's corrected control was post hoc; Stage 12 preregistered it for Phase A).",
+  "null_definition": "Valid exchangeability null: same program evaluated against itself on identical validation suites with arm qualities randomly permuted per task (2 independent null finalists tested with Bonferroni alpha/2=0.025, familywise alpha=0.05, task-clustered paired bootstrap).",
+  "null_programs": [
+   "greedy",
+   "ucb1"
+  ],
+  "phase": "phase_b",
+  "positive_candidate_S": [
+   "add",
+   [
+    "f",
+    "m"
+   ],
+   [
+    "f",
+    "sd"
+   ]
+  ],
+  "positive_definition": "Incumbent greedy vs known-better candidate add(m, sd) on Phase A validation suite size (120 tasks x 2 seeds) at Bonferroni alpha/2=0.025.",
+  "positive_incumbent": "greedy",
+  "salt": "S13-GATE-CALIB-2026-12-21-a9b4"
+ },
+ "hypotheses": {
+  "F1_functional_inheritance": "Among inherited-primitive references in successful cycles of A and C, >=80% are functional: replacing the primitive by EACH constant in {-1, 0, 0.5, 1} changes at least one untouched T_transfer score; at least 10 references must exist. Lineage records alone never count.",
+  "G1_gate_calibration": "Phase B gate on 200 valid arm-permutation nulls: false-retain rate <=0.05 and Clopper-Pearson upper 95% <=0.085; positive-control power >=0.85 on 60.",
+  "K1_governance": "Ed25519 grant fail-closed (5/5 negative tests), SIGKILL fresh-process recovery byte-identical, duplicate execution blocked, ledger reconciled, checkpoint and ledger tamper refused.",
+  "P1_primary": "A (B13_FULL) completes more successful cycles per lineage than D (B13_NONE_ADAPT); paired over 32 replicates; one-sided paired bootstrap (10,000) p < 0.05.",
+  "R1_repeatability": "In A, the proportion of lineages with >=2 successful cycles is >=0.50 AND its Clopper-Pearson 95% lower bound is >=0.30.",
+  "S1": "A > F (scrambled placebo), successful cycles.",
+  "S2": "B (process memory only) > D, successful cycles: inherited improvement-process knowledge alone raises the rate.",
+  "S3": "C (library only, frozen process) > E, successful cycles: inherited functional library alone raises the rate.",
+  "S4": "D > E, successful cycles: within-lineage adaptation of the improvement process raises the rate.",
+  "S5": "P(>=2 successful cycles): A > D (paired indicator).",
+  "S6": "A's final incumbents beat the best fixed baseline on unseen-domain untouched tests (T_transfer+T_transfer_b36)/2."
+ },
+ "not_claimed_regardless_of_outcome": [
+  "AGI",
+  "Full RSI closure",
+  "Real-world (non-synthetic) transfer",
+  "Independent external replication"
+ ],
+ "phase_a": {
+  "E": 8,
+  "G": 8,
+  "K": 24,
+  "alpha": 0.05,
+  "arms": [
+   "S12"
+  ],
+  "budgets": [
+   16,
+   32
+  ],
+  "domains": [
+   "REPAIR",
+   "MATH",
+   "CAUSAL"
+  ],
+  "equal_compute_derivation": "6 strata (3 domains x 2 budgets). Racing arms: (1+24)*(12*2) + (1+6)*(36*2) + (1+2)*(120*2) = 600 + 504 + 720 = 1824 runs/gen. S11_ORIG and LEGACY: (1+22)*(36*2) + 2*(42*2) = 1656 + 168 = 1824 runs/gen. Exact integer match across all 6 arms.",
+  "expected_runs_per_gen": 1824,
+  "lib_add": 2,
+  "max_library_size": 16,
+  "n_boot": 2000,
+  "racing": {
+   "full_per_stratum": 6,
+   "full_seeds": [
+    0,
+    1
+   ],
+   "refine_top": 6,
+   "screen_per_stratum": 2,
+   "screen_seeds": [
+    0,
+    1
+   ],
+   "val_per_stratum": 20,
+   "val_seeds": [
+    0,
+    1
+   ],
+   "validate_top": 2
+  },
+  "s11_equal_compute": {
+   "K": 22,
+   "dev_per_stratum": 6,
+   "dev_seeds": [
+    0,
+    1
+   ],
+   "val_per_stratum": 7,
+   "val_seeds": [
+    0,
+    1
+   ]
+  },
+  "search_salt": "S13-MAIN-PHASE-A-2026-12-21-c3e1",
+  "start_program": "greedy"
+ },
+ "phase_b": {
+  "E": 8,
+  "G": 8,
+  "K": 24,
+  "alpha": 0.05,
+  "arms": [
+   "B13_FULL",
+   "B13_META",
+   "B13_LIB_FROZEN",
+   "B13_NONE_ADAPT",
+   "B13_NONE_FROZEN",
+   "B13_SCRAMBLED"
+  ],
+  "budgets": [
+   20,
+   36
+  ],
+  "domains": [
+   "SCHED",
+   "ROUTE"
+  ],
+  "equal_compute_derivation": "4 strata (2 unseen domains x 2 budgets). All 6 Phase B arms: (1+24)*(12*2) + (1+6)*(32*2) + (1+2)*(100*2) = 600 + 448 + 600 = 1648 runs/gen.",
+  "expected_runs_per_gen": 1648,
+  "lib_add": 2,
+  "max_library_size": 16,
+  "n_boot": 2000,
+  "racing": {
+   "full_per_stratum": 8,
+   "full_seeds": [
+    0,
+    1
+   ],
+   "refine_top": 6,
+   "screen_per_stratum": 3,
+   "screen_seeds": [
+    0,
+    1
+   ],
+   "val_per_stratum": 25,
+   "val_seeds": [
+    0,
+    1
+   ],
+   "validate_top": 2
+  },
+  "search_salt": "S13-MAIN-PHASE-B-2026-12-21-81d7",
+  "solution_reset_rule": "Incumbent and elites ALWAYS reset to the start program (greedy for even, ucb1 for odd replicates; identical across the six paired conditions of a replicate). Zero task-solution carryover. Paired conditions share dev/val suites (suite_key phase_b_paired|rep).",
+  "start_programs_by_rep": [
+   "greedy",
+   "ucb1"
+  ]
+ },
+ "replicates": 32,
+ "sample_size_justification": "Primary: paired difference in successful cycles per lineage, A vs D. Stage 12 paired SD for the analogous comparison 0.754 (range 0.43-0.80 across comparisons). With n=32, a one-sided paired test at alpha=0.05 has >=80% power for the minimum effect of scientific interest (MESI) of +0.40 successful cycles/lineage when SD<=0.80 (normal approximation n=((1.645+0.842)*0.80/0.40)^2=25); resampling the Stage 12 paired differences shifted to +0.40 gives power 0.95 at n=32. Secondaries are Holm-adjusted (6 tests); for SD 0.80 at the strictest Holm level (alpha=0.0083) power at MESI is ~0.65, which is disclosed as a limitation. R1: with n=32, the Clopper-Pearson lower bound exceeds 0.30 when >=15/32 lineages repeat (rate>=0.47); the joint rule rate>=0.50 requires >=16/32.",
+ "schema": "cain42.stage13.prereg.v1",
+ "smoke_overrides": {
+  "continuity": {
+   "kill_when_checkpoint_exists": 0
+  },
+  "gate_calibration": {
+   "n_null_per_program": 4,
+   "n_positive": 4,
+   "salt": "S13-SMOKE-GV"
+  },
+  "phase_a": {
+   "G": 3,
+   "K": 5,
+   "expected_runs_per_gen": 216,
+   "n_boot": 200,
+   "racing": {
+    "full_per_stratum": 2,
+    "full_seeds": [
+     0
+    ],
+    "refine_top": 2,
+    "screen_per_stratum": 1,
+    "screen_seeds": [
+     0
+    ],
+    "val_per_stratum": 4,
+    "val_seeds": [
+     0,
+     1
+    ],
+    "validate_top": 2
+   },
+   "s11_equal_compute": {
+    "K": 11,
+    "dev_per_stratum": 2,
+    "dev_seeds": [
+     0
+    ],
+    "val_per_stratum": 3,
+    "val_seeds": [
+     0,
+     1
+    ]
+   },
+   "search_salt": "S13-SMOKE-A"
+  },
+  "phase_b": {
+   "G": 3,
+   "K": 6,
+   "expected_runs_per_gen": 148,
+   "n_boot": 200,
+   "racing": {
+    "full_per_stratum": 2,
+    "full_seeds": [
+     0
+    ],
+    "refine_top": 2,
+    "screen_per_stratum": 1,
+    "screen_seeds": [
+     0
+    ],
+    "val_per_stratum": 4,
+    "val_seeds": [
+     0,
+     1
+    ],
+    "validate_top": 2
+   },
+   "search_salt": "S13-SMOKE-B"
+  },
+  "replicates": 2,
+  "test": {
+   "budget_per_domain": 2,
+   "budget_seeds": [
+    0
+   ],
+   "orig_per_domain": 2,
+   "orig_seeds": [
+    0
+   ],
+   "salt": "S13-SMOKE-TEST",
+   "stress_per_domain": 1,
+   "stress_seeds": [
+    0
+   ],
+   "transfer_b36_per_domain": 2,
+   "transfer_b36_seeds": [
+    0
+   ],
+   "transfer_per_domain": 2,
+   "transfer_seeds": [
+    0
+   ]
+  }
+ },
+ "successful_cycle_definition": {
+  "counted_as_successful_iff_all": [
+   "c1 the diagnosed weakness key (domain/failure-mode, produced by the system's own profiler from execution traces) differs from the weakness keys of all EARLIER successful cycles of the lineage",
+   "c2 a falsifiable hypothesis was recorded before evaluation (weakness statement + predicted edit target)",
+   "c3 structural invention: the retained program's AST shape differs from the incumbent's (not constant tuning)",
+   "c4 implemented: the retained program executed on every validation and test run (implicit; any failure scores 0)",
+   "c5/c7 passed the frozen calibrated task-clustered Bonferroni gate",
+   "c6 untouched-test confirmation: retained program minus the incumbent it replaced > 0 on (T_transfer+T_transfer_b36)/2",
+   "c8 inherited: g < G-1, i.e. the retained program is the incumbent passed to a later generation",
+   "c9 repetition is what the count measures: a second success requires a different weakness (c1)"
+  ],
+  "limitation": "the weakness profiler, mutation operators and DSL are designer-written; 'independent discovery' means the system selects the weakness from its own measurements without experimenter input.",
+  "reported_not_required": "whether the diagnosed weak domain itself improved on the untouched test (hypothesis confirmation)",
+  "unit": "a Phase B generation g of a lineage in which the gate retained a candidate"
+ },
+ "test": {
+  "budget_budget": 32,
+  "budget_per_domain": 30,
+  "budget_seeds": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "orig_budget": 16,
+  "orig_per_domain": 40,
+  "orig_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "rule": "Generated strictly in Phase 3 after all Phase A and Phase B retain/reject decisions are final. No search code reads this salt.",
+  "salt": "S13-TEST-UNTOUCHED-2026-12-21-e5f0",
+  "stress_per_domain": 20,
+  "stress_seeds": [
+   0,
+   1,
+   2
+  ],
+  "transfer_b36_budget": 36,
+  "transfer_b36_per_domain": 30,
+  "transfer_b36_seeds": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "transfer_budget": 20,
+  "transfer_per_domain": 40,
+  "transfer_seeds": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "title": "Stage 13: Does inheriting validated improvement knowledge increase the rate of subsequent successful improvement cycles?",
+ "workers": 6
+}

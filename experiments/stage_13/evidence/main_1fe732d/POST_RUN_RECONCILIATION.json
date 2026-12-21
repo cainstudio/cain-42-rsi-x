@@ -1,0 +1,67 @@
+{
+ "checkpoint_ledger_mismatches": 0,
+ "checkpoints_on_disk": 1792,
+ "equal_compute": {
+  "ok": true,
+  "phase_a_runs_per_lineage": [
+   14592
+  ],
+  "phase_b_runs_per_lineage": [
+   13184
+  ]
+ },
+ "grant_consumption": {
+  "generations": 1792,
+  "lineages": 224,
+  "oracle_runs": 2998272
+ },
+ "grant_limits": {
+  "max_generations": 1792,
+  "max_lineages": 224,
+  "max_oracle_runs": 2998272
+ },
+ "ledger_close_detail": {
+  "note": "PHASES_A_B_COMPLETED",
+  "total_generations": 1792,
+  "total_lineages": 224,
+  "total_oracle_runs": 2998272
+ },
+ "ledger_closed": true,
+ "ledger_commits": 1792,
+ "ledger_events": {
+  "COMMIT_GEN": 1792,
+  "GRANT_OPENED": 1,
+  "RESUMED_AFTER_INTERRUPTION": 1,
+  "RUN_CLOSED": 1
+ },
+ "oracle_runs_in_checkpoints": 2998272,
+ "oracle_runs_in_ledger": 2998272,
+ "planned": {
+  "generations": 1792,
+  "lineages": 224
+ },
+ "reconciled": true,
+ "resume_event": {
+  "cause": "the Claude Code session that launched the run as a background task ended (client device lost power)",
+  "committed_generations_at_resume": 256,
+  "interrupted_at_utc": "2026-12-21T18:27:08Z (last checkpoint write)",
+  "ledger_seq_at_resume": 257,
+  "phase_a_wall_seconds_from_checkpoint_mtimes": 308.0,
+  "phase_b_checkpoints_on_disk_before_resume": 743,
+  "phase_b_unledgered_oracle_runs_before_resume": 1224464,
+  "recovery_audit_sha256": "d1e90d5c46d37771ca8652223ddaabcc75cd9641558467825a0c791241a4d431",
+  "resume_git_head": "4f87520a75b07bfcab59f5c409c0f193d0a3acfa",
+  "run_commit": "1fe732d367f16fef580a3ffcb7c70f16a2521e5d"
+ },
+ "unledgered_compute_disclosure": {
+  "lost_in_flight_generations_max": 6,
+  "lost_in_flight_oracle_runs_upper_bound": 9888,
+  "note": "Generations in progress when the processes died had no checkpoint; they were recomputed after the resume. Their partial compute before the interruption is real but appears in no ledger. Upper bound: one generation per worker.",
+  "phase_b_runs_checkpointed_but_unledgered_at_interruption": 1224464,
+  "status_after_resume": "all ledgered at batch completion (counted once; the checkpoints were reconciled, not recomputed)"
+ },
+ "untouched_test_entries": 267,
+ "untouched_test_suites_per_entry": [
+  5
+ ]
+}

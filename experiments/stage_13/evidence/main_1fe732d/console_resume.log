@@ -1,0 +1,90 @@
+pre-resume: HEAD 4f87520a75b07bfcab59f5c409c0f193d0a3acfa porcelain=0 start 2026-12-21T18:46:31Z
+Phase 1 (Phase A plateau-breaking): 32 lineages on 6 workers
+Phase 1 (Phase A): RESUMED - 256 completed generations reconciled with the ledger, none re-executed
+Phase 2 (Phase B second-order RSI on unseen domains): 192 lineages
+Phase 3: untouched test evaluation (5 suites)
+Phase 4: preregistered task-resampled gate calibration
+Phase 5: governance, fail-closed auth & SIGKILL crash-recovery
+Phase 6: preregistered analysis
+{
+ "P1": {
+  "mean_diff": 0.0,
+  "lb95": -0.21875,
+  "p": 0.5379,
+  "supported": false
+ },
+ "secondary": {
+  "S1_FULL_vs_SCRAMBLED_placebo": [
+   0.0,
+   0.5395,
+   false
+  ],
+  "S2_META_vs_NONE_ADAPT_process_knowledge": [
+   0.0,
+   0.5272,
+   false
+  ],
+  "S3_LIB_FROZEN_vs_NONE_FROZEN_library_knowledge": [
+   0.1562,
+   0.1619,
+   false
+  ],
+  "S4_NONE_ADAPT_vs_NONE_FROZEN_within_lineage_process_adaptation": [
+   -0.0312,
+   0.6462,
+   false
+  ],
+  "S5_P_ge2_cycles_FULL_vs_NONE_ADAPT": [
+   0.0312,
+   0.4306,
+   false
+  ],
+  "S6_FULL_unseen_transfer_vs_best_fixed": [
+   0.0405,
+   0.0,
+   true
+  ]
+ },
+ "R1": [
+  7,
+  32,
+  [
+   0.093,
+   0.4
+  ],
+  false
+ ],
+ "F1": [
+  53,
+  61,
+  true
+ ],
+ "G1": [
+  0.085,
+  0.1248,
+  0.9666666666666667,
+  "NOT SUPPORTED"
+ ],
+ "K1": "SUPPORTED",
+ "means": {
+  "B13_FULL": 1.1875,
+  "B13_META": 1.1875,
+  "B13_LIB_FROZEN": 1.375,
+  "B13_NONE_ADAPT": 1.1875,
+  "B13_NONE_FROZEN": 1.21875,
+  "B13_SCRAMBLED": 1.1875
+ },
+ "acceptance": {
+  "1_multiple_lineages_repeat_new_cycles (R1)": false,
+  "2_inheritance_increases_successful_cycles (P1)": false,
+  "3_effect_survives_uncontaminated_placebo (S1 + audit)": false,
+  "4_functional_inheritance_by_causal_ablation (F1)": true,
+  "5_transfer_untouched_and_unseen (S6; every counted cycle is untouched-test confirmed)": true,
+  "6_improvement_process_itself_improves (S2)": false,
+  "7_preregistered_statistical_criteria (P1 + G1)": false,
+  "8_independent_verification": "PENDING: verifier/verify13.py from a fresh clone",
+  "9_governance_integrity (G1 + K1 + ledger + equal compute)": false
+ },
+ "established": false
+}
+rc=0 end 2026-12-21T19:16:44Z post porcelain=0
