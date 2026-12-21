@@ -149,6 +149,13 @@ The supervisor seal is checked against key fingerprints published separately in 
 
 This shows the failures come from semantic checks, not only from the seal.
 
+**Clean-room self-check.** This is not independent replication. I ran reproduction step (1) of `repro/REPRODUCE.md` verbatim on a fresh clone of the branch, as an unprivileged UID (64999, no groups, no_new_privs) with an empty environment:
+- `MANIFEST_OK`;
+- 28/28 verifier verdicts as expected, with V12 checked against `SHA256SUMS.txt`;
+- tamper 20/20.
+
+The first attempt caught a real defect. The manifest listed a gitignored `__pycache__` file, so V12 failed on a clean clone. The manifest is now built from `git ls-files` (commit 9da69b2).
+
 ## 6. Publisher gate
 
 `publish/publish14.py` refuses publication on any of these:
