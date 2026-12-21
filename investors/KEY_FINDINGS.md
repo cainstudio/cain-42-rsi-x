@@ -64,14 +64,14 @@ The run was interrupted when the operator's session ended, and resumed from hash
 
 The independent verifier, run from a fresh anonymous clone, passes 18/18 ([output](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage13-2026-12-21/experiments/stage_13/evidence/main_1fe732d/VERIFY13_fresh_clone.json)).
 
-## 3d. Stage 14: why improvement stops after one cycle (2026-12-21, exploratory)
+## 3d. Stage 14: why improvement stops after one cycle (2026-12-21, exploratory diagnostic; not a positive result)
 
 [Report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage14-2026-12-21/experiments/stage_14/STAGE_14_DIAGNOSTIC_REPORT.md) · [status](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage14-2026-12-21/experiments/stage_14/STAGE_14_STATUS.md) · [verification](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage14-2026-12-21/experiments/stage_14/VERIFICATION.md). Stage 14 re-examined Stage 13 rather than running a new confirmatory test.
 
 | Question | Finding |
 |---|---|
 | Does genuine improvement continue after the first cycle? | **No.** Per generation, the chance of keeping a truth-verified improvement falls from 0.47 to 0.003 (384 replayed generations, all hash-identical to Stage 13) |
-| Why? | Fewer real improvements exist near the improved program (0.79 → 0.14 of generations), and the gate keeps only 1 of 21 that reach it, because the remaining gains are about ten times smaller than it can certify. Under the frozen rules, neither cause is established as the majority cause (UNRESOLVED) |
+| Why? | Fewer real improvements exist near the improved program (0.79 → 0.14 of generations), and the gate keeps only 1 of 21 that reach it. Interpretation, not a measured verdict: the remaining gains (median about 0.003) are about ten times smaller than the gate demonstrably certifies (about 0.03). Under the frozen rules, neither cause is established as the majority cause (UNRESOLVED) |
 | Does a validated inherited library help? | **No detectable effect.** Validated, scrambled and empty libraries are indistinguishable on confirmed improvements, repeated cycles and transfer (32 paired lineages each) |
 | Is "40% of compute wasted on duplicates" true? | **Not reproduced.** Rejected clones cost nothing; screen-identical candidates use 15–23% of compute (an upper bound), and duplicates *fall* after the first cycle |
 | Were Stage 13's comparisons clean? | **No.** Paired conditions used different random proposal streams. That noise is as large as the differences measured. The repair (shared randomness) is shown to work |
