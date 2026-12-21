@@ -49,6 +49,7 @@ python3 -I $S/verifier/tamper14.py --complete $E/export/crash_restart/run1 --qua
 ```
 
 **Expected:**
+- `MANIFEST_OK` (SHA256SUMS.txt lists exactly the git-tracked files of the stage directory);
 - every run is `PASS`, except `A16`, which must be `FAIL` with `V02` among its failures (A16 is a rollback-detection test);
 - the tamper suite reports `TAMPER 20/20`.
 
