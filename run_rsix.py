@@ -26,7 +26,12 @@ _GOV = None
 
 def _load_g13():
     import importlib.util as _iu
-    gp = ROOT/'experiments/governed_rsi_42/stage_10_13/src/gen_governor.py'
+    # RSIX_GOVERNOR=broker (Stage 10.14): child-side stub only; all authority in the broker.
+    # RSIX_GOVERNOR=1 (Stage 10.13): in-process governor (same-UID; kept for reproducing 10.13).
+    if os.environ.get('RSIX_GOVERNOR') == 'broker':
+        gp = ROOT/'experiments/governed_rsi_42/stage_10_14/src/client14.py'
+    else:
+        gp = ROOT/'experiments/governed_rsi_42/stage_10_13/src/gen_governor.py'
     spec = _iu.spec_from_file_location('_g13gov', str(gp)); mod = _iu.module_from_spec(spec); spec.loader.exec_module(mod)
     return mod
 
@@ -196,7 +201,8 @@ def _guarded_commit_generation(gdir: Path, files: dict, *, experiment_id: str, s
 def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path, seeds, discovery_seeds):
     """Run one generation: discover better mechanism, then (for gen>=2) self-modify policy."""
     gdir = outdir / "generations" / f"G{gen}"
-    gdir.mkdir(parents=True, exist_ok=True)
+    if not getattr(_GOV, 'remote', False):  # broker mode: outdir is read-only for this process
+        gdir.mkdir(parents=True, exist_ok=True)
     rng = random.Random(hashlib.sha256(f"gen{gen}|{salt}".encode()).hexdigest())
     dev = make_task_suite(f"{salt}_g{gen}", "dev", per_domain=4, budget=parent_policy.get("eval_budget",16))
     hold = make_task_suite(f"{salt}_g{gen}", "hold", per_domain=4, budget=parent_policy.get("eval_budget",16))
@@ -322,6 +328,10 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         files[f"invented/{cand['id']}.py"] = cand["code"]
         files[f"invented/{cand['id']}.json"] = json.dumps({k:v for k,v in cand.items() if k!="code"}, indent=2, ensure_ascii=False) + "\n"
     import os as _os2
+    if _os2.environ.get('RSIX_TEST_NONDETERMINISTIC_SLOT') == f"G{gen}":
+        # Stage 10.14 TEST HOOK (supervisor-set only): makes this generation's output
+        # nondeterministic so recovery's fail-closed path can be exercised.
+        files["nondeterministic_nonce.txt"] = _os2.urandom(16).hex() + "\n"
     if _GOV is not None:
         _GOV.commit(f"G{gen}", "commit_generation", gen, f"generations/G{gen}", files)
     else:
@@ -334,7 +344,7 @@ def run_all(outdir: Path):
     """Stage 10.13: with RSIX_GOVERNOR=1 every protected mutation goes through the
     recovery-aware governor; any governance error fails closed (exit 3)."""
     global _GOV
-    if os.environ.get('RSIX_GOVERNOR') != '1':
+    if os.environ.get('RSIX_GOVERNOR') not in ('1', 'broker'):
         return _run_all_impl(outdir)
     g13 = _load_g13()
     gov = None
@@ -431,7 +441,8 @@ def _run_all_impl(outdir: Path):
     g0_mech = copy.deepcopy(BASELINE_MECHANISM)
     g0_policy = baseline_policy()
     g0_dir = outdir/"generations/G0"
-    g0_dir.mkdir(parents=True, exist_ok=True)
+    if not getattr(_GOV, 'remote', False):
+        g0_dir.mkdir(parents=True, exist_ok=True)
     sealed0 = make_task_suite(f"{salt}_sealed","sealed",5,16)
     if _GOV is not None and _GOV.status("G0", "commit_generation", 0, "generations/G0") == "COMMITTED":
         # Recovery: G0 is ledger-committed and its on-disk hashes were just verified.
