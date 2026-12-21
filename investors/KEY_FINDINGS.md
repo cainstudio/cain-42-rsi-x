@@ -44,6 +44,26 @@ Verification. The original verifier gave 14/15; the one failure was a defect in 
 is preserved. A corrected procedure run from a fresh anonymous clone passes, and is published as a separate artifact.
 Stage 13 runs the decisive test: 32 paired lineages, six conditions, and an uncontaminated placebo.
 
+## 3c. Stage 13: the decisive test is negative (2026-12-21)
+
+[Report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage13-2026-12-21/experiments/stage_13/evidence/main_1fe732d/REPORT.md) · [status](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage13-2026-12-21/experiments/stage_13/STAGE_13_STATUS.md). Frozen and published before the run (commit `1fe732d`). Six paired conditions × 32 lineages × 8 generations, on unseen domains with the task solution reset. Equal compute (13,184 oracle runs per lineage). The scrambled placebo passed a fail-closed contamination audit before it was used.
+
+| Result | Verdict |
+|---|---|
+| Full inheritance raises successful improvement cycles vs no inheritance (P1: +0.000, 95% lower bound −0.219, p = 0.538) | **Not supported** |
+| Beats the scrambled placebo; process memory alone; library alone; within-lineage process adaptation; P(≥ 2 cycles) (S1–S5, Holm) | **Not supported** (best: library alone +0.156, p = 0.162) |
+| Repeated cycles: ≥ 50% of lineages with ≥ 2 cycles (R1: 7/32, CI [0.09, 0.40]) | **Not supported** |
+| Phase B gate calibration (G1: 8.5% false retains, upper bound 12.5%, limit 8.5%) | **Not supported** |
+| Unseen-domain transfer vs best fixed baseline (S6: +0.040, lower bound +0.036) | **Supported** (first-order improvement, not RSI) |
+| Inherited primitives functionally used (F1: 53/61) | **Supported**, but the placebo's random primitives were also functional (12/16) |
+| Governance: Ed25519 grant, ledger 1,792/1,792 generations, SIGKILL recovery, tamper refusal (K1) | **Supported** |
+
+Every condition completes about 1.2 successful cycles per lineage, and about 70% of lineages stop after one cycle. The plateau is a property of the search, not of inheritance.
+
+The run was interrupted when the operator's session ended, and resumed from hash-chained checkpoints, as the preregistration specifies. Nothing was re-executed, and resuming was shown to be byte-identical to an uninterrupted run. One governance gap was found: Phase B compute was ledgered only at batch end. Both are disclosed in [D1](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage13-2026-12-21/experiments/stage_13/recovery/DEVIATION_D1_INTERRUPTION_RECOVERY.md).
+
+The independent verifier, run from a fresh anonymous clone, passes 18/18 ([output](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage13-2026-12-21/experiments/stage_13/evidence/main_1fe732d/VERIFY13_fresh_clone.json)).
+
 ## 4. Governance engineering that holds up under attack (Stages 10.13 and 10.14)
 - **10.12 failed, and that was disclosed**: restarts were rejected, and later runs deadlocked.
 - **10.13** fixed both root causes. In 3/3 real runs: the process is SIGKILLed between G0 and G1, a fresh process recovers G0
