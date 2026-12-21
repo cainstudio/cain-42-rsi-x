@@ -1,0 +1,81 @@
+{
+  "E0-a": {
+    "orig_domains_same_id_4_strategies": [
+      0.558782273726982,
+      0.558782273726982,
+      0.558782273726982,
+      0.558782273726982
+    ],
+    "all_identical": true,
+    "same_mechanism_20_ids": {
+      "min": 0.39538472099618066,
+      "max": 0.5468740900288147,
+      "range": 0.15148936903263405
+    },
+    "arms": [
+      20,
+      24,
+      32
+    ],
+    "budget": 16,
+    "transfer_same_id_3_strategies": [
+      0.48562904770779225,
+      0.5622506554157306,
+      0.5579879461739018
+    ],
+    "transfer_strategies_differ": true
+  },
+  "E0-b": {
+    "orig_domains_same_id_4_strategies": [
+      0.43883741701263274,
+      0.43883741701263274,
+      0.43883741701263274,
+      0.43883741701263274
+    ],
+    "all_identical": true,
+    "same_mechanism_20_ids": {
+      "min": 0.3882073422664114,
+      "max": 0.5026655395185866,
+      "range": 0.11445819725217521
+    },
+    "arms": [
+      20,
+      24,
+      32
+    ],
+    "budget": 16,
+    "transfer_same_id_3_strategies": [
+      0.550320675606245,
+      0.5708114353609105,
+      0.5844514393105141
+    ],
+    "transfer_strategies_differ": true
+  },
+  "E0-c": {
+    "orig_domains_same_id_4_strategies": [
+      0.49279039040766404,
+      0.49279039040766404,
+      0.49279039040766404,
+      0.49279039040766404
+    ],
+    "all_identical": true,
+    "same_mechanism_20_ids": {
+      "min": 0.3528642891657816,
+      "max": 0.5080129567085894,
+      "range": 0.15514866754280776
+    },
+    "arms": [
+      20,
+      24,
+      32
+    ],
+    "budget": 16,
+    "transfer_same_id_3_strategies": [
+      0.4824987251574034,
+      0.4457454007610308,
+      0.4703370112402665
+    ],
+    "transfer_strategies_differ": true
+  },
+  "verdict": "DEGENERATE_ON_ORIGINAL_DOMAINS"
+}

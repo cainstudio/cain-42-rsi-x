@@ -1,0 +1,15 @@
+6 gens 42.4 s
+0 CAUSAL coverage | dev 0.624 -> 0.624 | val d 0.0 lb 0.0 rej | lib+ [] | hyp on/off (-0.334, -0.175)
+   inc S: m F: m
+1 MATH coverage | dev 0.619 -> 0.619 | val d 0.0 lb 0.0 rej | lib+ [{'expr': 'max(m, m)', 'shared_by': 2}] | hyp on/off (-0.152, -0.18)
+   inc S: m F: m
+2 MATH coverage | dev 0.699 -> 0.702 | val d -0.0028 lb -0.0084 rej | lib+ [{'expr': 'ifpos(1.171, sd, 0.5)', 'shared_by': 2}] | hyp on/off (-0.148, -0.028)
+   inc S: m F: m
+3 MATH coverage | dev 0.646 -> 0.651 | val d 0.0003 lb -0.0002 rej | lib+ [{'expr': 'sub(m, sqrt(sd))', 'shared_by': 4}, {'expr': 'ifpos(m, t, sd)', 'shared_by': 4}] | hyp on/off (-0.133, -0.091)
+   inc S: m F: m
+4 MATH coverage | dev 0.741 -> 0.742 | val d -0.0039 lb -0.0083 rej | lib+ [{'expr': 'sub(m, L2_0)', 'shared_by': 2}, {'expr': 'ifpos(m, t, 0.5)', 'shared_by': 2}] | hyp on/off (-0.09, -0.095)
+   inc S: m F: m
+5 MATH coverage | dev 0.659 -> 0.661 | val d -0.0055 lb -0.0127 rej | lib+ [] | hyp on/off (-0.096, -0.041)
+   inc S: m F: m
+
+[exited with code 0]
