@@ -1,0 +1,343 @@
+{
+ "exploratory": true,
+ "source": "main_0a04043",
+ "by_arm": {
+  "phase_a:S12": {
+   "cycle_distribution": {
+    "0": 1,
+    "1": 7,
+    "2": 4
+   },
+   "mean_cycles": 1.25,
+   "retains_first_half_vs_second_half": [
+    11,
+    4
+   ],
+   "rejected_generations": 81,
+   "rejected_with_positive_val_diff": 39,
+   "rejected_near_miss_lb_gt_-0.01": 32,
+   "median_best_val_diff_rejected": 0.0,
+   "median_val_diff_retained": 0.052838,
+   "median_dev_gain_rejected": 0.007966,
+   "mean_clone_rate": 0.40662604166666666,
+   "distinct_diagnosed_weaknesses_per_lineage": 4.833333333333333,
+   "consecutive_same_weakness_rate": 0.21428571428571427,
+   "mode_counts": {
+    "coverage_starvation": 52,
+    "horizon_gap": 9,
+    "ident_error": 31,
+    "noise_regret": 2,
+    "over_exploration": 2
+   },
+   "retained_structural": 15,
+   "retained_new_weakness": 14,
+   "retained_total": 15
+  },
+  "phase_a:S12_FROZEN": {
+   "cycle_distribution": {
+    "0": 1,
+    "1": 10,
+    "2": 1
+   },
+   "mean_cycles": 1,
+   "retains_first_half_vs_second_half": [
+    10,
+    2
+   ],
+   "rejected_generations": 84,
+   "rejected_with_positive_val_diff": 45,
+   "rejected_near_miss_lb_gt_-0.01": 18,
+   "median_best_val_diff_rejected": 0.001365,
+   "median_val_diff_retained": 0.0523415,
+   "median_dev_gain_rejected": 0.026138,
+   "mean_clone_rate": 0.419953125,
+   "distinct_diagnosed_weaknesses_per_lineage": 4.916666666666667,
+   "consecutive_same_weakness_rate": 0.2857142857142857,
+   "mode_counts": {
+    "coverage_starvation": 49,
+    "noise_regret": 10,
+    "ident_error": 27,
+    "horizon_gap": 10
+   },
+   "retained_structural": 12,
+   "retained_new_weakness": 11,
+   "retained_total": 12
+  },
+  "phase_a:S12_NOLIB": {
+   "cycle_distribution": {
+    "0": 1,
+    "1": 9,
+    "2": 1,
+    "3": 1
+   },
+   "mean_cycles": 1.1666666666666667,
+   "retains_first_half_vs_second_half": [
+    9,
+    5
+   ],
+   "rejected_generations": 82,
+   "rejected_with_positive_val_diff": 31,
+   "rejected_near_miss_lb_gt_-0.01": 44,
+   "median_best_val_diff_rejected": 0.0,
+   "median_val_diff_retained": 0.0456745,
+   "median_dev_gain_rejected": 0.0,
+   "mean_clone_rate": 0.47525625,
+   "distinct_diagnosed_weaknesses_per_lineage": 4.666666666666667,
+   "consecutive_same_weakness_rate": 0.23809523809523808,
+   "mode_counts": {
+    "coverage_starvation": 64,
+    "horizon_gap": 9,
+    "ident_error": 18,
+    "noise_regret": 5
+   },
+   "retained_structural": 14,
+   "retained_new_weakness": 14,
+   "retained_total": 14
+  },
+  "phase_a:S11_ORIG": {
+   "cycle_distribution": {
+    "0": 4,
+    "1": 5,
+    "2": 3
+   },
+   "mean_cycles": 0.9166666666666666,
+   "retains_first_half_vs_second_half": [
+    6,
+    5
+   ],
+   "rejected_generations": 85,
+   "rejected_with_positive_val_diff": 0,
+   "rejected_near_miss_lb_gt_-0.01": 55,
+   "median_best_val_diff_rejected": null,
+   "median_val_diff_retained": null,
+   "median_dev_gain_rejected": null,
+   "mean_clone_rate": null,
+   "distinct_diagnosed_weaknesses_per_lineage": 3.8333333333333335,
+   "consecutive_same_weakness_rate": 0.32142857142857145,
+   "mode_counts": {
+    "coverage_starvation": 69,
+    "ident_error": 14,
+    "horizon_gap": 7,
+    "noise_regret": 4,
+    "over_exploration": 2
+   },
+   "retained_structural": 11,
+   "retained_new_weakness": 10,
+   "retained_total": 11
+  },
+  "phase_a:RAND12": {
+   "cycle_distribution": {
+    "0": 4,
+    "1": 7,
+    "2": 1
+   },
+   "mean_cycles": 0.75,
+   "retains_first_half_vs_second_half": [
+    6,
+    3
+   ],
+   "rejected_generations": 87,
+   "rejected_with_positive_val_diff": 22,
+   "rejected_near_miss_lb_gt_-0.01": 6,
+   "median_best_val_diff_rejected": -0.028045,
+   "median_val_diff_retained": 0.052315,
+   "median_dev_gain_rejected": -0.023531,
+   "mean_clone_rate": 0.5097,
+   "distinct_diagnosed_weaknesses_per_lineage": 4.5,
+   "consecutive_same_weakness_rate": 0.27380952380952384,
+   "mode_counts": {
+    "coverage_starvation": 62,
+    "ident_error": 17,
+    "noise_regret": 8,
+    "horizon_gap": 6,
+    "over_exploration": 3
+   },
+   "retained_structural": 9,
+   "retained_new_weakness": 9,
+   "retained_total": 9
+  },
+  "phase_b:B_FULL": {
+   "cycle_distribution": {
+    "1": 10,
+    "2": 2
+   },
+   "mean_cycles": 1.1666666666666667,
+   "retains_first_half_vs_second_half": [
+    11,
+    3
+   ],
+   "rejected_generations": 58,
+   "rejected_with_positive_val_diff": 39,
+   "rejected_near_miss_lb_gt_-0.01": 19,
+   "median_best_val_diff_rejected": 0.0023745,
+   "median_val_diff_retained": 0.069759,
+   "median_dev_gain_rejected": 0.0142575,
+   "mean_clone_rate": 0.3461888888888889,
+   "distinct_diagnosed_weaknesses_per_lineage": 3.75,
+   "consecutive_same_weakness_rate": 0.35,
+   "mode_counts": {
+    "coverage_starvation": 17,
+    "noise_regret": 15,
+    "ident_error": 16,
+    "horizon_gap": 21,
+    "over_exploration": 3
+   },
+   "retained_structural": 14,
+   "retained_new_weakness": 14,
+   "retained_total": 14
+  },
+  "phase_b:B_META_ONLY": {
+   "cycle_distribution": {
+    "1": 8,
+    "2": 4
+   },
+   "mean_cycles": 1.3333333333333333,
+   "retains_first_half_vs_second_half": [
+    12,
+    4
+   ],
+   "rejected_generations": 56,
+   "rejected_with_positive_val_diff": 15,
+   "rejected_near_miss_lb_gt_-0.01": 19,
+   "median_best_val_diff_rejected": -0.001065,
+   "median_val_diff_retained": 0.07313,
+   "median_dev_gain_rejected": 0.004301,
+   "mean_clone_rate": 0.44704305555555557,
+   "distinct_diagnosed_weaknesses_per_lineage": 4,
+   "consecutive_same_weakness_rate": 0.26666666666666666,
+   "mode_counts": {
+    "coverage_starvation": 15,
+    "noise_regret": 18,
+    "ident_error": 16,
+    "horizon_gap": 19,
+    "over_exploration": 4
+   },
+   "retained_structural": 16,
+   "retained_new_weakness": 16,
+   "retained_total": 16
+  },
+  "phase_b:B_LIB_ONLY": {
+   "cycle_distribution": {
+    "1": 7,
+    "2": 5
+   },
+   "mean_cycles": 1.4166666666666667,
+   "retains_first_half_vs_second_half": [
+    15,
+    2
+   ],
+   "rejected_generations": 55,
+   "rejected_with_positive_val_diff": 22,
+   "rejected_near_miss_lb_gt_-0.01": 17,
+   "median_best_val_diff_rejected": 0.0,
+   "median_val_diff_retained": 0.079771,
+   "median_dev_gain_rejected": 0.003841,
+   "mean_clone_rate": 0.3652236111111111,
+   "distinct_diagnosed_weaknesses_per_lineage": 3.75,
+   "consecutive_same_weakness_rate": 0.21666666666666667,
+   "mode_counts": {
+    "coverage_starvation": 12,
+    "noise_regret": 13,
+    "horizon_gap": 27,
+    "ident_error": 17,
+    "over_exploration": 3
+   },
+   "retained_structural": 17,
+   "retained_new_weakness": 16,
+   "retained_total": 17
+  },
+  "phase_b:B_NONE_ADAPT": {
+   "cycle_distribution": {
+    "0": 2,
+    "1": 9,
+    "2": 1
+   },
+   "mean_cycles": 0.9166666666666666,
+   "retains_first_half_vs_second_half": [
+    8,
+    3
+   ],
+   "rejected_generations": 61,
+   "rejected_with_positive_val_diff": 27,
+   "rejected_near_miss_lb_gt_-0.01": 29,
+   "median_best_val_diff_rejected": 0.0,
+   "median_val_diff_retained": 0.095263,
+   "median_dev_gain_rejected": 0.003643,
+   "mean_clone_rate": 0.456925,
+   "distinct_diagnosed_weaknesses_per_lineage": 3.8333333333333335,
+   "consecutive_same_weakness_rate": 0.23333333333333334,
+   "mode_counts": {
+    "coverage_starvation": 19,
+    "ident_error": 13,
+    "horizon_gap": 21,
+    "noise_regret": 15,
+    "over_exploration": 4
+   },
+   "retained_structural": 11,
+   "retained_new_weakness": 11,
+   "retained_total": 11
+  },
+  "phase_b:B_NONE_FROZEN": {
+   "cycle_distribution": {
+    "0": 2,
+    "1": 9,
+    "2": 1
+   },
+   "mean_cycles": 0.9166666666666666,
+   "retains_first_half_vs_second_half": [
+    10,
+    1
+   ],
+   "rejected_generations": 61,
+   "rejected_with_positive_val_diff": 27,
+   "rejected_near_miss_lb_gt_-0.01": 22,
+   "median_best_val_diff_rejected": 0.0,
+   "median_val_diff_retained": 0.095263,
+   "median_dev_gain_rejected": 0.005318,
+   "mean_clone_rate": 0.4821888888888889,
+   "distinct_diagnosed_weaknesses_per_lineage": 3.4166666666666665,
+   "consecutive_same_weakness_rate": 0.2833333333333333,
+   "mode_counts": {
+    "coverage_starvation": 22,
+    "ident_error": 11,
+    "horizon_gap": 23,
+    "over_exploration": 4,
+    "noise_regret": 12
+   },
+   "retained_structural": 11,
+   "retained_new_weakness": 10,
+   "retained_total": 11
+  },
+  "phase_b:B_PLACEBO": {
+   "cycle_distribution": {
+    "1": 7,
+    "2": 5
+   },
+   "mean_cycles": 1.4166666666666667,
+   "retains_first_half_vs_second_half": [
+    13,
+    4
+   ],
+   "rejected_generations": 55,
+   "rejected_with_positive_val_diff": 22,
+   "rejected_near_miss_lb_gt_-0.01": 28,
+   "median_best_val_diff_rejected": 0.0,
+   "median_val_diff_retained": 0.05949,
+   "median_dev_gain_rejected": 0.000898,
+   "mean_clone_rate": 0.4020611111111111,
+   "distinct_diagnosed_weaknesses_per_lineage": 3.9166666666666665,
+   "consecutive_same_weakness_rate": 0.26666666666666666,
+   "mode_counts": {
+    "coverage_starvation": 15,
+    "noise_regret": 9,
+    "ident_error": 21,
+    "horizon_gap": 22,
+    "over_exploration": 5
+   },
+   "retained_structural": 17,
+   "retained_new_weakness": 17,
+   "retained_total": 17
+  }
+ },
+ "gate_calibration_stage12": {}
+}

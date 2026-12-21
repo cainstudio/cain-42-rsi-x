@@ -1,0 +1,7 @@
+clone_head=9efed0e8d12cb24c92a90a7b8de5823f2b3c34a2
+step2_tree_clean_before_any_output=true (porcelain lines: 0)
+step3a_frozen_is_ancestor=true
+step3b_frozen_files_modified_or_deleted_by_results_commit=0
+step3c_frozen_code_tree_hashes: src=7acbc958a26b729fa09bccd5008c8aa146933ce7 == 7acbc958a26b729fa09bccd5008c8aa146933ce7; run12=e58424a34fe824a8962c6a3bd7061ceff5a534ce == e58424a34fe824a8962c6a3bd7061ceff5a534ce; verifier=2c2517564b5ea204e7917fc1972fb3cbfde811cf == 2c2517564b5ea204e7917fc1972fb3cbfde811cf
+step4_manifest_ok=true entries=1109
+step6_tree_clean_after_verifier=true (porcelain lines: 0)
