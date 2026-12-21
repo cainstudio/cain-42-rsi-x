@@ -48,6 +48,8 @@ CAIN-42 investigates five connected capabilities:
 
 ## Latest evidence (2026-12-21)
 
+**Investor evidence portal: [investors/README.md](investors/README.md)**. It covers every result, positive and negative, plus how to verify it.
+
 | Branch | What it contains | Status |
 |---|---|---|
 | [`campaign-governed-rsi-stage10-14-2026-12-21`](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage10-14-2026-12-21) | Privilege-separated governance broker (governed run under a fresh unprivileged UID), offline verifier, and evidence: adversarial 22/22, real SIGKILL crash/restart with a fresh process 3/3, tamper 20/20, verifier 28/28 as expected. An anonymous clone re-verified it after publication | **PARTIAL.** Self-run, NOT externally replicated. The credential incident is not fully contained |

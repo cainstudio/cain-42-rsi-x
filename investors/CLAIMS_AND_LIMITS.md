@@ -1,0 +1,33 @@
+# Claims and limits
+
+## Claimed (narrow, with evidence)
+- A working, auditable research system for generational mechanism search on synthetic tasks, with every artifact hashed.
+- A measured first-order gain on the synthetic suite (G0 to G5). It is under re-examination after finding E0.
+- Governance engineering, demonstrated under adversarial and crash testing within its documented scope:
+  - single-use signed authorization, with budget and ledger enforcement;
+  - crash-safe recovery in a fresh process;
+  - privilege separation between the governed code and the authority;
+  - offline verification and tamper detection.
+
+## Not claimed
+- AGI.
+- Recursive self-improvement, at any level: bounded, second-order, sustained or closed-loop.
+- Compounding improvement across generations.
+- Real-world or cross-domain performance. All tasks are constructed and synthetic.
+- Independent external replication (0 reports).
+- Commercial or production readiness.
+
+## Known open problems (disclosed)
+1. **E0:** the legacy evaluator's noise depends on the mechanism id, and on the original domains parameter mechanisms are
+   indistinguishable. Legacy results need re-measurement.
+2. **Self-certification:** every pass so far was produced and checked by the project itself, on one host.
+3. **Determinism vs variance:** the preregistered second-order "pass" came from five identical reruns. It also contradicts an earlier run.
+4. **Plateau:** no improvement after G1 in any published lineage.
+5. **Governance residuals (Stage 10.14):** root on the host can still bypass everything. Attestation and external key custody do not exist.
+6. **Security incident:** development credentials were exposed during the project. Remediation is in progress and not
+   complete. See `docs/CREDENTIAL_CONTAINMENT.md` on the Stage 10.14 branch. The published repository was scanned for the
+   exposed secrets: 0 matches.
+7. **Tooling defect found and fixed:** the Stage 10.14 publisher's password check (82195df) could never match. It was
+   replaced and tested (10b06e0), and the earlier claim based on it was withdrawn.
+8. **Stale checksum fixed:** main's offline verifier had been failing (README hash out of date since commit 62ae97a).
+   The checksum file was updated with this portal.
