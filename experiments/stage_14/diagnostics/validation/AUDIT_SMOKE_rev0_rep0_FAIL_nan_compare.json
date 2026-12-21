@@ -1,0 +1,529 @@
+{
+ "assumptions": [
+  "A1 'Real gain' = truth-suite gain > delta. The truth suite (400 paired runs/program, independent salt) is itself a noisy estimate; misclassification near delta affects both phases equally.",
+  "A2 The identity TR = f1*f2*f3 requires that a retained candidate is a finalist and at most one candidate is retained per generation (asserted for every generation).",
+  "A3 The decomposition explains the decline of GENUINE retention (TR). The total retain rate also contains false retains; that component is reported separately (ratio_false_retain).",
+  "A4 Log-shares are defined only when TR falls (ratio_TR < 1) and every factor is > 0 in both phases; otherwise the share is undefined (NaN) and the rule evaluates to UNRESOLVED.",
+  "A5 A share can be negative (factor improved) or > 1 (others improved); shares always sum to 1.",
+  "A6 The 'before' phase is dominated by generation 0 (from the incumbent start program); 'exclude_generation_0' tests whether the phase contrast is a generation-0 artefact.",
+  "A7 Phases are defined by the published Stage 13 gate's own retains, so phase membership inherits that gate's false retains (E4 quantifies them)."
+ ],
+ "audit_verdict": "FAIL",
+ "checks": [
+  {
+   "check": "identity TR = f1*f2*f3 holds exactly in both phases (delta=0.02)",
+   "detail": {
+    "after": [
+     0.0,
+     0.0
+    ],
+    "before": [
+     0.625,
+     0.625
+    ]
+   },
+   "ok": true
+  },
+  {
+   "check": "log-shares sum to 1 (decomposition accounts for the whole decline in genuine retention)",
+   "detail": NaN,
+   "ok": false
+  },
+  {
+   "check": "ratio_TR = ratio_f1 * ratio_f2 * ratio_f3",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "total retain rate = genuine (TR) + false-retain rate, exactly, in both phases",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "independent re-implementation agrees with verdicts14.py point estimates",
+   "detail": {
+    "after.TR": [
+     0.0,
+     0.0
+    ],
+    "after.f1": [
+     0.075,
+     0.075
+    ],
+    "after.f2": [
+     0.33333,
+     0.33333
+    ],
+    "after.f3": [
+     0.0,
+     0.0
+    ],
+    "before.TR": [
+     0.625,
+     0.625
+    ],
+    "before.f1": [
+     0.875,
+     0.875
+    ],
+    "before.f2": [
+     0.71429,
+     0.71429
+    ],
+    "before.f3": [
+     1.0,
+     1.0
+    ],
+    "share_f1": [
+     NaN,
+     NaN
+    ],
+    "share_f2": [
+     NaN,
+     NaN
+    ],
+    "share_f3": [
+     NaN,
+     NaN
+    ]
+   },
+   "ok": false
+  },
+  {
+   "check": "verdicts14.py and the audit use the same data (lineages, generations)",
+   "detail": [
+    6,
+    6,
+    48,
+    48
+   ],
+   "ok": true
+  }
+ ],
+ "ci_lineage_bootstrap_primary": {
+  "after.f2": [
+   0.0,
+   0.5,
+   3634
+  ],
+  "after.f3": [
+   0.0,
+   0.0,
+   2656
+  ],
+  "before.f2": [
+   0.4286,
+   1.0,
+   4000
+  ],
+  "before.f3": [
+   1.0,
+   1.0,
+   4000
+  ],
+  "ratio_f1": [
+   0.0,
+   0.1905,
+   4000
+  ],
+  "ratio_f2": [
+   0.0,
+   1.1667,
+   3634
+  ],
+  "ratio_f3": [
+   0.0,
+   0.0,
+   2656
+  ]
+ },
+ "ci_replicate_bootstrap_sensitivity": {
+  "after.f2": [
+   0.3333,
+   0.3333,
+   4000
+  ],
+  "after.f3": [
+   0.0,
+   0.0,
+   4000
+  ],
+  "before.f2": [
+   0.7143,
+   0.7143,
+   4000
+  ],
+  "before.f3": [
+   1.0,
+   1.0,
+   4000
+  ],
+  "ratio_f1": [
+   0.0857,
+   0.0857,
+   4000
+  ],
+  "ratio_f2": [
+   0.4667,
+   0.4667,
+   4000
+  ],
+  "ratio_f3": [
+   0.0,
+   0.0,
+   4000
+  ]
+ },
+ "dependency_structure": {
+  "caveat": "with 8 replicate clusters the replicate bootstrap is itself imprecise; it is a sensitivity check, not a replacement",
+  "n_clusters": {
+   "lineages": 6,
+   "replicates": 1
+  },
+  "within_lineage": "generations of a lineage are dependent (phase depends on its own history); both bootstraps resample whole lineages, so all 8 generations stay together",
+  "within_replicate": "the six conditions of a replicate share dev/val suites and the truth suite; the primary (lineage) bootstrap treats them as independent, the replicate-clustered bootstrap does not"
+ },
+ "exploratory": true,
+ "preregistered_vs_operationalised": {
+  "added_in_this_audit (sensitivity only)": [
+   "replicate-clustered bootstrap",
+   "CIs at the other deltas",
+   "exclude generation 0",
+   "per-condition point estimates"
+  ],
+  "operationalised_later_in_verdicts14.py (committed before the full data, after a replicate-0 smoke run)": [
+   "'accounts for most of the drop' = log-share > 0.5",
+   "lineage-clustered percentile bootstrap, 10,000 resamples, seed 14014",
+   "UNRESOLVED when the CI straddles a threshold",
+   "E5 'shift present' = CI of the difference excludes 0",
+   "E6 pooled within-generation correlation"
+  ],
+  "preregistered_in_DIAGNOSTIC_ANALYSIS_PLAN.md": [
+   "the decomposition P(retain)=f1*f2*f3 + P(false retain)",
+   "delta=0.02 primary, {0,0.01,0.03} sensitivity",
+   "the six explanations, their statistics and their thresholds (0.5 ratio; 0.5 recall; 0.8 precision; 0.05 null-like rate; negative correlation in both phases)"
+  ],
+  "smoke_test_disclosure": "verdicts14.py was run on replicate 0 only (6 lineages) before the full data; it printed truncated, mostly UNRESOLVED verdict labels. The rules were not changed afterwards (commit e6d56d9)."
+ },
+ "primary_verdicts_from_verdicts14": {
+  "E1": "UNRESOLVED (main condition met; share CI straddles 0.5)",
+  "E2": "UNRESOLVED (main condition met; share CI straddles 0.5)",
+  "E3": "UNRESOLVED",
+  "E4": "REJECTED",
+  "E5": "SUPPORTED (descriptive shift; not causal on its own)",
+  "E6": "PARTIALLY SUPPORTED"
+ },
+ "sensitivity": {
+  "delta=0": {
+   "after_f2": 0.6538,
+   "after_f3": 0.0,
+   "ci": {
+    "after.f2": [
+     0.4783,
+     0.8333,
+     2000
+    ],
+    "after.f3": [
+     0.0,
+     0.0,
+     2000
+    ],
+    "ratio_f1": [
+     0.4444,
+     0.9868,
+     2000
+    ],
+    "share_f1": null,
+    "share_f2": null,
+    "share_f3": null
+   },
+   "point": {
+    "ratio_f1": 0.7429,
+    "ratio_f2": 0.6538,
+    "ratio_f3": 0.0
+   },
+   "verdicts_under_same_rules": {
+    "E1": "UNRESOLVED"
+   }
+  },
+  "delta=0.01": {
+   "after_f2": 0.5556,
+   "after_f3": 0.0,
+   "ci": {
+    "after.f2": [
+     0.0,
+     0.8571,
+     1999
+    ],
+    "after.f3": [
+     0.0,
+     0.0,
+     1821
+    ],
+    "ratio_f1": [
+     0.0658,
+     0.4857,
+     2000
+    ],
+    "share_f1": null,
+    "share_f2": null,
+    "share_f3": null
+   },
+   "point": {
+    "ratio_f1": 0.2571,
+    "ratio_f2": 0.6481,
+    "ratio_f3": 0.0
+   },
+   "verdicts_under_same_rules": {
+    "E1": "UNRESOLVED"
+   }
+  },
+  "delta=0.03": {
+   "after_f2": null,
+   "after_f3": null,
+   "ci": {
+    "after.f2": null,
+    "after.f3": null,
+    "ratio_f1": [
+     0.0,
+     0.0,
+     1997
+    ],
+    "share_f1": null,
+    "share_f2": null,
+    "share_f3": null
+   },
+   "point": {
+    "ratio_f1": 0.0
+   },
+   "verdicts_under_same_rules": {
+    "E1": "UNRESOLVED"
+   }
+  },
+  "exclude_generation_0": {
+   "after_f2": 0.3333,
+   "after_f3": 0.0,
+   "ci": {
+    "after.f2": [
+     0.0,
+     0.5,
+     1821
+    ],
+    "after.f3": [
+     0.0,
+     0.0,
+     1328
+    ],
+    "ratio_f1": [
+     0.0,
+     0.1579,
+     1295
+    ],
+    "share_f1": null,
+    "share_f2": null,
+    "share_f3": null
+   },
+   "point": {
+    "ratio_f1": 0.075,
+    "ratio_f2": 0.6667,
+    "ratio_f3": 0.0
+   },
+   "verdicts_under_same_rules": {
+    "E1": "UNRESOLVED"
+   }
+  },
+  "per_arm_point_estimates": {
+   "B13_FULL": {
+    "n_after": 7,
+    "n_before": 1,
+    "ratio_TR": 0.0,
+    "ratio_f1": 0.0,
+    "ratio_f2": null,
+    "ratio_f3": null,
+    "ratio_retain": 0.0
+   },
+   "B13_LIB_FROZEN": {
+    "n_after": 7,
+    "n_before": 1,
+    "ratio_TR": 0.0,
+    "ratio_f1": 0.0,
+    "ratio_f2": null,
+    "ratio_f3": null,
+    "ratio_retain": 0.0
+   },
+   "B13_META": {
+    "n_after": 7,
+    "n_before": 1,
+    "ratio_TR": null,
+    "ratio_f1": 0.2857,
+    "ratio_f2": null,
+    "ratio_f3": null,
+    "ratio_retain": 0.0
+   },
+   "B13_NONE_ADAPT": {
+    "n_after": 7,
+    "n_before": 1,
+    "ratio_TR": 0.0,
+    "ratio_f1": 0.1429,
+    "ratio_f2": 0.0,
+    "ratio_f3": null,
+    "ratio_retain": 0.0
+   },
+   "B13_NONE_FROZEN": {
+    "n_after": 7,
+    "n_before": 1,
+    "ratio_TR": 0.0,
+    "ratio_f1": 0.0,
+    "ratio_f2": null,
+    "ratio_f3": null,
+    "ratio_retain": 0.0
+   },
+   "B13_SCRAMBLED": {
+    "n_after": 5,
+    "n_before": 3,
+    "ratio_TR": 0.0,
+    "ratio_f1": 0.0,
+    "ratio_f2": null,
+    "ratio_f3": null,
+    "ratio_retain": 0.0
+   }
+  },
+  "replicate_cluster_bootstrap": {
+   "verdicts_under_same_rules": {
+    "E1": "UNRESOLVED"
+   }
+  }
+ },
+ "threshold_table": [
+  {
+   "ci_primary": [
+    0.0,
+    0.1905
+   ],
+   "ci_replicate_cluster": [
+    0.0857,
+    0.0857,
+    4000
+   ],
+   "explanation": "E1",
+   "point": 0.08571,
+   "rule": "< 0.5, then share_f1 > 0.5",
+   "share": NaN,
+   "share_ci_primary": null,
+   "share_ci_replicate_cluster": null,
+   "statistic": "ratio_f1 (after/before P(real-gain candidate exists))"
+  },
+  {
+   "ci_primary": [
+    0.0,
+    0.0
+   ],
+   "ci_replicate_cluster": [
+    0.0,
+    0.0,
+    4000
+   ],
+   "explanation": "E2",
+   "point": 0.0,
+   "rule": "< 0.5, then share_f3 > 0.5",
+   "share": NaN,
+   "share_ci_primary": null,
+   "share_ci_replicate_cluster": null,
+   "statistic": "after.f3 (gate keeps a real-gain finalist)"
+  },
+  {
+   "ci_primary": [
+    0.0,
+    0.5
+   ],
+   "ci_replicate_cluster": [
+    0.3333,
+    0.3333,
+    4000
+   ],
+   "explanation": "E3",
+   "point": 0.33333,
+   "rule": "< 0.5, then share_f2 > 0.5",
+   "share": NaN,
+   "share_ci_primary": null,
+   "share_ci_replicate_cluster": null,
+   "statistic": "after.f2 (real-gain candidate reaches the gate)"
+  },
+  {
+   "ci_primary": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "explanation": "E4",
+   "n_null_like": [
+    1,
+    14
+   ],
+   "point": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "rule": "precision < 0.8 OR null-like rate >= 0.05",
+   "statistic": "before.precision; null-like retain rate (before, after)"
+  },
+  {
+   "ci_primary": [
+    [
+     0.0392,
+     0.2312
+    ],
+    [
+     -1.1263,
+     0.5238
+    ],
+    [
+     -6.05,
+     -2.4286
+    ],
+    [
+     -0.4686,
+     -0.1785
+    ]
+   ],
+   "explanation": "E5",
+   "point": [
+    0.12083,
+    -0.425,
+    -4.45,
+    -0.30649
+   ],
+   "rule": "any CI excludes 0 (descriptive)",
+   "statistic": "after-before differences: libop, dup_inc, dup_prev, clone"
+  },
+  {
+   "ci_primary": [
+    [
+     -0.8215,
+     0.9988
+    ],
+    [
+     -0.5061,
+     -0.1402
+    ]
+   ],
+   "explanation": "E6",
+   "point": [
+    0.265,
+    -0.34732
+   ],
+   "rule": "negative with CI excluding 0 in both phases",
+   "statistic": "pooled within-generation corr(clone rate, max truth gain)"
+  }
+ ]
+}
