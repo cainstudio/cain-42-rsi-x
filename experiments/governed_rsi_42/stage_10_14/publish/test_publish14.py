@@ -40,6 +40,11 @@ def main():
         sh("git", "-C", str(clone), "add", "-A")
         sh("git", "-C", str(clone), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "test", check=False)
         head = sh("git", "-C", str(clone), "rev-parse", "HEAD").stdout.strip()
+        # Local bare remote seeded with the clone's history BEFORE the evidence commit, so the
+        # successful-push case transfers a new commit. (The source repo may be shallow; pushing
+        # its whole history into an empty bare repo is refused with "shallow update not allowed".)
+        bare = td / "remote.git"
+        sh("git", "clone", "-q", "--bare", str(clone), str(bare))
         pub = clone / STAGE_REL / "publish/publish14.py"
 
         def camp_copy(name):
@@ -101,17 +106,16 @@ def main():
             p = subprocess.run([sys.executable, str(pub), "push", "--repo", str(clone), "--branch", branch, "--log-dir", str(td / logname)],
                                capture_output=True, text=True)
             return p.returncode, (td / logname / "PUBLISH_OK").exists(), (td / logname / "PUBLISH_FAILED").exists()
-        bare = td / "remote.git"
-        sh("git", "init", "-q", "--bare", str(bare))
         rc, okm, failm = push("main", "l_main", str(bare))
         case("P07", "push to main refused; only PUBLISH_FAILED", rc == 1 and not okm and failm, [rc, okm, failm])
         rc, okm, failm = push(BR, "l_bad", str(td / "does-not-exist.git"))
         case("P08", "failed git push -> PUBLISH_FAILED only", rc == 1 and not okm and failm, [rc, okm, failm])
         rc, okm, failm = push(BR, "l_ok", str(bare))
         rhead = sh("git", "--git-dir", str(bare), "rev-parse", f"refs/heads/{BR}", check=False).stdout.strip()
+        new_commit = rhead != head
         lhead = sh("git", "-C", str(clone), "rev-parse", "HEAD").stdout.strip()
-        case("P09", "successful push -> PUBLISH_OK only after remote == local", rc == 0 and okm and not failm and rhead == lhead,
-             [rc, okm, failm, rhead == lhead])
+        case("P09", "successful push of a new commit -> PUBLISH_OK only after remote == local",
+             rc == 0 and okm and not failm and rhead == lhead and new_commit, [rc, okm, failm, rhead == lhead, new_commit])
         rc, okm, failm = push(BR, "l_ok", str(bare))
         case("P10", "reuse of a log dir with an existing marker refused", rc == 1, rc)
         (clone / "dirty.txt").write_text("x")
