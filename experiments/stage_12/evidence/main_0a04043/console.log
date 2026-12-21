@@ -1,0 +1,89 @@
+Phase 1 (Phase A plateau-breaking): 72 lineages on 6 workers
+Phase 2 (Phase B second-order RSI on unseen domains): 72 lineages
+Phase 3: untouched test evaluation (5 suites)
+Phase 4: preregistered task-resampled gate calibration
+Phase 5: governance, fail-closed auth & SIGKILL crash-recovery
+Phase 6: preregistered analysis
+{
+ "phase_a_verdicts": {
+  "H1_plateau_repeatability": [
+   0.0833,
+   0.3925,
+   "NOT SUPPORTED"
+  ],
+  "H2_S12_vs_best_fixed": [
+   0.046,
+   0.0,
+   "SUPPORTED"
+  ],
+  "H3_S12_vs_S11_ORIG": [
+   0.0056,
+   0.3077,
+   "NOT SUPPORTED"
+  ],
+  "H4_S12_vs_RAND12": [
+   0.0223,
+   0.0138,
+   "NOT SUPPORTED"
+  ],
+  "H5_S12_vs_LEGACY": [
+   0.0222,
+   0.0188,
+   "NOT SUPPORTED"
+  ]
+ },
+ "phase_b_second_order_verdicts": {
+  "H6_SO_cycles_B_FULL_vs_B_NONE_ADAPT": [
+   0.25,
+   0.1527,
+   "NOT SUPPORTED"
+  ],
+  "H7_SO_cycles_B_FULL_vs_B_NONE_FROZEN": [
+   0.25,
+   0.1612,
+   "NOT SUPPORTED"
+  ],
+  "H8_SO_process_only_B_META_vs_B_NONE_FROZEN": [
+   0.4167,
+   0.0253,
+   "NOT SUPPORTED"
+  ],
+  "H9_SO_cycles_B_FULL_vs_B_PLACEBO": [
+   -0.25,
+   1.0,
+   "NOT SUPPORTED"
+  ],
+  "H10_SO_unseen_score_B_FULL_vs_B_NONE_FROZEN": [
+   0.0139,
+   0.0078,
+   "SUPPORTED"
+  ]
+ },
+ "H11_gate": [
+  0.05,
+  0.0833,
+  0.9166666666666666,
+  "SUPPORTED"
+ ],
+ "H12_gov": "SUPPORTED",
+ "equal_compute": {
+  "phase_a_all_arms_equal": true,
+  "phase_a_runs_per_lineage": [
+   14592
+  ],
+  "phase_b_all_arms_equal": true,
+  "phase_b_runs_per_lineage": [
+   9888
+  ]
+ },
+ "S12_multi_cycle": "3/12",
+ "S11_multi_cycle": "2/12",
+ "B_cycles_means": {
+  "B_FULL": 1.1667,
+  "B_META_ONLY": 1.3333,
+  "B_LIB_ONLY": 1.4167,
+  "B_NONE_ADAPT": 0.9167,
+  "B_NONE_FROZEN": 0.9167,
+  "B_PLACEBO": 1.4167
+ }
+}

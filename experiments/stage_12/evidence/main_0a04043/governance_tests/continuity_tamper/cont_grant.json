@@ -1,0 +1,15 @@
+{
+ "campaign_id": "stage12_cont",
+ "expires_utc_epoch": 1797959239.945,
+ "grant_id": "cont_test",
+ "issued_at": 1797872839.945,
+ "issuer_fpr": "a96557b2331acfbb",
+ "kind": "bounded_campaign_grant",
+ "max_generations": 8,
+ "max_lineages": 1,
+ "max_oracle_runs": 14592,
+ "nonce": "ad8c11a8ce645a734ca4e14383b18aa2",
+ "prereg_sha256": "a6f2bf09cfc73566c6d5cc7924e4d3b4b3c5fd3d29cf1e25d705e6e6f81e5bef",
+ "schema": "cain42.stage12.auth.v1",
+ "signature": "abc84335788d719caf189c100a696a74d8c4a503aa6d95705f8ba6f98ff16c94f530225b65923a096b952dcce339b55f859f3542c653e31b90a07394636fd508"
+}

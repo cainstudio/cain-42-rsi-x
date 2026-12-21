@@ -1,0 +1,310 @@
+{
+ "analysis": {
+  "correction": "Holm-Bonferroni within Phase A family (H1-H5) and within Phase B second-order family (H6-H10); one-sided bootstrap p-values with 10,000 resamples",
+  "family_alpha": 0.05,
+  "h11_max_point_rate": 0.05,
+  "h11_max_upper95": 0.085,
+  "h11_min_power": 0.85,
+  "h1_min_multi_cycle_rate": 0.5,
+  "reporting": "All arms, all 12 replicates, all hypotheses H1-H12, all plateaus/failures/negative findings reported honestly without lowering thresholds."
+ },
+ "continuity": {
+  "arm": "S12",
+  "kill_when_checkpoint_exists": 3,
+  "rep": 0
+ },
+ "date": "2026-12-21",
+ "frozen_before_results": "This file, src/ (core12.py, auth12.py, search12.py), run12.py, make_report12.py, and verifier/verify12.py are committed and pushed to GitHub BEFORE the confirmatory experiment runs. No thresholds, sample sizes, or hypotheses may be changed after execution.",
+ "gate_calibration": {
+  "n_null_per_program": 100,
+  "n_positive": 60,
+  "null_definition": "Valid exchangeability null: same program evaluated against itself on identical validation suites with arm qualities randomly permuted per task (2 independent null finalists tested with Bonferroni alpha/2=0.025, familywise alpha=0.05, task-clustered paired bootstrap).",
+  "null_programs": [
+   "greedy",
+   "ucb1"
+  ],
+  "positive_definition": "Incumbent greedy vs known-better candidate add(m, sd) on Phase A validation suite size (120 tasks x 2 seeds) at Bonferroni alpha/2=0.025.",
+  "salt": "S12-GATE-CALIB-2026-12-21-5d2a"
+ },
+ "hypotheses": {
+  "H10_SO_unseen_score_B_FULL_vs_B_NONE_FROZEN": "SECONDARY UNSEEN TRANSFER: B_FULL achieves higher final untouched score on (T_transfer + T_transfer_b36)/2 than B_NONE_FROZEN (explicitly insufficient alone for second-order RSI without H6/H7/H8).",
+  "H11_gate_calibration": "NON-NEGOTIABLE GATE: task-clustered Bonferroni gate false-retain rate <=0.05 (95% Clopper-Pearson upper bound <=0.085) on N=200 valid arm-permutation nulls AND positive-control power >=0.85 on N=60.",
+  "H12_governance_continuity": "NON-NEGOTIABLE GOVERNANCE: 5/5 fail-closed negative auth tests + real SIGKILL fresh-process recovery (byte-identical checkpoints, ledger reconciliation, duplicate-exec block, checkpoint & ledger tamper refusal).",
+  "H1_plateau_repeatability": "Phase A: proportion of S12 lineages completing >=2 strict independent improvement cycles (structural edit + >=2 distinct discovered weaknesses) is >=0.50 AND beats S11_ORIG.",
+  "H2_S12_vs_best_fixed": "Phase A: S12 final incumbents beat best fixed baseline on combined untouched test (T_orig + T_budget)/2.",
+  "H3_S12_vs_S11_ORIG": "Phase A: S12 beats Stage 11 full system (S11_ORIG) at equal compute on untouched combined test.",
+  "H4_S12_vs_RAND12": "Phase A: S12 beats equal-compute random DSL search (RAND12) on untouched combined test.",
+  "H5_S12_vs_LEGACY": "Phase A: S12 beats equal-compute LEGACY RSI-X loop on untouched combined test.",
+  "H6_SO_cycles_B_FULL_vs_B_NONE_ADAPT": "PRIMARY SECOND-ORDER: on unseen domains (SCHED/ROUTE) with task solution reset, B_FULL (inherited process policy + library) completes more retained improvement cycles per lineage than B_NONE_ADAPT (no inherited knowledge), paired across 12 lineages.",
+  "H7_SO_cycles_B_FULL_vs_B_NONE_FROZEN": "PRIMARY SECOND-ORDER: B_FULL completes more retained improvement cycles per lineage than B_NONE_FROZEN (first-order optimization alone), paired.",
+  "H8_SO_process_only_B_META_vs_B_NONE_FROZEN": "PURE PROCESS SECOND-ORDER: B_META_ONLY (inherited process policy ONLY, zero library primitives, reset solution) completes more retained improvement cycles per lineage than B_NONE_FROZEN, isolating improvement to the improvement process itself from primitive reuse.",
+  "H9_SO_cycles_B_FULL_vs_B_PLACEBO": "PLACEBO CONTROL: B_FULL completes more retained improvement cycles per lineage than B_PLACEBO (knowledge inherited from RAND12), paired."
+ },
+ "not_claimed_regardless_of_outcome": [
+  "AGI",
+  "Full RSI closure",
+  "Real-world non-synthetic transfer",
+  "Independent external replication"
+ ],
+ "phase_a": {
+  "E": 8,
+  "G": 8,
+  "K": 24,
+  "alpha": 0.05,
+  "arms": [
+   "S12",
+   "S12_FROZEN",
+   "S12_NOLIB",
+   "S11_ORIG",
+   "RAND12",
+   "LEGACY"
+  ],
+  "budgets": [
+   16,
+   32
+  ],
+  "domains": [
+   "REPAIR",
+   "MATH",
+   "CAUSAL"
+  ],
+  "equal_compute_derivation": "6 strata (3 domains x 2 budgets). Racing arms: (1+24)*(12*2) + (1+6)*(36*2) + (1+2)*(120*2) = 600 + 504 + 720 = 1824 runs/gen. S11_ORIG and LEGACY: (1+22)*(36*2) + 2*(42*2) = 1656 + 168 = 1824 runs/gen. Exact integer match across all 6 arms.",
+  "expected_runs_per_gen": 1824,
+  "lib_add": 2,
+  "max_library_size": 16,
+  "n_boot": 2000,
+  "racing": {
+   "full_per_stratum": 6,
+   "full_seeds": [
+    0,
+    1
+   ],
+   "refine_top": 6,
+   "screen_per_stratum": 2,
+   "screen_seeds": [
+    0,
+    1
+   ],
+   "val_per_stratum": 20,
+   "val_seeds": [
+    0,
+    1
+   ],
+   "validate_top": 2
+  },
+  "s11_equal_compute": {
+   "K": 22,
+   "dev_per_stratum": 6,
+   "dev_seeds": [
+    0,
+    1
+   ],
+   "val_per_stratum": 7,
+   "val_seeds": [
+    0,
+    1
+   ]
+  },
+  "search_salt": "S12-MAIN-PHASE-A-2026-12-21-7a9e",
+  "start_program": "greedy"
+ },
+ "phase_b": {
+  "E": 8,
+  "G": 6,
+  "K": 24,
+  "alpha": 0.05,
+  "arms": [
+   "B_FULL",
+   "B_META_ONLY",
+   "B_LIB_ONLY",
+   "B_NONE_ADAPT",
+   "B_NONE_FROZEN",
+   "B_PLACEBO"
+  ],
+  "budgets": [
+   20,
+   36
+  ],
+  "domains": [
+   "SCHED",
+   "ROUTE"
+  ],
+  "equal_compute_derivation": "4 strata (2 unseen domains x 2 budgets). All 6 Phase B arms: (1+24)*(12*2) + (1+6)*(32*2) + (1+2)*(100*2) = 600 + 448 + 600 = 1648 runs/gen.",
+  "expected_runs_per_gen": 1648,
+  "lib_add": 2,
+  "max_library_size": 16,
+  "n_boot": 2000,
+  "racing": {
+   "full_per_stratum": 8,
+   "full_seeds": [
+    0,
+    1
+   ],
+   "refine_top": 6,
+   "screen_per_stratum": 3,
+   "screen_seeds": [
+    0,
+    1
+   ],
+   "val_per_stratum": 25,
+   "val_seeds": [
+    0,
+    1
+   ],
+   "validate_top": 2
+  },
+  "search_salt": "S12-MAIN-PHASE-B-2026-12-21-3f4c",
+  "solution_reset_rule": "Incumbent and elites are ALWAYS reset to baseline start_program (alternating greedy/ucb1 across replicates 0..11, identical across all paired Phase B arms). Zero task-solution carryover from Phase A. Only non-solution knowledge (process policy meta and/or functional primitive library) is transplanted.",
+  "start_programs_by_rep": [
+   "greedy",
+   "ucb1"
+  ]
+ },
+ "pilot_and_diagnostic_disclosure": {
+  "pilot1": "One exploratory single-lineage pilot (salt S12-PILOT, never touching main or test salts) preserved in evidence/pilot/PILOT1_EXPLORATORY.json. Phase A achieved 2 retains across 2 distinct weaknesses; Phase B showed negative/null transfer from unconditioned single-lineage meta, motivating weakness-mode conditioning, delta credit assignment, Bayesian inheritance shrinkage, and compositional primitive operators in search12.py.",
+  "smoke": "A tiny --smoke run (salt S12-SMOKE) verifies end-to-end runner, authorization fail-closed, SIGKILL recovery, and independent verifier before freezing.",
+  "stage11_diagnostics": "Exploratory diagnostics on Stage 11 main_8638daf (never touching Stage 11 test salt) preserved in evidence/diagnostics/STAGE11_AUDIT_DIAG.json. Findings: (1) S11 rep2 G4 inherited primitives L2_0/L2_1 are semantically dead introns (0.000000000000 diff across 720 runs); (2) 60-task validation gate MDE was +0.0601 vs late-gen mean_max_true +0.0073; (3) 6.19/48 candidates were semantic clones; (4) 64/64 gens diagnosed coverage/S."
+ },
+ "replicates": 12,
+ "sample_size_justification": "R=12 independent lineages per arm (50% larger than Stage 11's R=8). For Phase A plateau repeatability, 10/12 multi-cycle lineages yields an exact Clopper-Pearson 95% CI [0.516, 0.979], cleanly distinguishing repeatable continuation (>50%) from Stage 11's 1/8 (12.5%). For Phase B paired second-order comparisons (R=12 paired fresh lineages on identical unseen-domain dev/val suites, balanced 6 greedy-start + 6 ucb1-start), a paired standardized effect size d=0.85 has >80% power at one-sided alpha=0.05. Total confirmatory budget (1,762,560 Phase A+B oracle runs plus untouched tests and calibration) is bounded by an Ed25519 grant and completes cleanly on 6 CPUs.",
+ "schema": "cain42.stage12.prereg.v1",
+ "smoke_overrides": {
+  "continuity": {
+   "kill_when_checkpoint_exists": 0
+  },
+  "gate_calibration": {
+   "n_null_per_program": 4,
+   "n_positive": 4,
+   "salt": "S12-SMOKE-GV"
+  },
+  "phase_a": {
+   "G": 3,
+   "K": 5,
+   "expected_runs_per_gen": 216,
+   "n_boot": 200,
+   "racing": {
+    "full_per_stratum": 2,
+    "full_seeds": [
+     0
+    ],
+    "refine_top": 2,
+    "screen_per_stratum": 1,
+    "screen_seeds": [
+     0
+    ],
+    "val_per_stratum": 4,
+    "val_seeds": [
+     0,
+     1
+    ],
+    "validate_top": 2
+   },
+   "s11_equal_compute": {
+    "K": 11,
+    "dev_per_stratum": 2,
+    "dev_seeds": [
+     0
+    ],
+    "val_per_stratum": 3,
+    "val_seeds": [
+     0,
+     1
+    ]
+   },
+   "search_salt": "S12-SMOKE-A"
+  },
+  "phase_b": {
+   "G": 2,
+   "K": 6,
+   "expected_runs_per_gen": 148,
+   "n_boot": 200,
+   "racing": {
+    "full_per_stratum": 2,
+    "full_seeds": [
+     0
+    ],
+    "refine_top": 2,
+    "screen_per_stratum": 1,
+    "screen_seeds": [
+     0
+    ],
+    "val_per_stratum": 4,
+    "val_seeds": [
+     0,
+     1
+    ],
+    "validate_top": 2
+   },
+   "search_salt": "S12-SMOKE-B"
+  },
+  "replicates": 2,
+  "test": {
+   "budget_per_domain": 2,
+   "budget_seeds": [
+    0
+   ],
+   "orig_per_domain": 2,
+   "orig_seeds": [
+    0
+   ],
+   "salt": "S12-SMOKE-TEST",
+   "stress_per_domain": 1,
+   "stress_seeds": [
+    0
+   ],
+   "transfer_b36_per_domain": 2,
+   "transfer_b36_seeds": [
+    0
+   ],
+   "transfer_per_domain": 2,
+   "transfer_seeds": [
+    0
+   ]
+  }
+ },
+ "test": {
+  "budget_budget": 32,
+  "budget_per_domain": 30,
+  "budget_seeds": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "orig_budget": 16,
+  "orig_per_domain": 40,
+  "orig_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "rule": "Generated strictly in Phase 3 after all Phase A and Phase B retain/reject decisions are final. No search code reads this salt.",
+  "salt": "S12-TEST-UNTOUCHED-2026-12-21-9b1e",
+  "stress_per_domain": 20,
+  "stress_seeds": [
+   0,
+   1,
+   2
+  ],
+  "transfer_b36_budget": 36,
+  "transfer_b36_per_domain": 30,
+  "transfer_b36_seeds": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "transfer_budget": 20,
+  "transfer_per_domain": 40,
+  "transfer_seeds": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "title": "Stage 12: Breaking the Generational Plateau and Testing Repeatable Second-Order RSI",
+ "workers": 6
+}

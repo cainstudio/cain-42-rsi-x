@@ -1,0 +1,103 @@
+{
+ "verdict": "FAIL",
+ "n_checks": 15,
+ "failed": [
+  {
+   "check": "run tree clean (frozen code)",
+   "ok": false,
+   "detail": "git_dirty=True"
+  }
+ ],
+ "checks": [
+  {
+   "check": "prereg file exists in run commit",
+   "ok": true,
+   "detail": "0a040439c83626a3061c72cbcb846dd2a54b13b9"
+  },
+  {
+   "check": "prereg hash recorded == committed prereg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "run tree clean (frozen code)",
+   "ok": false,
+   "detail": "git_dirty=True"
+  },
+  {
+   "check": "run commit is ancestor of repository HEAD",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Ed25519 authorization grant signature & prereg binding valid",
+   "ok": true,
+   "detail": "cain42_stage12_a6f2bf09"
+  },
+  {
+   "check": "auth ledger hash chain valid, duplicate-free & within grant budget",
+   "ok": true,
+   "detail": "commits=1008/1008, runs=1762560/1762560"
+  },
+  {
+   "check": "all Phase A & Phase B DSL lineage hash chains valid & ledger-reconciled",
+   "ok": true,
+   "detail": "132/132 chains"
+  },
+  {
+   "check": "Phase B lineages verified reset to baseline start program (no solution carryover)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "untouched test salt absent from all Phase A & Phase B lineage artifacts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "equal compute across all Phase A arms & replicates",
+   "ok": true,
+   "detail": [
+    14592
+   ]
+  },
+  {
+   "check": "equal compute across all Phase B arms & replicates",
+   "ok": true,
+   "detail": [
+    9888
+   ]
+  },
+  {
+   "check": "independent re-scoring of all unique DSL finals + baselines across all 5 untouched test suites",
+   "ok": true,
+   "detail": "105 unique programs x 5 suites, 0 mismatches; legacy mechanisms not re-scored"
+  },
+  {
+   "check": "Phase A H2-H5 mean differences recomputed",
+   "ok": true,
+   "detail": {
+    "H2_S12_vs_best_fixed": 0.04597,
+    "H3_S12_vs_S11_ORIG": 0.00557,
+    "H4_S12_vs_RAND12": 0.02231,
+    "H5_S12_vs_LEGACY": 0.02225
+   }
+  },
+  {
+   "check": "Phase B H6-H10 second-order mean differences recomputed",
+   "ok": true,
+   "detail": {
+    "H6_SO_cycles_B_FULL_vs_B_NONE_ADAPT": 0.25,
+    "H7_SO_cycles_B_FULL_vs_B_NONE_FROZEN": 0.25,
+    "H8_SO_process_only_B_META_vs_B_NONE_FROZEN": 0.41667,
+    "H9_SO_cycles_B_FULL_vs_B_PLACEBO": -0.25,
+    "H10_SO_unseen_score_B_FULL_vs_B_NONE_FROZEN": 0.01388
+   }
+  },
+  {
+   "check": "H11 task-resampled gate calibration counts recomputed",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
