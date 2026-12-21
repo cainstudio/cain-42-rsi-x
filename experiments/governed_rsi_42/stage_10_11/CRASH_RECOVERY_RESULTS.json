@@ -1,0 +1,57 @@
+{
+  "n": 3,
+  "all_ok": true,
+  "results": [
+    {
+      "run_id": "run1",
+      "pid": 1603515,
+      "returncode": -9,
+      "barrier_msg": "READY",
+      "g0_committed_at_barrier": true,
+      "g1_present_at_barrier": false,
+      "consumptions_at_barrier": 2,
+      "consumptions_after_kill": 2,
+      "files_at_barrier": 7,
+      "files_after_kill": 7,
+      "g0_hashes_intact": true,
+      "no_g1_after_kill": true,
+      "ledger_unchanged_by_kill": true,
+      "manifest_unchanged_by_kill": true,
+      "ok": true
+    },
+    {
+      "run_id": "run2",
+      "pid": 1603516,
+      "returncode": -9,
+      "barrier_msg": "READY",
+      "g0_committed_at_barrier": true,
+      "g1_present_at_barrier": false,
+      "consumptions_at_barrier": 2,
+      "consumptions_after_kill": 2,
+      "files_at_barrier": 7,
+      "files_after_kill": 7,
+      "g0_hashes_intact": true,
+      "no_g1_after_kill": true,
+      "ledger_unchanged_by_kill": true,
+      "manifest_unchanged_by_kill": true,
+      "ok": true
+    },
+    {
+      "run_id": "run3",
+      "pid": 1603517,
+      "returncode": -9,
+      "barrier_msg": "READY",
+      "g0_committed_at_barrier": true,
+      "g1_present_at_barrier": false,
+      "consumptions_at_barrier": 2,
+      "consumptions_after_kill": 2,
+      "files_at_barrier": 7,
+      "files_after_kill": 7,
+      "g0_hashes_intact": true,
+      "no_g1_after_kill": true,
+      "ledger_unchanged_by_kill": true,
+      "manifest_unchanged_by_kill": true,
+      "ok": true
+    }
+  ]
+}
