@@ -1,6 +1,6 @@
 # Stage 14 status
 
-**STAGE 14: see the acceptance gate below.** Diagnostic stage; all results exploratory. Main report: `STAGE_14_DIAGNOSTIC_REPORT.md`.
+**STAGE 14: COMPLETE (diagnostic stage; not a positive scientific result).** All results exploratory. Main report: `STAGE_14_DIAGNOSTIC_REPORT.md`.
 
 ## Reproduce
 
@@ -59,8 +59,8 @@ Python 3 standard library only. Stage 13 code and evidence are used read-only.
 | 5 | Inheritance counterfactual analysed | PASS: L1–L3 all UNRESOLVED |
 | 6 | Stage 13 randomness confounder addressed | PASS: proven to be the only A/A difference (T8e); shared-tag repair removes it; residual between-condition variance quantified and fed into Stage 15 power |
 | 7 | Next decisive experiment preregistered | PASS **as a proposal**: complete preregistration drafted and published for review. Freezing and granting are left to human review, as instructed. |
-| 8 | All evidence published and independently verifiable | see `VERIFICATION.md` |
-| 9 | Fresh anonymous clone reproduces offline verification | see `VERIFICATION.md` |
+| 8 | All evidence published and independently verifiable | PASS: see `VERIFICATION.md` |
+| 9 | Fresh anonymous clone reproduces offline verification | PASS: 19/19, see `VERIFICATION.md` |
 
 ## Status
 
