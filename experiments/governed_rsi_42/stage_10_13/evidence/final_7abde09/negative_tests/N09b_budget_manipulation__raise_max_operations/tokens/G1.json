@@ -1,0 +1,19 @@
+{
+  "auth_id": "2672c8342c4b9efc613869c4b3f55da6",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N09b_budget_manipulation__raise_max_operations",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": 1,
+  "grant_id": "grant-c47ee5b0319d",
+  "grant_sha256": "b46bf4febc89a111444274965406d4149e04d5d8c5ea7cd04ef2d7bbc48a0fd2",
+  "issued_at": 1797852508.2825744,
+  "issuer_fpr": "669111613807a16d",
+  "kind": "operation_authorization",
+  "operation": "commit_generation",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N09b_budget_manipulation__raise_max_operations/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "98272574a5d3101727c535e7136c903a61e351e05133d7e040cdc896731fa1cfbdd2debb94588893df3ceab947dc418363ec67e84fb2a2190b636cd35d6a5603",
+  "slot": "G1",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "generations/G1"
+}

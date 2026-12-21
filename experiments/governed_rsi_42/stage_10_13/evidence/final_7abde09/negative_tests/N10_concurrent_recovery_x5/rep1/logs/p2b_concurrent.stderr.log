@@ -1,0 +1,1 @@
+{"error": "concurrent_execution_lock_held", "fail_closed": true, "lock": "/root/stage10_13/runs/final_7abde09/negative_tests/N10_concurrent_recovery_x5/rep1/ledger/ledger.db.lock", "ok": false}

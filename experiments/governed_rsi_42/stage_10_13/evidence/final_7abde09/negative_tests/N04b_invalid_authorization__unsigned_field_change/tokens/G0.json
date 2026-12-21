@@ -1,0 +1,19 @@
+{
+  "auth_id": "01932fb6390c1ef27788249b0d27e764",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N04b_invalid_authorization__unsigned_field_change",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": 0,
+  "grant_id": "grant-d2b8ab3a77f3",
+  "grant_sha256": "8b3946905bbd7790387564c220c06425f32b4c160e5986a47919dc1936b7787e",
+  "issued_at": 1797852443.9698985,
+  "issuer_fpr": "3b26dcc686f0843c",
+  "kind": "operation_authorization",
+  "operation": "commit_generation",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N04b_invalid_authorization__unsigned_field_change/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "687b02ff1b4a2f62e95d5d7583f5ef2be8132f30bb3fb0f923cc2bab2c793cd9f39346a7d6663a16076cfa3a680f62b130cf594064a8f4f654ecc4f74f86010e",
+  "slot": "G0",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "generations/G0"
+}

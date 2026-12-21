@@ -1,0 +1,7 @@
+OK  P1_sigkill_at_post_G0_pre_G1 -9 None [2, 2]
+OK  P2_unauthorized_replay_G0_token_as_G1 3 binding_mismatch:slot [2, 2]
+OK  P3_unauthorized_replay_token_bound_elsewhere 3 binding_mismatch:outdir [2, 2]
+OK  P4_legitimate_recovery_genuine_G1_token 0 None [8, 8]
+OK  P5_duplicate_generation_new_valid_token 3 duplicate_generation [8, 8]
+OK  P6_replay_every_consumed_token_after_completion 0 None [8, 8]
+{"all_ok": true, "final_budget": 8}

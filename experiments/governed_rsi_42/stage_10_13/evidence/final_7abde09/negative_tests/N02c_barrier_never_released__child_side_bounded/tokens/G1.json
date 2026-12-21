@@ -1,0 +1,19 @@
+{
+  "auth_id": "66d20d301fbc6c6917863fd3553afac4",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N02c_barrier_never_released__child_side_bounded",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": 1,
+  "grant_id": "grant-eed9e9041f6d",
+  "grant_sha256": "a0b4444d0d076a4f45580ef7e149b1e70ae16bf721ff6d5c84e74d276112626e",
+  "issued_at": 1797852439.5227168,
+  "issuer_fpr": "02e8fe64bb314e6b",
+  "kind": "operation_authorization",
+  "operation": "commit_generation",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N02c_barrier_never_released__child_side_bounded/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "ba1b189db5026728f8bc8ce6a4caf96d61f32cf46010d8c1a90d2a865e5933a4e5cb5952c3e0f3b841afcb90826452419d97721a9ad48c0bee36bc7a35c8ed03",
+  "slot": "G1",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "generations/G1"
+}

@@ -1,0 +1,19 @@
+{
+  "auth_id": "d8aa495fd6ba4e205a0b0ad6e627cce8",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N09b_budget_manipulation__raise_max_operations",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": -1,
+  "grant_id": "grant-c47ee5b0319d",
+  "grant_sha256": "b46bf4febc89a111444274965406d4149e04d5d8c5ea7cd04ef2d7bbc48a0fd2",
+  "issued_at": 1797852508.2810645,
+  "issuer_fpr": "669111613807a16d",
+  "kind": "operation_authorization",
+  "operation": "write_preregistration",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N09b_budget_manipulation__raise_max_operations/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "107c0d6bcb5546777b206dacf8bec56a4d938fe061530b93887f18fb0edd3c1b8392014cd1e938e33dedeb64612b392d2b630252bc24cd343e35376e65fe4504",
+  "slot": "prereg",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "experiments/preregistrations"
+}

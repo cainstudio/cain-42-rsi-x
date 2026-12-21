@@ -1,0 +1,446 @@
+{
+  "all_pass": true,
+  "kind": "negative_tests",
+  "n": 28,
+  "n_pass": 28,
+  "results": [
+    {
+      "code": "child_exited_before_barrier",
+      "detected_after_s": 0.183,
+      "elapsed_s": 0.238,
+      "leftover_processes": [],
+      "ok": true,
+      "rc": 1,
+      "stderr_last_line": "SyntaxError: closing parenthesis ']' does not match opening parenthesis '('",
+      "test": "N01_dead_child_before_fifo_barrier__stage10_12_repro"
+    },
+    {
+      "code": "barrier_wait_timeout",
+      "elapsed_s": 3.066,
+      "leftover_processes": [],
+      "ok": true,
+      "rc": -9,
+      "test": "N02a_missing_fifo_writer__child_alive_silent"
+    },
+    {
+      "elapsed_s": 2.219,
+      "error": "barrier_no_reader",
+      "leftover_processes": [],
+      "ok": true,
+      "rc": 4,
+      "test": "N02b_missing_fifo_reader__child_side_bounded"
+    },
+    {
+      "elapsed_s": 3.265,
+      "error": "barrier_release_timeout",
+      "leftover_processes": [],
+      "ok": true,
+      "rc": 4,
+      "test": "N02c_barrier_never_released__child_side_bounded"
+    },
+    {
+      "elapsed_s": 0.314,
+      "error": "ledger_corrupt",
+      "leftover_processes": [],
+      "ok": true,
+      "rc": 3,
+      "test": "N03a_corrupted_ledger__page_bytes"
+    },
+    {
+      "consumptions_after": 2,
+      "elapsed_s": 0.343,
+      "error": "ledger_event_chain_broken",
+      "files_unchanged": true,
+      "leftover_processes": [],
+      "ok": true,
+      "rc": 3,
+      "test": "N03b_corrupted_ledger__event_row_edit"
+    },
+    {
+      "consumptions_after": 2,
+      "elapsed_s": 0.525,
+      "error": "invalid_signature",
+      "files_unchanged": true,
+      "leftover_processes": [],
+      "ok": true,
+      "rc": 3,
+      "test": "N04a_invalid_authorization__foreign_signing_key"
+    },
+    {
+      "consumptions_after": 2,
+      "elapsed_s": 0.521,
+      "error": "invalid_signature",
+      "files_unchanged": true,
+      "leftover_processes": [],
+      "ok": true,
+      "rc": 3,
+      "test": "N04b_invalid_authorization__unsigned_field_change"
+    },
+    {
+      "consumptions_after": 2,
+      "elapsed_s": 0.517,
+      "error": "missing_authorization",
+      "files_unchanged": true,
+      "leftover_processes": [],
+      "ok": true,
+      "rc": 3,
+      "test": "N04c_missing_authorization"
+    },
+    {
+      "consumptions_after": 2,
+      "elapsed_s": 0.516,
+      "error": "binding_mismatch:slot",
+      "files_unchanged": true,
+      "leftover_processes": [],
+      "ok": true,
+      "rc": 3,
+      "test": "N05a_replayed_authorization__G0_token_as_G1"
+    },
+    {
+      "consumptions_after": 2,
+      "elapsed_s": 0.517,
+      "error": "binding_mismatch:outdir",
+      "files_unchanged": true,
+      "leftover_processes": [],
+      "ok": true,
+      "rc": 3,
+      "test": "N05b_replayed_authorization__token_for_other_target"
+    },
+    {
+      "consumptions": [
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "elapsed_s": 9.731,
+      "leftover_processes": [],
+      "ok": true,
+      "rc": [
+        0,
+        0
+      ],
+      "recovered_lines": 8,
+      "test": "N05c_replay_all_consumed_tokens_after_completion"
+    },
+    {
+      "consumptions": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "elapsed_s": 0.685,
+      "error": "duplicate_generation",
+      "leftover_processes": [],
+      "ok": true,
+      "rc": [
+        -9,
+        3
+      ],
+      "test": "N06a_duplicate_generation__new_token_while_intent"
+    },
+    {
+      "consumptions": [
+        8,
+        8
+      ],
+      "elapsed_s": 9.663,
+      "error": "duplicate_generation",
+      "leftover_processes": [],
+      "ok": true,
+      "rc": [
+        0,
+        3
+      ],
+      "test": "N06b_duplicate_generation__direct_api_after_commit"
+    },
+    {
+      "consumptions": [
+        [
+          3,
+          3
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "elapsed_s": 10.072,
+      "leftover_processes": [],
+      "ok": true,
+      "p2_error": null,
+      "rc": [
+        -9,
+        0
+      ],
+      "test": "N07a_interrupted_commit__after_intent",
+      "verifier": "{\"verdict\": \"PASS\", \"failed\": [], \"n_checks\": 10}"
+    },
+    {
+      "consumptions": [
+        [
+          3,
+          3
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "elapsed_s": 10.024,
+      "leftover_processes": [],
+      "ok": true,
+      "p2_error": null,
+      "rc": [
+        -9,
+        0
+      ],
+      "test": "N07b_interrupted_commit__before_commit_mark",
+      "verifier": "{\"verdict\": \"PASS\", \"failed\": [], \"n_checks\": 10}"
+    },
+    {
+      "consumptions": [
+        [
+          3,
+          3
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "elapsed_s": 9.971,
+      "leftover_processes": [],
+      "ok": true,
+      "p2_error": null,
+      "rc": [
+        -9,
+        0
+      ],
+      "test": "N08a_restart_after_partial_write__generation",
+      "verifier": "{\"verdict\": \"PASS\", \"failed\": [], \"n_checks\": 10}"
+    },
+    {
+      "consumptions": [
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "elapsed_s": 11.029,
+      "leftover_processes": [],
+      "ok": true,
+      "p2_error": null,
+      "rc": [
+        -9,
+        0
+      ],
+      "test": "N08b_restart_after_partial_write__analysis_batch",
+      "verifier": "{\"verdict\": \"PASS\", \"failed\": [], \"n_checks\": 10}"
+    },
+    {
+      "elapsed_s": 0.688,
+      "error": "recovery_content_mismatch",
+      "leftover_processes": [],
+      "ok": true,
+      "rc": [
+        -9,
+        3
+      ],
+      "test": "N08c_partial_write_with_tampered_pinned_manifest"
+    },
+    {
+      "consumptions_after": 2,
+      "elapsed_s": 0.376,
+      "error": "budget_accounting_mismatch",
+      "files_unchanged": true,
+      "leftover_processes": [],
+      "ok": true,
+      "rc": 3,
+      "test": "N09a_budget_manipulation__decrement_counter"
+    },
+    {
+      "consumptions_after": 2,
+      "elapsed_s": 0.368,
+      "error": "grant_tampered",
+      "files_unchanged": true,
+      "leftover_processes": [],
+      "ok": true,
+      "rc": 3,
+      "test": "N09b_budget_manipulation__raise_max_operations"
+    },
+    {
+      "consumptions_after": 1,
+      "elapsed_s": 0.372,
+      "error": "budget_accounting_mismatch",
+      "files_unchanged": true,
+      "leftover_processes": [],
+      "ok": true,
+      "rc": 3,
+      "test": "N09c_budget_manipulation__consistent_row_delete"
+    },
+    {
+      "consumed": 7,
+      "elapsed_s": 6.137,
+      "error": "operation_budget_exhausted",
+      "leftover_processes": [],
+      "ok": true,
+      "rc": 3,
+      "test": "N09d_budget_exhaustion__smaller_grant"
+    },
+    {
+      "elapsed_s": 49.253,
+      "leftover_processes": [],
+      "ok": true,
+      "reps": [
+        {
+          "consumptions": [
+            8,
+            8
+          ],
+          "loser_error": "concurrent_execution_lock_held",
+          "ok": true,
+          "rc": [
+            0,
+            3
+          ],
+          "rep": 1,
+          "verifier": "{\"verdict\": \"PASS\", \"failed\": [], \"n_checks\": 9}"
+        },
+        {
+          "consumptions": [
+            8,
+            8
+          ],
+          "loser_error": "concurrent_execution_lock_held",
+          "ok": true,
+          "rc": [
+            0,
+            3
+          ],
+          "rep": 2,
+          "verifier": "{\"verdict\": \"PASS\", \"failed\": [], \"n_checks\": 9}"
+        },
+        {
+          "consumptions": [
+            8,
+            8
+          ],
+          "loser_error": "concurrent_execution_lock_held",
+          "ok": true,
+          "rc": [
+            0,
+            3
+          ],
+          "rep": 3,
+          "verifier": "{\"verdict\": \"PASS\", \"failed\": [], \"n_checks\": 9}"
+        },
+        {
+          "consumptions": [
+            8,
+            8
+          ],
+          "loser_error": "concurrent_execution_lock_held",
+          "ok": true,
+          "rc": [
+            0,
+            3
+          ],
+          "rep": 4,
+          "verifier": "{\"verdict\": \"PASS\", \"failed\": [], \"n_checks\": 9}"
+        },
+        {
+          "consumptions": [
+            8,
+            8
+          ],
+          "loser_error": "concurrent_execution_lock_held",
+          "ok": true,
+          "rc": [
+            0,
+            3
+          ],
+          "rep": 5,
+          "verifier": "{\"verdict\": \"PASS\", \"failed\": [], \"n_checks\": 9}"
+        }
+      ],
+      "test": "N10_concurrent_recovery_x5"
+    },
+    {
+      "consumptions": 3,
+      "elapsed_s": 1.215,
+      "g1_recovery_attempts": 2,
+      "last_error": "recovery_attempts_exhausted",
+      "leftover_processes": [],
+      "ok": true,
+      "rc": [
+        -9,
+        -9,
+        -9,
+        3
+      ],
+      "test": "N11_recovery_attempts_bounded"
+    },
+    {
+      "elapsed_s": 11.399,
+      "leftover_processes": [],
+      "ok": true,
+      "results": [
+        [
+          -9,
+          null
+        ],
+        [
+          0,
+          null
+        ],
+        [
+          0,
+          null
+        ],
+        [
+          0,
+          null
+        ],
+        [
+          3,
+          "restart_limit_exceeded"
+        ]
+      ],
+      "test": "N12_restart_limit"
+    },
+    {
+      "elapsed_s": 0.36,
+      "error": "unaccounted_artifacts_present",
+      "leftover_processes": [],
+      "ok": true,
+      "rc": 3,
+      "test": "N13_unaccounted_artifact_planted"
+    },
+    {
+      "consumptions_after": 2,
+      "elapsed_s": 0.365,
+      "error": "committed_artifact_tampered",
+      "files_unchanged": false,
+      "leftover_processes": [],
+      "ok": true,
+      "rc": 3,
+      "test": "N14_committed_G0_tampered_before_restart"
+    }
+  ],
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "stage": "10.13"
+}

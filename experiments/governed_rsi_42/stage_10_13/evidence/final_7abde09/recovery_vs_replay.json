@@ -1,0 +1,82 @@
+{
+  "all_ok": true,
+  "distinct_auth_ids": 8,
+  "final_budget": 8,
+  "g1_lineage_not_forged": true,
+  "ledger": "/root/stage10_13/runs/final_7abde09/recovery_vs_replay/ledger/ledger.db",
+  "max_operations": 8,
+  "n_ops": 8,
+  "outdir": "/root/stage10_13/runs/final_7abde09/recovery_vs_replay/out",
+  "steps": [
+    {
+      "budget_after": [
+        2,
+        2
+      ],
+      "error": null,
+      "ok": true,
+      "pid": 1913009,
+      "rc": -9,
+      "step": "P1_sigkill_at_post_G0_pre_G1"
+    },
+    {
+      "budget_after": [
+        2,
+        2
+      ],
+      "error": "binding_mismatch:slot",
+      "ok": true,
+      "pid": 1913010,
+      "rc": 3,
+      "step": "P2_unauthorized_replay_G0_token_as_G1"
+    },
+    {
+      "budget_after": [
+        2,
+        2
+      ],
+      "error": "binding_mismatch:outdir",
+      "ok": true,
+      "pid": 1913011,
+      "rc": 3,
+      "step": "P3_unauthorized_replay_token_bound_elsewhere"
+    },
+    {
+      "G1_auth_id": "6083423a7bf3eb1eaa8861e8f2289ebd",
+      "G1_auth_matches_issued_token": true,
+      "G1_consumed_by_P4_execution": true,
+      "budget_after": [
+        8,
+        8
+      ],
+      "error": null,
+      "ok": true,
+      "pid": 1913052,
+      "rc": 0,
+      "step": "P4_legitimate_recovery_genuine_G1_token"
+    },
+    {
+      "budget_after": [
+        8,
+        8
+      ],
+      "error": "duplicate_generation",
+      "ok": true,
+      "pid": 1913096,
+      "rc": 3,
+      "step": "P5_duplicate_generation_new_valid_token"
+    },
+    {
+      "budget_after": [
+        8,
+        8
+      ],
+      "error": null,
+      "ok": true,
+      "pid": 1913097,
+      "rc": 0,
+      "recovered_lines": 8,
+      "step": "P6_replay_every_consumed_token_after_completion"
+    }
+  ]
+}

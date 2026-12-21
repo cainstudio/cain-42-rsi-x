@@ -1,0 +1,19 @@
+{
+  "auth_id": "5adaf7c5a78c4d25ae251ad3ac08a534",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N09c_budget_manipulation__consistent_row_delete",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": -1,
+  "grant_id": "grant-9691da9dcd93",
+  "grant_sha256": "30530474d409d336bd77f10ee2f67ba5314b11044b276cbd20d27f062d65f036",
+  "issued_at": 1797852508.6486359,
+  "issuer_fpr": "8ddb1ff2350f61dd",
+  "kind": "operation_authorization",
+  "operation": "write_preregistration",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N09c_budget_manipulation__consistent_row_delete/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "8a4f743a2139d338b4c60c3e1b2654d68b4f25963283ac97ce9dd9c8c1d1267db677b00ef6811a09ddd5a0d1b3ff2ff3815a12ab89bd7d54be87692796014c04",
+  "slot": "prereg",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "experiments/preregistrations"
+}

@@ -1,0 +1,19 @@
+{
+  "auth_id": "8299fe11d44b2683c88dbd3ac1773193",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N09a_budget_manipulation__decrement_counter",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": -2,
+  "grant_id": "grant-3e1578b9337e",
+  "grant_sha256": "fd0f394a29a64e2350a9f9c5b16ef9923e97b8adf159e78fbedb29abcea46981",
+  "issued_at": 1797852507.9104698,
+  "issuer_fpr": "3ce4f8b3a1fbd241",
+  "kind": "operation_authorization",
+  "operation": "write_analysis_batch",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N09a_budget_manipulation__decrement_counter/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "ae6fb01797f1fd90247e86b46edc59a7e4146e7cd75b37a26ab151cb6dfd87d65a4b06994f961f53fd00ce29db61acc734628225da21bee93a24b19a4e22bc05",
+  "slot": "analysis",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "."
+}

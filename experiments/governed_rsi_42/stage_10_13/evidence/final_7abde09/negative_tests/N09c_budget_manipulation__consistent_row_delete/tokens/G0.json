@@ -1,0 +1,19 @@
+{
+  "auth_id": "d027fa75b3f018bd876895dc31f20d43",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N09c_budget_manipulation__consistent_row_delete",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": 0,
+  "grant_id": "grant-9691da9dcd93",
+  "grant_sha256": "30530474d409d336bd77f10ee2f67ba5314b11044b276cbd20d27f062d65f036",
+  "issued_at": 1797852508.6494615,
+  "issuer_fpr": "8ddb1ff2350f61dd",
+  "kind": "operation_authorization",
+  "operation": "commit_generation",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N09c_budget_manipulation__consistent_row_delete/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "f00d4db9b918da47c4b279e41685c0d92fedf1c403a24adadda96d00a4e3e86bca4db6aaa8c64a9ee4357c176520fd56be71ad57d05736749e5f51b352560f09",
+  "slot": "G0",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "generations/G0"
+}

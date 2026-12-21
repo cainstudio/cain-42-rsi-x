@@ -1,0 +1,19 @@
+{
+  "auth_id": "8ee9b7e4d5504707b2231855b3d94ead",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N05b_replayed_authorization__token_for_other_target",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": -1,
+  "grant_id": "grant-e00a1aff7140",
+  "grant_sha256": "8f3271694d74e0f3f662ac664c7f19ea6a45e5cdacdb4eb8ed22b60538327dbe",
+  "issued_at": 1797852445.5218422,
+  "issuer_fpr": "313ba187ae38c2e8",
+  "kind": "operation_authorization",
+  "operation": "write_preregistration",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N05b_replayed_authorization__token_for_other_target/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "6716944d1f2c730d98584bd2ef26e4145ba3cb14115685429370082faa0d3def4e8f12594f153383a8620ff54f9c9110fae555d225040d7133e34059db397f0e",
+  "slot": "prereg",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "experiments/preregistrations"
+}

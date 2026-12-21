@@ -1,0 +1,19 @@
+{
+  "auth_id": "b173e53734fca92f00044dd7f971b02c",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-recovery_vs_replay",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": -1,
+  "grant_id": "grant-31694b8bced0",
+  "grant_sha256": "8beabb2c8a6d4cffd7c2eacba42c52756296028207d4ff7f8b58bd892e7b3b41",
+  "issued_at": 1797852384.0372217,
+  "issuer_fpr": "c7393b8b9cd23770",
+  "kind": "operation_authorization",
+  "operation": "write_preregistration",
+  "outdir": "/root/stage10_13/runs/final_7abde09/recovery_vs_replay/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "9911ed792776aa7b6f6934cbca99817d0c9411277c415767c269ccd4324d5b0d90c0b0c9f82f0fb198e82aed18b602ffea927a480615d94801a9a1b99962950e",
+  "slot": "prereg",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "experiments/preregistrations"
+}

@@ -1,0 +1,121 @@
+{
+  "chain_head": "15b5ff69b27ab54eb1eaa0d9ddd2134226739838761003cb64ac9f9b69ed0397",
+  "consumptions": [
+    [
+      1,
+      "write_preregistration",
+      "/root/stage10_13/runs/final_7abde09/crash_restart/run3/out/experiments/preregistrations",
+      -1,
+      "g13:126fe82469d8391b29bfed4e"
+    ],
+    [
+      2,
+      "commit_generation",
+      "/root/stage10_13/runs/final_7abde09/crash_restart/run3/out/generations/G0",
+      0,
+      "g13:126fe82469d8391b29bfed4e"
+    ]
+  ],
+  "events": [
+    [
+      1,
+      "authority",
+      "GRANT_REGISTERED",
+      "{\"grant_id\": \"grant-2a0acf12903d\", \"grant_sha256\": \"1814d46f13ee6190e8d081e7a0a69f65f557abbc62e3f4c44c84889879623b13\", \"max_operations\": 8}",
+      "c75856654920842b6a8819a7a80880c47c9068963ecac8733cc024f015126549"
+    ],
+    [
+      2,
+      "126fe82469d8391b29bfed4e",
+      "EXEC_START",
+      "{\"boot_id\": \"0d32be0b-dfca-41c8-9187-0ec169b3a942\", \"parent_execution_id\": null, \"pid\": 1913219, \"proc_starttime\": 22786859, \"recovery\": false}",
+      "b8f2c202e2ace0c21ecfbd8cac81dff9b2d6df200665c33f599f3a3455679838"
+    ],
+    [
+      3,
+      "126fe82469d8391b29bfed4e",
+      "AUTH_CONSUMED",
+      "{\"auth_id\": \"f6ec91096a96a27dc42af1cf4c582809\", \"consumption_id\": 1, \"manifest_sha256\": \"57f035dabb4fc958ba46621754b050dc44d0d27233dde1d60555516eeeef0154\", \"slot\": \"prereg\"}",
+      "d4bce73301ebd9f156cf8a66a44030400e7dfecbc021038a6ce1fbd0270177c3"
+    ],
+    [
+      4,
+      "126fe82469d8391b29bfed4e",
+      "COMMITTED",
+      "{\"slot\": \"prereg\"}",
+      "197aa00dc8952279be70dbb0ba653312b1628722402fd37c31e18c8c6284dcb8"
+    ],
+    [
+      5,
+      "126fe82469d8391b29bfed4e",
+      "AUTH_CONSUMED",
+      "{\"auth_id\": \"c15cfdeda5b34c64a1ba784dd5ee8c3c\", \"consumption_id\": 2, \"manifest_sha256\": \"418cca634fadf34cbbb28a8b76d981f4646b54f10a9a2c491e9647027e9a0057\", \"slot\": \"G0\"}",
+      "3dee64d235b754f0cf92cba213d6cd7f39b421cf15f3537e3b071ac9ccb91eb3"
+    ],
+    [
+      6,
+      "126fe82469d8391b29bfed4e",
+      "COMMITTED",
+      "{\"slot\": \"G0\"}",
+      "e3bcc8c65ad27e27ca7bc3d949d7767bebc232afc198fda8bd98c2cb599c6699"
+    ],
+    [
+      7,
+      "126fe82469d8391b29bfed4e",
+      "BARRIER_REACHED",
+      "{\"barrier\": \"post_G0_pre_G1\"}",
+      "15b5ff69b27ab54eb1eaa0d9ddd2134226739838761003cb64ac9f9b69ed0397"
+    ]
+  ],
+  "executions": [
+    [
+      "126fe82469d8391b29bfed4e",
+      1913219,
+      22786859,
+      "0d32be0b-dfca-41c8-9187-0ec169b3a942",
+      null,
+      "RUNNING",
+      null
+    ]
+  ],
+  "files": {
+    "experiments/preregistrations/preregistration.json": "9db6842091ae73334d1270c46bbc4213f0b85beb57ed2ec450350c9f232d74d4",
+    "generations/G0/config.json": "11e768f5337b605ca5769b791a9df682d16c42c096fc1e95db1859838b95e87c",
+    "generations/G0/evaluation.json": "e9c171bde845eff1dff3b15e47d803454d5aaf66061cf0ca9c5576ddc7930d57",
+    "generations/G0/lineage.json": "b03c2639a1dfee07a080ee0a4d017866e5a50b309de9135b55a96ddfdcc57198",
+    "generations/G0/mechanism.json": "42d48a4d61bf6012c5dc532d926a24ddd71a28ddf3e18b2508c1ce5a9bff105d",
+    "generations/G0/policy_after.json": "9551e85d58fdc5feab385c9dc5596fff01df5cdf9dc2170bb51f9b6901004b35",
+    "generations/G0/policy_before.json": "9551e85d58fdc5feab385c9dc5596fff01df5cdf9dc2170bb51f9b6901004b35"
+  },
+  "grants": [
+    [
+      "grant-2a0acf12903d",
+      8,
+      5,
+      0,
+      2
+    ]
+  ],
+  "ops": [
+    [
+      "prereg",
+      "f6ec91096a96a27dc42af1cf4c582809",
+      "COMMITTED",
+      "57f035dabb4fc958ba46621754b050dc44d0d27233dde1d60555516eeeef0154",
+      1,
+      "126fe82469d8391b29bfed4e",
+      "126fe82469d8391b29bfed4e",
+      0
+    ],
+    [
+      "G0",
+      "c15cfdeda5b34c64a1ba784dd5ee8c3c",
+      "COMMITTED",
+      "418cca634fadf34cbbb28a8b76d981f4646b54f10a9a2c491e9647027e9a0057",
+      2,
+      "126fe82469d8391b29bfed4e",
+      "126fe82469d8391b29bfed4e",
+      0
+    ]
+  ]
+}

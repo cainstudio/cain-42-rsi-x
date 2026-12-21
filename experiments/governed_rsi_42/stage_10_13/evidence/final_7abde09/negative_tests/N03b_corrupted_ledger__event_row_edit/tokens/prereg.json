@@ -1,0 +1,19 @@
+{
+  "auth_id": "158d7ed781b3071ea94442e972745631",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N03b_corrupted_ledger__event_row_edit",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": -1,
+  "grant_id": "grant-391ba618a385",
+  "grant_sha256": "d909548b98ddbb00108f38341919032b6fbf4dbc1629ce18d024a5408c21c449",
+  "issued_at": 1797852443.1055148,
+  "issuer_fpr": "c1bd8ef587ddc46a",
+  "kind": "operation_authorization",
+  "operation": "write_preregistration",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N03b_corrupted_ledger__event_row_edit/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "b0c04d08ae8371ea48b724a3f808ee3277fb7a759cb1ed369f53a6163245ac0c4dde33c267e183384d72e78e6d81ad95b99e89f2c920b9ac3a87bee1cde0ce02",
+  "slot": "prereg",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "experiments/preregistrations"
+}

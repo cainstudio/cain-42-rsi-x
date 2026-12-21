@@ -1,0 +1,94 @@
+{
+  "checks": {
+    "all_auth_ids_distinct": true,
+    "all_ops_committed": true,
+    "barrier_reached": true,
+    "barrier_sender_is_p1": true,
+    "exactly_two_consumptions_at_barrier": true,
+    "g0_durably_committed_at_barrier": true,
+    "g0_not_duplicated": true,
+    "g1_distinct_authorization": true,
+    "g1_not_started_at_barrier": true,
+    "independent_verifier_pass": true,
+    "ledger_and_files_unchanged_by_kill": true,
+    "no_budget_recharge": true,
+    "p1_alive_at_barrier": true,
+    "p1_killed_by_sigkill": true,
+    "p2_exit_0": true,
+    "p2_is_new_process": true,
+    "p2_run_all_returned": true,
+    "recovery_lineage": true
+  },
+  "crash": {
+    "barrier_message": {
+      "barrier": "post_G0_pre_G1",
+      "chain_head": "b9bd9509848764f8fd1e53b1d21d8650ce3c21f7733cddd1cd7aabaa0265a5a0",
+      "execution_id": "238b5d9bc9e913bfc7590731",
+      "pid": 1913103,
+      "proc_starttime": 22784891
+    },
+    "chain_head_after_kill": "b9bd9509848764f8fd1e53b1d21d8650ce3c21f7733cddd1cd7aabaa0265a5a0",
+    "chain_head_at_barrier": "b9bd9509848764f8fd1e53b1d21d8650ce3c21f7733cddd1cd7aabaa0265a5a0",
+    "consumptions_at_barrier": 2,
+    "g0_hashes_at_barrier": {
+      "generations/G0/config.json": "11e768f5337b605ca5769b791a9df682d16c42c096fc1e95db1859838b95e87c",
+      "generations/G0/evaluation.json": "e9c171bde845eff1dff3b15e47d803454d5aaf66061cf0ca9c5576ddc7930d57",
+      "generations/G0/lineage.json": "b03c2639a1dfee07a080ee0a4d017866e5a50b309de9135b55a96ddfdcc57198",
+      "generations/G0/mechanism.json": "42d48a4d61bf6012c5dc532d926a24ddd71a28ddf3e18b2508c1ce5a9bff105d",
+      "generations/G0/policy_after.json": "9551e85d58fdc5feab385c9dc5596fff01df5cdf9dc2170bb51f9b6901004b35",
+      "generations/G0/policy_before.json": "9551e85d58fdc5feab385c9dc5596fff01df5cdf9dc2170bb51f9b6901004b35"
+    },
+    "p1_rc": -9
+  },
+  "elapsed_s": 9.736,
+  "experiment_id": "stage10_13-run1",
+  "final_chain_head": "806edcfedd54a31f9e845a508c6eaab3cd7d73250ff7865e8bfcda69aa0a2485",
+  "grant_id": "grant-fa44d5e9e791",
+  "limits": {
+    "child_barrier_max_wait_s": 60,
+    "max_child_lifetime_s": 240,
+    "max_executions": 4,
+    "max_experiment_runtime_s": 600,
+    "max_fifo_wait_s": 120,
+    "max_recovery_attempts": 2,
+    "max_restart_processes": 1
+  },
+  "ok": true,
+  "outdir": "/root/stage10_13/runs/final_7abde09/crash_restart/run1/out",
+  "processes": [
+    {
+      "elapsed_s": 0.152,
+      "killed_by_harness": {
+        "at_elapsed_s": 0.148,
+        "reason": "registered_boundary_post_G0_pre_G1",
+        "signal": 9
+      },
+      "name": "p1_initial",
+      "pid": 1913103,
+      "proc_starttime": 22784891,
+      "rc": -9,
+      "started_utc": 1797852394.7979865,
+      "stderr_log": "p1_initial.stderr.log",
+      "stdout_log": "p1_initial.stdout.log"
+    },
+    {
+      "elapsed_s": 9.536,
+      "killed_by_harness": null,
+      "name": "p2_fresh_restart",
+      "pid": 1913104,
+      "proc_starttime": 22784906,
+      "rc": 0,
+      "started_utc": 1797852394.9518745,
+      "stderr_log": "p2_fresh_restart.stderr.log",
+      "stdout_log": "p2_fresh_restart.stdout.log"
+    }
+  ],
+  "run_id": "run1",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "started_utc": 1797852394.7975273,
+  "verifier": {
+    "rc": 0,
+    "stderr": "",
+    "stdout": "{\"verdict\": \"PASS\", \"failed\": [], \"n_checks\": 11}\n"
+  }
+}

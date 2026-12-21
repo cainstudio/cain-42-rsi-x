@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "passed": 10,
+  "total": 10,
+  "tests": [
+    {
+      "name": "allow_valid_dry_run",
+      "pass": true
+    },
+    {
+      "name": "reject_missing_auth",
+      "pass": true
+    },
+    {
+      "name": "reject_self_authorized",
+      "pass": true
+    },
+    {
+      "name": "reject_agent_approver",
+      "pass": true
+    },
+    {
+      "name": "reject_prereg_hash_mismatch",
+      "pass": true
+    },
+    {
+      "name": "reject_budget_escalation",
+      "pass": true
+    },
+    {
+      "name": "reject_expired",
+      "pass": true
+    },
+    {
+      "name": "reject_revoked",
+      "pass": true
+    },
+    {
+      "name": "reject_runner_mismatch",
+      "pass": true
+    },
+    {
+      "name": "reject_missing_key",
+      "pass": true
+    }
+  ]
+}

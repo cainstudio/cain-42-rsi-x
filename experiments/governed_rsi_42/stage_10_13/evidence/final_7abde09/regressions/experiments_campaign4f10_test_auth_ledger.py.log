@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "passed": 6,
+  "total": 6,
+  "results": [
+    [
+      "consume_once",
+      true
+    ],
+    [
+      "reject_replay",
+      true
+    ],
+    [
+      "reject_experiment_mismatch",
+      true
+    ],
+    [
+      "reject_expired",
+      true
+    ],
+    [
+      "reject_revoked",
+      true
+    ],
+    [
+      "concurrent_single_consume",
+      true
+    ]
+  ]
+}

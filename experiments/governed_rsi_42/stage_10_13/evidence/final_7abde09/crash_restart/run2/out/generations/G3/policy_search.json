@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "base_meta_dev_yield": 0.09903256350406393,
+    "best_meta_dev_yield": 0.19848211957460263,
+    "base_meta_hold_yield": 0.3740735530706693,
+    "cand_meta_hold_yield": 0.27367209253231123,
+    "adopted": false,
+    "n_dev_episodes": 3,
+    "n_hold_episodes": 3
+  },
+  "candidates": [
+    {
+      "policy_id": "pol_e366fcb2",
+      "yield": 0.19848211957460263,
+      "delta": 0.0994495560705387,
+      "accepted": true,
+      "knobs": {
+        "invention_quota": 4,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6,
+          "compose_hybrid": 0.7
+        }
+      }
+    },
+    {
+      "policy_id": "pol_5c08caa9",
+      "yield": 0.1518746139893917,
+      "delta": -0.04660750558521093,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 2,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5184594175503141,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6,
+          "compose_hybrid": 0.7
+        }
+      }
+    },
+    {
+      "policy_id": "pol_1bfbe4aa",
+      "yield": 0.11135575336227665,
+      "delta": -0.08712636621232597,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 2,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6,
+          "compose_hybrid": 0.7
+        }
+      }
+    },
+    {
+      "policy_id": "pol_5d286cd4",
+      "yield": 0.14390060599257873,
+      "delta": -0.0545815135820239,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 2,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6,
+          "compose_hybrid": 0.7
+        }
+      }
+    },
+    {
+      "policy_id": "pol_d0686a66",
+      "yield": 0.15994044844182456,
+      "delta": -0.038541671132778066,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 2,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 1.1115155102096086,
+          "novelty": 0.4,
+          "local_refine": 0.6,
+          "compose_hybrid": 0.7
+        }
+      }
+    },
+    {
+      "policy_id": "pol_e497b5b7",
+      "yield": 0.17005765948552345,
+      "delta": -0.028424460089079173,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 1,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6,
+          "compose_hybrid": 0.7
+        }
+      }
+    },
+    {
+      "policy_id": "pol_2c36cc94",
+      "yield": 0.141379242336654,
+      "delta": -0.05710287723794863,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 2,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6,
+          "compose_hybrid": 0.7
+        }
+      }
+    },
+    {
+      "policy_id": "pol_45c22060",
+      "yield": 0.11284976043027695,
+      "delta": -0.08563235914432568,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 3,
+        "accept_margin": 0.0,
+        "selection_ucb_c": 0.5,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8,
+          "novelty": 0.4,
+          "local_refine": 0.6,
+          "compose_hybrid": 0.7
+        }
+      }
+    }
+  ]
+}

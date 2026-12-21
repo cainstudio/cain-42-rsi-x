@@ -1,0 +1,19 @@
+{
+  "auth_id": "e37fa378f10e2423027b3f1c61c83f2b",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N03a_corrupted_ledger__page_bytes",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": -2,
+  "grant_id": "grant-81f352a93a52",
+  "grant_sha256": "e769f95c5b2de1312c35ed710fcac2de324a34fa642650b4a4dd23f9df22dd1f",
+  "issued_at": 1797852442.791429,
+  "issuer_fpr": "d7a3f6bf54c9b38d",
+  "kind": "operation_authorization",
+  "operation": "write_analysis_batch",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N03a_corrupted_ledger__page_bytes/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "67c977400583fda40b3cd956aaba66ae8834d09f67097c942a0385b412052fd85a6d9cb05bbaa7ef23dc0a16e84bb4e9785c8119b4bfd0374942d7ebf55bcb08",
+  "slot": "analysis",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "."
+}

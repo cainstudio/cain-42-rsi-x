@@ -1,0 +1,22 @@
+ prereg: RECOVERED_COMMITTED
+ G0: RECOVERED_COMMITTED (verified against ledger manifest; not recomputed, no budget consumed)
+=== Running G1 ===
+ G1: RECOVERED_COMMITTED (verified; not recomputed, no budget consumed)
+ G1: sealed=0.5648 delta_vs_parent=+0.1064 mech_adopted=True policy_adopted=False
+=== Running G2 ===
+ G2: sealed=0.5648 delta_vs_parent=+0.0000 mech_adopted=False policy_adopted=True
+=== Running G3 ===
+ G3: sealed=0.5648 delta_vs_parent=+0.0000 mech_adopted=False policy_adopted=False
+=== Running G4 ===
+ G4: sealed=0.5648 delta_vs_parent=+0.0000 mech_adopted=False policy_adopted=True
+=== Running G5 ===
+ G5: sealed=0.5648 delta_vs_parent=+0.0000 mech_adopted=False policy_adopted=False
+ analysis: NEW
+=== Equal-compute control (random, no inheritance) ===
+=== Ablation: frozen policy (no self-mod) ===
+=== Ablation: no inheritance ===
+=== Second-order experiment ===
+=== Transfer experiment ===
+=== Compounding analysis ===
+=== Invention provenance ===
+RUN_ALL_RETURNED

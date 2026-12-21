@@ -1,0 +1,19 @@
+{
+  "auth_id": "27a45241de889c10f33cb3e0fe6d0b3b",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N04a_invalid_authorization__foreign_signing_key",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": -1,
+  "grant_id": "grant-67adc9d6b280",
+  "grant_sha256": "4d761fe444087184fbf4642f0a5eaa5e2795614af86fbdc8dccd2e8df0fad816",
+  "issued_at": 1797852443.4456193,
+  "issuer_fpr": "86663cda50397966",
+  "kind": "operation_authorization",
+  "operation": "write_preregistration",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N04a_invalid_authorization__foreign_signing_key/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "fe887a205614d0958c0f1bf9b7256add6e3141c596ba0dd1d89f7b56f9468239ca54cd9e9902e9a372d23eb3c3d1291b442d9ef9d6d6bd53dc0e94821b74610a",
+  "slot": "prereg",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "experiments/preregistrations"
+}

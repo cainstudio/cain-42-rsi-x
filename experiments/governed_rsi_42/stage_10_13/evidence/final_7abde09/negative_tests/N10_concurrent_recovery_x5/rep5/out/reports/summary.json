@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-12-21T11:29:24Z",
+  "salt": "RSIX-2026-12-18",
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "g0_mean": 0.4583977367476354,
+  "g5_mean": 0.5648257647895928,
+  "g5_vs_g0": {
+    "metric": "sealed_mean_quality",
+    "g0_mean": 0.4583977367476354,
+    "g5_mean": 0.5648257647895928,
+    "delta": 0.10642802804195743,
+    "ci95_lo": 0.029573667075028932,
+    "ci95_hi": 0.1832823890088859,
+    "p_one_sided_improvement": 0.0,
+    "n_seeds": 5,
+    "per_seed_diffs": [
+      0.011852732841096558,
+      0.24809347553164923,
+      0.005755082709841708,
+      0.1537861448539315,
+      0.11265270427326812
+    ],
+    "interpretation": "positive delta with CI>0 supports improvement within this synthetic scope; not AGI/RSI proof"
+  },
+  "second_order": {
+    "question": "Does G5 improver policy discover better mechanisms than frozen G0 policy under equal compute?",
+    "g0_policy_id": "policy_g0",
+    "g5_policy_id": "pol_91ff9b2a",
+    "n_meta_episodes": 10,
+    "discovery_budget_equal": 24,
+    "g0_mean_yield": 0.20309843362342597,
+    "g5_mean_yield": 0.2455776580757326,
+    "delta_mean": 0.04247922445230662,
+    "ci95_lo": 0.004028910279825415,
+    "ci95_hi": 0.08090958157830788,
+    "p_one_sided": 0.01675,
+    "g0_yields": [
+      0.04185082216819386,
+      0.21690911740862073,
+      0.23608273260647172,
+      0.24249160946588144,
+      0.41364872059800695,
+      0.25484161136347583,
+      0.2177635155876808,
+      0.1726662714940922,
+      0.1303473051212034,
+      0.10438263042063284
+    ],
+    "g5_yields": [
+      0.10162121512545869,
+      0.367194845805058,
+      0.28366965982030734,
+      0.20089955268556214,
+      0.43699636413375365,
+      0.23543465243606365,
+      0.16699511994556748,
+      0.29939125847298087,
+      0.19942457829430305,
+      0.1641493340382711
+    ],
+    "conclusion": "SUPPORTED within synthetic scope"
+  },
+  "transfer_g5_minus_g0": 0.2338972412469833,
+  "n_inventions": 12,
+  "n_regressions": 0,
+  "claims": {
+    "AGI": "NOT ESTABLISHED",
+    "FULL_RSI": "NOT ESTABLISHED",
+    "scoped_recursive_improvement": "EVIDENCE_REPORTED_SEE_LIMITATIONS"
+  }
+}

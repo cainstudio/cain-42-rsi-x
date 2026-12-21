@@ -1,0 +1,19 @@
+{
+  "auth_id": "8e2df13543346c5a8107adbf09f7c6d2",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N08c_partial_write_with_tampered_pinned_manifest",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": 4,
+  "grant_id": "grant-ec644b1a5a6a",
+  "grant_sha256": "329bf2ff694b17f59f28c5db1c89627ab2c3a673bd9fd55c2d4972bb0ad00478",
+  "issued_at": 1797852507.2209783,
+  "issuer_fpr": "1b6d6a9badf50509",
+  "kind": "operation_authorization",
+  "operation": "commit_generation",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N08c_partial_write_with_tampered_pinned_manifest/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "f7fb28e10921e5f2724f1bd3e2a4e89a9c630f3565b47511cdbf44dca9d7154294388b17c5d64014d6a2d2eadee4a6aa9b6f71e5d6c84e4e0f3428b64228b60e",
+  "slot": "G4",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "generations/G4"
+}

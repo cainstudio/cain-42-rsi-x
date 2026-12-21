@@ -1,0 +1,19 @@
+{
+  "auth_id": "7b8127bc62b1b9d66b7ae41ff8749771",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N02a_missing_fifo_writer__child_alive_silent",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": 1,
+  "grant_id": "grant-4849f69f9bae",
+  "grant_sha256": "2e4a8996bf9767894a44816f7e04fe39d90cf09b96c9d15d56b07f2cea1d1b38",
+  "issued_at": 1797852434.2351584,
+  "issuer_fpr": "c7d909ed6ce4a645",
+  "kind": "operation_authorization",
+  "operation": "commit_generation",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N02a_missing_fifo_writer__child_alive_silent/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "95711d534107e54bcefec8910eb9b79ad03f13f2295edab66918a4d0ab9c16361f90475cf6d9aa3cc7fd656fce821446291f58d2b06106114ae5ef1c7765220c",
+  "slot": "G1",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "generations/G1"
+}

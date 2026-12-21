@@ -1,0 +1,1 @@
+{"consume_events": 2, "consumed_operations": 1, "consumption_rows": 1, "error": "budget_accounting_mismatch", "fail_closed": true, "journal_ops": 1, "ok": false}

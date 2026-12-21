@@ -1,0 +1,19 @@
+{
+  "auth_id": "0c185c4e9f19aa56df5b37adb7b81822",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N03b_corrupted_ledger__event_row_edit",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": 4,
+  "grant_id": "grant-391ba618a385",
+  "grant_sha256": "d909548b98ddbb00108f38341919032b6fbf4dbc1629ce18d024a5408c21c449",
+  "issued_at": 1797852443.109382,
+  "issuer_fpr": "c1bd8ef587ddc46a",
+  "kind": "operation_authorization",
+  "operation": "commit_generation",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N03b_corrupted_ledger__event_row_edit/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "9795fbeb44b69d6c7cce114ddc6c3f981700c4db5a5bce92917b2c009752f627c63da7619fdd2fa0803f73c85fe3012c6cc8a0c72a47b14778d536220aae570e",
+  "slot": "G4",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "generations/G4"
+}

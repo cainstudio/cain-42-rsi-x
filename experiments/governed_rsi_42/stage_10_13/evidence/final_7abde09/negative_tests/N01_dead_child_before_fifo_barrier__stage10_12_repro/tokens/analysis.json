@@ -1,0 +1,19 @@
+{
+  "auth_id": "1e5b770bbc3aaf321c64a354b8f68e93",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N01_dead_child_before_fifo_barrier__stage10_12_repro",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": -2,
+  "grant_id": "grant-73ef3f62b14e",
+  "grant_sha256": "fafe65a203f19558d922eb634a8466141d945fdcb3fddb615422782d49279ef6",
+  "issued_at": 1797852434.0080273,
+  "issuer_fpr": "0b28f8271e6bde07",
+  "kind": "operation_authorization",
+  "operation": "write_analysis_batch",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N01_dead_child_before_fifo_barrier__stage10_12_repro/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "f4022333923b3d00b09ca0308687126523dbd6e3d4cebeff87485e6fbac49d6a21f508688283af0446449ff6a0ed18f828ed31c7b5b01915cb12afffe3c8ac0f",
+  "slot": "analysis",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "."
+}

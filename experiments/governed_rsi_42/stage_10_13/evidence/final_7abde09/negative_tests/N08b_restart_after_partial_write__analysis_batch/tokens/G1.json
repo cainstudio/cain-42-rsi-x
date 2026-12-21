@@ -1,0 +1,19 @@
+{
+  "auth_id": "6bbd7e332b493abeed864cfa38b17c6c",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N08b_restart_after_partial_write__analysis_batch",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": 1,
+  "grant_id": "grant-3c8ae30fff57",
+  "grant_sha256": "7118147d16f9a74537957fdc5d5c52afc0351eeae3e973b93172b0f6e35ae6b7",
+  "issued_at": 1797852496.187427,
+  "issuer_fpr": "7c1b46b67e4d1b0d",
+  "kind": "operation_authorization",
+  "operation": "commit_generation",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N08b_restart_after_partial_write__analysis_batch/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "923b0b3424ce7579f074c26bf7e5943e4b090481dd622a681590a9137820f549b564a501fb6f4e397ba20fa9a02fe810dbaefefc7bbf9e9cbb5d394f954bb507",
+  "slot": "G1",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "generations/G1"
+}

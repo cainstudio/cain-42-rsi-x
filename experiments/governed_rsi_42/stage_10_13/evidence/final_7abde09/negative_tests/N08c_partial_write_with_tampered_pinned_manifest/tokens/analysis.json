@@ -1,0 +1,19 @@
+{
+  "auth_id": "963b643d80b6481f6d01f8d0e3f51519",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N08c_partial_write_with_tampered_pinned_manifest",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": -2,
+  "grant_id": "grant-ec644b1a5a6a",
+  "grant_sha256": "329bf2ff694b17f59f28c5db1c89627ab2c3a673bd9fd55c2d4972bb0ad00478",
+  "issued_at": 1797852507.222803,
+  "issuer_fpr": "1b6d6a9badf50509",
+  "kind": "operation_authorization",
+  "operation": "write_analysis_batch",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N08c_partial_write_with_tampered_pinned_manifest/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "74fd6e23d19c2a9a9ff75a9d65d6b5d86e1884bf9cd1876c8a1e7e7267df38f7a7373242f698d1e5bb697af0459fb177cd477a8718b474a4dd469d5ac08e4c0f",
+  "slot": "analysis",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "."
+}

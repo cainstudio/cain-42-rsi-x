@@ -1,0 +1,142 @@
+{
+  "checks": [
+    {
+      "detail": {
+        "integrity_check": "ok"
+      },
+      "id": "V01",
+      "name": "ledger_integrity",
+      "pass": true
+    },
+    {
+      "detail": {
+        "chain_head": "d154677d06137b652034b8985ecad4e0e2d4156d14aa43fb77b922e3afca0892",
+        "events": 24,
+        "harness_anchor": "d154677d06137b652034b8985ecad4e0e2d4156d14aa43fb77b922e3afca0892"
+      },
+      "id": "V02",
+      "name": "event_chain_intact_and_anchored",
+      "pass": true
+    },
+    {
+      "id": "V03",
+      "name": "grant_signed_and_unmodified",
+      "pass": true
+    },
+    {
+      "detail": {
+        "bad": []
+      },
+      "id": "V04",
+      "name": "authorizations_signed_and_bound",
+      "pass": true
+    },
+    {
+      "detail": {
+        "distinct_auth_ids": 8,
+        "n_ops": 8
+      },
+      "id": "V05",
+      "name": "distinct_authorization_per_operation",
+      "pass": true
+    },
+    {
+      "detail": {
+        "consume_events": 8,
+        "consumed_operations": 8,
+        "consumption_rows": 8,
+        "journal_ops": 8,
+        "max_operations": 8
+      },
+      "id": "V06",
+      "name": "budget_accounting",
+      "pass": true
+    },
+    {
+      "detail": {
+        "bad_files": [],
+        "bad_manifest": [],
+        "uncommitted": []
+      },
+      "id": "V07",
+      "name": "commit_integrity",
+      "pass": true
+    },
+    {
+      "detail": {
+        "missing": [],
+        "n_files": 124,
+        "unaccounted": []
+      },
+      "id": "V08",
+      "name": "no_unaccounted_artifacts",
+      "pass": true
+    },
+    {
+      "detail": {
+        "executions": [
+          {
+            "execution": "6b5d335a59b183931acc8487",
+            "observed_pid": 1913179,
+            "ok": true,
+            "pid": 1913179,
+            "rc": -9,
+            "status": "CRASHED"
+          },
+          {
+            "execution": "140ee78dc6433f6ff6128a05",
+            "observed_pid": 1913180,
+            "ok": true,
+            "pid": 1913180,
+            "rc": 0,
+            "status": "COMPLETED"
+          }
+        ]
+      },
+      "id": "V09",
+      "name": "process_identity_and_recovery_lineage",
+      "pass": true
+    },
+    {
+      "detail": {
+        "anchor_ok": true,
+        "first_execution_events": [
+          "EXEC_START:",
+          "AUTH_CONSUMED:prereg",
+          "COMMITTED:prereg",
+          "AUTH_CONSUMED:G0",
+          "COMMITTED:G0",
+          "BARRIER_REACHED:post_G0_pre_G1"
+        ]
+      },
+      "id": "V10",
+      "name": "crash_at_registered_boundary",
+      "pass": true
+    },
+    {
+      "detail": {
+        "consumed_by_e2": [
+          "G1",
+          "G2",
+          "G3",
+          "G4",
+          "G5",
+          "analysis"
+        ],
+        "g0_bytes_identical": true,
+        "post_crash_by_e2": true,
+        "pre_crash_by_e1": true,
+        "recovered_slots": [
+          "G0",
+          "prereg"
+        ]
+      },
+      "id": "V11",
+      "name": "recovery_without_duplication_or_recharge",
+      "pass": true
+    }
+  ],
+  "failed": [],
+  "run_dir": "/root/stage10_13/runs/final_7abde09/crash_restart/run2",
+  "verdict": "PASS"
+}

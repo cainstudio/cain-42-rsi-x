@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/root/stage10_13/runs/final_7abde09/negative_tests/N01_dead_child_before_fifo_barrier__stage10_12_repro/runner_broken.py", line 3, in <module>
+    from run_rsix import run_all
+  File "/root/stage10_13/runs/final_7abde09/negative_tests/N01_dead_child_before_fifo_barrier__stage10_12_repro/stage10_12_broken/run_rsix.py", line 369
+    now_utc=float(_os0.environ.get('RSIX_AUTH_NOW_UTC']) if _os0.environ.get('RSIX_AUTH_NOW_UTC') else None,
+                                                      ^
+SyntaxError: closing parenthesis ']' does not match opening parenthesis '('

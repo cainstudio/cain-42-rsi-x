@@ -1,0 +1,34 @@
+{
+  "experiment_id": "stage10_13-rep3",
+  "final_chain_head": "81fb3adf580ddd54529237f79083d596ef1d12147215d9635bc6dff63be4fbd5",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N10_concurrent_recovery_x5/rep3/out",
+  "processes": [
+    {
+      "elapsed_s": 9.61,
+      "killed_by_harness": {
+        "at_elapsed_s": 0.142,
+        "reason": "registered_boundary_post_G0_pre_G1",
+        "signal": 9
+      },
+      "name": "p1_initial",
+      "pid": 1914322,
+      "proc_starttime": 22798891,
+      "rc": -9,
+      "started_utc": 1797852534.8000464,
+      "stderr_log": "p1_initial.stderr.log",
+      "stdout_log": "p1_initial.stdout.log"
+    },
+    {
+      "elapsed_s": 9.465,
+      "killed_by_harness": null,
+      "name": "p2a_concurrent",
+      "pid": 1914323,
+      "proc_starttime": 22798905,
+      "rc": 0,
+      "started_utc": 1797852534.9453335,
+      "stderr_log": "p2a_concurrent.stderr.log",
+      "stdout_log": "p2a_concurrent.stdout.log"
+    }
+  ],
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60"
+}

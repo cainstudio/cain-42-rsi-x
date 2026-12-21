@@ -1,0 +1,19 @@
+{
+  "auth_id": "e71a69d9d4ec1e26fbabc6836970b8a7",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-recovery_vs_replay",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": -2,
+  "grant_id": "grant-31694b8bced0",
+  "grant_sha256": "8beabb2c8a6d4cffd7c2eacba42c52756296028207d4ff7f8b58bd892e7b3b41",
+  "issued_at": 1797852384.0420408,
+  "issuer_fpr": "c7393b8b9cd23770",
+  "kind": "operation_authorization",
+  "operation": "write_analysis_batch",
+  "outdir": "/root/stage10_13/runs/final_7abde09/recovery_vs_replay/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "02c4c2b9bd772f17a3a1c5053197aa338e19b242f8c11bd668495313913b7ce60f1e8b708e64050e5ddd27a01870ef301d5e5f60a9617eb25ed6fd2b5cafc003",
+  "slot": "analysis",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "."
+}

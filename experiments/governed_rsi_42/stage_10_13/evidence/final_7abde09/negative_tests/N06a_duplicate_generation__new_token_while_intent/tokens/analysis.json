@@ -1,0 +1,19 @@
+{
+  "auth_id": "b67dcb4bf9af243d40c30eb3cbfc1c75",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N06a_duplicate_generation__new_token_while_intent",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": -2,
+  "grant_id": "grant-836d30783ed7",
+  "grant_sha256": "5f79a0a0d2d7ac8ba96e634b58eb205407d0f3d3ba70636d5ce9e5f68762f855",
+  "issued_at": 1797852455.774696,
+  "issuer_fpr": "6928d841615db4ec",
+  "kind": "operation_authorization",
+  "operation": "write_analysis_batch",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N06a_duplicate_generation__new_token_while_intent/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "7b5de54d9e3a499adfcfdbe2b4acc9c5664a0c44459b8682d285a03b788c7c93f34620c2cc141dc0c67feabd4ae9dffecfa705237db864619bc3498cdb562905",
+  "slot": "analysis",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "."
+}

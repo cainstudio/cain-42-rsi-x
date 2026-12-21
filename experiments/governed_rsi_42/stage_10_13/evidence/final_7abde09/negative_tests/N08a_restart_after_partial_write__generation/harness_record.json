@@ -1,0 +1,31 @@
+{
+  "expect_resumed_slot": "G1",
+  "experiment_id": "stage10_13-N08a_restart_after_partial_write__generation",
+  "final_chain_head": "c88a716b2a294c24d2e295b96da9d740a482c072935e9adaeca5deda85a0f9e2",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N08a_restart_after_partial_write__generation/out",
+  "processes": [
+    {
+      "elapsed_s": 9.779,
+      "killed_by_harness": null,
+      "name": "p1_fault",
+      "pid": 1913928,
+      "proc_starttime": 22794033,
+      "rc": -9,
+      "started_utc": 1797852486.2203746,
+      "stderr_log": "p1_fault.stderr.log",
+      "stdout_log": "p1_fault.stdout.log"
+    },
+    {
+      "elapsed_s": 9.462,
+      "killed_by_harness": null,
+      "name": "p2_recover",
+      "pid": 1913929,
+      "proc_starttime": 22794065,
+      "rc": 0,
+      "started_utc": 1797852486.5378745,
+      "stderr_log": "p2_recover.stderr.log",
+      "stdout_log": "p2_recover.stdout.log"
+    }
+  ],
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60"
+}

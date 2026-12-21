@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "detail": {
+        "integrity_check": "ok"
+      },
+      "id": "V01",
+      "name": "ledger_integrity",
+      "pass": true
+    },
+    {
+      "detail": {
+        "chain_head": "d7c00f5f815618ed234fb830a8a40a48400febe4c4168098795c2444bcbc71cb",
+        "events": 24,
+        "harness_anchor": "d7c00f5f815618ed234fb830a8a40a48400febe4c4168098795c2444bcbc71cb"
+      },
+      "id": "V02",
+      "name": "event_chain_intact_and_anchored",
+      "pass": true
+    },
+    {
+      "id": "V03",
+      "name": "grant_signed_and_unmodified",
+      "pass": true
+    },
+    {
+      "detail": {
+        "bad": []
+      },
+      "id": "V04",
+      "name": "authorizations_signed_and_bound",
+      "pass": true
+    },
+    {
+      "detail": {
+        "distinct_auth_ids": 8,
+        "n_ops": 8
+      },
+      "id": "V05",
+      "name": "distinct_authorization_per_operation",
+      "pass": true
+    },
+    {
+      "detail": {
+        "consume_events": 8,
+        "consumed_operations": 8,
+        "consumption_rows": 8,
+        "journal_ops": 8,
+        "max_operations": 8
+      },
+      "id": "V06",
+      "name": "budget_accounting",
+      "pass": true
+    },
+    {
+      "detail": {
+        "bad_files": [],
+        "bad_manifest": [],
+        "uncommitted": []
+      },
+      "id": "V07",
+      "name": "commit_integrity",
+      "pass": true
+    },
+    {
+      "detail": {
+        "missing": [],
+        "n_files": 124,
+        "unaccounted": []
+      },
+      "id": "V08",
+      "name": "no_unaccounted_artifacts",
+      "pass": true
+    },
+    {
+      "detail": {
+        "executions": [
+          {
+            "execution": "efef8131da0c7101049cd4ce",
+            "observed_pid": 1914176,
+            "ok": true,
+            "pid": 1914176,
+            "rc": -9,
+            "status": "CRASHED"
+          },
+          {
+            "execution": "326157e5b1ed312df8f22306",
+            "observed_pid": 1914192,
+            "ok": true,
+            "pid": 1914192,
+            "rc": 0,
+            "status": "COMPLETED"
+          }
+        ]
+      },
+      "id": "V09",
+      "name": "process_identity_and_recovery_lineage",
+      "pass": true
+    }
+  ],
+  "failed": [],
+  "run_dir": "/root/stage10_13/runs/final_7abde09/negative_tests/N10_concurrent_recovery_x5/rep1",
+  "verdict": "PASS"
+}

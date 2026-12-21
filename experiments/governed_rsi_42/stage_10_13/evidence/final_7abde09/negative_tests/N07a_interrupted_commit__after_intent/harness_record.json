@@ -1,0 +1,31 @@
+{
+  "expect_resumed_slot": "G1",
+  "experiment_id": "stage10_13-N07a_interrupted_commit__after_intent",
+  "final_chain_head": "052d915ced0f38d97f37b678a9c5c2613ca49f7cee5d1df600184d1ea317f3a3",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N07a_interrupted_commit__after_intent/out",
+  "processes": [
+    {
+      "elapsed_s": 9.883,
+      "killed_by_harness": null,
+      "name": "p1_fault",
+      "pid": 1913780,
+      "proc_starttime": 22792023,
+      "rc": -9,
+      "started_utc": 1797852466.1231623,
+      "stderr_log": "p1_fault.stderr.log",
+      "stdout_log": "p1_fault.stdout.log"
+    },
+    {
+      "elapsed_s": 9.566,
+      "killed_by_harness": null,
+      "name": "p2_recover",
+      "pid": 1913785,
+      "proc_starttime": 22792055,
+      "rc": 0,
+      "started_utc": 1797852466.4409173,
+      "stderr_log": "p2_recover.stderr.log",
+      "stdout_log": "p2_recover.stdout.log"
+    }
+  ],
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60"
+}

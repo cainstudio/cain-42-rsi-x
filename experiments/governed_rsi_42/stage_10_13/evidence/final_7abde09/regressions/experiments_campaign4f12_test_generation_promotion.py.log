@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "passed": 10,
+  "total": 10,
+  "results": [
+    [
+      "authorized_succeeds",
+      true
+    ],
+    [
+      "missing_auth_rejected",
+      true
+    ],
+    [
+      "wrong_operation_rejected",
+      true
+    ],
+    [
+      "wrong_experiment_rejected",
+      true
+    ],
+    [
+      "expired_rejected",
+      true
+    ],
+    [
+      "revoked_rejected",
+      true
+    ],
+    [
+      "replay_rejected",
+      true
+    ],
+    [
+      "concurrent_single_mutation",
+      true
+    ],
+    [
+      "restart_no_restore",
+      true
+    ],
+    [
+      "state_integrity_on_rejections",
+      true
+    ]
+  ]
+}

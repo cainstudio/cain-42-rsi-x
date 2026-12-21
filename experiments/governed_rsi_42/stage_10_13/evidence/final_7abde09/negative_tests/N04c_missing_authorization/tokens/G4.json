@@ -1,0 +1,19 @@
+{
+  "auth_id": "7c702f1d54b074a9c5b54dbb0de54681",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N04c_missing_authorization",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": 4,
+  "grant_id": "grant-9d413206da72",
+  "grant_sha256": "a3f0dc1338d6d77f2fe4342d8aec800a3356724093a18ff293afbe7065ef2c8b",
+  "issued_at": 1797852444.4943483,
+  "issuer_fpr": "ebdf702d94c5ae52",
+  "kind": "operation_authorization",
+  "operation": "commit_generation",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N04c_missing_authorization/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "8bbcb07812b8aec8708d429adbde2ba9ba9e8f85c6923552680365c59a0d59fe4a940589cd9b3effb708de4c27083a41d2985acb52cd54b103438a03df54bc0a",
+  "slot": "G4",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "generations/G4"
+}

@@ -1,0 +1,3 @@
+ prereg: NEW
+ G0: NEW
+ barrier post_G0_pre_G1: signalled, waiting <= 3s for supervisor

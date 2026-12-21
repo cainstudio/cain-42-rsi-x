@@ -1,0 +1,19 @@
+{
+  "auth_id": "7f4db3976b7ed0331c60ebd024089f32",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N14_committed_G0_tampered_before_restart",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": 3,
+  "grant_id": "grant-601f35ee6758",
+  "grant_sha256": "0ab02e6ed133076762955cd7969487388a4d9da257851cbf8ca2d54f6f2cad19",
+  "issued_at": 1797852577.3874507,
+  "issuer_fpr": "5ff3f3844e19defe",
+  "kind": "operation_authorization",
+  "operation": "commit_generation",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N14_committed_G0_tampered_before_restart/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "2ad74e84ca99a71c0fe2bb039ecfa47a68fc2b2f8684a6d6a14f2fc3e67efca2b11a4302e519503757970bee6593ddedfcf620e66123b784ff19adfc61dde10b",
+  "slot": "G3",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "generations/G3"
+}

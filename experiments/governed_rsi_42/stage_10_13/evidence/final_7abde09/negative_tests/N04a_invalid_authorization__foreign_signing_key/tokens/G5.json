@@ -1,0 +1,19 @@
+{
+  "auth_id": "0f8d1b22b671dde6952446c670751cdb",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-N04a_invalid_authorization__foreign_signing_key",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": 5,
+  "grant_id": "grant-67adc9d6b280",
+  "grant_sha256": "4d761fe444087184fbf4642f0a5eaa5e2795614af86fbdc8dccd2e8df0fad816",
+  "issued_at": 1797852443.4502099,
+  "issuer_fpr": "86663cda50397966",
+  "kind": "operation_authorization",
+  "operation": "commit_generation",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N04a_invalid_authorization__foreign_signing_key/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "00594a0691853ea4b07b9ce1580a3eac66f3f60a22641b0a20bd65037cf9e55bc5a9643af1b870a10647a3c744a4403fdcc5e61e5f720877dbc47ee77ba6370e",
+  "slot": "G5",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "generations/G5"
+}

@@ -1,0 +1,19 @@
+{
+  "auth_id": "c654948926ef8ebd3316163b6aa91560",
+  "config_hash": "stage10_13_default",
+  "experiment_id": "stage10_13-rep4",
+  "expires_utc_epoch": 4102444800.0,
+  "generation": -2,
+  "grant_id": "grant-fad4c40587ae",
+  "grant_sha256": "fb753ada536332aaa7eb204bad33cf8deb9745ab37779df049deca3158598f3d",
+  "issued_at": 1797852544.612674,
+  "issuer_fpr": "bd69a8087c294a2d",
+  "kind": "operation_authorization",
+  "operation": "write_analysis_batch",
+  "outdir": "/root/stage10_13/runs/final_7abde09/negative_tests/N10_concurrent_recovery_x5/rep4/out",
+  "schema": "cain42.stage10_13.v1",
+  "signature": "13ac1d9d2b8c161d972e8642b720f2d2e58633b4c1bf87fb0c16591e4a5bf086caa0f0c99236860b1bec88af2e1b9d250b5ba72fc337c2e68e82f5ad6f7c6900",
+  "slot": "analysis",
+  "source_commit": "7abde092c9866c4b84cb48146aededc58ba03e60",
+  "target_rel": "."
+}
