@@ -1,0 +1,154 @@
+{
+ "schema": "cain42.stage11.prereg.v1",
+ "date": "2026-12-21",
+ "title": "Stage 11: does statistically gated, library-learning program search produce improvements that survive untouched tests?",
+ "frozen_before_results": "This file, the runner (run11.py), src/ and the verifier are committed and pushed before the main run. Any later change is a deviation and is reported as one.",
+ "pilot_disclosure": "One non-preregistered pilot lineage (salt S11-PILOT, 6 generations, K=40, dev 10x4, val 20x3) was run to size suites and time the runner; the gate retained 0/6. Plus a smoke run of the runner on tiny settings. No test-suite salt was used in either.",
+ "replicates": 8,
+ "workers": 6,
+ "arms": [
+  "S11",
+  "NOLIB",
+  "NOTARGET",
+  "NOGATE",
+  "RAND",
+  "LEGACY"
+ ],
+ "arm_definitions": {
+  "S11": "full system: weakness profile -> hypothesis-targeted mutations, library learning, paired-bootstrap gate",
+  "NOLIB": "S11 without library learning",
+  "NOTARGET": "S11 with untargeted (50/50) mutation choice",
+  "NOGATE": "S11 with the naive rule: retain if candidate validation mean > incumbent validation mean",
+  "RAND": "random programs from the same DSL, same gate, no library, no targeting",
+  "LEGACY": "the RSI-X discovery loop (legacy modules, legacy evaluator, legacy adoption rule) at the same candidate budget"
+ },
+ "search": {
+  "search_salt": "S11-MAIN-SEARCH",
+  "start_program": "greedy",
+  "G": 8,
+  "K": 48,
+  "E": 8,
+  "dev_per_domain": 10,
+  "dev_seeds": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "val_per_domain": 20,
+  "val_seeds": [
+   0,
+   1,
+   2
+  ],
+  "budget": 16,
+  "alpha": 0.05,
+  "n_boot": 2000,
+  "lib_top": 6,
+  "lib_add": 2,
+  "target_bias": 0.8
+ },
+ "equal_compute": "Every DSL arm: K candidate evaluations per generation on the same dev-suite size (dev_per_domain x 3 domains x 4 seeds), one validation comparison per generation (val_per_domain x 3 x 3 seeds, both sides); every run uses the full oracle budget. LEGACY: same candidate count, same dev and holdout sizes. Checked from recorded counters.",
+ "test": {
+  "salt": "S11-TEST-UNTOUCHED-2026-12-21-c41d",
+  "orig_per_domain": 40,
+  "orig_budget": 16,
+  "orig_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "budget_per_domain": 20,
+  "budget_budget": 32,
+  "budget_seeds": [
+   0,
+   1,
+   2
+  ],
+  "transfer_per_domain": 30,
+  "transfer_budget": 20,
+  "transfer_seeds": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "rule": "Test suites are generated only in phase 2, after every lineage has finished and every retain decision is final. No search code reads the test salt."
+ },
+ "gate_validity": {
+  "salt": "S11-GATE-VALIDITY",
+  "n_null": 200,
+  "n_positive": 50,
+  "null_definition": "incumbent greedy (S=m) vs its twin S=m+1e-6*u (random tie-breaking): equal expected quality by arm exchangeability",
+  "positive_definition": "incumbent ucb1 vs candidate greedy (greedy is better when budget < arms)"
+ },
+ "continuity": {
+  "arm": "S11",
+  "rep": 0,
+  "kill_when_checkpoint_exists": 3
+ },
+ "primary_metric": "mean normalized quality (chosen arm quality / best arm quality) of a lineage's final incumbent on T_orig",
+ "hypotheses": {
+  "H1": "S11 final incumbents beat the best fixed baseline (best of greedy, ucb1, thompson DSL programs and the 3 legacy baselines, chosen on the test itself: conservative). One-sample bootstrap over replicates of (S11_r - best_fixed).",
+  "H2": "S11 > LEGACY (two-sample bootstrap over replicates)",
+  "H3": "S11 > RAND",
+  "H4": "S11 > NOLIB (library learning contributes)",
+  "H5": "S11 > NOTARGET (weakness targeting contributes)",
+  "H6": "Gate validity: on null twins the stat gate's false-retain rate has a Clopper-Pearson 95% upper bound <= 0.05, and its power on the positive control is >= 0.8. Naive and legacy rules are reported for comparison.",
+  "H7": "EXPLORATORY: S11 vs best fixed baseline on T_budget (budget 32) and T_transfer (SCHED, ROUTE).",
+  "H8": "Continuity: a supervisor SIGKILL during generation 4 of S11 rep 0, then a fresh process, gives checkpoints byte-identical to the uninterrupted lineage and the same final hash; a tampered checkpoint is refused."
+ },
+ "analysis": {
+  "family": [
+   "H1",
+   "H2",
+   "H3",
+   "H4",
+   "H5"
+  ],
+  "family_alpha": 0.05,
+  "correction": "Holm (one-sided bootstrap p-values, 10000 resamples)",
+  "h6_max_false_retain_upper95": 0.05,
+  "h6_min_power": 0.8,
+  "reporting": "All arms, all replicates, all hypotheses reported whatever the outcome; failed hypotheses are reported as NOT SUPPORTED."
+ },
+ "not_claimed_regardless_of_outcome": [
+  "AGI",
+  "recursive self-improvement",
+  "second-order improvement (not tested here)",
+  "real-world transfer",
+  "independent external replication"
+ ],
+ "smoke_overrides": {
+  "search": {
+   "search_salt": "S11-SMOKE",
+   "G": 3,
+   "K": 6,
+   "dev_per_domain": 2,
+   "dev_seeds": [
+    0
+   ],
+   "val_per_domain": 3,
+   "val_seeds": [
+    0
+   ],
+   "n_boot": 200
+  },
+  "test": {
+   "salt": "S11-SMOKE-TEST",
+   "orig_per_domain": 2,
+   "budget_per_domain": 1,
+   "transfer_per_domain": 1
+  },
+  "gate_validity": {
+   "salt": "S11-SMOKE-GV",
+   "n_null": 6,
+   "n_positive": 4
+  },
+  "continuity": {
+   "kill_when_checkpoint_exists": 0
+  }
+ }
+}
