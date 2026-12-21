@@ -1,0 +1,128 @@
+{
+ "verdict": "PASS",
+ "n_checks": 19,
+ "n_pass": 19,
+ "checks": [
+  {
+   "check": "stage_14 SHA-256 manifest",
+   "ok": true,
+   "detail": "0 bad"
+  },
+  {
+   "check": "replay covers 8 replicates x 6 conditions x 8 generations exactly once",
+   "ok": true,
+   "detail": "384 rows"
+  },
+  {
+   "check": "every replayed generation reproduced its published checkpoint hash",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "replay oracle runs == recorded compute runs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "replay rows agree with published Stage 13 records (retained, compute, clone rate, weakness)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "replay analysis recomputed from raw rows == published",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "counterfactual covers 3 variants x 32 replicates exactly once",
+   "ok": true,
+   "detail": "96 rows"
+  },
+  {
+   "check": "C_REPRO reproduces every published Stage 13 condition C checkpoint hash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every counterfactual checkpoint is self-hash-valid and chained",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "counterfactual rows agree with their checkpoints",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "counterfactual analysis recomputed == published (non-transfer parts)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "counterfactual transfer evaluation recomputed == published",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "records analysis recomputed == published",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "counterfactual accounting: complete, 0 missing, 0 quarantined, every pair uses 32 replicates",
+   "ok": true,
+   "detail": {
+    "missing": {
+     "C_EMPTY": [],
+     "C_REPRO": [],
+     "C_SCR": []
+    },
+    "problems": []
+   }
+  },
+  {
+   "check": "E1-E6 verdicts recomputed from raw replay rows == published (incl. bootstrap CIs)",
+   "ok": true,
+   "detail": {
+    "E1": "UNRESOLVED (main condition met; share CI straddles 0.5)",
+    "E2": "UNRESOLVED (main condition met; share CI straddles 0.5)",
+    "E3": "UNRESOLVED",
+    "E4": "UNRESOLVED",
+    "E5": "SUPPORTED (descriptive shift; not causal on its own)",
+    "E6": "PARTIALLY SUPPORTED"
+   }
+  },
+  {
+   "check": "independent verdict audit recomputed == published, audit PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "check": "L1-L3 verdicts recomputed == published",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "analyze14_cf.py validation suite re-run on published data (rep 0 + full 96 lineages)",
+   "ok": true,
+   "detail": {
+    "n_pass": 39,
+    "n_tests": 39,
+    "failed": [],
+    "stderr": ""
+   }
+  },
+  {
+   "check": "re-execution spot check of 6 generations (hash + per-candidate truth gains)",
+   "ok": true,
+   "detail": [
+    "B13_NONE_FROZEN|rep6|G6: hash=True truth=True",
+    "B13_FULL|rep5|G2: hash=True truth=True",
+    "B13_META|rep6|G1: hash=True truth=True",
+    "B13_FULL|rep6|G6: hash=True truth=True",
+    "B13_META|rep7|G0: hash=True truth=True",
+    "B13_SCRAMBLED|rep7|G2: hash=True truth=True"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+commit: afbfd588dccf2102303409b1c6a0aea69011d227
+command: sha256sum -c --quiet experiments/stage_14/EVIDENCE_SHA256SUMS.txt
+experiments/stage_14/STAGE_14_STATUS.md: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+exit=1

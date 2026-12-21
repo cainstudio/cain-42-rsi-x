@@ -60,7 +60,7 @@ Python 3 standard library only. Stage 13 code and evidence are used read-only.
 | 6 | Stage 13 randomness confounder addressed | PASS: proven to be the only A/A difference (T8e); shared-tag repair removes it; residual between-condition variance quantified and fed into Stage 15 power |
 | 7 | Next decisive experiment preregistered | PASS **as a proposal**: complete preregistration drafted and published for review. Freezing and granting are left to human review, as instructed. |
 | 8 | All evidence published and independently verifiable | PASS: see `VERIFICATION.md` |
-| 9 | Fresh anonymous clone reproduces offline verification | PASS: 19/19, see `VERIFICATION.md` |
+| 9 | Fresh anonymous clone reproduces offline verification | PASS: 19/19 (runs 1 and 3); one manifest failure preserved; see `VERIFICATION.md` |
 
 ## Status
 
