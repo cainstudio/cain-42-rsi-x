@@ -1,0 +1,35 @@
+{
+ "D1": {
+  "generations": 32,
+  "all_replays_deterministic": true,
+  "gens_with_any_truly_better_candidate": 8,
+  "gens_where_dev_best_truly_better": 6,
+  "gens_dev_best_truly_better_but_rejected": 4,
+  "mean_frac_candidates_true_gt_0": 0.23828125,
+  "mean_spearman_dev_true": 0.7146139705882353,
+  "mean_max_true_effect": 0.012461492029352665,
+  "median_dev_best_true": 0.0,
+  "mean_sd_run_paired_diff": 0.2928871678887149,
+  "mde_80pct_power_val180_runlevel": 0.05435799622233448
+ },
+ "D2": {
+  "false": {
+   "n": 96,
+   "retains": 9
+  },
+  "true": {
+   "n": 96,
+   "retains": 4
+  }
+ },
+ "D2_rep2_g4": {
+  "false": 2,
+  "true": 0
+ },
+ "D3_hypothesis_counts": {
+  "MATH/coverage": 43,
+  "REPAIR/coverage": 18,
+  "CAUSAL/coverage": 3
+ }
+}
+rc=0

@@ -1,0 +1,112 @@
+{
+ "exploratory_pilot_only": true,
+ "not_confirmatory": true,
+ "phase_a": {
+  "G": 6,
+  "budgets": [
+   16,
+   32
+  ],
+  "domains": [
+   "REPAIR",
+   "MATH",
+   "CAUSAL"
+  ],
+  "elapsed_s": 58.2,
+  "history": [
+   {
+    "S_after": "m",
+    "gen": 0,
+    "lb": 0.0,
+    "retained": false,
+    "val_diff": 0.0,
+    "weakness": "MATH/coverage_starvation"
+   },
+   {
+    "S_after": "ts",
+    "gen": 1,
+    "lb": 0.001,
+    "retained": true,
+    "val_diff": 0.0326,
+    "weakness": "REPAIR/coverage_starvation"
+   },
+   {
+    "S_after": "ts",
+    "gen": 2,
+    "lb": -0.0326,
+    "retained": false,
+    "val_diff": 0.0026,
+    "weakness": "MATH/over_exploration"
+   },
+   {
+    "S_after": "min(u, m)",
+    "gen": 3,
+    "lb": 0.0091,
+    "retained": true,
+    "val_diff": 0.0423,
+    "weakness": "CAUSAL/ident_error"
+   },
+   {
+    "S_after": "min(u, m)",
+    "gen": 4,
+    "lb": -0.0315,
+    "retained": false,
+    "val_diff": -0.0128,
+    "weakness": "MATH/ident_error"
+   },
+   {
+    "S_after": "min(u, m)",
+    "gen": 5,
+    "lb": -0.0164,
+    "retained": false,
+    "val_diff": 0.0011,
+    "weakness": "MATH/high_noise_regret"
+   }
+  ],
+  "retains": 2,
+  "start_program": "greedy",
+  "total_runs": 28476,
+  "unique_weaknesses_improved": 2
+ },
+ "phase_b_negative_and_mixed_findings": {
+  "G": 5,
+  "budgets": [
+   20,
+   36
+  ],
+  "diagnosis": "Pilot 1 Phase B showed NO positive transfer from unconditioned single-lineage meta (and slight negative transfer on ucb1 start). Root causes identified: (1) feature/op credit was polluted by crediting unchanged parent features rather than delta features; (2) unconditioned op/feat posteriors from greedy-start coverage_starvation transferred poorly to ucb1-start over_exploration; (3) library primitives were not utility-weighted or composed with incumbent via weakness-conditioned composition.",
+  "domains": [
+   "SCHED",
+   "ROUTE"
+  ],
+  "greedy_start": {
+   "B_FULL": {
+    "final_S": "add(m, sub(div(m, p), div(t, t)))",
+    "retains": 1,
+    "unique_weaknesses": 1
+   },
+   "B_NONE": {
+    "final_S": "add(sd, m)",
+    "retains": 1,
+    "unique_weaknesses": 1
+   },
+   "elapsed_s": 92.2
+  },
+  "ucb1_start": {
+   "B_FULL": {
+    "final_S": "add(m, mul(1.0, sqrt(div(inv(t), add(p, max(div(u, u), 1.0))))))",
+    "retains": 1,
+    "unique_weaknesses": 1
+   },
+   "B_NONE": {
+    "final_S": "add(m, mul(1.9542, sqrt(div(log(div(max(1.2399, B), t)), add(div(p, max(n, B)), 1.0)))))",
+    "retains": 2,
+    "unique_weaknesses": 2
+   },
+   "elapsed_s": 139.2
+  }
+ },
+ "pilot_salt": "S12-PILOT",
+ "schema": "cain42.stage12.pilot.v1",
+ "untouched_test_salt_used": false
+}

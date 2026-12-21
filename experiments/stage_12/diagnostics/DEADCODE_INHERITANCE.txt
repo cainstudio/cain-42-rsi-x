@@ -1,0 +1,31 @@
+rep2 final (uses L2_0, L2_1): add(mul(ts, m), add(sqrt(m), ifpos(L2_0, t, L2_1)))
+ablated (ifpos(L2_0,t,L2_1) -> t, no library): add(mul(ts, m), add(sqrt(m), t))
+runs compared: 720 (5 domains x 48 tasks x 3 seeds, fresh salt S12-DEADCODE)
+max |score difference|: 0.000000000000   mean A 0.701475  mean B 0.701475
+VERDICT: SEMANTICALLY DEAD (identical on every run)
+
+--- all 8 S11 finals: functional test of each inherited primitive (node replaced by constants 0, 0.5, 1, -1) ---
+rep0: no inherited primitive
+rep1: no inherited primitive
+rep2 L2_0=max(0.0517, u): max|diff| over constants [0.9996, 0.0, 0.0, 0.9996] -> PARTLY DEAD (some constants equivalent)
+rep2 L2_1=mul(m, max(0.0517, u)): max|diff| over constants [0.0, 0.0, 0.0, 0.0] -> DEAD
+rep3: no inherited primitive
+rep4 L1_0=mul(sqrt(ts), m): max|diff| over constants [0.999, 0.999, 0.999, 0.999] -> FUNCTIONAL
+rep5: no inherited primitive
+rep6: no inherited primitive
+rep7: no inherited primitive
+
+--- D2 retained candidates: did they use the library? ---
+{'rep': 2, 'gen': 4, 'k': 6, 'hide_library': False, 'library_size': 3, 'retained': True, 'lb': 0.024770127360196556, 'dev_best_uses_lib': False}
+{'rep': 2, 'gen': 4, 'k': 10, 'hide_library': False, 'library_size': 3, 'retained': True, 'lb': 0.012950650661101881, 'dev_best_uses_lib': False}
+{'rep': 3, 'gen': 6, 'k': 3, 'hide_library': False, 'library_size': 7, 'retained': True, 'lb': 0.025190149231716995, 'dev_best_uses_lib': True}
+{'rep': 3, 'gen': 6, 'k': 11, 'hide_library': False, 'library_size': 7, 'retained': True, 'lb': 0.0014852986886615713, 'dev_best_uses_lib': True}
+{'rep': 4, 'gen': 6, 'k': 5, 'hide_library': False, 'library_size': 4, 'retained': True, 'lb': 0.014217020145453662, 'dev_best_uses_lib': False}
+{'rep': 4, 'gen': 6, 'k': 5, 'hide_library': True, 'library_size': 4, 'retained': True, 'lb': 0.008657936781815256, 'dev_best_uses_lib': True}
+{'rep': 5, 'gen': 6, 'k': 2, 'hide_library': True, 'library_size': 5, 'retained': True, 'lb': 0.007711219363969484, 'dev_best_uses_lib': False}
+{'rep': 5, 'gen': 6, 'k': 7, 'hide_library': False, 'library_size': 5, 'retained': True, 'lb': 0.029163260473880116, 'dev_best_uses_lib': True}
+{'rep': 5, 'gen': 6, 'k': 7, 'hide_library': True, 'library_size': 5, 'retained': True, 'lb': 0.011979427611597584, 'dev_best_uses_lib': True}
+{'rep': 6, 'gen': 6, 'k': 5, 'hide_library': False, 'library_size': 5, 'retained': True, 'lb': 0.006780736899416092, 'dev_best_uses_lib': True}
+{'rep': 7, 'gen': 6, 'k': 1, 'hide_library': False, 'library_size': 3, 'retained': True, 'lb': 0.0009907148132477118, 'dev_best_uses_lib': False}
+{'rep': 7, 'gen': 6, 'k': 10, 'hide_library': False, 'library_size': 3, 'retained': True, 'lb': 0.03144142844886244, 'dev_best_uses_lib': True}
+{'rep': 7, 'gen': 6, 'k': 10, 'hide_library': True, 'library_size': 3, 'retained': True, 'lb': 0.03144142844886244, 'dev_best_uses_lib': False}
