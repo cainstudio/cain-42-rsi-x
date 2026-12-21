@@ -20,6 +20,14 @@ These logs were added after the verified commit, so the 900-file manifest does n
 
 **Limitation.** This verification was run by the same operator on the same host, using a fresh anonymous clone. It is not an external replication.
 
+## Post-publication manifest failure (preserved)
+
+A remote check at commit `afbfd58` found `sha256sum -c experiments/stage_14/EVIDENCE_SHA256SUMS.txt` **FAILED** for one file, `STAGE_14_STATUS.md`. Gate rows 8 and 9 had been edited after the manifest was built.
+
+- The manifest entry for that file was corrected in the next commit.
+- The full fresh-clone verification was **re-run at the corrected head** (second run below).
+- The first run, at 2c38334, is kept.
+
 ## Final acceptance gate
 
 | # | Requirement | Status |
