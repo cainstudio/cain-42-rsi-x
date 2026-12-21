@@ -1,0 +1,72 @@
+{
+ "exploratory": true,
+ "margin": 0.3,
+ "primary_confirmed_retains": {
+  "L1": "UNRESOLVED",
+  "L2": "UNRESOLVED",
+  "L3": "UNRESOLVED",
+  "ci95": {
+   "D1": [
+    -0.21875,
+    0.34375
+   ],
+   "D2": [
+    -0.0625,
+    0.46875
+   ],
+   "D3": [
+    -0.125,
+    0.375
+   ]
+  },
+  "means": {
+   "D1": 0.0625,
+   "D2": 0.1875,
+   "D3": 0.125
+  },
+  "n_used": {
+   "C_REPRO-C_EMPTY": 32,
+   "C_REPRO-C_SCR": 32,
+   "C_SCR-C_EMPTY": 32
+  },
+  "relations": {
+   "D1": "undetermined",
+   "D2": "undetermined",
+   "D3": "undetermined"
+  }
+ },
+ "secondary_confirmed_2plus": {
+  "L1": "UNRESOLVED",
+  "L2": "UNRESOLVED",
+  "L3": "UNRESOLVED",
+  "ci95": {
+   "D1": [
+    -0.21875,
+    0.375
+   ],
+   "D2": [
+    -0.0625,
+    0.46875
+   ],
+   "D3": [
+    -0.15625,
+    0.34375
+   ]
+  },
+  "means": {
+   "D1": 0.09375,
+   "D2": 0.1875,
+   "D3": 0.09375
+  },
+  "n_used": {
+   "C_REPRO-C_EMPTY": 32,
+   "C_REPRO-C_SCR": 32,
+   "C_SCR-C_EMPTY": 32
+  },
+  "relations": {
+   "D1": "undetermined",
+   "D2": "undetermined",
+   "D3": "undetermined"
+  }
+ }
+}

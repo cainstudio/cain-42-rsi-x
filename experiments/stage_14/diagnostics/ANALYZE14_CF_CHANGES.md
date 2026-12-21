@@ -32,6 +32,23 @@ The counterfactual experiment (`cf14_library.py`) was **not** modified at any po
 | Run | Code | Data | Result |
 |---|---|---|---|
 | 1 | revision 1 | synthetic fixtures + real replicate 0 | **26/28 FAIL** (T5 "row with 7 generations", T5 "retained generation without confirm_gain"): `TEST_RUN1_rev1_rep0_26of28_FAIL.json` |
-| 2 | revision 2 | same as run 1 (the 28 original tests, T4b corrected) | see `TEST_RUN2_*` |
-| 3 | revision 2 | same + T9a–T9f (explicit quarantine, accounting, CDF quantile and determinism tests) | see `TEST_RUN3_*` |
-| 4 | revision 2 | + complete 96-lineage dataset (T2c–T2e, T9g) | see `TEST_RUN4_*` |
+| 2 | revision 2 | same as run 1 (the 28 original tests, T4b corrected) | **28/28 PASS**: `TEST_RUN2_rev2_rep0_28of28.json` |
+| 3 | revision 2 | same + T9a–T9f (explicit quarantine, accounting, CDF quantile and determinism tests) | **34/34 PASS**: `TEST_RUN3_rev2_rep0.json` |
+| 4 | revision 2 | + complete 96-lineage dataset (T2c, T2d with real 1- and 2-replicate subsets, T2e, T9g) | **39/39 PASS**: `TEST_RUN4_rev2_rep0_full96.json` |
+
+Also checked: the replicate-0 harness run (made before the full job) and replicate 0 of the full job produced identical rows for all three variants.
+
+## Verdict-code audit (audit14_verdicts.py)
+
+| Revision | Defect | Result |
+|---|---|---|
+| 0 | Undefined (NaN) shares compared unequal to themselves, so the agreement check failed on the replicate-0 smoke data | preserved: `validation/audit14_verdicts.rev0.py`, `validation/AUDIT_SMOKE_rev0_rep0_FAIL_nan_compare.json` |
+| 1 | Matching undefined values count as agreement. An undefined share sum is recorded as N/A, never as a pass. | smoke: PASS_WITH_NA (`validation/AUDIT_SMOKE_rev1_rep0_PASS_WITH_NA.json`); full data: **PASS 6/6** (`D14V_VERDICT_AUDIT.json`) |
+
+## Verifier
+
+`verifier/verify14_diag.py` revision 0 is preserved as `validation/verify14_diag.rev0.py`. Revision 1 adds:
+
+- check 8: accounting and quarantine;
+- check 9: recomputation of the E1–E6 verdicts, the audit and the L verdicts;
+- check 10: `--with-tests`, which re-runs this validation suite on the published data.

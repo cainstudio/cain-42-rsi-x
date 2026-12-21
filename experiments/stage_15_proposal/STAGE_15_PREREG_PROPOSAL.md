@@ -12,7 +12,8 @@ These Stage 14 diagnostics drive the design. All of them are exploratory and com
 2. **Two factors carry most of the decline**: fewer real improvements exist near the new incumbent (f1: 0.79 → 0.14), and the gate rarely keeps the ones that reach it (f3: 0.66 → 0.05). Ranking (f2) contributes least. Under the frozen rules neither factor is individually established as the majority cause (E1, E2: UNRESOLVED).
 3. **After the first retain, the remaining real gains are small.** The median best truth gain is about 0.003. That is below the gate's demonstrated detectable effect: positive controls had a median lower bound of +0.032 at the median true effect of +0.061.
 4. **Stage 13's paired conditions did not share proposal randomness**, because the arm name was in the RNG tag. Stage 14 shows that this tag is the *only* difference between identically configured arms (test T8e). Any between-arm difference in Stage 13 is therefore confounded with RNG noise.
-5. The library question (validated vs scrambled vs empty) is reported in the Stage 14 report; section 4 of this proposal tests it with truth scoring.
+5. **The library counterfactual (32 replicates × 3 variants) could not resolve any library effect.** Validated, scrambled and empty libraries gave statistically indistinguishable confirmed retains, second-or-later cycles, confirmed gain and transfer, and every L1–L3 verdict is UNRESOLVED: each CI includes 0 but is wider than ±0.3 cycles. Section 4 retests this with truth scoring at a powered n.
+6. **The A/A comparison (C_EMPTY vs Stage 13 E, identical configurations, different RNG tags) differs in 17 of 32 replicates** (SD 0.86 retains). This tag-induced noise is as large as any between-condition difference seen. Sharing the tag removes the A/A difference entirely, but it did not lower the SD between conditions that use *different* operators (0.87 vs 0.83), because their proposal streams diverge after the first differing draw. Stage 15 therefore relies on powered n, not on shared randomness alone.
 
 ## 1. Research questions and claims ladder
 
@@ -46,7 +47,7 @@ R6 cannot be inferred from lineage records, code reuse, benchmark gains or retai
 | B: behavioural dedup | Screen-identical candidates are evaluated through refine | A candidate whose 24 screen outcomes are identical to the incumbent's or an earlier candidate's is dropped before refine, and its refine slot goes to the next-ranked distinct candidate |
 | C: gate recalibration | Fixed 200 validation runs per finalist, Bonferroni lower bound | Two-stage validation. Finalists whose stage-1 lower bound falls in (−0.02, 0] receive stage-2 runs from a reserve funded by cutting screening (19 instead of 24 screen tasks per stratum). Error control by a group-sequential bound with α = 0.05 split O'Brien–Fleming-style across the two stages. **The null false-retain rate must stay ≤ 5%,** verified by an identical-program null calibration (as Stage 13 G1) **before** freeze. |
 
-- **Cells:** 8, paired by replicate. **n = 40 replicates per cell** (section 8). Library off in all cells.
+- **Cells:** 8, paired by replicate. **n = 90 replicates per cell** (section 8a; 90 rather than 68 so the A+B+C cell can supply the 90 Part III donors). Library off in all cells.
 - **Primary endpoint P1:** truth-suite gain of the generation-12 incumbent over the start program (mean paired difference over 400 runs).
 - **Primary tests:** the main effects of A, B and C on P1, estimated as paired contrasts across the factorial, with a replicate-level bootstrap (10,000 resamples) and Holm correction across the three.
 - **Secondary endpoints:**
@@ -59,7 +60,7 @@ R6 cannot be inferred from lineage records, code reuse, benchmark gains or retai
 ## 4. Part II: functional inheritance (truth-scored)
 
 - **Process.** All cells use the full A+B+C process, fixed now regardless of Part I's results. This avoids selecting a process after seeing the data.
-- **Starting library**, three cells paired by replicate, n = 40:
+- **Starting library**, three cells paired by replicate, n = 55 (section 8a):
   - V: a validated library. Each primitive comes from a truth-confirmed retain in an earlier, separately seeded lineage pool, generated under this prereg before Part II begins.
   - S: a scrambled library, matched in size, operator histogram and syntactic depth. Each primitive is rejected unless it is behaviourally distinct from every V primitive on the probe set. That stops it from silently duplicating validated knowledge.
   - E: an empty library.
@@ -72,7 +73,7 @@ R6 cannot be inferred from lineage records, code reuse, benchmark gains or retai
 
 ## 5. Part III: second-order transplant test (R5, R6)
 
-- **Donors.** The 40 Part I A+B+C lineages, each with the **process state** it produced at generation 12. Process state means operator weights, adaptive search parameters and library; incumbent solutions are excluded.
+- **Donors.** The 90 Part I A+B+C lineages, each with the **process state** it produced at generation 12. Process state means operator weights, adaptive search parameters and library; incumbent solutions are excluded.
 - **Recipients.** Fresh lineages starting from the start program, run on the **two untouched domains** for G = 8, under the base Stage 13 process plus one of the following process states:
 
 | Cell | Process state |
@@ -82,7 +83,7 @@ R6 cannot be inferred from lineage records, code reuse, benchmark gains or retai
 | T-scrambled | the donor's state with operator weights permuted and library scrambled as in Part II, matched in size |
 | T-exposure | the state of a donor lineage with **zero** truth-confirmed retains, matched for generations run (the effect of running versus improving) |
 
-- **n:** 40 recipients per cell, one per donor, paired by donor.
+- **n:** 90 recipients per cell, one per donor, paired by donor (section 8a).
 - **Primary endpoint:** the rate of truth-confirmed improvement in recipients, as truth-confirmed retains per lineage on the untouched domains.
 - **R5 holds** if T-learned exceeds each of T-naive, T-scrambled and T-exposure (three Holm-adjusted tests, all p < 0.05).
 - **R6 additionally requires:**
@@ -118,7 +119,38 @@ To be completed from the Stage 14 variance estimates (see section 8a, filled in 
 - **Part I main effects:** SESOI 0.01 truth gain on P1.
 - **Part II, V − S:** SESOI 0.01 truth gain.
 - **Part III, T-learned − T-naive:** SESOI 0.3 truth-confirmed retains per lineage.
-- **Target power:** 0.8 at Holm-adjusted α. The planned n = 40 is a ceiling set by compute and is revised only *upward* by the power calculation. If the computed n exceeds what the compute budget allows, the proposal must say so, and the reviewer decides; the SESOI is not inflated to fit.
+- **Target power:** 0.8 at the worst-case Holm-adjusted α (α/3 in Parts I and III, α/2 in Part II). The draft's provisional n = 40 was a planning minimum; it may only be revised *upward* by the power calculation. If the computed n exceeds what the compute budget allows, the proposal must say so, and the reviewer decides; the SESOI is not inflated to fit.
+
+## 8a. Power calculation (filled in after the Stage 14 counterfactual finished; SESOIs above were committed earlier, in ee7ca8a)
+
+Variance source: the paired lineage differences of the Stage 14 library counterfactual (`experiments/stage_14/diagnostics/D14L_CF_ANALYSIS.json`, n = 32 per variant). The confirm suite (400 runs) is the closest proxy for the truth-scored endpoints. The largest of the three pairwise SDs is used.
+
+| Part | Endpoint | Paired SD (Stage 14) | SESOI | α per test | Power | n per cell |
+|---|---|---|---|---|---|---|
+| I | P1 truth gain (proxy: cumulative confirmed gain) | 0.0254 | 0.01 | 0.05/3 | 0.8 | 68 |
+| II | V − S truth gain | 0.0238 | 0.01 | 0.05/2 | 0.8 | 55 |
+| III | truth-confirmed retains per lineage | 0.878 | 0.3 | 0.05/3 | 0.8 | 90 |
+
+Formula: n = ⌈((z₁₋α/2 + z₀.₈) · SD / SESOI)²⌉ for a paired mean difference (normal approximation; bootstrap analysis).
+
+**Caveats:**
+- Stage 15 uses G = 12 rather than 8, plus new interventions; the variance may differ.
+- If the pre-run A/A and null calibration show a larger SD, n is recomputed upward before freeze.
+
+**Estimated compute** (search runs only):
+
+| Part | Calculation | Runs |
+|---|---|---|
+| I | 8 × 90 × 12 × 1,648 | 14.24 M |
+| II | 3 × 55 × 12 × 1,648 | 3.26 M |
+| III | 4 × 90 × 8 × 1,648 | 4.75 M |
+| **Total** | | **≈ 22.3 M** |
+
+- Truth and transfer scoring add about 1–2 M.
+- The total is about **7–8× Stage 13** (3.0 M runs).
+- The section 10 reproduction adds Part III at n ≥ 20 (≈ 1.1 M).
+
+The reviewer decides whether this budget is acceptable. A smaller budget means fewer parts, not smaller n per part.
 
 ## 9. Frozen thresholds, stopping and failure rules
 
@@ -160,4 +192,4 @@ The headline status lines are preserved unless a decision rule establishes other
 - Smoke-tested in Stage 14: the shared-tag A/A identity (test T8e), the truth-scoring harness, and the analysis validation framework.
 - **Not yet implemented:** factors A, B and C; the transplant harness; the continuous ledger.
 - The validated-library generation pool and the domain choice for untouched transfer are left to the reviewer.
-- Estimated compute is in section 8a.
+- Estimated compute is in section 8a: about 22.3 M search runs, roughly 7–8× Stage 13.

@@ -1,0 +1,341 @@
+{
+ "verdict": "PASS",
+ "n_tests": 39,
+ "n_pass": 39,
+ "full_dataset_tested": true,
+ "tests": [
+  {
+   "test": "T4a bootstrap deterministic for a fixed seed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T4b Monte Carlo CI equals the exact bootstrap quantiles (n=3, CDF-based)",
+   "ok": true,
+   "detail": {
+    "mc": [
+     0.0,
+     3.0
+    ],
+    "exact": [
+     0.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "test": "T4c constant data: degenerate CI; p=1 at zero, p=0 away from zero",
+   "ok": true,
+   "detail": [
+    {
+     "mean_diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_two_sided": 1.0,
+     "n": 4
+    },
+    {
+     "mean_diff": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "p_two_sided": 0.0,
+     "n": 5
+    }
+   ]
+  },
+  {
+   "test": "T4d large-n CI agrees with the normal approximation within 10% of the half-width",
+   "ok": true,
+   "detail": {
+    "boot": [
+     0.027065,
+     0.218942
+    ],
+    "normal": [
+     0.0273,
+     0.2229
+    ]
+   }
+  },
+  {
+   "test": "T4e two-sample bootstrap: correct point estimate, deterministic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T2a synthetic complete dataset: exact means, distributions and paired differences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T6a primitive utility: scrambled-primitive retains form their own control group (not credited to validated)",
+   "ok": true,
+   "detail": {
+    "C_EMPTY_all_retains": {
+     "mean_confirm_gain": 0.015,
+     "n": 64
+    },
+    "C_REPRO_retains_using_validated_prim": {
+     "mean_confirm_gain": 0.035,
+     "n": 64
+    },
+    "C_SCR_retains_using_scrambled_prim": {
+     "mean_confirm_gain": 0.03,
+     "n": 32
+    },
+    "definition": "confirm-suite gain of retains whose incumbent functionally uses an inherited primitive (validated in C_REPRO, scrambled in C_SCR), compared with all retains of C_EMPTY (no inherited primitive) and with each other",
+    "lineage_level_note": "Lineage-level paired differences (paired_differences.*) are the primary test; this retain-level comparison is descriptive (conditioned on being retained).",
+    "scrambled_minus_empty": {
+     "ci95": [
+      0.00875,
+      0.02125
+     ],
+     "mean_diff": 0.015,
+     "n_a": 32,
+     "n_b": 64
+    },
+    "validated_minus_empty": {
+     "ci95": [
+      0.013125,
+      0.027031
+     ],
+     "mean_diff": 0.02,
+     "n_a": 64,
+     "n_b": 64
+    },
+    "validated_minus_scrambled": {
+     "ci95": [
+      0.00125,
+      0.00875
+     ],
+     "mean_diff": 0.005,
+     "n_a": 64,
+     "n_b": 32
+    }
+   }
+  },
+  {
+   "test": "T7a transfer is never mixed into primary outputs (absent with --no-transfer; labelled exploratory when present)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T2b synthetic 1-replicate subset: fails closed (exit 4); with --allow-incomplete reports n=1 and lists the 31 missing replicates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T2b synthetic 2-replicate subset: fails closed (exit 4); with --allow-incomplete reports n=2 and lists the 30 missing replicates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T5 fail-closed on 'missing replicate in one variant' (exit 4; --allow-incomplete marks complete=false)",
+   "ok": true,
+   "detail": "INCOMPLETE_DATA (fail closed): {\"missing\": {\"C_REPRO\": [], \"C_SCR\": [5], \"C_EMPTY\": []}, \"problems\": [], \"unexpected_variants\": []}\n"
+  },
+  {
+   "test": "T5 fail-closed on 'duplicate row' (exit 4; --allow-incomplete marks complete=false)",
+   "ok": true,
+   "detail": "INCOMPLETE_DATA (fail closed): {\"missing\": {\"C_REPRO\": [], \"C_SCR\": [], \"C_EMPTY\": []}, \"problems\": [\"duplicate C_REPRO rep0\"], \"unexpected_variants\":"
+  },
+  {
+   "test": "T5 fail-closed on 'row with 7 generations' (exit 4; --allow-incomplete marks complete=false)",
+   "ok": true,
+   "detail": "INCOMPLETE_DATA (fail closed): {\"missing\": {\"C_REPRO\": [], \"C_SCR\": [], \"C_EMPTY\": [3]}, \"problems\": [\"C_EMPTY rep3: 7 generations\", \"quarantined C_EM"
+  },
+  {
+   "test": "T5 fail-closed on 'retained generation without confirm_gain' (exit 4; --allow-incomplete marks complete=false)",
+   "ok": true,
+   "detail": "INCOMPLETE_DATA (fail closed): {\"missing\": {\"C_REPRO\": [9], \"C_SCR\": [], \"C_EMPTY\": []}, \"problems\": [\"C_REPRO rep9 G0: retained without confirm_gain\""
+  },
+  {
+   "test": "T5 fail-closed on 'unexpected variant' (exit 4; --allow-incomplete marks complete=false)",
+   "ok": true,
+   "detail": "INCOMPLETE_DATA (fail closed): {\"missing\": {\"C_REPRO\": [], \"C_SCR\": [], \"C_EMPTY\": []}, \"problems\": [], \"unexpected_variants\": [\"C_OTHER\"]}\n"
+  },
+  {
+   "test": "T9a seven-generation record is quarantined (listed, replicate counted missing, n=31)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T9b record with a retained generation lacking confirm_gain is quarantined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T9c quarantined records remain in the audit record (row count includes them; defect and quarantine both listed)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T9d accounting closes: for every variant n + missing == 32, for every pair used + excluded == 32",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T9e CI equals exact CDF quantiles on a tied dataset (n=4, 256 resamples)",
+   "ok": true,
+   "detail": {
+    "mc": [
+     0.0,
+     3.75
+    ],
+    "exact": [
+     0.0,
+     3.75
+    ]
+   }
+  },
+  {
+   "test": "T9f complete synthetic dataset: two independent runs give identical results",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T3a jsonable <-> program round trip preserves id, JSON, probe behaviour and oracle scores (24 incumbents)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T3b seed programs: object and round-tripped JSON evaluate identically",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T3c (documents C1) original v0 call evaluate(_jsonable(seed)) \u2014 result recorded, not required",
+   "ok": true,
+   "detail": "v0 call ran; scores equal to correct call: True"
+  },
+  {
+   "test": "T1a replicate 0: C_REPRO checkpoints equal published Stage 13 C checkpoints (all 8 hashes, independently re-read)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T1b replicate 0: C_REPRO retained flags equal published records",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T1c replicate 0: every confirm_gain independently recomputed from checkpoints",
+   "ok": true,
+   "detail": [
+    [
+     "C_REPRO",
+     0,
+     0.049354,
+     0.049354
+    ],
+    [
+     "C_EMPTY",
+     0,
+     0.040272,
+     0.040272
+    ],
+    [
+     "C_SCR",
+     0,
+     0.040272,
+     0.040272
+    ],
+    [
+     "C_SCR",
+     4,
+     0.000243,
+     0.000243
+    ],
+    [
+     "C_SCR",
+     5,
+     0.001304,
+     0.001304
+    ]
+   ]
+  },
+  {
+   "test": "T1d replicate 0: analysis output equals hand computation from rows (n=1, complete=false, 31 missing per variant)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T6b real replicate 0: inherited-primitive flags match checkpoint provenance (validated / placebo / none)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T8a Stage 13 E start state == C_EMPTY start state for all 32 replicates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T8b E and C run configurations identical (meta_use, meta_learn, library, proposal, dedup)",
+   "ok": true,
+   "detail": [
+    {
+     "mode": "s12",
+     "racing": true,
+     "meta_use": false,
+     "meta_learn": false,
+     "library": true,
+     "proposal": "mutate",
+     "dedup": true
+    },
+    {
+     "mode": "s12",
+     "racing": true,
+     "meta_use": false,
+     "meta_learn": false,
+     "library": true,
+     "proposal": "mutate",
+     "dedup": true
+    }
+   ]
+  },
+  {
+   "test": "T8c suite keys identical (phase_b_paired|rep), RNG tags differ (arm name in tag)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T8d executed: harness with E's tag reproduces published Stage 13 E (replicate 0, 8 hashes)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T8e executed: C_EMPTY configuration run with E's tag is byte-identical to published E -> the RNG tag is the ONLY difference",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T2c real complete dataset: analysis runs fail-closed and reports complete=true with 96 rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T2d real 1-replicate subset: fails closed; --allow-incomplete means equal hand computation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T2d real 2-replicate subset: fails closed; --allow-incomplete means equal hand computation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T9g real complete dataset: two independent runs give identical results",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T2e real complete dataset: per-variant means equal hand computation",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

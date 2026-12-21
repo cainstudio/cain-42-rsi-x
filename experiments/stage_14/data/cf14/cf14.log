@@ -1,0 +1,96 @@
+C_REPRO 0 retains 1 repro [True, True, True, True, True, True, True, True]
+C_EMPTY 0 retains 1 repro None
+C_SCR 0 retains 3 repro None
+C_REPRO 1 retains 1 repro [True, True, True, True, True, True, True, True]
+C_EMPTY 1 retains 1 repro None
+C_SCR 1 retains 2 repro None
+C_SCR 2 retains 1 repro None
+C_REPRO 2 retains 3 repro [True, True, True, True, True, True, True, True]
+C_EMPTY 2 retains 2 repro None
+C_REPRO 4 retains 1 repro [True, True, True, True, True, True, True, True]
+C_REPRO 3 retains 1 repro [True, True, True, True, True, True, True, True]
+C_SCR 3 retains 1 repro None
+C_EMPTY 3 retains 1 repro None
+C_SCR 4 retains 2 repro None
+C_EMPTY 4 retains 2 repro None
+C_SCR 5 retains 1 repro None
+C_EMPTY 5 retains 1 repro None
+C_REPRO 5 retains 1 repro [True, True, True, True, True, True, True, True]
+C_SCR 6 retains 1 repro None
+C_EMPTY 6 retains 1 repro None
+C_REPRO 6 retains 1 repro [True, True, True, True, True, True, True, True]
+C_SCR 8 retains 1 repro None
+C_SCR 7 retains 1 repro None
+C_EMPTY 7 retains 3 repro None
+C_EMPTY 8 retains 1 repro None
+C_REPRO 8 retains 3 repro [True, True, True, True, True, True, True, True]
+C_REPRO 7 retains 2 repro [True, True, True, True, True, True, True, True]
+C_SCR 10 retains 2 repro None
+C_REPRO 9 retains 2 repro [True, True, True, True, True, True, True, True]
+C_EMPTY 9 retains 3 repro None
+C_SCR 9 retains 2 repro None
+C_REPRO 10 retains 1 repro [True, True, True, True, True, True, True, True]
+C_EMPTY 10 retains 1 repro None
+C_SCR 11 retains 1 repro None
+C_EMPTY 11 retains 1 repro None
+C_SCR 12 retains 1 repro None
+C_EMPTY 12 retains 1 repro None
+C_REPRO 11 retains 1 repro [True, True, True, True, True, True, True, True]
+C_REPRO 12 retains 1 repro [True, True, True, True, True, True, True, True]
+C_REPRO 14 retains 1 repro [True, True, True, True, True, True, True, True]
+C_REPRO 13 retains 1 repro [True, True, True, True, True, True, True, True]
+C_SCR 13 retains 1 repro None
+C_EMPTY 14 retains 1 repro None
+C_EMPTY 13 retains 2 repro None
+C_SCR 14 retains 2 repro None
+C_REPRO 15 retains 2 repro [True, True, True, True, True, True, True, True]
+C_SCR 15 retains 1 repro None
+C_SCR 16 retains 2 repro None
+C_EMPTY 15 retains 2 repro None
+C_REPRO 16 retains 2 repro [True, True, True, True, True, True, True, True]
+C_EMPTY 16 retains 2 repro None
+C_REPRO 18 retains 1 repro [True, True, True, True, True, True, True, True]
+C_EMPTY 17 retains 1 repro None
+C_REPRO 17 retains 1 repro [True, True, True, True, True, True, True, True]
+C_SCR 18 retains 1 repro None
+C_SCR 17 retains 1 repro None
+C_EMPTY 18 retains 1 repro None
+C_REPRO 20 retains 1 repro [True, True, True, True, True, True, True, True]
+C_SCR 20 retains 1 repro None
+C_EMPTY 20 retains 1 repro None
+C_SCR 19 retains 1 repro None
+C_EMPTY 19 retains 2 repro None
+C_REPRO 19 retains 2 repro [True, True, True, True, True, True, True, True]
+C_EMPTY 21 retains 1 repro None
+C_SCR 21 retains 2 repro None
+C_EMPTY 22 retains 1 repro None
+C_SCR 22 retains 1 repro None
+C_REPRO 22 retains 2 repro [True, True, True, True, True, True, True, True]
+C_REPRO 21 retains 3 repro [True, True, True, True, True, True, True, True]
+C_REPRO 24 retains 1 repro [True, True, True, True, True, True, True, True]
+C_EMPTY 24 retains 1 repro None
+C_REPRO 23 retains 3 repro [True, True, True, True, True, True, True, True]
+C_SCR 24 retains 1 repro None
+C_SCR 23 retains 2 repro None
+C_EMPTY 23 retains 1 repro None
+C_SCR 26 retains 2 repro None
+C_REPRO 26 retains 1 repro [True, True, True, True, True, True, True, True]
+C_REPRO 25 retains 2 repro [True, True, True, True, True, True, True, True]
+C_SCR 25 retains 1 repro None
+C_EMPTY 25 retains 1 repro None
+C_EMPTY 26 retains 2 repro None
+C_REPRO 28 retains 1 repro [True, True, True, True, True, True, True, True]
+C_SCR 28 retains 1 repro None
+C_EMPTY 28 retains 1 repro None
+C_REPRO 27 retains 1 repro [True, True, True, True, True, True, True, True]
+C_SCR 27 retains 1 repro None
+C_EMPTY 27 retains 1 repro None
+C_REPRO 29 retains 2 repro [True, True, True, True, True, True, True, True]
+C_SCR 29 retains 1 repro None
+C_EMPTY 30 retains 1 repro None
+C_SCR 30 retains 2 repro None
+C_EMPTY 29 retains 1 repro None
+C_REPRO 30 retains 1 repro [True, True, True, True, True, True, True, True]
+C_SCR 31 retains 1 repro None
+C_REPRO 31 retains 3 repro [True, True, True, True, True, True, True, True]
+C_EMPTY 31 retains 1 repro None

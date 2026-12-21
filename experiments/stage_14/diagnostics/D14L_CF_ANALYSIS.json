@@ -1,0 +1,411 @@
+{
+ "analysis_revision": 2,
+ "c_repro_hash_reproduction": {
+  "all_8_gens_match": 32,
+  "lineages": 32
+ },
+ "complete": true,
+ "data_problems": [],
+ "equal_compute_runs_per_lineage": [
+  13184
+ ],
+ "expected_replicates_per_variant": 32,
+ "exploratory": true,
+ "exploratory_secondary_cross_domain_transfer": {
+  "by_variant": {
+   "C_EMPTY": {
+    "mean_gain": 0.096764,
+    "n": 32,
+    "positive_reps": 30
+   },
+   "C_REPRO": {
+    "mean_gain": 0.094943,
+    "n": 32,
+    "positive_reps": 31
+   },
+   "C_SCR": {
+    "mean_gain": 0.102056,
+    "n": 32,
+    "positive_reps": 31
+   }
+  },
+  "label": "EXPLORATORY SECONDARY: final incumbent minus start program on an independent suite of the original Phase A domains; not a primary outcome",
+  "oracle_runs": 23040,
+  "paired": {
+   "C_REPRO-C_EMPTY": {
+    "ci95": [
+     -0.01572,
+     0.012217
+    ],
+    "mean_diff": -0.00182,
+    "n": 32,
+    "p_two_sided": 0.7714
+   },
+   "C_REPRO-C_SCR": {
+    "ci95": [
+     -0.017352,
+     0.002972
+    ],
+    "mean_diff": -0.007113,
+    "n": 32,
+    "p_two_sided": 0.1656
+   },
+   "C_SCR-C_EMPTY": {
+    "ci95": [
+     -0.0051,
+     0.015959
+    ],
+    "mean_diff": 0.005293,
+    "n": 32,
+    "p_two_sided": 0.3144
+   }
+  }
+ },
+ "missing_replicates": {
+  "C_EMPTY": [],
+  "C_REPRO": [],
+  "C_SCR": []
+ },
+ "paired_differences": {
+  "C_REPRO-C_EMPTY": {
+   "confirmed": {
+    "ci95": [
+     -0.0625,
+     0.46875
+    ],
+    "mean_diff": 0.1875,
+    "n": 32,
+    "p_two_sided": 0.1982
+   },
+   "confirmed_2plus": {
+    "ci95": [
+     -0.0625,
+     0.46875
+    ],
+    "mean_diff": 0.1875,
+    "n": 32,
+    "p_two_sided": 0.2034
+   },
+   "cumulative_confirmed_gain": {
+    "ci95": [
+     -0.002556,
+     0.014004
+    ],
+    "mean_diff": 0.005715,
+    "n": 32,
+    "p_two_sided": 0.179
+   },
+   "ge2_confirmed": {
+    "ci95": [
+     -0.0625,
+     0.3125
+    ],
+    "mean_diff": 0.125,
+    "n": 32,
+    "p_two_sided": 0.2522
+   },
+   "replicates_excluded": [],
+   "replicates_used": 32,
+   "retains": {
+    "ci95": [
+     -0.0625,
+     0.53125
+    ],
+    "mean_diff": 0.21875,
+    "n": 32,
+    "p_two_sided": 0.1732
+   },
+   "unconfirmed_retains": {
+    "ci95": [
+     -0.09375,
+     0.15625
+    ],
+    "mean_diff": 0.03125,
+    "n": 32,
+    "p_two_sided": 0.807
+   }
+  },
+  "C_REPRO-C_SCR": {
+   "confirmed": {
+    "ci95": [
+     -0.21875,
+     0.34375
+    ],
+    "mean_diff": 0.0625,
+    "n": 32,
+    "p_two_sided": 0.7568
+   },
+   "confirmed_2plus": {
+    "ci95": [
+     -0.21875,
+     0.375
+    ],
+    "mean_diff": 0.09375,
+    "n": 32,
+    "p_two_sided": 0.6022
+   },
+   "cumulative_confirmed_gain": {
+    "ci95": [
+     -0.008884,
+     0.007158
+    ],
+    "mean_diff": -0.000964,
+    "n": 32,
+    "p_two_sided": 0.8098
+   },
+   "ge2_confirmed": {
+    "ci95": [
+     -0.21875,
+     0.25
+    ],
+    "mean_diff": 0.03125,
+    "n": 32,
+    "p_two_sided": 0.92
+   },
+   "replicates_excluded": [],
+   "replicates_used": 32,
+   "retains": {
+    "ci95": [
+     -0.15625,
+     0.5
+    ],
+    "mean_diff": 0.1875,
+    "n": 32,
+    "p_two_sided": 0.314
+   },
+   "unconfirmed_retains": {
+    "ci95": [
+     0.03125,
+     0.25
+    ],
+    "mean_diff": 0.125,
+    "n": 32,
+    "p_two_sided": 0.028
+   }
+  },
+  "C_SCR-C_EMPTY": {
+   "confirmed": {
+    "ci95": [
+     -0.125,
+     0.375
+    ],
+    "mean_diff": 0.125,
+    "n": 32,
+    "p_two_sided": 0.4078
+   },
+   "confirmed_2plus": {
+    "ci95": [
+     -0.15625,
+     0.34375
+    ],
+    "mean_diff": 0.09375,
+    "n": 32,
+    "p_two_sided": 0.5302
+   },
+   "cumulative_confirmed_gain": {
+    "ci95": [
+     -0.002066,
+     0.015549
+    ],
+    "mean_diff": 0.006678,
+    "n": 32,
+    "p_two_sided": 0.129
+   },
+   "ge2_confirmed": {
+    "ci95": [
+     -0.09375,
+     0.28125
+    ],
+    "mean_diff": 0.09375,
+    "n": 32,
+    "p_two_sided": 0.4354
+   },
+   "replicates_excluded": [],
+   "replicates_used": 32,
+   "retains": {
+    "ci95": [
+     -0.21875,
+     0.3125
+    ],
+    "mean_diff": 0.03125,
+    "n": 32,
+    "p_two_sided": 0.9178
+   },
+   "unconfirmed_retains": {
+    "ci95": [
+     -0.21875,
+     0.0
+    ],
+    "mean_diff": -0.09375,
+    "n": 32,
+    "p_two_sided": 0.0902
+   }
+  }
+ },
+ "primary_and_secondary_by_variant": {
+  "C_EMPTY": {
+   "confirmed": 1.25,
+   "confirmed_2plus": 0.28125,
+   "cumulative_confirmed_gain": 0.077264,
+   "distribution_confirmed_cycles": {
+    "0": 1,
+    "1": 23,
+    "2": 7,
+    "3+": 1,
+    "n": 32
+   },
+   "ge2_confirmed": 0.25,
+   "n": 32,
+   "retain_rate_by_generation": {
+    "n": 32,
+    "rates": [
+     0.65625,
+     0.21875,
+     0.21875,
+     0.09375,
+     0.03125,
+     0.0625,
+     0.03125,
+     0.03125
+    ]
+   },
+   "retains": 1.34375,
+   "unconfirmed_retain_rate": {
+    "n_retains": 43,
+    "note": "retained but confirm-suite gain <= 0; a noisy proxy for false retains, not a ground-truth false-positive rate",
+    "rate": 0.069767
+   },
+   "unconfirmed_retains": 0.09375
+  },
+  "C_REPRO": {
+   "confirmed": 1.4375,
+   "confirmed_2plus": 0.46875,
+   "cumulative_confirmed_gain": 0.082978,
+   "distribution_confirmed_cycles": {
+    "0": 1,
+    "1": 19,
+    "2": 9,
+    "3+": 3,
+    "n": 32
+   },
+   "ge2_confirmed": 0.375,
+   "n": 32,
+   "retain_rate_by_generation": {
+    "n": 32,
+    "rates": [
+     0.75,
+     0.28125,
+     0.09375,
+     0.125,
+     0.15625,
+     0.0625,
+     0.09375,
+     0.0
+    ]
+   },
+   "retains": 1.5625,
+   "unconfirmed_retain_rate": {
+    "n_retains": 50,
+    "note": "retained but confirm-suite gain <= 0; a noisy proxy for false retains, not a ground-truth false-positive rate",
+    "rate": 0.08
+   },
+   "unconfirmed_retains": 0.125
+  },
+  "C_SCR": {
+   "confirmed": 1.375,
+   "confirmed_2plus": 0.375,
+   "cumulative_confirmed_gain": 0.083942,
+   "distribution_confirmed_cycles": {
+    "0": 0,
+    "1": 21,
+    "2": 10,
+    "3+": 1,
+    "n": 32
+   },
+   "ge2_confirmed": 0.34375,
+   "n": 32,
+   "retain_rate_by_generation": {
+    "n": 32,
+    "rates": [
+     0.75,
+     0.1875,
+     0.15625,
+     0.03125,
+     0.0625,
+     0.0625,
+     0.0625,
+     0.0625
+    ]
+   },
+   "retains": 1.375,
+   "unconfirmed_retain_rate": {
+    "n_retains": 44,
+    "note": "retained but confirm-suite gain <= 0; a noisy proxy for false retains, not a ground-truth false-positive rate",
+    "rate": 0.0
+   },
+   "unconfirmed_retains": 0.0
+  }
+ },
+ "primitive_utility_vs_controls": {
+  "C_EMPTY_all_retains": {
+   "mean_confirm_gain": 0.057119,
+   "n": 43
+  },
+  "C_REPRO_retains_using_validated_prim": {
+   "mean_confirm_gain": 0.042687,
+   "n": 30
+  },
+  "C_SCR_retains_using_scrambled_prim": {
+   "mean_confirm_gain": 0.050557,
+   "n": 17
+  },
+  "definition": "confirm-suite gain of retains whose incumbent functionally uses an inherited primitive (validated in C_REPRO, scrambled in C_SCR), compared with all retains of C_EMPTY (no inherited primitive) and with each other",
+  "lineage_level_note": "Lineage-level paired differences (paired_differences.*) are the primary test; this retain-level comparison is descriptive (conditioned on being retained).",
+  "scrambled_minus_empty": {
+   "ci95": [
+    -0.027967,
+    0.015418
+   ],
+   "mean_diff": -0.006562,
+   "n_a": 17,
+   "n_b": 43
+  },
+  "validated_minus_empty": {
+   "ci95": [
+    -0.032773,
+    0.004233
+   ],
+   "mean_diff": -0.014432,
+   "n_a": 30,
+   "n_b": 43
+  },
+  "validated_minus_scrambled": {
+   "ci95": [
+    -0.03055,
+    0.014543
+   ],
+   "mean_diff": -0.00787,
+   "n_a": 30,
+   "n_b": 17
+  }
+ },
+ "proposal_randomness_confounder": {
+  "A_A_C_EMPTY_minus_E_retains": {
+   "ci95": [
+    -0.375,
+    0.1875
+   ],
+   "mean_diff": -0.09375,
+   "n": 32,
+   "nonzero_replicates": 17,
+   "p_two_sided": 0.6022,
+   "sd": 0.856074
+  },
+  "C_REPRO_equals_stage13_C_retains_all_reps": true,
+  "n": 32,
+  "note": "E and C_EMPTY share start state, arm configuration and suites (tested in test_analyze14_cf.py); only the RNG tag differs. Their differences are tag-induced proposal noise.",
+  "shared_tag_design_C_REPRO_minus_C_EMPTY_retains_sd": 0.87009,
+  "stage13_design_C_minus_E_retains_sd": 0.832796
+ },
+ "rows": 96
+}
