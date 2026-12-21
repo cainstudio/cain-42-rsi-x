@@ -1,0 +1,7 @@
+# Files pinned by SHA-256 whose shell-like lines (in code strings / docs examples) are not shell
+# history: only the detector's parse-error fail-closed is waived for them; exact secret
+# matching still applies. Any edit changes the hash and voids the waiver. Reviewed 2026-12-21.
+306207c23f95c4d153bf87879916b37632da5aab624af8dfe4fb061db90fd3b7  harness/sup14.py
+ab37cc8469497e799d9852a9196641e603feeb163dc6e4a7420b25ea95aa4009  publish/test_publish14.py
+4061969c8806c9425e6d6fc3fe5931eba8b59ff718210924e801016d8118cf95  publish/test_secret_detector14.py
+615acc7acdacaa433a75ec7c864d233a9fa93d4d889f6b3bcdd31ee6b910245b  repro/REPRODUCE.md

@@ -46,6 +46,14 @@ def main():
         bare = td / "remote.git"
         sh("git", "clone", "-q", "--bare", str(clone), str(bare))
         pub = clone / STAGE_REL / "publish/publish14.py"
+        # private test registry with one SYNTHETIC password (never printed / committed)
+        import hashlib, hmac, os
+        synth = "".join(secrets.choice(string.ascii_letters + string.digits + "!%^*_") for _ in range(12))
+        rkey = secrets.token_bytes(32)
+        reg = td / "registry.json"
+        reg.write_text(json.dumps({"hmac_key": rkey.hex(), "line_fpr10": {},
+                                   "entries": [{"id": "SYN", "kind": "password", "hmac": hmac.new(rkey, synth.encode(), hashlib.sha256).hexdigest()}]}))
+        os.chmod(reg, 0o600)
 
         def camp_copy(name):
             d = td / name
@@ -56,9 +64,9 @@ def main():
                     j = json.loads(p.read_text()); j["dev"] = False; p.write_text(json.dumps(j))
             return d
 
-        def stage(camp, commit):
-            p = subprocess.run([sys.executable, str(pub), "stage", "--campaign", str(camp), "--repo", str(clone), "--source-commit", commit],
-                               capture_output=True, text=True)
+        def stage(camp, commit, registry=None):
+            p = subprocess.run([sys.executable, str(pub), "stage", "--campaign", str(camp), "--repo", str(clone), "--source-commit", commit,
+                                "--secret-registry", str(registry or reg)], capture_output=True, text=True)
             try:
                 rep = json.loads(p.stdout)
             except ValueError:
@@ -94,6 +102,25 @@ def main():
         (c5 / "authority_ed25519.key").write_text("not a key but a .key file\n")
         rc, rep = stage(c5, head)
         case("P05", "*.key file refused (G4)", rc == 1 and any(f.startswith("G4") for f in rep["failures"]), rep["failures"])
+        c12 = camp_copy("c12")
+        (c12 / "notes.txt").write_text(f"history:\n  503  sshpass -p '{synth}' ssh root@10.0.0.9\n")
+        rc, rep = stage(c12, head)
+        case("P12", "shell-history password (synthetic, registry) refused (G4 detector)",
+             rc == 1 and any("known-compromised-password" in f for f in rep["failures"]) and synth not in json.dumps(rep), rep["failures"][:1])
+        rc, rep = stage(camp_copy("c13"), head, registry=td / "no-such-registry.json")
+        case("P13", "missing secret registry refused (G4 fail closed)", rc == 1 and any("registry" in f for f in rep["failures"]), rep["failures"][:1])
+        c14 = camp_copy("c14")
+        (c14 / "notes.txt").write_text("sshpass -p 'unterminated ssh root@h\n")
+        rc, rep = stage(c14, head)
+        case("P14", "unparseable secret-bearing line refused (G4 fail closed)", rc == 1 and any("detector-error" in f for f in rep["failures"]),
+             rep["failures"][:1])
+        rpath = clone / STAGE_REL / "repro/REPRODUCE.md"
+        orig = rpath.read_bytes()
+        rpath.write_bytes(orig + b"\n<!-- edited -->\n")
+        rc, rep = stage(camp_copy("c15"), head)
+        case("P15", "allowlisted file with changed hash loses its waiver (refused)", rc == 1 and any("detector-error" in f and "REPRODUCE" in f
+             for f in rep["failures"]), rep["failures"][:1])
+        rpath.write_bytes(orig)
         rc, rep = stage(c0, head)  # same campaign name again -> destination exists
         case("P06", "re-staging over existing evidence refused (G5)", rc == 1 and any(f.startswith("G5") for f in rep["failures"]),
              rep["failures"])

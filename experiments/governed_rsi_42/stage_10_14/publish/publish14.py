@@ -12,7 +12,13 @@ Gate (stage) refuses unless ALL hold:
      and only with the declared failing checks
   G3 adversarial, crash/restart and tamper result files report passed == total
   G4 secret scan of every file to be committed is clean: GitHub token formats, PEM
-     private keys, *.key files, and fingerprints of the known compromised secrets
+     private keys, *.key files, fingerprints of the known compromised tokens, and
+     (since the post-82195df fix) secret_detector14 exact matching against the
+     PRIVATE secret registry (--secret-registry / $CAIN42_SECRET_REGISTRY). G4 fails
+     closed if the registry is missing or malformed, on any detector finding, and on
+     any unparseable secret-bearing line, except in files pinned by SHA-256 in
+     publish/DETECTOR_PARSE_ALLOWLIST.txt (exact matching still applies to them).
+     The 82195df word-vs-line password comparison was defective and is removed.
   G5 nothing is written outside REPO/experiments/governed_rsi_42/stage_10_14/evidence/<campaign>
 Push refuses main/master, pushes only the named branch with --no-force semantics,
 then fetches back and compares the remote ref with local HEAD; PUBLISH_OK is written
@@ -37,7 +43,11 @@ TOKEN_RE = re.compile(rb"\b(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{4
 PEM_RE = re.compile(rb"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----")
 # Truncated SHA-256 fingerprints of secrets known to be compromised (non-secret values).
 KNOWN_TOKEN_FPR12 = {"4cac0b32ba64", "b41536467fcc", "d9c8e890e258", "099e730788c4", "5cdf10d60a98"}
-KNOWN_PASSWORD_FPR10 = {"766b5b8dd2", "37e3f48167"}
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import secret_detector14 as SD  # noqa: E402
+ALLOWLIST = HERE / "DETECTOR_PARSE_ALLOWLIST.txt"
+DEFAULT_REGISTRY = "/root/.cain42-incident/secret_registry.json"
 SPLIT_RE = re.compile(rb"[\s\"'=:,;()\[\]{}<>`]+")
 
 
@@ -49,10 +59,38 @@ def git(repo, *a, check=True):
     return subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True, check=check).stdout.strip()
 
 
-def secret_scan(paths):
+def load_allowlist():
+    out = {}
+    if ALLOWLIST.exists():
+        for line in ALLOWLIST.read_text().splitlines():
+            line = line.split("#", 1)[0].strip()
+            if line:
+                digest, rel = line.split(None, 1)
+                out[rel] = digest
+    return out
+
+
+def secret_scan(paths, registry_path=None, base=None):
+    """Returns a list of (path, reason). Never returns secret values."""
     hits = []
+    try:
+        reg = SD.load_registry(registry_path or os.environ.get("CAIN42_SECRET_REGISTRY", DEFAULT_REGISTRY))
+    except SD.RegistryError as e:
+        return [("<registry>", f"secret registry unusable (fail closed): {e}")]
+    allow = load_allowlist()
     for p in paths:
         b = Path(p).read_bytes()
+        fnd, errs = SD.scan_bytes(b, reg)
+        for eid, kind, how in fnd:
+            hits.append((str(p), f"known-compromised-{kind} id={eid} via {how}"))
+        if errs:
+            rel = None
+            try:
+                rel = str(Path(p).resolve().relative_to((base or HERE.parent).resolve()))
+            except ValueError:
+                pass
+            if not (rel in allow and allow[rel] == sha(b)):
+                hits.append((str(p), f"detector-error (fail closed): {errs}"))
         if Path(p).name.endswith(".key"):
             hits.append((str(p), "private-key-file"))
         if PEM_RE.search(b):
@@ -62,8 +100,6 @@ def secret_scan(paths):
         for w in SPLIT_RE.split(b):
             if 6 <= len(w) <= 128:
                 f = sha(w)
-                if f[:10] in KNOWN_PASSWORD_FPR10:
-                    hits.append((str(p), "known-compromised-password fpr=" + f[:10]))
                 if f[:12] in KNOWN_TOKEN_FPR12:
                     hits.append((str(p), "known-compromised-token fpr=" + f[:12]))
     return hits
@@ -116,7 +152,8 @@ def stage(a):
         fails.append(f"G5: {dest} already exists (historical evidence is never overwritten)")
     files = [p for p in camp.rglob("*") if p.is_file() and "runs" not in p.relative_to(camp).parts[:1]]
     # G4
-    hits = secret_scan(files + [p for p in (repo / STAGE_REL).rglob("*") if p.is_file() and "evidence" not in p.relative_to(repo / STAGE_REL).parts[:1]])
+    hits = secret_scan(files + [p for p in (repo / STAGE_REL).rglob("*") if p.is_file() and "evidence" not in p.relative_to(repo / STAGE_REL).parts[:1]
+                                and "__pycache__" not in p.parts], registry_path=a.secret_registry, base=repo / STAGE_REL)
     if hits:
         fails.append(f"G4: secret scan hits: {hits[:20]}")
     report = {"gate": "publish14.stage", "campaign": camp.name, "source_commit": a.source_commit, "runs_verified": len(runs),
@@ -175,6 +212,7 @@ def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
     s = sp.add_parser("stage"); s.add_argument("--campaign", required=True); s.add_argument("--repo", required=True); s.add_argument("--source-commit", required=True)
+    s.add_argument("--secret-registry", default=None, help="private registry (default $CAIN42_SECRET_REGISTRY or %s)" % DEFAULT_REGISTRY)
     p = sp.add_parser("push"); p.add_argument("--repo", required=True); p.add_argument("--branch", required=True); p.add_argument("--log-dir", required=True)
     a = ap.parse_args()
     return stage(a) if a.cmd == "stage" else push(a)
