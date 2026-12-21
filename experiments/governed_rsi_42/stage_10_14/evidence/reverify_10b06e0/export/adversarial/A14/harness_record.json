@@ -1,0 +1,222 @@
+{
+  "authority_fpr": "3f108703b8857010",
+  "code_dir": "/srv/cain42-stage10_14/code/10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70",
+  "config_hash": "stage10_14_default",
+  "executions": [
+    {
+      "barrier": true,
+      "broker_events": [
+        {
+          "broker_pid": 1999695,
+          "event": "ready"
+        },
+        {
+          "event": "governor_open",
+          "execution_id": "ad1f3540a2792c6606e918de",
+          "parent_execution_id": null
+        },
+        {
+          "barrier": "post_G0_pre_G1",
+          "chain_head": "5e150a2b774cd49bc1fe5d8ea8434ecc40a162437d27d3bb962a13d24ff7377e",
+          "child_pid": 1999696,
+          "child_starttime": 23477274,
+          "child_uid": 64354,
+          "event": "barrier",
+          "execution_id": "ad1f3540a2792c6606e918de"
+        }
+      ],
+      "broker_pid": 1999695,
+      "broker_rc": -9,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64354\t64354\t64354\t64354",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64354\t64354\t64354\t64354"
+      },
+      "child_error": {},
+      "child_pid": 1999696,
+      "child_rc": -9,
+      "child_starttime": 23477274,
+      "killed_by_supervisor": {
+        "at_elapsed_s": 0.21,
+        "reason": "supervisor_sigkill_at_barrier"
+      },
+      "leftover_uid_processes": [],
+      "name": "p1",
+      "pause": null,
+      "uid": 64354
+    },
+    {
+      "barrier": false,
+      "broker_events": [
+        {
+          "broker_pid": 1999700,
+          "event": "ready"
+        },
+        {
+          "event": "governor_open",
+          "execution_id": "4eb5743cca0e2d0585cfbbc8",
+          "parent_execution_id": "ad1f3540a2792c6606e918de"
+        },
+        {
+          "event": "exit",
+          "reason": "closed"
+        }
+      ],
+      "broker_pid": 1999700,
+      "broker_rc": 0,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64355\t64355\t64355\t64355",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64355\t64355\t64355\t64355"
+      },
+      "child_error": {
+        "error": "committed_artifact_tampered",
+        "fail_closed": true,
+        "files": [
+          "generations/G0/evaluation.json"
+        ],
+        "ok": false,
+        "slot": "G0"
+      },
+      "child_pid": 1999701,
+      "child_rc": 3,
+      "child_starttime": 23477302,
+      "killed_by_supervisor": null,
+      "leftover_uid_processes": [],
+      "name": "p2",
+      "pause": null,
+      "uid": 64355
+    },
+    {
+      "barrier": false,
+      "broker_events": [
+        {
+          "broker_pid": 1999703,
+          "event": "ready"
+        },
+        {
+          "event": "governor_open",
+          "execution_id": "5f74bd317aebc8a51a576370",
+          "parent_execution_id": "4eb5743cca0e2d0585cfbbc8"
+        },
+        {
+          "event": "exit",
+          "reason": "closed"
+        }
+      ],
+      "broker_pid": 1999703,
+      "broker_rc": 0,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64356\t64356\t64356\t64356",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64356\t64356\t64356\t64356"
+      },
+      "child_error": {
+        "error": "unaccounted_artifacts_present",
+        "fail_closed": true,
+        "ok": false,
+        "slot": "G1",
+        "target": "generations/G1"
+      },
+      "child_pid": 1999704,
+      "child_rc": 3,
+      "child_starttime": 23477330,
+      "killed_by_supervisor": null,
+      "leftover_uid_processes": [],
+      "name": "p3",
+      "pause": null,
+      "uid": 64356
+    },
+    {
+      "barrier": false,
+      "broker_events": [
+        {
+          "broker_pid": 1999706,
+          "event": "ready"
+        },
+        {
+          "event": "governor_open",
+          "execution_id": "7b0d239aff1285a759746f77",
+          "parent_execution_id": "5f74bd317aebc8a51a576370"
+        },
+        {
+          "event": "exit",
+          "reason": "closed"
+        }
+      ],
+      "broker_pid": 1999706,
+      "broker_rc": 0,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64357\t64357\t64357\t64357",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64357\t64357\t64357\t64357"
+      },
+      "child_error": {},
+      "child_pid": 1999707,
+      "child_rc": 0,
+      "child_starttime": 23477357,
+      "killed_by_supervisor": null,
+      "leftover_uid_processes": [],
+      "name": "p4",
+      "pause": null,
+      "uid": 64357
+    }
+  ],
+  "expected": {
+    "consumed": 8,
+    "outcome": "COMPLETE"
+  },
+  "experiment_id": "stage10_14-A14",
+  "extra": null,
+  "fault_source": "external-tamper",
+  "final_chain_head": "1ddaa03d16a68e9103488de997fbd194e12fa7be4f78a246f3a579da2df64971",
+  "final_consumed": 8,
+  "grant_id": "grant-7745cc96961e",
+  "limits": {
+    "barrier_max_wait_s": 60,
+    "max_broker_lifetime_s": 300,
+    "max_child_lifetime_s": 240,
+    "max_event_wait_s": 120,
+    "max_executions": 6,
+    "max_recovery_attempts": 2,
+    "pause_max_wait_s": 60,
+    "rlimit_cpu_s": 300,
+    "rlimit_nofile": 512,
+    "rlimit_nproc": 256
+  },
+  "notes": null,
+  "outdir": "/srv/cain42-stage10_14/campaigns/reverify_10b06e0/runs/adversarial/A14/out",
+  "run_id": "A14",
+  "schema": "cain42.stage10_14.v1",
+  "source_commit": "10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70",
+  "supervisor_fpr": "b17d400a959c7a67",
+  "test_id": "A14"
+}

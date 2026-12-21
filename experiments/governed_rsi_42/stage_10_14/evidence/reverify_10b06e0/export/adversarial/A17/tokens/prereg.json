@@ -1,0 +1,19 @@
+{
+  "auth_id": "8b4621978888c57d6174a5befa34843d",
+  "config_hash": "stage10_14_default",
+  "experiment_id": "stage10_14-A17",
+  "expires_utc_epoch": 1797866557.3557682,
+  "generation": -1,
+  "grant_id": "grant-01db4c5e34f3",
+  "grant_sha256": "a9e8221f9d9c5ce54a47bfe25ea7acad187f5766ec9085ce38fbcbd7d10e49a0",
+  "issued_at": 1797859357.3730648,
+  "issuer_fpr": "a4c157490893425a",
+  "kind": "operation_authorization",
+  "operation": "write_preregistration",
+  "outdir": "/srv/cain42-stage10_14/campaigns/reverify_10b06e0/runs/adversarial/A17/out",
+  "schema": "cain42.stage10_14.v1",
+  "signature": "f6de3e1215eef599c453836b8c1e5cabd375a396016c06b46614b849d89b792548c7b07fb28247a259a88969c10426a9917a98500a76d56778f41860ab48b400",
+  "slot": "prereg",
+  "source_commit": "10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70",
+  "target_rel": "experiments/preregistrations"
+}

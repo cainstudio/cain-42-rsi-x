@@ -1,0 +1,204 @@
+{
+  "n": 19,
+  "n_ok": 19,
+  "all_ok": true,
+  "source_run": "/root/stage10_13/runs/regression_10_14_10b06e0/crash_restart/run3",
+  "results": [
+    {
+      "test": "T00_control_untampered_copy",
+      "expect": "PASS",
+      "rc": 0,
+      "verdict": "PASS",
+      "ok": true
+    },
+    {
+      "test": "T01_modify_committed_G0_artifact",
+      "expect": "FAIL with one of V07",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V07",
+        "V11"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T02_modify_committed_G1_artifact",
+      "expect": "FAIL with one of V07",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V07"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T03_delete_committed_artifact",
+      "expect": "FAIL with one of V07,V08",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V07",
+        "V08"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T04_plant_unaccounted_artifact",
+      "expect": "FAIL with one of V08",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V08"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T05_raise_grant_max_operations",
+      "expect": "FAIL with one of V03",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V03"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T06_budget_recharge_decrement_counter",
+      "expect": "FAIL with one of V06",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V06"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T07_budget_recharge_delete_consumption",
+      "expect": "FAIL with one of V05,V06",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V05",
+        "V06",
+        "V08",
+        "V11"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T08_edit_event_body_without_rehash",
+      "expect": "FAIL with one of V02",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V02",
+        "V10"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T09_drop_crash_event_and_rehash_chain",
+      "expect": "FAIL with one of V02,V09",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V02",
+        "V09"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T18_rewrite_post_barrier_history_and_rehash",
+      "expect": "FAIL with one of V02",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V02"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T10_token_resigned_with_foreign_key",
+      "expect": "FAIL with one of V04",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V04"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T11_rebind_G1_to_crashed_execution",
+      "expect": "FAIL with one of V11",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V06",
+        "V11"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T12_forge_lineage_parent",
+      "expect": "FAIL with one of V09",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V09"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T13_forge_process_pid",
+      "expect": "FAIL with one of V09",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V09"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T14_mark_crashed_execution_completed",
+      "expect": "FAIL with one of V09",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V09"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T15_corrupt_ledger_bytes",
+      "expect": "FAIL with one of ERROR,V01,V02",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V01"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T16_swap_authority_pubkey",
+      "expect": "FAIL with one of V03,V04",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V03",
+        "V04"
+      ],
+      "ok": true
+    },
+    {
+      "test": "T17_uncommit_operation",
+      "expect": "FAIL with one of V07",
+      "rc": 1,
+      "verdict": "FAIL",
+      "failed": [
+        "V07"
+      ],
+      "ok": true
+    }
+  ]
+}

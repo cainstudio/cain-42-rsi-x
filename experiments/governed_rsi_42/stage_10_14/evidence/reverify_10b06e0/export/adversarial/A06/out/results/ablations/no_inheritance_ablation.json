@@ -1,0 +1,22 @@
+[
+  {
+    "generation": "G1",
+    "sealed_mean_quality": 0.5911788568631964
+  },
+  {
+    "generation": "G2",
+    "sealed_mean_quality": 0.5085393360315035
+  },
+  {
+    "generation": "G3",
+    "sealed_mean_quality": 0.579242683665317
+  },
+  {
+    "generation": "G4",
+    "sealed_mean_quality": 0.5853316361704219
+  },
+  {
+    "generation": "G5",
+    "sealed_mean_quality": 0.5426753355734791
+  }
+]

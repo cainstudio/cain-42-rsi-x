@@ -1,0 +1,185 @@
+{
+  "campaign": "reverify_10b06e0",
+  "failures": [],
+  "gate": "publish14.stage",
+  "result": "STAGED",
+  "runs_verified": 28,
+  "secret_scan_files": 3451,
+  "secret_scan_hits": 0,
+  "source_commit": "10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70",
+  "ts": 1797863077.8858387,
+  "verdicts": {
+    "export/adversarial/A01": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A02": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A03": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A04": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A04b": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A05": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A06": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A07": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A08": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A09": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A10": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A11": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A12": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A13": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A14": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A15": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A15b": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A16": {
+      "expected": "FAIL",
+      "failed_checks": [
+        "V02",
+        "V07",
+        "V09"
+      ],
+      "ok": true,
+      "verdict": "FAIL"
+    },
+    "export/adversarial/A17": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A18": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A18b": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A19": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A20": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A21": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/adversarial/A22": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/crash_restart/run1": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/crash_restart/run2": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    },
+    "export/crash_restart/run3": {
+      "expected": "PASS",
+      "failed_checks": [],
+      "ok": true,
+      "verdict": "PASS"
+    }
+  }
+}

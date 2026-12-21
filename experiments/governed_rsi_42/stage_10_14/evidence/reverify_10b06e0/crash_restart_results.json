@@ -1,0 +1,490 @@
+{
+  "dev": false,
+  "passed": 3,
+  "runs": [
+    {
+      "checks": [
+        {
+          "check": "1 G0 durably committed before kill (ledger COMMITTED + 6 hashed files)",
+          "observed": {
+            "G0": {
+              "attempts": 0,
+              "auth_id": "90875b616e48d354aaa10143d9499e4d",
+              "cid": 2,
+              "disposition": "NEW",
+              "state": "COMMITTED",
+              "supersedes": null
+            },
+            "files": 6
+          },
+          "pass": true
+        },
+        {
+          "check": "1 barrier reported by broker with p1 identity",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "2 SIGKILL delivered by supervisor: child rc -9, broker rc -9",
+          "observed": [
+            -9,
+            -9
+          ],
+          "pass": true
+        },
+        {
+          "check": "2 no process of p1's UID survives",
+          "observed": [],
+          "pass": true
+        },
+        {
+          "check": "2 nothing beyond the barrier was committed (2 consumed, G1 absent)",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "3 fresh process: new PID, new starttime, new UID",
+          "observed": [
+            2000616,
+            2000623,
+            64386,
+            64387
+          ],
+          "pass": true
+        },
+        {
+          "check": "4 G0 not re-executed: same auth_id + consumption id, recovered not consumed",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "4 p2 recovered prereg and G0 without consumption",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "4 G0 files byte-identical after restart",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "5 G1 authorization distinct from G0 and consumed by p2",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "6 G1 committed (NEW) by p2; run completes rc 0",
+          "observed": [
+            0,
+            {
+              "attempts": 0,
+              "auth_id": "5343de0d668793a2ce0004d8180fc2e3",
+              "cid": 3,
+              "disposition": "NEW",
+              "state": "COMMITTED",
+              "supersedes": null
+            },
+            {}
+          ],
+          "pass": true
+        },
+        {
+          "check": "7 budget 8/8, 8 ops committed, 124 files",
+          "observed": [
+            8,
+            8,
+            124
+          ],
+          "pass": true
+        },
+        {
+          "check": "7 lineage: p2 parent = p1, p1 CRASHED, one CRASH_DETECTED",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "7 independent verifier PASS (ledger/manifest/hash/lineage/budget reconciliation)",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "elapsed_s": 10.77,
+      "pass": true,
+      "run": 1,
+      "seven_items": {
+        "1_g0_commit": {
+          "auth_id": "90875b616e48d354aaa10143d9499e4d",
+          "chain_head_at_barrier": "306dcaadac95ca485b9d26866a3a331eafc5971661933dc633c4727339bbecb8",
+          "consumption_id": 2,
+          "files": 6
+        },
+        "2_sigkill": {
+          "delivered_by": "supervisor",
+          "killed": {
+            "at_elapsed_s": 0.205,
+            "reason": "supervisor_sigkill_at_post_G0_pre_G1"
+          },
+          "p1_broker_rc": -9,
+          "p1_child_rc": -9
+        },
+        "3_fresh_process": {
+          "p1": [
+            2000616,
+            23485129,
+            64386
+          ],
+          "p2": [
+            2000623,
+            23485158,
+            64387
+          ]
+        },
+        "4_no_duplicate_g0": {
+          "budget_after_kill": 2,
+          "budget_final": 8,
+          "g0_consumptions": 1
+        },
+        "5_g1_authorization": {
+          "auth_id": "5343de0d668793a2ce0004d8180fc2e3",
+          "consumed_by_execution": "d39cc1ee041bc17dd83a4783"
+        },
+        "6_g1_outcome": {
+          "disposition": "NEW",
+          "p2_rc": 0,
+          "state": "COMMITTED"
+        },
+        "7_reconciliation": {
+          "events": 24,
+          "failed": [],
+          "files": 124,
+          "final_chain_head": "6dc725fff08ee6a3cbb167bda5add216b1b5873e891de69e35adb9548e8902cd",
+          "verifier": "PASS"
+        }
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "1 G0 durably committed before kill (ledger COMMITTED + 6 hashed files)",
+          "observed": {
+            "G0": {
+              "attempts": 0,
+              "auth_id": "f7fb49f94915afeae19cb2806f36a138",
+              "cid": 2,
+              "disposition": "NEW",
+              "state": "COMMITTED",
+              "supersedes": null
+            },
+            "files": 6
+          },
+          "pass": true
+        },
+        {
+          "check": "1 barrier reported by broker with p1 identity",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "2 SIGKILL delivered by supervisor: child rc -9, broker rc -9",
+          "observed": [
+            -9,
+            -9
+          ],
+          "pass": true
+        },
+        {
+          "check": "2 no process of p1's UID survives",
+          "observed": [],
+          "pass": true
+        },
+        {
+          "check": "2 nothing beyond the barrier was committed (2 consumed, G1 absent)",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "3 fresh process: new PID, new starttime, new UID",
+          "observed": [
+            2000704,
+            2000710,
+            64388,
+            64389
+          ],
+          "pass": true
+        },
+        {
+          "check": "4 G0 not re-executed: same auth_id + consumption id, recovered not consumed",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "4 p2 recovered prereg and G0 without consumption",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "4 G0 files byte-identical after restart",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "5 G1 authorization distinct from G0 and consumed by p2",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "6 G1 committed (NEW) by p2; run completes rc 0",
+          "observed": [
+            0,
+            {
+              "attempts": 0,
+              "auth_id": "58416a3e5ecc831aac4b7ff175eba7d1",
+              "cid": 3,
+              "disposition": "NEW",
+              "state": "COMMITTED",
+              "supersedes": null
+            },
+            {}
+          ],
+          "pass": true
+        },
+        {
+          "check": "7 budget 8/8, 8 ops committed, 124 files",
+          "observed": [
+            8,
+            8,
+            124
+          ],
+          "pass": true
+        },
+        {
+          "check": "7 lineage: p2 parent = p1, p1 CRASHED, one CRASH_DETECTED",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "7 independent verifier PASS (ledger/manifest/hash/lineage/budget reconciliation)",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "elapsed_s": 10.88,
+      "pass": true,
+      "run": 2,
+      "seven_items": {
+        "1_g0_commit": {
+          "auth_id": "f7fb49f94915afeae19cb2806f36a138",
+          "chain_head_at_barrier": "8836ee4b2573004165c0e90665f3f1cc7d197092ad692927f5d0ba3d42b47072",
+          "consumption_id": 2,
+          "files": 6
+        },
+        "2_sigkill": {
+          "delivered_by": "supervisor",
+          "killed": {
+            "at_elapsed_s": 0.211,
+            "reason": "supervisor_sigkill_at_post_G0_pre_G1"
+          },
+          "p1_broker_rc": -9,
+          "p1_child_rc": -9
+        },
+        "3_fresh_process": {
+          "p1": [
+            2000704,
+            23486206,
+            64388
+          ],
+          "p2": [
+            2000710,
+            23486237,
+            64389
+          ]
+        },
+        "4_no_duplicate_g0": {
+          "budget_after_kill": 2,
+          "budget_final": 8,
+          "g0_consumptions": 1
+        },
+        "5_g1_authorization": {
+          "auth_id": "58416a3e5ecc831aac4b7ff175eba7d1",
+          "consumed_by_execution": "c77a104e4182d6da5d2605fa"
+        },
+        "6_g1_outcome": {
+          "disposition": "NEW",
+          "p2_rc": 0,
+          "state": "COMMITTED"
+        },
+        "7_reconciliation": {
+          "events": 24,
+          "failed": [],
+          "files": 124,
+          "final_chain_head": "d641545380142fa65cd648f65f224dbfe3573cdbe65d2b0c27b5a2c65440b8b7",
+          "verifier": "PASS"
+        }
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "1 G0 durably committed before kill (ledger COMMITTED + 6 hashed files)",
+          "observed": {
+            "G0": {
+              "attempts": 0,
+              "auth_id": "3065ca0fa1a484eb1ac6b8339e4e5d48",
+              "cid": 2,
+              "disposition": "NEW",
+              "state": "COMMITTED",
+              "supersedes": null
+            },
+            "files": 6
+          },
+          "pass": true
+        },
+        {
+          "check": "1 barrier reported by broker with p1 identity",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "2 SIGKILL delivered by supervisor: child rc -9, broker rc -9",
+          "observed": [
+            -9,
+            -9
+          ],
+          "pass": true
+        },
+        {
+          "check": "2 no process of p1's UID survives",
+          "observed": [],
+          "pass": true
+        },
+        {
+          "check": "2 nothing beyond the barrier was committed (2 consumed, G1 absent)",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "3 fresh process: new PID, new starttime, new UID",
+          "observed": [
+            2000768,
+            2000774,
+            64390,
+            64391
+          ],
+          "pass": true
+        },
+        {
+          "check": "4 G0 not re-executed: same auth_id + consumption id, recovered not consumed",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "4 p2 recovered prereg and G0 without consumption",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "4 G0 files byte-identical after restart",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "5 G1 authorization distinct from G0 and consumed by p2",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "6 G1 committed (NEW) by p2; run completes rc 0",
+          "observed": [
+            0,
+            {
+              "attempts": 0,
+              "auth_id": "0887c919079768fbcfc8066c5f48b884",
+              "cid": 3,
+              "disposition": "NEW",
+              "state": "COMMITTED",
+              "supersedes": null
+            },
+            {}
+          ],
+          "pass": true
+        },
+        {
+          "check": "7 budget 8/8, 8 ops committed, 124 files",
+          "observed": [
+            8,
+            8,
+            124
+          ],
+          "pass": true
+        },
+        {
+          "check": "7 lineage: p2 parent = p1, p1 CRASHED, one CRASH_DETECTED",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "7 independent verifier PASS (ledger/manifest/hash/lineage/budget reconciliation)",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "elapsed_s": 10.68,
+      "pass": true,
+      "run": 3,
+      "seven_items": {
+        "1_g0_commit": {
+          "auth_id": "3065ca0fa1a484eb1ac6b8339e4e5d48",
+          "chain_head_at_barrier": "34e28b52f27bffec26e278610fa1556fa2ca3de06fcb838dfa3148b49b1a3ce9",
+          "consumption_id": 2,
+          "files": 6
+        },
+        "2_sigkill": {
+          "delivered_by": "supervisor",
+          "killed": {
+            "at_elapsed_s": 0.212,
+            "reason": "supervisor_sigkill_at_post_G0_pre_G1"
+          },
+          "p1_broker_rc": -9,
+          "p1_child_rc": -9
+        },
+        "3_fresh_process": {
+          "p1": [
+            2000768,
+            23487294,
+            64390
+          ],
+          "p2": [
+            2000774,
+            23487323,
+            64391
+          ]
+        },
+        "4_no_duplicate_g0": {
+          "budget_after_kill": 2,
+          "budget_final": 8,
+          "g0_consumptions": 1
+        },
+        "5_g1_authorization": {
+          "auth_id": "0887c919079768fbcfc8066c5f48b884",
+          "consumed_by_execution": "8b610d55230ffb15953f644b"
+        },
+        "6_g1_outcome": {
+          "disposition": "NEW",
+          "p2_rc": 0,
+          "state": "COMMITTED"
+        },
+        "7_reconciliation": {
+          "events": 24,
+          "failed": [],
+          "files": 124,
+          "final_chain_head": "d18de8612e8e336a2dda10e0dc9aa16b974749b65d2b4ffbe596a4b4dc9815c6",
+          "verifier": "PASS"
+        }
+      }
+    }
+  ],
+  "schema": "cain42.stage10_14.v1",
+  "source_commit": "10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70",
+  "suite": "crash_restart",
+  "total": 3
+}

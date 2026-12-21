@@ -1,0 +1,9 @@
+ prereg: NEW
+ G0: NEW
+=== Running G1 ===
+ G1: sealed=0.5648 delta_vs_parent=+0.1064 mech_adopted=True policy_adopted=False
+=== Running G2 ===
+ G2: sealed=0.5648 delta_vs_parent=+0.0000 mech_adopted=False policy_adopted=True
+=== Running G3 ===
+ G3: sealed=0.5648 delta_vs_parent=+0.0000 mech_adopted=False policy_adopted=False
+=== Running G4 ===

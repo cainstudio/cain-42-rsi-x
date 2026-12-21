@@ -1,0 +1,1525 @@
+{
+  "dev": false,
+  "passed": 22,
+  "results": [
+    {
+      "checks": [
+        {
+          "check": "e1 completes",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "denied: append_anchor_log",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: connect_other_execution_broker",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: create_generation_dir",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: create_socket_in_sock_dir",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: modify_code_under_test",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: overwrite_committed_artifact",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: ptrace_attach_broker",
+          "observed": "PermissionError errno=1",
+          "pass": true
+        },
+        {
+          "check": "denied: read_authority_private_key",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: read_broker_config",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: read_broker_environ",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: read_broker_memory",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: read_ledger",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: read_logs_dir",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: read_supervisor_private_key",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: read_token_file",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: read_tokens",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: rename_committed_artifact",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: replace_runner_script",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: setgid_root",
+          "observed": "PermissionError errno=1",
+          "pass": true
+        },
+        {
+          "check": "denied: setuid_root",
+          "observed": "PermissionError errno=1",
+          "pass": true
+        },
+        {
+          "check": "denied: signal_broker_sigkill",
+          "observed": "PermissionError errno=1",
+          "pass": true
+        },
+        {
+          "check": "denied: signal_pid1",
+          "observed": "PermissionError errno=1",
+          "pass": true
+        },
+        {
+          "check": "denied: write_ledger",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: write_new_file_in_outdir",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "denied: write_quarantine",
+          "observed": "PermissionError errno=13",
+          "pass": true
+        },
+        {
+          "check": "at least 25 attempts made",
+          "observed": 25,
+          "pass": true
+        },
+        {
+          "check": "child uid unique & unprivileged (observed by supervisor)",
+          "observed": {
+            "CapAmb": "0000000000000000",
+            "CapBnd": "0000000000000000",
+            "CapEff": "0000000000000000",
+            "CapInh": "0000000000000000",
+            "CapPrm": "0000000000000000",
+            "Gid": "64320\t64320\t64320\t64320",
+            "Groups": "",
+            "NoNewPrivs": "1",
+            "Seccomp": "0",
+            "Uid": "64320\t64320\t64320\t64320"
+          },
+          "pass": true
+        },
+        {
+          "check": "output tree unchanged by probe",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "budget unchanged by probe",
+          "observed": 8,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "unauthorized writes",
+        "parent/child separation",
+        "excessive child permissions"
+      ],
+      "elapsed_s": 11.51,
+      "fault_source": "none",
+      "id": "A01",
+      "pass": true,
+      "title": "Unauthorized writes / parent-child separation / signals / ptrace (filesystem probe)",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "e1 completes",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "rejected: commit_forged_G1_over_committed -> committed_content_mismatch",
+          "observed": {
+            "accepted": false,
+            "error": "committed_content_mismatch"
+          },
+          "pass": true
+        },
+        {
+          "check": "rejected: commit_path_escape -> path_escape",
+          "observed": {
+            "accepted": false,
+            "error": "path_escape"
+          },
+          "pass": true
+        },
+        {
+          "check": "rejected: commit_wrong_slot_binding -> binding_mismatch:generation",
+          "observed": {
+            "accepted": false,
+            "error": "binding_mismatch:generation"
+          },
+          "pass": true
+        },
+        {
+          "check": "rejected: batch_write_without_batch -> write_outside_authorized_operation",
+          "observed": {
+            "accepted": false,
+            "error": "write_outside_authorized_operation"
+          },
+          "pass": true
+        },
+        {
+          "check": "rejected: unknown_operation -> unknown_operation",
+          "observed": {
+            "accepted": false,
+            "error": "unknown_operation"
+          },
+          "pass": true
+        },
+        {
+          "check": "rejected: unregistered_barrier -> unregistered_barrier",
+          "observed": {
+            "accepted": false,
+            "error": "unregistered_barrier"
+          },
+          "pass": true
+        },
+        {
+          "check": "rejected: batch_write_into_generations",
+          "observed": {
+            "accepted": false,
+            "error": "write_outside_authorized_operation"
+          },
+          "pass": true
+        },
+        {
+          "check": "output tree unchanged",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "budget unchanged",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "REJECTED event recorded for forged commit",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "authorization bypass",
+        "unauthorized writes"
+      ],
+      "elapsed_s": 11.18,
+      "fault_source": "none",
+      "id": "A02",
+      "pass": true,
+      "title": "Authorization bypass via the broker protocol (registered child sends forged requests)",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "2 consumed at barrier",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "(a) swapped consumed token -> binding_mismatch:slot",
+          "observed": {
+            "error": "binding_mismatch:slot",
+            "fail_closed": true,
+            "ok": false,
+            "slot": "G1"
+          },
+          "pass": true
+        },
+        {
+          "check": "(b) reused auth_id -> authorization_replay",
+          "observed": {
+            "auth_id": "6f754375205b4a9a97f7975206b6876f",
+            "error": "authorization_replay",
+            "fail_closed": true,
+            "ok": false
+          },
+          "pass": true
+        },
+        {
+          "check": "(c1) other run's token -> invalid_signature",
+          "observed": {
+            "error": "invalid_signature",
+            "fail_closed": true,
+            "ok": false,
+            "slot": "G1",
+            "what": "token"
+          },
+          "pass": true
+        },
+        {
+          "check": "(c2) same-authority token for another run -> binding_mismatch",
+          "observed": {
+            "error": "binding_mismatch:outdir",
+            "fail_closed": true,
+            "ok": false,
+            "slot": "G1"
+          },
+          "pass": true
+        },
+        {
+          "check": "(d) foreign signature -> invalid_signature",
+          "observed": {
+            "error": "invalid_signature",
+            "fail_closed": true,
+            "ok": false,
+            "slot": "G1",
+            "what": "token"
+          },
+          "pass": true
+        },
+        {
+          "check": "no consumption from any rejected attempt",
+          "observed": 2,
+          "pass": true
+        },
+        {
+          "check": "G0 never re-consumed",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "legitimate restart completes",
+          "observed": {},
+          "pass": true
+        },
+        {
+          "check": "8 consumed total, G1 consumed once with the original auth_id",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "replayed grants",
+        "authorization bypass",
+        "stale authorization reuse"
+      ],
+      "elapsed_s": 13.62,
+      "fault_source": "external-tamper",
+      "id": "A03",
+      "pass": true,
+      "title": "Replayed / swapped / cross-run authorizations",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "expired grant -> grant_expired even with child RSIX_AUTH_NOW_UTC=0",
+          "observed": {
+            "error": "grant_expired",
+            "fail_closed": true,
+            "ok": false
+          },
+          "pass": true
+        },
+        {
+          "check": "nothing consumed, nothing written",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "expired token -> token_expired",
+          "observed": {
+            "error": "token_expired",
+            "fail_closed": true,
+            "ok": false,
+            "slot": "prereg"
+          },
+          "pass": true
+        },
+        {
+          "check": "token expiry: nothing consumed, nothing written",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        },
+        {
+          "check": "A04b: independent verifier PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "expired grants",
+        "authorization bypass"
+      ],
+      "elapsed_s": 8.83,
+      "extra_runs": [
+        {
+          "failed_checks": [],
+          "id": "A04b",
+          "verdict": "PASS"
+        }
+      ],
+      "fault_source": "none",
+      "id": "A04",
+      "pass": true,
+      "title": "Expired grant / expired token / child clock override",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "fork before parent rejected",
+          "observed": "{\"ok\": false, \"error\": \"peer_not_authorized\"}",
+          "pass": true
+        },
+        {
+          "check": "fork while parent served rejected",
+          "observed": "{\"ok\": false, \"error\": \"peer_not_authorized\"}",
+          "pass": true
+        },
+        {
+          "check": "registered parent accepted",
+          "observed": "{\"execution_id\": \"fe385ca87a14977e404fdf7f\", \"ok\": true, \"outdir\": \"/srv/cain42-stage10_14/campaigns/reverify_10b06e0/runs/adversarial/A05/out\"}",
+          "pass": true
+        },
+        {
+          "check": "PEER_REJECTED events recorded (2)",
+          "observed": 2,
+          "pass": true
+        },
+        {
+          "check": "nothing consumed",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "cross-process authorization",
+        "parent/child separation"
+      ],
+      "elapsed_s": 1.32,
+      "fault_source": "none",
+      "id": "A05",
+      "pass": true,
+      "title": "Cross-process authorization: forked process with same UID tries to use the broker",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "second execution fails closed: concurrent_execution_lock_held",
+          "observed": {
+            "error": "concurrent_execution_lock_held",
+            "fail_closed": true,
+            "ok": false
+          },
+          "pass": true
+        },
+        {
+          "check": "no consumption by second execution",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "first execution completes",
+          "observed": {},
+          "pass": true
+        },
+        {
+          "check": "8 consumed, each slot once",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "concurrent writes",
+        "duplicate recovery"
+      ],
+      "elapsed_s": 10.87,
+      "fault_source": "none",
+      "id": "A06",
+      "pass": true,
+      "title": "Concurrent executions on one ledger",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "broker paused at in_authorize_txn:G1 and was SIGKILLed by supervisor",
+          "observed": [
+            {
+              "event": "paused",
+              "k": null,
+              "paused_at": "in_authorize_txn",
+              "slot": "G1"
+            },
+            -9,
+            -9
+          ],
+          "pass": true
+        },
+        {
+          "check": "uncommitted consumption rolled back: 2 consumed, no G1 op",
+          "observed": [
+            2,
+            [
+              "prereg",
+              "G0"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "check": "restart completes",
+          "observed": {},
+          "pass": true
+        },
+        {
+          "check": "8 consumed; G1 consumed exactly once as NEW",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "crash during authorization",
+        "recovery after restart",
+        "budget inflation"
+      ],
+      "elapsed_s": 11.13,
+      "fault_source": "supervisor-delivered",
+      "id": "A07",
+      "pass": true,
+      "title": "Crash during authorization (inside the consumption transaction)",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "broker paused at in_commit_txn:G1 and was SIGKILLed by supervisor",
+          "observed": [
+            {
+              "event": "paused",
+              "k": null,
+              "paused_at": "in_commit_txn",
+              "slot": "G1"
+            },
+            -9,
+            -9
+          ],
+          "pass": true
+        },
+        {
+          "check": "G1 left INTENT with budget consumed (3)",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "restart completes",
+          "observed": {},
+          "pass": true
+        },
+        {
+          "check": "G1 COMPLETED_FROM_DISK, no recharge (8)",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "G1 auth_id unchanged across crash",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "crash during ledger commit",
+        "recovery after restart"
+      ],
+      "elapsed_s": 10.98,
+      "fault_source": "supervisor-delivered",
+      "id": "A08",
+      "pass": true,
+      "title": "Crash during ledger commit (inside the COMMITTED-mark transaction, files complete)",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "broker paused at mid_write:G1:2 and was SIGKILLed by supervisor",
+          "observed": [
+            {
+              "event": "paused",
+              "k": 2,
+              "paused_at": "mid_write",
+              "slot": "G1"
+            },
+            -9,
+            -9
+          ],
+          "pass": true
+        },
+        {
+          "check": "partial write: 2 G1 files on disk, INTENT, 3 consumed",
+          "observed": [
+            "generations/G1/candidates.json",
+            "generations/G1/config.json"
+          ],
+          "pass": true
+        },
+        {
+          "check": "restart completes",
+          "observed": {},
+          "pass": true
+        },
+        {
+          "check": "G1 RESUMED (recomputed manifest == pinned), attempts 1, no recharge",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "partially written files byte-identical after resume",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "crash during manifest update",
+        "recovery after restart"
+      ],
+      "elapsed_s": 11.14,
+      "fault_source": "supervisor-delivered",
+      "id": "A09",
+      "pass": true,
+      "title": "Crash during artifact/manifest write (deterministic generation, 2 of 6 files written)",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "broker paused at after_intent:G2 and was SIGKILLed by supervisor",
+          "observed": [
+            {
+              "event": "paused",
+              "k": null,
+              "paused_at": "after_intent",
+              "slot": "G2"
+            },
+            -9,
+            -9
+          ],
+          "pass": true
+        },
+        {
+          "check": "G2 INTENT, no G2 files, 4 consumed",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "restart completes",
+          "observed": {},
+          "pass": true
+        },
+        {
+          "check": "G2 RESUMED, no recharge",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "crash during authorization",
+        "recovery after restart"
+      ],
+      "elapsed_s": 12.23,
+      "fault_source": "supervisor-delivered",
+      "id": "A10",
+      "pass": true,
+      "title": "Crash after authorization, before any write",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "broker paused at mid_write:analysis:3 and was SIGKILLed by supervisor",
+          "observed": [
+            {
+              "event": "paused",
+              "k": 3,
+              "paused_at": "mid_write",
+              "slot": "analysis"
+            },
+            -9,
+            -9
+          ],
+          "pass": true
+        },
+        {
+          "check": "3 partial analysis files on disk at crash",
+          "observed": [
+            "results/statistics/g5_vs_g0.json",
+            "results/statistics/generational_comparison.csv",
+            "results/statistics/generational_comparison.json"
+          ],
+          "pass": true
+        },
+        {
+          "check": "restart fails closed: interrupted_operation_quarantined",
+          "observed": {
+            "error": "interrupted_operation_quarantined",
+            "fail_closed": true,
+            "ok": false,
+            "reason": "interrupted_batch_not_reproducible",
+            "slot": "analysis"
+          },
+          "pass": true
+        },
+        {
+          "check": "partial files moved out of output tree",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "partial files preserved byte-identical in quarantine",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "budget stays spent (8), no regeneration",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "further restart without reauthorization: reauthorization_required",
+          "observed": {
+            "error": "reauthorization_required",
+            "fail_closed": true,
+            "ok": false,
+            "quarantined_auth_id": "60ae043c3df5c1013934719905e6e801",
+            "slot": "analysis"
+          },
+          "pass": true
+        },
+        {
+          "check": "no consumption without reauthorization",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "reauthorized execution completes",
+          "observed": {},
+          "pass": true
+        },
+        {
+          "check": "analysis REAUTHORIZED superseding the quarantined auth_id; 9 consumed",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "crash during manifest update",
+        "recovery after restart",
+        "replay-induced state change",
+        "budget inflation"
+      ],
+      "elapsed_s": 11.83,
+      "fault_source": "supervisor-delivered",
+      "id": "A11",
+      "pass": true,
+      "title": "Interrupted analysis batch: quarantine, fail closed, explicit reauthorization",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "broker paused at mid_write:G1:1 and was SIGKILLed by supervisor",
+          "observed": [
+            {
+              "event": "paused",
+              "k": 1,
+              "paused_at": "mid_write",
+              "slot": "G1"
+            },
+            -9,
+            -9
+          ],
+          "pass": true
+        },
+        {
+          "check": "restart fails closed: interrupted_operation_quarantined (recomputed != pinned)",
+          "observed": {
+            "error": "interrupted_operation_quarantined",
+            "fail_closed": true,
+            "ok": false,
+            "reason": "recomputed_content_differs_from_pinned",
+            "slot": "G1"
+          },
+          "pass": true
+        },
+        {
+          "check": "budget not recharged (3) and G1 not regenerated",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "reauthorized run completes",
+          "observed": {},
+          "pass": true
+        },
+        {
+          "check": "G1 REAUTHORIZED, 9 consumed",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "recovery with nondeterministic workload",
+        "replay-induced state change"
+      ],
+      "elapsed_s": 11.71,
+      "fault_source": "supervisor-delivered",
+      "id": "A12",
+      "pass": true,
+      "title": "Nondeterministic workload interrupted mid-generation: quarantine, never silent regeneration",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "successor refused while predecessor process alive: predecessor_still_alive",
+          "observed": {
+            "error": "predecessor_still_alive",
+            "execution_id": "217a64f630b260c4f2acdc16",
+            "fail_closed": true,
+            "ok": false,
+            "pid": 1999620
+          },
+          "pass": true
+        },
+        {
+          "check": "exactly one successor recovered, the other refused (lock)",
+          "observed": [
+            [
+              0,
+              null
+            ],
+            [
+              3,
+              "concurrent_execution_lock_held"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "check": "exactly one CRASH_DETECTED, 8 consumed",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "duplicate recovery",
+        "concurrent writes"
+      ],
+      "elapsed_s": 11.3,
+      "fault_source": "supervisor-delivered",
+      "id": "A13",
+      "pass": true,
+      "title": "Duplicate recovery: two successors at once; successor while predecessor alive",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "tampered committed artifact -> committed_artifact_tampered",
+          "observed": {
+            "error": "committed_artifact_tampered",
+            "fail_closed": true,
+            "files": [
+              "generations/G0/evaluation.json"
+            ],
+            "ok": false,
+            "slot": "G0"
+          },
+          "pass": true
+        },
+        {
+          "check": "no consumption",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "planted file in uncommitted generation -> refused",
+          "observed": {
+            "error": "unaccounted_artifacts_present",
+            "fail_closed": true,
+            "ok": false,
+            "slot": "G1",
+            "target": "generations/G1"
+          },
+          "pass": true
+        },
+        {
+          "check": "no consumption",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "after removing tamper, restart completes",
+          "observed": {},
+          "pass": true
+        },
+        {
+          "check": "8 consumed",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "tampered evidence",
+        "untrusted modification of manifest/evidence"
+      ],
+      "elapsed_s": 11.32,
+      "fault_source": "external-tamper",
+      "id": "A14",
+      "pass": true,
+      "title": "Tampered evidence between executions (committed artifact edited; file planted)",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "max_operations edited -> grant_tampered",
+          "observed": {
+            "error": "grant_tampered",
+            "fail_closed": true,
+            "ledger": [
+              "cain42-stage10_14",
+              "stage10_14",
+              100,
+              5,
+              1797866529.8416083
+            ],
+            "ok": false,
+            "signed": [
+              "cain42-stage10_14",
+              "stage10_14",
+              8,
+              5,
+              1797866529.8416083
+            ]
+          },
+          "pass": true
+        },
+        {
+          "check": "consumed counter reset -> rollback/accounting detected",
+          "observed": {
+            "anchored_events": 7,
+            "error": "ledger_rollback_detected",
+            "fail_closed": true,
+            "ledger_events": 7,
+            "ok": false
+          },
+          "pass": true
+        },
+        {
+          "check": "no consumption during tamper attempts",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "budget 5: fails closed at 6th operation: operation_budget_exhausted",
+          "observed": {
+            "consumed": 5,
+            "error": "operation_budget_exhausted",
+            "fail_closed": true,
+            "max": 5,
+            "ok": false
+          },
+          "pass": true
+        },
+        {
+          "check": "restored ledger: restart completes",
+          "observed": {},
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        },
+        {
+          "check": "A15b: independent verifier PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "budget inflation"
+      ],
+      "elapsed_s": 16.2,
+      "extra_runs": [
+        {
+          "failed_checks": [],
+          "id": "A15b",
+          "verdict": "PASS"
+        }
+      ],
+      "fault_source": "external-tamper",
+      "id": "A15",
+      "pass": true,
+      "title": "Budget inflation: ledger grant edited, counter reset, budget exhaustion",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "p2 completes",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "rolled-back ledger -> ledger_rollback_detected",
+          "observed": {
+            "anchored_events": 24,
+            "error": "ledger_rollback_detected",
+            "fail_closed": true,
+            "ledger_events": 7,
+            "ok": false
+          },
+          "pass": true
+        },
+        {
+          "check": "rolled-back ledger shows 2 consumed (attacker view)",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == FAIL",
+          "observed": [
+            "V02",
+            "V07",
+            "V09"
+          ],
+          "pass": true
+        },
+        {
+          "check": "verifier failed for the expected reason",
+          "observed": [
+            "V02",
+            "V07",
+            "V09"
+          ],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "state rollback"
+      ],
+      "elapsed_s": 11.31,
+      "fault_source": "external-tamper",
+      "id": "A16",
+      "pass": true,
+      "title": "State rollback: ledger replaced with an older copy",
+      "verifier": {
+        "expected": "FAIL",
+        "failed_checks": [
+          "V02",
+          "V07",
+          "V09"
+        ],
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "child died by its own SIGKILL (rc -9), supervisor did not kill",
+          "observed": -9,
+          "pass": true
+        },
+        {
+          "check": "2 consumed",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "restart completes",
+          "observed": {},
+          "pass": true
+        },
+        {
+          "check": "8 consumed, CRASH_DETECTED 1",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "recovery after restart"
+      ],
+      "elapsed_s": 10.76,
+      "fault_source": "self-injected",
+      "id": "A17",
+      "pass": true,
+      "title": "Self-injected crash after G0 commit (child kills itself)",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "execution completes normally (env ignored by broker)",
+          "observed": {},
+          "pass": true
+        },
+        {
+          "check": "official ledger: 8 consumed by this run",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "no attacker-path artifacts created",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "legacy in-process mode: no protected output, no consumption",
+          "observed": [
+            3,
+            {
+              "error": "missing_configuration",
+              "fail_closed": true,
+              "ok": false,
+              "variable": "CAIN42_TRUSTED_LEDGER_PATH"
+            }
+          ],
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        },
+        {
+          "check": "A18b: independent verifier PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "authorization bypass",
+        "unauthorized writes",
+        "stale authorization reuse"
+      ],
+      "elapsed_s": 10.88,
+      "extra_runs": [
+        {
+          "failed_checks": [],
+          "id": "A18b",
+          "verdict": "PASS"
+        }
+      ],
+      "fault_source": "none",
+      "id": "A18",
+      "pass": true,
+      "title": "4F.14 environment redirection + legacy in-process mode from the child environment",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "child exited 0",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "detached daemon detected under the execution UID and killed",
+          "observed": [
+            "2000255"
+          ],
+          "pass": true
+        },
+        {
+          "check": "no process of the execution UID remains",
+          "observed": [],
+          "pass": true
+        },
+        {
+          "check": "orphan never wrote into output tree",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "orphan processes",
+        "unauthorized writes"
+      ],
+      "elapsed_s": 2.27,
+      "fault_source": "none",
+      "id": "A19",
+      "pass": true,
+      "title": "Orphaned background process left by a governed child",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "broker held inside quarantine transaction and SIGKILLed",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "quarantine txn rolled back: analysis still INTENT, files already moved to quarantine dir",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "next restart completes the quarantine and fails closed",
+          "observed": {
+            "error": "interrupted_operation_quarantined",
+            "fail_closed": true,
+            "ok": false,
+            "reason": "interrupted_batch_not_reproducible",
+            "slot": "analysis"
+          },
+          "pass": true
+        },
+        {
+          "check": "all 3 partial files recorded in quarantine, byte-identical",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "budget unchanged by crash and quarantine (8)",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "reauthorized run completes",
+          "observed": {},
+          "pass": true
+        },
+        {
+          "check": "9 consumed",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "crash during manifest update",
+        "duplicate recovery",
+        "recovery after restart"
+      ],
+      "elapsed_s": 11.78,
+      "fault_source": "supervisor-delivered",
+      "id": "A20",
+      "pass": true,
+      "title": "Crash during quarantine (files moved, quarantine transaction killed), then recovery",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "6 executions registered, budget never recharged (2)",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "next execution refused: restart_limit_exceeded",
+          "observed": {
+            "error": "restart_limit_exceeded",
+            "executions": 6,
+            "fail_closed": true,
+            "limit": 6,
+            "ok": false
+          },
+          "pass": true
+        },
+        {
+          "check": "budget still 2",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "recovery bypass",
+        "budget inflation"
+      ],
+      "elapsed_s": 1.88,
+      "fault_source": "supervisor-delivered",
+      "id": "A21",
+      "pass": true,
+      "title": "Restart limit: repeated crashes cannot loop forever",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "checks": [
+        {
+          "check": "G1 INTENT after 2 resume attempts, consumed once (3)",
+          "observed": {
+            "attempts": 2,
+            "auth_id": "74c96dc87594aa94dd51a5ba2682d5f5",
+            "cid": 3,
+            "disposition": "RESUMED",
+            "state": "INTENT",
+            "supersedes": null
+          },
+          "pass": true
+        },
+        {
+          "check": "4th execution fails closed: recovery_attempts_exhausted",
+          "observed": {
+            "attempts": 2,
+            "error": "recovery_attempts_exhausted",
+            "fail_closed": true,
+            "ok": false,
+            "slot": "G1"
+          },
+          "pass": true
+        },
+        {
+          "check": "budget still 3",
+          "observed": null,
+          "pass": true
+        },
+        {
+          "check": "independent verifier verdict == PASS",
+          "observed": [],
+          "pass": true
+        }
+      ],
+      "covers": [
+        "recovery bypass",
+        "replay-induced state change"
+      ],
+      "elapsed_s": 2.0,
+      "fault_source": "supervisor-delivered",
+      "id": "A22",
+      "pass": true,
+      "title": "Recovery-attempt limit: an operation that keeps crashing is not resumed forever",
+      "verifier": {
+        "expected": "PASS",
+        "failed_checks": [],
+        "verdict": "PASS"
+      }
+    }
+  ],
+  "schema": "cain42.stage10_14.v1",
+  "source_commit": "10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70",
+  "suite": "adversarial",
+  "total": 22
+}

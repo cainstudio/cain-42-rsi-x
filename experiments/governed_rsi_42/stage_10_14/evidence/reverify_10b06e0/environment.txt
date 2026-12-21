@@ -1,0 +1,7 @@
+commit=10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70 camp=reverify_10b06e0 code=/srv/cain42-stage10_14/code/10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70 start=2026-12-21T13:19:40Z
+Linux vultr 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 GNU/Linux
+Python 3.14.4
+cryptography 46.0.5
+sqlite 3.46.1
+setpriv from util-linux 2.41.3
+ptrace_scope=1

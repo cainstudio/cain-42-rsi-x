@@ -1,0 +1,1 @@
+{"error": "interrupted_operation_quarantined", "fail_closed": true, "ok": false, "reason": "recomputed_content_differs_from_pinned", "slot": "G1"}

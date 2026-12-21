@@ -1,0 +1,9 @@
+== A01(uninterrupted) vs crash_restart/run1
+   reports/summary.json
+EQUIVALENT: only reports/summary.json:generated_at (wall clock) differs
+== A01(uninterrupted) vs crash_restart/run2
+   reports/summary.json
+EQUIVALENT: only reports/summary.json:generated_at (wall clock) differs
+== A01(uninterrupted) vs crash_restart/run3
+   reports/summary.json
+EQUIVALENT: only reports/summary.json:generated_at (wall clock) differs

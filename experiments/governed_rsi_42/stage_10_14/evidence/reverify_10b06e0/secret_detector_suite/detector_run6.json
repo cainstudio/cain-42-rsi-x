@@ -1,0 +1,377 @@
+{
+  "suite": "secret_detector14",
+  "passed": 74,
+  "total": 74,
+  "results": [
+    {
+      "id": "E01 sshpass -p quoted",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E02 sshpass -p unquoted",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E03 sshpass -pATTACHED",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E04 mysql -pATTACHED",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E05 --password=VALUE",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E06 --password VALUE dq",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E07 env assignment",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E08 export quoted",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E09 echo | sudo -S",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E10 echo unquoted | sudo -S",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E11 URL user-info",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E12 curl -u",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E13 chpasswd",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E14 short secret (4)",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E15 escaped space",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E16 quoted with space",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E17 single quote via dq",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E18 dq+dollar inside sq",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E19 tab and trailing ws",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E20 leading-space history line",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E21 bare secret typed at prompt",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E22 bare short secret typed at prompt",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E23 secret as URL user name (git remote)",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "E24 git remote x-access-token form",
+      "pass": true,
+      "note": "extracted"
+    },
+    {
+      "id": "P01 detect sshpass -p quoted",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P02 detect sshpass -p unquoted",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P03 detect sshpass -pATTACHED",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P04 detect mysql -pATTACHED",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P05 detect --password=VALUE",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P06 detect --password VALUE dq",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P07 detect env assignment",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P08 detect export quoted",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P09 detect echo | sudo -S",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P10 detect echo unquoted | sudo -S",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P11 detect URL user-info",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P12 detect curl -u",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P13 detect chpasswd",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P14 detect short secret (4)",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P15 detect escaped space",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P16 detect quoted with space",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P17 detect single quote via dq",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P18 detect dq+dollar inside sq",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P19 detect tab and trailing ws",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P20 detect leading-space history line",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P21 detect bare secret typed at prompt",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P22 detect bare short secret typed at prompt",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P23 detect secret as URL user name (git remote)",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P24 detect git remote x-access-token form",
+      "pass": true,
+      "note": "2 finding(s)"
+    },
+    {
+      "id": "P21 JSON-escaped transcript line",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "P22 secret in prose (token match)",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "P23 short secret inside JSON",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "P24 CRLF line endings",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "N01 different secret same command",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "N02 near-misses/substrings not matched",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "N03 prose mentioning passwords is clean",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "N04 redacted placeholders are clean",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "N05 case-changed secret not matched (exact only)",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "F01 unbalanced quote on secret-bearing line -> error, still detected",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "F02 unparseable secret-bearing line w/o match -> error (fail closed)",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "F03 non-secret-bearing unbalanced quote -> no error",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "F04 malformed registry -> RegistryError",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "F05 world-readable registry refused",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "F06 missing registry -> RegistryError",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "F07 empty registry refused",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "F08 undecodable bytes still scanned",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "F09 CLI exit codes clean=0 finding=1 error=2",
+      "pass": true,
+      "note": "[0, 1, 2]"
+    },
+    {
+      "id": "F10 CLI output never contains the secret",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "A01 old G4 check misses every transcript-embedded multi-token history line",
+      "pass": true,
+      "note": "old missed 22/22"
+    },
+    {
+      "id": "A02 new detector catches every one of them",
+      "pass": true,
+      "note": "new caught 22/22"
+    },
+    {
+      "id": "A03 old check misses even the exact multi-token history lines (word vs line hash)",
+      "pass": true,
+      "note": "old caught 0/22"
+    },
+    {
+      "id": "A07 boundary: old check matches a bare alnum secret alone in plain text",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "A08 ...but misses it inside a JSON transcript; new detector catches it",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "A04 short secret: old check ignores <6 chars, new detector catches",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "A05 shell-escaped secret (backslash-space) caught",
+      "pass": true,
+      "note": ""
+    }
+  ]
+}

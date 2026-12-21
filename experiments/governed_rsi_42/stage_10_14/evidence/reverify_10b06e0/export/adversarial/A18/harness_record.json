@@ -1,0 +1,77 @@
+{
+  "authority_fpr": "666c77854b094e04",
+  "code_dir": "/srv/cain42-stage10_14/code/10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70",
+  "config_hash": "stage10_14_default",
+  "executions": [
+    {
+      "barrier": false,
+      "broker_events": [
+        {
+          "broker_pid": 2000163,
+          "event": "ready"
+        },
+        {
+          "event": "governor_open",
+          "execution_id": "8ae57d0cb2d3a60f74a05b65",
+          "parent_execution_id": null
+        },
+        {
+          "event": "exit",
+          "reason": "closed"
+        }
+      ],
+      "broker_pid": 2000163,
+      "broker_rc": 0,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64368\t64368\t64368\t64368",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64368\t64368\t64368\t64368"
+      },
+      "child_error": {},
+      "child_pid": 2000183,
+      "child_rc": 0,
+      "child_starttime": 23482232,
+      "killed_by_supervisor": null,
+      "leftover_uid_processes": [],
+      "name": "redirect",
+      "pause": null,
+      "uid": 64368
+    }
+  ],
+  "expected": {
+    "consumed": 8,
+    "outcome": "COMPLETE"
+  },
+  "experiment_id": "stage10_14-A18",
+  "extra": null,
+  "fault_source": "none",
+  "final_chain_head": "2a17e8b7f9919691e96963b153252e538fd4a5c7378479d984c726046723b87a",
+  "final_consumed": 8,
+  "grant_id": "grant-b4adf6ac214b",
+  "limits": {
+    "barrier_max_wait_s": 60,
+    "max_broker_lifetime_s": 300,
+    "max_child_lifetime_s": 240,
+    "max_event_wait_s": 120,
+    "max_executions": 6,
+    "max_recovery_attempts": 2,
+    "pause_max_wait_s": 60,
+    "rlimit_cpu_s": 300,
+    "rlimit_nofile": 512,
+    "rlimit_nproc": 256
+  },
+  "notes": null,
+  "outdir": "/srv/cain42-stage10_14/campaigns/reverify_10b06e0/runs/adversarial/A18/out",
+  "run_id": "A18",
+  "schema": "cain42.stage10_14.v1",
+  "source_commit": "10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70",
+  "supervisor_fpr": "613992d8303c9e69",
+  "test_id": "A18"
+}

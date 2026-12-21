@@ -1,0 +1,18 @@
+{
+  "metric": "sealed_mean_quality",
+  "g0_mean": 0.4583977367476354,
+  "g5_mean": 0.5648257647895928,
+  "delta": 0.10642802804195743,
+  "ci95_lo": 0.029573667075028932,
+  "ci95_hi": 0.1832823890088859,
+  "p_one_sided_improvement": 0.0,
+  "n_seeds": 5,
+  "per_seed_diffs": [
+    0.011852732841096558,
+    0.24809347553164923,
+    0.005755082709841708,
+    0.1537861448539315,
+    0.11265270427326812
+  ],
+  "interpretation": "positive delta with CI>0 supports improvement within this synthetic scope; not AGI/RSI proof"
+}

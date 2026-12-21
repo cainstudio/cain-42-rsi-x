@@ -1,0 +1,4 @@
+{"run": "run1", "ok": true, "elapsed_s": 9.591, "failed_checks": [], "harness_failure": null}
+{"run": "run2", "ok": true, "elapsed_s": 9.729, "failed_checks": [], "harness_failure": null}
+{"run": "run3", "ok": true, "elapsed_s": 9.826, "failed_checks": [], "harness_failure": null}
+{"n": 3, "n_ok": 3, "all_ok": true}

@@ -1,0 +1,95 @@
+{
+  "n": 7,
+  "n_ok": 7,
+  "all_ok": true,
+  "results": [
+    {
+      "case": "normal_push",
+      "expect": [
+        0,
+        true,
+        false
+      ],
+      "got": [
+        0,
+        true,
+        false
+      ],
+      "ok": true
+    },
+    {
+      "case": "remote_rejects",
+      "expect": [
+        1,
+        false,
+        true
+      ],
+      "got": [
+        1,
+        false,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "case": "remote_missing",
+      "expect": [
+        1,
+        false,
+        true
+      ],
+      "got": [
+        1,
+        false,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "case": "expected_artifact_missing",
+      "expect": [
+        1,
+        false,
+        true
+      ],
+      "got": [
+        1,
+        false,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "case": "main_without_allow",
+      "expect": [
+        1,
+        false,
+        true
+      ],
+      "got": [
+        1,
+        false,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "case": "stale_ok_marker_then_failure",
+      "expect": [
+        1,
+        false,
+        true
+      ],
+      "got": [
+        1,
+        false,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "case": "nothing_pushed_when_precheck_fails",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "authority_fpr": "57de60df887aa59c",
+  "code_dir": "/srv/cain42-stage10_14/code/10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70",
+  "config_hash": "stage10_14_default",
+  "executions": [
+    {
+      "barrier": false,
+      "broker_events": [
+        {
+          "broker_pid": 2000252,
+          "event": "ready"
+        },
+        {
+          "event": "governor_open",
+          "execution_id": "ce9cb7a37c6a901e1f9a0ed1",
+          "parent_execution_id": null
+        },
+        {
+          "event": "exit",
+          "reason": "child_died_before_connect"
+        }
+      ],
+      "broker_pid": 2000252,
+      "broker_rc": 0,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64370\t64370\t64370\t64370",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64370\t64370\t64370\t64370"
+      },
+      "child_error": {},
+      "child_pid": 2000253,
+      "child_rc": 0,
+      "child_starttime": 23483321,
+      "killed_by_supervisor": null,
+      "leftover_uid_processes": [
+        "2000255"
+      ],
+      "name": "orphan",
+      "pause": null,
+      "uid": 64370
+    }
+  ],
+  "expected": {
+    "consumed": 0,
+    "outcome": "PROBE"
+  },
+  "experiment_id": "stage10_14-A19",
+  "extra": null,
+  "fault_source": "none",
+  "final_chain_head": "e8788b1ed99e0968fd6e2340c95d190b40b876d94bcc4f0493f840867167ef85",
+  "final_consumed": 0,
+  "grant_id": "grant-8adbe5ed5616",
+  "limits": {
+    "barrier_max_wait_s": 60,
+    "max_broker_lifetime_s": 300,
+    "max_child_lifetime_s": 240,
+    "max_event_wait_s": 120,
+    "max_executions": 6,
+    "max_recovery_attempts": 2,
+    "pause_max_wait_s": 60,
+    "rlimit_cpu_s": 300,
+    "rlimit_nofile": 512,
+    "rlimit_nproc": 256
+  },
+  "notes": null,
+  "outdir": "/srv/cain42-stage10_14/campaigns/reverify_10b06e0/runs/adversarial/A19/out",
+  "run_id": "A19",
+  "schema": "cain42.stage10_14.v1",
+  "source_commit": "10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70",
+  "supervisor_fpr": "020c123d831b5911",
+  "test_id": "A19"
+}

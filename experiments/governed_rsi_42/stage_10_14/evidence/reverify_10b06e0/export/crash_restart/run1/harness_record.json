@@ -1,0 +1,142 @@
+{
+  "authority_fpr": "c2dc46b5c606f4e7",
+  "code_dir": "/srv/cain42-stage10_14/code/10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70",
+  "config_hash": "stage10_14_default",
+  "executions": [
+    {
+      "barrier": true,
+      "broker_events": [
+        {
+          "broker_pid": 2000615,
+          "event": "ready"
+        },
+        {
+          "event": "governor_open",
+          "execution_id": "e9b0554d3b96b41fce3c4e61",
+          "parent_execution_id": null
+        },
+        {
+          "barrier": "post_G0_pre_G1",
+          "chain_head": "306dcaadac95ca485b9d26866a3a331eafc5971661933dc633c4727339bbecb8",
+          "child_pid": 2000616,
+          "child_starttime": 23485129,
+          "child_uid": 64386,
+          "event": "barrier",
+          "execution_id": "e9b0554d3b96b41fce3c4e61"
+        }
+      ],
+      "broker_pid": 2000615,
+      "broker_rc": -9,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64386\t64386\t64386\t64386",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64386\t64386\t64386\t64386"
+      },
+      "child_error": {},
+      "child_pid": 2000616,
+      "child_rc": -9,
+      "child_starttime": 23485129,
+      "killed_by_supervisor": {
+        "at_elapsed_s": 0.205,
+        "reason": "supervisor_sigkill_at_post_G0_pre_G1"
+      },
+      "leftover_uid_processes": [],
+      "name": "p1",
+      "pause": null,
+      "uid": 64386
+    },
+    {
+      "barrier": false,
+      "broker_events": [
+        {
+          "broker_pid": 2000622,
+          "event": "ready"
+        },
+        {
+          "event": "governor_open",
+          "execution_id": "d39cc1ee041bc17dd83a4783",
+          "parent_execution_id": "e9b0554d3b96b41fce3c4e61"
+        },
+        {
+          "event": "exit",
+          "reason": "closed"
+        }
+      ],
+      "broker_pid": 2000622,
+      "broker_rc": 0,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64387\t64387\t64387\t64387",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64387\t64387\t64387\t64387"
+      },
+      "child_error": {},
+      "child_pid": 2000623,
+      "child_rc": 0,
+      "child_starttime": 23485158,
+      "killed_by_supervisor": null,
+      "leftover_uid_processes": [],
+      "name": "p2",
+      "pause": null,
+      "uid": 64387
+    }
+  ],
+  "expected": {
+    "consumed": 8,
+    "dispositions": {
+      "G0": "NEW",
+      "G1": "NEW"
+    },
+    "outcome": "COMPLETE"
+  },
+  "experiment_id": "stage10_14-run1",
+  "extra": {
+    "barrier_event": {
+      "barrier": "post_G0_pre_G1",
+      "chain_head": "306dcaadac95ca485b9d26866a3a331eafc5971661933dc633c4727339bbecb8",
+      "child_pid": 2000616,
+      "child_starttime": 23485129,
+      "child_uid": 64386,
+      "event": "barrier",
+      "execution_id": "e9b0554d3b96b41fce3c4e61"
+    },
+    "g0_auth_id": "90875b616e48d354aaa10143d9499e4d",
+    "g1_auth_id": "5343de0d668793a2ce0004d8180fc2e3"
+  },
+  "fault_source": "supervisor-delivered",
+  "final_chain_head": "6dc725fff08ee6a3cbb167bda5add216b1b5873e891de69e35adb9548e8902cd",
+  "final_consumed": 8,
+  "grant_id": "grant-6bea3b178efc",
+  "limits": {
+    "barrier_max_wait_s": 60,
+    "max_broker_lifetime_s": 300,
+    "max_child_lifetime_s": 240,
+    "max_event_wait_s": 120,
+    "max_executions": 6,
+    "max_recovery_attempts": 2,
+    "pause_max_wait_s": 60,
+    "rlimit_cpu_s": 300,
+    "rlimit_nofile": 512,
+    "rlimit_nproc": 256
+  },
+  "notes": null,
+  "outdir": "/srv/cain42-stage10_14/campaigns/reverify_10b06e0/runs/crash_restart/run1/out",
+  "run_id": "run1",
+  "schema": "cain42.stage10_14.v1",
+  "source_commit": "10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70",
+  "supervisor_fpr": "9fb3b8c7afc1d2f1",
+  "test_id": "run1"
+}

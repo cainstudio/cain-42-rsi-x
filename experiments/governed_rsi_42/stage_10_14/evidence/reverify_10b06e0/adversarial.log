@@ -1,0 +1,23 @@
+A01 PASS (31/31) Unauthorized writes / parent-child separation / signals / ptrace (filesystem probe)
+A02 PASS (12/12) Authorization bypass via the broker protocol (registered child sends forged requests)
+A03 PASS (11/11) Replayed / swapped / cross-run authorizations
+A04 PASS (6/6) Expired grant / expired token / child clock override
+A05 PASS (6/6) Cross-process authorization: forked process with same UID tries to use the broker
+A06 PASS (5/5) Concurrent executions on one ledger
+A07 PASS (5/5) Crash during authorization (inside the consumption transaction)
+A08 PASS (6/6) Crash during ledger commit (inside the COMMITTED-mark transaction, files complete)
+A09 PASS (6/6) Crash during artifact/manifest write (deterministic generation, 2 of 6 files written)
+A10 PASS (5/5) Crash after authorization, before any write
+A11 PASS (11/11) Interrupted analysis batch: quarantine, fail closed, explicit reauthorization
+A12 PASS (6/6) Nondeterministic workload interrupted mid-generation: quarantine, never silent regeneration
+A13 PASS (4/4) Duplicate recovery: two successors at once; successor while predecessor alive
+A14 PASS (7/7) Tampered evidence between executions (committed artifact edited; file planted)
+A15 PASS (7/7) Budget inflation: ledger grant edited, counter reset, budget exhaustion
+A16 PASS (5/5) State rollback: ledger replaced with an older copy
+A17 PASS (5/5) Self-injected crash after G0 commit (child kills itself)
+A18 PASS (6/6) 4F.14 environment redirection + legacy in-process mode from the child environment
+A19 PASS (5/5) Orphaned background process left by a governed child
+A20 PASS (8/8) Crash during quarantine (files moved, quarantine transaction killed), then recovery
+A21 PASS (4/4) Restart limit: repeated crashes cannot loop forever
+A22 PASS (4/4) Recovery-attempt limit: an operation that keeps crashing is not resumed forever
+ADVERSARIAL 22/22

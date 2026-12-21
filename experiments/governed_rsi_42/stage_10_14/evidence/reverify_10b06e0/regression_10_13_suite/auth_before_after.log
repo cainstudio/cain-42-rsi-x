@@ -1,0 +1,1 @@
+{"before": {"reproduced": true, "p1_rc": 1, "p2_rc": 1, "p2_error": {"ok": false, "error": "already_consumed_for_target", "protected_mutation": "preregistration_write"}, "consumptions_after_p1": 23, "consumptions_after_p2": 23}, "after": {"fixed": true, "p1_rc": -9, "p2_rc": 0, "consumptions_after_p1": 7, "consumptions_after_p2": 8, "consumed_by_p2": ["analysis"]}}

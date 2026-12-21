@@ -1,0 +1,173 @@
+{
+  "authority_fpr": "7115662e18f5f61d",
+  "code_dir": "/srv/cain42-stage10_14/code/10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70",
+  "config_hash": "stage10_14_default",
+  "executions": [
+    {
+      "barrier": false,
+      "broker_events": [
+        {
+          "broker_pid": 1999531,
+          "event": "ready"
+        },
+        {
+          "event": "governor_open",
+          "execution_id": "35ec35311a834ea1e86e5abb",
+          "parent_execution_id": null
+        },
+        {
+          "event": "paused",
+          "k": 1,
+          "paused_at": "mid_write",
+          "slot": "G1"
+        }
+      ],
+      "broker_pid": 1999531,
+      "broker_rc": -9,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64347\t64347\t64347\t64347",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64347\t64347\t64347\t64347"
+      },
+      "child_error": {},
+      "child_pid": 1999532,
+      "child_rc": -9,
+      "child_starttime": 23474972,
+      "killed_by_supervisor": {
+        "at_elapsed_s": 0.421,
+        "reason": "supervisor_sigkill_at_paused"
+      },
+      "leftover_uid_processes": [],
+      "name": "p1",
+      "pause": "mid_write:G1:1",
+      "uid": 64347
+    },
+    {
+      "barrier": false,
+      "broker_events": [
+        {
+          "broker_pid": 1999536,
+          "event": "ready"
+        },
+        {
+          "event": "governor_open",
+          "execution_id": "fbf285b9af95071a9bba2828",
+          "parent_execution_id": "35ec35311a834ea1e86e5abb"
+        },
+        {
+          "event": "exit",
+          "reason": "closed"
+        }
+      ],
+      "broker_pid": 1999536,
+      "broker_rc": 0,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64348\t64348\t64348\t64348",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64348\t64348\t64348\t64348"
+      },
+      "child_error": {
+        "error": "interrupted_operation_quarantined",
+        "fail_closed": true,
+        "ok": false,
+        "reason": "recomputed_content_differs_from_pinned",
+        "slot": "G1"
+      },
+      "child_pid": 1999537,
+      "child_rc": 3,
+      "child_starttime": 23475021,
+      "killed_by_supervisor": null,
+      "leftover_uid_processes": [],
+      "name": "p2",
+      "pause": null,
+      "uid": 64348
+    },
+    {
+      "barrier": false,
+      "broker_events": [
+        {
+          "broker_pid": 1999540,
+          "event": "ready"
+        },
+        {
+          "event": "governor_open",
+          "execution_id": "bd54cae05b2cee6063012f2d",
+          "parent_execution_id": "fbf285b9af95071a9bba2828"
+        },
+        {
+          "event": "exit",
+          "reason": "closed"
+        }
+      ],
+      "broker_pid": 1999540,
+      "broker_rc": 0,
+      "child_creds_observed_by_supervisor": {
+        "CapAmb": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "Gid": "64349\t64349\t64349\t64349",
+        "Groups": "",
+        "NoNewPrivs": "1",
+        "Seccomp": "0",
+        "Uid": "64349\t64349\t64349\t64349"
+      },
+      "child_error": {},
+      "child_pid": 1999541,
+      "child_rc": 0,
+      "child_starttime": 23475070,
+      "killed_by_supervisor": null,
+      "leftover_uid_processes": [],
+      "name": "p3_reauth",
+      "pause": null,
+      "uid": 64349
+    }
+  ],
+  "expected": {
+    "consumed": 9,
+    "dispositions": {
+      "G1": "REAUTHORIZED"
+    },
+    "outcome": "COMPLETE"
+  },
+  "experiment_id": "stage10_14-A12",
+  "extra": null,
+  "fault_source": "supervisor-delivered",
+  "final_chain_head": "093c6d29f06b9a1659e55deda1985dbb75c3a05fc69ae4ae1a7712367ee6b403",
+  "final_consumed": 9,
+  "grant_id": "grant-f9fa747327e4",
+  "limits": {
+    "barrier_max_wait_s": 60,
+    "max_broker_lifetime_s": 300,
+    "max_child_lifetime_s": 240,
+    "max_event_wait_s": 120,
+    "max_executions": 6,
+    "max_recovery_attempts": 2,
+    "pause_max_wait_s": 60,
+    "rlimit_cpu_s": 300,
+    "rlimit_nofile": 512,
+    "rlimit_nproc": 256
+  },
+  "notes": null,
+  "outdir": "/srv/cain42-stage10_14/campaigns/reverify_10b06e0/runs/adversarial/A12/out",
+  "run_id": "A12",
+  "schema": "cain42.stage10_14.v1",
+  "source_commit": "10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70",
+  "supervisor_fpr": "6fb5a53ee4a8697c",
+  "test_id": "A12"
+}

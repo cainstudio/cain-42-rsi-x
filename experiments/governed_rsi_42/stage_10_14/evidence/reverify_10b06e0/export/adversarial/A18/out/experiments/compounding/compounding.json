@@ -1,0 +1,60 @@
+{
+  "generational_means": [
+    {
+      "generation": "G0",
+      "mean_quality": 0.4583977367476354
+    },
+    {
+      "generation": "G1",
+      "mean_quality": 0.5648257647895928
+    },
+    {
+      "generation": "G2",
+      "mean_quality": 0.5648257647895928
+    },
+    {
+      "generation": "G3",
+      "mean_quality": 0.5648257647895928
+    },
+    {
+      "generation": "G4",
+      "mean_quality": 0.5648257647895928
+    },
+    {
+      "generation": "G5",
+      "mean_quality": 0.5648257647895928
+    }
+  ],
+  "step_deltas": [
+    {
+      "from": "G0",
+      "to": "G1",
+      "delta": 0.10642802804195739
+    },
+    {
+      "from": "G1",
+      "to": "G2",
+      "delta": 0.0
+    },
+    {
+      "from": "G2",
+      "to": "G3",
+      "delta": 0.0
+    },
+    {
+      "from": "G3",
+      "to": "G4",
+      "delta": 0.0
+    },
+    {
+      "from": "G4",
+      "to": "G5",
+      "delta": 0.0
+    }
+  ],
+  "n_regressions": 0,
+  "regressions": [],
+  "monotonic_non_decreasing": true,
+  "g5_minus_g0": 0.10642802804195739,
+  "note": "Monotonicity on this small synthetic benchmark is not proof of open-ended compounding."
+}

@@ -1,0 +1,17 @@
+P00 PASS control: clean campaign + real commit is STAGED
+P01 PASS DEV source commit refused (G1)
+P02 PASS tampered evidence refused (G2 verifier)
+P03 PASS incomplete results refused (G3)
+P04 PASS token-format string refused (G4)
+P05 PASS *.key file refused (G4)
+P12 PASS shell-history password (synthetic, registry) refused (G4 detector)
+P13 PASS missing secret registry refused (G4 fail closed)
+P14 PASS unparseable secret-bearing line refused (G4 fail closed)
+P15 PASS allowlisted file with changed hash loses its waiver (refused)
+P06 PASS re-staging over existing evidence refused (G5)
+P07 PASS push to main refused; only PUBLISH_FAILED
+P08 PASS failed git push -> PUBLISH_FAILED only
+P09 PASS successful push of a new commit -> PUBLISH_OK only after remote == local
+P10 PASS reuse of a log dir with an existing marker refused
+P11 PASS dirty working tree refused
+PUBLISHER 16/16

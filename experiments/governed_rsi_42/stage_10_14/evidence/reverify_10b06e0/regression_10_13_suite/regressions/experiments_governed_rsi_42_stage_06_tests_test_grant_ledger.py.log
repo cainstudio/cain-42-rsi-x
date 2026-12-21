@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "passed": 6,
+  "total": 6,
+  "results": [
+    [
+      "two_ops_ok",
+      true
+    ],
+    [
+      "third_exhausted",
+      true
+    ],
+    [
+      "generation_limit",
+      true
+    ],
+    [
+      "expired",
+      true
+    ],
+    [
+      "revoked",
+      true
+    ],
+    [
+      "concurrent_budget",
+      true
+    ]
+  ]
+}

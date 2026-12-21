@@ -29,7 +29,7 @@ Credentials are identified only by **fingerprint**, meaning the first 12 (tokens
 | `d9c8e890e258` | GitHub classic PAT | Claude Code prompt history; 2 session transcripts; opencode local DB | **COMPROMISED.** Revoke |
 | `099e730788c4` | GitHub classic PAT | embedded in the remote URL of a scratch clone under `/tmp/opencode/…/.git/config`; opencode local DB | **COMPROMISED.** Revoke |
 | `5cdf10d60a98` | GitHub OAuth token (Copilot CLI) | Copilot config file | Treat as exposed. Revoke or re-login |
-| `766b5b8dd2`, `37e3f48167` | passwords seen in shell history | `~/.bash_history` (**25 lines removed**, exact matches only; file mode 0600 kept); one Claude Code session transcript of this audit (it echoed shell history before the cleanup) | **COMPROMISED.** Rotate now |
+| P1, P2 (fingerprints withdrawn, see erratum E2) | passwords seen in shell history | `~/.bash_history` (**25 lines removed**, exact matches only; file mode 0600 kept); one Claude Code session transcript of this audit (it echoed shell history before the cleanup) | **COMPROMISED.** Rotate now |
 
 These are **not** credentials:
 - `bf4722b7db40`: a synthetic test fixture in the leak-guard tests;
@@ -40,7 +40,7 @@ These are **not** credentials:
 2. Read no secret values into any log or commit. All matching was done by fingerprint.
 3. Repository audit:
    - the remote URL has no credentials;
-   - 1287 unique blobs on all branches were scanned for GitHub token formats, PEM private keys and both password fingerprints: **0 hits**;
+   - 1287 unique blobs on all branches were scanned for GitHub token formats, PEM private keys and both password fingerprints: **0 hits** (the password part of this check was defective; see erratum E1);
    - the publisher gate repeats this scan on every file it publishes (G4).
 4. Stage 10.14 evidence contains:
    - **no** private keys (the export excludes `*.key`; gate G4 refuses them);
@@ -49,7 +49,7 @@ These are **not** credentials:
 
 ### Actions pending (user, in this order)
 1. **Revoke** `4cac0b32ba64`, `b41536467fcc`, `d9c8e890e258` and `099e730788c4` in GitHub → Settings → Developer settings → Personal access tokens (classic). Also revoke the Copilot OAuth grant, or log out of Copilot.
-2. **Rotate** both passwords (`766b5b8dd2`, `37e3f48167`) wherever they are used.
+2. **Rotate** both passwords (P1, P2) wherever they are used.
 3. After confirming revocation, the agent will remove:
    - `~/.git-credentials`;
    - the `credential.helper store` and `credential.https://github.com.username` lines in `~/.gitconfig`;
@@ -68,3 +68,33 @@ These are **not** credentials:
 
 ### What is NOT claimed
 Credentials are **not** claimed secure. The live validity of the tokens could not be checked: an attempted API check was blocked by the session's safety policy and was not retried. Until steps 1–4 are confirmed, every listed credential must be treated as valid and in an attacker's hands.
+
+## Errata and remediation status (added after 10b06e0)
+
+**E1: the 82195df password check was defective.** G4 hashed single words and compared them with fingerprints of whole
+shell-history lines, so it could not match either password. Every "0 password hits" claim made with it (above, and in the
+82195df publication checks) is withdrawn. Token, PEM and `*.key` checks were not affected. 10b06e0 replaces it with
+`publish/secret_detector14.py`: exact matching by HMAC against a private registry kept off the repository, shell-aware candidate
+extraction, and fail-closed handling. Tests: `publish/test_secret_detector14.py` (74 cases), publisher self-test P12-P15.
+
+**E2: the password fingerprints are withdrawn.** Each password was a whole history line, so the "line fingerprints" in earlier
+versions of this file and of `publish/publish14.py` (commit f523a8d) are truncated SHA-256 hashes of the passwords (40 bits).
+They are not a usable secret, but they can confirm a guess. They are no longer in the current tree. They stay in history,
+because history is not rewritten. **Rotation is the remedy**: once P1 and P2 are rotated, the fingerprints have no value.
+
+**Status (2026-12-21), as stated by the owner and checked locally:**
+
+| Item | Status |
+|---|---|
+| Tokens C1-C5 (the 5 fingerprints above) | **NOT revoked.** Treat as live |
+| Passwords P1, P2 | **NOT rotated** |
+| Replacement fine-grained token | Not installed |
+| Root opencode agent (R1) | **Terminated** with owner authorization (3 processes, identity-checked). No restart at 0/60/300 s; no publisher or repository writer observed. The binary is still installed |
+| Historical copies | Exact secrets redacted in place, nothing deleted: prompt history, 4 old session transcripts, opencode DB (integrity ok, vacuumed). Registry rescan: 0 matches |
+| Active credential stores (4) | **Untouched**, waiting for revocation |
+| Current audit-session transcript | Still holds P1, P2. To be redacted after the session ends |
+
+**Public repository scan:** see `evidence/reverify_10b06e0/PUBLICATION_SECRET_SCAN.json`. It covers every object reachable on the
+public remote (anonymous clone) and on the local branch, checked against the private registry (C1-C5, P1, P2) plus token and PEM patterns.
+
+The incident is **not contained** while any credential above is live.

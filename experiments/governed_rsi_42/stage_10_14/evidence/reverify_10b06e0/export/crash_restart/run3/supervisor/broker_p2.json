@@ -1,0 +1,21 @@
+{
+  "outdir": "/srv/cain42-stage10_14/campaigns/reverify_10b06e0/runs/crash_restart/run3/out",
+  "ledger_path": "/srv/cain42-stage10_14/campaigns/reverify_10b06e0/runs/crash_restart/run3/ledger/ledger.db",
+  "pubkey_path": "/srv/cain42-stage10_14/campaigns/reverify_10b06e0/runs/crash_restart/run3/authority/authority_ed25519.pub.hex",
+  "token_dir": "/srv/cain42-stage10_14/campaigns/reverify_10b06e0/runs/crash_restart/run3/tokens",
+  "grant_id": "grant-d91bfc99ebec",
+  "experiment_id": "stage10_14-run3",
+  "source_commit": "10b06e0ac0e7d00c37b9aeaa25eafe74d99cbb70",
+  "config_hash": "stage10_14_default",
+  "anchor_path": "/srv/cain42-stage10_14/campaigns/reverify_10b06e0/runs/crash_restart/run3/anchors/anchors.jsonl",
+  "quarantine_dir": "/srv/cain42-stage10_14/campaigns/reverify_10b06e0/runs/crash_restart/run3/quarantine",
+  "max_recovery": 2,
+  "max_executions": 6,
+  "pause": null,
+  "socket_path": "/srv/cain42-stage10_14/campaigns/reverify_10b06e0/runs/crash_restart/run3/sock/p2.sock",
+  "child_uid": 64391,
+  "broker_max_lifetime_s": 300,
+  "barrier_max_wait_s": 60,
+  "pause_max_wait_s": 60,
+  "barrier_enabled": false
+}

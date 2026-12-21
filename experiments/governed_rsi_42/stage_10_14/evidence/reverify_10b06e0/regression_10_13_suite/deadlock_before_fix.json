@@ -1,0 +1,227 @@
+{
+  "what": "original Stage 10.12 harness vs. archived broken run_rsix.py",
+  "external_deadline_s": 20.0,
+  "parent_still_blocked_at_deadline": true,
+  "parent_wchan_at_deadline": "wait_for_partner",
+  "parent_rc_after_external_kill": -9,
+  "child_seen_as_zombie": true,
+  "samples": [
+    {
+      "t_s": 0.0,
+      "parent_wchan": "0",
+      "parent_state": "R (running)",
+      "children": []
+    },
+    {
+      "t_s": 1.0,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 2.0,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 3.0,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 4.0,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 5.0,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 6.0,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 7.0,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 8.0,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 9.01,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 10.01,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 11.01,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 12.01,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 13.01,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 14.01,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 15.01,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 16.01,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 17.01,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 18.01,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    },
+    {
+      "t_s": 19.01,
+      "parent_wchan": "wait_for_partner",
+      "parent_state": "S (sleeping)",
+      "children": [
+        {
+          "pid": 2000913,
+          "state": "Z (zombie)"
+        }
+      ]
+    }
+  ],
+  "harness_output_tail": "",
+  "reproduced": true
+}

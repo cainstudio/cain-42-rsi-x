@@ -1,0 +1,10 @@
+{
+  "generation": 0,
+  "parent_generation": null,
+  "inherited_mechanism": null,
+  "inherited_policy": null,
+  "adopted_mechanism": "baseline_g0",
+  "adopted_policy": "policy_g0",
+  "mechanism_changed": false,
+  "policy_changed": false
+}

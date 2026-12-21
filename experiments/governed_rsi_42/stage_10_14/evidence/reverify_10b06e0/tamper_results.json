@@ -1,0 +1,318 @@
+{
+  "bases": {
+    "complete": "/srv/cain42-stage10_14/campaigns/reverify_10b06e0/export/crash_restart/run1",
+    "failclosed": "/srv/cain42-stage10_14/campaigns/reverify_10b06e0/export/adversarial/A15b",
+    "quarantine": "/srv/cain42-stage10_14/campaigns/reverify_10b06e0/export/adversarial/A11"
+  },
+  "passed": 20,
+  "results": [
+    {
+      "base": "complete",
+      "class": "-",
+      "expected": "PASS",
+      "failed_checks": [],
+      "id": "T00",
+      "must_fail": [],
+      "pass": true,
+      "tamper": "control: unmodified",
+      "verdict": "PASS"
+    },
+    {
+      "base": "complete",
+      "class": "i",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V01",
+        "V07"
+      ],
+      "id": "T01",
+      "must_fail": [
+        "V01",
+        "V07"
+      ],
+      "pass": true,
+      "tamper": "output file modified",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "complete",
+      "class": "i",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V01",
+        "V07"
+      ],
+      "id": "T02",
+      "must_fail": [
+        "V01",
+        "V07"
+      ],
+      "pass": true,
+      "tamper": "output file deleted",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "complete",
+      "class": "i",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V01",
+        "V07"
+      ],
+      "id": "T03",
+      "must_fail": [
+        "V01",
+        "V07"
+      ],
+      "pass": true,
+      "tamper": "unaccounted file planted",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "complete",
+      "class": "i",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V01",
+        "V07"
+      ],
+      "id": "T04",
+      "must_fail": [
+        "V01",
+        "V07"
+      ],
+      "pass": true,
+      "tamper": "ledger artifact hash edited",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "complete",
+      "class": "i",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V01",
+        "V09"
+      ],
+      "id": "T05",
+      "must_fail": [
+        "V01",
+        "V09"
+      ],
+      "pass": true,
+      "tamper": "harness record pid edited",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "complete",
+      "class": "i",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V01",
+        "V02"
+      ],
+      "id": "T06",
+      "must_fail": [
+        "V01",
+        "V02"
+      ],
+      "pass": true,
+      "tamper": "anchor log truncated to first entry",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "complete",
+      "class": "i",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V01"
+      ],
+      "id": "T07",
+      "must_fail": [
+        "V01"
+      ],
+      "pass": true,
+      "tamper": "seal signature corrupted",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "complete",
+      "class": "i",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V01"
+      ],
+      "id": "T08",
+      "must_fail": [
+        "V01"
+      ],
+      "pass": true,
+      "tamper": "rogue key re-seal, trusted keys unchanged",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "complete",
+      "class": "ii",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V09"
+      ],
+      "id": "T09",
+      "must_fail": [
+        "V09"
+      ],
+      "pass": true,
+      "tamper": "CRASH_DETECTED deleted, chain rehashed",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "complete",
+      "class": "ii",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V05"
+      ],
+      "id": "T10",
+      "must_fail": [
+        "V05"
+      ],
+      "pass": true,
+      "tamper": "fabricated extra consumption",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "complete",
+      "class": "ii",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V03"
+      ],
+      "id": "T11",
+      "must_fail": [
+        "V03"
+      ],
+      "pass": true,
+      "tamper": "grant budget inflated in ledger row",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "complete",
+      "class": "ii",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V04"
+      ],
+      "id": "T12",
+      "must_fail": [
+        "V04"
+      ],
+      "pass": true,
+      "tamper": "journaled token field altered",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "complete",
+      "class": "ii",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V10"
+      ],
+      "id": "T13",
+      "must_fail": [
+        "V10"
+      ],
+      "pass": true,
+      "tamper": "fake COMPLETED_FROM_DISK disposition",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "complete",
+      "class": "ii",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V09"
+      ],
+      "id": "T14",
+      "must_fail": [
+        "V09"
+      ],
+      "pass": true,
+      "tamper": "execution UID duplicated",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "complete",
+      "class": "ii",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V09"
+      ],
+      "id": "T15",
+      "must_fail": [
+        "V09"
+      ],
+      "pass": true,
+      "tamper": "generation lineage rewritten with consistent hashes",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "quarantine",
+      "class": "ii",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V08"
+      ],
+      "id": "T16",
+      "must_fail": [
+        "V08"
+      ],
+      "pass": true,
+      "tamper": "quarantined file modified",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "failclosed",
+      "class": "ii",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V11"
+      ],
+      "id": "T17",
+      "must_fail": [
+        "V11"
+      ],
+      "pass": true,
+      "tamper": "fail-closed run reported as COMPLETE",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "quarantine",
+      "class": "ii",
+      "expected": "FAIL",
+      "failed_checks": [
+        "V04",
+        "V05",
+        "V06"
+      ],
+      "id": "T18",
+      "must_fail": [
+        "V05"
+      ],
+      "pass": true,
+      "tamper": "quarantine evidence deleted",
+      "verdict": "FAIL"
+    },
+    {
+      "base": "complete",
+      "class": "ii",
+      "expected": "PASS",
+      "failed_checks": [],
+      "id": "T19",
+      "must_fail": [],
+      "pass": true,
+      "tamper": "control: compromised key, no semantic change",
+      "verdict": "PASS"
+    }
+  ],
+  "suite": "verifier_tamper",
+  "total": 20
+}
