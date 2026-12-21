@@ -24,7 +24,7 @@ Nothing here is a proof of RSI. Local passes are the project's own checks, not i
 | Second-order ("the improver improves the improver") | Published run inconclusive (p=0.314). Preregistered rerun positive (+0.042) but deterministic and contradicting the published run | **Not established** |
 | Governance: crash-safe, budget-bounded generational execution | Stage 10.13: 3/3 real SIGKILL runs. Stage 10.14: privilege-separated broker, adversarial 22/22, crash/restart 3/3, tamper 20/20 | **Engineering PASS within scope; programme status PARTIAL** |
 | Scientific validity of the legacy evaluator | Finding E0: legacy parameter-mechanism scores depend only on the mechanism id | **Problem found and disclosed.** Stage 11 replaces the evaluator |
-| Stage 11 (statistically gated, library-learning search) | Code plus pilot: the gate rejected all 6 candidates | **Work in progress.** No improvement claimed |
+| Stage 11 (statistically gated, library-learning search) | [Preregistered experiment](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage11-2026-12-21/experiments/stage_11/evidence/main_8638daf/REPORT.md): +0.037 vs best fixed baseline (lower bound +0.026), +0.022 vs random search; 8/8 retained improvements held on untouched tasks | **Mixed.** Not better than the legacy loop; ablations null; plateau after one improvement in 7/8 lineages; second-order not tested |
 | Independent external replication | None | **Not established** |
 
 ## Fastest check (under a minute, read-only)

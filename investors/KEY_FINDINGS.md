@@ -43,7 +43,20 @@ Stage 11 changes how improvement is measured:
 - **a paired statistical retain/reject gate** on fresh validation tasks;
 - **hash-chained, resumable lineages.**
 
-First pilot (not preregistered): the gate **rejected all 6 candidates**. The apparent dev-set gains did not survive fresh
-validation, which is exactly the failure the old pipeline could not detect. Not done yet: a preregistered experiment, equal-compute
-controls, ablations and an untouched test.
-Status: [`experiments/stage_11/STAGE_11_STATUS.md`](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage11-2026-12-21/experiments/stage_11/STAGE_11_STATUS.md).
+**Preregistered experiment (2026-12-21, [report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage11-2026-12-21/experiments/stage_11/evidence/main_8638daf/REPORT.md)).** The plan, code and verifier were
+frozen and pushed before the run (commit `8638daf`). Design: 6 arms, 8 independent lineages each, 8 generations, equal compute,
+scored on untouched test tasks. An independent verifier with its own interpreter re-scored every program: PASS.
+
+| Result | Verdict |
+|---|---|
+| Beats the best fixed baseline: +0.037 (lower bound +0.026) | **Supported** |
+| Beats random program search at equal compute: +0.022 (lower bound +0.007) | **Supported** |
+| Beats the legacy RSI-X loop | Not supported (+0.004). Re-scored fairly, the legacy loop is about as good |
+| Library learning helps / weakness targeting helps | Not supported (+0.009 / +0.014) |
+| Statistical gate validity | Not supported as preregistered: the preregistered null turned out to be a real difference. A post-hoc valid null puts false retains at 3.5-8% |
+| Unseen budget and untouched domains (exploratory) | Positive (+0.025 / +0.032) |
+| Crash-safe continuity: SIGKILL, fresh process, tampering refused | **Supported** |
+
+**Closure gap, measured:** every retained improvement held up on untouched tasks (8/8). But 7 of 8 lineages improved once
+and then stopped. One lineage found a new weakness and improved again using primitives it had invented and inherited:
+the pattern full closure needs, seen once, not repeatably. Second-order improvement was not tested.

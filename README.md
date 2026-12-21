@@ -55,14 +55,14 @@ CAIN-42 investigates five connected capabilities:
 | Branch | What it contains | Status |
 |---|---|---|
 | [`campaign-governed-rsi-stage10-14-2026-12-21`](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage10-14-2026-12-21) | Privilege-separated governance broker (governed run under a fresh unprivileged UID), offline verifier, and evidence: adversarial 22/22, real SIGKILL crash/restart with a fresh process 3/3, tamper 20/20, verifier 28/28 as expected. An anonymous clone re-verified it after publication | **PARTIAL.** Self-run, NOT externally replicated. The credential incident is not fully contained |
-| [`campaign-governed-rsi-stage11-2026-12-21`](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage11-2026-12-21) | Stage 11 work in progress, plus **finding E0** | **WORK IN PROGRESS.** No improvement is claimed |
+| [`campaign-governed-rsi-stage11-2026-12-21`](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage11-2026-12-21) | Finding E0, plus the **first preregistered Stage 11 experiment** ([report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage11-2026-12-21/experiments/stage_11/evidence/main_8638daf/REPORT.md)): 6 arms x 8 lineages x 8 generations, equal compute, untouched test tasks, independent verifier PASS | **Mixed.** S11 beats the best fixed baseline (+0.037) and random search (+0.022). It does not beat the legacy loop, and the ablations show no contribution from library learning or targeting. Lineages plateau after one improvement. Second-order not tested |
 
 **Finding E0 (reproducible: `experiments/stage_11/E0_legacy_degeneracy.py`).** On the original RSI-X domains, every legacy
 *parameter* mechanism spends its whole oracle budget in warm-up, so strategy and parameters have no effect. The score depends
 only on the mechanism id that seeds the evaluator's noise (a 0.11-0.16 spread across ids). Improvements between parameter
 mechanisms are therefore unsupported. The RSI-X headline numbers below were produced under the same id-keyed noise and need
 re-measurement with common random numbers; until then, treat them as unverified. Stage 11 replaces that evaluator and gates
-every retain decision with a paired statistical test. In its first (non-preregistered) pilot, the gate rejected all 6 candidates.
+every retain decision with a paired statistical test. In the preregistered run, every improvement it retained held up on untouched tasks (8/8), but 7 of 8 lineages stopped after one.
 
 ## Architecture and ecosystem
 
