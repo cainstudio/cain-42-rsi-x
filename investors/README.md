@@ -6,6 +6,8 @@ This portal collects everything CAIN-42 has measured about governed recursive se
 failed, and what is still open. Each result links to raw artifacts in this repository and states how strong it is.
 Nothing here is a proof of RSI. Local passes are the project's own checks, not independent replication.
 
+**Contact the project lead:** [LinkedIn](https://www.linkedin.com/in/vicentenoriega)
+
 | Page | Contents |
 |---|---|
 | [Evidence catalog](EVIDENCE_CATALOG.md) | Every stage and campaign, its verdict, commit and evidence branch |

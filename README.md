@@ -8,6 +8,8 @@
 
 > This page is the public research front door. It distinguishes intended architecture from implemented, tested, published, partial, and unestablished capabilities. No evidence → no claim.
 
+**Contact:** [LinkedIn](https://www.linkedin.com/in/vicentenoriega)
+
 ## Table of contents
 - [Mission](#mission)
 - [Current status](#current-status)
