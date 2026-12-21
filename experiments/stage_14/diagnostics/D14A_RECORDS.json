@@ -1,0 +1,193 @@
+{
+ "F1_reference_detail_keys": [],
+ "F1_summary": {
+  "beneficial": 44,
+  "functional": 53,
+  "functional_rate": 0.8688524590163934,
+  "inherited_primitive_references_in_successful_cycles": 61,
+  "supported": true,
+  "thresholds": {
+   "min_functional_rate": 0.8,
+   "min_refs": 10
+  }
+ },
+ "G1_null_by_program": {
+  "greedy": {
+   "both": 1,
+   "either_finalist_retained": 7,
+   "finalist1_retained": 4,
+   "n": 100
+  },
+  "ucb1": {
+   "both": 0,
+   "either_finalist_retained": 10,
+   "finalist1_retained": 2,
+   "n": 100
+  }
+ },
+ "G1_null_max_lb_quantiles": {
+  "p50": -0.049547,
+  "p90": -0.00262,
+  "p95": 0.010139,
+  "p99": 0.023964
+ },
+ "G1_positive_md_lb": {
+  "lb_median": 0.031508,
+  "md_median": 0.060812
+ },
+ "clone_rejection_rate_mean_by_arm": {
+  "B13_FULL": 0.3393,
+  "B13_LIB_FROZEN": 0.3523,
+  "B13_META": 0.378,
+  "B13_NONE_ADAPT": 0.3843,
+  "B13_NONE_FROZEN": 0.4012,
+  "B13_SCRAMBLED": 0.3803
+ },
+ "clone_rejection_rate_mean_by_generation": {
+  "0": 0.7112,
+  "1": 0.4192,
+  "2": 0.3562,
+  "3": 0.3174,
+  "4": 0.3234,
+  "5": 0.2884,
+  "6": 0.2837,
+  "7": 0.2808
+ },
+ "compute_accounting_note": "compute_runs per generation is fixed at 1648 = (1+24)*24 screen + (1+6)*64 refine + (1+2)*200 val. Clone rejection happens before evaluation on synthetic probes (core12.behavior_sig), so rejected clones consume no oracle runs.",
+ "compute_runs_per_generation_observed": [
+  1648
+ ],
+ "exploratory": true,
+ "final_library_size_mean_by_arm": {
+  "B13_FULL": 6.88,
+  "B13_LIB_FROZEN": 7.47,
+  "B13_META": 3.88,
+  "B13_NONE_ADAPT": 4.28,
+  "B13_NONE_FROZEN": 4.41,
+  "B13_SCRAMBLED": 7.25
+ },
+ "first_retain_generation_mean_by_arm": {
+  "B13_FULL": 0.469,
+  "B13_LIB_FROZEN": 0.406,
+  "B13_META": 0.581,
+  "B13_NONE_ADAPT": 0.656,
+  "B13_NONE_FROZEN": 0.562,
+  "B13_SCRAMBLED": 1.161
+ },
+ "gate": {
+  "n_generations": 1536,
+  "n_rejected": 1272,
+  "n_retained": 264,
+  "rejected_best_val_effect_median": 0.0,
+  "rejected_near_miss_lb_gt_-0.01": 406,
+  "rejected_with_positive_val_effect": 503,
+  "retained_val_effect_median": 0.065175,
+  "retained_val_effect_p10_p90": [
+   0.02434,
+   0.126199
+  ]
+ },
+ "retain_rate_by_arm_and_prior_retains": {
+  "B13_FULL|0": {
+   "n_gens": 47,
+   "rate": 0.6809
+  },
+  "B13_FULL|1": {
+   "n_gens": 178,
+   "rate": 0.0506
+  },
+  "B13_FULL|2": {
+   "n_gens": 31,
+   "rate": 0.0323
+  },
+  "B13_LIB_FROZEN|0": {
+   "n_gens": 45,
+   "rate": 0.7111
+  },
+  "B13_LIB_FROZEN|1": {
+   "n_gens": 160,
+   "rate": 0.0813
+  },
+  "B13_LIB_FROZEN|2": {
+   "n_gens": 51,
+   "rate": 0.098
+  },
+  "B13_META|0": {
+   "n_gens": 57,
+   "rate": 0.5439
+  },
+  "B13_META|1": {
+   "n_gens": 171,
+   "rate": 0.0585
+  },
+  "B13_META|2": {
+   "n_gens": 28,
+   "rate": 0.0357
+  },
+  "B13_NONE_ADAPT|0": {
+   "n_gens": 53,
+   "rate": 0.6038
+  },
+  "B13_NONE_ADAPT|1": {
+   "n_gens": 179,
+   "rate": 0.0391
+  },
+  "B13_NONE_ADAPT|2": {
+   "n_gens": 24,
+   "rate": 0.0417
+  },
+  "B13_NONE_FROZEN|0": {
+   "n_gens": 50,
+   "rate": 0.64
+  },
+  "B13_NONE_FROZEN|1": {
+   "n_gens": 173,
+   "rate": 0.0751
+  },
+  "B13_NONE_FROZEN|2": {
+   "n_gens": 33,
+   "rate": 0.0303
+  },
+  "B13_SCRAMBLED|0": {
+   "n_gens": 75,
+   "rate": 0.4133
+  },
+  "B13_SCRAMBLED|1": {
+   "n_gens": 139,
+   "rate": 0.0791
+  },
+  "B13_SCRAMBLED|2": {
+   "n_gens": 42,
+   "rate": 0.0476
+  }
+ },
+ "retain_rate_by_generation": {
+  "0": 0.6875,
+  "1": 0.2448,
+  "2": 0.0938,
+  "3": 0.099,
+  "4": 0.0677,
+  "5": 0.0469,
+  "6": 0.0885,
+  "7": 0.0469
+ },
+ "retain_rate_by_prior_retains": {
+  "0": {
+   "n_gens": 327,
+   "rate": 0.581
+  },
+  "1": {
+   "n_gens": 1000,
+   "rate": 0.063
+  },
+  "2+": {
+   "n_gens": 209,
+   "rate": 0.0526
+  }
+ },
+ "source": "/root/stage13/repo/experiments/stage_13/evidence/main_1fe732d",
+ "weakness_key_already_improved_after_first_success": {
+  "gens": 1209,
+  "targeting_already_improved_key": 115
+ }
+}
