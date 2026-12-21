@@ -1,0 +1,10 @@
+{
+ "test": "smoke config (NOT evidence): run13.py SIGKILLed after 3 Phase B checkpoints, audited, resumed with recovery/resume13.py, compared with an uninterrupted smoke run",
+ "killed_at_phase_b_checkpoints": 3,
+ "lineage_files": 56,
+ "lineage_files_byte_identical": true,
+ "results_keys_differing_excluding_meta_timing_ledger": [],
+ "contamination_audit_byte_identical": true,
+ "resumed_ledger_events": 42,
+ "verifier_on_resumed_smoke": "PASS 18/18 (VERIFY13_smoke_resumed.json)"
+}

@@ -1,0 +1,79 @@
+{
+ "ledger_closed": false,
+ "ledger_detail": {
+  "grant_id": "cain42_stage13_97376af2",
+  "ledger_head": "8e3fe231c57d8c774129753354eecb772fcec8ed30ff1ede1dfcd70423ec29ce",
+  "n_events": 257,
+  "total_generations": 256,
+  "total_lineages": 32,
+  "total_oracle_runs": 466944
+ },
+ "ledger_events": {
+  "COMMIT_GEN": 256,
+  "GRANT_OPENED": 1
+ },
+ "ledger_last_cum_oracle_runs": 466944,
+ "ledger_offline_ok": true,
+ "outdir": "/srv/cain42-stage13/main_1fe732d",
+ "phase_a": {
+  "chain_ok": true,
+  "complete": 32,
+  "final_present": 32,
+  "gens": 256,
+  "ledger_match": true,
+  "lineages": 32
+ },
+ "phase_b": {
+  "broken": [],
+  "chain_ok": true,
+  "complete": 90,
+  "final_present": 90,
+  "gens_on_disk": 743,
+  "ledgered_gens": 0,
+  "lineages_planned": 192,
+  "not_started": 97,
+  "partial": 5,
+  "per_arm": {
+   "B13_FULL": {
+    "complete": 32,
+    "gens": 256,
+    "not_started": 0,
+    "partial": 0
+   },
+   "B13_LIB_FROZEN": {
+    "complete": 24,
+    "gens": 207,
+    "not_started": 5,
+    "partial": 3
+   },
+   "B13_META": {
+    "complete": 32,
+    "gens": 256,
+    "not_started": 0,
+    "partial": 0
+   },
+   "B13_NONE_ADAPT": {
+    "complete": 2,
+    "gens": 24,
+    "not_started": 28,
+    "partial": 2
+   },
+   "B13_NONE_FROZEN": {
+    "complete": 0,
+    "gens": 0,
+    "not_started": 32,
+    "partial": 0
+   },
+   "B13_SCRAMBLED": {
+    "complete": 0,
+    "gens": 0,
+    "not_started": 32,
+    "partial": 0
+   }
+  },
+  "started": 95,
+  "unledgered_oracle_runs": 1224464
+ },
+ "safe_to_resume": true,
+ "tmp_files": []
+}

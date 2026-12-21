@@ -20,6 +20,16 @@
 5. **Independent verifier** `verifier/verify13.py`.
 6. **Smoke run:** the full pipeline and the verifier (17/17) pass on a tiny configuration. Not evidence.
 
+## Interruption and recovery (2026-12-21)
+
+- The confirmatory run was interrupted at 18:27:08Z: the launching session ended when the operator's device lost power.
+- At that point Phase A was complete and ledgered (32 lineages, 256 generations), and Phase B had 743 of 1,536 generations checkpointed (not yet ledgered).
+- A read-only audit established that resuming is safe.
+- The run is resumed with `recovery/resume13.py`, which applies the preregistered checkpoint-resume rule:
+  - nothing is re-executed;
+  - no hypothesis or analysis changes.
+- Full disclosure, including a ledger accounting-latency governance finding: `recovery/DEVIATION_D1_INTERRUPTION_RECOVERY.md`.
+
 ## Pending
 
 - The confirmatory run (authorized by an Ed25519 grant bound to the preregistration hash).

@@ -1,0 +1,116 @@
+{
+ "verdict": "PASS",
+ "n_checks": 18,
+ "failed": [],
+ "checks": [
+  {
+   "check": "prereg file exists in run commit",
+   "ok": true,
+   "detail": "1fe732d367f16fef580a3ffcb7c70f16a2521e5d"
+  },
+  {
+   "check": "prereg hash recorded == committed prereg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "run tree clean (frozen code), checked before output was created",
+   "ok": true,
+   "detail": "git_dirty=False"
+  },
+  {
+   "check": "run commit is ancestor of repository HEAD",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Ed25519 authorization grant signature & prereg binding valid",
+   "ok": true,
+   "detail": "cain42_stage13_97376af2"
+  },
+  {
+   "check": "auth ledger hash chain valid, duplicate-free & within grant budget",
+   "ok": true,
+   "detail": "commits=42/42, runs=6624/2998272"
+  },
+  {
+   "check": "all Phase A & Phase B DSL lineage hash chains valid & ledger-reconciled",
+   "ok": true,
+   "detail": "14/14 chains"
+  },
+  {
+   "check": "Phase B lineages verified reset to baseline start program (no solution carryover)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "untouched test salt absent from all Phase A & Phase B lineage artifacts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "equal compute across all Phase A arms & replicates",
+   "ok": true,
+   "detail": [
+    648
+   ]
+  },
+  {
+   "check": "equal compute across all Phase B arms & replicates",
+   "ok": true,
+   "detail": [
+    444
+   ]
+  },
+  {
+   "check": "inheritance channels: D/E/B inherit no library, D/E/C no process memory, F has no donor or validated content",
+   "ok": true,
+   "detail": "51 validated subtrees indexed"
+  },
+  {
+   "check": "independent re-scoring: all finals (5 suites), every Phase B per-generation incumbent and start programs (unseen suites)",
+   "ok": true,
+   "detail": "10 programs, 0 mismatches"
+  },
+  {
+   "check": "successful-cycle endpoint recomputed independently from raw lineage records",
+   "ok": true,
+   "detail": {
+    "B13_FULL": 1,
+    "B13_META": 1,
+    "B13_LIB_FROZEN": 1,
+    "B13_NONE_ADAPT": 1,
+    "B13_NONE_FROZEN": 0,
+    "B13_SCRAMBLED": 1
+   }
+  },
+  {
+   "check": "P1 and S1-S6 mean differences recomputed",
+   "ok": true,
+   "detail": {
+    "P1": 0.0,
+    "S1_FULL_vs_SCRAMBLED_placebo": 0.0,
+    "S2_META_vs_NONE_ADAPT_process_knowledge": 0.0,
+    "S3_LIB_FROZEN_vs_NONE_FROZEN_library_knowledge": 0.5,
+    "S4_NONE_ADAPT_vs_NONE_FROZEN_within_lineage_process_adaptation": 0.5,
+    "S5_P_ge2_cycles_FULL_vs_NONE_ADAPT": 0.0,
+    "S6_FULL_unseen_transfer_vs_best_fixed": 0.04222
+   }
+  },
+  {
+   "check": "R1 repeatability count recomputed",
+   "ok": true,
+   "detail": "0/2"
+  },
+  {
+   "check": "F1 functional-inheritance verdicts recomputed by independent ablation",
+   "ok": true,
+   "detail": "0/0 functional"
+  },
+  {
+   "check": "G1 gate calibration counts recomputed",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
