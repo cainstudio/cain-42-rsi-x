@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/tmp/cain_crash10_12b/run1/run.py", line 3, in <module>
+    from run_rsix import run_all
+  File "/tmp/opencode/cain-42-rsi-x/run_rsix.py", line 369
+    now_utc=float(_os0.environ.get('RSIX_AUTH_NOW_UTC']) if _os0.environ.get('RSIX_AUTH_NOW_UTC') else None,
+                                                      ^
+SyntaxError: closing parenthesis ']' does not match opening parenthesis '('

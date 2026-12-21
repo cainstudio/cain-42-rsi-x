@@ -1,0 +1,30 @@
+106f5ea Stage 10.8 partial: regressions re-run + 8-process grant concurrency test
+2b6caba Stage 10.7 partial: regressions re-run; runtime/concurrency/self-expansion/4F.14 not completed
+fd932e4 Stage 10.6 partial: manifest prereg writes (per-artifact accounting fix)
+33f2313 Stage 10.5 partial: fresh governed run + reconciliation (1 unaccounted, budget fail-closed)
+d610280 Stage 10.4 partial: per-artifact reconciliation (manifest-aware)
+d178606 Stage 10.3 partial: per-artifact manifest+commit marking; fresh run reconciled
+d68ecbd Stage 10.2 partial: fresh governed run + reconciliation finding (coarse accounting)
+c35e9d4 Stage 10 completion partial: reconciliation tool + 4F.14 status + evidence package
+82852d3 Stage 10 continuation: per-artifact auth for jdump/csv + reconciliation script
+e7f688f Stage 10 partial: mutation inventory + 4F.14 status + regression evidence
+c8e1e74 Stage 8/10 partial: guard prereg+postrun writes; harmonize grant mode
+79ce748 Stage 9 partial: fix G0 unaccounted writes; grant accounting now includes prereg+G0..Gn
+c79c081 Stage 8 partial: grant-wired run_all demo (budget exhaustion fail-closed) + accounting anomaly noted
+d9dc9ae Stage 7 partial: grant-mode wiring attempt + bounded demo blocked by auth-layer conflict
+ef56ea3 Stage 6 partial: grant/budget ledger + tests (not wired into run_all)
+65ae422 Stage 5 partial: guard run_all preregistration + entrypoint inventory + compatibility policy
+13435bc Stage 4 partial: guard all run_generation artifact writes as one fail-closed commit
+e928178 Stage 3 partial: guarded lineage write in run_rsix + runtime tests
+3a6de2a Stage 2: lifecycle inventory, auth matrix, adversarial findings, PARTIAL verdict
+507a9ff Stage 1: governed RSI baseline/spec/roadmap + README about section
+979518a C4F.13: harden trust boundary (no caller-supplied ledger) + bypass test 7/7 PASS
+0916fab C4F.12: add CLI entrypoint for protected generation decision + evidence update
+8aa2e3f C4F.12: protect real generation-decision state mutation + tests + verifier + README evidence
+2df0777 C4F.11: reconcile 4F.10 lines + ledger-backed protected state-mutation demo/tests (partial)
+9565c23 C4F.10: verify 4F.9 baseline + durable auth ledger prototype + tests (partial)
+e821542 C4F.9: move guards to operation-level (blocks import-callable bypass) + tests
+7eed17b C4F.6: fail-closed guard on 8 known runners (no permissive dev default) + runtime block tests
+9d06c33 C4F.5R forensic reconciliation: commit graph + scorecard discrepancies (no execution)
+d88d4ac Campaign 4F.5 partial audit: honest inventory/matrix (no runner integrations; no compute)
+83ed563 Campaign 4F.4 partial audit: inventory + honest security scorecard (no universal enforcement)

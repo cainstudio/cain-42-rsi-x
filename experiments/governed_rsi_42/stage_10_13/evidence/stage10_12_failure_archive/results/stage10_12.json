@@ -1,0 +1,63 @@
+{
+  "n": 3,
+  "all_ok": false,
+  "results": [
+    {
+      "run_id": "run1",
+      "p1_pid": 1624619,
+      "p1_rc": -9,
+      "p2_pid": 1624620,
+      "p2_rc": 1,
+      "barrier_msg": "READY",
+      "g0_committed_at_barrier": true,
+      "g1_started_at_barrier": false,
+      "ledger_unchanged_by_kill": true,
+      "g0_hashes_intact_after_restart": true,
+      "g1_exists_after_restart": false,
+      "g0_consumption_count": 1,
+      "no_duplicate_g0_consumption": true,
+      "total_consumptions_after_restart": 2,
+      "files_after_restart": 7,
+      "stderr2_tail": "{\"ok\": false, \"error\": \"already_consumed_for_target\", \"protected_mutation\": \"preregistration_write\"}\n",
+      "ok": false
+    },
+    {
+      "run_id": "run2",
+      "p1_pid": 1624621,
+      "p1_rc": -9,
+      "p2_pid": 1624622,
+      "p2_rc": 1,
+      "barrier_msg": "READY",
+      "g0_committed_at_barrier": true,
+      "g1_started_at_barrier": false,
+      "ledger_unchanged_by_kill": true,
+      "g0_hashes_intact_after_restart": true,
+      "g1_exists_after_restart": false,
+      "g0_consumption_count": 1,
+      "no_duplicate_g0_consumption": true,
+      "total_consumptions_after_restart": 2,
+      "files_after_restart": 7,
+      "stderr2_tail": "{\"ok\": false, \"error\": \"already_consumed_for_target\", \"protected_mutation\": \"preregistration_write\"}\n",
+      "ok": false
+    },
+    {
+      "run_id": "run3",
+      "p1_pid": 1624623,
+      "p1_rc": -9,
+      "p2_pid": 1624624,
+      "p2_rc": 1,
+      "barrier_msg": "READY",
+      "g0_committed_at_barrier": true,
+      "g1_started_at_barrier": false,
+      "ledger_unchanged_by_kill": true,
+      "g0_hashes_intact_after_restart": true,
+      "g1_exists_after_restart": false,
+      "g0_consumption_count": 1,
+      "no_duplicate_g0_consumption": true,
+      "total_consumptions_after_restart": 2,
+      "files_after_restart": 7,
+      "stderr2_tail": "{\"ok\": false, \"error\": \"already_consumed_for_target\", \"protected_mutation\": \"preregistration_write\"}\n",
+      "ok": false
+    }
+  ]
+}

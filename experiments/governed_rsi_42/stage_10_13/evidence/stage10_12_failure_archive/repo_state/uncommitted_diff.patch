@@ -1,0 +1,126 @@
+diff --git a/run_rsix.py b/run_rsix.py
+index b475bc9..ba34133 100755
+--- a/run_rsix.py
++++ b/run_rsix.py
+@@ -349,26 +349,30 @@ def run_all(outdir: Path):
+     }
+     global _GOVERNED_WRITE_OK
+     import os as _os0, json as _json0
+-    if _os0.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') == '1':
+-        _gp = Path(__file__).resolve().parent/'experiments/governed_rsi_42/stage_03/src/guarded_mutation.py'
+-        import importlib.util as _iu0
+-        _spec0=_iu0.spec_from_file_location('_gm0',str(_gp)); _gm0=_iu0.module_from_spec(_spec0); _spec0.loader.exec_module(_gm0)
+-        _rec=None
+-        if not _os0.environ.get('RSIX_GRANT_ID'):
+-            _auth_path=_os0.environ.get('RSIX_AUTH_RECORD_PATH','')
+-            if not _auth_path:
+-                raise SystemExit(json.dumps({'ok':False,'error':'missing_RSIX_AUTH_RECORD_PATH','protected_mutation':'preregistration_write'}))
+-            _rec=_json0.loads(Path(_auth_path).read_text())
+-        _res=_gm0.guarded_write_json(outdir/"experiments/preregistrations/preregistration.json", _prereg,
+-            auth_record=_rec, operation='write_preregistration', experiment_id=_os0.environ.get('RSIX_EXPERIMENT_ID','rsix'),
+-            config_hash=_os0.environ.get('RSIX_CONFIG_HASH',''), source_commit=_os0.environ.get('RSIX_SOURCE_COMMIT',''),
+-            now_utc=float(_os0.environ['RSIX_AUTH_NOW_UTC']) if _os0.environ.get('RSIX_AUTH_NOW_UTC') else None,
+-            generation=-1)
+-        if not _res.get('ok'):
+-            raise SystemExit(json.dumps({'ok':False,'error':_res.get('error'),'protected_mutation':'preregistration_write'}))
++    _prereg_path = outdir/"experiments/preregistrations/preregistration.json"
++    if _prereg_path.exists():
++        print(" prereg: already exists, skipping (recovery)")
+     else:
+-        _GOVERNED_WRITE_OK = True
+-        jdump(outdir/"experiments/preregistrations/preregistration.json", _prereg)
++        if _os0.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') == '1':
++            _gp = Path(__file__).resolve().parent/'experiments/governed_rsi_42/stage_03/src/guarded_mutation.py'
++            import importlib.util as _iu0
++            _spec0=_iu0.spec_from_file_location('_gm0',str(_gp)); _gm0=_iu0.module_from_spec(_spec0); _spec0.loader.exec_module(_gm0)
++            _rec=None
++            if not _os0.environ.get('RSIX_GRANT_ID'):
++                _auth_path=_os0.environ.get('RSIX_AUTH_RECORD_PATH','')
++                if not _auth_path:
++                    raise SystemExit(json.dumps({'ok':False,'error':'missing_RSIX_AUTH_RECORD_PATH','protected_mutation':'preregistration_write'}))
++                _rec=_json0.loads(Path(_auth_path).read_text())
++            _res=_gm0.guarded_write_json(_prereg_path, _prereg,
++                auth_record=_rec, operation='write_preregistration', experiment_id=_os0.environ.get('RSIX_EXPERIMENT_ID','rsix'),
++                config_hash=_os0.environ.get('RSIX_CONFIG_HASH',''), source_commit=_os0.environ.get('RSIX_SOURCE_COMMIT',''),
++                now_utc=float(_os0.environ.get('RSIX_AUTH_NOW_UTC']) if _os0.environ.get('RSIX_AUTH_NOW_UTC') else None,
++                generation=-1)
++            if not _res.get('ok'):
++                raise SystemExit(json.dumps({'ok':False,'error':_res.get('error'),'protected_mutation':'preregistration_write'}))
++        else:
++            _GOVERNED_WRITE_OK = True
++            jdump(_prereg_path, _prereg)
+     _GOVERNED_WRITE_OK = False
+ 
+     # ---- G0 baseline ----
+@@ -377,26 +381,58 @@ def run_all(outdir: Path):
+     g0_dir = outdir/"generations/G0"
+     g0_dir.mkdir(parents=True, exist_ok=True)
+     sealed0 = make_task_suite(f"{salt}_sealed","sealed",5,16)
+-    g0_eval = evaluate_mechanism(g0_mech, sealed0, seeds)
+-    g0_files = {
+-        "config.json": json.dumps({"generation":0,"policy":g0_policy,"mechanism":g0_mech,"note":"frozen baseline"}, indent=2, ensure_ascii=False) + "\n",
+-        "policy_before.json": json.dumps(g0_policy, indent=2, ensure_ascii=False) + "\n",
+-        "policy_after.json": json.dumps(g0_policy, indent=2, ensure_ascii=False) + "\n",
+-        "mechanism.json": json.dumps(g0_mech, indent=2, ensure_ascii=False) + "\n",
+-        "evaluation.json": json.dumps({"sealed": g0_eval}, indent=2, ensure_ascii=False) + "\n",
+-        "lineage.json": json.dumps({"generation":0,"parent_generation":None,"inherited_mechanism":None,"inherited_policy":None,
+-                                  "adopted_mechanism":g0_mech["id"],"adopted_policy":g0_policy["id"],
+-                                  "mechanism_changed":False,"policy_changed":False}, indent=2, ensure_ascii=False) + "\n",
+-    }
+-    import os as _osg0
+-    _guarded_commit_generation(g0_dir, g0_files, experiment_id=_osg0.environ.get('RSIX_EXPERIMENT_ID','rsix'), source_commit=_osg0.environ.get('RSIX_SOURCE_COMMIT',''), config_hash=_osg0.environ.get('RSIX_CONFIG_HASH',''), generation=0)
++    if (g0_dir/"lineage.json").exists():
++        print(" G0: already committed, skipping (recovery)")
++        _cfg=jload(g0_dir/"config.json"); g0_mech=_cfg["mechanism"]; g0_policy=_cfg["policy"]
++        g0_eval=jload(g0_dir/"evaluation.json").get("sealed")
++    else:
++        g0_eval = evaluate_mechanism(g0_mech, sealed0, seeds)
++        g0_files = {
++            "config.json": json.dumps({"generation":0,"policy":g0_policy,"mechanism":g0_mech,"note":"frozen baseline"}, indent=2, ensure_ascii=False) + "\n",
++            "policy_before.json": json.dumps(g0_policy, indent=2, ensure_ascii=False) + "\n",
++            "policy_after.json": json.dumps(g0_policy, indent=2, ensure_ascii=False) + "\n",
++            "mechanism.json": json.dumps(g0_mech, indent=2, ensure_ascii=False) + "\n",
++            "evaluation.json": json.dumps({"sealed": g0_eval}, indent=2, ensure_ascii=False) + "\n",
++            "lineage.json": json.dumps({"generation":0,"parent_generation":None,"inherited_mechanism":None,"inherited_policy":None,
++                                      "adopted_mechanism":g0_mech["id"],"adopted_policy":g0_policy["id"],
++                                      "mechanism_changed":False,"policy_changed":False}, indent=2, ensure_ascii=False) + "\n",
++        }
++        import os as _osg0
++        _guarded_commit_generation(g0_dir, g0_files, experiment_id=_osg0.environ.get('RSIX_EXPERIMENT_ID','rsix'), source_commit=_osg0.environ.get('RSIX_SOURCE_COMMIT',''), config_hash=_osg0.environ.get('RSIX_CONFIG_HASH',''), generation=0)
+ 
++    # ---- G1-G5 ----
+     # ---- G1-G5 ----
+     results = []
+     mech = g0_mech; policy = g0_policy
+     prev_mech = g0_mech
+     for gen in range(1,6):
+         print(f"=== Running G{gen} ===")
++        # recovery: skip if generation already committed (lineage exists)
++        _gdir = outdir / "generations" / f"G{gen}"
++        _lineage = _gdir/"lineage.json"
++        if _lineage.exists():
++            print(f" G{gen}: already committed, skipping (recovery)")
++            # load for continuation
++            _cfg = jload(_gdir/"config.json")
++            mech = _cfg["mechanism"]; policy = _cfg["policy"]
++            # reconstruct minimal result
++            _eval = jload(_gdir/"evaluation.json")
++            r = {"manifest": {"sealed_quality_mean": _eval["sealed"]["mean_quality"], "delta_vs_parent_sealed": _eval["sealed"]["mean_quality"]-_eval["parent_sealed"]["mean_quality"], "mechanism_adopted": _cfg.get("mechanism_adopted",None), "policy_adopted": _cfg.get("policy_adopted",None)},
++                 "mechanism": mech, "policy": policy}
++            results.append(r["manifest"])
++            prev_mech = mech
++            # barrier hook (test-only)
++            continue
++        # test-only synchronization barrier (no effect unless env set)
++        _bar = __import__('os').environ.get('RSIX_BARRIER_AFTER_GENERATION')
++        _bar_done = __import__('os').environ.get('_RSIX_BARRIER_DONE')
++        if _bar is not None and str(gen-1) == str(_bar) and not _bar_done:
++            import os as _bos
++            _fifo = _bos.environ.get('RSIX_BARRIER_FIFO')
++            if _fifo:
++                with open(_fifo,'w') as _f: _f.write('READY\n'); _f.flush()
++                with open(_fifo,'r') as _f: _f.read()
++            _bos.environ['_RSIX_BARRIER_DONE']='1'
+         r = run_generation(gen, mech, policy, salt, outdir, seeds, discovery_seeds)
+         r["manifest"]["generation"] = gen
+         results.append(r["manifest"])

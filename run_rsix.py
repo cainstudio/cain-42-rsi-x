@@ -21,6 +21,24 @@ from improver.self_modification.self_modify import propose_policy_mutation, DEFA
 
 _GOVERNED_WRITE_OK = False  # when True, jdump allowed in guarded mode (auth already consumed by caller)
 
+# ---- Stage 10.13: recovery-aware governor (active only when RSIX_GOVERNOR=1) ----
+_GOV = None
+
+def _load_g13():
+    import importlib.util as _iu
+    gp = ROOT/'experiments/governed_rsi_42/stage_10_13/src/gen_governor.py'
+    spec = _iu.spec_from_file_location('_g13gov', str(gp)); mod = _iu.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod
+
+def _write_text(path: Path, text: str):
+    """Post-run text artifact. Governed: routed through the authorized analysis batch.
+    Ungoverned: plain write (parent dir created; Stage 10.13 fix for the pre-existing
+    FileNotFoundError on inventions/candidates/*.py)."""
+    if _GOV is not None:
+        _GOV.batch_write(path, text); return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+
 def _authorize_write_batch(operation, target_state, generation=0):
     """Consume one grant/auth for a batch of post-run writes, then enable writes."""
     global _GOVERNED_WRITE_OK
@@ -47,6 +65,8 @@ def _authorize_write_batch(operation, target_state, generation=0):
 
 def jdump(path: Path, obj, *, op_name='write_artifact', generation=99):
     import os as _osj
+    if _GOV is not None:
+        _GOV.batch_write(path, json.dumps(obj, indent=2, ensure_ascii=False) + "\n"); return
     if _osj.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') == '1':
         _authorize_write_batch(op_name, path, generation=generation)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -90,6 +110,14 @@ def paired_bootstrap_ci(diffs, n=4000, alpha=0.05, seed=0):
 
 def write_csv(path: Path, rows, fieldnames=None, *, op_name='write_csv_artifact', generation=99):
     import os as _osj
+    if _GOV is not None:
+        import io as _io
+        buf = _io.StringIO(newline="")
+        if rows:
+            fn = fieldnames or list(rows[0].keys())
+            wc = csv.DictWriter(buf, fieldnames=fn); wc.writeheader()
+            for r in rows: wc.writerow({k: r.get(k) for k in fn})
+        _GOV.batch_write(path, buf.getvalue()); return
     if _osj.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') == '1':
         _authorize_write_batch(op_name, path, generation=generation)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -294,17 +322,41 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         files[f"invented/{cand['id']}.py"] = cand["code"]
         files[f"invented/{cand['id']}.json"] = json.dumps({k:v for k,v in cand.items() if k!="code"}, indent=2, ensure_ascii=False) + "\n"
     import os as _os2
-    _guarded_commit_generation(gdir, files, experiment_id=_os2.environ.get('RSIX_EXPERIMENT_ID','rsix'), source_commit=_os2.environ.get('RSIX_SOURCE_COMMIT',''), config_hash=_os2.environ.get('RSIX_CONFIG_HASH',''), generation=gen)
+    if _GOV is not None:
+        _GOV.commit(f"G{gen}", "commit_generation", gen, f"generations/G{gen}", files)
+    else:
+      _guarded_commit_generation(gdir, files, experiment_id=_os2.environ.get('RSIX_EXPERIMENT_ID','rsix'), source_commit=_os2.environ.get('RSIX_SOURCE_COMMIT',''), config_hash=_os2.environ.get('RSIX_CONFIG_HASH',''), generation=gen)
 
     return {"manifest": manifest, "mechanism": adopted_mech, "policy": policy_after,
             "history": history, "invented": invented, "policy_search": policy_search_meta}
 
 def run_all(outdir: Path):
+    """Stage 10.13: with RSIX_GOVERNOR=1 every protected mutation goes through the
+    recovery-aware governor; any governance error fails closed (exit 3)."""
+    global _GOV
+    if os.environ.get('RSIX_GOVERNOR') != '1':
+        return _run_all_impl(outdir)
+    g13 = _load_g13()
+    gov = None
+    try:
+        gov = g13.Governor(outdir)
+        _GOV = gov
+        out = _run_all_impl(outdir)
+        gov.close("COMPLETED")
+        return out
+    except g13.GovernanceError as e:
+        g13.fail_closed(e, gov)
+    finally:
+        _GOV = None
+
+def _run_all_impl(outdir: Path):
     # CAIN-42 fail-closed execution boundary (Campaign 4F.9 operation-level)
     import importlib.util as _iu, sys as _sys, os as _osg, json as _jsong
     from pathlib import Path as _P
     _grant_id=_osg.environ.get('RSIX_GRANT_ID')
-    if _grant_id and _osg.environ.get('RSIX_REQUIRE_GUARDED_MUTATION')=='1':
+    if _GOV is not None:
+        pass  # Stage 10.13: entry checks (signed grant, accounting, chain, lock) done by Governor()
+    elif _grant_id and _osg.environ.get('RSIX_REQUIRE_GUARDED_MUTATION')=='1':
         # Grant mode: verify grant exists/active at entry; per-operation consumption enforced at mutation boundaries.
         _gp=_P(__file__).resolve().parent/'experiments/governed_rsi_42/stage_06/src/grant_ledger.py'
         if not _gp.exists():
@@ -349,7 +401,11 @@ def run_all(outdir: Path):
     }
     global _GOVERNED_WRITE_OK
     import os as _os0, json as _json0
-    if _os0.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') == '1':
+    if _GOV is not None:
+        _pm = _GOV.commit("prereg", "write_preregistration", -1, "experiments/preregistrations",
+                          {"preregistration.json": json.dumps(_prereg, indent=2, ensure_ascii=False) + "\n"})
+        print(f" prereg: {_pm}")
+    elif _os0.environ.get('RSIX_REQUIRE_GUARDED_MUTATION') == '1':
         _gp = Path(__file__).resolve().parent/'experiments/governed_rsi_42/stage_03/src/guarded_mutation.py'
         import importlib.util as _iu0
         _spec0=_iu0.spec_from_file_location('_gm0',str(_gp)); _gm0=_iu0.module_from_spec(_spec0); _spec0.loader.exec_module(_gm0)
@@ -377,8 +433,16 @@ def run_all(outdir: Path):
     g0_dir = outdir/"generations/G0"
     g0_dir.mkdir(parents=True, exist_ok=True)
     sealed0 = make_task_suite(f"{salt}_sealed","sealed",5,16)
-    g0_eval = evaluate_mechanism(g0_mech, sealed0, seeds)
-    g0_files = {
+    if _GOV is not None and _GOV.status("G0", "commit_generation", 0, "generations/G0") == "COMMITTED":
+        # Recovery: G0 is ledger-committed and its on-disk hashes were just verified.
+        print(" G0: RECOVERED_COMMITTED (verified against ledger manifest; not recomputed, no budget consumed)")
+        _cfg0 = jload(g0_dir/"config.json"); g0_mech = _cfg0["mechanism"]; g0_policy = _cfg0["policy"]
+        g0_files = None
+    else:
+        g0_eval = evaluate_mechanism(g0_mech, sealed0, seeds)
+        g0_files = {}
+    if g0_files is not None:
+      g0_files = {
         "config.json": json.dumps({"generation":0,"policy":g0_policy,"mechanism":g0_mech,"note":"frozen baseline"}, indent=2, ensure_ascii=False) + "\n",
         "policy_before.json": json.dumps(g0_policy, indent=2, ensure_ascii=False) + "\n",
         "policy_after.json": json.dumps(g0_policy, indent=2, ensure_ascii=False) + "\n",
@@ -388,16 +452,27 @@ def run_all(outdir: Path):
                                   "adopted_mechanism":g0_mech["id"],"adopted_policy":g0_policy["id"],
                                   "mechanism_changed":False,"policy_changed":False}, indent=2, ensure_ascii=False) + "\n",
     }
-    import os as _osg0
-    _guarded_commit_generation(g0_dir, g0_files, experiment_id=_osg0.environ.get('RSIX_EXPERIMENT_ID','rsix'), source_commit=_osg0.environ.get('RSIX_SOURCE_COMMIT',''), config_hash=_osg0.environ.get('RSIX_CONFIG_HASH',''), generation=0)
+      import os as _osg0
+      if _GOV is not None:
+        print(f" G0: {_GOV.commit('G0', 'commit_generation', 0, 'generations/G0', g0_files)}")
+      else:
+        _guarded_commit_generation(g0_dir, g0_files, experiment_id=_osg0.environ.get('RSIX_EXPERIMENT_ID','rsix'), source_commit=_osg0.environ.get('RSIX_SOURCE_COMMIT',''), config_hash=_osg0.environ.get('RSIX_CONFIG_HASH',''), generation=0)
 
     # ---- G1-G5 ----
     results = []
     mech = g0_mech; policy = g0_policy
     prev_mech = g0_mech
+    if _GOV is not None:
+        _GOV.barrier("post_G0_pre_G1", require_committed=("prereg", "G0"))
     for gen in range(1,6):
         print(f"=== Running G{gen} ===")
-        r = run_generation(gen, mech, policy, salt, outdir, seeds, discovery_seeds)
+        if _GOV is not None and _GOV.status(f"G{gen}", "commit_generation", gen, f"generations/G{gen}") == "COMMITTED":
+            _gd = outdir/"generations"/f"G{gen}"
+            _cfg = jload(_gd/"config.json"); _ev = jload(_gd/"evaluation.json")
+            r = {"manifest": _ev["manifest"], "mechanism": _cfg["mechanism"], "policy": _cfg["policy"]}
+            print(f" G{gen}: RECOVERED_COMMITTED (verified; not recomputed, no budget consumed)")
+        else:
+            r = run_generation(gen, mech, policy, salt, outdir, seeds, discovery_seeds)
         r["manifest"]["generation"] = gen
         results.append(r["manifest"])
         # inheritance: next generation starts from adopted
@@ -406,6 +481,11 @@ def run_all(outdir: Path):
         policy = r["policy"]
         print(f" G{gen}: sealed={r['manifest']['sealed_quality_mean']:.4f} delta_vs_parent={r['manifest']['delta_vs_parent_sealed']:+.4f} mech_adopted={r['manifest']['mechanism_adopted']} policy_adopted={r['manifest']['policy_adopted']}")
 
+    if _GOV is not None:
+        _am = _GOV.begin_batch("analysis", "write_analysis_batch", -2, ".")
+        print(f" analysis: {_am}")
+        if _am == "RECOVERED_COMMITTED":
+            return None
     # ---- cross-generation comparison (same sealed suite, equal compute) ----
     sealed = make_task_suite(f"{salt}_sealed","sealed",5,16)
     gen_scores = {}
@@ -606,11 +686,11 @@ def run_all(outdir: Path):
     # write candidates/validated
     for inv in all_inventions:
         base = outdir/"inventions/candidates"/f"{inv['generation']}_{inv['id']}"
-        base.with_suffix(".py").write_text(inv["code"])
+        _write_text(base.with_suffix(".py"), inv["code"])
         jdump(base.with_suffix(".json"), {k:v for k,v in inv.items() if k!="code"})
         if inv["adopted_as_generation_mechanism"]:
             base2 = outdir/"inventions/validated"/f"{inv['generation']}_{inv['id']}"
-            base2.with_suffix(".py").write_text(inv["code"])
+            _write_text(base2.with_suffix(".py"), inv["code"])
             jdump(base2.with_suffix(".json"), {k:v for k,v in inv.items() if k!="code"})
 
     # ---- failures / tamper ----
@@ -667,7 +747,7 @@ def run_all(outdir: Path):
               "- Grammar/evaluator/acceptance rule are human-authored; invention is scoped to grammar composition.",
               "- Small scale (5 seeds). No external independent replication was performed.",
               "- This supports a scoped claim of measured recursive improvement in this harness, not AGI or full open-ended RSI."]
-    (outdir/"reports/RSI_PROGRESS.md").write_text("\n".join(lines)+"\n")
+    _write_text(outdir/"reports/RSI_PROGRESS.md", "\n".join(lines)+"\n")
 
     # generational comparison report
     lines = ["# Generational Comparison (G0-G5)","","| Gen | Mechanism | Policy | Sealed mean | Delta vs G0 | Policy changed | Mechanism changed |","|---|---|---|---:|---:|:---:|:---:|"]
@@ -676,9 +756,9 @@ def run_all(outdir: Path):
         lin = jload(outdir/f"generations/G{gen}/lineage.json")
         sc = comparison[gen]["mean_quality"]
         lines.append(f"| G{gen} | {cfg['mechanism'].get('id')} | {cfg['policy'].get('id')} | {sc:.4f} | {sc-comparison[0]['mean_quality']:+.4f} | {lin['policy_changed']} | {lin['mechanism_changed']} |")
-    (outdir/"reports/GENERATIONAL_COMPARISON.md").write_text("\n".join(lines)+"\n")
+    _write_text(outdir/"reports/GENERATIONAL_COMPARISON.md", "\n".join(lines)+"\n")
 
-    (outdir/"reports/LIMITATIONS.md").write_text("""# Limitations
+    _write_text(outdir/"reports/LIMITATIONS.md", """# Limitations
 
 1. **Constructed tasks.** REPAIR/MATH/CAUSAL are synthetic bandit/selection tasks with deterministic hidden structure. They test search-policy adaptation, not open-world intelligence.
 2. **Human-authored substrate.** The grammar templates, evaluator, task generator, and acceptance rule were written by a human. "Autonomous invention" means the system composed/parameterized/validated/selected programs within that grammar without a human choosing the winner.
@@ -690,7 +770,7 @@ def run_all(outdir: Path):
 """)
 
     # README / roadmap / evolution
-    (outdir/"README.md").write_text(f"""# RSI-X (CAIN-42 RSI-X proof-of-work)
+    _write_text(outdir/"README.md", f"""# RSI-X (CAIN-42 RSI-X proof-of-work)
 
 **AGI: NOT ESTABLISHED. FULL RSI: NOT ESTABLISHED. Scoped evidence only.**
 
@@ -732,7 +812,7 @@ python3 verification/tamper_tests/tamper_test.py --root .
 ## Limits
 See `reports/LIMITATIONS.md`. This is scoped evidence, not AGI/full-RSI proof.
 """)
-    (outdir/"EVOLUTION_ROADMAP.md").write_text("""# Evolution Roadmap
+    _write_text(outdir/"EVOLUTION_ROADMAP.md", """# Evolution Roadmap
 
 ## G0 (baseline)
 Frozen epsilon-greedy solver mechanism; fixed improver policy. Establishes sealed baseline.
@@ -759,6 +839,8 @@ Evaluates final inherited mechanism on unseen transfer split (different budget) 
 - Richer invention grammar learned from failures.
 """)
 
+    if _GOV is not None:
+        _GOV.end_batch()
     return comparison, g5_vs_g0, second_order
 
 if __name__ == "__main__":

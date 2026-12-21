@@ -1,0 +1,6 @@
+total 0
+lr-x------ 1 root root 64 Dec 21 10:56 0 -> /dev/null
+l-wx------ 1 root root 64 Dec 21 10:56 1 -> /tmp/stage10_12c.json
+l-wx------ 1 root root 64 Dec 21 10:56 2 -> /tmp/stage10_12c.json
+lr-x------ 1 root root 64 Dec 21 10:56 3 -> pipe:[13505405]
+lr-x------ 1 root root 64 Dec 21 10:56 5 -> pipe:[13505406]

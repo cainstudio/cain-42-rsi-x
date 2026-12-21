@@ -1,0 +1,48 @@
+  campaign-first-closed-loop-architecture-2026-12-20          052bafe Phase A: expand readiness matrix, prereg drafts, security roadmap, detailed blockers
+  campaign-governed-rsi-stage1-2026-12-20                     3a6de2a Stage 2: lifecycle inventory, auth matrix, adversarial findings, PARTIAL verdict
+  campaign-governed-rsi-stage10-10-2026-12-20                 b767850 Stage 10.10 partial: real run_all SIGKILL crash observation + evidence
+  campaign-governed-rsi-stage10-11-2026-12-21                 73f2edd Stage 10.11 partial: real G0 crash (SIGKILL) x3, state/ledger intact
+* campaign-governed-rsi-stage10-12-2026-12-21                 106f5ea Stage 10.8 partial: regressions re-run + 8-process grant concurrency test
+  campaign-governed-rsi-stage10-2-2026-12-20                  d68ecbd Stage 10.2 partial: fresh governed run + reconciliation finding (coarse accounting)
+  campaign-governed-rsi-stage10-2026-12-20                    82852d3 Stage 10 continuation: per-artifact auth for jdump/csv + reconciliation script
+  campaign-governed-rsi-stage10-3-2026-12-20                  d610280 Stage 10.4 partial: per-artifact reconciliation (manifest-aware)
+  campaign-governed-rsi-stage10-4-2026-12-20                  33f2313 Stage 10.5 partial: fresh governed run + reconciliation (1 unaccounted, budget fail-closed)
+  campaign-governed-rsi-stage10-5-2026-12-20                  fd932e4 Stage 10.6 partial: manifest prereg writes (per-artifact accounting fix)
+  campaign-governed-rsi-stage10-6-2026-12-20                  2b6caba Stage 10.7 partial: regressions re-run; runtime/concurrency/self-expansion/4F.14 not completed
+  campaign-governed-rsi-stage10-7-2026-12-20                  106f5ea Stage 10.8 partial: regressions re-run + 8-process grant concurrency test
+  campaign-governed-rsi-stage10-8-2026-12-20                  6f23d4f Stage 10.9 partial: regressions re-run; real restart/concurrency/self-expansion/4F.14 not executed
+  campaign-governed-rsi-stage10-9-2026-12-20                  b767850 Stage 10.10 partial: real run_all SIGKILL crash observation + evidence
+  campaign-governed-rsi-stage10-completion-2026-12-20         c35e9d4 Stage 10 completion partial: reconciliation tool + 4F.14 status + evidence package
+  campaign-governed-rsi-stage2-2026-12-20                     3a6de2a Stage 2: lifecycle inventory, auth matrix, adversarial findings, PARTIAL verdict
+  campaign-governed-rsi-stage3-2026-12-20                     65ae422 Stage 5 partial: guard run_all preregistration + entrypoint inventory + compatibility policy
+  campaign-governed-rsi-stage6-2026-12-20                     ef56ea3 Stage 6 partial: grant/budget ledger + tests (not wired into run_all)
+  campaign-governed-rsi-stage7-2026-12-20                     c79c081 Stage 8 partial: grant-wired run_all demo (budget exhaustion fail-closed) + accounting anomaly noted
+  campaign-governed-rsi-stage8-2026-12-20                     79ce748 Stage 9 partial: fix G0 unaccounted writes; grant accounting now includes prereg+G0..Gn
+  campaign-governed-rsi-stage9-2026-12-20                     c8e1e74 Stage 8/10 partial: guard prereg+postrun writes; harmonize grant mode
+  campaign4c-instrumented-discovery-2026-12-20                a3bb720 C4D-FRESH: freeze dev prereg draft, transfer isolation policy, synthetic analysis sanity test
+  campaign4f10-durable-auth-ledger-2026-12-20                 9565c23 C4F.10: verify 4F.9 baseline + durable auth ledger prototype + tests (partial)
+  campaign4f11-integrated-auth-state-mutation-2026-12-20      8aa2e3f C4F.12: protect real generation-decision state mutation + tests + verifier + README evidence
+  campaign4f12-real-state-mutation-auth-2026-12-20            0916fab C4F.12: add CLI entrypoint for protected generation decision + evidence update
+  campaign4f13-trust-boundary-hardening-audit-2026-12-20      507a9ff Stage 1: governed RSI baseline/spec/roadmap + README about section
+  campaign4f2-system-integration-audit-2026-12-20             4861599 Campaign 4F.2: branch provenance, gate reconciliation, execution-path inventory (partial)
+  campaign4f3-universal-execution-boundary-audit-2026-12-20   83ed563 Campaign 4F.4 partial audit: inventory + honest security scorecard (no universal enforcement)
+  campaign4f4-universal-enforcement-2026-12-20                83ed563 Campaign 4F.4 partial audit: inventory + honest security scorecard (no universal enforcement)
+  campaign4f5-real-runner-enforcement-2026-12-20              d88d4ac Campaign 4F.5 partial audit: honest inventory/matrix (no runner integrations; no compute)
+  campaign4f5r-provenance-reconciliation-2026-12-20           9d06c33 C4F.5R forensic reconciliation: commit graph + scorecard discrepancies (no execution)
+  campaign4f6-canonical-reconciliation-2026-12-20             7b046ca C4F.6 reconciliation: compare f00b7d4 vs 7eed17b; select 7eed17b as 4F.7A baseline
+  campaign4f6-fail-closed-runner-enforcement-audit-2026-12-20 7eed17b C4F.6: fail-closed guard on 8 known runners (no permissive dev default) + runtime block tests
+  campaign4f7b-dynamic-execution-bypass-audit-a1-2026-12-20   b8e9569 C4F.7B: dynamic/CI/import-bypass static audit (no compute)
+  campaign4f7c-operation-level-authorization-2026-12-20       929a42a Campaign 5.0: five-achievement baseline/protocol package (no experiments run)
+  campaign4f9-operation-level-authorization-2026-12-20        9565c23 C4F.10: verify 4F.9 baseline + durable auth ledger prototype + tests (partial)
+  campaign5-unified-research-architecture-2026-12-20          3c15d47 First-closed-loop: architecture/spec package only (no autonomous execution; blockers recorded)
+  docs/brief-next-level                                       cee069e Update RSI evidence brief with protocol/replication/quick-verify links
+  docs/external-replication-package                           39f3b93 Add external replication package (EXTERNAL_REPLICATION_PENDING, 0 verified)
+  docs/quick-verify                                           db9eae1 Add quick verify script + measured timing (specific checks only)
+  docs/rsi-evidence-brief                                     8f863ee Add investor-facing RSI evidence brief (honest status, raw links)
+  main                                                        5113841 [origin/main: behind 13] Merge PR #7: quick verify script (specific checks only)
+  research/campaign4b-dev-2026-12-20                          3bec041 Add Campaign 4C dev failure-history dataset and dev run results
+  research/higher-order-protocol-2026-12-20                   a0f346f Add preregistered higher-order RSI protocol results (synthetic, deterministic, not proof)
+  research/higher-order-rerun-2026-12-20                      d041194 Add higher-order RSI rerun evidence (mixed/unstable) and fix manifest drift
+  remotes/origin/HEAD                                         -> origin/main
+  remotes/origin/_tmp08                                       08b0659 evidence: 4F.7B static dynamic/CI/import-callable bypass audit (partial)
+  remotes/origin/main                                         dc5350c docs: add Stage 10 evidence to README

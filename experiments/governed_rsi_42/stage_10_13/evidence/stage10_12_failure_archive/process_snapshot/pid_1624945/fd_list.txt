@@ -1,0 +1,4 @@
+total 0
+lr-x------ 1 root root 64 Dec 21 10:56 0 -> /dev/null
+l-wx------ 1 root root 64 Dec 21 10:56 1 -> pipe:[13383687]
+l-wx------ 1 root root 64 Dec 21 10:56 2 -> pipe:[13383687]

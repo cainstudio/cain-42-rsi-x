@@ -1,0 +1,5 @@
+total 0
+lr-x------ 1 root root 64 Dec 21 10:56 0 -> /dev/null
+l-wx------ 1 root root 64 Dec 21 10:56 1 -> /root/publish_10_12.nohup.log
+l-wx------ 1 root root 64 Dec 21 10:56 2 -> /root/publish_10_12.nohup.log
+lr-x------ 1 root root 64 Dec 21 10:56 255 -> /root/publish_10_12.sh
