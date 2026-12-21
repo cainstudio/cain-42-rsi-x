@@ -8,8 +8,11 @@ spends the whole oracle budget in its warm-up round. So the strategy and its par
 four different strategies with the same id score identically (3/3 task salts). The score is then a function of the
 mechanism **id**, because the legacy evaluator seeds the observation noise with it: the same mechanism under 20 ids
 ranges over 0.11-0.16 normalized quality. That is far larger than the reported second-order effects (e.g. +0.021).
-Consequence: mechanism "improvements" from legacy discovery on these domains cannot be distinguished from id noise.
-They are treated as **unsupported** until re-measured. The transfer domains (SCHED/ROUTE) are not degenerate.
+Consequence: on these domains, differences *between legacy parameter mechanisms* (strategy or parameter changes) cannot be
+distinguished from id noise, and are treated as **unsupported**. E0 does not cover the template-generated program
+mechanisms (they warm up only a few arms, so they are not degenerate). But they were selected and adopted under the same
+id-keyed noise, so legacy headline numbers (e.g. G0 0.4584 -> G5 0.5648) need re-measurement under common random numbers
+before they can be relied on. That re-measurement has not been done yet. The transfer domains (SCHED/ROUTE) are not degenerate.
 Result: `evidence/E0/E0_result.json`.
 
 ## What Stage 11 builds (code in `src/`, not yet run as a preregistered experiment)
