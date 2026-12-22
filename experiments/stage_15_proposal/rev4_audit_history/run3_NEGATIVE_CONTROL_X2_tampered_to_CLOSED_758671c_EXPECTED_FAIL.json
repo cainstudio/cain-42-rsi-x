@@ -1,0 +1,158 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "verifier": "verify15_rev4.py",
+ "head": "758671c8fa2919f789f47d3d27d2dba70c4e21db",
+ "remote_checks": false,
+ "passed": 33,
+ "total": 36,
+ "seconds": 411,
+ "checks": [
+  {
+   "check": "rev4 inventory is exactly the expected file set (no extra files, no __pycache__)",
+   "pass": true
+  },
+  {
+   "check": "manifest lists every rev4 file except itself",
+   "pass": true
+  },
+  {
+   "check": "manifest SHA-256 values match",
+   "pass": false,
+   "detail": "['STAGE15_BLOCKER_REGISTER.md']"
+  },
+  {
+   "check": "every document, script and generated output carries the review marking",
+   "pass": true
+  },
+  {
+   "check": "every rev4 document uses all five status words",
+   "pass": true
+  },
+  {
+   "check": "all five public status lines present in every rev4 document",
+   "pass": true
+  },
+  {
+   "check": "no positive status claim anywhere",
+   "pass": true
+  },
+  {
+   "check": "required negative statements present (no operator, no external review, no sealed domain, nothing closed)",
+   "pass": true
+  },
+  {
+   "check": "all backticked file references resolve",
+   "pass": true
+  },
+  {
+   "check": "test_numerics_rev4.py reproduces test_numerics_rev4_output.json byte for byte (exit 0)",
+   "pass": true
+  },
+  {
+   "check": "stat_audit15_rev4.py reproduces stat_audit15_rev4_output.json byte for byte (exit 0)",
+   "pass": true
+  },
+  {
+   "check": "decision_rules15_rev4.py reproduces decision_rules15_rev4_output.json byte for byte (exit 0)",
+   "pass": true
+  },
+  {
+   "check": "threshold_sensitivity15_rev4.py reproduces threshold_sensitivity15_rev4_output.json byte for byte (exit 0)",
+   "pass": true
+  },
+  {
+   "check": "signature15_rev4.py reproduces signature15_rev4_output.json byte for byte (exit 0)",
+   "pass": true
+  },
+  {
+   "check": "gate_calibration15_rev4.py reproduces gate_calibration15_rev4_output.json byte for byte (exit 0)",
+   "pass": true
+  },
+  {
+   "check": "test_custody15.py reproduces test_custody15_output.json byte for byte (exit 0)",
+   "pass": true
+  },
+  {
+   "check": "test_x7_contracts15.py reproduces test_x7_contracts15_output.json byte for byte (exit 0)",
+   "pass": true
+  },
+  {
+   "check": "build_record15_rev4.py reproduces STAGE15_REV4_RECORD.json byte for byte (exit 0)",
+   "pass": true
+  },
+  {
+   "check": "numerical primitives: all tests pass",
+   "pass": true
+  },
+  {
+   "check": "custody mechanism: all tests pass, none skipped",
+   "pass": true
+  },
+  {
+   "check": "X7: every stub fails safe and no component is claimed as implemented",
+   "pass": true
+  },
+  {
+   "check": "key numbers in documents match the recorded outputs",
+   "pass": true
+  },
+  {
+   "check": "every N=192 tau in the sensitivity table matches the recorded output (to 0.001)",
+   "pass": true
+  },
+  {
+   "check": "decision-rule table: all 16 rows x 5 effects match the recorded output (to 0.001)",
+   "pass": true
+  },
+  {
+   "check": "blocker register and JSON record agree on every ID and status",
+   "pass": false,
+   "detail": "{'register': {'X1': 'OPEN', 'X2': 'CLOSED', 'X3': 'OPEN', 'X4': 'OPEN', 'X5': 'OPEN', 'X6': 'OPEN', 'X7': 'OPEN', 'X8': 'NOT TESTABLE', 'X9': 'OPEN', 'X10': 'OPEN', 'X11': 'OPEN', 'X12': 'OPEN', 'X13': 'OPEN', 'X14': 'OPEN', 'X15': 'OPEN', 'X16': 'OPEN'}, 'record': {'X1': 'OPEN', 'X2': 'OPEN', 'X3': 'OPEN', 'X4': 'OPEN', 'X5': 'OPEN', 'X6': 'OPEN', 'X7': 'OPEN', 'X8': 'NOT TESTABLE', 'X9': 'OPEN', 'X10': 'OPEN', 'X11': 'OPEN', 'X12': 'OPEN', 'X13': 'OPEN', 'X14': 'OPEN', 'X15': 'OPEN', 'X16': 'OPEN'}}"
+  },
+  {
+   "check": "blockers X1-X4, X6, X7 are OPEN; X8 NOT TESTABLE; none CLOSED",
+   "pass": true
+  },
+  {
+   "check": "original IDs X1-X13 preserved; new IDs only X14-X16",
+   "pass": true
+  },
+  {
+   "check": "record: nothing authorized, nothing run, not ready, no human reviewers",
+   "pass": true
+  },
+  {
+   "check": "record status lines are the public status",
+   "pass": true
+  },
+  {
+   "check": "Phase 1 record: rev3 verified 27/27 from an anonymous clone at 111107e",
+   "pass": true
+  },
+  {
+   "check": "rev3 review head 111107e is an ancestor of HEAD",
+   "pass": true
+  },
+  {
+   "check": "since 111107e only rev4 and rev4_audit_history paths changed (rev3, rev2, v1, Stage 14 and all else untouched)",
+   "pass": true
+  },
+  {
+   "check": "Stage 14 tree identical to 171aca5",
+   "pass": true
+  },
+  {
+   "check": "rev3 manifest still verifies",
+   "pass": true
+  },
+  {
+   "check": "no credentials, private keys or private configuration added since 111107e",
+   "pass": true
+  },
+  {
+   "check": "working tree clean (no files created by the verifier run)",
+   "pass": false,
+   "detail": "M experiments/stage_15_proposal/rev4/STAGE15_BLOCKER_REGISTER.md"
+  }
+ ]
+}
