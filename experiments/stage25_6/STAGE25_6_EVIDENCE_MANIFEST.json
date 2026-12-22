@@ -1,0 +1,14 @@
+{
+  "schema": "rsix.stage25_6.evidence_manifest.v1",
+  "commit": "805e921",
+  "files": [
+    {
+      "path": "experiments/stage25_6/STAGE25_6_BASELINE_AUDIT.md",
+      "sha256": "8cdc0ac9b08ea6e66dd1bc27abb2daaf0c69751db44a093f196f3835b86b66d1"
+    },
+    {
+      "path": "experiments/stage25_6/STAGE25_6_RSI_X_PROGRAM.md",
+      "sha256": "e2065a907f20348c7af98552c7a5c992cc795be3fd019324bec7f90d9212db08"
+    }
+  ]
+}
