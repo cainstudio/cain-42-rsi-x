@@ -5,9 +5,9 @@ import json, sys; from pathlib import Path
 OK = "SUPPORTED"
 def verdicts(R, Q, K):
     d = R["decisions"]; c = R["contrasts"]; ok = lambda n: d.get(n) == OK; small = lambda n: str(d.get(n)).startswith("SUPPORTED,")
-    grade = lambda full, part: "SUPPORTED" if full else "PARTIALLY SUPPORTED" if part else "NOT SUPPORTED"
     band = ["T:T2_size", "T:T3_budget", "T:T4_reward"]; far = "T:T5_far"; abl = ["ABL " + g for g in ("proposal", "vocab", "alloc", "gate", "rule", "library")]
-    aa = c["NULL AA-A"].get("ci99"); ctrl = aa is not None and aa[0] <= 0 <= aa[1]; steps = [f"G{i}-G{i-1}" for i in range(1, 9)]; later = [s for s in steps[1:] if ok(s) or small(s)]
+    aa = c["NULL AA-A"].get("ci99"); ctrl = aa is not None and aa[0] <= 0 <= aa[1]; grade = lambda full, part: "NOT SUPPORTED" if not ctrl else "SUPPORTED" if full else "PARTIALLY SUPPORTED" if part else "NOT SUPPORTED";          # a loud or missing A/A control cancels every positive verdict
+    steps = [f"G{i}-G{i-1}" for i in range(1, 9)]; later = [s for s in steps[1:] if ok(s) or small(s)]
     v = {}
     v["statistical_qualification"] = Q["verdict"]
     v["first_order_improvement"] = grade(ctrl and c["P1"].get("mean_b", 0) > 0 and K["first_order_g0_gain_ci99_above_0"], False)            # does G0 improve solvers at all, on held-out families
@@ -18,18 +18,18 @@ def verdicts(R, Q, K):
     v["generalization"] = grade(all(ok(b) for b in band), any(ok(b) or small(b) for b in band))          # shifted size, budget and reward structure
     v["transfer"] = grade(ok(far), small(far))                                                                # different problems: bin packing, job dispatch
     v["functional_inheritance"] = grade(any(ok(a) for a in abl) and bool(later), any(ok(a) or small(a) for a in abl))              # an inherited component matters in the last generation AND a later generation adds to it
-    p3 = ok("P3") and c["P3"].get("diff", 0) >= .04 * c["P1"].get("mean_b", float("inf")) and ok("C-FD")          # also at least 4% of G0's mean gain, and better than a randomly drifting controller
+    p3 = ctrl and ok("P3") and c["P3"].get("diff", 0) >= .04 * c["P1"].get("mean_b", float("inf")) and ok("C-FD")          # also at least 4% of G0's mean gain, and better than a randomly drifting controller
     v["second_order_scope"] = "not applicable" if not p3 else "beats a hand-tuned fixed improver" if ok("C-FT") else "tuned itself past its own starting point, NOT past a hand-tuned fixed improver"
     v["transplant_test"] = d.get("TS-T0"); v["original_budget_check"] = d.get("Cx4-Ex4")          # secondary: they cannot rescue a failed P3
     v["second_order_improvement"] = "SUPPORTED (INTERNAL, NOT EXTERNALLY REPLICATED)" if (so := ctrl and ok("P1") and ok("P2") and ok("C-H") and ok("C-H2") and ok("C-H3") and p3) else "NOT ESTABLISHED"          # no partial label: a failed primary criterion stays failed
     v["second_order_primary_test_P3"] = d.get("P3"); v["compute_matching"] = f"MATCHED IN SOLVER RUNS; C uses {R['compute']['C']['ops_per_lineage_relative_to_G0']:.3f} x the node operations of G0, {R['compute']['C']['ops_per_lineage_relative_to_G0'] / R['compute']['E']['ops_per_lineage_relative_to_G0']:.3f} x those of the frozen-control improver"
     v["repeated_cycle"] = grade(ok("LATE") and len(later) >= 1 and ok("TM-T0") and ok("TS-TM") and ok("N4-N0") and ok("N8-N4"), small("LATE") or bool(later))          # TS-TM: the final improver, put in charge of a fresh search, must produce a better improver than the halfway one does
-    v["mechanisms_with_a_supported_causal_contribution"] = [n[5:] for n in d if n.startswith("MECH ") and ok(n)]; v["mechanisms_without"] = [n[5:] for n in d if n.startswith("MECH ") and not ok(n)]          # no causal claim for these; not proof of no effect
+    v["mechanisms_with_a_supported_causal_contribution"] = [n[5:] for n in d if n.startswith("MECH ") and ctrl and ok(n)]; v["mechanisms_without"] = [n[5:] for n in d if n.startswith("MECH ") and not (ctrl and ok(n))]          # no causal claim for these; not proof of no effect
     v["sustained_compounding"] = "SUPPORTED (INTERNAL, NOT EXTERNALLY REPLICATED)" if ctrl and ok("P1") and ok("P2") and ok("C-H") and ok("C-H2") and ok("C-H3") and ok("TM-T0") and ok("TS-TM") and ok("N4-N0") and ok("N8-N4") and all(ok(f"QUARTER {i}") for i in range(1, 5)) else "NOT ESTABLISHED"
     v["independent_recalculation"] = "PASS" if K["recalculation"] else "FAIL"; v["re_execution"] = "PASS" if K["reproduction"] else "FAIL"; v["independent_external_replication"] = "NOT ESTABLISHED"          # constant: nothing inside this project can change it
     v["evidence_integrity"] = "PASS" if K["integrity"] else "FAIL"; v["github_publication"] = "VERIFIED" if K.get("publication") else "PENDING"
     T = {"1 limitation": K["limitation_recorded_before_experiment"], "2 invention": v["invention"] == OK, "3 test (frozen, controlled)": K["protocol_followed"] and ctrl and Q["verdict"] == "QUALIFIED", "4 validated improvement": v["improver_improvement_equal_deployment_compute"] == OK,
-         "5 transfer (shifted families and different problems)": v["generalization"] == OK and v["transfer"] == OK, "6 functional inheritance": v["functional_inheritance"] == OK, "7 improved improver beats equal compute without improver search": ok("P2"), "8 improved improver improves improvement better (self vs frozen)": so, "9 repeat in later generations": v["repeated_cycle"] == OK, "10 sustained compounding (every quarter adds a supported gain)": v["sustained_compounding"].startswith("SUPPORTED")}
+         "5 transfer (shifted families and different problems)": v["generalization"] == OK and v["transfer"] == OK, "6 functional inheritance": v["functional_inheritance"] == OK, "7 improved improver beats equal compute without improver search": ctrl and ok("P2"), "8 improved improver improves improvement better (self vs frozen)": so, "9 repeat in later generations": v["repeated_cycle"] == OK, "10 sustained compounding (every quarter adds a supported gain)": v["sustained_compounding"].startswith("SUPPORTED")}
     n = sum(map(bool, T.values())); core = ("3 test (frozen, controlled)", "4 validated improvement", "6 functional inheritance", "8 improved improver improves improvement better (self vs frozen)")
     sound = K["recalculation"] and K["reproduction"] and K["integrity"]          # without these no outcome above NOT CLOSED exists
     overall = "INTERNAL CRITERIA MET" if n == len(T) and sound else "PARTIALLY CLOSED" if sound and all(T[k] for k in core) else "NOT CLOSED"          # a missing essential recursive step cannot be outvoted

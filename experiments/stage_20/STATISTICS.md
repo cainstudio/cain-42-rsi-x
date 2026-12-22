@@ -1,4 +1,4 @@
-# Stage 19 statistics: method, derivation, validation, limits
+# Stage 20 statistics: method, derivation, validation, limits
 
 ## Data and model
 Unit of analysis: the cell D[r][f], the mean over the fixed number of lineages of (gain of arm X − gain of arm Y) for meta-replicate r = 1..R and task family f = 1..F. Lineages are repeated measurements inside a cell and never count as sample size.
@@ -53,7 +53,7 @@ Calibration (`calibrate.py`; one-sided 5% tests; 6,000 simulations for crossed_t
 | both | 0.046 | 0.060 | 0.070 | 0.090 | 0.953 / 0.948 |
 | both, R = 8, F = 12 | 0.047 | 0.048 | 0.063 | 0.068 | 0.954 / 0.945 |
 | right-skewed | 0.028 | 0.025 | 0.028 | 0.033 | 0.939 / 0.945 |
-| left-skewed | see `results/null_skewed_left.json` | | | | |
+| **left-skewed** | **0.079** | 0.060 | 0.065 | 0.098 | 0.942 / 0.938 |
 | heavy tails (t3) | 0.044 | 0.053 | 0.063 | 0.088 | 0.956 / 0.943 |
 | unequal family variances | 0.052 | 0.028 | 0.058 | 0.053 | 0.953 / 0.983 |
 

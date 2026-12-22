@@ -2,7 +2,7 @@
 usage: verify_closure.py PREREG.json MY_VERIFY.json MY_RESCORE.json QUALIFICATION.json REPRO.json FINAL_ROUND.json FINAL_LEDGER.jsonl STAGE_DIR CLOSURE.json|- OUT.json TRAIN_LEDGERS..."""
 import sys, json, hashlib; from pathlib import Path
 pre, V, S, Q, RP, FR, FL, D, CL, OUT, *TR = sys.argv[1:]; J = lambda p: json.loads(Path(p).read_text()); sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
-v, s, C = J(V), J(S), J(pre); c = v["contrasts"]; full = lambda n: c[n].get("verdict") == "SUPPORTED"; any_ = lambda n: str(c[n].get("verdict")).startswith("SUPPORTED"); st = {x["check"]: x["status"] for x in v["checks"]}
+v, s, C = J(V), J(S), J(pre); c = v["contrasts"]; z99 = c["NULL AA-A"].get("ci99"); hush = z99 is not None and z99[0] <= 0 <= z99[1]; full = lambda n: hush and c[n].get("verdict") == "SUPPORTED"; any_ = lambda n: hush and str(c[n].get("verdict")).startswith("SUPPORTED"); st = {x["check"]: x["status"] for x in v["checks"]}
 aa = c["NULL AA-A"]; quiet = "ci99" in aa and aa["ci99"][0] <= 0 <= aa["ci99"][1]; comp = ["ABL "+g for g in ("proposal", "vocab", "alloc", "gate", "rule", "library")]; later = [f"G{i+1}-G{i}" for i in range(1, 8) if any_(f"G{i+1}-G{i}")]
 heads = [json.loads(open(p).readline())["body"] for p in [*TR, FL]]; anc = J(FR)["training_sha256"]; pub = {p: sha(Path(D)/p) for p in anc}
 no_fail = "FAIL" not in {x for k, x in st.items() if k != "published contrasts, Holm p and verdicts reproduce"}

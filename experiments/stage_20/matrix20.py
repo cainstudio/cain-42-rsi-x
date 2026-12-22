@@ -10,8 +10,8 @@ def word(d, names):
     return "OPEN" if any(x == "NOT EVALUABLE" for x in s) else "FAILED"
 def grade(x): return {"SUPPORTED": "VERIFIED", "PARTIALLY SUPPORTED": "PARTIAL", "NOT SUPPORTED": "FAILED", "PASS": "VERIFIED", "FAIL": "FAILED", "QUALIFIED": "VERIFIED", "NOT QUALIFIED": "FAILED", "PARTIAL": "PARTIAL"}.get(str(x), "VERIFIED" if str(x).startswith("SUPPORTED (INTERNAL") else "FAILED" if x == "NOT ESTABLISHED" else "OPEN")
 def matrix(Z, R, K):
-    d = R["decisions"]; v = Z["verdicts"]; t = Z["transitions"]; yes = lambda x: "VERIFIED" if x else "FAILED"; M = []
-    add = lambda c, s, e: M.append({"criterion": c, "status": s, "evidence": e})
+    a_ = R["contrasts"]["NULL AA-A"].get("ci99"); d = R["decisions"] if a_ and a_[0] <= 0 <= a_[1] else {n: "NOT SUPPORTED (A/A control not quiet)" for n in R["decisions"]}; v = Z["verdicts"]; t = Z["transitions"]; yes = lambda x: "VERIFIED" if x else "FAILED"; M = []
+    add = lambda c, s, e: M.append({"criterion": c, "status": s, "owner_class": {"VERIFIED": "PASS", "PARTIAL": "PARTIAL", "FAILED": "FAIL", "OPEN": "NOT TESTED", "NOT TESTABLE": "BLOCKED"}[s], "evidence": e})
     add("Statistical qualification", grade(v["statistical_qualification"]), "results/qualification/QUALIFICATION_MATRIX.json")
     add("Limitation recorded before each test", yes(K["limitation_recorded_before_experiment"]), "training ledgers")
     add("Frozen protocol followed", yes(K["protocol_followed"]), "checks: protocol_followed")

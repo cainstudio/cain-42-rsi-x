@@ -1,6 +1,6 @@
 # The owner's closure criteria, and the test that decides each one
 
-Written before any pilot score existed. `closure19.py` and `matrix20.py` compute the outcome; this table only explains it. The common rule for every contrast (0.0035 minimum effect, 99% interval, Holm, crossed random effects, missing data, fixed sample) is in `PREREGISTRATION.md` section H and `STATISTICS.md`.
+Written before any arm had been scored on held-out-style families. Development gains of pilots 5 and 7 had been seen (`EXPOSURE.md`). `closure19.py` and `matrix20.py` compute the outcome; this table only explains it. The common rule for every contrast (0.0035 minimum effect, 99% interval, Holm, crossed random effects, missing data, fixed sample) is in `PREREGISTRATION.md` section H and `STATISTICS.md`.
 
 | # | Criterion | Decided by | Not covered |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Written before any pilot score existed. `closure19.py` and `matrix20.py` compute
 External replication is a sixteenth condition for full closure and cannot be met inside the project.
 
 ## What was changed when
-All design changes up to and including H2 and the editor-advantage section were made before any pilot 7 score existed. Partial development gains of pilot 5 had been seen by then: see `EXPOSURE.md` for the full record. Pilots 1 to 3 on the old families did inform the design, as described in `engineering/FAILURES.md`. Changes made after pilot 7 scores will be listed here with their reason.
+All design changes, including H2, H3, the next-improver test (level 2b), the training salt from a public random value and the definitions in section H, were made before any pilot 7 score existed. Partial development gains of pilot 5 had been seen by then: see `EXPOSURE.md` for the full record. Pilots 1 to 3 on the old families did inform the design, as described in `engineering/FAILURES.md`. Changes made after pilot 7 scores will be listed here with their reason.
 
 ## Considered and left out of Stage 20
 An archive of several improver lineages, revision of earlier retained ideas, and an extensible vocabulary may make the search stronger. Adding them now would be a new treatment needing its own pilot. They are the first candidates for the next experiment, in particular if P3 or `TS-TM` fails.

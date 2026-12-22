@@ -50,6 +50,8 @@ def bl(**k): (t_ / "b").write_text(json.dumps({**B_, **k})); return blind_ok(t_ 
 ck("blind re-scoring: full clean run passes; partial, mismatching, other-rows and absent runs fail", bl() and not any((bl(rows_checked=4), bl(mismatches=1), bl(rows_sha256="0"), bl(rows_total=0, rows_checked=0), blind_ok(t_ / "none", t_ / "r"))))
 for t in ("TM-T0", "TS-TM", "N4-N0", "N8-N4"): z = run({t: NO}); ck(f"{t} failed: repeated cycle and compounding fall", z["verdicts"]["repeated_cycle"] != OK and z["verdicts"]["sustained_compounding"] == "NOT ESTABLISHED" and z["overall"] != "INTERNAL CRITERIA MET")
 z = run({"P2": NO}); ck("loses to compute-matched B: not a better improver", z["verdicts"]["improver_improvement_equal_deployment_compute"] != OK)
+r_ = copy.deepcopy(R); r_["contrasts"]["NULL AA-A"]["ci99"] = [.001, .002]; z = verdicts(r_, Q, K); m_ = {q["criterion"]: q["status"] for q in MX.matrix(z, r_, K)["matrix"]}; free = {"Statistical qualification", "Limitation recorded before each test", "Frozen protocol followed", "Recalculation by a second implementation", "Re-execution from seeds", "Evidence integrity"}
+ck("loud A/A control: only transition 1 remains, no mechanism counts, no contrast-based matrix row is VERIFIED or PARTIAL", [k_ for k_, x_ in z["transitions"].items() if x_] == ["1 limitation"] and not z["verdicts"]["mechanisms_with_a_supported_causal_contribution"] and not [k_ for k_, x_ in m_.items() if x_ in ("VERIFIED", "PARTIAL") and k_ not in free])
 import run19; from checks19 import attempts_ok, compute_ok, salt_ok; from meta19 import Ledger
 def lg(p, *recs, **h): q = Ledger(p, 9, h); [q.write(x) for x in recs]; q.f.close()
 def att(ev, keep=(), edit=None, bad=None):
