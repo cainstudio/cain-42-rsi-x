@@ -1,0 +1,22 @@
+{
+  "schema": "rsix.stage25_13.evidence_manifest.v1",
+  "commit": "3019ea5",
+  "files": [
+    {
+      "path": "experiments/stage25_13/STAGE25_13_AUTHORIZATION_HANDOFF_DESIGN.md",
+      "sha256": "35306e0fc17d22fe03a8c767cee5c6ff0018971670894f4ec251507381c0107a"
+    },
+    {
+      "path": "experiments/stage25_13/STAGE25_13_END_TO_END_EXECUTION_REPORT.md",
+      "sha256": "4b9a46db8197a4568505ec84bd2d394b0462250bb41205b732a0e5a53b7440ab"
+    },
+    {
+      "path": "experiments/stage25_13/STAGE25_13_FINAL_DECISION.md",
+      "sha256": "feec805dbda10151aaa2b21b6f43d540de22617289dac445be9c391cf095b20f"
+    },
+    {
+      "path": "experiments/stage25_13/run_generate_status_governed.py",
+      "sha256": "8839e20dcd3ac3deba469bfbb26007141ef16e4dfd4e9fa43b3a096bff5042c4"
+    }
+  ]
+}
