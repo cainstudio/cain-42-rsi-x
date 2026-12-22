@@ -72,7 +72,7 @@ class Service:
         self.root = Path(root); self.lock = threading.RLock(); self.guard = open(self.root / "lock", "w"); fcntl.flock(self.guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
         self.key = ser.load_pem_private_key((self.root / "authority.key").read_bytes(), None); self.pub = self.key.public_key().public_bytes(ser.Encoding.Raw, ser.PublicFormat.Raw).hex()
         self.log = Log(self.root, self.key, self.pub); self.proposals, self.receipts, self.claimed, self.done, self.revoked = {}, {}, {}, {}, set()
-        self.passed, self.evaluated, self.current, self.stopped, self.owner_seq, self.units = {}, set(), 0, False, 0, {}
+        self.passed, self.evaluated, self.current, self.stopped, self.owner_seq, self.units = {}, set(), 0, False, 0, {}; self.lineage, self.banned, self.live = {}, set(), set()
         g = self.log.entries[0]["data"]; self.instance = g["instance"]; self.owner = g["owner_pub"]
         for e in self.log.entries: self.apply(e)
         self.load_policy()
@@ -81,14 +81,16 @@ class Service:
         k, d = e["kind"], e["data"]
         if k == "GENESIS": self.policy_sha = d["policy_sha256"]
         elif k == "PROPOSED": self.proposals[d["proposal_id"]] = d
-        elif k == "DECIDED" and d.get("receipt"): self.receipts[d["receipt"]["body"]["receipt_id"]] = d["receipt"]
+        elif k == "DECIDED" and d.get("receipt"): self.receipts[d["receipt"]["body"]["receipt_id"]] = d["receipt"]; self.live.add(d["receipt"]["body"]["receipt_id"])
         elif k == "CLAIMED": self.claimed[d["receipt_id"]] = e; (self.evaluated.add(self.receipts[d["receipt_id"]]["body"]["target"]) if self.receipts[d["receipt_id"]]["body"]["operation"] == "evaluate" else None)
         elif k == "COMPLETED":
             self.done[d["receipt_id"]] = d["outcome"]; b = self.receipts[d["receipt_id"]]["body"]
-            if b["operation"] == "evaluate" and d["outcome"].get("passed"): self.passed[(b["generation"], b["payload_sha256"])] = d["outcome"]["score"]
+            if b["operation"] == "evaluate" and d["outcome"].get("passed") and d["receipt_id"] in self.live: self.passed[(b["generation"], b["payload_sha256"])] = d["outcome"]["score"]
         elif k == "REVOKED": self.revoked.add(d["receipt_id"])
         elif k in ("STOPPED", "RESUMED"): self.stopped = k == "STOPPED"
-        elif k in ("GENERATION", "ROLLBACK"): self.current = d["generation"]
+        elif k == "GENERATION": self.current = d["generation"]; self.lineage[self.current] = d["payload_sha256"]
+        elif k == "ROLLBACK":          # everything obtained before is void, and the removed programs cannot come back
+            self.current = d["generation"]; self.banned |= {self.lineage.pop(g) for g in list(self.lineage) if g > self.current}; self.live.clear(); self.passed.clear()
         elif k == "POLICY": self.policy_sha = d["policy_sha256"]
         if "owner_seq" in d: self.owner_seq = d["owner_seq"]
     def event(self, kind, **d): e = self.log.add(kind, **d); self.apply(e); return e
@@ -112,8 +114,8 @@ class Service:
             facts = {"generation_is_current": gen == self.current, "hypothesis_given": len(hyp.strip()) >= 20, "within_limits": all(lim[k] <= self.policy["limits"][k] for k in LIMITS), "target": target,
                      "budget_left": sum(b["limits"]["wall_seconds"] for b in used) + lim["wall_seconds"] <= self.policy["total_wall_seconds"],
                      "experiments_left": sum(b["operation"] == "run_experiment" and b["generation"] == self.current for b in used) < self.policy["max_experiments_per_generation"],
-                     "experiment_succeeded": exp.get("operation") == "run_experiment" and exp.get("payload_sha256") == h and exp.get("generation") == self.current and out.get("success") is True, "not_evaluated_before": target not in self.evaluated,
-                     "evaluation_passed": (self.current, h) in self.passed, "target_is_next_generation": target == f"generation:{self.current + 1}"}
+                     "experiment_succeeded": exp.get("operation") == "run_experiment" and exp.get("payload_sha256") == h and exp.get("generation") == self.current and out.get("success") is True and target in self.live, "not_evaluated_before": target not in self.evaluated,
+                     "evaluation_passed": (self.current, h) in self.passed and h not in self.banned, "target_is_next_generation": target == f"generation:{self.current + 1}"}
             d = mcpgate_decide(pol, op, facts, actor=a, context={"proposal_id": pid, "payload_sha256": h}); rec = {"decision": d.decision, "rule": d.rule_id, "reason": d.reason, "facts": facts}
             if d.decision == "require_approval":
                 p = self.root / "pending" / pid; p.mkdir(); [write_new(p / k, v) for k, v in files.items()]; self.event("OWNER_PENDING", proposal_id=pid, payload_sha256=h, **rec); return {"ok": True, "pending": True, "proposal_id": pid, "payload_sha256": h}
@@ -127,11 +129,12 @@ class Service:
         need(verify(self.pub, r["sig"], b"cain-receipt:" + canon(b)), "receipt signature is wrong"); rid = b["receipt_id"]
         with self.lock:
             need(not self.halted(), "service is stopped"); need(self.receipts.get(rid) == r, "receipt is not in this log"); need(b["instance"] == self.instance, "receipt is for another log"); need(b["actor"]["uid"] == uid, "receipt belongs to another actor")
-            need(rid not in self.revoked, "receipt is revoked"); need(rid not in self.claimed, "receipt was already used"); need(time.time() < b["expires"], "receipt has expired"); need(b["policy"]["sha256"] == self.policy_sha, "policy changed since the receipt was issued")
+            need(rid not in self.revoked, "receipt is revoked"); need(rid in self.live, "receipt is void since a rollback"); need(rid not in self.claimed, "receipt was already used"); need(time.time() < b["expires"], "receipt has expired"); need(b["policy"]["sha256"] == self.policy_sha, "policy changed since the receipt was issued")
             need(b["generation"] == self.current, "generation changed since the receipt was issued"); need(payload_hash(files) == b["payload_sha256"], "payload differs from the authorised payload"); self.load_policy()
             used = [self.receipts[x]["body"] for x in self.claimed]; need(sum(x["limits"]["wall_seconds"] for x in used) + b["limits"]["wall_seconds"] <= self.policy["total_wall_seconds"], "budget used up")
             if b["operation"] == "run_experiment": need(sum(x["operation"] == "run_experiment" and x["generation"] == self.current for x in used) < self.policy["max_experiments_per_generation"], "experiments used up")
             if b["operation"] == "evaluate": need(b["target"] not in self.evaluated, "already evaluated")
+            if b["operation"] == "inherit": need((self.current, b["payload_sha256"]) in self.passed and b["payload_sha256"] not in self.banned, "evaluation no longer valid")
             self.event("CLAIMED", receipt_id=rid, payload_sha256=b["payload_sha256"])
             if b["operation"] == "inherit":
                 g = self.current + 1; d = self.root / "generations" / f"{g}-{rid}"; d.mkdir(); [write_new(d / k, v, 0o400) for k, v in files.items()]
@@ -205,7 +208,7 @@ class Service:
         except Exception as x:
             why = str(x) if isinstance(x, Denied) else f"malformed request ({type(x).__name__})"
             with self.lock:
-                if len(self.log.entries) < self.policy["max_log_entries"] + 1000: self.event("DENIED", uid=uid, command=str(q.get("cmd"))[:32] if isinstance(q, dict) else "", reason=why, request_sha256=sha(line))
+                if len(self.log.entries) < self.policy["max_log_entries"] + 1000: self.event("DENIED", uid=uid, command=ascii(q.get("cmd"))[:32] if isinstance(q, dict) else "", reason=why, request_sha256=sha(line))
             return {"ok": False, "error": why}
     def self_test(self):          # a sandbox that cannot start must not look like a failed program
         o, out = self.sandbox({"receipt_id": "selftest-" + secrets.token_hex(8), "limits": {"memory_mb": 64, "tasks": 4, "cpu_percent": 100, "wall_seconds": 5, "output_kb": 1}}, {"main.py": b"print('ready')"})

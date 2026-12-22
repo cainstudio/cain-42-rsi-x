@@ -25,6 +25,11 @@ One JSON object per line, one reply per line. Files are `{"name": "base64"}`; na
 | change_policy | `policy.json` | `policy` | never by the service alone: waits for an owner signature on the payload hash |
 Everything else is refused. The evaluator reads the program's recorded output, never runs the program, and its answers are not visible to the program.
 
+Every operation, including `evaluate` and `inherit`, needs its own receipt and its own `execute`. For `inherit` nothing is run: the service copies the program into the generation folder and moves the generation number. All conditions are checked again at execution, so of two approved receipts for the same step only the first works.
+Pass rule: score >= score of the current generation (or `baseline_score` at generation 0) + `min_gain`.
+**The improver learns each evaluation outcome.** One evaluation per experiment and `max_experiments_per_generation` limit how often it can try; that still leaks information about the evaluator, so a pass here is not a held-out result.
+After `rollback`: every earlier receipt and every pass is void, and the exact programs of the removed generations can never be inherited again (a changed copy counts as a new program). A generation number can then be used again; the log tells the two apart by receipt id and payload hash.
+
 ## Receipt
 Signed body: type, receipt_id, instance (log identity), proposal_id, actor (name, uid), generation, operation, target, payload_sha256, policy (version, sha256), permissions, limits, issued, expires, nonce, key.
 A receipt is valid for one execution by the same actor. Status and evidence are not in the receipt but in the log, under the receipt id.
@@ -45,6 +50,12 @@ Refused requests are logged too. If an entry cannot be written the service exits
 - Claimed, revoked, stopped, generation and owner sequence are rebuilt from the log at every start. There is no second database. A log ending in a partial entry stops the start; repairing it is a manual owner decision.
 - Users: service root (key and log readable by root only); improver any listed unprivileged user; programs run as a temporary user.
 - Errors are plain text in `error`; every refusal has `ok:false`.
+
+- Owner `seq` starts at 1 and rises by exactly one per accepted command; refused commands do not count.
+- JSON: NaN, Infinity and numbers too large for a float are refused. Of duplicate keys the last one counts. Limits and generation must be integers (`1.0` is refused). File names are ASCII. Texts that are not valid Unicode are refused. Base64 with spare bits is accepted: only the decoded bytes count. Inputs are re-encoded before hashing, so the spelling of a request never matters.
+- The policy file is read and its hash checked for every proposal and every execution.
+- Background processes end with their unit.
+- Every log entry is forced to disk before the next step.
 
 ## Not covered
 Root on the host, the kernel, and theft of the authority key. Authority and gateway are one process. Hidden information in outputs. Request flooding: the log stops accepting proposals at `max_log_entries`.

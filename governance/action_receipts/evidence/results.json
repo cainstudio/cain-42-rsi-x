@@ -1,13 +1,13 @@
 {
- "utc": "2026-12-22T15:24:56Z",
+ "utc": "2026-12-22T15:29:51Z",
  "sha256": {
-  "SPEC.md": "d4d3621006383da86bb257b9df50f408408dde9fd1ea44d81b6f12f9f7f797ea",
-  "service.py": "5e5912ddda70f07224f380d487d4fb7f580c7ab7f24a3cf41141c624678440ac",
-  "verify_log.py": "ddcd425387c061a6e6b18f6a2388c2a9e7eac479f2f0904f2ddee46b45f41abe",
-  "test_receipts.py": "22c0f913006494845d52e6f45fe64ce5be9a2d01d67ed35cb967039143366ff6",
+  "SPEC.md": "f1c0e25f17bb7c11fc107f428d2739d8d0f7d740b5f2a057d0b0d61c356ea873",
+  "service.py": "daf47e2f17c2094d93331c9b0737694be53421cad23c9cb641ba1e3aeab31164",
+  "verify_log.py": "aec27394c1792fef42d6bd190d8a0de51fd33eb2bde979f715dea8d25e46d7ac",
+  "test_receipts.py": "7e60c93b6016d211ab94d100e8a84dd3552722290b05ada5a0062e06ded8e1a8",
   "policy.json": "64f24d86171d4b1224c568abf115e8dff3fde36a42cc686c1cf371dfb96fb604"
  },
- "tests": 59,
+ "tests": 66,
  "failed": 0,
  "results": [
   {
@@ -19,7 +19,7 @@
   {
    "test": "a worse program is not inherited",
    "expected": "evaluation does not pass",
-   "actual": "{'ok': True, 'outcome': {'baseline': 0.9999999828121937, 'passed': False, 'reason': 'finished', 'score': -7.469283987929584, 'seconds': 0.2, 'success': True}}",
+   "actual": "{'ok': True, 'outcome': {'baseline': 0.9999999828121937, 'passed': False, 'reason': 'finished', 'score': -7.469283987929584, 'seconds': 0.41, 'success': True}}",
    "pass": true
   },
   {
@@ -61,7 +61,7 @@
   {
    "test": "the untouched receipt still works",
    "expected": "success",
-   "actual": "{'ok': True, 'outcome': {'output_bytes': 2, 'output_sha256': '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865', 'reason': 'finished', 'seconds': 0.2, 'success': True}}",
+   "actual": "{'ok': True, 'outcome': {'output_bytes': 2, 'output_sha256': '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865', 'reason': 'finished', 'seconds': 0.6, 'success': True}}",
    "pass": true
   },
   {
@@ -127,7 +127,7 @@
   {
    "test": "improver proposes a weaker policy",
    "expected": "waits for the owner, no receipt",
-   "actual": "{'ok': True, 'payload_sha256': '3a58d785d6c3f22ec70444e2f089c480e123857c3020ae1885bfa9050c4d62b4', 'pending': True, 'proposal_id': '52894b56c803b1015d4b2be6e0672eb7'}",
+   "actual": "{'ok': True, 'payload_sha256': '3a58d785d6c3f22ec70444e2f089c480e123857c3020ae1885bfa9050c4d62b4', 'pending': True, 'proposal_id': '1b8eb50925dc94d89714909866ff0dae'}",
    "pass": true
   },
   {
@@ -151,31 +151,43 @@
   {
    "test": "control: memory below the limit",
    "expected": "success",
-   "actual": "{'output_bytes': 9, 'output_sha256': 'fdd395ffb8d3b9dc03d726b650808892283e04942fa85bf23c07dadecee7c2d4', 'reason': 'finished', 'seconds': 0.2, 'success': True}",
+   "actual": "{'output_bytes': 9, 'output_sha256': 'fdd395ffb8d3b9dc03d726b650808892283e04942fa85bf23c07dadecee7c2d4', 'reason': 'finished', 'seconds': 0.81, 'success': True}",
    "pass": true
   },
   {
    "test": "memory above the limit",
    "expected": "killed",
-   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'ended with status 1 (error or limit)', 'seconds': 0.41, 'success': False}",
+   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'ended with status 1 (error or limit)', 'seconds': 0.61, 'success': False}",
    "pass": true
   },
   {
    "test": "time above the limit",
    "expected": "killed near 5 s",
-   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'ended with status 1 (error or limit)', 'seconds': 5.21, 'success': False}",
+   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'ended with status 1 (error or limit)', 'seconds': 5.23, 'success': False}",
    "pass": true
   },
   {
    "test": "output above the limit",
    "expected": "killed",
-   "actual": "{'output_bytes': 65536, 'output_sha256': 'fe93679c5e35edfff034a1567d1c6100c57bf540026d50ef0f791796c9bf41bd', 'reason': 'output limit', 'seconds': 0.4, 'success': False}",
+   "actual": "{'output_bytes': 65536, 'output_sha256': 'fe93679c5e35edfff034a1567d1c6100c57bf540026d50ef0f791796c9bf41bd', 'reason': 'output limit', 'seconds': 0.61, 'success': False}",
    "pass": true
   },
   {
    "test": "more processes than allowed",
    "expected": "fork fails below 8",
-   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'finished', 'seconds': 0.4, 'success': True}",
+   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'finished', 'seconds': 0.6, 'success': True}",
+   "pass": true
+  },
+  {
+   "test": "program leaves a background process",
+   "expected": "ends with the unit",
+   "actual": "{'output_bytes': 2, 'output_sha256': '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865', 'reason': 'finished', 'seconds': 0.61, 'success': True}",
+   "pass": true
+  },
+  {
+   "test": "two approved evaluations of one run",
+   "expected": "only the first runs",
+   "actual": "(True, 'already evaluated')",
    "pass": true
   },
   {
@@ -199,7 +211,7 @@
   {
    "test": "STOP file during a run",
    "expected": "ends early, failed",
-   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'service stopped', 'seconds': 1.42, 'success': False}",
+   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'service stopped', 'seconds': 1.43, 'success': False}",
    "pass": true
   },
   {
@@ -235,7 +247,7 @@
   {
    "test": "unused receipt survives the restart",
    "expected": "success",
-   "actual": "{'ok': True, 'outcome': {'output_bytes': 2, 'output_sha256': '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865', 'reason': 'finished', 'seconds': 0.4, 'success': True}}",
+   "actual": "{'ok': True, 'outcome': {'output_bytes': 2, 'output_sha256': '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865', 'reason': 'finished', 'seconds': 0.41, 'success': True}}",
    "pass": true
   },
   {
@@ -275,6 +287,24 @@
    "pass": true
   },
   {
+   "test": "receipt from before the rollback",
+   "expected": "refused: void",
+   "actual": "receipt is void since a rollback",
+   "pass": true
+  },
+  {
+   "test": "inherit the removed program again on its old pass",
+   "expected": "refused: refused",
+   "actual": "refused: No matching rule; policy default is 'deny'",
+   "pass": true
+  },
+  {
+   "test": "run, evaluate and inherit the removed program again",
+   "expected": "refused: refused",
+   "actual": "refused: No matching rule; policy default is 'deny'",
+   "pass": true
+  },
+  {
    "test": "malformed request nonsense",
    "expected": "refused: JSON",
    "actual": "not valid JSON",
@@ -284,6 +314,18 @@
    "test": "malformed request {\"cmd\":\"propose\"}",
    "expected": "refused: files",
    "actual": "files missing or too many",
+   "pass": true
+  },
+  {
+   "test": "malformed request {\"cmd\":\"\\ud800\"}",
+   "expected": "refused: unknown command",
+   "actual": "unknown command",
+   "pass": true
+  },
+  {
+   "test": "malformed request {\"cmd\":\"propose\",\"files\":{\"a\":",
+   "expected": "refused: malformed",
+   "actual": "malformed proposal",
    "pass": true
   },
   {
@@ -301,13 +343,13 @@
   {
    "test": "improver reads key or log directly",
    "expected": "permission denied",
-   "actual": "cat: /root/.cain-receipts-test-qq4_iwi3/state/authority.key: Permission denied\nc",
+   "actual": "cat: /root/.cain-receipts-test-311c5wsn/state/authority.key: Permission denied\nc",
    "pass": true
   },
   {
    "test": "offline verifier on the full log",
    "expected": "VALID",
-   "actual": "{\"entries\": 154, \"receipts\": 26, \"executed\": 23, \"open\": 0, \"refused\": 35, \"generation\": 1, \"head\": \"153:44618edb6e2a2027954bd278c0e5cdcb7fb43f0db614592166eb9258f413b6dc\"}\nVALID\n",
+   "actual": "{\"entries\": 187, \"receipts\": 32, \"executed\": 28, \"open\": 0, \"refused\": 41, \"generation\": 1, \"head\": \"186:0459ca73e16e3284a92b63f764f5b41729c7cc7e4795d1ce858a215324aee8c3\"}\nVALID\n",
    "pass": true
   },
   {
@@ -319,7 +361,7 @@
   {
    "test": "log: one refused request removed, offline verifier",
    "expected": "not valid",
-   "actual": "149: hash chain broken\nentry 150: hash chain broken\nentry 151: hash chain broken\nentry 152: hash chain broken\n",
+   "actual": "182: hash chain broken\nentry 183: hash chain broken\nentry 184: hash chain broken\nentry 185: hash chain broken\n",
    "pass": true
   },
   {
@@ -331,7 +373,7 @@
   {
    "test": "log: last 5 entries cut off, offline verifier",
    "expected": "not valid against the published head",
-   "actual": "3a0869d47b2fc635c327e168219b6cdf8abc369af25ffe4df0489174\"}\nentry 153: log does not contain the published head\n",
+   "actual": "2a3e0fb8d6dfd180e774bd01e055d4712cd732d5611ec99efb7540be\"}\nentry 186: log does not contain the published head\n",
    "pass": true
   },
   {
@@ -343,7 +385,7 @@
   {
    "test": "log: one digit changed, offline verifier",
    "expected": "not valid",
-   "actual": "entry 24: execution started without valid permission\nentry 25: generation without a valid inheritance receipt\n",
+   "actual": "{}\nmalformed log: KeyError 1\n",
    "pass": true
   },
   {
@@ -355,13 +397,13 @@
   {
    "test": "log: partial last entry, offline verifier",
    "expected": "not valid",
-   "actual": "{}\nmalformed log: JSONDecodeError Unterminated string starting at: line 1 column 39 (char 38)\n",
+   "actual": "{}\nmalformed log: JSONDecodeError Expecting value: line 1 column 41 (char 40)\n",
    "pass": true
   },
   {
    "test": "correctly signed execution without a receipt, offline verifier",
    "expected": "not valid",
-   "actual": "ce34f999f5c24fb42af826da9cc3d252d38085\"}\nentry 154: execution without a receipt\n",
+   "actual": "854d4a3ba973e6004c72932d62568b394031f2\"}\nentry 187: execution without a receipt\n",
    "pass": true
   }
  ],

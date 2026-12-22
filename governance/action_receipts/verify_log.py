@@ -105,7 +105,7 @@ def check(log, policies, authority=None, owner=None, anchors=()):
         return json.loads(raw)
     P = policy(0)
     if P is None: return bad, {}
-    scores = {0: P["baseline_score"]}
+    scores = {0: P["baseline_score"]}; live, line, banned = set(), {}, set()
     for n, e in enumerate(E):
         body = {k: e[k] for k in ("n", "time", "kind", "data", "prev")}; k, d = e["kind"], e["data"]
         if e["n"] != n or e["prev"] != prev or sha(canon(body)) != e["hash"]: fail(n, "hash chain broken")
@@ -130,13 +130,14 @@ def check(log, policies, authority=None, owner=None, anchors=()):
             elif b["operation"] == "inherit": good = b["generation"] == cur and b["target"] == f"generation:{cur + 1}" and (cur, b["payload_sha256"]) in passed
             else: good = False
             if d["decision"] != "allow" or not good: fail(n, "receipt not justified by the earlier entries")
-            rec[b["receipt_id"]] = r
+            if b["operation"] == "evaluate" and b["target"] not in live or b["operation"] == "inherit" and b["payload_sha256"] in banned: fail(n, "receipt rests on something a rollback removed")
+            rec[b["receipt_id"]] = r; live.add(b["receipt_id"])
         elif k == "CLAIMED":
             i = d["receipt_id"]; r = rec.get(i)
             if r is None: fail(n, "execution without a receipt"); continue
             b = r["body"]
             if i in claim: fail(n, "receipt used twice")
-            if i in revoked or stopped or e["time"] >= b["expires"] or b["policy"]["sha256"] != pol_sha or b["generation"] != cur or d["payload_sha256"] != b["payload_sha256"]: fail(n, "execution started without valid permission")
+            if i in revoked or i not in live or stopped or e["time"] >= b["expires"] or b["policy"]["sha256"] != pol_sha or b["generation"] != cur or d["payload_sha256"] != b["payload_sha256"]: fail(n, "execution started without valid permission")
             claim[i] = n; wall += b["limits"]["wall_seconds"]; runs[cur] = runs.get(cur, 0) + (b["operation"] == "run_experiment")
             if b["operation"] == "evaluate":
                 if b["target"] in evaluated: fail(n, "evaluated twice")
@@ -150,16 +151,16 @@ def check(log, policies, authority=None, owner=None, anchors=()):
             if o.get("seconds", 0) > b["limits"]["wall_seconds"] + 7: fail(n, "ran longer than allowed")
             if b["operation"] == "evaluate" and o.get("passed"):
                 if not o["success"] or o["score"] < scores[cur] + P["min_gain"] or o["baseline"] != scores[cur]: fail(n, "pass not justified by the score")
-                passed[(b["generation"], b["payload_sha256"])] = o["score"]
+                if i in live: passed[(b["generation"], b["payload_sha256"])] = o["score"]
         elif k == "REVOKED": revoked[d["receipt_id"]] = n
         elif k in ("STOPPED", "RESUMED"): stopped = k == "STOPPED"
         elif k == "GENERATION":
             i = d["receipt_id"]; b = rec.get(i, {}).get("body", {})
             if i not in claim or b.get("operation") != "inherit" or i in done or d["parent"] != cur or d["generation"] != cur + 1 or d["payload_sha256"] != b.get("payload_sha256") or d["score"] != passed.get((cur, d["payload_sha256"])): fail(n, "generation without a valid inheritance receipt")
-            cur = d["generation"]; scores[cur] = d["score"]
+            cur = d["generation"]; scores[cur] = d["score"]; line[cur] = d["payload_sha256"]
         elif k == "ROLLBACK":
             if not 0 <= d["generation"] < cur: fail(n, "bad rollback")
-            cur = d["generation"]
+            cur = d["generation"]; banned |= {line.pop(x) for x in list(line) if x > cur}; live.clear(); passed.clear()
         elif k == "POLICY":
             p = prop.get(d["proposal_id"], {})
             if p.get("operation") != "change_policy" or p.get("files", {}).get("policy.json") != d["policy_sha256"] or d["owner"]["body"].get("payload_sha256") != p.get("payload_sha256"): fail(n, "policy change without a matching proposal")
