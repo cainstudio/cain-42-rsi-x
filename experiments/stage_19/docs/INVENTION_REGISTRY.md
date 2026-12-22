@@ -2,7 +2,7 @@
 
 Two kinds of origin are kept apart. **Designed:** written by the AI author of this stage; this is ordinary engineering. **Found:** produced by the engine's own search during a signed run.
 
-Classes: **N0** parameter change. **N1** recombination of existing parts. **N2** a structure absent from the frozen baseline and found by the engine, with a causal test showing it matters. **N3** new relative to the published literature. **N4** a new principle. N3 and N4 need outside evidence and are **not claimed** for anything here. Any reader may challenge a class: the diff, the ledger hash and the ablation for each item are published.
+Classes: **N0** parameter change. **N1** recombination of existing parts. **N2** a structure absent from the frozen baseline and found by the engine, with a causal test showing it matters. **N3** new relative to the published literature. **N4** a new principle. N3 and N4 need outside evidence and are **not claimed** for anything here. **Frozen novelty rule for motifs (`novelty19.py`):** ordered tree edit distance to the nearest subtree of any code seeded by the author. Distance 0 is a copy; 1–2 is N1 and does not count as invention; 3 or more is an N2 candidate, and N2 only if both library ablations are supported. Example from the development pilot: `sqrt(div(m, add(p, 1)))` is at distance 2 from the seeded UCB term, so it does **not** count. Any reader may challenge a class: the diff, the ledger hash and the ablation for each item are published.
 
 | ID | Mechanism | Origin | Problem | Falsifiable hypothesis | Ablation or control | Predicted sign | Failure condition | Highest class it can reach |
 |---|---|---|---|---|---|---|---|---|

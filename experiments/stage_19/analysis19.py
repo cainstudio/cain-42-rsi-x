@@ -49,6 +49,14 @@ def main(rows, out):
         except Missing as x: res[nm] = {"a": a, "b": b, "verdict": "NOT EVALUABLE", "missing": str(x)}; continue
         ma = st.mean(cell(M, a, r, f) for r in reps for f in fs); mb = st.mean(cell(M, b, r, f) for r in reps for f in fs); op, oc = boot_original(D, nm, BOOT)
         res[nm] = {"a": a, "b": b, "unit": q["unit"], "strata": q["strata"], "problem_class": q["problem_class"], "mean_a": ma, "mean_b": mb, "relative": (ma / mb - 1) if mb > 0 else None, "wins_ties_losses_families": wtl(D), "n_rep": len(D), "n_fam": len(fs), "n_lineages_per_cell": C["lineages_per_cell"], "missing_cells": 0, **e, "original_percentile_p": op, "original_percentile_ci95": oc, "methods_disagree_at_05": (op < C["alpha"]) != (e["p_null"] < C["alpha"])}
+    for nm in ("P1", "P2", "P3"):          # descriptive tail report; decides nothing
+        q = next(x for x in C["contrasts"] if x["name"] == nm); fs = [f for f in fams if fam[f]["stratum"] in q["strata"]]; r = res[nm]
+        if "diff" not in r: continue
+        D = matrix(M, q["a"], q["b"], fs, reps, None); pr = [st.mean(x) for x in D]; pf = [st.mean(x) for x in zip(*D)]; k = sum(x < 0 for x in pr); n = len(pr)
+        from stats19 import betainc
+        lo, hi = k / n, 1.0
+        for _ in range(60): mid = (lo + hi) / 2; lo, hi = (mid, hi) if k < n and 1 - betainc(k + 1, n - k, mid) > .05 else (lo, mid)
+        r["tail"] = {"per_replicate": pr, "per_family": dict(zip(fs, pf)), "worst_replicate": min(pr), "worst_family": min(pf), "worst_cell": min(map(min, D)), "replicates_below_zero": k, "families_below_zero": sum(x < 0 for x in pf), "harmful_replicate_share_upper95": 1.0 if k == n else hi}
     fl = C["families_of_tests"]; dec = {}
     for grp, names in fl.items():
         for n, p in zip(names, holm([res[n].get("p_null", 1.0) for n in names])):          # a non-evaluable test stays in the family with p = 1
@@ -59,6 +67,7 @@ def main(rows, out):
     use = defaultdict(lambda: [0, 0.0, 0.0, 0, 0])
     for r in raw: u = use[r[0]]; u[0] += 1; u[1] += r[5]; u[2] += r[6]; u[3] += r[7]; u[4] += r[4] < 0
     comp = {a: {"lineages": u[0], "runs_per_lineage": u[1] / u[0], "ops_per_run": u[2] / u[1], "retains": u[3] / u[0], "regression_rate": u[4] / u[0]} for a, u in use.items()}
+    for u in comp.values(): u["ops_per_lineage_relative_to_G0"] = u["runs_per_lineage"] * u["ops_per_run"] / (comp["A"]["runs_per_lineage"] * comp["A"]["ops_per_run"])          # "matched" means solver runs; node operations are disclosed
     strat = {a: {s: round(st.mean(v for (x, r, f), v in M.items() if x == a and f in set(fs)), 5) for s, fs in S.items()} for a in use}
     json.dump({"contrasts": res, "decisions": dec, "compute": comp, "mean_gain_by_stratum": strat}, open(out, "w"), indent=1); return res, dec, comp, strat
 if __name__ == "__main__":

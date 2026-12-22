@@ -15,7 +15,7 @@ for k in ("unit_tests", "design_tests"): M[k] = "PASS" if R[k][0] == 0 and ", 0 
 M["reference_check"] = "BLOCKED (SciPy not installed)" if "No module named 'scipy'" in R["reference_check"][1] else "PASS" if R["reference_check"][0] == 0 else "FAIL"
 fw = json.loads((O / "fwer.json").read_text()) if R["fwer"][0] == 0 else None; M["family_wise_error (exact 95% upper limit of decision FWER <= 0.05)"] = "PASS" if fw and fw["decision_fwer_ci95"][1] <= .05 else "FAIL"
 cal = [x for i in range(N) if (O / f"calibration_{i}.json").exists() for x in json.loads((O / f"calibration_{i}.json").read_text())]; bad = [x["scenario"] for x in cal if x["pass"] is False]
-M["calibration (59 scenarios, 55 gated)"] = "PASS" if len(cal) == 59 and not bad and all(R[f"calibration_{i}"][0] == 0 for i in range(N)) else "FAIL"
+M["calibration (68 scenarios, 64 gated)"] = "PASS" if len(cal) == 68 and not bad and all(R[f"calibration_{i}"][0] == 0 for i in range(N)) else "FAIL"
 M["inputs unchanged during run"] = "PASS" if h() == h0 else "FAIL"
 v = "QUALIFIED" if all(x == "PASS" for x in M.values()) else "NOT QUALIFIED" if "FAIL" in M.values() else "PARTIAL"
 git = subprocess.run(["git", "rev-parse", "HEAD"], cwd=S, capture_output=True, text=True).stdout.strip(); dirty = subprocess.run(["git", "status", "--porcelain", "."], cwd=S, capture_output=True, text=True).stdout.strip()

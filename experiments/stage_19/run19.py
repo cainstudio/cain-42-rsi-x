@@ -5,7 +5,7 @@ Refuses unless grant.json is signed, unexpired, and bound to the exact preregist
 import hashlib, json, os, sys, time; from pathlib import Path
 S = Path(__file__).resolve().parent; sys.path[:0] = [str(S / "src"), str(S / "beacon"), str(S.parent / "stage_13/src")]
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
-BOUND = ["PREREGISTRATION.md", "STATISTICS.md", "SPEC.md", "docs/INVENTION_REGISTRY.md", "prereg.json", "registry.py", "stats19.py", "closure19.py", "lineage19.py", "run19.py", "src/rsi19.c", "src/lib19.py", "src/families19.py", "src/meta19.py", "src/control19.py", "src/eval19.py", "analysis19.py", "independent/indep19.py", "independent/recalc19.py", "beacon/drand19.py"]
+BOUND = ["PREREGISTRATION.md", "STATISTICS.md", "SPEC.md", "docs/INVENTION_REGISTRY.md", "prereg.json", "registry.py", "stats19.py", "closure19.py", "checks19.py", "novelty19.py", "lineage19.py", "run19.py", "src/rsi19.c", "src/lib19.py", "src/families19.py", "src/meta19.py", "src/control19.py", "src/eval19.py", "analysis19.py", "independent/indep19.py", "independent/recalc19.py", "beacon/drand19.py"]
 def deny(m): print("DENIED:", m); raise SystemExit(3)
 def grant(phase, root=S, now=None):
     from auth12 import ed25519_verify

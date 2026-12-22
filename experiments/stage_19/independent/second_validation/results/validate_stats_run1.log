@@ -1,0 +1,29 @@
+/root/stage19-verify/validate_stats.py:15: RuntimeWarning: invalid value encountered in sqrt
+  return m, np.sqrt(np.where(fl, h, V)/(R*F)), np.maximum(df, 1.)
+{
+ "estimator_200_random_designs_max_error[se,df,p_or_ci99]": [
+  2.9976021664879227e-15,
+  8.881784197001252e-16,
+  8.25110945228068e-13
+ ],
+ "t_tail_max_abs_error": 1.4148626714671764e-11,
+ "holm_vs_closed_testing_max_error": 0.0,
+ "incomplete_designs_refused": "5/5"
+}
+rare_loss_5pct|replicate_only|R10F48 0.6061 0.6061 False 0.394 0.61
+rare_loss_5pct|replicate_only|R10F12 0.6006 0.6006 False 0.398 0.6
+rare_loss_10pct|replicate_only|R10F12 0.3515 0.3515 False 0.647 0.35
+rare_loss_10pct|replicate_only|R10F48 0.3471 0.3471 False 0.651 0.35
+rare_loss_5pct|high_dependence|R10F12 0.3367 0.3367 False 0.662 0.54
+rare_loss_10pct|replicate_dominant|R10F48 0.3312 0.264 False 0.679 0.39
+rare_loss_5pct|replicate_dominant|R10F48 0.4729 0.256 False 0.595 0.6
+rare_loss_5pct|high_dependence|R10F48 0.3416 0.1829 False 0.756 0.6
+rare_loss_10pct|high_dependence|R10F48 0.2324 0.1641 False 0.766 0.51
+rare_loss_5pct|family_dominant|R10F12 0.2834 0.1148 False 0.783 0.54
+rare_loss_20pct|replicate_only|R10F12 0.1071 0.1071 False 0.885 0.37
+rare_loss_10pct|high_dependence|R10F12 0.1046 0.1046 False 0.892 0.57
+rare_loss_20pct|replicate_only|R10F48 0.1037 0.1037 False 0.889 0.37
+rare_loss_20pct|replicate_dominant|R10F48 0.106 0.1033 False 0.89 0.4
+rare_loss_10pct|family_dominant|R10F12 0.2085 0.0973 False 0.827 0.52
+rare_loss_5pct|both|R10F12 0.1909 0.0884 False 0.842 0.52
+84 of 108 scenarios within 0.05

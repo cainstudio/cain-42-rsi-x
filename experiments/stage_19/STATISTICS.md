@@ -28,11 +28,12 @@ and V = (MS_r + MS_f − MS_e)/(RF) is unbiased. `recalc19.py` writes the same t
 |---|---|
 | `diff` | estimated effect, in normalised solution quality (far stratum: SDs of G0 lineage gains in that problem class) |
 | `ci95` | two-sided 95% t interval from V and df |
+| `ci99` | two-sided 99% t interval; its lower end enters the decision |
 | `p_null` | one-sided p-value for H0: μ ≤ 0 |
 | `p_holm` | `p_null` adjusted within its preregistered family of tests |
 | `original_percentile_p`, `original_percentile_ci95` | the historical method. Tail share of a percentile bootstrap, **not** a null p-value. Reported for comparison, decides nothing |
 | `wins_ties_losses_families` | number of families (not lineages) whose replicate-averaged difference is > 0, = 0, < 0 |
-| `verdict` | SUPPORTED needs p_holm < 0.05, CI above 0 **and** diff ≥ the smallest effect of interest. A significant but smaller effect is labelled as such |
+| `verdict` | SUPPORTED needs p_holm < 0.05, the **99%** CI above 0 **and** diff ≥ the smallest effect of interest. (Version 1 used the 95% CI. It failed its calibration gate under strong left skew and was replaced before any held-out outcome existed.) A significant but smaller effect is labelled as such |
 
 ## Validation
 | Check | Result |
@@ -60,6 +61,8 @@ Calibration (`calibrate.py`; one-sided 5% tests; 6,000 simulations for crossed_t
 
 ## Limits
 * 10 replicates give few degrees of freedom for replicate-level effects (the second-order test P3 is the most exposed).
-* Normality of the marginal means is assumed; strong left skew inflates the one-sided error somewhat (see the left-skew scenario).
+* **Validated shapes only.** The decision rule is calibrated for the shapes listed in `calibrate2.py`: normal, exponential skew both ways, t3 tails, uniform, asymmetric beta, zero-inflated (two kinds), lognormal; each with five variance patterns. It is not calibrated for every null shape.
+* **Known failure: rare large losses.** A second validation by a separate session found false-positive rates up to 60% when an arm usually gains a little and, in 5% of replicates, loses a lot. The cause is not the formula: with 10 replicates there is a 60% chance that no replicate shows a 5% event at all, and no test can detect a loss that never appeared. The campaign therefore publishes a tail report for P1–P3 (per-replicate and per-family differences, worst value, number below zero, and the exact one-sided 95% limit on the share of harmful replicates).
+* A null P3 is reported as *inconclusive* unless the 95% CI excludes the smallest effect of interest.
 * Inference covers new seeds and new families **from this generator**, conditional on this development set. It says nothing about real-world tasks.
 * Statistical significance is not practical significance; both are reported.

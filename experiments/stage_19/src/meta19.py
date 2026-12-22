@@ -69,6 +69,8 @@ def meta_lineage(arm, rep, T, fams, led, salt, log=None):
         if used + a["cost"] > T: break
         ck = lambda k: ctrl.g[GI[k]]
         gw = [wins[i] / trials[i] for i in range(6)]
+        led.write({"type": "hypothesis", "arm": arm, "rep": rep, "gen": gen, "used": used, "limitation_ranking": sorted(zip(X.GROUPS, gw), key=lambda z: -z[1]), "evidence": {g: [wins[i], trials[i]] for i, g in enumerate(X.GROUPS)},
+                   "controller_sha256_16": hashlib.sha256(bytes(ctrl)).hexdigest()[:16], "parent_sha256_16": hashlib.sha256(bytes(inc)).hexdigest()[:16], "alloc": a})          # written before any candidate of this cycle is evaluated
         mot = sorted(((c, k) for k, c in pool.items() if c >= 3), key=lambda z: (-z[0], z[1]))[:48]; M = (X.Expr * max(1, len(mot)))(*[X.to_expr(json.loads(k)) for _, k in mot])
         import random; r = random.Random(h64(salt, "prop", rep, gen)); C = []
         for i in range(a["K"]):

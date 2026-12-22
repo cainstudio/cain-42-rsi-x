@@ -16,7 +16,7 @@ def verdicts(R, Q, K):
     v["causal_attribution"] = grade(any(ok(a) for a in abl) and (ok("ABL scrambled") or small("ABL scrambled")), any(ok(a) or small(a) for a in abl))
     v["transfer"] = grade(all(ok(b) for b in band) and ok(far), any(ok(b) or small(b) for b in band + [far]))
     v["functional_inheritance"] = grade(any(ok(a) for a in abl) and bool(later), any(ok(a) or small(a) for a in abl))              # an inherited component matters in the last generation AND a later generation adds to it
-    so = ok("P1") and ok("P2") and ok("P3"); v["second_order_improvement"] = "SUPPORTED (INTERNAL, NOT EXTERNALLY REPLICATED)" if so else "PARTIALLY SUPPORTED" if ok("P1") and (ok("P2") or ok("P3") or small("P3")) else "NOT ESTABLISHED"
+    so = ok("P1") and ok("P2") and ok("P3"); v["second_order_improvement"] = "SUPPORTED (INTERNAL, NOT EXTERNALLY REPLICATED)" if so else "PARTIALLY SUPPORTED" if ok("P1") and (ok("P3") or small("P3")) else "NOT ESTABLISHED"          # P2 alone (meta-search beats plain search) is not evidence that an improved improver improves better
     v["repeated_cycle"] = grade(ok("LATE") and len(later) >= 1, small("LATE") or bool(later))
     v["independent_recalculation"] = "PASS" if K["recalculation"] else "FAIL"; v["independent_external_replication"] = "NOT ESTABLISHED"
     v["evidence_integrity"] = "PASS" if K["integrity"] else "FAIL"; v["github_publication"] = "VERIFIED" if K.get("publication") else "PENDING"
