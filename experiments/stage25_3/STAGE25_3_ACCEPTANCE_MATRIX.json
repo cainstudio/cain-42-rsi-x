@@ -1,0 +1,96 @@
+{
+  "schema": "rsix.stage25_3.acceptance_matrix.v1",
+  "commit": "7314d31",
+  "rows": [
+    {
+      "criterion": "Baseline integrity",
+      "verdict": "PASS",
+      "note": "HEAD/remote/prereg unchanged; 7314d31 matches"
+    },
+    {
+      "criterion": "Operation inventory completeness",
+      "verdict": "PARTIAL",
+      "note": "targeted inventory; dynamic discovery incomplete"
+    },
+    {
+      "criterion": "Authorization enforcement",
+      "verdict": "PARTIAL",
+      "note": "8/8 v1 + 7/7 v2 blocked/no mutation in tested cases"
+    },
+    {
+      "criterion": "Adversarial bypass coverage",
+      "verdict": "PARTIAL",
+      "note": "not full per-op per-path matrix"
+    },
+    {
+      "criterion": "Replay and revocation protection",
+      "verdict": "PASS (scoped)",
+      "note": "replay/consumed/revoked/expired blocked in gateway tests"
+    },
+    {
+      "criterion": "Concurrency safety",
+      "verdict": "PARTIAL",
+      "note": "same-process threaded consume tested (1/5 success); no cross-process/distributed proof"
+    },
+    {
+      "criterion": "Legacy authorization reconciliation",
+      "verdict": "PARTIAL",
+      "note": "legacy guards fail-closed but duplicated"
+    },
+    {
+      "criterion": "OS-enforced resource limits",
+      "verdict": "NOT_RUN",
+      "note": "declared only"
+    },
+    {
+      "criterion": "Independent verifier completeness",
+      "verdict": "PARTIAL",
+      "note": "18/18 fixture suite; semantic gaps remain"
+    },
+    {
+      "criterion": "Clean-clone reproducibility",
+      "verdict": "PASS (local, same machine)",
+      "note": "7314d31 clean clone: verifier/tamper/governance tests/fixture suite passed; not external replication"
+    },
+    {
+      "criterion": "Frozen diagnostic validity",
+      "verdict": "PARTIAL",
+      "note": "prereg frozen/hash-verified; provenance date-string discrepancy documented; prereqs not fully satisfied"
+    },
+    {
+      "criterion": "Diagnostic execution and independent reconstruction",
+      "verdict": "NOT_RUN",
+      "note": "not executed"
+    },
+    {
+      "criterion": "G0-G3 experimental readiness",
+      "verdict": "NOT_RUN",
+      "note": "draft not created/executed"
+    },
+    {
+      "criterion": "Causal inheritance test readiness",
+      "verdict": "NOT_RUN",
+      "note": ""
+    },
+    {
+      "criterion": "Transfer test readiness",
+      "verdict": "NOT_RUN",
+      "note": ""
+    },
+    {
+      "criterion": "Repeated recursion test readiness",
+      "verdict": "NOT_RUN",
+      "note": ""
+    },
+    {
+      "criterion": "Third-party audit readiness",
+      "verdict": "PARTIAL",
+      "note": "guide + verifiers/tests exist; not externally replicated"
+    },
+    {
+      "criterion": "External scientific replication",
+      "verdict": "NOT_RUN",
+      "note": "no unrelated replication"
+    }
+  ]
+}

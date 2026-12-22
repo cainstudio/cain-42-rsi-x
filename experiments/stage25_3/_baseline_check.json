@@ -1,0 +1,13 @@
+{
+  "head": "7314d315e681489b0cb0e51d686f4fb4f21d7a72",
+  "short": "7314d31",
+  "remote": "7314d315e681489b0cb0e51d686f4fb4f21d7a72",
+  "head_matches_remote": true,
+  "expected_starting_commit": "7314d31",
+  "matches_expected": true,
+  "prereg_sha256": "f9f7dbe4416e61e83c65a55112d5749cfb3368aaba0cae7e959dc4b91449e961",
+  "prereg_unchanged": true,
+  "campaign4f10_operation_auth_untouched_exists": true,
+  "campaign4f10_operation_auth_sha256": "693bb116c53e2c7a1495b17d3299ced0092f0a91eee70d0244bb9cfa089d2bfd",
+  "working_tree_dirty_except_untracked_campaign4f10": true
+}

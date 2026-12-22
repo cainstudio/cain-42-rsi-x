@@ -1,0 +1,15 @@
+{
+  "schema": "rsix.stage25_3.state_integrity.v1",
+  "v2_summary": {
+    "total": 7,
+    "pass": 7,
+    "fail": 0
+  },
+  "v1_summary": {
+    "total": 8,
+    "pass": 8,
+    "fail": 0,
+    "partial": 0
+  },
+  "all_blocked_no_mutation": true
+}

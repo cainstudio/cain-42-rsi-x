@@ -1,0 +1,1 @@
+{"status":"PASS_LOCAL_CLEAN_CLONE","commit":"7314d31","same_machine":true,"external_replication":false,"checks":{"offline_verifier":"PASS","tamper_tests":"PASS","governance_unittest":"25 PASS","verifier_fixture_suite":"18/18 PASS"}}

@@ -1,0 +1,4 @@
+{
+  "status": "NOT_IMPLEMENTED",
+  "note": "budgets declared in receipts/preregs; OS-level enforcement not implemented/tested this stage"
+}

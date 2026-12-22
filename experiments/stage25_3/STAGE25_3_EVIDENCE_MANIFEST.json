@@ -1,0 +1,66 @@
+{
+  "schema": "rsix.stage25_3.evidence_manifest.v1",
+  "commit": "7314d31",
+  "files": [
+    {
+      "path": "experiments/stage25_3/STAGE25_3_ACCEPTANCE_MATRIX.json",
+      "sha256": "a17f76d95c496b1f38bc5221ca416560bc3b3ffc409f6d9527c1da6d5ae6b3e1"
+    },
+    {
+      "path": "experiments/stage25_3/STAGE25_3_ADVERSARIAL_MATRIX.json",
+      "sha256": "0dec0e705bf1869e3610efb6ebf45cc61cd2164f4a3b144c0b2ed65e05dee46d"
+    },
+    {
+      "path": "experiments/stage25_3/STAGE25_3_BASELINE_AUDIT.md",
+      "sha256": "a12b43f1bae1bd8a66d4a39c0abd001a07876025a657559f2b562aaf3fa45a3f"
+    },
+    {
+      "path": "experiments/stage25_3/STAGE25_3_CLEAN_CLONE_REPORT.md",
+      "sha256": "e9f9c5e337b837509b9163a8b1bb43a2788734fd7e93336d9db66e7c05991ffa"
+    },
+    {
+      "path": "experiments/stage25_3/STAGE25_3_DIAGNOSTIC_EXECUTION_REPORT.md",
+      "sha256": "78f723b0779d7c7d120b3dcb850f4de8be8ec46e1acb570b6e00d1f75a8cc95d"
+    },
+    {
+      "path": "experiments/stage25_3/STAGE25_3_EVIDENCE_MANIFEST.json",
+      "sha256": "84fbeb4d779f6cec59f78fa0b067d937c15b310ba41364a42fdc0968b2f01bb6"
+    },
+    {
+      "path": "experiments/stage25_3/STAGE25_3_LEGACY_RECONCILIATION.md",
+      "sha256": "19a59df8184db20e55c9d7b689dfe50f10e2ffe9a93f480eef9b6271831fa723"
+    },
+    {
+      "path": "experiments/stage25_3/STAGE25_3_REPRODUCTION_RESULTS.json",
+      "sha256": "dc4cbe2d6d6c95fb61bdf6359104afcb4eeb13e83e04cc5e90fb31f356e0e2cc"
+    },
+    {
+      "path": "experiments/stage25_3/STAGE25_3_RESOURCE_ENFORCEMENT_RESULTS.json",
+      "sha256": "5d698f1f19e109dac5aaf88d4469aa1001ca5b72b375880c748ad012b41e610c"
+    },
+    {
+      "path": "experiments/stage25_3/STAGE25_3_RESOURCE_OVERRUN_TESTS.json",
+      "sha256": "5d698f1f19e109dac5aaf88d4469aa1001ca5b72b375880c748ad012b41e610c"
+    },
+    {
+      "path": "experiments/stage25_3/STAGE25_3_RESOURCE_POLICY.json",
+      "sha256": "f6ecf050632aa8022151565a7ea0429c1ced039bec5ace206214aa454b391149"
+    },
+    {
+      "path": "experiments/stage25_3/STAGE25_3_STATE_INTEGRITY.json",
+      "sha256": "5eb0113f98d8373593fa1d93c7fb8e7c4f23c9e4b7a4bae6fa577e5e7b313fc3"
+    },
+    {
+      "path": "experiments/stage25_3/STAGE25_3_THIRD_PARTY_AUDIT_GUIDE.md",
+      "sha256": "949102d1ff8046c2179114a6c48f39c6ae2066ea2f8ab0b341e67637965e6adb"
+    },
+    {
+      "path": "experiments/stage25_3/_baseline_check.json",
+      "sha256": "c29d6dc1bf08ff2609cc1723773b0290f21f4ba8a0c353e63a6c2efb294e38c1"
+    },
+    {
+      "path": "experiments/stage25_3/run_adversarial_matrix_v2.py",
+      "sha256": "4bdc2dd03bcf6ffd91b22308d9c66e79f93ac89e7cb9afa204514bc8e8d2b574"
+    }
+  ]
+}
