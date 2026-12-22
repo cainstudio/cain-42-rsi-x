@@ -20,6 +20,34 @@ measurable evidence for the 7 demanded outcomes within a synthetic, auditable sc
 See: [`stage19/STAGE19_FINAL_CLOSURE_REPORT.md`](stage19/STAGE19_FINAL_CLOSURE_REPORT.md), [`stage19/closure_matrix.md`](stage19/closure_matrix.md), [`stage19/BLOCKERS.md`](stage19/BLOCKERS.md).
 
 
+## RSI-X GUARDRAILS AND EVIDENCE BOUNDARIES
+
+**Status:** AGI: NOT ESTABLISHED. RSI-X CLOSURE: NOT ESTABLISHED. IMPROVER IMPROVEMENT: NOT SUPPORTED. CAUSAL INHERITANCE: NOT ESTABLISHED. REPEATED RECURSION: NOT ESTABLISHED. EXTERNAL REPLICATION: NOT ESTABLISHED. STAGE 42: NOT ESTABLISHED.
+
+- **No authorization, no execution.** Protected operations require signed, scoped authorization; default-deny.
+- **Human/independent authorization boundary.** Self-approval/agent approval forbidden by policy.
+- **Immutable historical evidence.** Negative/failed/interrupted results preserved.
+- **No retroactive prereg changes.** Confirmatory prereg must be frozen before execution.
+- **No confirmatory holdout access during development.** Holdout separation required (currently BLOCKED for confirmatory freeze).
+- **Equal compute/opportunity required** for comparative claims.
+- **Independent scoring required** for confirmatory claims.
+- **No automatic promotion of failed generations.**
+- **No unsupported RSI/AGI/recursive-closure claims.**
+- **Local verification != public publication != independent reproduction != external replication.**
+
+| Claim | Required evidence | Current status | Evidence location |
+|---|---|---|---|
+| Governance enforcement | Adversarial auth/execution tests | PARTIAL (local bounded) | `governance/`, `tests/governance/`, `experiments/stage25_12/` |
+| Successor-improver improvement | Frozen, powered, independent confirmatory experiment | NOT SUPPORTED | `experiments/stage25_33/`, `experiments/stage25_32/` |
+| Causal inheritance | Controlled inheritance ablations | NOT ESTABLISHED | `experiments/stage25_32/CAUSAL_INHERITANCE_AUDIT.md` |
+| Repeated recursion | Multiple successful successor-improver generations | NOT ESTABLISHED | — |
+| Transfer | Protected out-of-distribution evaluation | NOT ESTABLISHED | `experiments/transfer/` (synthetic only) |
+| Independent reproduction | Independent implementation/recalculation | NOT ESTABLISHED | local clean-clone only |
+| External replication | Unrelated external research group | NOT ESTABLISHED | — |
+| Full RSI-X closure | All required scientific + governance gates | NOT ESTABLISHED | `stage19/`, `experiments/stage25_*/` |
+
+Machine-checkable registry: `experiments/stage25_33/CLAIM_REGISTRY.json` (verifier: `python3 scripts/verify_claim_registry.py`).
+
 ## Latest evidence snapshot (2026-12-22, branch `stage19-full-rsi-closure-2026-12-22`)
 
 **Status (unchanged):** AGI NOT ESTABLISHED. RSI-X CLOSURE NOT ESTABLISHED. Improver improvement NOT SUPPORTED. Causal inheritance NOT ESTABLISHED. Repeated recursion NOT ESTABLISHED. External replication NOT ESTABLISHED.

@@ -1,0 +1,70 @@
+{
+  "schema": "rsix.claim_registry.v1",
+  "policy": "A claim may be marked SUPPORTED only when required evidence artifacts exist, hashes match, and required verification commands pass. Scientific claims require independent reproduction/replication evidence as specified.",
+  "claims": [
+    {
+      "id": "governance_enforcement",
+      "claim": "Governance enforcement (default-deny, receipt-bound execution)",
+      "status": "PARTIAL",
+      "required_evidence": ["governance/receipt.py","governance/gateway.py","governance/ledger.py","tests/governance/test_governance_lifecycle.py","experiments/stage25_12/STAGE25_12_UNAUTHORIZED_EXECUTION_RESULTS.json"],
+      "verification_commands": ["PYTHONPATH=. python3 -m unittest discover -s tests/governance -v"],
+      "limitations": "Local bounded scope; no OS-isolated key custody/HSM; not full protected-path coverage; no external security review."
+    },
+    {
+      "id": "successor_improver_improvement",
+      "claim": "Successor-improver improvement over frozen baseline",
+      "status": "NOT_SUPPORTED",
+      "required_evidence": ["experiments/stage25_33/SESOI_JUSTIFICATION.md","experiments/stage25_33/POWER_AND_SAMPLE_SIZE.md"],
+      "verification_commands": [],
+      "limitations": "Stage 25.33 dev pilot negative (delta -0.05894). SESOI not justified. No confirmatory prereg frozen/executed."
+    },
+    {
+      "id": "causal_inheritance",
+      "claim": "Causal inheritance of improved improver mechanism",
+      "status": "NOT_ESTABLISHED",
+      "required_evidence": ["experiments/stage25_33/CAUSAL_INHERITANCE_AUDIT.md"],
+      "verification_commands": [],
+      "limitations": "No controlled ablation execution showing causal effect under matched compute."
+    },
+    {
+      "id": "repeated_recursion",
+      "claim": "Repeated recursive improvement across generations",
+      "status": "NOT_ESTABLISHED",
+      "required_evidence": [],
+      "verification_commands": [],
+      "limitations": "No preregistered multi-generation confirmatory evidence."
+    },
+    {
+      "id": "transfer",
+      "claim": "Transfer to protected out-of-distribution tasks",
+      "status": "NOT_ESTABLISHED",
+      "required_evidence": [],
+      "verification_commands": [],
+      "limitations": "Existing transfer evidence synthetic only."
+    },
+    {
+      "id": "independent_reproduction",
+      "claim": "Independent reproduction by unrelated party",
+      "status": "NOT_ESTABLISHED",
+      "required_evidence": [],
+      "verification_commands": [],
+      "limitations": "Only local clean-clone checks performed; not independent external reproduction."
+    },
+    {
+      "id": "external_replication",
+      "claim": "External replication by unrelated research group",
+      "status": "NOT_ESTABLISHED",
+      "required_evidence": [],
+      "verification_commands": [],
+      "limitations": "No external replication."
+    },
+    {
+      "id": "full_rsi_x_closure",
+      "claim": "Full RSI-X closure",
+      "status": "NOT_ESTABLISHED",
+      "required_evidence": [],
+      "verification_commands": [],
+      "limitations": "Multiple required gates NOT RUN/NOT SUPPORTED/NOT ESTABLISHED."
+    }
+  ]
+}
