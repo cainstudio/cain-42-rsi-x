@@ -1,0 +1,16 @@
+{
+  "schema": "rsix.stage25_29.classifier_test_matrix.v1",
+  "results": [
+    {"state":"CONSUMED","classification":"UNKNOWN","safe":true},
+    {"state":"STARTED","classification":"UNKNOWN","safe":true},
+    {"state":"RUNNING","classification":"UNKNOWN","safe":true},
+    {"state":"COMPLETED","classification":"ALREADY_COMMITTED","safe":true},
+    {"state":"FAILED","classification":"SAFE_TO_RECONCILE","safe":true},
+    {"state":"INTERRUPTED","classification":"UNKNOWN","safe":true},
+    {"state":"PARTIALLY_COMMITTED","classification":"UNKNOWN","safe":true},
+    {"state":"RECOVERY_REQUIRED","classification":"UNKNOWN","safe":true},
+    {"state":"COMPLETED(hash_mismatch)","classification":"UNRECOVERABLE","safe":true},
+    {"state":"MISSING_RECORD","classification":"UNKNOWN","safe":true}
+  ],
+  "real_crash": {"window":"after_STARTED_before_completion","signal":"SIGKILL","rc":-9,"durable_state":"STARTED","classification":"UNKNOWN","false_completion":false}
+}
