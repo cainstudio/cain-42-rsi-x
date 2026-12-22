@@ -1,0 +1,35 @@
+{
+  "schema": "rsix.4f15.status.v1",
+  "stage": "4F.15",
+  "date_utc": "2026-12-22",
+  "status": "PARTIALLY_COMPLETE",
+  "canonical_commit_at_work": "a8b9aa4",
+  "completed": {
+    "function_classification": {
+      "artifact": "experiments/campaign4f15/FUNCTION_CLASSIFICATION.json",
+      "total_candidates": 60,
+      "counts": {"PROTECTED": 16, "READ_ONLY": 17, "NON_ACTIVE": 19, "LEGACY": 8, "UNKNOWN": 0},
+      "method": "static review of 4F.14 heuristic candidates; not complete runtime call-graph coverage"
+    },
+    "canonical_operation_api": {
+      "artifact": "governance/operation_guard.py",
+      "status": "added (require_operation_authorization wrapper over ExecutionGateway; fail-closed)"
+    },
+    "bounded_governed_demo": {
+      "description": "Real (non-mocked) bounded protected WRITE_EVIDENCE operation: unauthorized blocked before mutation, authorized executed with valid receipt, replay blocked, ledger hash-chain/Merkle recorded, standalone verifier accepted.",
+      "artifacts": ["experiments/campaign4f15/demo_output.json","experiments/campaign4f15/demo_receipt.json","experiments/campaign4f15/demo_ledger.jsonl","experiments/campaign4f15/demo_verifier_output.json","experiments/campaign4f15/governed_demo_result.json"],
+      "verifier_result": "PASS (standalone verifier, no gateway verdict import)",
+      "limitation": "Demo used ephemeral local key (not stored in repo); signature verification is reproducible only by rerunning demo with same key or by storing key outside repo. Not an RSI improvement campaign."
+    }
+  },
+  "not_completed": [
+    "Full manual call-graph expansion for all 60+ protected surfaces",
+    "Operation-level guard applied to every in-scope protected function (only demo + existing runner mains guarded)",
+    "Direct-import/alias/nested-call bypass regressions for all protected internal functions",
+    "Legacy path quarantine/removal",
+    "Real governed RSI improvement campaign (solver/improver experiment) under receipt lifecycle",
+    "Independent external verifier/replication",
+    "OS/HSM key custody/isolation"
+  ],
+  "acceptance_gate": "FAIL (PARTIALLY COMPLETE) - not all protected functions guarded in declared scope; no real governed RSI improvement campaign executed; external replication not established"
+}

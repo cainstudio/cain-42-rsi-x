@@ -1,0 +1,8 @@
+{
+  "errors": [],
+  "ledger_entries": 2,
+  "merkle_root": "909d12638a61514f0898402b7583882f9c5786910fba2a17399f00e9c50e742d",
+  "ok": true,
+  "payload_hash": "ca38f48865be561b5baa6681214bc7c688acfbf5d4c66595efdbb8c8f2da4801",
+  "receipt_id": "rcpt-99593378e7c03e084b0f98d9"
+}

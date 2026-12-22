@@ -1,0 +1,10 @@
+{
+  "unauthorized_blocked_before_mutation": true,
+  "unauthorized_reason": "AUTHORIZATION_REQUIRED_NO_RECEIPT",
+  "authorized_executed": true,
+  "output_exists": true,
+  "replay_blocked": true,
+  "replay_reason": "receipt_not_issuable",
+  "ledger_merkle_root": "909d12638a61514f0898402b7583882f9c5786910fba2a17399f00e9c50e742d",
+  "receipt_id": "rcpt-99593378e7c03e084b0f98d9"
+}
