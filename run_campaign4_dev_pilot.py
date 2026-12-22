@@ -52,6 +52,8 @@ def eval_transfer(policy):
     return None
 
 def main():
+    from governance.runner_guard import require_runner_authorization
+    require_runner_authorization(runner_id='run_campaign4_dev_pilot.py', operation='RUN_EXPERIMENT', target='run_campaign4_dev_pilot.py')
     # CAIN-42 fail-closed execution boundary (Campaign 4F.9 operation-level)
     import importlib.util as _iu, sys as _sys
     from pathlib import Path as _P

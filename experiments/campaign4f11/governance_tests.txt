@@ -1,0 +1,22 @@
+test_agent_approver_denied (tests.governance.test_governance_lifecycle.GovernanceLifecycleTests.test_agent_approver_denied) ... ok
+test_emergency_stop_denied (tests.governance.test_governance_lifecycle.GovernanceLifecycleTests.test_emergency_stop_denied) ... ok
+test_expired_receipt_denied (tests.governance.test_governance_lifecycle.GovernanceLifecycleTests.test_expired_receipt_denied) ... ok
+test_forged_signature_denied (tests.governance.test_governance_lifecycle.GovernanceLifecycleTests.test_forged_signature_denied) ... ok
+test_hash_chain_and_merkle_proof (tests.governance.test_governance_lifecycle.GovernanceLifecycleTests.test_hash_chain_and_merkle_proof) ... ok
+test_modified_payload_hash_denied (tests.governance.test_governance_lifecycle.GovernanceLifecycleTests.test_modified_payload_hash_denied) ... ok
+test_no_receipt_denied (tests.governance.test_governance_lifecycle.GovernanceLifecycleTests.test_no_receipt_denied) ... ok
+test_payload_substitution_denied_even_if_signature_checked_against_other_hash (tests.governance.test_governance_lifecycle.GovernanceLifecycleTests.test_payload_substitution_denied_even_if_signature_checked_against_other_hash) ... ok
+test_policy_hash_mismatch_denied (tests.governance.test_governance_lifecycle.GovernanceLifecycleTests.test_policy_hash_mismatch_denied) ... ok
+test_receipt_not_in_ledger_denied (tests.governance.test_governance_lifecycle.GovernanceLifecycleTests.test_receipt_not_in_ledger_denied) ... ok
+test_revoked_receipt_denied (tests.governance.test_governance_lifecycle.GovernanceLifecycleTests.test_revoked_receipt_denied) ... ok
+test_self_approval_denied_at_build (tests.governance.test_governance_lifecycle.GovernanceLifecycleTests.test_self_approval_denied_at_build) ... ok
+test_unrequested_permission_escalation_denied (tests.governance.test_governance_lifecycle.GovernanceLifecycleTests.test_unrequested_permission_escalation_denied) ... ok
+test_valid_receipt_authorizes_and_consumes_once (tests.governance.test_governance_lifecycle.GovernanceLifecycleTests.test_valid_receipt_authorizes_and_consumes_once) ... ok
+test_wrong_operation_denied (tests.governance.test_governance_lifecycle.GovernanceLifecycleTests.test_wrong_operation_denied) ... ok
+test_wrong_target_denied (tests.governance.test_governance_lifecycle.GovernanceLifecycleTests.test_wrong_target_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.037s
+
+OK
+exit:0

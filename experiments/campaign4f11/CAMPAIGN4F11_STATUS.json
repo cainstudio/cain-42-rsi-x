@@ -1,0 +1,48 @@
+{
+  "schema": "rsix.campaign4f11.status.v1",
+  "campaign": "4F.11",
+  "title": "Cryptographic authorization receipt lifecycle + default-deny execution gateway",
+  "date_utc": "2026-12-22",
+  "status": "PARTIAL_IMPLEMENTED_LOCALLY",
+  "claim_ceiling": "local code + local tests only; NOT independent replication; NOT full RSI closure",
+  "implemented": [
+    "governance/receipt.py: proposal+receipt schema, HMAC-SHA256 signing, payload/operation/target/policy binding, expiry, nonce, external-approver required, self-approval forbidden, permission-escalation denied",
+    "governance/ledger.py: hash-chained JSONL audit log + SQLite atomic single-use consumption + Merkle root/proof verification",
+    "governance/gateway.py: default-deny execution gateway validating receipt before execution, enforcing exact scope/payload/policy/actor/generation/expiry/revocation/ledger status; fail-closed",
+    "governance/runner_guard.py: runner entrypoint guard (NO_RECEIPT => exit 2, no execution)",
+    "Runner wiring: fail-closed guard inserted into run_rsix.py, run_campaign2.py, run_campaign3.py, run_campaign4_dev_pilot.py, experiments/campaign4b/run_campaign4b_dev.py, experiments/campaign4c/run_campaign4c_dev.py",
+    "verification/SHA256SUMS.txt regenerated for legitimately changed committed files + new governance files"
+  ],
+  "tests": {
+    "governance_unit_adversarial": {"passed": 16, "failed": 0, "evidence": "experiments/campaign4f11/governance_tests.txt"},
+    "offline_verifier": "PASS (65 checks, 0 errors) after checksum refresh",
+    "tamper_test": "PASS (baseline + 3 tamper detections) after checksum refresh"
+  },
+  "adversarial_cases_covered": [
+    "no receipt / missing auth -> denied",
+    "forged signature -> denied",
+    "modified payload hash / payload substitution -> denied",
+    "wrong operation -> denied",
+    "wrong target -> denied",
+    "expired receipt -> denied",
+    "revoked receipt -> denied",
+    "replay / double consume -> denied (atomic ledger)",
+    "self-approval -> denied",
+    "agent approver -> denied",
+    "unrequested permission escalation -> denied",
+    "emergency stop -> denied",
+    "receipt not recorded in ledger -> denied",
+    "hash-chain tamper detected",
+    "merkle proof verifies inclusion"
+  ],
+  "not_established": [
+    "External KMS/HSM/IAM key custody (keys are local file paths; repo-inside keys rejected)",
+    "Independent external approver service / consensus quorum (external_approver is a field+policy check, not a distributed quorum)",
+    "OS/container/UID isolation for signing key material",
+    "Full system-wide protected-action inventory (only known runners wired; unknown paths may exist)",
+    "Real confirmatory RSI experiment executed under this receipt system",
+    "Improver-improvement / full RSI loop closure",
+    "Independent external replication"
+  ],
+  "honest_verdict": "Governance lifecycle primitives and fail-closed gateway are implemented and locally tested. This is necessary infrastructure but NOT sufficient for RSI-X closure. Full closure remains NOT ESTABLISHED."
+}

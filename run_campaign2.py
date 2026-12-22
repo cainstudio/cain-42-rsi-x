@@ -127,6 +127,8 @@ def run_generation(gen, parent_mech, parent_policy, outdir: Path):
 
 
 def main(outdir: Path):
+    from governance.runner_guard import require_runner_authorization
+    require_runner_authorization(runner_id='run_campaign2.py', operation='RUN_EXPERIMENT', target='run_campaign2.py')
     # CAIN-42 fail-closed execution boundary (Campaign 4F.9 operation-level)
     import importlib.util as _iu, sys as _sys
     from pathlib import Path as _P

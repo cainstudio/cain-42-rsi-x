@@ -1,0 +1,2 @@
+{"authorized": false, "error": "AUTHORIZATION_REQUIRED_NO_RECEIPT", "executed": false, "ok": false, "operation": "RUN_EXPERIMENT", "runner_id": "run_campaign4_dev_pilot.py", "target": "run_campaign4_dev_pilot.py"}
+EXIT:2

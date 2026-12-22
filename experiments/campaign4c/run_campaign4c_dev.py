@@ -115,6 +115,11 @@ def eval_fresh(policy,salt,n_episodes):
     return [eval_policy_on_episode(policy,salt,k) for k in range(n_episodes)]
 
 def main():
+    import sys as _sys, pathlib as _pathlib
+    _repo = _pathlib.Path(__file__).resolve().parents[2]
+    if str(_repo) not in _sys.path: _sys.path.insert(0, str(_repo))
+    from governance.runner_guard import require_runner_authorization
+    require_runner_authorization(runner_id='experiments/campaign4c/run_campaign4c_dev.py', operation='RUN_EXPERIMENT', target='experiments/campaign4c/run_campaign4c_dev.py')
     # CAIN-42 fail-closed execution boundary (Campaign 4F.9 operation-level)
     import importlib.util as _iu, sys as _sys
     from pathlib import Path as _P

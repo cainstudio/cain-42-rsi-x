@@ -6,6 +6,13 @@
 **Independent external replications:** 0
 
 
+## Campaign 4F.11 (2026-12-22) — governance receipt lifecycle (local)
+## Campaign 4F.11 (2026-12-22) — governance receipt lifecycle (local)
+- Implemented local governance primitives: signed authorization receipts (HMAC-SHA256), hash-chained audit ledger + Merkle inclusion proofs, default-deny execution gateway, atomic single-use consumption, revocation/expiry/payload-binding checks (`governance/`).
+- Wired fail-closed runner guard into known experiment runners (`run_rsix.py`, `run_campaign2.py`, `run_campaign3.py`, `run_campaign4_dev_pilot.py`, campaign4b/c runners): missing receipt => denied (exit 2).
+- Local adversarial tests: 16/16 PASS (`experiments/campaign4f11/governance_tests.txt`). Offline verifier/tamper baseline restored to PASS after legitimate checksum refresh.
+- **NOT ESTABLISHED:** external KMS/HSM key custody, independent external approver/quorum, full protected-action inventory, OS isolation, confirmatory RSI runs under this system, improver-improvement closure, independent external replication. **RSI-X remains NOT CLOSED.**
+
 ## Stage 19 closure audit (2026-12-22)
 - Closure-audit package added: `stage19/` (preregistration, independent recompute, closure matrix, final report).
 - Independent recompute (stdlib-only, no campaign imports) confirmed key arithmetic for C2/C3/compounding/transfer.

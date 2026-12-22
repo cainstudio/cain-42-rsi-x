@@ -222,6 +222,8 @@ def run_generation(gen, parent_mech, parent_policy, outdir: Path):
 
 
 def main(outdir: Path):
+    from governance.runner_guard import require_runner_authorization
+    require_runner_authorization(runner_id='run_campaign3.py', operation='RUN_EXPERIMENT', target='run_campaign3.py')
     jdump(outdir/'experiments/campaign3/preregistration_campaign3.json',{
         "schema":"rsix.campaign3.prereg.v1","date":"2026-12-20","salt":SALT,
         "purpose":"Test whether cross-generation selector inheritance + program mutation/crossover + two-stage finalist holdout re-ranking breaks the post-G1 plateau under equal budget.",

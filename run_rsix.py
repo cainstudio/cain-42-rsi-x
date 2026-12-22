@@ -624,6 +624,8 @@ Evaluates final inherited mechanism on unseen transfer split (different budget) 
     return comparison, g5_vs_g0, second_order
 
 if __name__ == "__main__":
+    from governance.runner_guard import require_runner_authorization
+    require_runner_authorization(runner_id='run_rsix.py', operation='RUN_EXPERIMENT', target='run_rsix.py')
 
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["run"])
