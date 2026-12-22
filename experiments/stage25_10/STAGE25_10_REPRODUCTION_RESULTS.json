@@ -1,0 +1,1 @@
+{"status":"PASS_LOCAL_CLEAN_CLONE","commit":"0b3fccf","same_machine":true,"external_replication":false,"checks":{"offline_verifier":"PASS","tamper_tests":"PASS","governance_unittest":"25 PASS","verifier_fixture_suite":"18/18 PASS"},"note":"Also previously reproduced dcce735 (ancestor) before follow-up metadata commit."}

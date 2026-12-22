@@ -1,0 +1,23 @@
+{
+  "integration_unauthorized": {
+    "rc": 2,
+    "limit_violation": false,
+    "stderr_tail": "{\"authorized\": false, \"error\": \"AUTHORIZATION_REQUIRED_NO_RECEIPT\", \"executed\": false, \"ok\": false, \"operation\": \"RUN_EXPERIMENT\", \"runner_id\": \"run_campaign4_dev_pilot.py\", \"target\": \"run_campaign4_dev_pilot.py\"}\n",
+    "stdout_tail": ""
+  },
+  "wallclock_overrun": {
+    "rc": -9,
+    "timed_out": true,
+    "limit_violation": true
+  },
+  "cpu_overrun": {
+    "rc": -9,
+    "limit_signal": "SIGKILL (cpu/memory/other limit possible)",
+    "limit_violation": true
+  },
+  "fsize_overrun": {
+    "rc": 0,
+    "fsize_evidence": true,
+    "limit_violation": true
+  }
+}

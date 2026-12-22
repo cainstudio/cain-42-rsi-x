@@ -40,8 +40,21 @@ def launch(cmd: List[str], *, cwd: Optional[str]=None, env: Optional[Dict[str,st
             p.kill()
         out,err=p.communicate()
         timed_out=True
+    rc = p.returncode
+    # signal-based limit detection
+    limit_signal = None
+    if rc is not None and rc < 0:
+        sig = -rc
+        if sig == 25: limit_signal = 'SIGXFSZ (file size limit)'
+        elif sig == 9 and timed_out: limit_signal = 'SIGKILL (timeout)'
+        elif sig == 9: limit_signal = 'SIGKILL (cpu/memory/other limit possible)'
+        elif sig == 24: limit_signal = 'SIGXCPU (cpu limit)'
+    # also detect fsize OSError in stderr as evidence (process may exit 0 after ignored finalizer)
+    fsize_evidence = ('File too large' in (err or '')) or ('Errno 27' in (err or ''))
+    limit_violation = timed_out or (limit_signal is not None) or fsize_evidence
     return {
-        'cmd':cmd,'returncode':p.returncode,'timed_out':timed_out,
+        'cmd':cmd,'returncode':rc,'timed_out':timed_out,
+        'limit_signal':limit_signal,'limit_violation':limit_violation,'fsize_evidence':fsize_evidence,
         'wall_seconds':round(time.time()-started,3),
         'limits':{'wall_seconds':wall_seconds,'cpu_seconds':cpu_seconds,'mem_bytes':mem_bytes,'fsize_bytes':fsize_bytes,'nproc':nproc},
         'stdout_tail':(out or '')[-1000:],'stderr_tail':(err or '')[-1000:]

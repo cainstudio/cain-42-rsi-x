@@ -1,0 +1,9 @@
+{
+  "A_crash_recovery": "PARTIAL",
+  "B_revocation_expiration": "PARTIAL",
+  "C_resource_isolation": "PARTIAL",
+  "D_execution_paths": "PARTIAL",
+  "E_independent_verifier": "PARTIAL",
+  "F_fresh_clone_reproduction": "PASS (local, 0b3fccf reproduced)",
+  "G_provenance": "PASS"
+}
