@@ -1,0 +1,151 @@
+{
+ "verifier": "verify15_rev3.py",
+ "head": "56f836ea956be1f97b1f4b07dfb5fe8ed7475837",
+ "passed": 27,
+ "total": 27,
+ "script_seconds": {
+  "power15_rev3.py": 23.0,
+  "donor_threshold15.py": 113.8,
+  "stage13_D_feasibility.py": 107.3,
+  "audit15_rev3.py": 166.1,
+  "test_numerics15.py": 40.7
+ },
+ "checks": [
+  {
+   "check": "rev3 inventory is exactly the expected file set (no extra files, no __pycache__)",
+   "pass": true,
+   "detail": "{\"missing\": [], \"extra\": []}"
+  },
+  {
+   "check": "manifest lists every rev3 file except itself",
+   "pass": true,
+   "detail": "{\"missing\": [], \"extra\": []}"
+  },
+  {
+   "check": "manifest SHA-256 values match",
+   "pass": true,
+   "detail": "{\"mismatched\": []}"
+  },
+  {
+   "check": "every document and script carries the review marking",
+   "pass": true,
+   "detail": "{\"unmarked\": []}"
+  },
+  {
+   "check": "all five status lines present in 00, 02 and 07",
+   "pass": true,
+   "detail": "{\"07_CLAIM_EVIDENCE_REQUIREMENTS.md\": [], \"00_STATUS.md\": [], \"02_STAGE_15_PREREG_PROPOSAL_rev3.md\": []}"
+  },
+  {
+   "check": "no positive status claim anywhere",
+   "pass": true,
+   "detail": "{\"hits\": []}"
+  },
+  {
+   "check": "all referenced files and numbered documents exist",
+   "pass": true,
+   "detail": "{\"unresolved\": []}"
+  },
+  {
+   "check": "referenced code symbols exist with the stated behaviour",
+   "pass": true,
+   "detail": "{\"shrink_meta_for_inheritance\": true, \"MUT_OPS guard\": true, \"expr_probe_vec\": true, \"probe vec uses 6 probes x (argmax, argmin)\": true}"
+  },
+  {
+   "check": "referenced commits exist in history",
+   "pass": true,
+   "detail": "{\"171aca5\": true, \"ee7ca8a\": true, \"33cfe2d\": true, \"8a0a6f8\": true, \"11ea7d6\": true}"
+  },
+  {
+   "check": "power15_rev3.py reproduces power15_rev3_output.json byte for byte (exit 0)",
+   "pass": true,
+   "detail": "{\"rc\": 0, \"seconds\": 23.0, \"stderr\": \"\"}"
+  },
+  {
+   "check": "donor_threshold15.py reproduces donor_threshold15_output.json byte for byte (exit 0)",
+   "pass": true,
+   "detail": "{\"rc\": 0, \"seconds\": 113.8, \"stderr\": \"\"}"
+  },
+  {
+   "check": "stage13_D_feasibility.py reproduces stage13_D_feasibility_output.json byte for byte (exit 0)",
+   "pass": true,
+   "detail": "{\"rc\": 0, \"seconds\": 107.3, \"stderr\": \"\"}"
+  },
+  {
+   "check": "audit15_rev3.py reproduces audit15_rev3_output.json byte for byte (exit 0)",
+   "pass": true,
+   "detail": "{\"rc\": 0, \"seconds\": 166.1, \"stderr\": \"\"}"
+  },
+  {
+   "check": "test_numerics15.py reproduces test_numerics15_output.json byte for byte (exit 0)",
+   "pass": true,
+   "detail": "{\"rc\": 0, \"seconds\": 40.7, \"stderr\": \"test_numerics15: 40.6 s\\n\"}"
+  },
+  {
+   "check": "numerical validation: all tests pass",
+   "pass": true,
+   "detail": "{\"passed\": 128, \"tests\": 128}"
+  },
+  {
+   "check": "key numbers and rules consistent across documents and recorded outputs",
+   "pass": true,
+   "detail": "all consistent"
+  },
+  {
+   "check": "H8/R6 classification and reproduction scope as documented",
+   "pass": true,
+   "detail": "{\"H8 row says INSUFFICIENTLY TESTABLE and estimation only\": true, \"H9 row limited to H6a\\u2013c\": true, \"proposal \\u00a78 limited to H6a\\u2013c / R5\": true, \"R6 cannot result from Stage 15 (02, 07)\": true, \"budget reproduction is R5 core\": true}"
+  },
+  {
+   "check": "open blockers are still OPEN; no claim of an identified operator or completed review",
+   "pass": true,
+   "detail": "{\"X1 OPEN\": true, \"X2 OPEN\": true, \"X3 OPEN\": true, \"X4 OPEN\": true, \"X6 OPEN\": true, \"X7 OPEN\": true, \"X11 OPEN\": true, \"00 says no external review yet\": true, \"11 says no operator identified\": true, \"12 says external review NOT done\": true}"
+  },
+  {
+   "check": "tau rule committed strictly before the learned-state measurement, and unchanged since",
+   "pass": true,
+   "detail": "{\"rule_commit\": \"11ea7d698c52d6c74d3521a9b1741079f582b7df\", \"feasibility_commit\": \"6ae779341a5a8810e569e4bdd70bb5bcd41812a5\", \"rule_file_unchanged\": true}"
+  },
+  {
+   "check": "audit history preserved (failed numerical run 1 and its script)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Stage 14 evidence manifest verifies",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Stage 14 tree identical to 171aca5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "v1 proposal unchanged (hash recorded at 171aca5)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "rev2 manifest verifies and rev2 is identical to 8a0a6f8",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "since 171aca5, only experiments/stage_15_proposal/rev2*, rev3* paths changed",
+   "pass": true,
+   "detail": "{\"outside\": []}"
+  },
+  {
+   "check": "no credentials, private keys or private configuration tracked",
+   "pass": true,
+   "detail": "{\"files\": [], \"token_or_key_hits\": []}"
+  },
+  {
+   "check": "working tree clean",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "note": "Document and reproducibility checks only. Not experimental evidence. Not independent verification."
+}
