@@ -1,0 +1,18 @@
+{
+  "schema": "rsix.stage25_22.evidence_manifest.v1",
+  "commit": "67a5434",
+  "files": [
+    {
+      "path": "experiments/stage25_22/CAMPAIGN4C_INTERRUPTION_FORENSICS.md",
+      "sha256": "bbb9a5e41158a39382a5a7a9c8578c4ffeb132c1ba4db8f025af84e9d02bfb71"
+    },
+    {
+      "path": "experiments/stage25_22/EXECUTION_STATE_MACHINE_SPEC.md",
+      "sha256": "344eb9e4a86f6efeb4ce5af304d26c08343f2b74eb0c0c4bb3596e2c6feb62fb"
+    },
+    {
+      "path": "experiments/stage25_22/STAGE25_22_FINAL_VERDICT.md",
+      "sha256": "f09761becdd05d2ee43497c396bd18d953286b74bbf08fb0ffe91f3cbe16919d"
+    }
+  ]
+}
