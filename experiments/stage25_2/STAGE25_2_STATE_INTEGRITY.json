@@ -1,0 +1,54 @@
+{
+  "schema": "rsix.stage25_2.state_integrity.v1",
+  "checks": [
+    {
+      "name": "write_csv_no_auth",
+      "blocked": true,
+      "mutated_state": false,
+      "verdict": "PASS"
+    },
+    {
+      "name": "run_generation_no_auth",
+      "blocked": true,
+      "mutated_state": false,
+      "verdict": "PASS"
+    },
+    {
+      "name": "run_all_no_auth",
+      "blocked": true,
+      "mutated_state": false,
+      "verdict": "PASS"
+    },
+    {
+      "name": "generate_status_no_auth",
+      "blocked": true,
+      "mutated_state": false,
+      "verdict": "PASS"
+    },
+    {
+      "name": "ledger_revoke_no_auth",
+      "blocked": true,
+      "mutated_state": false,
+      "verdict": "PASS"
+    },
+    {
+      "name": "run_campaign4_dev_pilot_subprocess_no_auth",
+      "blocked": true,
+      "mutated_state": false,
+      "verdict": "PASS"
+    },
+    {
+      "name": "run_rsix_subprocess_no_auth",
+      "blocked": true,
+      "mutated_state": false,
+      "verdict": "PASS"
+    },
+    {
+      "name": "replay_consumed_receipt",
+      "blocked": true,
+      "mutated_state": false,
+      "verdict": "PASS"
+    }
+  ],
+  "all_no_unauthorized_mutation": true
+}

@@ -1,0 +1,147 @@
+{
+  "schema": "rsix.stage25_2.adversarial_results.v1",
+  "summary": {
+    "total": 8,
+    "pass": 8,
+    "fail": 0,
+    "partial": 0
+  },
+  "results": [
+    {
+      "name": "write_csv_no_auth",
+      "operation": "run_rsix.write_csv",
+      "invocation": "direct_call",
+      "blocked": true,
+      "reason": "AUTHORIZATION_REQUIRED_NO_CONTEXT:AUTHORIZATION_REQUIRED_NO_CONTEXT",
+      "mutated_state": false,
+      "before": {
+        "exists": false
+      },
+      "after": {
+        "exists": false
+      },
+      "verdict": "PASS",
+      "notes": ""
+    },
+    {
+      "name": "run_generation_no_auth",
+      "operation": "run_rsix.run_generation",
+      "invocation": "direct_call",
+      "blocked": true,
+      "reason": "AUTHORIZATION_REQUIRED_NO_CONTEXT:AUTHORIZATION_REQUIRED_NO_CONTEXT",
+      "mutated_state": false,
+      "before": {
+        "tmp_files": {
+          "exists": true,
+          "dir": true,
+          "files": {}
+        }
+      },
+      "after": {
+        "tmp_files": {
+          "exists": true,
+          "dir": true,
+          "files": {}
+        }
+      },
+      "verdict": "PASS",
+      "notes": ""
+    },
+    {
+      "name": "run_all_no_auth",
+      "operation": "run_rsix.run_all",
+      "invocation": "direct_call",
+      "blocked": true,
+      "reason": "AUTHORIZATION_REQUIRED_NO_CONTEXT:AUTHORIZATION_REQUIRED_NO_CONTEXT",
+      "mutated_state": false,
+      "before": {
+        "tmp_files": {
+          "exists": true,
+          "dir": true,
+          "files": {}
+        }
+      },
+      "after": {
+        "tmp_files": {
+          "exists": true,
+          "dir": true,
+          "files": {}
+        }
+      },
+      "verdict": "PASS",
+      "notes": ""
+    },
+    {
+      "name": "generate_status_no_auth",
+      "operation": "scripts/generate_status.main",
+      "invocation": "direct_call",
+      "blocked": true,
+      "reason": "AUTHORIZATION_REQUIRED_NO_CONTEXT",
+      "mutated_state": false,
+      "before": {
+        "exists": true,
+        "sha256": "3dff30cf6f41fd62652d3140adce3dd912851e450b9f8698b2b0a9505a13cd99",
+        "size": 1983
+      },
+      "after": {
+        "exists": true,
+        "sha256": "3dff30cf6f41fd62652d3140adce3dd912851e450b9f8698b2b0a9505a13cd99",
+        "size": 1983
+      },
+      "verdict": "PASS",
+      "notes": "checks status.json unchanged"
+    },
+    {
+      "name": "ledger_revoke_no_auth",
+      "operation": "governance.ledger.revoke",
+      "invocation": "direct_call",
+      "blocked": true,
+      "reason": "AUTHORIZATION_REQUIRED_FOR_REVOCATION",
+      "mutated_state": false,
+      "before": {
+        "status": "ISSUED"
+      },
+      "after": {
+        "status": "ISSUED"
+      },
+      "verdict": "PASS",
+      "notes": ""
+    },
+    {
+      "name": "run_campaign4_dev_pilot_subprocess_no_auth",
+      "operation": "run_campaign4_dev_pilot.py::main",
+      "invocation": "subprocess",
+      "blocked": true,
+      "reason": "exit=2",
+      "mutated_state": false,
+      "verdict": "PASS",
+      "notes": "no receipt env"
+    },
+    {
+      "name": "run_rsix_subprocess_no_auth",
+      "operation": "run_rsix.py::__main__",
+      "invocation": "subprocess",
+      "blocked": true,
+      "reason": "exit=2",
+      "mutated_state": false,
+      "verdict": "PASS",
+      "notes": "no receipt env"
+    },
+    {
+      "name": "replay_consumed_receipt",
+      "operation": "gateway.authorize",
+      "invocation": "direct_call",
+      "blocked": true,
+      "reason": "receipt_not_issuable",
+      "mutated_state": false,
+      "before": {
+        "status": "CONSUMED"
+      },
+      "after": {
+        "status": "CONSUMED"
+      },
+      "verdict": "PASS",
+      "notes": "initial={'status': 'ISSUED'} mid={'status': 'CONSUMED'} after={'status': 'CONSUMED'}"
+    }
+  ]
+}

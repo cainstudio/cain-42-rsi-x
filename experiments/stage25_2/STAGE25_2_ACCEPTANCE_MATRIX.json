@@ -1,0 +1,37 @@
+{
+  "schema": "rsix.stage25_2.acceptance_matrix.v1",
+  "commit": "9ee3e3c",
+  "rows": [
+    {
+      "criterion": "Baseline verified/preserved",
+      "verdict": "PASS"
+    },
+    {
+      "criterion": "Complete protected-operation inventory",
+      "verdict": "PARTIAL",
+      "note": "targeted inventory; dynamic discovery incomplete"
+    },
+    {
+      "criterion": "Unauthorized calls blocked before mutation (tested)",
+      "verdict": "PASS",
+      "note": "8/8 tested cases"
+    },
+    {
+      "criterion": "Full matrix for every protected op/path",
+      "verdict": "PARTIAL"
+    },
+    {
+      "criterion": "Concurrency/replay verified",
+      "verdict": "PARTIAL",
+      "note": "single-process replay+consume tested"
+    },
+    {
+      "criterion": "Legacy path reconciliation",
+      "verdict": "PARTIAL"
+    },
+    {
+      "criterion": "Clean-environment reproduction",
+      "verdict": "NOT_RUN"
+    }
+  ]
+}

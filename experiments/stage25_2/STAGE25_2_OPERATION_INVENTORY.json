@@ -1,0 +1,24 @@
+{
+  "schema": "rsix.stage25_2.operation_inventory.v1",
+  "scope": "targeted in-repo protected operations (not full dynamic discovery)",
+  "entries": [
+    {"module":"run_rsix.py","function":"write_csv","classification":"PROTECTED","entrypoint":"direct/import","authorization":"op-level auth context guard (RUN_EXPERIMENT)","before_after_tested":true},
+    {"module":"run_rsix.py","function":"run_generation","classification":"PROTECTED","entrypoint":"direct/import","authorization":"op-level auth context guard","before_after_tested":true},
+    {"module":"run_rsix.py","function":"run_all","classification":"PROTECTED","entrypoint":"direct/import","authorization":"op-level auth context guard","before_after_tested":true},
+    {"module":"run_rsix.py","function":"__main__","classification":"PROTECTED","entrypoint":"subprocess","authorization":"runner guard + op-level guard","before_after_tested":true},
+    {"module":"run_campaign4_dev_pilot.py","function":"main","classification":"PROTECTED","entrypoint":"subprocess/direct","authorization":"runner guard + legacy 4F.6 guard","before_after_tested":true},
+    {"module":"run_campaign2.py","function":"main","classification":"PROTECTED","entrypoint":"subprocess/direct","authorization":"runner guard","before_after_tested":"partial"},
+    {"module":"run_campaign2.py","function":"run_generation","classification":"PROTECTED","entrypoint":"direct/import","authorization":"op-level auth context guard","before_after_tested":"smoke prior"},
+    {"module":"run_campaign3.py","function":"main","classification":"PROTECTED","entrypoint":"subprocess/direct","authorization":"runner guard + legacy 4F.6 import guard","before_after_tested":"partial"},
+    {"module":"run_campaign3.py","function":"run_generation","classification":"PROTECTED","entrypoint":"direct/import","authorization":"legacy import-time guard + op-level guard","before_after_tested":"smoke prior"},
+    {"module":"scripts/generate_status.py","function":"main","classification":"PROTECTED","entrypoint":"direct/import","authorization":"op-level auth context guard (WRITE_EVIDENCE)","before_after_tested":true},
+    {"module":"governance/ledger.py","function":"revoke","classification":"PROTECTED","entrypoint":"direct/import","authorization":"requires _authorized/MODIFY_GOVERNANCE context","before_after_tested":true},
+    {"module":"governance/ledger.py","function":"record_issuance","classification":"PROTECTED","entrypoint":"direct/import","authorization":"API-level (no receipt-bound gate; internal ledger op)","before_after_tested":false},
+    {"module":"governance/ledger.py","function":"consume","classification":"PROTECTED","entrypoint":"direct/import","authorization":"internal; gateway controls use","before_after_tested":"indirect via replay test"},
+    {"module":"governance/receipt.py","function":"sign_payload","classification":"EXCLUDED_WITH_JUSTIFICATION","entrypoint":"direct/import","authorization":"crypto primitive; key custody is control","before_after_tested":false},
+    {"module":"governance/receipt.py","function":"verify_signature","classification":"EXCLUDED_WITH_JUSTIFICATION","entrypoint":"direct/import","authorization":"pure verification primitive","before_after_tested":false},
+    {"module":"campaign4b/c4c mains","function":"main","classification":"PROTECTED","entrypoint":"subprocess/direct","authorization":"runner guard (marker)","before_after_tested":"partial"}
+  ],
+  "unknowns": ["Dynamic/import-hook invoked operations not fully enumerated", "Filesystem-level write helpers outside scanned set"],
+  "note": "Inventory is improved but not proven complete runtime coverage."
+}
