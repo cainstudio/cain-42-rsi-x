@@ -143,3 +143,19 @@ def get_execution(db_path: str|Path, execution_id: str) -> Optional[Dict[str,Any
         return dict(zip(keys,row))
     finally:
         conn.close()
+
+def classify_recovery(db_path: str|Path, execution_id: str, *, expected_output_hash: Optional[str]=None) -> Dict[str,Any]:
+    ex=get_execution(db_path, execution_id)
+    if ex is None:
+        return {'classification':'UNKNOWN','reason':'execution_not_found'}
+    st=ex['state']
+    if st=='COMPLETED':
+        if expected_output_hash and ex.get('evidence_hash') != expected_output_hash:
+            return {'classification':'UNRECOVERABLE','reason':'completed_but_evidence_hash_mismatch','execution':ex}
+        return {'classification':'ALREADY_COMMITTED','reason':'terminal_completed','execution':ex}
+    if st in ('FAILED','REJECTED','RECOVERED'):
+        return {'classification':'SAFE_TO_RECONCILE','reason':f'terminal_{st.lower()}_needs_new_authorization','execution':ex}
+    if st in ('CONSUMED','STARTED','RUNNING','INTERRUPTED','PARTIALLY_COMMITTED','RECOVERY_REQUIRED'):
+        return {'classification':'UNKNOWN','reason':f'nonterminal_state_{st.lower()}_requires_manual_inspection','execution':ex}
+    return {'classification':'UNKNOWN','reason':'unrecognized_state','execution':ex}
+
