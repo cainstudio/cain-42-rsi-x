@@ -1,0 +1,36 @@
+{
+  "schema": "rsix.stage25_4.resource_overruns.v1",
+  "results": [
+    {
+      "name": "wall_clock",
+      "enforced": true,
+      "mechanism": "subprocess timeout (OS SIGKILL after grace)",
+      "limit_s": 1,
+      "elapsed_s": 1.005,
+      "detail": "TimeoutExpired"
+    },
+    {
+      "name": "cpu_seconds",
+      "enforced": true,
+      "mechanism": "RLIMIT_CPU soft/hard 1s",
+      "returncode": -9,
+      "elapsed_s": 1.025,
+      "stderr_tail": ""
+    },
+    {
+      "name": "file_size",
+      "enforced": true,
+      "mechanism": "RLIMIT_FSIZE 1024 bytes",
+      "returncode": 0,
+      "stdout": "OSError",
+      "stderr_tail": ""
+    },
+    {
+      "name": "process_count",
+      "enforced": false,
+      "mechanism": "RLIMIT_NPROC 20",
+      "stdout": "SPAWNED:50",
+      "stderr_tail": ""
+    }
+  ]
+}

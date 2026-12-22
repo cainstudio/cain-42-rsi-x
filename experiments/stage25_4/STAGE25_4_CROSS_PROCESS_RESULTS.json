@@ -1,0 +1,45 @@
+{
+  "schema": "rsix.stage25_4.cross_process_receipt.v1",
+  "results": [
+    {
+      "n": 2,
+      "successes": 1,
+      "failures": 1,
+      "ledger_status": "CONSUMED",
+      "ok_pids": [
+        2915199
+      ],
+      "reasons": [
+        "receipt_not_issuable"
+      ],
+      "all_ok": true
+    },
+    {
+      "n": 5,
+      "successes": 1,
+      "failures": 4,
+      "ledger_status": "CONSUMED",
+      "ok_pids": [
+        2915205
+      ],
+      "reasons": [
+        "receipt_not_issuable"
+      ],
+      "all_ok": true
+    },
+    {
+      "n": 10,
+      "successes": 1,
+      "failures": 9,
+      "ledger_status": "CONSUMED",
+      "ok_pids": [
+        2915208
+      ],
+      "reasons": [
+        "receipt_not_issuable"
+      ],
+      "all_ok": true
+    }
+  ],
+  "all_ok": true
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "rsix.stage25_4.evidence_manifest.v1",
+  "commit": "21c0ced",
+  "files": [
+    {
+      "path": "experiments/stage25_4/STAGE25_4_ACCEPTANCE_MATRIX.json",
+      "sha256": "3c23f5809b294fd6314b2a575aaeb6429e4b69690ed93a108c7c77b4945ce34e"
+    },
+    {
+      "path": "experiments/stage25_4/STAGE25_4_BASELINE_AUDIT.md",
+      "sha256": "11d5e4915fdf1c576700c685ac0fd5f4e9dfcd8d6bc3dab80555b92a819bd0aa"
+    },
+    {
+      "path": "experiments/stage25_4/STAGE25_4_CROSS_PROCESS_RESULTS.json",
+      "sha256": "72ade7e0f1566e5c8edef0ccdf067f56a0a0c6fdc971064fdd4b5096206fd3af"
+    },
+    {
+      "path": "experiments/stage25_4/STAGE25_4_RECEIPT_ATOMICITY_REPORT.md",
+      "sha256": "3dcdfc18130afb762165036dc1da1378457fa4a89d7bbbe3750c6789cc591496"
+    },
+    {
+      "path": "experiments/stage25_4/STAGE25_4_RESOURCE_BOUNDARY_REPORT.md",
+      "sha256": "551a2457b36129488792ad3b33e87093fbc67950db6febb8d3adba36ee435d9b"
+    },
+    {
+      "path": "experiments/stage25_4/STAGE25_4_RESOURCE_OVERRUN_RESULTS.json",
+      "sha256": "f14262efd2a193e37d739825f23ffece9c639f85507e88584a1488b83d83873c"
+    },
+    {
+      "path": "experiments/stage25_4/test_cross_process_receipt.py",
+      "sha256": "0c4e74fff81a28fb2a9e8bb09c1ab3254e4962f84278ddb9c0fa7260b34ad0a9"
+    },
+    {
+      "path": "experiments/stage25_4/test_resource_overruns.py",
+      "sha256": "3a96382c802ed58f4bae4259630e246109806a8951024d689fa06ce68547aefc"
+    }
+  ]
+}

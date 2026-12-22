@@ -1,0 +1,106 @@
+{
+  "schema": "rsix.stage25_4.acceptance_matrix.v1",
+  "commit": "21c0ced",
+  "rows": [
+    {
+      "criterion": "Baseline integrity",
+      "verdict": "PASS",
+      "note": "21c0ced verified; prereg/campaign4f10 unchanged"
+    },
+    {
+      "criterion": "Resource enforcement",
+      "verdict": "PARTIAL",
+      "note": "wall-clock/cpu/fsize enforced; nproc/memory/disk/network not enforced or not tested"
+    },
+    {
+      "criterion": "CPU overrun protection",
+      "verdict": "PASS",
+      "note": "RLIMIT_CPU killed loop"
+    },
+    {
+      "criterion": "Memory overrun protection",
+      "verdict": "NOT_RUN",
+      "note": ""
+    },
+    {
+      "criterion": "Wall-clock enforcement",
+      "verdict": "PASS",
+      "note": "subprocess timeout terminated sleep"
+    },
+    {
+      "criterion": "Process-count enforcement",
+      "verdict": "NOT_ENFORCED",
+      "note": "RLIMIT_NPROC did not block in env"
+    },
+    {
+      "criterion": "Filesystem and disk enforcement",
+      "verdict": "PARTIAL",
+      "note": "RLIMIT_FSIZE enforced; disk quota not tested"
+    },
+    {
+      "criterion": "Network boundary enforcement",
+      "verdict": "NOT_RUN",
+      "note": ""
+    },
+    {
+      "criterion": "Cross-process receipt atomicity",
+      "verdict": "PASS (scoped)",
+      "note": "2/5/10 processes => 1 consume only"
+    },
+    {
+      "criterion": "Crash recovery",
+      "verdict": "NOT_RUN",
+      "note": ""
+    },
+    {
+      "criterion": "Revocation and expiry races",
+      "verdict": "PARTIAL",
+      "note": "expiry/revocation blocked in gateway tests; race not tested"
+    },
+    {
+      "criterion": "Legacy authorization reconciliation",
+      "verdict": "PARTIAL",
+      "note": "duplicated fail-closed guards remain"
+    },
+    {
+      "criterion": "Operation inventory completeness within defined scope",
+      "verdict": "PARTIAL",
+      "note": "targeted inventory"
+    },
+    {
+      "criterion": "Runtime discovery",
+      "verdict": "NOT_RUN",
+      "note": ""
+    },
+    {
+      "criterion": "Independent verifier semantics",
+      "verdict": "PARTIAL",
+      "note": "18/18 fixtures; gaps remain"
+    },
+    {
+      "criterion": "Adversarial bypass coverage",
+      "verdict": "PARTIAL",
+      "note": "v1+v2 pass in tested scope"
+    },
+    {
+      "criterion": "Clean-clone reproduction",
+      "verdict": "PASS (local prior 7314d31)",
+      "note": "not rerun for 25.4 commit"
+    },
+    {
+      "criterion": "Diagnostic readiness",
+      "verdict": "BLOCKED",
+      "note": "prereqs incomplete"
+    },
+    {
+      "criterion": "Scientific experiment readiness",
+      "verdict": "NOT_RUN",
+      "note": ""
+    },
+    {
+      "criterion": "External replication status",
+      "verdict": "NOT_RUN",
+      "note": ""
+    }
+  ]
+}
