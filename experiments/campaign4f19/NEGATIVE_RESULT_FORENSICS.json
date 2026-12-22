@@ -1,0 +1,154 @@
+{
+  "schema": "rsix.4f19.negative_result_forensics.v1",
+  "baseline_commit": "038d3dd",
+  "n_trials": 10,
+  "observed": {
+    "confirm_delta_mean": -0.05894222932416464,
+    "confirm_delta_sd": 0.05419892790075425,
+    "holdout_delta_mean": -0.014055678228731858,
+    "holdout_delta_sd": 0.045522276183346616,
+    "guided_confirm_win_rate": 0.1,
+    "guided_holdout_win_rate": 0.3,
+    "random_confirm_mean": 0.19212245496724317,
+    "guided_confirm_mean": 0.13318022564307852,
+    "random_holdout_mean": 0.16590918828290763,
+    "guided_holdout_mean": 0.15185351005417577
+  },
+  "per_trial": [
+    {
+      "trial": 0,
+      "random_confirm": 0.21074836011139686,
+      "guided_confirm": 0.17085207228536858,
+      "delta_confirm": -0.039896287826028276,
+      "delta_hold": -0.09584884113083947,
+      "guided_screen": 0.20159356110435256,
+      "random_screen": 0.22707413014920627,
+      "guided_selected": "guided_c7",
+      "random_selected": "rand_c4"
+    },
+    {
+      "trial": 1,
+      "random_confirm": 0.10319525815878428,
+      "guided_confirm": 0.1756801147159567,
+      "delta_confirm": 0.07248485655717243,
+      "delta_hold": -0.021957357338660055,
+      "guided_screen": 0.16602601810441253,
+      "random_screen": 0.19414679770003732,
+      "guided_selected": "guided_c5",
+      "random_selected": "rand_c5"
+    },
+    {
+      "trial": 2,
+      "random_confirm": 0.17888177504793784,
+      "guided_confirm": 0.11505952821552307,
+      "delta_confirm": -0.06382224683241478,
+      "delta_hold": -0.05706321645348447,
+      "guided_screen": 0.21950370348229353,
+      "random_screen": 0.2271054446256711,
+      "guided_selected": "guided_c6",
+      "random_selected": "rand_c2"
+    },
+    {
+      "trial": 3,
+      "random_confirm": 0.205619679558627,
+      "guided_confirm": 0.10571463572435458,
+      "delta_confirm": -0.09990504383427243,
+      "delta_hold": -0.010529645222070172,
+      "guided_screen": 0.15724843564289281,
+      "random_screen": 0.24773956291321514,
+      "guided_selected": "guided_c0",
+      "random_selected": "rand_c6"
+    },
+    {
+      "trial": 4,
+      "random_confirm": 0.20334710398388905,
+      "guided_confirm": 0.11092802000961666,
+      "delta_confirm": -0.0924190839742724,
+      "delta_hold": 0.026417642647977968,
+      "guided_screen": 0.2284883249501572,
+      "random_screen": 0.24967076018746326,
+      "guided_selected": "guided_c7",
+      "random_selected": "rand_c4"
+    },
+    {
+      "trial": 5,
+      "random_confirm": 0.2348805045414137,
+      "guided_confirm": 0.10393568027928096,
+      "delta_confirm": -0.13094482426213275,
+      "delta_hold": 0.05224651608397063,
+      "guided_screen": 0.21214853051499952,
+      "random_screen": 0.22784744606928223,
+      "guided_selected": "guided_c3",
+      "random_selected": "rand_c6"
+    },
+    {
+      "trial": 6,
+      "random_confirm": 0.12121255176298623,
+      "guided_confirm": 0.07621643134991413,
+      "delta_confirm": -0.044996120413072105,
+      "delta_hold": -0.00023292861794083075,
+      "guided_screen": 0.16980166986480671,
+      "random_screen": 0.2849223496768722,
+      "guided_selected": "guided_c3",
+      "random_selected": "rand_c7"
+    },
+    {
+      "trial": 7,
+      "random_confirm": 0.21031660801323468,
+      "guided_confirm": 0.11491655240547669,
+      "delta_confirm": -0.095400055607758,
+      "delta_hold": -0.0027494870132726557,
+      "guided_screen": 0.24361157155782606,
+      "random_screen": 0.25166455586380476,
+      "guided_selected": "guided_c0",
+      "random_selected": "rand_c3"
+    },
+    {
+      "trial": 8,
+      "random_confirm": 0.2502801933607781,
+      "guided_confirm": 0.23413143987623555,
+      "delta_confirm": -0.01614875348454256,
+      "delta_hold": 0.038206038594771674,
+      "guided_screen": 0.19166600886627966,
+      "random_screen": 0.2672450458873287,
+      "guided_selected": "guided_c3",
+      "random_selected": "rand_c3"
+    },
+    {
+      "trial": 9,
+      "random_confirm": 0.20274251513338376,
+      "guided_confirm": 0.12436778156905823,
+      "delta_confirm": -0.07837473356432553,
+      "delta_hold": -0.0690455038377712,
+      "guided_screen": 0.1995547199555309,
+      "random_screen": 0.2199117050497126,
+      "guided_selected": "guided_c5",
+      "random_selected": "rand_c7"
+    }
+  ],
+  "confirmed_observations": [
+    "Guided underperformed random on confirm mean (-0.05894) and holdout mean (-0.01406) in this 10-trial dev pilot.",
+    "Guided confirm win rate was 1/10; holdout 3/10.",
+    "Both methods used matched total episode evals (18 per method per trial) per recorded results.",
+    "Independent reconstruction matched reported means/deltas exactly; bootstrap CI/p had minor sampling-stream differences (documented).",
+    "No candidate was adopted (negative/inconclusive outcome preserved)."
+  ],
+  "hypotheses_not_confirmed": [
+    "Guidance may bias selection toward screening-noisy candidates (screen-confirm mismatch) \u2014 plausible but not causally proven.",
+    "Search-space coverage may be poorer under guided successive halving in this small budget \u2014 not proven.",
+    "Sample size/noise (n=10 trials) may dominate; effect may be unstable \u2014 possible but not established as sole cause.",
+    "Implementation defect in guided policy search \u2014 not identified by this forensic pass."
+  ],
+  "protocol_deficiencies": [
+    "No frozen adoption rule existed before execution (post-hoc decision risk).",
+    "Holdout used in this pilot is now exposed; cannot be treated as untouched for next confirmatory claim.",
+    "Runtime resource limits were declared in receipt but not OS-enforced/measured as hard limits.",
+    "Bootstrap CI/p reproducibility requires exact RNG/stream specification for independent reimplementation."
+  ],
+  "next_required": [
+    "Freeze preregistration hash before new evaluation.",
+    "Use fresh evaluation set/distribution; document provenance and exposure.",
+    "Define substantive revised hypothesis or report blocker.",
+    "Do not tune against exposed holdout."
+  ]
+}
