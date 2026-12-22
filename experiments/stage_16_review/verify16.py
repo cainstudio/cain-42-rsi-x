@@ -78,9 +78,9 @@ need = ["Invalid or premature if", "Rationale:", "Operator identity (published k
 miss = {k: [n for n in need if n not in v] for k, v in blocks.items() if any(n not in v for n in need)}
 miss.update({k: miss.get(k, []) + ["missing evidence"] for k, v in blocks.items() if k in [f"D{i}" for i in range(1, 8)] and "Missing evidence" not in v})
 check("operator: every decision has alternatives' consequences, missing evidence, invalidity conditions, and rationale/identity/date/signature fields", not miss, miss)
-fields = re.findall(r"^(Decision[^:\n]*|Rationale|Operator identity \(published key fingerprint\)|Date|Signature|Conditions verified by[^:\n]*):(.*)$", op, re.M)
+fields = [l for l in op.splitlines() if re.match(r"^(Decision\b|Rationale:|Operator identity \(published key fingerprint\):|Date:|Signature:|Conditions verified by)", l)]
 check("operator: every decision, rationale, identity, date and signature field is empty (no defaults, no prefill)",
-      len(fields) >= 45 and all(v.strip() == "" for _, v in fields), [f for f in fields if f[1].strip()][:5])
+      len(fields) >= 45 and all(l.rstrip().endswith(":") for l in fields), [l for l in fields if not l.rstrip().endswith(":")][:5])
 check("operator: states no operator identified, no default selected, decisions before preregistration",
       "No operator has been identified." in op and "have not selected a default" in op and "before preregistration" in op and "| D1–D9 | — | — (no operator identified) | — | — |" in op)
 check("operator: numbers agree with the rev5 docket", all(s in op for s in ("0.805", "0.839", "0.503", "0.253", "0.147", "0.202", "32.9%", "18.1%", "0.067", "0.041", "0.47", "+3.96 M runs", "+6.96 M runs", "10.31 M")))
@@ -108,7 +108,7 @@ check("traceability gates equal the rev5 roadmap (G1: X2 X3 X7 X10 X15 X16; G2: 
 check("traceability: only X7 solvable by code alone; X8 NOT TESTABLE; every row has evidence, role, inputs, acceptance test, consequence",
       [k for k, v in tm.items() if v["solvable_by_code_alone"]] == ["X7"] and tm["X8"]["status"] == "NOT TESTABLE" and
       all(all(v[f] for f in ("status_evidence", "responsible", "inputs_and_authorization", "acceptance_test", "if_unresolved")) for v in tm.values()))
-ev = [v["status_evidence"].split(" ")[0] for v in tm.values()]
+ev = [v["status_evidence"].split(" ")[0].rstrip(";,") for v in tm.values()]
 check("traceability evidence paths resolve", all(os.path.exists(os.path.join(ROOT, p)) for p in ev), [p for p in ev if not os.path.exists(os.path.join(ROOT, p))])
 # 6. research architecture
 ar = rd(DOCS[1])
@@ -133,9 +133,9 @@ check("public-surface records: before 2/12, docs 12/12, negative control fails e
       and p("run1_docs_branch_uncommitted_FAIL_11of12_check_false_positive.json")["passed"] == 11)
 # 8. preservation
 diff = git("diff", "--name-only", REV5, "HEAD").stdout.split()
-check("e96baed is an ancestor and only experiments/stage_16_review changed since (rev5, rev4, rev3, rev2, v1, Stage 14 untouched)",
-      git("merge-base", "--is-ancestor", REV5, "HEAD").returncode == 0 and all(x.startswith("experiments/stage_16_review/") for x in diff),
-      [x for x in diff if not x.startswith("experiments/stage_16_review/")])
+check("e96baed is an ancestor and only experiments/stage_16_review(_history) changed since (rev5, rev4, rev3, rev2, v1, Stage 14 untouched)",
+      git("merge-base", "--is-ancestor", REV5, "HEAD").returncode == 0 and all(x.startswith(("experiments/stage_16_review/", "experiments/stage_16_review_history/")) for x in diff),
+      [x for x in diff if not x.startswith(("experiments/stage_16_review/", "experiments/stage_16_review_history/"))])
 for d, m in (("rev5_handoff", "STAGE15_REV5_HANDOFF_SHA256SUMS.txt"), ("rev4", "STAGE15_REV4_SHA256SUMS.txt"), ("rev3", "MANIFEST_SHA256.txt"), ("rev2", "MANIFEST_SHA256.txt")):
     cwd = ROOT if d == "rev5_handoff" else os.path.join(SP, d)
     mp = os.path.join(SP, d, m) if d == "rev5_handoff" else m

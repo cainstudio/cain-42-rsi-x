@@ -205,7 +205,9 @@ Signature:
 | Pilot budget authorized (X10) | not met |
 
 - **Alternatives:** authorize; refuse; authorize a reduced pilot (say which); defer.
-- **Consequences:** a pilot gives variance estimates (X5) and gate calibration (X6). It spends 10.31 M runs (about 3.4 × Stage 13).
+- **Scientific and statistical consequences:** a pilot gives variance estimates (X5) and gate calibration (X6); its outcomes may not be used to change any decision except an upward-only sample-size recomputation.
+- **Compute:** 10.31 M oracle runs (about 3.4 × Stage 13), development domains only.
+- **Missing evidence:** everything in the conditions table above.
 - **Invalid or premature if:** any condition is unmet; the pilot touches sealed domains.
 
 ```

@@ -53,7 +53,7 @@ Stage 16 is documentation, review preparation and research design only. **No exp
 | `operator/OPERATOR_ONBOARDING_AND_DECISION_PROCEDURE.md` | Onboarding O1–O5; D1–D9 with question, alternatives, consequences, missing evidence, invalidity conditions; every field empty |
 | `BLOCKER_TRACEABILITY_MATRIX.md` / `.json` (from `build_traceability16.py`) | X1–X16: status, evidence, responsible role, gate, inputs, acceptance test, consequence; gates unchanged from the rev5 roadmap |
 | `STAGE16_RESEARCH_ARCHITECTURE_PROPOSAL.md` | Levels L1–L5 (first-order, search, inheritance, recursive, second-order), each with comparison, unit, controls, leakage, threshold, compute, failure criterion and verification; L5 NOT TESTABLE, with no compute to be spent on it |
-| `verify16.py`, `STAGE16_SHA256SUMS.txt` | Dedicated verifier; manifest |
+| `verify16.py`, `STAGE16_SHA256SUMS.txt` | Dedicated verifier; manifest. Run history, including the first failed run (34/38), in `experiments/stage_16_review_history/` |
 
 ## 4. Blockers
 

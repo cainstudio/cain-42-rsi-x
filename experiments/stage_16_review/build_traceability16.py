@@ -75,7 +75,7 @@ md = ["# CAIN-42 Stage 15 blockers: traceability matrix", "", "**REVIEW PROPOSAL
       "| ID | Blocker | Status | Evidence for status | Responsible | Gate | Inputs and authorization | Acceptance test | If unresolved | Code alone? |",
       "|---|---|---|---|---|---|---|---|---|---|"]
 for r in rows:
-    md.append(f"| {r['id']} | {r['blocker']} | **{r['status']}** | `{r['status_evidence'].split(' ')[0]}` {' '.join(r['status_evidence'].split(' ')[1:])} | {r['responsible']} | {r['gate']} | "
+    md.append(f"| {r['id']} | {r['blocker']} | **{r['status']}** | `{r['status_evidence'].split(' ')[0].rstrip(';,')}`{r['status_evidence'].split(' ')[0][len(r['status_evidence'].split(' ')[0].rstrip(';,')):]} {' '.join(r['status_evidence'].split(' ')[1:])} | {r['responsible']} | {r['gate']} | "
               f"{r['inputs_and_authorization']} | {r['acceptance_test']} | {r['if_unresolved']} | {'yes, after authorization' if r['solvable_by_code_alone'] else 'no'} |")
 md += ["", "By gate: " + "; ".join(f"{g}: " + ", ".join(r["id"] for r in rows if r["gate"] == g) for g in GATES) + ".", "",
        "**X8 is NOT TESTABLE within the current budget. Stage 15 cannot establish second-order RSI.**", "", EXACT, ""]

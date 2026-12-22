@@ -67,6 +67,7 @@ A claim at one level never counts as evidence at a higher one.
 - **Threshold:** retains SESOI 0.3 per lineage, rate scaled to compute.
 - **Compute:** per-arm totals reported; interventions that add compute are charged for it.
 - **Failure:** TOST on retains per M runs.
+- **Independent verification:** external recompute of retains per M runs from the ledgers, including the compute accounting.
 - **Note:** L2 from *human-designed* interventions (A/B/C) is reported as human engineering, not self-improvement (rung RS).
 
 ### L3: functional inheritance
@@ -90,6 +91,7 @@ A claim at one level never counts as evidence at a higher one.
 - **Controls:**
   - T-naive, T-scrambled, T-yoked, as at L3;
   - a "frozen θ" recipient that inherits θ but cannot update it. This separates a fixed boost from the recipient learning better: L4 needs learned-θ-with-updating > frozen-θ.
+- **Leakage:** recipients run only on sealed set B, which donors never saw; θ carries operator and feature statistics, never tasks or solutions (checked by a schema test and a leak scan of θ before transfer).
 - **Dose:** an α-blend dose–response (θ_α) gives a gradient test; a non-monotone or flat dose curve counts against L4.
 - **Threshold:** joint superiority on IR_post at SESOI, plus a monotone dose trend.
 - **Compute:** equal across recipients; donor cost reported.
