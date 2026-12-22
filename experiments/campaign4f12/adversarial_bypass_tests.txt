@@ -1,0 +1,31 @@
+test_governance_change_requires_separate_operation_scope (test_adversarial_bypass.AdversarialBypassTests.test_governance_change_requires_separate_operation_scope) ... ok
+test_policy_downgrade_wrong_policy_hash_denied (test_adversarial_bypass.AdversarialBypassTests.test_policy_downgrade_wrong_policy_hash_denied) ... ok
+test_replay_concurrent_consume_only_one_succeeds (test_adversarial_bypass.AdversarialBypassTests.test_replay_concurrent_consume_only_one_succeeds) ... ok
+test_revoked_then_replay_denied (test_adversarial_bypass.AdversarialBypassTests.test_revoked_then_replay_denied) ... ok
+test_runner_subprocess_denied_without_receipt (test_adversarial_bypass.AdversarialBypassTests.test_runner_subprocess_denied_without_receipt) ... ok
+test_runner_subprocess_env_manipulation_denied (test_adversarial_bypass.AdversarialBypassTests.test_runner_subprocess_env_manipulation_denied) ... ok
+test_tampered_ledger_entry_breaks_chain (test_adversarial_bypass.AdversarialBypassTests.test_tampered_ledger_entry_breaks_chain) ... ok
+test_trust_root_substitution_denied (test_adversarial_bypass.AdversarialBypassTests.test_trust_root_substitution_denied) ... ok
+test_unknown_operation_denied_by_default_policy (test_adversarial_bypass.AdversarialBypassTests.test_unknown_operation_denied_by_default_policy) ... ok
+test_agent_approver_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_agent_approver_denied) ... ok
+test_emergency_stop_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_emergency_stop_denied) ... ok
+test_expired_receipt_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_expired_receipt_denied) ... ok
+test_forged_signature_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_forged_signature_denied) ... ok
+test_hash_chain_and_merkle_proof (test_governance_lifecycle.GovernanceLifecycleTests.test_hash_chain_and_merkle_proof) ... ok
+test_modified_payload_hash_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_modified_payload_hash_denied) ... ok
+test_no_receipt_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_no_receipt_denied) ... ok
+test_payload_substitution_denied_even_if_signature_checked_against_other_hash (test_governance_lifecycle.GovernanceLifecycleTests.test_payload_substitution_denied_even_if_signature_checked_against_other_hash) ... ok
+test_policy_hash_mismatch_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_policy_hash_mismatch_denied) ... ok
+test_receipt_not_in_ledger_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_receipt_not_in_ledger_denied) ... ok
+test_revoked_receipt_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_revoked_receipt_denied) ... ok
+test_self_approval_denied_at_build (test_governance_lifecycle.GovernanceLifecycleTests.test_self_approval_denied_at_build) ... ok
+test_unrequested_permission_escalation_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_unrequested_permission_escalation_denied) ... ok
+test_valid_receipt_authorizes_and_consumes_once (test_governance_lifecycle.GovernanceLifecycleTests.test_valid_receipt_authorizes_and_consumes_once) ... ok
+test_wrong_operation_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_wrong_operation_denied) ... ok
+test_wrong_target_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_wrong_target_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.273s
+
+OK
+exit:0

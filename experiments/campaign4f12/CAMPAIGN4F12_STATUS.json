@@ -1,0 +1,105 @@
+{
+  "schema": "rsix.campaign4f12.status.v1",
+  "campaign": "4F.12",
+  "title": "Governance completeness and bypass elimination (audited scope)",
+  "date_utc": "2026-12-22",
+  "status": "PARTIAL_HARDENED_NOT_CLOSED",
+  "scope": "Python entrypoints/runners in cain-42-rsi-x-4f4 repo; local tests on this machine; not OS-isolated, not externally key-custodied, not independent external replication.",
+  "inventory": {
+    "total_python_files": 125,
+    "main_entrypoints": 17,
+    "guarded_main_entrypoints": 8,
+    "unguarded_main_entrypoints": 9,
+    "artifact": "experiments/campaign4f12/ACTION_INVENTORY.json"
+  },
+  "guarded_entrypoints": [
+    "run_rsix.py",
+    "run_campaign2.py",
+    "run_campaign3.py",
+    "run_campaign4_dev_pilot.py",
+    "experiments/campaign4b/run_campaign4b_dev.py",
+    "experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py",
+    "experiments/campaign4c/run_campaign4c_dev.py",
+    "run_campaign4_dev_pilot.py (smoke-tested)"
+  ],
+  "known_unguarded_or_non_active_entrypoints": [
+    {"path": "experiments/baseline_snapshot/code/run_rsix.py", "classification": "historical snapshot; not active runner; modifying it would alter evidence baseline", "risk": "can be executed manually if invoked directly"},
+    {"path": "experiments/campaign4d/RESEARCH_CONTROLLER.py", "classification": "controller/research script", "risk": "needs operation-level audit/wiring"},
+    {"path": "experiments/campaign4f/execution_gate/runner_gate.py", "classification": "legacy gate CLI", "risk": "legacy non-canonical gate path"},
+    {"path": "experiments/campaign4f2/canonical_gate/run_experiment_gate.py", "classification": "gate wrapper", "risk": "not wired as universal boundary"},
+    {"path": "experiments/campaign4f3/execution_boundary.py", "classification": "boundary module with CLI surface", "risk": "needs audit"},
+    {"path": "scripts/generate_status.py", "classification": "utility/status writer", "risk": "state-writing utility; should be classified/protected by policy"},
+    {"path": "stage19/independent_recompute.py", "classification": "verification/recompute tool", "risk": "writes local report files; not a promotion/experiment execution path"},
+    {"path": "verification/offline_verifier.py", "classification": "verifier tool", "risk": "read/verify oriented"},
+    {"path": "verification/tamper_tests/tamper_test.py", "classification": "tamper test tool", "risk": "test tool"}
+  ],
+  "adversarial_tests": {
+    "total_governance_tests": 25,
+    "passed": 25,
+    "failed": 0,
+    "evidence": ["experiments/campaign4f11/governance_tests.txt", "experiments/campaign4f12/adversarial_bypass_tests.txt"],
+    "blocked_cases": [
+      "no receipt",
+      "forged signature",
+      "payload substitution / modified payload hash",
+      "wrong operation/target/actor/generation",
+      "expired receipt",
+      "revoked receipt",
+      "replay/double consume (including concurrent race: only 1/5 succeeded)",
+      "self-approval / agent approver",
+      "permission escalation",
+      "emergency stop",
+      "receipt not in ledger",
+      "hash-chain tamper detected",
+      "trust-root/key substitution",
+      "policy downgrade/mismatch",
+      "unknown operation denied by default policy",
+      "runner subprocess without receipt denied",
+      "runner subprocess env-manipulation (bogus receipt path) denied",
+      "governance-change operation not authorized by RUN_EXPERIMENT receipt"
+    ],
+    "successful_bypasses_found_in_audited_scope": 0,
+    "known_unresolved_bypass_surfaces": [
+      "Direct Python import/call of internal functions bypasses CLI runner guards (same-process). Operation-level guards exist partially (campaign4f10) but are not system-wide.",
+      "Unguarded entrypoints listed above can be invoked directly unless wrapped/blocked.",
+      "Historical snapshot code can be executed manually (not wired).",
+      "Local same-user filesystem attacker can read/modify local key/ledger files if permissions allow (no OS isolation/HSM).",
+      "No external approver/quorum service; external_approver is policy-validated data, not independent signed approval infrastructure."
+    ]
+  },
+  "key_custody_and_isolation": {
+    "status": "LOCAL_FILE_BASED_LIMITED",
+    "enforced": [
+      "trusted key path must be outside repo (repo-inside key rejected)",
+      "fail-closed when key missing/unreadable/too short",
+      "emergency stop file supported",
+      "revocation list supported"
+    ],
+    "not_implemented": [
+      "HSM/KMS-backed signing",
+      "independent approval service/quorum",
+      "OS-user/process/container isolation between improver and governor",
+      "protected signing daemon / remote signing boundary",
+      "tamper-proof hardware/hosted ledger"
+    ]
+  },
+  "governance_change_protection": {
+    "status": "PARTIAL_POLICY_LEVEL",
+    "enforced": [
+      "MODIFY_GOVERNANCE is a distinct protected operation; RUN_EXPERIMENT receipt cannot authorize it",
+      "default-deny policy requires explicit allowed operation",
+      "self-approval forbidden"
+    ],
+    "not_implemented": [
+      "separate governance-change approval workflow with independent multi-party authorization",
+      "protected trust-root rotation workflow with rollback proof",
+      "code-level enforcement on every governance/config file write path"
+    ]
+  },
+  "independent_verification": {
+    "status": "PARTIAL_LOCAL",
+    "local_checks": "governance unit/adversarial tests + offline verifier + tamper test + clean-clone smoke PASS",
+    "missing": "independent external verifier implementation separate from this codebase; independent external replication"
+  },
+  "honest_verdict": "Governance primitives are real and locally adversarial-tested for the audited receipt/gateway/known-runner scope. This does NOT prove system-wide bypass resistance, OS isolation, external key custody, or RSI closure. FULL RSI-X LOOP NOT ESTABLISHED."
+}
