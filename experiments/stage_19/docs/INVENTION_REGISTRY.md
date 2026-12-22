@@ -10,8 +10,11 @@ Classes: **N0** parameter change. **N1** recombination of existing parts. **N2**
 | I2 | Promotion rule as an evolvable expression | mechanism designed; **rules found** | which candidates get more testing | restoring the G0 rule lowers held-out gain | `ABL rule` | + | not supported | N2 (rules) |
 | I3 | Evolvable gate, compute split, operator and vocabulary weights | designed; **settings found** | gate and allocation limits | restoring each group lowers held-out gain | `ABL gate`, `ABL alloc`, `ABL proposal`, `ABL vocab` | + | not supported | N0 to N1 |
 | I4 | Self-applied control: the current improver's own settings drive the search for its successor | designed | the improver of the improver is fixed | SELF ends with a better improver than the same search driven by G0 forever | `P3` | + | not supported | second-order test, not an N class |
+| I6 | Edit generation read from the controller: recombined and two-part edits, inherited hypothesis weights | designed | few good edits after the first adoption | contributes to P3; not isolated | none of its own | + | P3 not supported | N0 |
 | I5 | Learned weights over limitation hypotheses | designed, used identically in both SELF and FROZEN | where to look for the next limitation | none: not tested on its own | none | – | – | N0 |
 
 Specification: `src/meta19.py`, `src/rsi19.c` (mutate_genome, harvest). Cost of each arm: `PREREGISTRATION.md`. The strongest baseline for I1–I3 is the better of G0, the human-tuned arm H and the compute-matched arm B; the registered contrasts cover all three.
 
 Engine-found items and their exact ledger hashes are added after training in `results/LINEAGE.md`. This table does not change after the freeze.
+
+The harvest filter that lets only countable motifs into the library was designed by the author; it is part of the treatment. A countable motif is therefore almost certain once a library edit is adopted, and the real tests of invention are the two library ablations.

@@ -14,7 +14,11 @@ def revert(g, groups):
         if grp == "library":
             c.nlib = 0; ct.memset(c.lib, 0, ct.sizeof(c.lib)); ct.memset(c.libw, 0, ct.sizeof(c.libw))
             for k in ("op_libleaf", "op_compose", "p_lib"): c.g[GI[k]] = 0
-    if X.gen_cost(c) > LB: c = None
+    k = 1.0; full = {q: c.g[GI[q]] for q in ("screen_n", "full_n", "val_n")}
+    while X.gen_cost(c) > LB:          # the reverted genome cannot afford one generation: shrink its three sample sizes by a common factor until it can. Never dropped, never run with zero generations
+        k *= .98
+        for q, v in full.items(): c.g[GI[q]] = max({"screen_n": 2, "full_n": 0, "val_n": 4}[q], v * k)
+        assert k > .01
     return c
 def scramble(g, seed):
     """same number, sizes and weights of motifs, random content"""
@@ -32,7 +36,7 @@ def arms(meta):
         if ("TUNED", r) in meta: A += [(n_, r, X.genome_from(meta[m_, r]["path"][8][1]), 1, None) for n_, m_ in (("FT", "TUNED"), ("FD", "DRIFT"), ("TS", "TRANS_SELF"), ("T0", "TRANS_G0"))]
         A += [("Cx4", r, C, 4, None), ("Ex4", r, E, 4, None)]
         A.append(("C-scrambled", r, scramble(C, r), 1, None)); A.append(("Conly-library", r, revert(C, [g for g in X.GROUPS if g != "library"]), 1, None))
-    return [a for a in A if a[2] is not None]
+    assert all(a[2] is not None and X.gen_cost(a[2]) <= LB for a in A); return A
 def evaluate(meta, fams, m, led, key, only=None, progress=None):
     """rows: one per (arm, rep, family, j). All arms share lineage seeds (family, j) except AA, the A/A control."""
     AR = [a for a in arms(meta) if only is None or a[0] in only]; rows = []

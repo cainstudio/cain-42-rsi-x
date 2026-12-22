@@ -11,7 +11,7 @@ def verdicts(R, Q, K):
     v = {}
     v["statistical_qualification"] = Q["verdict"]
     v["first_order_improvement"] = grade(ctrl and c["P1"]["mean_b"] > 0 and K["first_order_g0_gain_ci99_above_0"], False)            # does G0 improve solvers at all, on held-out families
-    v["improver_improvement_equal_deployment_compute"] = grade(ok("P1") and ctrl, small("P1"))                                      # C vs G0
+    v["improver_improvement_equal_deployment_compute"] = grade(ok("P1") and ok("C-H") and ctrl, ok("P1") or small("P1"))                                      # C vs G0
     v["invention"] = grade(ok("ABL library") and ok("ABL scrambled") and K["engine_generated_motif_in_final_genomes"], ok("ABL library") or small("ABL library") or ok("ABL rule") or small("ABL rule"))
     v["causal_attribution"] = grade(any(ok(a) for a in abl) and (ok("ABL scrambled") or small("ABL scrambled")), any(ok(a) or small(a) for a in abl))
     v["held_out_performance"] = grade(ok("P1") and ctrl, small("P1"))
@@ -21,13 +21,13 @@ def verdicts(R, Q, K):
     p3 = ok("P3") and c["P3"].get("diff", 0) >= .04 * c["P1"]["mean_b"] and ok("C-FD")          # also at least 4% of G0's mean gain, and better than a randomly drifting controller
     v["second_order_scope"] = "not applicable" if not p3 else "beats a hand-tuned fixed improver" if ok("C-FT") else "tuned itself past its own starting point, NOT past a hand-tuned fixed improver"
     v["transplant_test"] = d.get("TS-T0"); v["original_budget_check"] = d.get("Cx4-Ex4")          # secondary: they cannot rescue a failed P3
-    v["second_order_improvement"] = "SUPPORTED (INTERNAL, NOT EXTERNALLY REPLICATED)" if ctrl and ok("P1") and ok("P2") and p3 else "NOT ESTABLISHED"          # no partial label: a failed primary criterion stays failed
+    v["second_order_improvement"] = "SUPPORTED (INTERNAL, NOT EXTERNALLY REPLICATED)" if ctrl and ok("P1") and ok("P2") and ok("C-H") and p3 else "NOT ESTABLISHED"          # no partial label: a failed primary criterion stays failed
     v["second_order_primary_test_P3"] = d.get("P3"); v["compute_matching"] = f"MATCHED IN SOLVER RUNS; C uses {R['compute']['C']['ops_per_lineage_relative_to_G0']:.3f} x the node operations of G0, {R['compute']['C']['ops_per_lineage_relative_to_G0'] / R['compute']['E']['ops_per_lineage_relative_to_G0']:.3f} x those of the frozen-control improver"
     v["repeated_cycle"] = grade(ok("LATE") and len(later) >= 1, small("LATE") or bool(later))
     v["independent_recalculation"] = "PASS" if K["recalculation"] else "FAIL"; v["re_execution"] = "PASS" if K["reproduction"] else "FAIL"; v["independent_external_replication"] = "NOT ESTABLISHED"          # constant: nothing inside this project can change it
     v["evidence_integrity"] = "PASS" if K["integrity"] else "FAIL"; v["github_publication"] = "VERIFIED" if K.get("publication") else "PENDING"
     T = {"1 limitation": K["limitation_recorded_before_experiment"], "2 invention": v["invention"] == OK, "3 test (frozen, controlled)": K["protocol_followed"] and ctrl and Q["verdict"] == "QUALIFIED", "4 validated improvement": v["improver_improvement_equal_deployment_compute"] == OK,
-         "5 transfer (shifted families and different problems)": v["generalization"] == OK and v["transfer"] == OK, "6 functional inheritance": v["functional_inheritance"] == OK, "7 improved improver, total compute matched": ok("P2"), "8 improved improver improves improvement better (self vs frozen)": p3, "9 repeat in later generations": v["repeated_cycle"] == OK}
+         "5 transfer (shifted families and different problems)": v["generalization"] == OK and v["transfer"] == OK, "6 functional inheritance": v["functional_inheritance"] == OK, "7 improved improver beats equal compute without improver search": ok("P2"), "8 improved improver improves improvement better (self vs frozen)": p3, "9 repeat in later generations": v["repeated_cycle"] == OK}
     n = sum(map(bool, T.values())); core = ("3 test (frozen, controlled)", "4 validated improvement", "6 functional inheritance", "8 improved improver improves improvement better (self vs frozen)")
     sound = K["recalculation"] and K["reproduction"] and K["integrity"]          # without these no outcome above NOT CLOSED exists
     overall = "CLOSED" if n == len(T) and sound else "PARTIALLY CLOSED" if sound and all(T[k] for k in core) else "NOT CLOSED"          # a missing essential recursive step cannot be outvoted

@@ -3,8 +3,8 @@
  "status": "DRAFT - NOT FROZEN",
  "replicates": 10,
  "families_per_stratum": 16,
- "lineages_per_cell": 4,
- "T": 6600,
+ "lineages_per_cell": 8,
+ "T": 13200,
  "train_salt": "S19-TRAIN-DRAFT",
  "beacon_min_lead_s": 300,
  "strata": [
@@ -30,7 +30,8 @@
   "primary": [
    "P1",
    "P2",
-   "P3"
+   "P3",
+   "C-H"
   ],
   "transfer": [
    "T:T2_size",
@@ -746,5 +747,6 @@
  "min_rescored": 600,
  "trials_note": "DRAFT",
  "lineage_budget": 3296,
- "sesoi_relative_P3": 0.04
+ "sesoi_relative_P3": 0.04,
+ "max_runs_train_per_rep": 378470400
 }

@@ -65,9 +65,9 @@ def main(rows, out):
             if "missing" in r: dec[n] = r["verdict"]; continue
             pos = p < C["alpha"] and r["ci99"][0] > 0; se = C["sesoi_far"] if r["unit"] == "G0_sd" else C["sesoi"]
             r["verdict"] = ("SUPPORTED" if r["diff"] >= se else "SUPPORTED, BELOW SMALLEST EFFECT OF INTEREST") if pos else "CONTRADICTED" if r["ci99"][1] < 0 else "NOT SUPPORTED"; dec[n] = r["verdict"]
-    use = defaultdict(lambda: [0, 0.0, 0.0, 0, 0])
+    use = defaultdict(lambda: [0, 0.0, 0.0, 0, 0]); gen = defaultdict(list); [gen[r[0]].append(r[8]) for r in raw]
     for r in raw: u = use[r[0]]; u[0] += 1; u[1] += r[5]; u[2] += r[6]; u[3] += r[7]; u[4] += r[4] < 0
-    comp = {a: {"lineages": u[0], "runs_per_lineage": u[1] / u[0], "ops_per_run": u[2] / u[1], "retains": u[3] / u[0], "regression_rate": u[4] / u[0]} for a, u in use.items()}
+    comp = {a: {"lineages": u[0], "runs_per_lineage": u[1] / u[0], "ops_per_run": u[2] / u[1], "retains": u[3] / u[0], "regression_rate": u[4] / u[0], "generations_per_lineage": st.mean(gen[a]), "lineages_with_zero_generations": sum(g < 1 for g in gen[a])} for a, u in use.items()}
     AB = ["ABL " + g for g in ("proposal", "vocab", "alloc", "gate", "rule", "library")]
     if all("diff" in res[x] for x in AB + ["P1"]): res["P1"]["interaction"] = {"total_C_minus_A": res["P1"]["diff"], "sum_of_single_removals": sum(res[x]["diff"] for x in AB), "non_additive_part": res["P1"]["diff"] - sum(res[x]["diff"] for x in AB)}          # descriptive: far from 0 means the edits depend on each other
     for u in comp.values(): u["ops_per_lineage_relative_to_G0"] = u["runs_per_lineage"] * u["ops_per_run"] / (comp["A"]["runs_per_lineage"] * comp["A"]["ops_per_run"])          # "matched" means solver runs; node operations are disclosed

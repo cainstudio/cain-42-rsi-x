@@ -15,7 +15,7 @@ r_ = copy.deepcopy(R); r_["contrasts"]["P3"]["diff"] = .001; z = verdicts(r_, Q,
 z = run({"C-FD": NO}); ck("not better than a drifting controller: NOT CLOSED", z["overall"] == "NOT CLOSED")
 z = run({"C-FT": NO}); ck("not better than a hand-tuned improver: scope is limited in words", "NOT past" in z["verdicts"]["second_order_scope"])
 for t in ("TS-T0", "Cx4-Ex4"): ck(f"{t} cannot rescue a failed P3", run({"P3": NO, t: OK})["overall"] == "NOT CLOSED")
-for p in ("P1", "P2"): z = run({p: NO}); ck(f"{p} failed: second order NOT ESTABLISHED, not CLOSED", z["verdicts"]["second_order_improvement"] == "NOT ESTABLISHED" and z["overall"] != "CLOSED")
+for p in ("P1", "P2", "C-H"): z = run({p: NO}); ck(f"{p} failed: second order NOT ESTABLISHED, not CLOSED", z["verdicts"]["second_order_improvement"] == "NOT ESTABLISHED" and z["overall"] != "CLOSED")
 for t in ("T:T2_size", "T:T3_budget", "T:T4_reward", "T:T5_far"): z = run({t: NO}); ck(f"{t} failed: transfer transition missing, not CLOSED", not z["transitions"]["5 transfer (shifted families and different problems)"] and z["overall"] != "CLOSED")
 for t in ("ABL library", "ABL scrambled"): z = run({t: NO}); ck(f"{t} failed: invention not SUPPORTED, not CLOSED", z["verdicts"]["invention"] != OK and z["overall"] != "CLOSED")
 z = run(k={"engine_generated_motif_in_final_genomes": False}); ck("only copied or near-copied motifs: invention not SUPPORTED, not CLOSED", z["verdicts"]["invention"] != OK and z["overall"] != "CLOSED")
