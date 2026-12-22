@@ -1,0 +1,1 @@
+{"representative":"scripts/generate_status.py::main","paths":[{"path":"direct_call","auth":"blocked","mutation":false},{"path":"subprocess_no_auth","auth":"blocked","mutation":false},{"path":"launcher_no_auth","auth":"blocked","mutation":false},{"path":"authorized_gateway_plus_context","auth":"allowed","mutation":true}],"coverage":"representative_only"}

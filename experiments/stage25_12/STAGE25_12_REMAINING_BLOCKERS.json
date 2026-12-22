@@ -1,0 +1,9 @@
+{
+  "A_crash_recovery": "PARTIAL - no full SIGKILL lifecycle matrix",
+  "B_revocation_expiration": "PARTIAL - no deterministic barrier+DB-fault matrix",
+  "C_resource_enforcement": "PARTIAL - launcher exists but not mandatory across all protected paths; nproc/memory/disk/network/API gaps",
+  "D_execution_paths": "PARTIAL - targeted inventory; not all paths wired to launcher; legacy duplication remains",
+  "E_verifier": "PARTIAL - 18/18 fixtures; mutation/anchor-crypto gaps",
+  "F_final_commit_clean_clone": "NOT_RUN for c6c0823 (prior 0b3fccf reproduced locally)",
+  "G_provenance": "PASS"
+}

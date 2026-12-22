@@ -1,0 +1,11 @@
+{
+  "schema": "rsix.stage25_12.authorized_execution_results.v1",
+  "representative_operation": "scripts/generate_status.py::main (WRITE_EVIDENCE)",
+  "environment": "disposable copy /tmp/opencode/s25_12/repo",
+  "method": "gateway.authorize + in-process auth context set + direct function call",
+  "receipt_id": "rcpt-b09eb271d923cfe79ae4d675",
+  "ledger_status": "CONSUMED",
+  "authorized": true,
+  "mutated": true,
+  "note": "Authorized execution used gateway validation + context; not launched through governance.governed_run CLI in this test. Shows auth+evidence boundary works; OS launcher boundary remains separate."
+}

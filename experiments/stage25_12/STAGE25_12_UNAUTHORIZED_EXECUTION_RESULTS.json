@@ -1,0 +1,11 @@
+{
+  "schema": "rsix.stage25_12.unauthorized_execution_results.v1",
+  "representative_operation": "scripts/generate_status.py::main (WRITE_EVIDENCE)",
+  "environment": "disposable copy /tmp/opencode/s25_12/repo",
+  "results": [
+    {"name":"direct_call","blocked":true,"reason":"AUTHORIZATION_REQUIRED_NO_CONTEXT","mutated":false},
+    {"name":"subprocess_no_auth","blocked":true,"reason":"rc=1 PermissionError (no context)","mutated":false},
+    {"name":"launcher_no_auth","blocked":true,"reason":"rc=1 PermissionError (no context) via governance.launcher","mutated":false}
+  ],
+  "all_blocked_no_mutation": true
+}

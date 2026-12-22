@@ -1,0 +1,50 @@
+{
+  "schema": "rsix.stage25_12.evidence_manifest.v1",
+  "commit": "c6c0823",
+  "files": [
+    {
+      "path": "experiments/stage25_12/STAGE25_12_ARCHITECTURE_DECISION.md",
+      "sha256": "d61e3e9fbcd336811c9ec907e0169df4ed488463144caf6c55fdc589e886d935"
+    },
+    {
+      "path": "experiments/stage25_12/STAGE25_12_AUTHORIZED_EXECUTION_RESULTS.json",
+      "sha256": "9f6cc2e17fd37e6bd48b2566e01e683ad36810560772e963a3f9bbb45016915a"
+    },
+    {
+      "path": "experiments/stage25_12/STAGE25_12_EXECUTION_PATH_MATRIX.json",
+      "sha256": "fbd94c2cdca715ab4edf8906029dd4d380de93105245e28c6857b74fa868f01d"
+    },
+    {
+      "path": "experiments/stage25_12/STAGE25_12_FINAL_COMMIT_REPRODUCTION.json",
+      "sha256": "3be98c455974f13734051f7eb98e8ecaa45b9ec2ef7ef8b0bea4d5322717a43e"
+    },
+    {
+      "path": "experiments/stage25_12/STAGE25_12_FINAL_DECISION.md",
+      "sha256": "339a9cfb7908f90ac5d9fc4a23c9d85615e3a5d0893dcd124baa25326f092ce1"
+    },
+    {
+      "path": "experiments/stage25_12/STAGE25_12_PROTECTED_OPERATION_CALL_GRAPH.md",
+      "sha256": "5ac4bd6ed42101729796c5829a87e3c41010185881899eecfbe24ec95f4f7b80"
+    },
+    {
+      "path": "experiments/stage25_12/STAGE25_12_REMAINING_BLOCKERS.json",
+      "sha256": "5681b50790f064c2d561bbf032c6d4f1b811205608fd71da9f3ddfb375348ccd"
+    },
+    {
+      "path": "experiments/stage25_12/STAGE25_12_RESOURCE_INHERITANCE_RESULTS.json",
+      "sha256": "0cb6d94d665f9b8882b1dea8061f9174bc48855ee965e1884021829dda491ced"
+    },
+    {
+      "path": "experiments/stage25_12/STAGE25_12_SECURITY_BOUNDARY_ANALYSIS.md",
+      "sha256": "eef477204a5ef6324f2126cb1e004126a1b46cdd167e31d5581bb89c0792a672"
+    },
+    {
+      "path": "experiments/stage25_12/STAGE25_12_UNAUTHORIZED_EXECUTION_RESULTS.json",
+      "sha256": "ddda9e038c4754d8fce630a6d7fc24242541a578c4f81735ec7cd62c32dfc05e"
+    },
+    {
+      "path": "experiments/stage25_12/STAGE25_12_VERIFIER_RESULTS.json",
+      "sha256": "36a744e89b498815431ed1ce45216fd202c2fa6bb813604b597ddf34a61ce53d"
+    }
+  ]
+}
