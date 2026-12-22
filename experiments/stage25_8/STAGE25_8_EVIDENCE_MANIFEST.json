@@ -1,0 +1,22 @@
+{
+  "schema": "rsix.stage25_8.evidence_manifest.v1",
+  "commit": "9608c5e",
+  "files": [
+    {
+      "path": "experiments/stage25_8/STAGE25_8_BLOCKER_MATRIX.json",
+      "sha256": "0f50a87327060eb7757a1956e2b9c31b890ac5024532ac03698da5d5df7eb0aa"
+    },
+    {
+      "path": "experiments/stage25_8/STAGE25_8_FORENSIC_AUDIT.md",
+      "sha256": "56566620e9fcbaf7bf9a8e22aea80789778a8df523ec35aae7442ee6d22f6b44"
+    },
+    {
+      "path": "experiments/stage25_8/STAGE25_8_REMEDIATION_PLAN.md",
+      "sha256": "94dbadbd2ca6a94827002076697a9aa4c2f18fde92468a132d144d1be1fed39d"
+    },
+    {
+      "path": "experiments/stage25_8/STAGE25_8_REPRODUCTION_RESULTS.json",
+      "sha256": "777b6608b4907f7cac7d3de5c1a7bc8123237809c1b37247aae9614b1046e37a"
+    }
+  ]
+}

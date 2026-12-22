@@ -1,0 +1,22 @@
+{
+  "schema": "rsix.stage25_8.reproduction_results.v1",
+  "commit": "9608c5e",
+  "type": "local_clean_clone_same_machine",
+  "external_replication": false,
+  "commands": [
+    "python3 verification/offline_verifier.py --root .",
+    "python3 verification/tamper_tests/tamper_test.py --root .",
+    "PYTHONPATH=. python3 -m unittest discover -s tests/governance",
+    "PYTHONPATH=. python3 experiments/stage25/run_verifier_fixture_suite.py",
+    "PYTHONPATH=. python3 experiments/stage25_2/run_adversarial_matrix.py",
+    "PYTHONPATH=. python3 experiments/stage25_3/run_adversarial_matrix_v2.py"
+  ],
+  "results": {
+    "offline_verifier": "PASS",
+    "tamper_tests": "PASS",
+    "governance_unittest": "25 PASS (OK)",
+    "verifier_fixture_suite": "18/18 PASS",
+    "adversarial_matrix_v1": "8/8 PASS",
+    "adversarial_matrix_v2": "7/7 PASS"
+  }
+}
