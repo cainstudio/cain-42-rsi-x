@@ -1,0 +1,76 @@
+{
+  "schema": "rsix.4f16.verifier_negative_fixtures.v1",
+  "results": [
+    {
+      "name": "valid_fixture",
+      "expect": "accept",
+      "exit": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "invalid_signature",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "invalid_signature"
+      ]
+    },
+    {
+      "name": "altered_payload_hash",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "payload_hash_mismatch",
+        "invalid_signature"
+      ]
+    },
+    {
+      "name": "wrong_payload_bytes",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "payload_hash_mismatch"
+      ]
+    },
+    {
+      "name": "wrong_key",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "invalid_signature"
+      ]
+    },
+    {
+      "name": "broken_hash_chain",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "entry_hash_mismatch_at_0"
+      ]
+    },
+    {
+      "name": "receipt_not_in_ledger",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "receipt_not_in_ledger_log"
+      ]
+    },
+    {
+      "name": "wrong_target",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "target_mismatch"
+      ]
+    }
+  ]
+}

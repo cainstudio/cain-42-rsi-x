@@ -1,0 +1,26 @@
+{
+  "schema": "rsix.4f16.status.v1",
+  "stage": "4F.16",
+  "date_utc": "2026-12-22",
+  "status": "PARTIALLY_COMPLETE",
+  "canonical_commit_baseline": "fac55cb",
+  "protected_operation_matrix": "experiments/campaign4f16/PROTECTED_OPERATION_MATRIX.json",
+  "matrix_summary": {"GUARDED":7,"UNRESOLVED":7,"EXCLUDED_WITH_JUSTIFICATION":2,"QUARANTINED":0},
+  "bypass_regression": {
+    "governance_suite": "25/25 PASS (prior + this session, no regressions observed)",
+    "new_direct_call_finding": "run_rsix.write_csv callable without auth (failed on arg type, not authorization) - confirms internal function bypass surface",
+    "per_function_full_matrix": "NOT COMPLETE"
+  },
+  "verifier_negative_fixtures": {
+    "artifact": "experiments/campaign4f16/verifier_fixture_results.json",
+    "total": 8,
+    "accepted_valid": 1,
+    "rejected_invalid": 7,
+    "coverage": "partial (signature/payload/key/chain/ledger-missing/target). Missing: expiry/revocation/replay/missing-exec-record/altered-exec-result/truncated-ledger/policy-hash-mismatch/governance-change/external-checkpoint categories"
+  },
+  "governed_rsi_improvement_campaign": {
+    "status": "NOT RUN",
+    "reason": "No authorized real solver-improvement campaign executed in this session; only bounded governance WRITE_EVIDENCE demo exists from 4F.15. Running guarded runners requires issued receipt+key+ledger setup and compute budget; not bypassed."
+  },
+  "acceptance_gate": "FAIL/PARTIALLY COMPLETE - unresolved protected functions, incomplete per-function bypass matrix, incomplete negative fixture coverage, no real governed RSI improvement campaign"
+}
