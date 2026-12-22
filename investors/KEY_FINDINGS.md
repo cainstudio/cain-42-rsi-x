@@ -78,7 +78,23 @@ The independent verifier, run from a fresh anonymous clone, passes 18/18 ([outpu
 
 Verification from a fresh anonymous clone: 19/19 checks, including re-execution and the analysis validation suite (39/39).
 
-**Stage 15 is proposed, not authorized** ([proposal](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage14-2026-12-21/experiments/stage_15_proposal/STAGE_15_PREREG_PROPOSAL.md)). It would test search interventions, functional inheritance and a transplant test of second-order RSI, at about 7–8× Stage 13's compute.
+**Stage 15 is proposed, not authorized** ([proposal](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage14-2026-12-21/experiments/stage_15_proposal/STAGE_15_PREREG_PROPOSAL.md)). It would test search interventions, functional inheritance and a transplant test of second-order RSI, at about 7–8× Stage 13's compute. *(This was the v1 estimate. It is superseded by rev3 in section 3e.)*
+
+## 3e. Stage 15 preregistration review, rev3 (2026-12-22; a proposal, not a result)
+
+[Status](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-review-2026-12-21/experiments/stage_15_proposal/rev3/00_STATUS.md) · [proposal](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-review-2026-12-21/experiments/stage_15_proposal/rev3/02_STAGE_15_PREREG_PROPOSAL_rev3.md) · [power analysis](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-review-2026-12-21/experiments/stage_15_proposal/rev3/09_POWER_ANALYSIS_rev3.md) · [donor threshold](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-review-2026-12-21/experiments/stage_15_proposal/rev3/10_DONOR_THRESHOLD.md) · [audit](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-review-2026-12-21/experiments/stage_15_proposal/rev3/14_AUDIT_rev3.md) · [blockers](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-review-2026-12-21/experiments/stage_15_proposal/rev3/13_UNRESOLVED_BLOCKERS.md) · [external review package](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-review-2026-12-21/experiments/stage_15_proposal/rev3/12_EXTERNAL_REVIEW_PACKAGE.md).
+
+**Status: REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED. No Stage 15 experiment has run, and no result below is experimental evidence.**
+
+| Question | Answer in rev3 |
+|---|---|
+| What would Stage 15 test? | (I) Three human-designed search interventions in a 2×2×2 factorial, 82 replicates. (II) Whether a validated inherited library beats an unvalidated library from the same lineage, a scrambled one and an empty one, with a primitive knockout and transfer to sealed domains, 88 replicates. (III) Whether a learned search-process state raises the *improvement rate* of fresh lineages on sealed domains, against naive, scrambled and shuffled-credit controls, 131 donors. Plus an independent reproduction of Part III's core, 103 donors |
+| How much compute? | Part I alone: 21.45 M oracle runs (about 7× Stage 13). Full programme: 56.80 M (about 19× Stage 13) |
+| Can it establish second-order RSI? | **No.** The two-hop test has 32% power at the affordable size (362 donors are needed for 80%). It is classified *insufficiently testable under the current budget*, so no second-order claim can come out of Stage 15 |
+| What would a positive Part III show at most? | Transfer of improvement capability (one hop) in this bounded search system. Reproduced only if the independent reproduction passes |
+| How was the design checked? | An internal audit by the authoring AI, which is **not independent review**. It recomputed every threshold and power figure with different methods, found and corrected two defects (Part II needed 88 replicates, not 87; a library-overlap rule could never trigger) and passed 128/128 numerical reference tests. A fresh anonymous clone reproduces every calculation byte for byte (27/27 checks) |
+| What blocks it? | No sealed evaluation domains yet; no independent operator identified; no external statistical review done; a human decision is needed on the verdict rule (as written, a true effect exactly at the minimum meaningful size is declared SUPPORTED only about half the time) |
+| Expected outcome, stated in advance | The most likely results are first-order improvement supported, the interventions small or inconclusive, and inheritance and transplant null or inconclusive. These are hypotheses, not findings |
 
 ## 4. Governance engineering that holds up under attack (Stages 10.13 and 10.14)
 - **10.12 failed, and that was disclosed**: restarts were rejected, and later runs deadlocked.

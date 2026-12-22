@@ -41,5 +41,13 @@ python3 -I experiments/higher_order_rerun_2026-12-20/independent_recompute.py
 ```
 See [`QUICK_VERIFY.md`](../QUICK_VERIFY.md) for its expected output.
 
+## 5. Stage 15 rev3 review proposal (documents and calculations, not experimental evidence)
+```bash
+git checkout campaign-governed-rsi-stage15-review-2026-12-21
+python3 -I -B experiments/stage_15_proposal/rev3/verify15_rev3.py .   # about 8 minutes
+# expected: "passed": 27, "total": 27
+```
+This re-runs every power, threshold, audit and numerical-test script and compares the output byte for byte. A pass shows the proposal is intact and its arithmetic reproducible. It does not show that any hypothesis is true.
+
 ## Independent replication
 None has been reported. To submit one, follow [`EXTERNAL_REPLICATION_PACKAGE.md`](../EXTERNAL_REPLICATION_PACKAGE.md).

@@ -31,3 +31,4 @@
    replaced and tested (10b06e0), and the earlier claim based on it was withdrawn.
 8. **Stale checksum fixed:** main's offline verifier had been failing (README hash out of date since commit 62ae97a).
    The checksum file was updated with this portal.
+9. **Stage 15 has not run.** The rev3 design is a review proposal, not frozen and not authorized. It is blocked on sealed evaluation domains, an independent operator, an external statistical review and a verdict-rule decision. Even if run in full, it cannot establish second-order RSI, because the two-hop test is underpowered at the current budget ([blockers](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-review-2026-12-21/experiments/stage_15_proposal/rev3/13_UNRESOLVED_BLOCKERS.md)).
