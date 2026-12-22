@@ -31,6 +31,7 @@ See: [`stage19/STAGE19_FINAL_CLOSURE_REPORT.md`](stage19/STAGE19_FINAL_CLOSURE_R
 - Execution-state durability: durable execution-state module + parent-side completion verification + forged-child rejection + SIGKILL crash classified UNKNOWN (no false completion). (`governance/execution_state.py`, `experiments/stage25_24/`–`stage25_29/`)
 - CI: verify-evidence workflow fixed and passing on final head (see Actions). (`.github/workflows/verify.yml`)
 - Evidence index: 739-file master inventory. (`experiments/stage25_15/STAGE25_15_MASTER_EVIDENCE_INVENTORY.json`)
+- Stage 25.31 (protocol draft, NOT frozen / NOT executed): (`experiments/stage25_31/`)
 
 **Reproduce (local):**
 ```bash
