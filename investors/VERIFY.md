@@ -20,7 +20,7 @@ sh cain42-audit/independent_audit/run_audit.sh
   - commit provenance;
   - the Ed25519-signed grant and the 1,795-event hash-chained ledger;
   - every published number of Stage 13, Stage 14, RSI-SO-1 and Stream V2 that it lists, recalculated from the raw data.
-- **Latest result** (the authors' own run; rerun it to check it): **68 checks verified · 0 failed · 5 flagged · 15/15 forgeries caught.** Flags include:
+- **Latest result** (the authors' own run; rerun it to check it): **68 checks verified · 0 failed · 5 flagged · 15/15 forgeries caught** (78 verified when run with `--network`, as the badge run is, which adds 10 comparisons with GitHub's branch heads). Flags include:
   - the RSI-SO-1 "partially supported" label does not follow from its own preregistered rule;
   - the HDA repository's `reproduce.sh` does not work for outsiders.
 - **Read without running:** [latest audit report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/docs/LATEST_AUDIT_REPORT.md). Reading it is not verification.
