@@ -1,0 +1,20 @@
+pilot_rep0.jsonl SELF cycles 7 complete
+   gen 1 library    val +0.0045 lb +0.0023 {"lib": [[1.0, "sqrt(div(m, add(p, 1.0)))"]], "meta_rate": [0.3, 0.406], "meta_sigma": [0.5, 0.7171], "op_compose": [0.0, 1.0], "op_libleaf": [0.0, 1.0], "p_lib": [0.0, 0.15]}
+   gen 3 gate       val +0.0012 lb +0.0002 {"gate_z": [1.984, 1.6144], "meta_rate": [0.406, 0.3318], "meta_sigma": [0.7171, 0.7763], "val_n": [200.0, 226.3338], "val_top": [2.0, 3.0]}
+   distinct controllers used: 2 allocations
+pilot_rep0.jsonl FROZEN cycles 8 complete
+   gen 1 library    val +0.0045 lb +0.0023 {"lib": [[1.0, "sqrt(div(m, add(p, 1.0)))"]], "meta_rate": [0.3, 0.406], "meta_sigma": [0.5, 0.7171], "op_compose": [0.0, 1.0], "op_libleaf": [0.0, 1.0], "p_lib": [0.0, 0.15]}
+   gen 2 gate       val +0.0021 lb +0.0005 {"bank": [0.0, 1.0], "gate_z": [1.984, 0.8503], "meta_rate": [0.406, 0.5569], "meta_sigma": [0.7171, 0.4362]}
+   distinct controllers used: 1 allocations
+pilot_rep1.jsonl SELF cycles 8 complete
+   gen 1 library    val +0.0055 lb +0.0031 {"lib": [[1.0, "add(m, sqrt(div(log(t), add(p, 1.0))))"]], "meta_rate": [0.3, 0.3922], "meta_sigma": [0.5, 0.4253], "op_compose": [0.0, 1.0], "op_libleaf": [0.0, 1.0], "p_lib": [0.0, 0.15]}
+   gen 4 vocab      val +0.0028 lb +0.0009 {"bin_max": [1.0, 0.8074], "bin_mul": [1.0, 1.5634], "bin_sub": [1.0, 0.9876], "feat_m": [1.0, 0.8796], "feat_p": [1.0, 0.4501], "feat_sd": [1.0, 1.2516], "feat_ts": [1.0, 0.8963], "feat_u": [1.0, 0.4645], "feat_w": [1.0, 0.7534], "meta_rate": [0.3922, 0.5617]
+   distinct controllers used: 1 allocations
+pilot_rep1.jsonl FROZEN cycles 8 complete
+   gen 1 library    val +0.0055 lb +0.0031 {"lib": [[1.0, "add(m, sqrt(div(log(t), add(p, 1.0))))"]], "meta_rate": [0.3, 0.3922], "meta_sigma": [0.5, 0.4253], "op_compose": [0.0, 1.0], "op_libleaf": [0.0, 1.0], "p_lib": [0.0, 0.15]}
+   gen 4 proposal   val +0.0026 lb +0.0010 {"meta_rate": [0.3922, 0.3897], "meta_sigma": [0.4253, 0.3328], "op_compose": [1.0, 0.9348], "op_hoist": [1.0, 1.8757], "op_libleaf": [1.0, 0.9446], "op_point": [1.0, 0.8093], "p_fresh": [0.0, 0.0672]}
+   gen 5 library    val +0.0020 lb +0.0002 {"lib": [[1.0, "add(m, sqrt(div(log(t), add(p, 1.0))))"], [1.0, "add(m, sqrt(div(inv(t), add(p, 1.0))))"]], "meta_rate": [0.3897, 0.2872], "meta_sigma": [0.3328, 0.2913]}
+   distinct controllers used: 1 allocations
+pilot_rep2.jsonl SELF cycles 4 INCOMPLETE
+   gen 1 library    val +0.0050 lb +0.0023 {"lib": [[1.0, "mul(add(p, B), min(2.0, 0.5))"]], "meta_rate": [0.3, 0.3201], "meta_sigma": [0.5, 0.4851], "op_compose": [0.0, 1.0], "op_libleaf": [0.0, 1.0], "p_lib": [0.0, 0.15]}
+   distinct controllers used: 1 allocations

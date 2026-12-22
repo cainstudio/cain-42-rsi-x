@@ -1,0 +1,5 @@
+$ gcc -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -fsanitize=bounds-strict,float-cast-overflow -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='"/root/stage19/repo/experiments/stage_19/src/rsi19.c"' /root/stage19/repo/experiments/stage_19/engineering/harness.c -o /root/stage19/work/qual3/bin/h_asan_ubsan_leak -lm -lpthread && ASAN_OPTIONS=detect_leaks=1:detect_stack_use_after_return=1:strict_string_checks=1 /root/stage19/work/qual3/bin/h_asan_ubsan_leak 24 2
+--- stdout
+hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445
+--- stderr
+--- exit 0

@@ -1,0 +1,1317 @@
+{
+ "env": {
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "sims": 10000,
+ "stats19_sha256": "5e37eadb2a8b1ada609baa87e5100eafd223825a17e4f1a8fe82d44856bb5284",
+ "checks": {
+  "estimator_200_random_designs_max_error[se,df,p_or_ci99]": [
+   2.9976021664879227e-15,
+   8.881784197001252e-16,
+   8.25110945228068e-13
+  ],
+  "t_tail_max_abs_error": 1.4148626714671764e-11,
+  "holm_vs_closed_testing_max_error": 0.0,
+  "incomplete_designs_refused": "5/5"
+ },
+ "calibration": [
+  {
+   "scenario": "normal|both|R10F48",
+   "type1_nominal05": 0.051,
+   "decision_type1": 0.0049,
+   "decision_type1_ci95": [
+    0.0036271801483928716,
+    0.006472945158329671
+   ],
+   "coverage95": 0.9506,
+   "power_at_3se": 0.5712,
+   "within_0.05": true
+  },
+  {
+   "scenario": "normal|replicate_dominant|R10F48",
+   "type1_nominal05": 0.0502,
+   "decision_type1": 0.005,
+   "decision_type1_ci95": [
+    0.003713306179555488,
+    0.006586626429079918
+   ],
+   "coverage95": 0.9498,
+   "power_at_3se": 0.4536,
+   "within_0.05": true
+  },
+  {
+   "scenario": "normal|family_dominant|R10F48",
+   "type1_nominal05": 0.0484,
+   "decision_type1": 0.0047,
+   "decision_type1_ci95": [
+    0.003455366243879509,
+    0.006245156917585835
+   ],
+   "coverage95": 0.95,
+   "power_at_3se": 0.6047,
+   "within_0.05": true
+  },
+  {
+   "scenario": "normal|high_dependence|R10F48",
+   "type1_nominal05": 0.0539,
+   "decision_type1": 0.0066,
+   "decision_type1_ci95": [
+    0.0051080090463297475,
+    0.008389266971384274
+   ],
+   "coverage95": 0.9437,
+   "power_at_3se": 0.5217,
+   "within_0.05": true
+  },
+  {
+   "scenario": "normal|replicate_only|R10F48",
+   "type1_nominal05": 0.0486,
+   "decision_type1": 0.0033,
+   "decision_type1_ci95": [
+    0.002272623888000028,
+    0.004631333724350862
+   ],
+   "coverage95": 0.9544,
+   "power_at_3se": 0.4568,
+   "within_0.05": true
+  },
+  {
+   "scenario": "normal|noise_only|R10F48",
+   "type1_nominal05": 0.0323,
+   "decision_type1": 0.0022,
+   "decision_type1_ci95": [
+    0.0013792259112550328,
+    0.0033289428799972982
+   ],
+   "coverage95": 0.9733,
+   "power_at_3se": 0.4129,
+   "within_0.05": true
+  },
+  {
+   "scenario": "left_exp|both|R10F48",
+   "type1_nominal05": 0.087,
+   "decision_type1": 0.0164,
+   "decision_type1_ci95": [
+    0.014002298837142695,
+    0.019084970804989086
+   ],
+   "coverage95": 0.939,
+   "power_at_3se": 0.5946,
+   "within_0.05": true
+  },
+  {
+   "scenario": "left_exp|replicate_dominant|R10F48",
+   "type1_nominal05": 0.1171,
+   "decision_type1": 0.0363,
+   "decision_type1_ci95": [
+    0.03271976620468498,
+    0.040153433310435124
+   ],
+   "coverage95": 0.9128,
+   "power_at_3se": 0.5401,
+   "within_0.05": true
+  },
+  {
+   "scenario": "left_exp|family_dominant|R10F48",
+   "type1_nominal05": 0.0718,
+   "decision_type1": 0.0145,
+   "decision_type1_ci95": [
+    0.012249283672646478,
+    0.017039570555293936
+   ],
+   "coverage95": 0.9482,
+   "power_at_3se": 0.609,
+   "within_0.05": true
+  },
+  {
+   "scenario": "left_exp|high_dependence|R10F48",
+   "type1_nominal05": 0.1184,
+   "decision_type1": 0.0374,
+   "decision_type1_ci95": [
+    0.033766438097682205,
+    0.041306045360652674
+   ],
+   "coverage95": 0.9139,
+   "power_at_3se": 0.5915,
+   "within_0.05": true
+  },
+  {
+   "scenario": "left_exp|replicate_only|R10F48",
+   "type1_nominal05": 0.1348,
+   "decision_type1": 0.0478,
+   "decision_type1_ci95": [
+    0.04370078368784691,
+    0.052165064984417586
+   ],
+   "coverage95": 0.899,
+   "power_at_3se": 0.5604,
+   "within_0.05": false
+  },
+  {
+   "scenario": "left_exp|noise_only|R10F48",
+   "type1_nominal05": 0.0426,
+   "decision_type1": 0.0043,
+   "decision_type1_ci95": [
+    0.0031136268248464654,
+    0.005787748393062185
+   ],
+   "coverage95": 0.97,
+   "power_at_3se": 0.431,
+   "within_0.05": true
+  },
+  {
+   "scenario": "right_exp|both|R10F48",
+   "type1_nominal05": 0.0261,
+   "decision_type1": 0.0007,
+   "decision_type1_ci95": [
+    0.00028148114574279455,
+    0.0014417323091497692
+   ],
+   "coverage95": 0.937,
+   "power_at_3se": 0.6137,
+   "within_0.05": true
+  },
+  {
+   "scenario": "right_exp|replicate_dominant|R10F48",
+   "type1_nominal05": 0.0137,
+   "decision_type1": 0.0002,
+   "decision_type1_ci95": [
+    2.422184564042985e-05,
+    0.0007222800577237158
+   ],
+   "coverage95": 0.9127,
+   "power_at_3se": 0.5108,
+   "within_0.05": true
+  },
+  {
+   "scenario": "right_exp|family_dominant|R10F48",
+   "type1_nominal05": 0.0293,
+   "decision_type1": 0.0005,
+   "decision_type1_ci95": [
+    0.00016236793419884248,
+    0.0011664442090665891
+   ],
+   "coverage95": 0.9425,
+   "power_at_3se": 0.6605,
+   "within_0.05": true
+  },
+  {
+   "scenario": "right_exp|high_dependence|R10F48",
+   "type1_nominal05": 0.0191,
+   "decision_type1": 0.0003,
+   "decision_type1_ci95": [
+    6.187148574838713e-05,
+    0.0008764745225140007
+   ],
+   "coverage95": 0.9144,
+   "power_at_3se": 0.6118,
+   "within_0.05": true
+  },
+  {
+   "scenario": "right_exp|replicate_only|R10F48",
+   "type1_nominal05": 0.0138,
+   "decision_type1": 0.0002,
+   "decision_type1_ci95": [
+    2.422184564042985e-05,
+    0.0007222800577237158
+   ],
+   "coverage95": 0.9014,
+   "power_at_3se": 0.5355,
+   "within_0.05": true
+  },
+  {
+   "scenario": "right_exp|noise_only|R10F48",
+   "type1_nominal05": 0.0248,
+   "decision_type1": 0.0011,
+   "decision_type1_ci95": [
+    0.000549239884692365,
+    0.0019673494805419003
+   ],
+   "coverage95": 0.9677,
+   "power_at_3se": 0.4059,
+   "within_0.05": true
+  },
+  {
+   "scenario": "t3|both|R10F48",
+   "type1_nominal05": 0.0468,
+   "decision_type1": 0.0044,
+   "decision_type1_ci95": [
+    0.003198812496511509,
+    0.00590234201482505
+   ],
+   "coverage95": 0.9536,
+   "power_at_3se": 0.6799,
+   "within_0.05": true
+  },
+  {
+   "scenario": "t3|replicate_dominant|R10F48",
+   "type1_nominal05": 0.0458,
+   "decision_type1": 0.0037,
+   "decision_type1_ci95": [
+    0.0026064390077109624,
+    0.005096391253158692
+   ],
+   "coverage95": 0.9589,
+   "power_at_3se": 0.6284,
+   "within_0.05": true
+  },
+  {
+   "scenario": "t3|family_dominant|R10F48",
+   "type1_nominal05": 0.0489,
+   "decision_type1": 0.0047,
+   "decision_type1_ci95": [
+    0.003455366243879509,
+    0.006245156917585835
+   ],
+   "coverage95": 0.9557,
+   "power_at_3se": 0.6883,
+   "within_0.05": true
+  },
+  {
+   "scenario": "t3|high_dependence|R10F48",
+   "type1_nominal05": 0.0498,
+   "decision_type1": 0.0042,
+   "decision_type1_ci95": [
+    0.003028616921923602,
+    0.005672984624942503
+   ],
+   "coverage95": 0.9539,
+   "power_at_3se": 0.6794,
+   "within_0.05": true
+  },
+  {
+   "scenario": "t3|replicate_only|R10F48",
+   "type1_nominal05": 0.043,
+   "decision_type1": 0.0028,
+   "decision_type1_ci95": [
+    0.0018613613584100462,
+    0.004044256248843049
+   ],
+   "coverage95": 0.9627,
+   "power_at_3se": 0.6426,
+   "within_0.05": true
+  },
+  {
+   "scenario": "t3|noise_only|R10F48",
+   "type1_nominal05": 0.0298,
+   "decision_type1": 0.002,
+   "decision_type1_ci95": [
+    0.001222066621322946,
+    0.0030871559892162925
+   ],
+   "coverage95": 0.9737,
+   "power_at_3se": 0.4639,
+   "within_0.05": true
+  },
+  {
+   "scenario": "uniform|both|R10F48",
+   "type1_nominal05": 0.0518,
+   "decision_type1": 0.0071,
+   "decision_type1_ci95": [
+    0.005549201940482869,
+    0.008947365336176209
+   ],
+   "coverage95": 0.9442,
+   "power_at_3se": 0.554,
+   "within_0.05": true
+  },
+  {
+   "scenario": "uniform|replicate_dominant|R10F48",
+   "type1_nominal05": 0.0488,
+   "decision_type1": 0.0063,
+   "decision_type1_ci95": [
+    0.004844389137783714,
+    0.008053335172868907
+   ],
+   "coverage95": 0.9448,
+   "power_at_3se": 0.4066,
+   "within_0.05": true
+  },
+  {
+   "scenario": "uniform|family_dominant|R10F48",
+   "type1_nominal05": 0.046,
+   "decision_type1": 0.0055,
+   "decision_type1_ci95": [
+    0.004145960868700278,
+    0.007153063012928641
+   ],
+   "coverage95": 0.954,
+   "power_at_3se": 0.6115,
+   "within_0.05": true
+  },
+  {
+   "scenario": "uniform|high_dependence|R10F48",
+   "type1_nominal05": 0.0524,
+   "decision_type1": 0.0079,
+   "decision_type1_ci95": [
+    0.006259349921439929,
+    0.009836166281130163
+   ],
+   "coverage95": 0.9447,
+   "power_at_3se": 0.4861,
+   "within_0.05": true
+  },
+  {
+   "scenario": "uniform|replicate_only|R10F48",
+   "type1_nominal05": 0.0548,
+   "decision_type1": 0.0076,
+   "decision_type1_ci95": [
+    0.005992473847471381,
+    0.00950342585071532
+   ],
+   "coverage95": 0.9446,
+   "power_at_3se": 0.3931,
+   "within_0.05": true
+  },
+  {
+   "scenario": "uniform|noise_only|R10F48",
+   "type1_nominal05": 0.0339,
+   "decision_type1": 0.0017,
+   "decision_type1_ci95": [
+    0.000990614732996105,
+    0.0027204739138855594
+   ],
+   "coverage95": 0.9711,
+   "power_at_3se": 0.4167,
+   "within_0.05": true
+  },
+  {
+   "scenario": "zero_inflated|both|R10F48",
+   "type1_nominal05": 0.0481,
+   "decision_type1": 0.0016,
+   "decision_type1_ci95": [
+    0.0009148061231542624,
+    0.0025970027660048365
+   ],
+   "coverage95": 0.9621,
+   "power_at_3se": 0.6403,
+   "within_0.05": true
+  },
+  {
+   "scenario": "zero_inflated|replicate_dominant|R10F48",
+   "type1_nominal05": 0.0297,
+   "decision_type1": 0.0015,
+   "decision_type1_ci95": [
+    0.0008397740139624504,
+    0.00247281698155576
+   ],
+   "coverage95": 0.9829,
+   "power_at_3se": 0.6248,
+   "within_0.05": true
+  },
+  {
+   "scenario": "zero_inflated|family_dominant|R10F48",
+   "type1_nominal05": 0.0469,
+   "decision_type1": 0.0018,
+   "decision_type1_ci95": [
+    0.0010671320583655686,
+    0.002843289841054156
+   ],
+   "coverage95": 0.9583,
+   "power_at_3se": 0.6361,
+   "within_0.05": true
+  },
+  {
+   "scenario": "zero_inflated|high_dependence|R10F48",
+   "type1_nominal05": 0.037,
+   "decision_type1": 0.0007,
+   "decision_type1_ci95": [
+    0.00028148114574279455,
+    0.0014417323091497692
+   ],
+   "coverage95": 0.9769,
+   "power_at_3se": 0.6547,
+   "within_0.05": true
+  },
+  {
+   "scenario": "zero_inflated|replicate_only|R10F48",
+   "type1_nominal05": 0.0144,
+   "decision_type1": 0.0003,
+   "decision_type1_ci95": [
+    6.187148574838713e-05,
+    0.0008764745225140007
+   ],
+   "coverage95": 0.9933,
+   "power_at_3se": 0.6205,
+   "within_0.05": true
+  },
+  {
+   "scenario": "zero_inflated|noise_only|R10F48",
+   "type1_nominal05": 0.0322,
+   "decision_type1": 0.0017,
+   "decision_type1_ci95": [
+    0.000990614732996105,
+    0.0027204739138855594
+   ],
+   "coverage95": 0.9705,
+   "power_at_3se": 0.4416,
+   "within_0.05": true
+  },
+  {
+   "scenario": "rare_loss_20pct|both|R10F48",
+   "type1_nominal05": 0.079,
+   "decision_type1": 0.0193,
+   "decision_type1_ci95": [
+    0.016694236204746894,
+    0.02219075455249411
+   ],
+   "coverage95": 0.9386,
+   "power_at_3se": 0.5538,
+   "within_0.05": true
+  },
+  {
+   "scenario": "rare_loss_20pct|replicate_dominant|R10F48",
+   "type1_nominal05": 0.106,
+   "decision_type1": 0.1033,
+   "decision_type1_ci95": [
+    0.09740099420968941,
+    0.10943114932850302
+   ],
+   "coverage95": 0.8903,
+   "power_at_3se": 0.4044,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_20pct|family_dominant|R10F48",
+   "type1_nominal05": 0.0688,
+   "decision_type1": 0.0145,
+   "decision_type1_ci95": [
+    0.012249283672646478,
+    0.017039570555293936
+   ],
+   "coverage95": 0.9472,
+   "power_at_3se": 0.5967,
+   "within_0.05": true
+  },
+  {
+   "scenario": "rare_loss_20pct|high_dependence|R10F48",
+   "type1_nominal05": 0.1135,
+   "decision_type1": 0.084,
+   "decision_type1_ci95": [
+    0.0786350255076364,
+    0.08960866984040884
+   ],
+   "coverage95": 0.8954,
+   "power_at_3se": 0.4822,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_20pct|replicate_only|R10F48",
+   "type1_nominal05": 0.1037,
+   "decision_type1": 0.1037,
+   "decision_type1_ci95": [
+    0.0977906738552344,
+    0.10984123129262488
+   ],
+   "coverage95": 0.8888,
+   "power_at_3se": 0.3677,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_20pct|noise_only|R10F48",
+   "type1_nominal05": 0.0377,
+   "decision_type1": 0.0033,
+   "decision_type1_ci95": [
+    0.002272623888000028,
+    0.004631333724350862
+   ],
+   "coverage95": 0.973,
+   "power_at_3se": 0.4351,
+   "within_0.05": true
+  },
+  {
+   "scenario": "rare_loss_10pct|both|R10F48",
+   "type1_nominal05": 0.1115,
+   "decision_type1": 0.0374,
+   "decision_type1_ci95": [
+    0.033766438097682205,
+    0.041306045360652674
+   ],
+   "coverage95": 0.918,
+   "power_at_3se": 0.5663,
+   "within_0.05": true
+  },
+  {
+   "scenario": "rare_loss_10pct|replicate_dominant|R10F48",
+   "type1_nominal05": 0.3312,
+   "decision_type1": 0.264,
+   "decision_type1_ci95": [
+    0.2553802111209265,
+    0.27275742636922684
+   ],
+   "coverage95": 0.6789,
+   "power_at_3se": 0.3917,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_10pct|family_dominant|R10F48",
+   "type1_nominal05": 0.0885,
+   "decision_type1": 0.0251,
+   "decision_type1_ci95": [
+    0.0221229805374058,
+    0.028357773728988366
+   ],
+   "coverage95": 0.9322,
+   "power_at_3se": 0.5913,
+   "within_0.05": true
+  },
+  {
+   "scenario": "rare_loss_10pct|high_dependence|R10F48",
+   "type1_nominal05": 0.2324,
+   "decision_type1": 0.1641,
+   "decision_type1_ci95": [
+    0.1568895506925129,
+    0.1715066313762667
+   ],
+   "coverage95": 0.7659,
+   "power_at_3se": 0.5116,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_10pct|replicate_only|R10F48",
+   "type1_nominal05": 0.3471,
+   "decision_type1": 0.3471,
+   "decision_type1_ci95": [
+    0.3377652754953446,
+    0.3565238472559128
+   ],
+   "coverage95": 0.6511,
+   "power_at_3se": 0.3471,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_10pct|noise_only|R10F48",
+   "type1_nominal05": 0.0466,
+   "decision_type1": 0.005,
+   "decision_type1_ci95": [
+    0.003713306179555488,
+    0.006586626429079918
+   ],
+   "coverage95": 0.9685,
+   "power_at_3se": 0.4351,
+   "within_0.05": true
+  },
+  {
+   "scenario": "rare_loss_5pct|both|R10F48",
+   "type1_nominal05": 0.1508,
+   "decision_type1": 0.0621,
+   "decision_type1_ci95": [
+    0.057447947249464046,
+    0.06700903404888178
+   ],
+   "coverage95": 0.8816,
+   "power_at_3se": 0.5798,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_5pct|replicate_dominant|R10F48",
+   "type1_nominal05": 0.4729,
+   "decision_type1": 0.256,
+   "decision_type1_ci95": [
+    0.24746832281290673,
+    0.2646739911632514
+   ],
+   "coverage95": 0.5946,
+   "power_at_3se": 0.5982,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_5pct|family_dominant|R10F48",
+   "type1_nominal05": 0.1217,
+   "decision_type1": 0.0579,
+   "decision_type1_ci95": [
+    0.05340170718025922,
+    0.06265785700421876
+   ],
+   "coverage95": 0.9065,
+   "power_at_3se": 0.5977,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_5pct|high_dependence|R10F48",
+   "type1_nominal05": 0.3416,
+   "decision_type1": 0.1829,
+   "decision_type1_ci95": [
+    0.1753662494097265,
+    0.19061888269163435
+   ],
+   "coverage95": 0.756,
+   "power_at_3se": 0.6028,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_5pct|replicate_only|R10F48",
+   "type1_nominal05": 0.6061,
+   "decision_type1": 0.6061,
+   "decision_type1_ci95": [
+    0.5964435865051657,
+    0.6156945808141949
+   ],
+   "coverage95": 0.3939,
+   "power_at_3se": 0.6061,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_5pct|noise_only|R10F48",
+   "type1_nominal05": 0.0539,
+   "decision_type1": 0.0065,
+   "decision_type1_ci95": [
+    0.005020040267365432,
+    0.008277383115722004
+   ],
+   "coverage95": 0.9656,
+   "power_at_3se": 0.4501,
+   "within_0.05": true
+  },
+  {
+   "scenario": "normal|both|R10F12",
+   "type1_nominal05": 0.0448,
+   "decision_type1": 0.0039,
+   "decision_type1_ci95": [
+    0.00277470687032988,
+    0.005327610876898198
+   ],
+   "coverage95": 0.9573,
+   "power_at_3se": 0.5054,
+   "within_0.05": true
+  },
+  {
+   "scenario": "normal|replicate_dominant|R10F12",
+   "type1_nominal05": 0.0451,
+   "decision_type1": 0.0035,
+   "decision_type1_ci95": [
+    0.0024390524527583926,
+    0.004864322851594172
+   ],
+   "coverage95": 0.9547,
+   "power_at_3se": 0.4485,
+   "within_0.05": true
+  },
+  {
+   "scenario": "normal|family_dominant|R10F12",
+   "type1_nominal05": 0.0518,
+   "decision_type1": 0.0048,
+   "decision_type1_ci95": [
+    0.0035411986595879187,
+    0.006359123427501733
+   ],
+   "coverage95": 0.9474,
+   "power_at_3se": 0.4831,
+   "within_0.05": true
+  },
+  {
+   "scenario": "normal|high_dependence|R10F12",
+   "type1_nominal05": 0.0482,
+   "decision_type1": 0.0057,
+   "decision_type1_ci95": [
+    0.004319898781059615,
+    0.007378784190069595
+   ],
+   "coverage95": 0.9498,
+   "power_at_3se": 0.5548,
+   "within_0.05": true
+  },
+  {
+   "scenario": "normal|replicate_only|R10F12",
+   "type1_nominal05": 0.0538,
+   "decision_type1": 0.0065,
+   "decision_type1_ci95": [
+    0.005020040267365432,
+    0.008277383115722004
+   ],
+   "coverage95": 0.9492,
+   "power_at_3se": 0.4566,
+   "within_0.05": true
+  },
+  {
+   "scenario": "normal|noise_only|R10F12",
+   "type1_nominal05": 0.028,
+   "decision_type1": 0.0018,
+   "decision_type1_ci95": [
+    0.0010671320583655686,
+    0.002843289841054156
+   ],
+   "coverage95": 0.9769,
+   "power_at_3se": 0.3134,
+   "within_0.05": true
+  },
+  {
+   "scenario": "left_exp|both|R10F12",
+   "type1_nominal05": 0.0866,
+   "decision_type1": 0.0164,
+   "decision_type1_ci95": [
+    0.014002298837142695,
+    0.019084970804989086
+   ],
+   "coverage95": 0.941,
+   "power_at_3se": 0.543,
+   "within_0.05": true
+  },
+  {
+   "scenario": "left_exp|replicate_dominant|R10F12",
+   "type1_nominal05": 0.1011,
+   "decision_type1": 0.0199,
+   "decision_type1_ci95": [
+    0.017253295036707507,
+    0.022831240479014206
+   ],
+   "coverage95": 0.9331,
+   "power_at_3se": 0.5312,
+   "within_0.05": true
+  },
+  {
+   "scenario": "left_exp|family_dominant|R10F12",
+   "type1_nominal05": 0.0984,
+   "decision_type1": 0.0231,
+   "decision_type1_ci95": [
+    0.020245255433618818,
+    0.02623692309694591
+   ],
+   "coverage95": 0.9297,
+   "power_at_3se": 0.5447,
+   "within_0.05": true
+  },
+  {
+   "scenario": "left_exp|high_dependence|R10F12",
+   "type1_nominal05": 0.1025,
+   "decision_type1": 0.0294,
+   "decision_type1_ci95": [
+    0.026176772423689775,
+    0.0329010119064277
+   ],
+   "coverage95": 0.9262,
+   "power_at_3se": 0.581,
+   "within_0.05": true
+  },
+  {
+   "scenario": "left_exp|replicate_only|R10F12",
+   "type1_nominal05": 0.1322,
+   "decision_type1": 0.0447,
+   "decision_type1_ci95": [
+    0.04073297564393626,
+    0.048934829137907684
+   ],
+   "coverage95": 0.9001,
+   "power_at_3se": 0.5531,
+   "within_0.05": true
+  },
+  {
+   "scenario": "left_exp|noise_only|R10F12",
+   "type1_nominal05": 0.043,
+   "decision_type1": 0.0044,
+   "decision_type1_ci95": [
+    0.003198812496511509,
+    0.00590234201482505
+   ],
+   "coverage95": 0.973,
+   "power_at_3se": 0.3587,
+   "within_0.05": true
+  },
+  {
+   "scenario": "right_exp|both|R10F12",
+   "type1_nominal05": 0.023,
+   "decision_type1": 0.0003,
+   "decision_type1_ci95": [
+    6.187148574838713e-05,
+    0.0008764745225140007
+   ],
+   "coverage95": 0.9395,
+   "power_at_3se": 0.5122,
+   "within_0.05": true
+  },
+  {
+   "scenario": "right_exp|replicate_dominant|R10F12",
+   "type1_nominal05": 0.0194,
+   "decision_type1": 0.0004,
+   "decision_type1_ci95": [
+    0.00010899694802680208,
+    0.0010238392865656119
+   ],
+   "coverage95": 0.9326,
+   "power_at_3se": 0.4578,
+   "within_0.05": true
+  },
+  {
+   "scenario": "right_exp|family_dominant|R10F12",
+   "type1_nominal05": 0.019,
+   "decision_type1": 0.0005,
+   "decision_type1_ci95": [
+    0.00016236793419884248,
+    0.0011664442090665891
+   ],
+   "coverage95": 0.928,
+   "power_at_3se": 0.5149,
+   "within_0.05": true
+  },
+  {
+   "scenario": "right_exp|high_dependence|R10F12",
+   "type1_nominal05": 0.0215,
+   "decision_type1": 0.0003,
+   "decision_type1_ci95": [
+    6.187148574838713e-05,
+    0.0008764745225140007
+   ],
+   "coverage95": 0.9201,
+   "power_at_3se": 0.6076,
+   "within_0.05": true
+  },
+  {
+   "scenario": "right_exp|replicate_only|R10F12",
+   "type1_nominal05": 0.0142,
+   "decision_type1": 0.0005,
+   "decision_type1_ci95": [
+    0.00016236793419884248,
+    0.0011664442090665891
+   ],
+   "coverage95": 0.9016,
+   "power_at_3se": 0.5454,
+   "within_0.05": true
+  },
+  {
+   "scenario": "right_exp|noise_only|R10F12",
+   "type1_nominal05": 0.0168,
+   "decision_type1": 0.0004,
+   "decision_type1_ci95": [
+    0.00010899694802680208,
+    0.0010238392865656119
+   ],
+   "coverage95": 0.9725,
+   "power_at_3se": 0.2843,
+   "within_0.05": true
+  },
+  {
+   "scenario": "t3|both|R10F12",
+   "type1_nominal05": 0.0467,
+   "decision_type1": 0.0022,
+   "decision_type1_ci95": [
+    0.0013792259112550328,
+    0.0033289428799972982
+   ],
+   "coverage95": 0.96,
+   "power_at_3se": 0.6176,
+   "within_0.05": true
+  },
+  {
+   "scenario": "t3|replicate_dominant|R10F12",
+   "type1_nominal05": 0.043,
+   "decision_type1": 0.003,
+   "decision_type1_ci95": [
+    0.0020249748158711334,
+    0.0042799390870434835
+   ],
+   "coverage95": 0.9626,
+   "power_at_3se": 0.5899,
+   "within_0.05": true
+  },
+  {
+   "scenario": "t3|family_dominant|R10F12",
+   "type1_nominal05": 0.0434,
+   "decision_type1": 0.0031,
+   "decision_type1_ci95": [
+    0.002107241838925822,
+    0.004397341107644159
+   ],
+   "coverage95": 0.9607,
+   "power_at_3se": 0.6345,
+   "within_0.05": true
+  },
+  {
+   "scenario": "t3|high_dependence|R10F12",
+   "type1_nominal05": 0.044,
+   "decision_type1": 0.0035,
+   "decision_type1_ci95": [
+    0.0024390524527583926,
+    0.004864322851594172
+   ],
+   "coverage95": 0.9579,
+   "power_at_3se": 0.6782,
+   "within_0.05": true
+  },
+  {
+   "scenario": "t3|replicate_only|R10F12",
+   "type1_nominal05": 0.0471,
+   "decision_type1": 0.0031,
+   "decision_type1_ci95": [
+    0.002107241838925822,
+    0.004397341107644159
+   ],
+   "coverage95": 0.9584,
+   "power_at_3se": 0.6391,
+   "within_0.05": true
+  },
+  {
+   "scenario": "t3|noise_only|R10F12",
+   "type1_nominal05": 0.0263,
+   "decision_type1": 0.0009,
+   "decision_type1_ci95": [
+    0.00041161727227744427,
+    0.0017077897522663641
+   ],
+   "coverage95": 0.9828,
+   "power_at_3se": 0.3983,
+   "within_0.05": true
+  },
+  {
+   "scenario": "uniform|both|R10F12",
+   "type1_nominal05": 0.0486,
+   "decision_type1": 0.0056,
+   "decision_type1_ci95": [
+    0.004232870640245412,
+    0.007265981315410055
+   ],
+   "coverage95": 0.9528,
+   "power_at_3se": 0.4926,
+   "within_0.05": true
+  },
+  {
+   "scenario": "uniform|replicate_dominant|R10F12",
+   "type1_nominal05": 0.0556,
+   "decision_type1": 0.0071,
+   "decision_type1_ci95": [
+    0.005549201940482869,
+    0.008947365336176209
+   ],
+   "coverage95": 0.9472,
+   "power_at_3se": 0.4186,
+   "within_0.05": true
+  },
+  {
+   "scenario": "uniform|family_dominant|R10F12",
+   "type1_nominal05": 0.0451,
+   "decision_type1": 0.0062,
+   "decision_type1_ci95": [
+    0.004756711314270561,
+    0.007941166721501865
+   ],
+   "coverage95": 0.9543,
+   "power_at_3se": 0.4514,
+   "within_0.05": true
+  },
+  {
+   "scenario": "uniform|high_dependence|R10F12",
+   "type1_nominal05": 0.0465,
+   "decision_type1": 0.0047,
+   "decision_type1_ci95": [
+    0.003455366243879509,
+    0.006245156917585835
+   ],
+   "coverage95": 0.951,
+   "power_at_3se": 0.5324,
+   "within_0.05": true
+  },
+  {
+   "scenario": "uniform|replicate_only|R10F12",
+   "type1_nominal05": 0.0454,
+   "decision_type1": 0.0057,
+   "decision_type1_ci95": [
+    0.004319898781059615,
+    0.007378784190069595
+   ],
+   "coverage95": 0.9478,
+   "power_at_3se": 0.3942,
+   "within_0.05": true
+  },
+  {
+   "scenario": "uniform|noise_only|R10F12",
+   "type1_nominal05": 0.0275,
+   "decision_type1": 0.0012,
+   "decision_type1_ci95": [
+    0.0006202063772964036,
+    0.0020952192793709757
+   ],
+   "coverage95": 0.9764,
+   "power_at_3se": 0.3146,
+   "within_0.05": true
+  },
+  {
+   "scenario": "zero_inflated|both|R10F12",
+   "type1_nominal05": 0.0395,
+   "decision_type1": 0.001,
+   "decision_type1_ci95": [
+    0.00047963972377107695,
+    0.0018382641342106199
+   ],
+   "coverage95": 0.9725,
+   "power_at_3se": 0.5906,
+   "within_0.05": true
+  },
+  {
+   "scenario": "zero_inflated|replicate_dominant|R10F12",
+   "type1_nominal05": 0.0307,
+   "decision_type1": 0.0005,
+   "decision_type1_ci95": [
+    0.00016236793419884248,
+    0.0011664442090665891
+   ],
+   "coverage95": 0.9778,
+   "power_at_3se": 0.6009,
+   "within_0.05": true
+  },
+  {
+   "scenario": "zero_inflated|family_dominant|R10F12",
+   "type1_nominal05": 0.0333,
+   "decision_type1": 0.0005,
+   "decision_type1_ci95": [
+    0.00016236793419884248,
+    0.0011664442090665891
+   ],
+   "coverage95": 0.979,
+   "power_at_3se": 0.6138,
+   "within_0.05": true
+  },
+  {
+   "scenario": "zero_inflated|high_dependence|R10F12",
+   "type1_nominal05": 0.0359,
+   "decision_type1": 0.0002,
+   "decision_type1_ci95": [
+    2.422184564042985e-05,
+    0.0007222800577237158
+   ],
+   "coverage95": 0.9854,
+   "power_at_3se": 0.615,
+   "within_0.05": true
+  },
+  {
+   "scenario": "zero_inflated|replicate_only|R10F12",
+   "type1_nominal05": 0.012,
+   "decision_type1": 0.0001,
+   "decision_type1_ci95": [
+    2.5317775934746866e-06,
+    0.0005570369979470473
+   ],
+   "coverage95": 0.9957,
+   "power_at_3se": 0.6253,
+   "within_0.05": true
+  },
+  {
+   "scenario": "zero_inflated|noise_only|R10F12",
+   "type1_nominal05": 0.0283,
+   "decision_type1": 0.0006,
+   "decision_type1_ci95": [
+    0.00022022023865768785,
+    0.0013054864830111647
+   ],
+   "coverage95": 0.9786,
+   "power_at_3se": 0.3521,
+   "within_0.05": true
+  },
+  {
+   "scenario": "rare_loss_20pct|both|R10F12",
+   "type1_nominal05": 0.0908,
+   "decision_type1": 0.0231,
+   "decision_type1_ci95": [
+    0.020245255433618818,
+    0.02623692309694591
+   ],
+   "coverage95": 0.93,
+   "power_at_3se": 0.509,
+   "within_0.05": true
+  },
+  {
+   "scenario": "rare_loss_20pct|replicate_dominant|R10F12",
+   "type1_nominal05": 0.1026,
+   "decision_type1": 0.0418,
+   "decision_type1_ci95": [
+    0.03796146801532918,
+    0.04590818182596696
+   ],
+   "coverage95": 0.9135,
+   "power_at_3se": 0.4481,
+   "within_0.05": true
+  },
+  {
+   "scenario": "rare_loss_20pct|family_dominant|R10F12",
+   "type1_nominal05": 0.0982,
+   "decision_type1": 0.0501,
+   "decision_type1_ci95": [
+    0.0459058686024524,
+    0.05455853808000885
+   ],
+   "coverage95": 0.9204,
+   "power_at_3se": 0.4759,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_20pct|high_dependence|R10F12",
+   "type1_nominal05": 0.0754,
+   "decision_type1": 0.0304,
+   "decision_type1_ci95": [
+    0.02712237289758965,
+    0.0339547351457395
+   ],
+   "coverage95": 0.946,
+   "power_at_3se": 0.5387,
+   "within_0.05": true
+  },
+  {
+   "scenario": "rare_loss_20pct|replicate_only|R10F12",
+   "type1_nominal05": 0.1071,
+   "decision_type1": 0.1071,
+   "decision_type1_ci95": [
+    0.10110405394604619,
+    0.11332582626312379
+   ],
+   "coverage95": 0.8853,
+   "power_at_3se": 0.3731,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_20pct|noise_only|R10F12",
+   "type1_nominal05": 0.0405,
+   "decision_type1": 0.0047,
+   "decision_type1_ci95": [
+    0.003455366243879509,
+    0.006245156917585835
+   ],
+   "coverage95": 0.9761,
+   "power_at_3se": 0.3454,
+   "within_0.05": true
+  },
+  {
+   "scenario": "rare_loss_10pct|both|R10F12",
+   "type1_nominal05": 0.1278,
+   "decision_type1": 0.0515,
+   "decision_type1_ci95": [
+    0.0472493279886133,
+    0.05601420442000232
+   ],
+   "coverage95": 0.9022,
+   "power_at_3se": 0.5106,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_10pct|replicate_dominant|R10F12",
+   "type1_nominal05": 0.1917,
+   "decision_type1": 0.064,
+   "decision_type1_ci95": [
+    0.05928044675943597,
+    0.06897537072254298
+   ],
+   "coverage95": 0.8559,
+   "power_at_3se": 0.4717,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_10pct|family_dominant|R10F12",
+   "type1_nominal05": 0.2085,
+   "decision_type1": 0.0973,
+   "decision_type1_ci95": [
+    0.09155921985903205,
+    0.103276503969107
+   ],
+   "coverage95": 0.827,
+   "power_at_3se": 0.5222,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_10pct|high_dependence|R10F12",
+   "type1_nominal05": 0.1046,
+   "decision_type1": 0.1046,
+   "decision_type1_ci95": [
+    0.09866755400581732,
+    0.11076381489113692
+   ],
+   "coverage95": 0.8924,
+   "power_at_3se": 0.5675,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_10pct|replicate_only|R10F12",
+   "type1_nominal05": 0.3515,
+   "decision_type1": 0.3515,
+   "decision_type1_ci95": [
+    0.3421367390589997,
+    0.3609498172387667
+   ],
+   "coverage95": 0.6475,
+   "power_at_3se": 0.3515,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_10pct|noise_only|R10F12",
+   "type1_nominal05": 0.0565,
+   "decision_type1": 0.0064,
+   "decision_type1_ci95": [
+    0.00493216622474761,
+    0.008165406562896566
+   ],
+   "coverage95": 0.9684,
+   "power_at_3se": 0.3753,
+   "within_0.05": true
+  },
+  {
+   "scenario": "rare_loss_5pct|both|R10F12",
+   "type1_nominal05": 0.1909,
+   "decision_type1": 0.0884,
+   "decision_type1_ci95": [
+    0.08290659254718183,
+    0.09413445949731548
+   ],
+   "coverage95": 0.8417,
+   "power_at_3se": 0.5152,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_5pct|replicate_dominant|R10F12",
+   "type1_nominal05": 0.2396,
+   "decision_type1": 0.0751,
+   "decision_type1_ci95": [
+    0.07000876431135737,
+    0.0804403005600205
+   ],
+   "coverage95": 0.8224,
+   "power_at_3se": 0.5995,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_5pct|family_dominant|R10F12",
+   "type1_nominal05": 0.2834,
+   "decision_type1": 0.1148,
+   "decision_type1_ci95": [
+    0.10861484852358318,
+    0.12121045415811486
+   ],
+   "coverage95": 0.7832,
+   "power_at_3se": 0.5385,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_5pct|high_dependence|R10F12",
+   "type1_nominal05": 0.3367,
+   "decision_type1": 0.3367,
+   "decision_type1_ci95": [
+    0.3274362347302851,
+    0.34605895490105154
+   ],
+   "coverage95": 0.662,
+   "power_at_3se": 0.5378,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_5pct|replicate_only|R10F12",
+   "type1_nominal05": 0.6006,
+   "decision_type1": 0.6006,
+   "decision_type1_ci95": [
+    0.5909224213585359,
+    0.6102189521879975
+   ],
+   "coverage95": 0.398,
+   "power_at_3se": 0.6006,
+   "within_0.05": false
+  },
+  {
+   "scenario": "rare_loss_5pct|noise_only|R10F12",
+   "type1_nominal05": 0.1023,
+   "decision_type1": 0.0116,
+   "decision_type1_ci95": [
+    0.009594514274331115,
+    0.013896970776915011
+   ],
+   "coverage95": 0.9503,
+   "power_at_3se": 0.3531,
+   "within_0.05": true
+  }
+ ]
+}

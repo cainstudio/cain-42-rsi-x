@@ -1,0 +1,161 @@
+{
+ "mechanism_contrasts": 8,
+ "families": 48,
+ "sims": 4000,
+ "assumed": {
+  "sd_family": 0.003,
+  "sd_cell": 0.008
+ },
+ "table": [
+  {
+   "sd_replicate": 0.002,
+   "R": 6,
+   "power_1x_2x_4x": [
+    0.61475,
+    0.99475,
+    1.0
+   ],
+   "false_claim_other_7": 0.0425
+  },
+  {
+   "sd_replicate": 0.002,
+   "R": 8,
+   "power_1x_2x_4x": [
+    0.82675,
+    1.0,
+    1.0
+   ],
+   "false_claim_other_7": 0.0275
+  },
+  {
+   "sd_replicate": 0.002,
+   "R": 10,
+   "power_1x_2x_4x": [
+    0.923,
+    1.0,
+    1.0
+   ],
+   "false_claim_other_7": 0.0295
+  },
+  {
+   "sd_replicate": 0.002,
+   "R": 12,
+   "power_1x_2x_4x": [
+    0.97675,
+    1.0,
+    1.0
+   ],
+   "false_claim_other_7": 0.0295
+  },
+  {
+   "sd_replicate": 0.002,
+   "R": 16,
+   "power_1x_2x_4x": [
+    0.99325,
+    1.0,
+    1.0
+   ],
+   "false_claim_other_7": 0.02925
+  },
+  {
+   "sd_replicate": 0.004,
+   "R": 6,
+   "power_1x_2x_4x": [
+    0.18575,
+    0.714,
+    0.99875
+   ],
+   "false_claim_other_7": 0.0445
+  },
+  {
+   "sd_replicate": 0.004,
+   "R": 8,
+   "power_1x_2x_4x": [
+    0.323,
+    0.92225,
+    1.0
+   ],
+   "false_claim_other_7": 0.0355
+  },
+  {
+   "sd_replicate": 0.004,
+   "R": 10,
+   "power_1x_2x_4x": [
+    0.4355,
+    0.98325,
+    1.0
+   ],
+   "false_claim_other_7": 0.03075
+  },
+  {
+   "sd_replicate": 0.004,
+   "R": 12,
+   "power_1x_2x_4x": [
+    0.553,
+    0.9965,
+    1.0
+   ],
+   "false_claim_other_7": 0.03075
+  },
+  {
+   "sd_replicate": 0.004,
+   "R": 16,
+   "power_1x_2x_4x": [
+    0.72475,
+    1.0,
+    1.0
+   ],
+   "false_claim_other_7": 0.0285
+  },
+  {
+   "sd_replicate": 0.008,
+   "R": 6,
+   "power_1x_2x_4x": [
+    0.049,
+    0.19575,
+    0.7195
+   ],
+   "false_claim_other_7": 0.0375
+  },
+  {
+   "sd_replicate": 0.008,
+   "R": 8,
+   "power_1x_2x_4x": [
+    0.07125,
+    0.324,
+    0.933
+   ],
+   "false_claim_other_7": 0.03575
+  },
+  {
+   "sd_replicate": 0.008,
+   "R": 10,
+   "power_1x_2x_4x": [
+    0.10125,
+    0.471,
+    0.98675
+   ],
+   "false_claim_other_7": 0.02725
+  },
+  {
+   "sd_replicate": 0.008,
+   "R": 12,
+   "power_1x_2x_4x": [
+    0.127,
+    0.612,
+    0.99825
+   ],
+   "false_claim_other_7": 0.03525
+  },
+  {
+   "sd_replicate": 0.008,
+   "R": 16,
+   "power_1x_2x_4x": [
+    0.187,
+    0.78775,
+    1.0
+   ],
+   "false_claim_other_7": 0.02975
+  }
+ ]
+}

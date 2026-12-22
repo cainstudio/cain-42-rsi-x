@@ -1,0 +1,61 @@
+{
+ "cases": 2500,
+ "instances_per_case": 200,
+ "mismatches": 0,
+ "bitwise_equal": 2500,
+ "by_type[cases,mismatches,max_diff]": {
+  "DEV cls0 r0 o0": [
+   720,
+   0,
+   0.0
+  ],
+  "T1_near cls0 r0 o0": [
+   360,
+   0,
+   0.0
+  ],
+  "T2_size cls0 r0 o0": [
+   360,
+   0,
+   0.0
+  ],
+  "T3_budget cls0 r0 o0": [
+   360,
+   0,
+   0.0
+  ],
+  "T4_reward cls0 r1 o0": [
+   88,
+   0,
+   0.0
+  ],
+  "T4_reward cls0 r2 o0": [
+   88,
+   0,
+   0.0
+  ],
+  "T4_reward cls0 r3 o0": [
+   88,
+   0,
+   0.0
+  ],
+  "T4_reward cls0 r0 o1": [
+   88,
+   0,
+   0.0
+  ],
+  "T5_far cls2 r0 o0": [
+   174,
+   0,
+   0.0
+  ],
+  "T5_far cls1 r0 o0": [
+   174,
+   0,
+   0.0
+  ]
+ },
+ "engine_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+ "spec_sha256": "ac31ddb30c49776d063fd3f7f2001542c37bcb47adce2946af2c04f0da2dee44",
+ "examples": []
+}

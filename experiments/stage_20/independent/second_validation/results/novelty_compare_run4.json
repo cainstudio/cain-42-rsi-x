@@ -1,0 +1,1782 @@
+{
+ "cases": 27,
+ "disagreements": 0,
+ "results": [
+  {
+   "group": "copy",
+   "case": "ucb exact",
+   "tree": [
+    "add",
+    "m",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 0,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "COPY",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "copy",
+   "case": "bonus exact",
+   "tree": [
+    "sqrt",
+    [
+     "div",
+     [
+      "log",
+      "t"
+     ],
+     [
+      "add",
+      "p",
+      1
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "bonus^2",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "bonus^2",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "bonus^2",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "bonus^2",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "bonus^2",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "bonus^2",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 0,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb_bonus",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ucb_bonus",
+    "borderline": false,
+    "class": "COPY",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "copy",
+   "case": "slot",
+   "tree": "sd",
+   "second": [
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "sd",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "sd",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "sd",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "sd",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "sd",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "sd",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 0,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "sd",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "sd",
+    "borderline": false,
+    "class": "COPY",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "renamed",
+   "case": "sd slot written out",
+   "tree": [
+    "sqrt",
+    [
+     "div",
+     [
+      "mul",
+      "m",
+      [
+       "sub",
+       1.0,
+       "m"
+      ]
+     ],
+     [
+      "add",
+      "p",
+      1.0
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "sd",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "sd",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "sd",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "sd",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "sd",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "sd",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 0,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "sd",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "sd",
+    "borderline": false,
+    "class": "COPY",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "renamed",
+   "case": "mean rebuilt from w and p",
+   "tree": [
+    "div",
+    [
+     "add",
+     "w",
+     1.0
+    ],
+    [
+     "add",
+     "p",
+     2.0
+    ]
+   ],
+   "second": [
+    {
+     "distance": 3,
+     "behaviour": 1.0,
+     "nearest": "m",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ts",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 3,
+     "behaviour": 1.0,
+     "nearest": "m",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ts",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 3,
+     "behaviour": 1.0,
+     "nearest": "m",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ts",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 3,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "m",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ts",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "renamed",
+   "case": "ucb, mean rebuilt from w and p",
+   "tree": [
+    "add",
+    [
+     "div",
+     [
+      "add",
+      "w",
+      1.0
+     ],
+     [
+      "add",
+      "p",
+      2.0
+     ]
+    ],
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 7,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 7,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 7,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 7,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "renamed",
+   "case": "ucb, t written as B-r+1",
+   "tree": [
+    "add",
+    "m",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       [
+        "add",
+        [
+         "sub",
+         "B",
+         "r"
+        ],
+        1.0
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1.0
+      ]
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 5,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 5,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 5,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 5,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "padding",
+   "case": "ucb with *1 and +0",
+   "tree": [
+    "add",
+    [
+     "mul",
+     "m",
+     1.0
+    ],
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       [
+        "add",
+        "t",
+        0.0
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1.0
+      ]
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 4,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "padding",
+   "case": "ucb + (t-t) twice",
+   "tree": [
+    "add",
+    [
+     "add",
+     [
+      "add",
+      "m",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "log",
+         "t"
+        ],
+        [
+         "add",
+         "p",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ],
+    [
+     "sub",
+     "t",
+     "t"
+    ]
+   ],
+   "second": [
+    {
+     "distance": 8,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 8,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 8,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 8,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "padding",
+   "case": "double negation",
+   "tree": [
+    "neg",
+    [
+     "neg",
+     [
+      "add",
+      [
+       "add",
+       "m",
+       [
+        "sqrt",
+        [
+         "div",
+         [
+          "log",
+          "t"
+         ],
+         [
+          "add",
+          "p",
+          1
+         ]
+        ]
+       ]
+      ],
+      0.0
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 4,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "padding",
+   "case": "ifpos(B, ucb, w)",
+   "tree": [
+    "ifpos",
+    "B",
+    [
+     "add",
+     "m",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ],
+    "w"
+   ],
+   "second": [
+    {
+     "distance": 3,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 3,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 3,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 3,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "reorder",
+   "case": "bonus + m",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    "m"
+   ],
+   "second": [
+    {
+     "distance": 2,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 2,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 2,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 2,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "reorder",
+   "case": "(1+p) and swapped",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       1.0,
+       "p"
+      ]
+     ]
+    ],
+    "m"
+   ],
+   "second": [
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 4,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "reorder",
+   "case": "monotone: 3*ucb+n",
+   "tree": [
+    "add",
+    [
+     "mul",
+     3.0,
+     [
+      "add",
+      "m",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "log",
+         "t"
+        ],
+        [
+         "add",
+         "p",
+         1
+        ]
+       ]
+      ]
+     ]
+    ],
+    "n"
+   ],
+   "second": [
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 4,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "reorder",
+   "case": "inverse and negated",
+   "tree": [
+    "neg",
+    [
+     "inv",
+     [
+      "add",
+      "m",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "log",
+         "t"
+        ],
+        [
+         "add",
+         "p",
+         1
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 2,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 2,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 2,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 2,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "genuine",
+   "case": "m*(r-p)",
+   "tree": [
+    "mul",
+    "m",
+    [
+     "sub",
+     "r",
+     "p"
+    ]
+   ],
+   "second": [
+    {
+     "distance": 2,
+     "behaviour": 0.8489,
+     "nearest": "m",
+     "quiet_behaviour": 0.8489,
+     "quiet_nearest": "ts",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 2,
+     "behaviour": 0.8273,
+     "nearest": "m",
+     "quiet_behaviour": 0.8273,
+     "quiet_nearest": "ts",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 2,
+     "behaviour": 0.8361,
+     "nearest": "m",
+     "quiet_behaviour": 0.8361,
+     "quiet_nearest": "ts",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 2,
+    "max_abs_rank_correlation": 0.8266,
+    "nearest_seed": "m",
+    "quiet_rank_correlation": 0.8266,
+    "quiet_nearest_seed": "ts",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "genuine",
+   "case": "w-p*p/r",
+   "tree": [
+    "sub",
+    "w",
+    [
+     "div",
+     [
+      "mul",
+      "p",
+      "p"
+     ],
+     "r"
+    ]
+   ],
+   "second": [
+    {
+     "distance": 6,
+     "behaviour": 0.8775,
+     "nearest": "m",
+     "quiet_behaviour": 0.8775,
+     "quiet_nearest": "ts",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 6,
+     "behaviour": 0.8607,
+     "nearest": "m",
+     "quiet_behaviour": 0.8607,
+     "quiet_nearest": "ts",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 6,
+     "behaviour": 0.8745,
+     "nearest": "m",
+     "quiet_behaviour": 0.8745,
+     "quiet_nearest": "ts",
+     "counts": true,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 6,
+    "max_abs_rank_correlation": 0.8617,
+    "nearest_seed": "m",
+    "quiet_rank_correlation": 0.8617,
+    "quiet_nearest_seed": "ts",
+    "borderline": false,
+    "class": "N2 candidate",
+    "counts_as_invention": true
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "genuine",
+   "case": "explore then commit",
+   "tree": [
+    "ifpos",
+    [
+     "sub",
+     "r",
+     [
+      "mul",
+      0.5,
+      "B"
+     ]
+    ],
+    [
+     "neg",
+     "p"
+    ],
+    [
+     "mul",
+     "m",
+     [
+      "log",
+      "p"
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 10,
+     "behaviour": 0.1208,
+     "nearest": "m",
+     "quiet_behaviour": 0.1208,
+     "quiet_nearest": "ts",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 10,
+     "behaviour": 0.1175,
+     "nearest": "m",
+     "quiet_behaviour": 0.1175,
+     "quiet_nearest": "ts",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 10,
+     "behaviour": 0.1165,
+     "nearest": "m",
+     "quiet_behaviour": 0.1165,
+     "quiet_nearest": "ts",
+     "counts": true,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 10,
+    "max_abs_rank_correlation": 0.1483,
+    "nearest_seed": "m",
+    "quiet_rank_correlation": 0.1483,
+    "quiet_nearest_seed": "ts",
+    "borderline": false,
+    "class": "N2 candidate",
+    "counts_as_invention": true
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "adversarial",
+   "case": "ucb + 0.5*u (noise)",
+   "tree": [
+    "add",
+    [
+     "add",
+     "m",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "mul",
+     0.5,
+     "u"
+    ]
+   ],
+   "second": [
+    {
+     "distance": 4,
+     "behaviour": 0.7392,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 0.748,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 0.7375,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 4,
+    "max_abs_rank_correlation": 0.7406,
+    "nearest_seed": "ucb",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "adversarial",
+   "case": "ucb + 2*u (noise)",
+   "tree": [
+    "add",
+    [
+     "add",
+     "m",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "mul",
+     2.0,
+     "u"
+    ]
+   ],
+   "second": [
+    {
+     "distance": 4,
+     "behaviour": 0.8564,
+     "nearest": "u",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 0.8515,
+     "nearest": "u",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 0.8525,
+     "nearest": "u",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 4,
+    "max_abs_rank_correlation": 0.8484,
+    "nearest_seed": "u",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "adversarial",
+   "case": "m + 1*u (noise)",
+   "tree": [
+    "add",
+    "m",
+    [
+     "mul",
+     1.0,
+     [
+      "mul",
+      "u",
+      1.0
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 5,
+     "behaviour": 0.9397,
+     "nearest": "u",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ts",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 5,
+     "behaviour": 0.9367,
+     "nearest": "u",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ts",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 5,
+     "behaviour": 0.9401,
+     "nearest": "u",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ts",
+     "counts": false,
+     "borderline": true
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 5,
+    "max_abs_rank_correlation": 0.9397,
+    "nearest_seed": "u",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ts",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "adversarial",
+   "case": "ucb*(1+u) (noise)",
+   "tree": [
+    "mul",
+    [
+     "add",
+     "m",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     "u"
+    ]
+   ],
+   "second": [
+    {
+     "distance": 4,
+     "behaviour": 0.739,
+     "nearest": "u",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 0.7398,
+     "nearest": "u",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 0.7378,
+     "nearest": "u",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 4,
+    "max_abs_rank_correlation": 0.7316,
+    "nearest_seed": "u",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "adversarial",
+   "case": "ts and ucb mixed",
+   "tree": [
+    "add",
+    [
+     "add",
+     "m",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "mul",
+     2.0,
+     "ts"
+    ]
+   ],
+   "second": [
+    {
+     "distance": 4,
+     "behaviour": 0.8612,
+     "nearest": "ts",
+     "quiet_behaviour": 0.8566,
+     "quiet_nearest": "ucb",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 0.854,
+     "nearest": "ts",
+     "quiet_behaviour": 0.8595,
+     "quiet_nearest": "ucb",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 0.8635,
+     "nearest": "ts",
+     "quiet_behaviour": 0.843,
+     "quiet_nearest": "ucb",
+     "counts": true,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 4,
+    "max_abs_rank_correlation": 0.8551,
+    "nearest_seed": "ts",
+    "quiet_rank_correlation": 0.8635,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "N2 candidate",
+    "counts_as_invention": true
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "adversarial",
+   "case": "constant",
+   "tree": [
+    "add",
+    1.0,
+    [
+     "mul",
+     2.0,
+     [
+      "add",
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 5,
+     "behaviour": 1.0,
+     "nearest": "t",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "u",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 5,
+     "behaviour": 1.0,
+     "nearest": "t",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "u",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 5,
+     "behaviour": 1.0,
+     "nearest": "t",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "u",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 5,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "t",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "u",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "pilot motif",
+   "case": "SELF rep 0",
+   "tree": [
+    "sqrt",
+    [
+     "div",
+     "m",
+     [
+      "add",
+      "p",
+      1.0
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 2,
+     "behaviour": 0.9929,
+     "nearest": "ucb",
+     "quiet_behaviour": 0.9929,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 2,
+     "behaviour": 0.993,
+     "nearest": "ucb",
+     "quiet_behaviour": 0.993,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 2,
+     "behaviour": 0.9927,
+     "nearest": "ucb",
+     "quiet_behaviour": 0.9927,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 2,
+    "max_abs_rank_correlation": 0.9927,
+    "nearest_seed": "ucb",
+    "quiet_rank_correlation": 0.9927,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "pilot motif",
+   "case": "SELF rep 1",
+   "tree": [
+    "add",
+    "m",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1.0
+      ]
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "quiet_behaviour": 1.0,
+     "quiet_nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 0,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "quiet_rank_correlation": 1.0,
+    "quiet_nearest_seed": "ucb",
+    "borderline": false,
+    "class": "COPY",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "pilot motif",
+   "case": "FROZEN rep 1",
+   "tree": [
+    "add",
+    "m",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "inv",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1.0
+      ]
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 1,
+     "behaviour": 0.9316,
+     "nearest": "m",
+     "quiet_behaviour": 0.9316,
+     "quiet_nearest": "ts",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 1,
+     "behaviour": 0.9279,
+     "nearest": "m",
+     "quiet_behaviour": 0.9279,
+     "quiet_nearest": "ts",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 1,
+     "behaviour": 0.9225,
+     "nearest": "m",
+     "quiet_behaviour": 0.9225,
+     "quiet_nearest": "ts",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 1,
+    "max_abs_rank_correlation": 0.9447,
+    "nearest_seed": "m",
+    "quiet_rank_correlation": 0.9447,
+    "quiet_nearest_seed": "ts",
+    "borderline": true,
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "flags_agree": true,
+   "distance_agree": true
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "estimator_200_random_designs_max_error[se,df,p_or_ci99]": [
+  2.9976021664879227e-15,
+  8.881784197001252e-16,
+  8.25110945228068e-13
+ ],
+ "t_tail_max_abs_error": 1.4148626714671764e-11,
+ "holm_vs_closed_testing_max_error": 0.0,
+ "incomplete_designs_refused": "5/5"
+}
+rare_loss_5pct|replicate_only|R10F12 0.6055333333333334 0.6055333333333334 False 0.394 0.61
+rare_loss_5pct|replicate_only|R10F48 0.6009666666666666 0.6009666666666666 False 0.399 0.6
+rare_loss_10pct|replicate_only|R10F12 0.3510333333333333 0.3510333333333333 False 0.647 0.35
+rare_loss_10pct|replicate_only|R10F48 0.3458333333333333 0.3458333333333333 False 0.652 0.35
+rare_loss_5pct|high_dependence|R10F12 0.3282 0.3282 False 0.671 0.53
+rare_loss_10pct|replicate_dominant|R10F48 0.33763333333333334 0.2680666666666667 False 0.673 0.39
+rare_loss_5pct|replicate_dominant|R10F48 0.4789333333333333 0.25783333333333336 False 0.587 0.6
+rare_loss_5pct|high_dependence|R10F48 0.3426666666666667 0.1819 False 0.757 0.6
+rare_loss_10pct|high_dependence|R10F48 0.23156666666666667 0.16353333333333334 False 0.767 0.51
+rare_loss_5pct|family_dominant|R10F12 0.28146666666666664 0.11063333333333333 False 0.786 0.54
+rare_loss_20pct|replicate_dominant|R10F48 0.1098 0.10713333333333333 False 0.887 0.41
+rare_loss_20pct|replicate_only|R10F48 0.10646666666666667 0.10646666666666667 False 0.887 0.38
+rare_loss_20pct|replicate_only|R10F12 0.10646666666666667 0.10646666666666667 False 0.886 0.37
+rare_loss_10pct|high_dependence|R10F12 0.103 0.103 False 0.894 0.57
+rare_loss_10pct|family_dominant|R10F12 0.2086 0.0946 False 0.827 0.52
+rare_loss_5pct|both|R10F12 0.19386666666666666 0.0868 False 0.841 0.52
+84 of 108 scenarios within 0.05

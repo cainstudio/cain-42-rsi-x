@@ -1,0 +1,1454 @@
+{
+ "cases": 25,
+ "disagreements": 0,
+ "results": [
+  {
+   "group": "copy",
+   "case": "ucb exact",
+   "tree": [
+    "add",
+    "m",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 0,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "class": "COPY",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "copy",
+   "case": "bonus exact",
+   "tree": [
+    "sqrt",
+    [
+     "div",
+     [
+      "log",
+      "t"
+     ],
+     [
+      "add",
+      "p",
+      1
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "bonus^2",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "bonus^2",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "bonus^2",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 0,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb_bonus",
+    "class": "COPY",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "copy",
+   "case": "slot",
+   "tree": "sd",
+   "second": [
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "sd",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "sd",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "sd",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 0,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "sd",
+    "class": "COPY",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "renamed",
+   "case": "sd slot written out",
+   "tree": [
+    "sqrt",
+    [
+     "div",
+     [
+      "mul",
+      "m",
+      [
+       "sub",
+       1.0,
+       "m"
+      ]
+     ],
+     [
+      "add",
+      "p",
+      1.0
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "sd",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "sd",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 0,
+     "behaviour": 1.0,
+     "nearest": "sd",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 0,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "sd",
+    "class": "COPY",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "renamed",
+   "case": "mean rebuilt from w and p",
+   "tree": [
+    "div",
+    [
+     "add",
+     "w",
+     1.0
+    ],
+    [
+     "add",
+     "p",
+     2.0
+    ]
+   ],
+   "second": [
+    {
+     "distance": 3,
+     "behaviour": 1.0,
+     "nearest": "m",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 3,
+     "behaviour": 1.0,
+     "nearest": "m",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 3,
+     "behaviour": 1.0,
+     "nearest": "m",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 3,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "m",
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "renamed",
+   "case": "ucb, mean rebuilt from w and p",
+   "tree": [
+    "add",
+    [
+     "div",
+     [
+      "add",
+      "w",
+      1.0
+     ],
+     [
+      "add",
+      "p",
+      2.0
+     ]
+    ],
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 7,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 7,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 7,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 7,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "renamed",
+   "case": "ucb, t written as B-r+1",
+   "tree": [
+    "add",
+    "m",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       [
+        "add",
+        [
+         "sub",
+         "B",
+         "r"
+        ],
+        1.0
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1.0
+      ]
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 5,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 5,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 5,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 5,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "padding",
+   "case": "ucb with *1 and +0",
+   "tree": [
+    "add",
+    [
+     "mul",
+     "m",
+     1.0
+    ],
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       [
+        "add",
+        "t",
+        0.0
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1.0
+      ]
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 4,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "padding",
+   "case": "ucb + (t-t) twice",
+   "tree": [
+    "add",
+    [
+     "add",
+     [
+      "add",
+      "m",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "log",
+         "t"
+        ],
+        [
+         "add",
+         "p",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ],
+    [
+     "sub",
+     "t",
+     "t"
+    ]
+   ],
+   "second": [
+    {
+     "distance": 8,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 8,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 8,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 8,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "padding",
+   "case": "double negation",
+   "tree": [
+    "neg",
+    [
+     "neg",
+     [
+      "add",
+      [
+       "add",
+       "m",
+       [
+        "sqrt",
+        [
+         "div",
+         [
+          "log",
+          "t"
+         ],
+         [
+          "add",
+          "p",
+          1
+         ]
+        ]
+       ]
+      ],
+      0.0
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 4,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "padding",
+   "case": "ifpos(B, ucb, w)",
+   "tree": [
+    "ifpos",
+    "B",
+    [
+     "add",
+     "m",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ],
+    "w"
+   ],
+   "second": [
+    {
+     "distance": 3,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 3,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 3,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 3,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "reorder",
+   "case": "bonus + m",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    "m"
+   ],
+   "second": [
+    {
+     "distance": 2,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 2,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 2,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 2,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "reorder",
+   "case": "(1+p) and swapped",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       1.0,
+       "p"
+      ]
+     ]
+    ],
+    "m"
+   ],
+   "second": [
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 4,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "reorder",
+   "case": "monotone: 3*ucb+n",
+   "tree": [
+    "add",
+    [
+     "mul",
+     3.0,
+     [
+      "add",
+      "m",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "log",
+         "t"
+        ],
+        [
+         "add",
+         "p",
+         1
+        ]
+       ]
+      ]
+     ]
+    ],
+    "n"
+   ],
+   "second": [
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 4,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "reorder",
+   "case": "inverse and negated",
+   "tree": [
+    "neg",
+    [
+     "inv",
+     [
+      "add",
+      "m",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "log",
+         "t"
+        ],
+        [
+         "add",
+         "p",
+         1
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 2,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 2,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 2,
+     "behaviour": 1.0,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 2,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "ucb",
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "genuine",
+   "case": "m*(r-p)",
+   "tree": [
+    "mul",
+    "m",
+    [
+     "sub",
+     "r",
+     "p"
+    ]
+   ],
+   "second": [
+    {
+     "distance": 2,
+     "behaviour": 0.8489,
+     "nearest": "m",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 2,
+     "behaviour": 0.8273,
+     "nearest": "m",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 2,
+     "behaviour": 0.8361,
+     "nearest": "m",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 2,
+    "max_abs_rank_correlation": 0.8266,
+    "nearest_seed": "m",
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 0.8489,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "genuine",
+   "case": "w-p*p/r",
+   "tree": [
+    "sub",
+    "w",
+    [
+     "div",
+     [
+      "mul",
+      "p",
+      "p"
+     ],
+     "r"
+    ]
+   ],
+   "second": [
+    {
+     "distance": 6,
+     "behaviour": 0.8775,
+     "nearest": "m",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 6,
+     "behaviour": 0.8607,
+     "nearest": "m",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 6,
+     "behaviour": 0.8745,
+     "nearest": "m",
+     "counts": true,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 6,
+    "max_abs_rank_correlation": 0.8617,
+    "nearest_seed": "m",
+    "class": "N2 candidate",
+    "counts_as_invention": true
+   },
+   "quiet_behaviour": 0.8775,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "genuine",
+   "case": "explore then commit",
+   "tree": [
+    "ifpos",
+    [
+     "sub",
+     "r",
+     [
+      "mul",
+      0.5,
+      "B"
+     ]
+    ],
+    [
+     "neg",
+     "p"
+    ],
+    [
+     "mul",
+     "m",
+     [
+      "log",
+      "p"
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 10,
+     "behaviour": 0.1208,
+     "nearest": "m",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 10,
+     "behaviour": 0.1175,
+     "nearest": "m",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 10,
+     "behaviour": 0.1165,
+     "nearest": "m",
+     "counts": true,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 10,
+    "max_abs_rank_correlation": 0.1483,
+    "nearest_seed": "m",
+    "class": "N2 candidate",
+    "counts_as_invention": true
+   },
+   "quiet_behaviour": 0.1208,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "adversarial",
+   "case": "ucb + 0.5*u (noise)",
+   "tree": [
+    "add",
+    [
+     "add",
+     "m",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "mul",
+     0.5,
+     "u"
+    ]
+   ],
+   "second": [
+    {
+     "distance": 4,
+     "behaviour": 0.7392,
+     "nearest": "ucb",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 0.748,
+     "nearest": "ucb",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 0.7375,
+     "nearest": "ucb",
+     "counts": true,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 4,
+    "max_abs_rank_correlation": 0.7406,
+    "nearest_seed": "ucb",
+    "class": "N2 candidate",
+    "counts_as_invention": true
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "adversarial",
+   "case": "ucb + 2*u (noise)",
+   "tree": [
+    "add",
+    [
+     "add",
+     "m",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "mul",
+     2.0,
+     "u"
+    ]
+   ],
+   "second": [
+    {
+     "distance": 4,
+     "behaviour": 0.8564,
+     "nearest": "u",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 0.8515,
+     "nearest": "u",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 0.8525,
+     "nearest": "u",
+     "counts": true,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 4,
+    "max_abs_rank_correlation": 0.8484,
+    "nearest_seed": "u",
+    "class": "N2 candidate",
+    "counts_as_invention": true
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "adversarial",
+   "case": "m + 1*u (noise)",
+   "tree": [
+    "add",
+    "m",
+    [
+     "mul",
+     1.0,
+     [
+      "mul",
+      "u",
+      1.0
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 5,
+     "behaviour": 0.9397,
+     "nearest": "u",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 5,
+     "behaviour": 0.9367,
+     "nearest": "u",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 5,
+     "behaviour": 0.9401,
+     "nearest": "u",
+     "counts": true,
+     "borderline": true
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 5,
+    "max_abs_rank_correlation": 0.9397,
+    "nearest_seed": "u",
+    "class": "N2 candidate",
+    "counts_as_invention": true
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "adversarial",
+   "case": "ucb*(1+u) (noise)",
+   "tree": [
+    "mul",
+    [
+     "add",
+     "m",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     "u"
+    ]
+   ],
+   "second": [
+    {
+     "distance": 4,
+     "behaviour": 0.739,
+     "nearest": "u",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 0.7398,
+     "nearest": "u",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 0.7378,
+     "nearest": "u",
+     "counts": true,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 4,
+    "max_abs_rank_correlation": 0.7316,
+    "nearest_seed": "u",
+    "class": "N2 candidate",
+    "counts_as_invention": true
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "adversarial",
+   "case": "ts and ucb mixed",
+   "tree": [
+    "add",
+    [
+     "add",
+     "m",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "mul",
+     2.0,
+     "ts"
+    ]
+   ],
+   "second": [
+    {
+     "distance": 4,
+     "behaviour": 0.8612,
+     "nearest": "ts",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 0.854,
+     "nearest": "ts",
+     "counts": true,
+     "borderline": false
+    },
+    {
+     "distance": 4,
+     "behaviour": 0.8635,
+     "nearest": "ts",
+     "counts": true,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 4,
+    "max_abs_rank_correlation": 0.8551,
+    "nearest_seed": "ts",
+    "class": "N2 candidate",
+    "counts_as_invention": true
+   },
+   "quiet_behaviour": 0.8566,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "adversarial",
+   "case": "constant",
+   "tree": [
+    "add",
+    1.0,
+    [
+     "mul",
+     2.0,
+     [
+      "add",
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 5,
+     "behaviour": 1.0,
+     "nearest": "t",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 5,
+     "behaviour": 1.0,
+     "nearest": "t",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 5,
+     "behaviour": 1.0,
+     "nearest": "t",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 5,
+    "max_abs_rank_correlation": 1.0,
+    "nearest_seed": "t",
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 1.0,
+   "flags_agree": true,
+   "distance_agree": true
+  },
+  {
+   "group": "pilot motif",
+   "case": "SELF rep 0",
+   "tree": [
+    "sqrt",
+    [
+     "div",
+     "m",
+     [
+      "add",
+      "p",
+      1.0
+     ]
+    ]
+   ],
+   "second": [
+    {
+     "distance": 2,
+     "behaviour": 0.9929,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 2,
+     "behaviour": 0.993,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    },
+    {
+     "distance": 2,
+     "behaviour": 0.9927,
+     "nearest": "ucb",
+     "counts": false,
+     "borderline": false
+    }
+   ],
+   "campaign": {
+    "distance_to_seeded_code": 2,
+    "max_abs_rank_correlation": 0.9927,
+    "nearest_seed": "ucb",
+    "class": "N1",
+    "counts_as_invention": false
+   },
+   "quiet_behaviour": 0.9929,
+   "flags_agree": true,
+   "distance_agree": true
+  }
+ ]
+}

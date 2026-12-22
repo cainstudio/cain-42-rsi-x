@@ -1,0 +1,64 @@
+$ d=$(mktemp -d -p /root/stage19/work/qual3) && STAGE19_BUILD=$d /usr/bin/python3 /root/stage19/repo/experiments/stage_19/engineering/boundary.py && sha256sum $d/*.so && STAGE19_BUILD=$d/b /usr/bin/python3 -c "import sys;sys.path.insert(0,'/root/stage19/repo/experiments/stage_19/src');import lib19" && cmp $d/*.so $d/b/*.so && echo identical rebuild
+--- stdout
+ok   valid job accepted
+ok   family n=0
+ok   family B=0
+ok   family nbest=0
+ok   family nmed=99
+ok   family rtype=7
+ok   family obj=3
+ok   family cls=9
+ok   family lo0=nan
+ok   family noise=inf
+ok   family n=129
+ok   binpack B=257
+ok   dispatch zero processing time
+ok   start program len 0
+ok   rule len 0
+ok   start program len 41
+ok   rule len 41
+ok   start program truncated
+ok   rule truncated
+ok   start program op 13
+ok   rule op 13
+ok   start program op -1
+ok   rule op -1
+ok   start program feature 10
+ok   rule feature 10
+ok   start program feature 1.5
+ok   rule feature 1.5
+ok   start program nan const
+ok   rule nan const
+ok   gene K=nan
+ok   gene gate_z=inf
+ok   gene screen_n=-1
+ok   all op weights zero
+ok   nlib 9
+ok   job gi
+ok   job gi_neg
+ok   job start
+ok   job budget
+ok   job nanb
+ok   job truth0
+ok   boundary n=1
+ok   extreme genome on n=1: gens 7, budget kept
+ok   boundary B=1
+ok   extreme genome on B=1: gens 7, budget kept
+ok   boundary n=128
+ok   extreme genome on n=128: gens 7, budget kept
+ok   boundary all best
+ok   extreme genome on all best: gens 7, budget kept
+ok   boundary binpack 1 item
+ok   extreme genome on binpack 1 item: gens 7, budget kept
+ok   boundary binpack 256 items
+ok   extreme genome on binpack 256 items: gens 7, budget kept
+ok   boundary dispatch 1 job
+ok   extreme genome on dispatch 1 job: gens 7, budget kept
+ok   boundary dispatch 128
+ok   extreme genome on dispatch 128: gens 7, budget kept
+ok   zero budget: no work, no change
+57 checks, 0 failed
+d1ac5b65569dae9e8bd6ca54f72e29dfe1de9bebd8c7c3482286cfceb7e45659  /root/stage19/work/qual3/tmp.TyIsSGTugG/rsi19_562430458adadeed.so
+identical rebuild
+--- stderr
+--- exit 0

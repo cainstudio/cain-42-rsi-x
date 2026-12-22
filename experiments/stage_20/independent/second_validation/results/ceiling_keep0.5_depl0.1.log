@@ -1,0 +1,12 @@
+before first adoption: 144 candidates; P(effect>.0005) 0.229  P(>.002) 0.077  P(>.005) 0.077  mean of positive ones 0.0022
+after first adoption: 579 candidates; P(effect>.0005) 0.271  P(>.002) 0.000  P(>.005) 0.000  mean of positive ones 0.0007
+T=6600: G0 controller gain 0.0059 (lineage SD 0.0012, 1.9 adopted in 8 cycles)
+   G0 with only the gate changed: {0.0: '+0.0003', 1.0: '+0.0004'}
+   controller (82, 2, 15, 5, 6, 116, 0.5297162752354145): advantage +0.0008 (5.6 adopted in 6 cycles)
+   controller (64, 3, 22, 26, 8, 87, 0.8668176774087416): advantage +0.0006 (3.7 adopted in 4 cycles)
+   controller (91, 7, 6, 14, 5, 54, 1.068539586069019): advantage +0.0005 (4.2 adopted in 6 cycles)
+T=13200: G0 controller gain 0.0067 (lineage SD 0.0015, 2.9 adopted in 16 cycles)
+   G0 with only the gate changed: {0.0: '+0.0007', 1.0: '+0.0008'}
+   controller (79, 8, 14, 24, 3, 114, 0.1524410817525365): advantage +0.0014 (8.1 adopted in 9 cycles)
+   controller (60, 7, 15, 6, 5, 138, 0.1199007417649739): advantage +0.0010 (8.8 adopted in 9 cycles)
+   controller (75, 3, 6, 7, 6, 148, 1.2517106183039548): advantage +0.0009 (6.7 adopted in 10 cycles)

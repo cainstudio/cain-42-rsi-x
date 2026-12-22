@@ -1,0 +1,1001 @@
+{
+ "env": {
+  "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "libc": "ldd (Ubuntu GLIBC 2.43-2ubuntu2.8) 2.43",
+  "python": "3.14.4",
+  "kernel": "7.0.0-44-generic",
+  "cpu": "Intel Xeon Processor (Skylake, IBRS)",
+  "cpu_flags": [
+   "avx",
+   "avx2",
+   "avx512f",
+   "fma"
+  ]
+ },
+ "harness_reference_hash": "5f37925c81aff575",
+ "tests": [
+  {
+   "name": "harness:v7",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='\"src/rsi19.c\"' engineering/harness.c -o OUT/bin/h_v7 -lm -lpthread && OUT/bin/h_v7 24 2",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 19.2,
+   "log": "logs/harness_v7.log",
+   "pass": true
+  },
+  {
+   "name": "harness:avx2",
+   "cmd": "gcc -O3 -mavx2 -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='\"src/rsi19.c\"' engineering/harness.c -o OUT/bin/h_avx2 -lm -lpthread && OUT/bin/h_avx2 24 2",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 18.6,
+   "log": "logs/harness_avx2.log",
+   "pass": true
+  },
+  {
+   "name": "harness:sse2_portable",
+   "cmd": "gcc -O3 -march=x86-64 -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='\"src/rsi19.c\"' engineering/harness.c -o OUT/bin/h_sse2_portable -lm -lpthread && OUT/bin/h_sse2_portable 24 2",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 20.4,
+   "log": "logs/harness_sse2_portable.log",
+   "pass": true
+  },
+  {
+   "name": "harness:O0",
+   "cmd": "gcc -O0 -march=x86-64 -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='\"src/rsi19.c\"' engineering/harness.c -o OUT/bin/h_O0 -lm -lpthread && OUT/bin/h_O0 24 2",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 75.1,
+   "log": "logs/harness_O0.log",
+   "pass": true
+  },
+  {
+   "name": "harness:no_shortcut",
+   "cmd": "gcc -O3 -march=native -DNO_SHORTCUT -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='\"src/rsi19.c\"' engineering/harness.c -o OUT/bin/h_no_shortcut -lm -lpthread && OUT/bin/h_no_shortcut 24 2",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 21.3,
+   "log": "logs/harness_no_shortcut.log",
+   "pass": true
+  },
+  {
+   "name": "harness:threads1",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='\"src/rsi19.c\"' engineering/harness.c -o OUT/bin/h_threads1 -lm -lpthread && OUT/bin/h_threads1 24 1",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 32.0,
+   "log": "logs/harness_threads1.log",
+   "pass": true
+  },
+  {
+   "name": "harness:threads3",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='\"src/rsi19.c\"' engineering/harness.c -o OUT/bin/h_threads3 -lm -lpthread && OUT/bin/h_threads3 24 3",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 18.4,
+   "log": "logs/harness_threads3.log",
+   "pass": true
+  },
+  {
+   "name": "harness:threads6",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='\"src/rsi19.c\"' engineering/harness.c -o OUT/bin/h_threads6 -lm -lpthread && OUT/bin/h_threads6 24 6",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 15.2,
+   "log": "logs/harness_threads6.log",
+   "pass": true
+  },
+  {
+   "name": "harness:threads16",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='\"src/rsi19.c\"' engineering/harness.c -o OUT/bin/h_threads16 -lm -lpthread && OUT/bin/h_threads16 24 16",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 13.1,
+   "log": "logs/harness_threads16.log",
+   "pass": true
+  },
+  {
+   "name": "harness:repeat0",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='\"src/rsi19.c\"' engineering/harness.c -o OUT/bin/h_repeat0 -lm -lpthread && OUT/bin/h_repeat0 24 2",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 18.4,
+   "log": "logs/harness_repeat0.log",
+   "pass": true
+  },
+  {
+   "name": "harness:repeat1",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='\"src/rsi19.c\"' engineering/harness.c -o OUT/bin/h_repeat1 -lm -lpthread && OUT/bin/h_repeat1 24 2",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 19.2,
+   "log": "logs/harness_repeat1.log",
+   "pass": true
+  },
+  {
+   "name": "harness:repeat2",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='\"src/rsi19.c\"' engineering/harness.c -o OUT/bin/h_repeat2 -lm -lpthread && OUT/bin/h_repeat2 24 2",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 18.6,
+   "log": "logs/harness_repeat2.log",
+   "pass": true
+  },
+  {
+   "name": "harness:asan_ubsan_leak",
+   "cmd": "gcc -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -fsanitize=bounds-strict,float-cast-overflow -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='\"src/rsi19.c\"' engineering/harness.c -o OUT/bin/h_asan_ubsan_leak -lm -lpthread && ASAN_OPTIONS=detect_leaks=1:detect_stack_use_after_return=1:strict_string_checks=1 OUT/bin/h_asan_ubsan_leak 24 2",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 95.6,
+   "log": "logs/harness_asan_ubsan_leak.log",
+   "pass": true
+  },
+  {
+   "name": "harness:tsan",
+   "cmd": "gcc -g -O1 -fsanitize=thread -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='\"src/rsi19.c\"' engineering/harness.c -o OUT/bin/h_tsan -lm -lpthread && setarch -R OUT/bin/h_tsan 24 2",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 272.1,
+   "log": "logs/harness_tsan.log",
+   "pass": true
+  },
+  {
+   "name": "harness:stack_uninit_pattern",
+   "cmd": "gcc -O3 -march=native -ftrivial-auto-var-init=pattern -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='\"src/rsi19.c\"' engineering/harness.c -o OUT/bin/h_stack_uninit_pattern -lm -lpthread && OUT/bin/h_stack_uninit_pattern 24 2",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 68.9,
+   "log": "logs/harness_stack_uninit_pattern.log",
+   "pass": true
+  },
+  {
+   "name": "harness:fortify_strict",
+   "cmd": "gcc -O2 -D_FORTIFY_SOURCE=3 -fstack-protector-all -Wall -Wextra -Wno-misleading-indentation -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='\"src/rsi19.c\"' engineering/harness.c -o OUT/bin/h_fortify_strict -lm -lpthread && OUT/bin/h_fortify_strict 24 2",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 24.3,
+   "log": "logs/harness_fortify_strict.log",
+   "pass": true
+  },
+  {
+   "name": "harness:v4",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -DOLDAPI -DENGINE='\"engineering/engine_history/v4.c\"' engineering/harness.c -o OUT/bin/h_v4 -lm -lpthread && OUT/bin/h_v4 24 2",
+   "source": "engineering/engine_history/v4.c",
+   "source_sha256": "76489272af63e4e58271382ae4120d1f9784292b4812f2b25703416fed2cac7b",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 23.4,
+   "log": "logs/harness_v4.log",
+   "pass": true
+  },
+  {
+   "name": "harness:v5",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -DOLDAPI -DENGINE='\"engineering/engine_history/v5.c\"' engineering/harness.c -o OUT/bin/h_v5 -lm -lpthread && OUT/bin/h_v5 24 2",
+   "source": "engineering/engine_history/v5.c",
+   "source_sha256": "6dd01044642b1beb6c0a3a34aae55c8386f1b020f392aba19317e170b6af8e4f",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 21.4,
+   "log": "logs/harness_v5.log",
+   "pass": true
+  },
+  {
+   "name": "harness:v6",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -DOLDAPI -DENGINE='\"engineering/engine_history/v6.c\"' engineering/harness.c -o OUT/bin/h_v6 -lm -lpthread && OUT/bin/h_v6 24 2",
+   "source": "engineering/engine_history/v6.c",
+   "source_sha256": "f605cf1a246dc2e3b2d3b36b4ec2be85c292774c2511e537334b51e819361c8f",
+   "expect": "hash",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "5f37925c81aff575",
+   "stdout_sha256": "63db064dfcba0807",
+   "tail": "hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445",
+   "seconds": 24.7,
+   "log": "logs/harness_v6.log",
+   "pass": true
+  },
+  {
+   "name": "harness:v0",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -DOLDAPI -DENGINE='\"engineering/engine_history/v0.c\"' engineering/harness.c -o OUT/bin/h_v0 -lm -lpthread && OUT/bin/h_v0 4 3",
+   "source": "engineering/engine_history/v0.c",
+   "source_sha256": "32e941fd23bcf614e60d723024cc4b18f6b2d8c7e0cd1664b329c6890a61f46b",
+   "expect": "record",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "55702191500fcbd2",
+   "stdout_sha256": "3d51a84d099210c9",
+   "tail": "hash 55702191500fcbd2 lineages 28 runs 148777 ops 2423787082",
+   "seconds": 26.9,
+   "log": "logs/harness_v0.log",
+   "pass": true
+  },
+  {
+   "name": "harness:v1",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -DOLDAPI -DENGINE='\"engineering/engine_history/v1.c\"' engineering/harness.c -o OUT/bin/h_v1 -lm -lpthread && OUT/bin/h_v1 4 3",
+   "source": "engineering/engine_history/v1.c",
+   "source_sha256": "0243ca4f4ec72c832e4e20d1f33bdf9c0c032c456ac9bf3855ef5895d3d7a7e1",
+   "expect": "record",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "55702191500fcbd2",
+   "stdout_sha256": "3d51a84d099210c9",
+   "tail": "hash 55702191500fcbd2 lineages 28 runs 148777 ops 2423787082",
+   "seconds": 17.3,
+   "log": "logs/harness_v1.log",
+   "pass": true
+  },
+  {
+   "name": "harness:v3",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -DOLDAPI -DENGINE='\"engineering/engine_history/v3.c\"' engineering/harness.c -o OUT/bin/h_v3 -lm -lpthread && OUT/bin/h_v3 4 3",
+   "source": "engineering/engine_history/v3.c",
+   "source_sha256": "cfa9ddc45ff5f052197399631d2b49707cfdbe50eeb9e7a607f360094be03b20",
+   "expect": "record",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "f4c1684492ce02b9",
+   "stdout_sha256": "db52d1504ea0d6cc",
+   "tail": "hash f4c1684492ce02b9 lineages 28 runs 148932 ops 2212431898",
+   "seconds": 7.0,
+   "log": "logs/harness_v3.log",
+   "pass": true
+  },
+  {
+   "name": "gcc_analyzer",
+   "cmd": "gcc -O1 -fanalyzer -std=gnu11 -ffp-contract=off -fno-math-errno -c src/rsi19.c -o /dev/null 2>&1 | tee /dev/stderr | grep -c 'Wanalyzer' | sed 's/^/analyzer warnings: /'",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "record",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": null,
+   "stdout_sha256": "73c017e2b01eb80a",
+   "tail": "analyzer warnings: 10",
+   "seconds": 25.2,
+   "log": "logs/gcc_analyzer.log",
+   "pass": true
+  },
+  {
+   "name": "corpus:v0",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -shared -fPIC engineering/engine_history/v0.c -o OUT/bin/v0.so -lm -lpthread && /usr/bin/python3 engineering/corpus.py OUT/bin/v0.so OUT/corpus_v0.txt",
+   "source": "engineering/engine_history/v0.c",
+   "source_sha256": "32e941fd23bcf614e60d723024cc4b18f6b2d8c7e0cd1664b329c6890a61f46b",
+   "expect": "record",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "7e198efda23ed799",
+   "stdout_sha256": "f54d3e435188fd75",
+   "tail": "hash 7e198efda23ed799",
+   "seconds": 7.8,
+   "log": "logs/corpus_v0.log",
+   "pass": true
+  },
+  {
+   "name": "corpus:v1",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -shared -fPIC engineering/engine_history/v1.c -o OUT/bin/v1.so -lm -lpthread && /usr/bin/python3 engineering/corpus.py OUT/bin/v1.so OUT/corpus_v1.txt",
+   "source": "engineering/engine_history/v1.c",
+   "source_sha256": "0243ca4f4ec72c832e4e20d1f33bdf9c0c032c456ac9bf3855ef5895d3d7a7e1",
+   "expect": "record",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "7e198efda23ed799",
+   "stdout_sha256": "f54d3e435188fd75",
+   "tail": "hash 7e198efda23ed799",
+   "seconds": 8.2,
+   "log": "logs/corpus_v1.log",
+   "pass": true
+  },
+  {
+   "name": "corpus:v3",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -shared -fPIC engineering/engine_history/v3.c -o OUT/bin/v3.so -lm -lpthread && /usr/bin/python3 engineering/corpus.py OUT/bin/v3.so OUT/corpus_v3.txt",
+   "source": "engineering/engine_history/v3.c",
+   "source_sha256": "cfa9ddc45ff5f052197399631d2b49707cfdbe50eeb9e7a607f360094be03b20",
+   "expect": "record",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "810410f4ae809db1",
+   "stdout_sha256": "f2e386303a02b5ef",
+   "tail": "hash 810410f4ae809db1",
+   "seconds": 6.2,
+   "log": "logs/corpus_v3.log",
+   "pass": true
+  },
+  {
+   "name": "corpus:v4",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -shared -fPIC engineering/engine_history/v4.c -o OUT/bin/v4.so -lm -lpthread && /usr/bin/python3 engineering/corpus.py OUT/bin/v4.so OUT/corpus_v4.txt",
+   "source": "engineering/engine_history/v4.c",
+   "source_sha256": "76489272af63e4e58271382ae4120d1f9784292b4812f2b25703416fed2cac7b",
+   "expect": "record",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "6c2091d784a12981",
+   "stdout_sha256": "85d323fdcb2f5f9f",
+   "tail": "hash 6c2091d784a12981",
+   "seconds": 4.9,
+   "log": "logs/corpus_v4.log",
+   "pass": true
+  },
+  {
+   "name": "corpus:v5",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -shared -fPIC engineering/engine_history/v5.c -o OUT/bin/v5.so -lm -lpthread && /usr/bin/python3 engineering/corpus.py OUT/bin/v5.so OUT/corpus_v5.txt",
+   "source": "engineering/engine_history/v5.c",
+   "source_sha256": "6dd01044642b1beb6c0a3a34aae55c8386f1b020f392aba19317e170b6af8e4f",
+   "expect": "record",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "6c2091d784a12981",
+   "stdout_sha256": "85d323fdcb2f5f9f",
+   "tail": "hash 6c2091d784a12981",
+   "seconds": 4.7,
+   "log": "logs/corpus_v5.log",
+   "pass": true
+  },
+  {
+   "name": "corpus:v6",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -shared -fPIC engineering/engine_history/v6.c -o OUT/bin/v6.so -lm -lpthread && /usr/bin/python3 engineering/corpus.py OUT/bin/v6.so OUT/corpus_v6.txt",
+   "source": "engineering/engine_history/v6.c",
+   "source_sha256": "f605cf1a246dc2e3b2d3b36b4ec2be85c292774c2511e537334b51e819361c8f",
+   "expect": "record",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "6c2091d784a12981",
+   "stdout_sha256": "85d323fdcb2f5f9f",
+   "tail": "hash 6c2091d784a12981",
+   "seconds": 5.0,
+   "log": "logs/corpus_v6.log",
+   "pass": true
+  },
+  {
+   "name": "corpus:v7",
+   "cmd": "gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -shared -fPIC src/rsi19.c -o OUT/bin/v7.so -lm -lpthread && /usr/bin/python3 engineering/corpus.py OUT/bin/v7.so OUT/corpus_v7.txt",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "record",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "6c2091d784a12981",
+   "stdout_sha256": "85d323fdcb2f5f9f",
+   "tail": "hash 6c2091d784a12981",
+   "seconds": 6.2,
+   "log": "logs/corpus_v7.log",
+   "pass": true
+  },
+  {
+   "name": "corpus:sse2",
+   "cmd": "gcc -O3 -march=x86-64 -std=gnu11 -ffp-contract=off -fno-math-errno -shared -fPIC src/rsi19.c -o OUT/bin/sse2.so -lm -lpthread && /usr/bin/python3 engineering/corpus.py OUT/bin/sse2.so OUT/corpus_sse2.txt",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "record",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": "6c2091d784a12981",
+   "stdout_sha256": "85d323fdcb2f5f9f",
+   "tail": "hash 6c2091d784a12981",
+   "seconds": 4.9,
+   "log": "logs/corpus_sse2.log",
+   "pass": true
+  },
+  {
+   "name": "independent_7200:0",
+   "cmd": "/usr/bin/python3 engineering/xcheck.py 0 3 2400",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "rc",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": null,
+   "stdout_sha256": "290e908e569d9cf6",
+   "tail": "shard 0: 2400 runs, 0 mismatches, coverage {(0, 0, 0): 1968, (0, 1, 0): 54, (0, 0, 1): 54, (2, 0, 0): 108, (0, 2, 0): 54, (1, 0, 0): 108, (0, 3, 0): 54}",
+   "seconds": 75.5,
+   "log": "logs/independent_7200_0.log",
+   "pass": true
+  },
+  {
+   "name": "independent_7200:1",
+   "cmd": "/usr/bin/python3 engineering/xcheck.py 1 3 2400",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "rc",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": null,
+   "stdout_sha256": "3bbc80e70b30df0d",
+   "tail": "shard 1: 2400 runs, 0 mismatches, coverage {(0, 0, 0): 1968, (0, 2, 0): 54, (2, 0, 0): 108, (1, 0, 0): 108, (0, 3, 0): 54, (0, 1, 0): 54, (0, 0, 1): 54}",
+   "seconds": 72.1,
+   "log": "logs/independent_7200_1.log",
+   "pass": true
+  },
+  {
+   "name": "independent_7200:2",
+   "cmd": "/usr/bin/python3 engineering/xcheck.py 2 3 2400",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "rc",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": null,
+   "stdout_sha256": "3bfb5cca7a469ef4",
+   "tail": "shard 2: 2400 runs, 0 mismatches, coverage {(0, 0, 0): 1968, (0, 3, 0): 54, (1, 0, 0): 108, (0, 1, 0): 54, (0, 0, 1): 54, (2, 0, 0): 108, (0, 2, 0): 54}",
+   "seconds": 71.1,
+   "log": "logs/independent_7200_2.log",
+   "pass": true
+  },
+  {
+   "name": "independent_expanded:0",
+   "cmd": "/usr/bin/python3 engineering/xcheck.py 0 6 14400",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "rc",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": null,
+   "stdout_sha256": "7354c12116ecb5e3",
+   "tail": "shard 0: 7200 runs, 0 mismatches, coverage {(0, 0, 0): 5892, (0, 1, 0): 327, (2, 0, 0): 654, (0, 3, 0): 327}",
+   "seconds": 207.4,
+   "log": "logs/independent_expanded_0.log",
+   "pass": true
+  },
+  {
+   "name": "independent_expanded:1",
+   "cmd": "/usr/bin/python3 engineering/xcheck.py 1 6 14400",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "rc",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": null,
+   "stdout_sha256": "ffb6f95a6168d432",
+   "tail": "shard 1: 7200 runs, 0 mismatches, coverage {(0, 0, 0): 5892, (0, 2, 0): 327, (1, 0, 0): 654, (0, 0, 1): 327}",
+   "seconds": 217.0,
+   "log": "logs/independent_expanded_1.log",
+   "pass": true
+  },
+  {
+   "name": "independent_expanded:2",
+   "cmd": "/usr/bin/python3 engineering/xcheck.py 2 6 14400",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "rc",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": null,
+   "stdout_sha256": "6ad27a9c98db4be4",
+   "tail": "shard 2: 7200 runs, 0 mismatches, coverage {(0, 0, 0): 5892, (0, 3, 0): 327, (0, 1, 0): 327, (2, 0, 0): 654}",
+   "seconds": 198.7,
+   "log": "logs/independent_expanded_2.log",
+   "pass": true
+  },
+  {
+   "name": "independent_expanded:3",
+   "cmd": "/usr/bin/python3 engineering/xcheck.py 3 6 14400",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "rc",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": null,
+   "stdout_sha256": "d9df1dcd5c8d6b4b",
+   "tail": "shard 3: 7200 runs, 0 mismatches, coverage {(0, 0, 0): 5892, (0, 0, 1): 327, (0, 2, 0): 327, (1, 0, 0): 654}",
+   "seconds": 214.7,
+   "log": "logs/independent_expanded_3.log",
+   "pass": true
+  },
+  {
+   "name": "independent_expanded:4",
+   "cmd": "/usr/bin/python3 engineering/xcheck.py 4 6 14400",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "rc",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": null,
+   "stdout_sha256": "6772359afae469f2",
+   "tail": "shard 4: 7200 runs, 0 mismatches, coverage {(0, 0, 0): 5892, (2, 0, 0): 654, (0, 3, 0): 327, (0, 1, 0): 327}",
+   "seconds": 176.8,
+   "log": "logs/independent_expanded_4.log",
+   "pass": true
+  },
+  {
+   "name": "independent_expanded:5",
+   "cmd": "/usr/bin/python3 engineering/xcheck.py 5 6 14400",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "rc",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": null,
+   "stdout_sha256": "e187bafac2906387",
+   "tail": "shard 5: 7200 runs, 0 mismatches, coverage {(0, 0, 0): 5892, (1, 0, 0): 654, (0, 0, 1): 327, (0, 2, 0): 327}",
+   "seconds": 184.4,
+   "log": "logs/independent_expanded_5.log",
+   "pass": true
+  },
+  {
+   "name": "boundary_invalid",
+   "cmd": "/usr/bin/python3 engineering/boundary.py",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "rc",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": null,
+   "stdout_sha256": "bbd6ca403b0493ee",
+   "tail": "gens 7, budget kept\nok   boundary dispatch 128\nok   extreme genome on dispatch 128: gens 7, budget kept\nok   zero budget: no work, no change\n57 checks, 0 failed",
+   "seconds": 3.4,
+   "log": "logs/boundary_invalid.log",
+   "pass": true
+  },
+  {
+   "name": "clean_build",
+   "cmd": "d=$(mktemp -d -p OUT) && STAGE19_BUILD=$d /usr/bin/python3 engineering/boundary.py && sha256sum $d/*.so && STAGE19_BUILD=$d/b /usr/bin/python3 -c \"import sys;sys.path.insert(0,'src');import lib19\" && cmp $d/*.so $d/b/*.so && echo identical rebuild",
+   "source": "src/rsi19.c",
+   "source_sha256": "9b1bc00482ff7dd677ca7134b3b71f52a63de818738019f388ae94fbbccb7d68",
+   "expect": "rc",
+   "ref": "v7",
+   "expect_rc": 0,
+   "exit": 0,
+   "output_hash": null,
+   "stdout_sha256": "1c133975b1948fd6",
+   "tail": ", 0 failed\nd1ac5b65569dae9e8bd6ca54f72e29dfe1de9bebd8c7c3482286cfceb7e45659  OUT/tmp.TyIsSGTugG/rsi19_562430458adadeed.so\nidentical rebuild",
+   "seconds": 12.0,
+   "log": "logs/clean_build.log",
+   "pass": true
+  }
+ ],
+ "corpus_vs_v7": {
+  "v0": {
+   "cases": 7200,
+   "by_tag[total,differing_from_v7]": {
+    "-": [
+     3108,
+     0
+    ],
+    "L": [
+     1299,
+     0
+    ],
+    "T": [
+     1818,
+     827
+    ],
+    "TL": [
+     813,
+     355
+    ],
+    "TW": [
+     48,
+     16
+    ],
+    "LW": [
+     36,
+     0
+    ],
+    "W": [
+     51,
+     0
+    ],
+    "TLW": [
+     27,
+     11
+    ]
+   },
+   "differing": 1209
+  },
+  "v1": {
+   "cases": 7200,
+   "by_tag[total,differing_from_v7]": {
+    "-": [
+     3108,
+     0
+    ],
+    "L": [
+     1299,
+     0
+    ],
+    "T": [
+     1818,
+     827
+    ],
+    "TL": [
+     813,
+     355
+    ],
+    "TW": [
+     48,
+     16
+    ],
+    "LW": [
+     36,
+     0
+    ],
+    "W": [
+     51,
+     0
+    ],
+    "TLW": [
+     27,
+     11
+    ]
+   },
+   "differing": 1209
+  },
+  "v3": {
+   "cases": 7200,
+   "by_tag[total,differing_from_v7]": {
+    "-": [
+     3108,
+     0
+    ],
+    "L": [
+     1299,
+     0
+    ],
+    "T": [
+     1818,
+     507
+    ],
+    "TL": [
+     813,
+     229
+    ],
+    "TW": [
+     48,
+     4
+    ],
+    "LW": [
+     36,
+     0
+    ],
+    "W": [
+     51,
+     0
+    ],
+    "TLW": [
+     27,
+     10
+    ]
+   },
+   "differing": 750
+  },
+  "v4": {
+   "cases": 7200,
+   "by_tag[total,differing_from_v7]": {
+    "-": [
+     3108,
+     0
+    ],
+    "L": [
+     1299,
+     0
+    ],
+    "T": [
+     1818,
+     0
+    ],
+    "TL": [
+     813,
+     0
+    ],
+    "TW": [
+     48,
+     0
+    ],
+    "LW": [
+     36,
+     0
+    ],
+    "W": [
+     51,
+     0
+    ],
+    "TLW": [
+     27,
+     0
+    ]
+   },
+   "differing": 0
+  },
+  "v5": {
+   "cases": 7200,
+   "by_tag[total,differing_from_v7]": {
+    "-": [
+     3108,
+     0
+    ],
+    "L": [
+     1299,
+     0
+    ],
+    "T": [
+     1818,
+     0
+    ],
+    "TL": [
+     813,
+     0
+    ],
+    "TW": [
+     48,
+     0
+    ],
+    "LW": [
+     36,
+     0
+    ],
+    "W": [
+     51,
+     0
+    ],
+    "TLW": [
+     27,
+     0
+    ]
+   },
+   "differing": 0
+  },
+  "v6": {
+   "cases": 7200,
+   "by_tag[total,differing_from_v7]": {
+    "-": [
+     3108,
+     0
+    ],
+    "L": [
+     1299,
+     0
+    ],
+    "T": [
+     1818,
+     0
+    ],
+    "TL": [
+     813,
+     0
+    ],
+    "TW": [
+     48,
+     0
+    ],
+    "LW": [
+     36,
+     0
+    ],
+    "W": [
+     51,
+     0
+    ],
+    "TLW": [
+     27,
+     0
+    ]
+   },
+   "differing": 0
+  },
+  "v7": {
+   "cases": 7200,
+   "by_tag[total,differing_from_v7]": {
+    "-": [
+     3108,
+     0
+    ],
+    "L": [
+     1299,
+     0
+    ],
+    "T": [
+     1818,
+     0
+    ],
+    "TL": [
+     813,
+     0
+    ],
+    "TW": [
+     48,
+     0
+    ],
+    "LW": [
+     36,
+     0
+    ],
+    "W": [
+     51,
+     0
+    ],
+    "TLW": [
+     27,
+     0
+    ]
+   },
+   "differing": 0
+  },
+  "sse2": {
+   "cases": 7200,
+   "by_tag[total,differing_from_v7]": {
+    "-": [
+     3108,
+     0
+    ],
+    "L": [
+     1299,
+     0
+    ],
+    "T": [
+     1818,
+     0
+    ],
+    "TL": [
+     813,
+     0
+    ],
+    "TW": [
+     48,
+     0
+    ],
+    "LW": [
+     36,
+     0
+    ],
+    "W": [
+     51,
+     0
+    ],
+    "TLW": [
+     27,
+     0
+    ]
+   },
+   "differing": 0
+  }
+ },
+ "tags": "T uses ts (bandit), L uses log, W wearing arms; - none",
+ "sources_unchanged_during_run": true,
+ "corpus_pass": true,
+ "passed": 42,
+ "total": 42
+}

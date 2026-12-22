@@ -1,0 +1,1942 @@
+$ gcc -O1 -fanalyzer -std=gnu11 -ffp-contract=off -fno-math-errno -c /root/stage19/repo/experiments/stage_19/src/rsi19.c -o /dev/null 2>&1 | tee /dev/stderr | grep -c 'Wanalyzer' | sed 's/^/analyzer warnings: /'
+--- stdout
+analyzer warnings: 10
+--- stderr
+/root/stage19/repo/experiments/stage_19/src/rsi19.c: In function ‘evalx’:
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:89:48: warning: stack-based buffer under-read [CWE-127] [-Wanalyzer-out-of-bounds]
+   89 |         for (int k = 1; k <= a; k++) allu &= un[sp - k];
+      |                                              ~~^~~~~~~~
+  ‘score_single’: events 1-2
+    │
+    │  573 | double score_single(const Family *f, uint64_t key, uint64_t seed, const Prog *p) { uint64_t o = 0; return run_one(f, key, seed, p, &o); }
+    │      |        ^~~~~~~~~~~~                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │      |        |                                                                                                  |
+    │      |        (1) entry to ‘score_single’                                                                        (2) calling ‘run_one’ from ‘score_single’
+    │
+    └──> ‘run_one’: events 3-4
+           │
+           │  238 | static double run_one(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+           │      |               ^~~~~~~
+           │      |               |
+           │      |               (3) entry to ‘run_one’
+           │  239 |     return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |                                                           |
+           │      |                                                           (4) following ‘false’ branch... ─>─┐
+           │      |                                                                                              │
+           │
+         ‘run_one’: events 5-6
+           │
+           │      |                                                                                              │
+           │      |┌─────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                                                            |
+           │      |└───────────────────────────────────────────────────────────────────────────────────────────────────────────>(5) ...to here
+           │      |                                                                                                             (6) following ‘true’ branch... ─>─┐
+           │      |                                                                                                                                               │
+           │
+         ‘run_one’: events 7-8
+           │
+           │      |                                                                                                                                               │
+           │      |┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                          |
+           │      |└─────────────────────────────────────────────────────────────────────────>(7) ...to here
+           │      |                                                                           (8) calling ‘run_binpack’ from ‘run_one’
+           │
+           └──> ‘run_binpack’: event 9
+                  │
+                  │  192 | static double run_binpack(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+                  │      |               ^~~~~~~~~~~
+                  │      |               |
+                  │      |               (9) entry to ‘run_binpack’
+                  │
+                ‘run_binpack’: event 10
+                  │
+                  │  194 |     double a[NFEAT][MAXN], s[MAXN]; int idx[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |                                                                                           ^
+                  │      |                                                                                           |
+                  │      |                                                                                           (10) following ‘true’ branch (when ‘k <= 9’)... ─>─┐
+                  │      |                                                                                                                                              │
+                  │
+                ‘run_binpack’: events 11-16
+                  │
+                  │      |                                                                                                                                              │
+                  │      |┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                  │  194 |│    double a[NFEAT][MAXN], s[MAXN]; int idx[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |│                                                                                                                  ^
+                  │      |│                                                                                                                  |
+                  │      |└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────>(11) ...to here
+                  │......
+                  │  198 |     for (int t = 0; t < T; t++) {
+                  │      |                     ~~~~~                                                                                          
+                  │      |                       |
+                  │      |                       (12) following ‘true’ branch (when ‘t < T’)... ─>─┐
+                  │      |                                                                         │
+                  │      |                                                                         │
+                  │      |┌────────────────────────────────────────────────────────────────────────┘
+                  │  199 |│        double x = f->lo0 + (f->lo1 - f->lo0) * ru(&g);
+                  │      |│                   ~~~~~~                                                                                          
+                  │      |│                    |
+                  │      |└───────────────────>(13) ...to here
+                  │......
+                  │  204 |         for (int b = 0; b < nb && c < MAXN - 1; b++) if (fill[b] + x <= 100) { idx[c] = b; a[F_m][c] = (100 - fill[b] - x) / 100; a[F_p][c] = cnt[b]; a[F_w][c] = fill[b] / 100; a[F_sd][c] = 0; c++; }
+                  │      |                         ~~~~~~~~~~~~~~~~~~~~~~                                                                     
+                  │      |                                |
+                  │      |                                (14) following ‘false’ branch... ─>─┐
+                  │      |                                                                    │
+                  │      |                                                                    │
+                  │      |┌───────────────────────────────────────────────────────────────────┘
+                  │  205 |│        if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |│           ~                                                                                                       
+                  │      |│           |
+                  │      |└──────────>(15) ...to here
+                  │      |            (16) following ‘true’ branch (when ‘nb <= 255’)... ─>─┐
+                  │      |                                                                  │
+                  │
+                ‘run_binpack’: events 17-18
+                  │
+                  │      |                                                                  │
+                  │      |┌─────────────────────────────────────────────────────────────────┘
+                  │  205 |│        if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |│                         ~~~~~~~^~~~
+                  │      |│                                |
+                  │      |└───────────────────────────────>(17) ...to here
+                  │......
+                  │  208 |         evalx(&p->S, feat, unif, c, s); *ops += (uint64_t)p->S.len * c;
+                  │      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  │      |         |
+                  │      |         (18) calling ‘evalx’ from ‘run_binpack’
+                  │
+                  └──> ‘evalx’: events 19-27
+                         │
+                         │   80 | static void evalx(const Expr *e, double *const feat[NFEAT], int unif, int n, double *restrict out) {
+                         │      |             ^~~~~
+                         │      |             |
+                         │      |             (19) entry to ‘evalx’
+                         │......
+                         │   83 |     int un[MAXNODE + 1], sp = 0;
+                         │      |         ~~   
+                         │      |         |
+                         │      |         (20) capacity: 164 bytes
+                         │   84 |     for (int i = e->len - 1; i >= 0; i--) {
+                         │      |                              ~~~~~~
+                         │      |                                |
+                         │      |                                (21) following ‘true’ branch (when ‘i >= 0’)... ─>─┐
+                         │      |                                                                                   │
+                         │      |                                                                                   │
+                         │      |┌──────────────────────────────────────────────────────────────────────────────────┘
+                         │   85 |│        int o = e->op[i];
+                         │      |│            ~
+                         │      |│            |
+                         │      |└───────────>(22) ...to here
+                         │   86 |         if (o == O_C) { p[sp] = &e->val[i]; un[sp++] = 1; continue; }
+                         │      |            ~ 
+                         │      |            |
+                         │      |            (23) following ‘false’ branch (when ‘o != 0’)... ─>─┐
+                         │      |                                                                │
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │   87 |│        if (o == O_F) { int f = (int)e->val[i]; p[sp] = feat[f]; un[sp++] = unif >> f & 1; continue; }
+                         │      |│           ~ 
+                         │      |│           |
+                         │      |└──────────>(24) ...to here
+                         │      |            (25) following ‘false’ branch (when ‘o != 1’)... ─>─┐
+                         │      |                                                                │
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │   88 |│        int a = AR[o], allu = 1;
+                         │      |│            ~
+                         │      |│            |
+                         │      |└───────────>(26) ...to here
+                         │   89 |         for (int k = 1; k <= a; k++) allu &= un[sp - k];
+                         │      |                         ~~~~~~
+                         │      |                           |
+                         │      |                           (27) following ‘true’ branch (when ‘k <= a’)... ─>─┐
+                         │      |                                                                              │
+                         │
+                       ‘evalx’: event 28
+                         │
+                         │      |                                                                              │
+                         │      |┌─────────────────────────────────────────────────────────────────────────────┘
+                         │   89 |│        for (int k = 1; k <= a; k++) allu &= un[sp - k];
+                         │      |│                                                ~~~^~~
+                         │      |│                                                   |
+                         │      |└──────────────────────────────────────────────────>(28) ...to here
+                         │
+                       ‘evalx’: event 29
+                         │
+                         │   89 |         for (int k = 1; k <= a; k++) allu &= un[sp - k];
+                         │      |                                              ~~^~~~~~~~
+                         │      |                                                |
+                         │      |                                                (29) ⚠️  out-of-bounds read from byte -4 till byte -1 but ‘un’ starts at byte 0
+                         │
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:89:48: note: valid subscripts for ‘un’ are ‘[0]’ to ‘[40]’
+
+  ┌───────────────────────┐
+  │read of ‘int’ (4 bytes)│
+  └───────────────────────┘
+              ^
+              │
+              │
+  ┌───────────────────────┐┌──────┬─────────────────────────────┬────────┐
+  │                       ││ [0]  │             ...             │  [40]  │
+  │  before valid range   │├──────┴─────────────────────────────┴────────┤
+  │                       ││           ‘un’ (type: ‘int[41]’)            │
+  └───────────────────────┘└─────────────────────────────────────────────┘
+  ├───────────┬───────────┤├──────────────────────┬──────────────────────┤
+              │                                   │
+  ╭───────────┴────────────╮              ╭───────┴───────╮
+  │⚠️  under-read of 4 bytes│              │size: 164 bytes│
+  ╰────────────────────────╯              ╰───────────────╯
+
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:89:48: warning: use of uninitialized value ‘un[<unknown>]’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+  ‘score_single’: events 1-2
+    │
+    │  573 | double score_single(const Family *f, uint64_t key, uint64_t seed, const Prog *p) { uint64_t o = 0; return run_one(f, key, seed, p, &o); }
+    │      |        ^~~~~~~~~~~~                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │      |        |                                                                                                  |
+    │      |        (1) entry to ‘score_single’                                                                        (2) calling ‘run_one’ from ‘score_single’
+    │
+    └──> ‘run_one’: events 3-4
+           │
+           │  238 | static double run_one(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+           │      |               ^~~~~~~
+           │      |               |
+           │      |               (3) entry to ‘run_one’
+           │  239 |     return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |                                                           |
+           │      |                                                           (4) following ‘false’ branch... ─>─┐
+           │      |                                                                                              │
+           │
+         ‘run_one’: events 5-6
+           │
+           │      |                                                                                              │
+           │      |┌─────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                                                            |
+           │      |└───────────────────────────────────────────────────────────────────────────────────────────────────────────>(5) ...to here
+           │      |                                                                                                             (6) following ‘true’ branch... ─>─┐
+           │      |                                                                                                                                               │
+           │
+         ‘run_one’: events 7-8
+           │
+           │      |                                                                                                                                               │
+           │      |┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                          |
+           │      |└─────────────────────────────────────────────────────────────────────────>(7) ...to here
+           │      |                                                                           (8) calling ‘run_binpack’ from ‘run_one’
+           │
+           └──> ‘run_binpack’: event 9
+                  │
+                  │  192 | static double run_binpack(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+                  │      |               ^~~~~~~~~~~
+                  │      |               |
+                  │      |               (9) entry to ‘run_binpack’
+                  │
+                ‘run_binpack’: event 10
+                  │
+                  │  194 |     double a[NFEAT][MAXN], s[MAXN]; int idx[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |                                                                                           ^
+                  │      |                                                                                           |
+                  │      |                                                                                           (10) following ‘true’ branch (when ‘k <= 9’)... ─>─┐
+                  │      |                                                                                                                                              │
+                  │
+                ‘run_binpack’: events 11-16
+                  │
+                  │      |                                                                                                                                              │
+                  │      |┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                  │  194 |│    double a[NFEAT][MAXN], s[MAXN]; int idx[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |│                                                                                                                  ^
+                  │      |│                                                                                                                  |
+                  │      |└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────>(11) ...to here
+                  │......
+                  │  198 |     for (int t = 0; t < T; t++) {
+                  │      |                     ~~~~~                                                                                          
+                  │      |                       |
+                  │      |                       (12) following ‘true’ branch (when ‘t < T’)... ─>─┐
+                  │      |                                                                         │
+                  │      |                                                                         │
+                  │      |┌────────────────────────────────────────────────────────────────────────┘
+                  │  199 |│        double x = f->lo0 + (f->lo1 - f->lo0) * ru(&g);
+                  │      |│                   ~~~~~~                                                                                          
+                  │      |│                    |
+                  │      |└───────────────────>(13) ...to here
+                  │......
+                  │  204 |         for (int b = 0; b < nb && c < MAXN - 1; b++) if (fill[b] + x <= 100) { idx[c] = b; a[F_m][c] = (100 - fill[b] - x) / 100; a[F_p][c] = cnt[b]; a[F_w][c] = fill[b] / 100; a[F_sd][c] = 0; c++; }
+                  │      |                         ~~~~~~~~~~~~~~~~~~~~~~                                                                     
+                  │      |                                |
+                  │      |                                (14) following ‘false’ branch... ─>─┐
+                  │      |                                                                    │
+                  │      |                                                                    │
+                  │      |┌───────────────────────────────────────────────────────────────────┘
+                  │  205 |│        if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |│           ~                                                                                                       
+                  │      |│           |
+                  │      |└──────────>(15) ...to here
+                  │      |            (16) following ‘true’ branch (when ‘nb <= 255’)... ─>─┐
+                  │      |                                                                  │
+                  │
+                ‘run_binpack’: events 17-18
+                  │
+                  │      |                                                                  │
+                  │      |┌─────────────────────────────────────────────────────────────────┘
+                  │  205 |│        if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |│                         ~~~~~~~^~~~
+                  │      |│                                |
+                  │      |└───────────────────────────────>(17) ...to here
+                  │......
+                  │  208 |         evalx(&p->S, feat, unif, c, s); *ops += (uint64_t)p->S.len * c;
+                  │      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  │      |         |
+                  │      |         (18) calling ‘evalx’ from ‘run_binpack’
+                  │
+                  └──> ‘evalx’: events 19-27
+                         │
+                         │   80 | static void evalx(const Expr *e, double *const feat[NFEAT], int unif, int n, double *restrict out) {
+                         │      |             ^~~~~
+                         │      |             |
+                         │      |             (19) entry to ‘evalx’
+                         │......
+                         │   83 |     int un[MAXNODE + 1], sp = 0;
+                         │      |         ~~   
+                         │      |         |
+                         │      |         (20) region created on stack here
+                         │   84 |     for (int i = e->len - 1; i >= 0; i--) {
+                         │      |                              ~~~~~~
+                         │      |                                |
+                         │      |                                (21) following ‘true’ branch (when ‘i >= 0’)... ─>─┐
+                         │      |                                                                                   │
+                         │      |                                                                                   │
+                         │      |┌──────────────────────────────────────────────────────────────────────────────────┘
+                         │   85 |│        int o = e->op[i];
+                         │      |│            ~
+                         │      |│            |
+                         │      |└───────────>(22) ...to here
+                         │   86 |         if (o == O_C) { p[sp] = &e->val[i]; un[sp++] = 1; continue; }
+                         │      |            ~ 
+                         │      |            |
+                         │      |            (23) following ‘false’ branch (when ‘o != 0’)... ─>─┐
+                         │      |                                                                │
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │   87 |│        if (o == O_F) { int f = (int)e->val[i]; p[sp] = feat[f]; un[sp++] = unif >> f & 1; continue; }
+                         │      |│           ~ 
+                         │      |│           |
+                         │      |└──────────>(24) ...to here
+                         │      |            (25) following ‘false’ branch (when ‘o != 1’)... ─>─┐
+                         │      |                                                                │
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │   88 |│        int a = AR[o], allu = 1;
+                         │      |│            ~
+                         │      |│            |
+                         │      |└───────────>(26) ...to here
+                         │   89 |         for (int k = 1; k <= a; k++) allu &= un[sp - k];
+                         │      |                         ~~~~~~
+                         │      |                           |
+                         │      |                           (27) following ‘true’ branch... ─>─┐
+                         │      |                                                              │
+                         │
+                       ‘evalx’: event 28
+                         │
+                         │      |                                                              │
+                         │      |┌─────────────────────────────────────────────────────────────┘
+                         │   89 |│        for (int k = 1; k <= a; k++) allu &= un[sp - k];
+                         │      |│                                                ~~~^~~
+                         │      |│                                                   |
+                         │      |└──────────────────────────────────────────────────>(28) ...to here
+                         │
+                       ‘evalx’: event 29
+                         │
+                         │   89 |         for (int k = 1; k <= a; k++) allu &= un[sp - k];
+                         │      |                                              ~~^~~~~~~~
+                         │      |                                                |
+                         │      |                                                (29) ⚠️  use of uninitialized value ‘un[<unknown>]’ here
+                         │
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:89:48: warning: stack-based buffer under-read [CWE-127] [-Wanalyzer-out-of-bounds]
+  ‘score_single’: events 1-2
+    │
+    │  573 | double score_single(const Family *f, uint64_t key, uint64_t seed, const Prog *p) { uint64_t o = 0; return run_one(f, key, seed, p, &o); }
+    │      |        ^~~~~~~~~~~~                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │      |        |                                                                                                  |
+    │      |        (1) entry to ‘score_single’                                                                        (2) calling ‘run_one’ from ‘score_single’
+    │
+    └──> ‘run_one’: events 3-4
+           │
+           │  238 | static double run_one(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+           │      |               ^~~~~~~
+           │      |               |
+           │      |               (3) entry to ‘run_one’
+           │  239 |     return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |                                                           |
+           │      |                                                           (4) following ‘false’ branch... ─>─┐
+           │      |                                                                                              │
+           │
+         ‘run_one’: events 5-6
+           │
+           │      |                                                                                              │
+           │      |┌─────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                                                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                                                              |
+           │      |└─────────────────────────────────────────────────────────────────────────────────────────────────────────────>(5) ...to here
+           │      |                                                                                                               (6) calling ‘run_dispatch’ from ‘run_one’
+           │
+           └──> ‘run_dispatch’: event 7
+                  │
+                  │  217 | static double run_dispatch(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+                  │      |               ^~~~~~~~~~~~
+                  │      |               |
+                  │      |               (7) entry to ‘run_dispatch’
+                  │
+                ‘run_dispatch’: event 8
+                  │
+                  │  219 |     double a[NFEAT][MAXN], s[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |                                                                            ^
+                  │      |                                                                            |
+                  │      |                                                                            (8) following ‘true’ branch (when ‘k <= 9’)... ─>─┐
+                  │      |                                                                                                                              │
+                  │
+                ‘run_dispatch’: events 9-10
+                  │
+                  │      |                                                                                                                              │
+                  │      |┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                  │  219 |│    double a[NFEAT][MAXN], s[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |│                                                                                                   ^
+                  │      |│                                                                                                   |
+                  │      |└──────────────────────────────────────────────────────────────────────────────────────────────────>(9) ...to here
+                  │......
+                  │  226 |     while (c) {
+                  │      |            ~                                                                                        
+                  │      |            |
+                  │      |            (10) following ‘true’ branch (when ‘c != 0’)... ─>─┐
+                  │      |                                                               │
+                  │
+                ‘run_dispatch’: event 11
+                  │
+                  │cc1:
+                  │ (11): ...to here
+                  │
+                ‘run_dispatch’: event 12
+                  │
+                  │  230 |         evalx(&p->S, feat, unif, c, s); *ops += (uint64_t)p->S.len * c;
+                  │      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  │      |         |
+                  │      |         (12) calling ‘evalx’ from ‘run_dispatch’
+                  │
+                  └──> ‘evalx’: events 13-14
+                         │
+                         │   80 | static void evalx(const Expr *e, double *const feat[NFEAT], int unif, int n, double *restrict out) {
+                         │      |             ^~~~~
+                         │      |             |
+                         │      |             (13) entry to ‘evalx’
+                         │......
+                         │   83 |     int un[MAXNODE + 1], sp = 0;
+                         │      |         ~~   
+                         │      |         |
+                         │      |         (14) capacity: 164 bytes
+                         │
+                  <──────┘
+                  │
+                ‘run_dispatch’: events 15-16
+                  │
+                  │  226 |     while (c) {
+                  │      |            ~
+                  │      |            |
+                  │      |            (16) following ‘true’ branch (when ‘c != 0’)... ─>─┐
+                  │      |                                                               │
+                  │......
+                  │      |                                                               │
+                  │      |┌──────────────────────────────────────────────────────────────┘
+                  │  230 |│        evalx(&p->S, feat, unif, c, s); *ops += (uint64_t)p->S.len * c;
+                  │      |│        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  │      |│        |
+                  │      |│        (15) returning to ‘run_dispatch’ from ‘evalx’
+                  │
+                ‘run_dispatch’: event 17
+                  │
+                  │cc1:
+                  │ (17): ...to here
+                  │
+                ‘run_dispatch’: event 18
+                  │
+                  │  230 |         evalx(&p->S, feat, unif, c, s); *ops += (uint64_t)p->S.len * c;
+                  │      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  │      |         |
+                  │      |         (18) calling ‘evalx’ from ‘run_dispatch’
+                  │
+                  └──> ‘evalx’: events 19-27
+                         │
+                         │   80 | static void evalx(const Expr *e, double *const feat[NFEAT], int unif, int n, double *restrict out) {
+                         │      |             ^~~~~
+                         │      |             |
+                         │      |             (19) entry to ‘evalx’
+                         │......
+                         │   83 |     int un[MAXNODE + 1], sp = 0;
+                         │      |         ~~   
+                         │      |         |
+                         │      |         (20) capacity: 164 bytes
+                         │   84 |     for (int i = e->len - 1; i >= 0; i--) {
+                         │      |                              ~~~~~~
+                         │      |                                |
+                         │      |                                (21) following ‘true’ branch (when ‘i >= 0’)... ─>─┐
+                         │      |                                                                                   │
+                         │      |                                                                                   │
+                         │      |┌──────────────────────────────────────────────────────────────────────────────────┘
+                         │   85 |│        int o = e->op[i];
+                         │      |│            ~
+                         │      |│            |
+                         │      |└───────────>(22) ...to here
+                         │   86 |         if (o == O_C) { p[sp] = &e->val[i]; un[sp++] = 1; continue; }
+                         │      |            ~ 
+                         │      |            |
+                         │      |            (23) following ‘false’ branch (when ‘o != 0’)... ─>─┐
+                         │      |                                                                │
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │   87 |│        if (o == O_F) { int f = (int)e->val[i]; p[sp] = feat[f]; un[sp++] = unif >> f & 1; continue; }
+                         │      |│           ~ 
+                         │      |│           |
+                         │      |└──────────>(24) ...to here
+                         │      |            (25) following ‘false’ branch (when ‘o != 1’)... ─>─┐
+                         │      |                                                                │
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │   88 |│        int a = AR[o], allu = 1;
+                         │      |│            ~
+                         │      |│            |
+                         │      |└───────────>(26) ...to here
+                         │   89 |         for (int k = 1; k <= a; k++) allu &= un[sp - k];
+                         │      |                         ~~~~~~
+                         │      |                           |
+                         │      |                           (27) following ‘true’ branch (when ‘k <= a’)... ─>─┐
+                         │      |                                                                              │
+                         │
+                       ‘evalx’: event 28
+                         │
+                         │      |                                                                              │
+                         │      |┌─────────────────────────────────────────────────────────────────────────────┘
+                         │   89 |│        for (int k = 1; k <= a; k++) allu &= un[sp - k];
+                         │      |│                                                ~~~^~~
+                         │      |│                                                   |
+                         │      |└──────────────────────────────────────────────────>(28) ...to here
+                         │
+                       ‘evalx’: event 29
+                         │
+                         │   89 |         for (int k = 1; k <= a; k++) allu &= un[sp - k];
+                         │      |                                              ~~^~~~~~~~
+                         │      |                                                |
+                         │      |                                                (29) ⚠️  out-of-bounds read from byte -4 till byte -1 but ‘un’ starts at byte 0
+                         │
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:89:48: note: valid subscripts for ‘un’ are ‘[0]’ to ‘[40]’
+
+  ┌───────────────────────┐
+  │read of ‘int’ (4 bytes)│
+  └───────────────────────┘
+              ^
+              │
+              │
+  ┌───────────────────────┐┌──────┬─────────────────────────────┬────────┐
+  │                       ││ [0]  │             ...             │  [40]  │
+  │  before valid range   │├──────┴─────────────────────────────┴────────┤
+  │                       ││           ‘un’ (type: ‘int[41]’)            │
+  └───────────────────────┘└─────────────────────────────────────────────┘
+  ├───────────┬───────────┤├──────────────────────┬──────────────────────┤
+              │                                   │
+  ╭───────────┴────────────╮              ╭───────┴───────╮
+  │⚠️  under-read of 4 bytes│              │size: 164 bytes│
+  ╰────────────────────────╯              ╰───────────────╯
+
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:92:23: warning: stack-based buffer under-read [CWE-127] [-Wanalyzer-out-of-bounds]
+   92 |         const double *x = p[sp - 1]; double *z = st[sp - a];
+      |                       ^
+  ‘score_single’: events 1-2
+    │
+    │  573 | double score_single(const Family *f, uint64_t key, uint64_t seed, const Prog *p) { uint64_t o = 0; return run_one(f, key, seed, p, &o); }
+    │      |        ^~~~~~~~~~~~                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │      |        |                                                                                                  |
+    │      |        (1) entry to ‘score_single’                                                                        (2) calling ‘run_one’ from ‘score_single’
+    │
+    └──> ‘run_one’: events 3-4
+           │
+           │  238 | static double run_one(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+           │      |               ^~~~~~~
+           │      |               |
+           │      |               (3) entry to ‘run_one’
+           │  239 |     return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |                                                           |
+           │      |                                                           (4) following ‘false’ branch... ─>─┐
+           │      |                                                                                              │
+           │
+         ‘run_one’: events 5-6
+           │
+           │      |                                                                                              │
+           │      |┌─────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                                                            |
+           │      |└───────────────────────────────────────────────────────────────────────────────────────────────────────────>(5) ...to here
+           │      |                                                                                                             (6) following ‘true’ branch... ─>─┐
+           │      |                                                                                                                                               │
+           │
+         ‘run_one’: events 7-8
+           │
+           │      |                                                                                                                                               │
+           │      |┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                          |
+           │      |└─────────────────────────────────────────────────────────────────────────>(7) ...to here
+           │      |                                                                           (8) calling ‘run_binpack’ from ‘run_one’
+           │
+           └──> ‘run_binpack’: event 9
+                  │
+                  │  192 | static double run_binpack(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+                  │      |               ^~~~~~~~~~~
+                  │      |               |
+                  │      |               (9) entry to ‘run_binpack’
+                  │
+                ‘run_binpack’: event 10
+                  │
+                  │  194 |     double a[NFEAT][MAXN], s[MAXN]; int idx[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |                                                                                           ^
+                  │      |                                                                                           |
+                  │      |                                                                                           (10) following ‘true’ branch (when ‘k <= 9’)... ─>─┐
+                  │      |                                                                                                                                              │
+                  │
+                ‘run_binpack’: events 11-16
+                  │
+                  │      |                                                                                                                                              │
+                  │      |┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                  │  194 |│    double a[NFEAT][MAXN], s[MAXN]; int idx[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |│                                                                                                                  ^
+                  │      |│                                                                                                                  |
+                  │      |└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────>(11) ...to here
+                  │......
+                  │  198 |     for (int t = 0; t < T; t++) {
+                  │      |                     ~~~~~                                                                                          
+                  │      |                       |
+                  │      |                       (12) following ‘true’ branch (when ‘t < T’)... ─>─┐
+                  │      |                                                                         │
+                  │      |                                                                         │
+                  │      |┌────────────────────────────────────────────────────────────────────────┘
+                  │  199 |│        double x = f->lo0 + (f->lo1 - f->lo0) * ru(&g);
+                  │      |│                   ~~~~~~                                                                                          
+                  │      |│                    |
+                  │      |└───────────────────>(13) ...to here
+                  │......
+                  │  204 |         for (int b = 0; b < nb && c < MAXN - 1; b++) if (fill[b] + x <= 100) { idx[c] = b; a[F_m][c] = (100 - fill[b] - x) / 100; a[F_p][c] = cnt[b]; a[F_w][c] = fill[b] / 100; a[F_sd][c] = 0; c++; }
+                  │      |                         ~~~~~~~~~~~~~~~~~~~~~~                                                                     
+                  │      |                                |
+                  │      |                                (14) following ‘false’ branch... ─>─┐
+                  │      |                                                                    │
+                  │      |                                                                    │
+                  │      |┌───────────────────────────────────────────────────────────────────┘
+                  │  205 |│        if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |│           ~                                                                                                       
+                  │      |│           |
+                  │      |└──────────>(15) ...to here
+                  │      |            (16) following ‘true’ branch (when ‘nb <= 255’)... ─>─┐
+                  │      |                                                                  │
+                  │
+                ‘run_binpack’: events 17-18
+                  │
+                  │      |                                                                  │
+                  │      |┌─────────────────────────────────────────────────────────────────┘
+                  │  205 |│        if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |│                         ~~~~~~~^~~~
+                  │      |│                                |
+                  │      |└───────────────────────────────>(17) ...to here
+                  │......
+                  │  208 |         evalx(&p->S, feat, unif, c, s); *ops += (uint64_t)p->S.len * c;
+                  │      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  │      |         |
+                  │      |         (18) calling ‘evalx’ from ‘run_binpack’
+                  │
+                  └──> ‘evalx’: events 19-27
+                         │
+                         │   80 | static void evalx(const Expr *e, double *const feat[NFEAT], int unif, int n, double *restrict out) {
+                         │      |             ^~~~~
+                         │      |             |
+                         │      |             (19) entry to ‘evalx’
+                         │   81 |     double st[MAXNODE + 1][MAXN] __attribute__((aligned(64)));
+                         │   82 |     const double *p[MAXNODE + 1];                                     /* slot value: a feature or the slot's own buffer */
+                         │      |                   ~
+                         │      |                   |
+                         │      |                   (20) capacity: 328 bytes
+                         │   83 |     int un[MAXNODE + 1], sp = 0;
+                         │   84 |     for (int i = e->len - 1; i >= 0; i--) {
+                         │      |                              ~~~~~~
+                         │      |                                |
+                         │      |                                (21) following ‘true’ branch (when ‘i >= 0’)... ─>─┐
+                         │      |                                                                                   │
+                         │      |                                                                                   │
+                         │      |┌──────────────────────────────────────────────────────────────────────────────────┘
+                         │   85 |│        int o = e->op[i];
+                         │      |│            ~
+                         │      |│            |
+                         │      |└───────────>(22) ...to here
+                         │   86 |         if (o == O_C) { p[sp] = &e->val[i]; un[sp++] = 1; continue; }
+                         │      |            ~ 
+                         │      |            |
+                         │      |            (23) following ‘false’ branch (when ‘o != 0’)... ─>─┐
+                         │      |                                                                │
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │   87 |│        if (o == O_F) { int f = (int)e->val[i]; p[sp] = feat[f]; un[sp++] = unif >> f & 1; continue; }
+                         │      |│           ~ 
+                         │      |│           |
+                         │      |└──────────>(24) ...to here
+                         │      |            (25) following ‘false’ branch (when ‘o != 1’)... ─>─┐
+                         │      |                                                                │
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │   88 |│        int a = AR[o], allu = 1;
+                         │      |│            ~
+                         │      |│            |
+                         │      |└───────────>(26) ...to here
+                         │......
+                         │   92 |         const double *x = p[sp - 1]; double *z = st[sp - a];
+                         │      |                       ~
+                         │      |                       |
+                         │      |                       (27) ⚠️  out-of-bounds read from byte -8 till byte -1 but ‘p’ starts at byte 0
+                         │
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:92:23: note: valid subscripts for ‘p’ are ‘[0]’ to ‘[40]’
+   92 |         const double *x = p[sp - 1]; double *z = st[sp - a];
+      |                       ^
+
+  ┌──────────────────────────────────┐
+  │read of ‘const double *’ (8 bytes)│
+  └──────────────────────────────────┘
+                   ^
+                   │
+                   │
+  ┌──────────────────────────────────┐┌─────────┬───────────┬────────────┐
+  │                                  ││   [0]   │    ...    │    [40]    │
+  │        before valid range        │├─────────┴───────────┴────────────┤
+  │                                  ││ ‘p’ (type: ‘const double *[41]’) │
+  └──────────────────────────────────┘└──────────────────────────────────┘
+  ├────────────────┬─────────────────┤├────────────────┬─────────────────┤
+                   │                                   │
+      ╭────────────┴───────────╮               ╭───────┴───────╮
+      │⚠️  under-read of 8 bytes│               │size: 328 bytes│
+      ╰────────────────────────╯               ╰───────────────╯
+
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:92:23: warning: stack-based buffer under-read [CWE-127] [-Wanalyzer-out-of-bounds]
+  ‘score_single’: events 1-2
+    │
+    │  573 | double score_single(const Family *f, uint64_t key, uint64_t seed, const Prog *p) { uint64_t o = 0; return run_one(f, key, seed, p, &o); }
+    │      |        ^~~~~~~~~~~~                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │      |        |                                                                                                  |
+    │      |        (1) entry to ‘score_single’                                                                        (2) calling ‘run_one’ from ‘score_single’
+    │
+    └──> ‘run_one’: events 3-4
+           │
+           │  238 | static double run_one(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+           │      |               ^~~~~~~
+           │      |               |
+           │      |               (3) entry to ‘run_one’
+           │  239 |     return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |                                                           |
+           │      |                                                           (4) following ‘false’ branch... ─>─┐
+           │      |                                                                                              │
+           │
+         ‘run_one’: events 5-6
+           │
+           │      |                                                                                              │
+           │      |┌─────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                                                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                                                              |
+           │      |└─────────────────────────────────────────────────────────────────────────────────────────────────────────────>(5) ...to here
+           │      |                                                                                                               (6) calling ‘run_dispatch’ from ‘run_one’
+           │
+           └──> ‘run_dispatch’: event 7
+                  │
+                  │  217 | static double run_dispatch(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+                  │      |               ^~~~~~~~~~~~
+                  │      |               |
+                  │      |               (7) entry to ‘run_dispatch’
+                  │
+                ‘run_dispatch’: event 8
+                  │
+                  │  219 |     double a[NFEAT][MAXN], s[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |                                                                            ^
+                  │      |                                                                            |
+                  │      |                                                                            (8) following ‘true’ branch (when ‘k <= 9’)... ─>─┐
+                  │      |                                                                                                                              │
+                  │
+                ‘run_dispatch’: events 9-10
+                  │
+                  │      |                                                                                                                              │
+                  │      |┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                  │  219 |│    double a[NFEAT][MAXN], s[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |│                                                                                                   ^
+                  │      |│                                                                                                   |
+                  │      |└──────────────────────────────────────────────────────────────────────────────────────────────────>(9) ...to here
+                  │......
+                  │  226 |     while (c) {
+                  │      |            ~                                                                                        
+                  │      |            |
+                  │      |            (10) following ‘true’ branch (when ‘c != 0’)... ─>─┐
+                  │      |                                                               │
+                  │
+                ‘run_dispatch’: event 11
+                  │
+                  │cc1:
+                  │ (11): ...to here
+                  │
+                ‘run_dispatch’: event 12
+                  │
+                  │  230 |         evalx(&p->S, feat, unif, c, s); *ops += (uint64_t)p->S.len * c;
+                  │      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  │      |         |
+                  │      |         (12) calling ‘evalx’ from ‘run_dispatch’
+                  │
+                  └──> ‘evalx’: events 13-14
+                         │
+                         │   80 | static void evalx(const Expr *e, double *const feat[NFEAT], int unif, int n, double *restrict out) {
+                         │      |             ^~~~~
+                         │      |             |
+                         │      |             (13) entry to ‘evalx’
+                         │   81 |     double st[MAXNODE + 1][MAXN] __attribute__((aligned(64)));
+                         │   82 |     const double *p[MAXNODE + 1];                                     /* slot value: a feature or the slot's own buffer */
+                         │      |                   ~
+                         │      |                   |
+                         │      |                   (14) capacity: 328 bytes
+                         │
+                  <──────┘
+                  │
+                ‘run_dispatch’: events 15-16
+                  │
+                  │  226 |     while (c) {
+                  │      |            ~
+                  │      |            |
+                  │      |            (16) following ‘true’ branch (when ‘c != 0’)... ─>─┐
+                  │      |                                                               │
+                  │......
+                  │      |                                                               │
+                  │      |┌──────────────────────────────────────────────────────────────┘
+                  │  230 |│        evalx(&p->S, feat, unif, c, s); *ops += (uint64_t)p->S.len * c;
+                  │      |│        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  │      |│        |
+                  │      |│        (15) returning to ‘run_dispatch’ from ‘evalx’
+                  │
+                ‘run_dispatch’: event 17
+                  │
+                  │cc1:
+                  │ (17): ...to here
+                  │
+                ‘run_dispatch’: event 18
+                  │
+                  │  230 |         evalx(&p->S, feat, unif, c, s); *ops += (uint64_t)p->S.len * c;
+                  │      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  │      |         |
+                  │      |         (18) calling ‘evalx’ from ‘run_dispatch’
+                  │
+                  └──> ‘evalx’: events 19-30
+                         │
+                         │   80 | static void evalx(const Expr *e, double *const feat[NFEAT], int unif, int n, double *restrict out) {
+                         │      |             ^~~~~
+                         │      |             |
+                         │      |             (19) entry to ‘evalx’
+                         │   81 |     double st[MAXNODE + 1][MAXN] __attribute__((aligned(64)));
+                         │   82 |     const double *p[MAXNODE + 1];                                     /* slot value: a feature or the slot's own buffer */
+                         │      |                   ~
+                         │      |                   |
+                         │      |                   (20) capacity: 328 bytes
+                         │   83 |     int un[MAXNODE + 1], sp = 0;
+                         │   84 |     for (int i = e->len - 1; i >= 0; i--) {
+                         │      |                              ~~~~~~
+                         │      |                                |
+                         │      |                                (21) following ‘true’ branch (when ‘i >= 0’)... ─>─┐
+                         │      |                                                                                   │
+                         │      |                                                                                   │
+                         │      |┌──────────────────────────────────────────────────────────────────────────────────┘
+                         │   85 |│        int o = e->op[i];
+                         │      |│            ~
+                         │      |│            |
+                         │      |└───────────>(22) ...to here
+                         │   86 |         if (o == O_C) { p[sp] = &e->val[i]; un[sp++] = 1; continue; }
+                         │      |            ~ 
+                         │      |            |
+                         │      |            (23) following ‘false’ branch (when ‘o != 0’)... ─>─┐
+                         │      |                                                                │
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │   87 |│        if (o == O_F) { int f = (int)e->val[i]; p[sp] = feat[f]; un[sp++] = unif >> f & 1; continue; }
+                         │      |│           ~ 
+                         │      |│           |
+                         │      |└──────────>(24) ...to here
+                         │      |            (25) following ‘false’ branch (when ‘o != 1’)... ─>─┐
+                         │      |                                                                │
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │   88 |│        int a = AR[o], allu = 1;
+                         │      |│            ~
+                         │      |│            |
+                         │      |└───────────>(26) ...to here
+                         │   89 |         for (int k = 1; k <= a; k++) allu &= un[sp - k];
+                         │      |                         ~~~~~~
+                         │      |                           |
+                         │      |                           (27) following ‘false’ branch (when ‘k > a’)... ─>─┐
+                         │      |                                                                              │
+                         │      |                                                                              │
+                         │      |┌─────────────────────────────────────────────────────────────────────────────┘
+                         │   90 |│        int m = allu ? 1 : n;
+                         │      |│                ~~~~~~~~~~~~
+                         │      |│                         |
+                         │      |└────────────────────────>(28) ...to here
+                         │      |                          (29) following ‘false’ branch (when ‘allu != 0’)... ─>─┐
+                         │      |                                                                                 │
+                         │      |                                                                                 │
+                         │      |┌────────────────────────────────────────────────────────────────────────────────┘
+                         │   91 |│        if (!allu) for (int k = 1; k <= a; k++) if (un[sp - k]) { double v = p[sp - k][0], *d = st[sp - k]; for (int j = 0; j < n; j++) d[j] = v; p[sp - k] = d; }
+                         │   92 |│        const double *x = p[sp - 1]; double *z = st[sp - a];
+                         │      |│                            ~~~~~~
+                         │      |│                               |
+                         │      |└──────────────────────────────>(30) ...to here
+                         │
+                       ‘evalx’: event 31
+                         │
+                         │   92 |         const double *x = p[sp - 1]; double *z = st[sp - a];
+                         │      |                       ^
+                         │      |                       |
+                         │      |                       (31) ⚠️  out-of-bounds read from byte -8 till byte -1 but ‘p’ starts at byte 0
+                         │
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:92:23: note: valid subscripts for ‘p’ are ‘[0]’ to ‘[40]’
+
+  ┌──────────────────────────────────┐
+  │read of ‘const double *’ (8 bytes)│
+  └──────────────────────────────────┘
+                   ^
+                   │
+                   │
+  ┌──────────────────────────────────┐┌─────────┬───────────┬────────────┐
+  │                                  ││   [0]   │    ...    │    [40]    │
+  │        before valid range        │├─────────┴───────────┴────────────┤
+  │                                  ││ ‘p’ (type: ‘const double *[41]’) │
+  └──────────────────────────────────┘└──────────────────────────────────┘
+  ├────────────────┬─────────────────┤├────────────────┬─────────────────┤
+                   │                                   │
+      ╭────────────┴───────────╮               ╭───────┴───────╮
+      │⚠️  under-read of 8 bytes│               │size: 328 bytes│
+      ╰────────────────────────╯               ╰───────────────╯
+
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:102:27: warning: stack-based buffer under-read [CWE-127] [-Wanalyzer-out-of-bounds]
+  102 |             const double *y = p[sp - 2];
+      |                           ^
+  ‘score_single’: events 1-2
+    │
+    │  573 | double score_single(const Family *f, uint64_t key, uint64_t seed, const Prog *p) { uint64_t o = 0; return run_one(f, key, seed, p, &o); }
+    │      |        ^~~~~~~~~~~~                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │      |        |                                                                                                  |
+    │      |        (1) entry to ‘score_single’                                                                        (2) calling ‘run_one’ from ‘score_single’
+    │
+    └──> ‘run_one’: events 3-4
+           │
+           │  238 | static double run_one(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+           │      |               ^~~~~~~
+           │      |               |
+           │      |               (3) entry to ‘run_one’
+           │  239 |     return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |                                                           |
+           │      |                                                           (4) following ‘false’ branch... ─>─┐
+           │      |                                                                                              │
+           │
+         ‘run_one’: events 5-6
+           │
+           │      |                                                                                              │
+           │      |┌─────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                                                            |
+           │      |└───────────────────────────────────────────────────────────────────────────────────────────────────────────>(5) ...to here
+           │      |                                                                                                             (6) following ‘true’ branch... ─>─┐
+           │      |                                                                                                                                               │
+           │
+         ‘run_one’: events 7-8
+           │
+           │      |                                                                                                                                               │
+           │      |┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                          |
+           │      |└─────────────────────────────────────────────────────────────────────────>(7) ...to here
+           │      |                                                                           (8) calling ‘run_binpack’ from ‘run_one’
+           │
+           └──> ‘run_binpack’: event 9
+                  │
+                  │  192 | static double run_binpack(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+                  │      |               ^~~~~~~~~~~
+                  │      |               |
+                  │      |               (9) entry to ‘run_binpack’
+                  │
+                ‘run_binpack’: event 10
+                  │
+                  │  194 |     double a[NFEAT][MAXN], s[MAXN]; int idx[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |                                                                                           ^
+                  │      |                                                                                           |
+                  │      |                                                                                           (10) following ‘true’ branch (when ‘k <= 9’)... ─>─┐
+                  │      |                                                                                                                                              │
+                  │
+                ‘run_binpack’: events 11-16
+                  │
+                  │      |                                                                                                                                              │
+                  │      |┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                  │  194 |│    double a[NFEAT][MAXN], s[MAXN]; int idx[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |│                                                                                                                  ^
+                  │      |│                                                                                                                  |
+                  │      |└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────>(11) ...to here
+                  │......
+                  │  198 |     for (int t = 0; t < T; t++) {
+                  │      |                     ~~~~~                                                                                          
+                  │      |                       |
+                  │      |                       (12) following ‘true’ branch (when ‘t < T’)... ─>─┐
+                  │      |                                                                         │
+                  │      |                                                                         │
+                  │      |┌────────────────────────────────────────────────────────────────────────┘
+                  │  199 |│        double x = f->lo0 + (f->lo1 - f->lo0) * ru(&g);
+                  │      |│                   ~~~~~~                                                                                          
+                  │      |│                    |
+                  │      |└───────────────────>(13) ...to here
+                  │......
+                  │  204 |         for (int b = 0; b < nb && c < MAXN - 1; b++) if (fill[b] + x <= 100) { idx[c] = b; a[F_m][c] = (100 - fill[b] - x) / 100; a[F_p][c] = cnt[b]; a[F_w][c] = fill[b] / 100; a[F_sd][c] = 0; c++; }
+                  │      |                         ~~~~~~~~~~~~~~~~~~~~~~                                                                     
+                  │      |                                |
+                  │      |                                (14) following ‘false’ branch... ─>─┐
+                  │      |                                                                    │
+                  │      |                                                                    │
+                  │      |┌───────────────────────────────────────────────────────────────────┘
+                  │  205 |│        if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |│           ~                                                                                                       
+                  │      |│           |
+                  │      |└──────────>(15) ...to here
+                  │      |            (16) following ‘true’ branch (when ‘nb <= 255’)... ─>─┐
+                  │      |                                                                  │
+                  │
+                ‘run_binpack’: events 17-18
+                  │
+                  │      |                                                                  │
+                  │      |┌─────────────────────────────────────────────────────────────────┘
+                  │  205 |│        if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |│                         ~~~~~~~^~~~
+                  │      |│                                |
+                  │      |└───────────────────────────────>(17) ...to here
+                  │......
+                  │  208 |         evalx(&p->S, feat, unif, c, s); *ops += (uint64_t)p->S.len * c;
+                  │      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  │      |         |
+                  │      |         (18) calling ‘evalx’ from ‘run_binpack’
+                  │
+                  └──> ‘evalx’: events 19-30
+                         │
+                         │   80 | static void evalx(const Expr *e, double *const feat[NFEAT], int unif, int n, double *restrict out) {
+                         │      |             ^~~~~
+                         │      |             |
+                         │      |             (19) entry to ‘evalx’
+                         │   81 |     double st[MAXNODE + 1][MAXN] __attribute__((aligned(64)));
+                         │   82 |     const double *p[MAXNODE + 1];                                     /* slot value: a feature or the slot's own buffer */
+                         │      |                   ~
+                         │      |                   |
+                         │      |                   (20) capacity: 328 bytes
+                         │   83 |     int un[MAXNODE + 1], sp = 0;
+                         │   84 |     for (int i = e->len - 1; i >= 0; i--) {
+                         │      |                              ~~~~~~
+                         │      |                                |
+                         │      |                                (21) following ‘true’ branch (when ‘i >= 0’)... ─>─┐
+                         │      |                                                                                   │
+                         │      |                                                                                   │
+                         │      |┌──────────────────────────────────────────────────────────────────────────────────┘
+                         │   85 |│        int o = e->op[i];
+                         │      |│            ~
+                         │      |│            |
+                         │      |└───────────>(22) ...to here
+                         │   86 |         if (o == O_C) { p[sp] = &e->val[i]; un[sp++] = 1; continue; }
+                         │      |            ~ 
+                         │      |            |
+                         │      |            (23) following ‘false’ branch (when ‘o != 0’)... ─>─┐
+                         │      |                                                                │
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │   87 |│        if (o == O_F) { int f = (int)e->val[i]; p[sp] = feat[f]; un[sp++] = unif >> f & 1; continue; }
+                         │      |│           ~ 
+                         │      |│           |
+                         │      |└──────────>(24) ...to here
+                         │      |            (25) following ‘false’ branch (when ‘o != 1’)... ─>─┐
+                         │      |                                                                │
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │   88 |│        int a = AR[o], allu = 1;
+                         │      |│            ~
+                         │      |│            |
+                         │      |└───────────>(26) ...to here
+                         │......
+                         │   94 |         if (a == 1) {
+                         │      |            ~ 
+                         │      |            |
+                         │      |            (27) following ‘false’ branch (when ‘a != 1’)... ─>─┐
+                         │      |                                                                │
+                         │......
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │  101 |│        } else if (a == 2) {
+                         │      |│                  ~
+                         │      |│                  |
+                         │      |└─────────────────>(28) ...to here
+                         │      |                   (29) following ‘true’ branch (when ‘a == 2’)... ─>─┐
+                         │      |                                                                      │
+                         │      |                                                                      │
+                         │      |┌─────────────────────────────────────────────────────────────────────┘
+                         │  102 |│            const double *y = p[sp - 2];
+                         │      |│                                ~~~~~~
+                         │      |│                                   |
+                         │      |└──────────────────────────────────>(30) ...to here
+                         │
+                       ‘evalx’: event 31
+                         │
+                         │  102 |             const double *y = p[sp - 2];
+                         │      |                           ^
+                         │      |                           |
+                         │      |                           (31) ⚠️  out-of-bounds read from byte -16 till byte -9 but ‘p’ starts at byte 0
+                         │
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:102:27: note: valid subscripts for ‘p’ are ‘[0]’ to ‘[40]’
+
+  ┌──────────────────────────────────┐
+  │read of ‘const double *’ (8 bytes)│
+  └──────────────────────────────────┘
+                   ^
+                   │
+                   │
+  ┌──────────────────────────────────┐  ┌─────────┬─────────┬────────────┐
+  │                                  │  │   [0]   │   ...   │    [40]    │
+  │        before valid range        │  ├─────────┴─────────┴────────────┤
+  │                                  │  │‘p’ (type: ‘const double *[41]’)│
+  └──────────────────────────────────┘  └────────────────────────────────┘
+  ├────────────────┬─────────────────┤├┤├───────────────┬────────────────┤
+                   │                  │                 │
+      ╭────────────┴───────────╮  ╭───┴───╮     ╭───────┴───────╮
+      │⚠️  under-read of 8 bytes│  │8 bytes│     │size: 328 bytes│
+      ╰────────────────────────╯  ╰───────╯     ╰───────────────╯
+
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:111:32: warning: stack-based buffer under-read [CWE-127] [-Wanalyzer-out-of-bounds]
+  111 |         } else { const double *y = p[sp - 2], *w = p[sp - 3]; EACH(x[j] > 0 ? y[j] : w[j]); }
+      |                                ^
+  ‘score_single’: events 1-2
+    │
+    │  573 | double score_single(const Family *f, uint64_t key, uint64_t seed, const Prog *p) { uint64_t o = 0; return run_one(f, key, seed, p, &o); }
+    │      |        ^~~~~~~~~~~~                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │      |        |                                                                                                  |
+    │      |        (1) entry to ‘score_single’                                                                        (2) calling ‘run_one’ from ‘score_single’
+    │
+    └──> ‘run_one’: events 3-4
+           │
+           │  238 | static double run_one(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+           │      |               ^~~~~~~
+           │      |               |
+           │      |               (3) entry to ‘run_one’
+           │  239 |     return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |                                                           |
+           │      |                                                           (4) following ‘false’ branch... ─>─┐
+           │      |                                                                                              │
+           │
+         ‘run_one’: events 5-6
+           │
+           │      |                                                                                              │
+           │      |┌─────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                                                            |
+           │      |└───────────────────────────────────────────────────────────────────────────────────────────────────────────>(5) ...to here
+           │      |                                                                                                             (6) following ‘true’ branch... ─>─┐
+           │      |                                                                                                                                               │
+           │
+         ‘run_one’: events 7-8
+           │
+           │      |                                                                                                                                               │
+           │      |┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                          |
+           │      |└─────────────────────────────────────────────────────────────────────────>(7) ...to here
+           │      |                                                                           (8) calling ‘run_binpack’ from ‘run_one’
+           │
+           └──> ‘run_binpack’: event 9
+                  │
+                  │  192 | static double run_binpack(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+                  │      |               ^~~~~~~~~~~
+                  │      |               |
+                  │      |               (9) entry to ‘run_binpack’
+                  │
+                ‘run_binpack’: event 10
+                  │
+                  │  194 |     double a[NFEAT][MAXN], s[MAXN]; int idx[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |                                                                                           ^
+                  │      |                                                                                           |
+                  │      |                                                                                           (10) following ‘true’ branch (when ‘k <= 9’)... ─>─┐
+                  │      |                                                                                                                                              │
+                  │
+                ‘run_binpack’: events 11-16
+                  │
+                  │      |                                                                                                                                              │
+                  │      |┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                  │  194 |│    double a[NFEAT][MAXN], s[MAXN]; int idx[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |│                                                                                                                  ^
+                  │      |│                                                                                                                  |
+                  │      |└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────>(11) ...to here
+                  │......
+                  │  198 |     for (int t = 0; t < T; t++) {
+                  │      |                     ~~~~~                                                                                          
+                  │      |                       |
+                  │      |                       (12) following ‘true’ branch (when ‘t < T’)... ─>─┐
+                  │      |                                                                         │
+                  │      |                                                                         │
+                  │      |┌────────────────────────────────────────────────────────────────────────┘
+                  │  199 |│        double x = f->lo0 + (f->lo1 - f->lo0) * ru(&g);
+                  │      |│                   ~~~~~~                                                                                          
+                  │      |│                    |
+                  │      |└───────────────────>(13) ...to here
+                  │......
+                  │  204 |         for (int b = 0; b < nb && c < MAXN - 1; b++) if (fill[b] + x <= 100) { idx[c] = b; a[F_m][c] = (100 - fill[b] - x) / 100; a[F_p][c] = cnt[b]; a[F_w][c] = fill[b] / 100; a[F_sd][c] = 0; c++; }
+                  │      |                         ~~~~~~~~~~~~~~~~~~~~~~                                                                     
+                  │      |                                |
+                  │      |                                (14) following ‘false’ branch... ─>─┐
+                  │      |                                                                    │
+                  │      |                                                                    │
+                  │      |┌───────────────────────────────────────────────────────────────────┘
+                  │  205 |│        if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |│           ~                                                                                                       
+                  │      |│           |
+                  │      |└──────────>(15) ...to here
+                  │      |            (16) following ‘true’ branch (when ‘nb <= 255’)... ─>─┐
+                  │      |                                                                  │
+                  │
+                ‘run_binpack’: events 17-18
+                  │
+                  │      |                                                                  │
+                  │      |┌─────────────────────────────────────────────────────────────────┘
+                  │  205 |│        if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |│                         ~~~~~~~^~~~
+                  │      |│                                |
+                  │      |└───────────────────────────────>(17) ...to here
+                  │......
+                  │  208 |         evalx(&p->S, feat, unif, c, s); *ops += (uint64_t)p->S.len * c;
+                  │      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  │      |         |
+                  │      |         (18) calling ‘evalx’ from ‘run_binpack’
+                  │
+                  └──> ‘evalx’: events 19-30
+                         │
+                         │   80 | static void evalx(const Expr *e, double *const feat[NFEAT], int unif, int n, double *restrict out) {
+                         │      |             ^~~~~
+                         │      |             |
+                         │      |             (19) entry to ‘evalx’
+                         │   81 |     double st[MAXNODE + 1][MAXN] __attribute__((aligned(64)));
+                         │   82 |     const double *p[MAXNODE + 1];                                     /* slot value: a feature or the slot's own buffer */
+                         │      |                   ~
+                         │      |                   |
+                         │      |                   (20) capacity: 328 bytes
+                         │   83 |     int un[MAXNODE + 1], sp = 0;
+                         │   84 |     for (int i = e->len - 1; i >= 0; i--) {
+                         │      |                              ~~~~~~
+                         │      |                                |
+                         │      |                                (21) following ‘true’ branch (when ‘i >= 0’)... ─>─┐
+                         │      |                                                                                   │
+                         │      |                                                                                   │
+                         │      |┌──────────────────────────────────────────────────────────────────────────────────┘
+                         │   85 |│        int o = e->op[i];
+                         │      |│            ~
+                         │      |│            |
+                         │      |└───────────>(22) ...to here
+                         │   86 |         if (o == O_C) { p[sp] = &e->val[i]; un[sp++] = 1; continue; }
+                         │      |            ~ 
+                         │      |            |
+                         │      |            (23) following ‘false’ branch (when ‘o != 0’)... ─>─┐
+                         │      |                                                                │
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │   87 |│        if (o == O_F) { int f = (int)e->val[i]; p[sp] = feat[f]; un[sp++] = unif >> f & 1; continue; }
+                         │      |│           ~ 
+                         │      |│           |
+                         │      |└──────────>(24) ...to here
+                         │      |            (25) following ‘false’ branch (when ‘o != 1’)... ─>─┐
+                         │      |                                                                │
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │   88 |│        int a = AR[o], allu = 1;
+                         │      |│            ~
+                         │      |│            |
+                         │      |└───────────>(26) ...to here
+                         │......
+                         │   94 |         if (a == 1) {
+                         │      |            ~ 
+                         │      |            |
+                         │      |            (27) following ‘false’ branch (when ‘a != 1’)... ─>─┐
+                         │      |                                                                │
+                         │......
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │  101 |│        } else if (a == 2) {
+                         │      |│                  ~
+                         │      |│                  |
+                         │      |└─────────────────>(28) ...to here
+                         │      |                   (29) following ‘false’ branch (when ‘a != 2’)... ─>─┐
+                         │      |                                                                       │
+                         │......
+                         │      |                                                                       │
+                         │      |┌──────────────────────────────────────────────────────────────────────┘
+                         │  111 |│        } else { const double *y = p[sp - 2], *w = p[sp - 3]; EACH(x[j] > 0 ? y[j] : w[j]); }
+                         │      |│                                     ~~~~~~
+                         │      |│                                        |
+                         │      |└───────────────────────────────────────>(30) ...to here
+                         │
+                       ‘evalx’: event 31
+                         │
+                         │  111 |         } else { const double *y = p[sp - 2], *w = p[sp - 3]; EACH(x[j] > 0 ? y[j] : w[j]); }
+                         │      |                                ^
+                         │      |                                |
+                         │      |                                (31) ⚠️  out-of-bounds read from byte -16 till byte -9 but ‘p’ starts at byte 0
+                         │
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:111:32: note: valid subscripts for ‘p’ are ‘[0]’ to ‘[40]’
+
+  ┌──────────────────────────────────┐
+  │read of ‘const double *’ (8 bytes)│
+  └──────────────────────────────────┘
+                   ^
+                   │
+                   │
+  ┌──────────────────────────────────┐  ┌─────────┬─────────┬────────────┐
+  │                                  │  │   [0]   │   ...   │    [40]    │
+  │        before valid range        │  ├─────────┴─────────┴────────────┤
+  │                                  │  │‘p’ (type: ‘const double *[41]’)│
+  └──────────────────────────────────┘  └────────────────────────────────┘
+  ├────────────────┬─────────────────┤├┤├───────────────┬────────────────┤
+                   │                  │                 │
+      ╭────────────┴───────────╮  ╭───┴───╮     ╭───────┴───────╮
+      │⚠️  under-read of 8 bytes│  │8 bytes│     │size: 328 bytes│
+      ╰────────────────────────╯  ╰───────╯     ╰───────────────╯
+
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:111:48: warning: stack-based buffer under-read [CWE-127] [-Wanalyzer-out-of-bounds]
+  111 |         } else { const double *y = p[sp - 2], *w = p[sp - 3]; EACH(x[j] > 0 ? y[j] : w[j]); }
+      |                                                ^
+  ‘score_single’: events 1-2
+    │
+    │  573 | double score_single(const Family *f, uint64_t key, uint64_t seed, const Prog *p) { uint64_t o = 0; return run_one(f, key, seed, p, &o); }
+    │      |        ^~~~~~~~~~~~                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │      |        |                                                                                                  |
+    │      |        (1) entry to ‘score_single’                                                                        (2) calling ‘run_one’ from ‘score_single’
+    │
+    └──> ‘run_one’: events 3-4
+           │
+           │  238 | static double run_one(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+           │      |               ^~~~~~~
+           │      |               |
+           │      |               (3) entry to ‘run_one’
+           │  239 |     return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |                                                           |
+           │      |                                                           (4) following ‘false’ branch... ─>─┐
+           │      |                                                                                              │
+           │
+         ‘run_one’: events 5-6
+           │
+           │      |                                                                                              │
+           │      |┌─────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                                                            |
+           │      |└───────────────────────────────────────────────────────────────────────────────────────────────────────────>(5) ...to here
+           │      |                                                                                                             (6) following ‘true’ branch... ─>─┐
+           │      |                                                                                                                                               │
+           │
+         ‘run_one’: events 7-8
+           │
+           │      |                                                                                                                                               │
+           │      |┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                          |
+           │      |└─────────────────────────────────────────────────────────────────────────>(7) ...to here
+           │      |                                                                           (8) calling ‘run_binpack’ from ‘run_one’
+           │
+           └──> ‘run_binpack’: event 9
+                  │
+                  │  192 | static double run_binpack(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+                  │      |               ^~~~~~~~~~~
+                  │      |               |
+                  │      |               (9) entry to ‘run_binpack’
+                  │
+                ‘run_binpack’: event 10
+                  │
+                  │  194 |     double a[NFEAT][MAXN], s[MAXN]; int idx[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |                                                                                           ^
+                  │      |                                                                                           |
+                  │      |                                                                                           (10) following ‘true’ branch (when ‘k <= 9’)... ─>─┐
+                  │      |                                                                                                                                              │
+                  │
+                ‘run_binpack’: events 11-16
+                  │
+                  │      |                                                                                                                                              │
+                  │      |┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                  │  194 |│    double a[NFEAT][MAXN], s[MAXN]; int idx[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |│                                                                                                                  ^
+                  │      |│                                                                                                                  |
+                  │      |└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────>(11) ...to here
+                  │......
+                  │  198 |     for (int t = 0; t < T; t++) {
+                  │      |                     ~~~~~                                                                                          
+                  │      |                       |
+                  │      |                       (12) following ‘true’ branch (when ‘t < T’)... ─>─┐
+                  │      |                                                                         │
+                  │      |                                                                         │
+                  │      |┌────────────────────────────────────────────────────────────────────────┘
+                  │  199 |│        double x = f->lo0 + (f->lo1 - f->lo0) * ru(&g);
+                  │      |│                   ~~~~~~                                                                                          
+                  │      |│                    |
+                  │      |└───────────────────>(13) ...to here
+                  │......
+                  │  204 |         for (int b = 0; b < nb && c < MAXN - 1; b++) if (fill[b] + x <= 100) { idx[c] = b; a[F_m][c] = (100 - fill[b] - x) / 100; a[F_p][c] = cnt[b]; a[F_w][c] = fill[b] / 100; a[F_sd][c] = 0; c++; }
+                  │      |                         ~~~~~~~~~~~~~~~~~~~~~~                                                                     
+                  │      |                                |
+                  │      |                                (14) following ‘false’ branch... ─>─┐
+                  │      |                                                                    │
+                  │      |                                                                    │
+                  │      |┌───────────────────────────────────────────────────────────────────┘
+                  │  205 |│        if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |│           ~                                                                                                       
+                  │      |│           |
+                  │      |└──────────>(15) ...to here
+                  │      |            (16) following ‘true’ branch (when ‘nb <= 255’)... ─>─┐
+                  │      |                                                                  │
+                  │
+                ‘run_binpack’: events 17-18
+                  │
+                  │      |                                                                  │
+                  │      |┌─────────────────────────────────────────────────────────────────┘
+                  │  205 |│        if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |│                         ~~~~~~~^~~~
+                  │      |│                                |
+                  │      |└───────────────────────────────>(17) ...to here
+                  │......
+                  │  208 |         evalx(&p->S, feat, unif, c, s); *ops += (uint64_t)p->S.len * c;
+                  │      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  │      |         |
+                  │      |         (18) calling ‘evalx’ from ‘run_binpack’
+                  │
+                  └──> ‘evalx’: events 19-31
+                         │
+                         │   80 | static void evalx(const Expr *e, double *const feat[NFEAT], int unif, int n, double *restrict out) {
+                         │      |             ^~~~~
+                         │      |             |
+                         │      |             (19) entry to ‘evalx’
+                         │   81 |     double st[MAXNODE + 1][MAXN] __attribute__((aligned(64)));
+                         │   82 |     const double *p[MAXNODE + 1];                                     /* slot value: a feature or the slot's own buffer */
+                         │      |                   ~
+                         │      |                   |
+                         │      |                   (20) capacity: 328 bytes
+                         │   83 |     int un[MAXNODE + 1], sp = 0;
+                         │   84 |     for (int i = e->len - 1; i >= 0; i--) {
+                         │      |                              ~~~~~~
+                         │      |                                |
+                         │      |                                (21) following ‘true’ branch (when ‘i >= 0’)... ─>─┐
+                         │      |                                                                                   │
+                         │      |                                                                                   │
+                         │      |┌──────────────────────────────────────────────────────────────────────────────────┘
+                         │   85 |│        int o = e->op[i];
+                         │      |│            ~
+                         │      |│            |
+                         │      |└───────────>(22) ...to here
+                         │   86 |         if (o == O_C) { p[sp] = &e->val[i]; un[sp++] = 1; continue; }
+                         │      |            ~ 
+                         │      |            |
+                         │      |            (23) following ‘false’ branch (when ‘o != 0’)... ─>─┐
+                         │      |                                                                │
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │   87 |│        if (o == O_F) { int f = (int)e->val[i]; p[sp] = feat[f]; un[sp++] = unif >> f & 1; continue; }
+                         │      |│           ~ 
+                         │      |│           |
+                         │      |└──────────>(24) ...to here
+                         │      |            (25) following ‘false’ branch (when ‘o != 1’)... ─>─┐
+                         │      |                                                                │
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │   88 |│        int a = AR[o], allu = 1;
+                         │      |│            ~
+                         │      |│            |
+                         │      |└───────────>(26) ...to here
+                         │......
+                         │   94 |         if (a == 1) {
+                         │      |            ~ 
+                         │      |            |
+                         │      |            (27) following ‘false’ branch (when ‘a != 1’)... ─>─┐
+                         │      |                                                                │
+                         │......
+                         │      |                                                                │
+                         │      |┌───────────────────────────────────────────────────────────────┘
+                         │  101 |│        } else if (a == 2) {
+                         │      |│                  ~
+                         │      |│                  |
+                         │      |└─────────────────>(28) ...to here
+                         │      |                   (29) following ‘false’ branch (when ‘a != 2’)... ─>─┐
+                         │      |                                                                       │
+                         │......
+                         │      |                                                                       │
+                         │      |┌──────────────────────────────────────────────────────────────────────┘
+                         │  111 |│        } else { const double *y = p[sp - 2], *w = p[sp - 3]; EACH(x[j] > 0 ? y[j] : w[j]); }
+                         │      |│                                     ~~~~~~    ~
+                         │      |│                                        |      |
+                         │      |│                                        |      (31) ⚠️  out-of-bounds read from byte -24 till byte -17 but ‘p’ starts at byte 0
+                         │      |└───────────────────────────────────────>(30) ...to here
+                         │
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:111:48: note: valid subscripts for ‘p’ are ‘[0]’ to ‘[40]’
+  111 |         } else { const double *y = p[sp - 2], *w = p[sp - 3]; EACH(x[j] > 0 ? y[j] : w[j]); }
+      |                                                ^
+
+  ┌──────────────────────────────────┐
+  │read of ‘const double *’ (8 bytes)│
+  └──────────────────────────────────┘
+                   ^
+                   │
+                   │
+  ┌──────────────────────────────────┐  ┌─────────┬─────────┬────────────┐
+  │                                  │  │   [0]   │   ...   │    [40]    │
+  │        before valid range        │  ├─────────┴─────────┴────────────┤
+  │                                  │  │‘p’ (type: ‘const double *[41]’)│
+  └──────────────────────────────────┘  └────────────────────────────────┘
+  ├────────────────┬─────────────────┤├┤├───────────────┬────────────────┤
+                   │                  │                 │
+      ╭────────────┴───────────╮ ╭────┴───╮     ╭───────┴───────╮
+      │⚠️  under-read of 8 bytes│ │16 bytes│     │size: 328 bytes│
+      ╰────────────────────────╯ ╰────────╯     ╰───────────────╯
+
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:115:11: warning: use of uninitialized value ‘un[0]’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+  115 |     if (un[0]) for (int j = 0; j < n; j++) out[j] = p[0][0];
+      |         ~~^~~
+  ‘score_single’: events 1-2
+    │
+    │  573 | double score_single(const Family *f, uint64_t key, uint64_t seed, const Prog *p) { uint64_t o = 0; return run_one(f, key, seed, p, &o); }
+    │      |        ^~~~~~~~~~~~                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │      |        |                                                                                                  |
+    │      |        (1) entry to ‘score_single’                                                                        (2) calling ‘run_one’ from ‘score_single’
+    │
+    └──> ‘run_one’: events 3-4
+           │
+           │  238 | static double run_one(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+           │      |               ^~~~~~~
+           │      |               |
+           │      |               (3) entry to ‘run_one’
+           │  239 |     return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |                                                           |
+           │      |                                                           (4) following ‘false’ branch... ─>─┐
+           │      |                                                                                              │
+           │
+         ‘run_one’: events 5-6
+           │
+           │      |                                                                                              │
+           │      |┌─────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                                                            |
+           │      |└───────────────────────────────────────────────────────────────────────────────────────────────────────────>(5) ...to here
+           │      |                                                                                                             (6) following ‘true’ branch... ─>─┐
+           │      |                                                                                                                                               │
+           │
+         ‘run_one’: events 7-8
+           │
+           │      |                                                                                                                                               │
+           │      |┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                          |
+           │      |└─────────────────────────────────────────────────────────────────────────>(7) ...to here
+           │      |                                                                           (8) calling ‘run_binpack’ from ‘run_one’
+           │
+           └──> ‘run_binpack’: event 9
+                  │
+                  │  192 | static double run_binpack(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+                  │      |               ^~~~~~~~~~~
+                  │      |               |
+                  │      |               (9) entry to ‘run_binpack’
+                  │
+                ‘run_binpack’: event 10
+                  │
+                  │  194 |     double a[NFEAT][MAXN], s[MAXN]; int idx[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |                                                                                           ^
+                  │      |                                                                                           |
+                  │      |                                                                                           (10) following ‘true’ branch (when ‘k <= 9’)... ─>─┐
+                  │      |                                                                                                                                              │
+                  │
+                ‘run_binpack’: events 11-16
+                  │
+                  │      |                                                                                                                                              │
+                  │      |┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                  │  194 |│    double a[NFEAT][MAXN], s[MAXN]; int idx[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |│                                                                                                                  ^
+                  │      |│                                                                                                                  |
+                  │      |└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────>(11) ...to here
+                  │......
+                  │  198 |     for (int t = 0; t < T; t++) {
+                  │      |                     ~~~~~                                                                                          
+                  │      |                       |
+                  │      |                       (12) following ‘true’ branch (when ‘t < T’)... ─>─┐
+                  │      |                                                                         │
+                  │      |                                                                         │
+                  │      |┌────────────────────────────────────────────────────────────────────────┘
+                  │  199 |│        double x = f->lo0 + (f->lo1 - f->lo0) * ru(&g);
+                  │      |│                   ~~~~~~                                                                                          
+                  │      |│                    |
+                  │      |└───────────────────>(13) ...to here
+                  │......
+                  │  204 |         for (int b = 0; b < nb && c < MAXN - 1; b++) if (fill[b] + x <= 100) { idx[c] = b; a[F_m][c] = (100 - fill[b] - x) / 100; a[F_p][c] = cnt[b]; a[F_w][c] = fill[b] / 100; a[F_sd][c] = 0; c++; }
+                  │      |                         ~~~~~~~~~~~~~~~~~~~~~~                                                                     
+                  │      |                                |
+                  │      |                                (14) following ‘false’ branch... ─>─┐
+                  │      |                                                                    │
+                  │      |                                                                    │
+                  │      |┌───────────────────────────────────────────────────────────────────┘
+                  │  205 |│        if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |│           ~                                                                                                       
+                  │      |│           |
+                  │      |└──────────>(15) ...to here
+                  │      |            (16) following ‘true’ branch (when ‘nb <= 255’)... ─>─┐
+                  │      |                                                                  │
+                  │
+                ‘run_binpack’: events 17-18
+                  │
+                  │      |                                                                  │
+                  │      |┌─────────────────────────────────────────────────────────────────┘
+                  │  205 |│        if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |│                         ~~~~~~~^~~~
+                  │      |│                                |
+                  │      |└───────────────────────────────>(17) ...to here
+                  │......
+                  │  208 |         evalx(&p->S, feat, unif, c, s); *ops += (uint64_t)p->S.len * c;
+                  │      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  │      |         |
+                  │      |         (18) calling ‘evalx’ from ‘run_binpack’
+                  │
+                  └──> ‘evalx’: events 19-20
+                         │
+                         │   80 | static void evalx(const Expr *e, double *const feat[NFEAT], int unif, int n, double *restrict out) {
+                         │      |             ^~~~~
+                         │      |             |
+                         │      |             (19) entry to ‘evalx’
+                         │......
+                         │   83 |     int un[MAXNODE + 1], sp = 0;
+                         │      |         ~~   
+                         │      |         |
+                         │      |         (20) region created on stack here
+                         │
+                  <──────┘
+                  │
+                ‘run_binpack’: events 21-22
+                  │
+                  │  208 |         evalx(&p->S, feat, unif, c, s); *ops += (uint64_t)p->S.len * c;
+                  │      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  │      |         |
+                  │      |         (21) returning to ‘run_binpack’ from ‘evalx’
+                  │  209 |         int b = idx[argmax(s, c)];
+                  │      |                     ~~~~~~~~~~~~
+                  │      |                     |
+                  │      |                     (22) calling ‘argmax’ from ‘run_binpack’
+                  │
+                  └──> ‘argmax’: events 23-24
+                         │
+                         │  118 | static inline int argmax(const double *x, int n) { int b = 0; for (int j = 1; j < n; j++) if (x[j] > x[b]) b = j; return b; }
+                         │      |                   ^~~~~~                                                      ~~~~~
+                         │      |                   |                                                             |
+                         │      |                   (23) entry to ‘argmax’                                        (24) following ‘false’ branch (when ‘j >= n’)... ─>─┐
+                         │      |                                                                                                                                     │
+                         │
+                       ‘argmax’: event 25
+                         │
+                         │      |                                                                                                                                     │
+                         │      |┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                         │  118 |│static inline int argmax(const double *x, int n) { int b = 0; for (int j = 1; j < n; j++) if (x[j] > x[b]) b = j; return b; }
+                         │      |│                                                                                                                         ^
+                         │      |│                                                                                                                         |
+                         │      |└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────>(25) ...to here
+                         │
+                  <──────┘
+                  │
+                ‘run_binpack’: events 26-27
+                  │
+                  │  209 |         int b = idx[argmax(s, c)];
+                  │      |                     ^~~~~~~~~~~~
+                  │      |                     |
+                  │      |                     (26) returning to ‘run_binpack’ from ‘argmax’
+                  │  210 |         if (b == nb) { fill[nb] = 0; cnt[nb] = 0; nb++; }
+                  │      |            ~         
+                  │      |            |
+                  │      |            (27) following ‘true’ branch (when ‘nb == b’)... ─>─┐
+                  │      |                                                                │
+                  │
+                ‘run_binpack’: events 28-31
+                  │
+                  │      |                                                                │
+                  │      |┌───────────────────────────────────────────────────────────────┘
+                  │  198 |│    for (int t = 0; t < T; t++) {
+                  │      |│                    ~~~~~        
+                  │      |│                      |
+                  │      |│                      (29) following ‘true’ branch (when ‘t < T’)... ─>─┐
+                  │      |│                                                                        │
+                  │      |│                                                                        │
+                  │      |┌────────────────────────────────────────────────────────────────────────┘
+                  │  199 |│        double x = f->lo0 + (f->lo1 - f->lo0) * ru(&g);
+                  │      |│                   ~~~~~~        
+                  │      |│                    |
+                  │      |└───────────────────>(30) ...to here
+                  │......
+                  │  205 |         if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |            ~                     
+                  │      |            |
+                  │      |            (31) following ‘true’ branch (when ‘nb <= 255’)... ─>─┐
+                  │      |                                                                  │
+                  │......
+                  │      |                                                                  │
+                  │      |┌─────────────────────────────────────────────────────────────────┘
+                  │  210 |│        if (b == nb) { fill[nb] = 0; cnt[nb] = 0; nb++; }
+                  │      |│                       ~~~~~~~~~^~~
+                  │      |│                                |
+                  │      |└───────────────────────────────>(28) ...to here
+                  │
+                ‘run_binpack’: events 32-35
+                  │
+                  │  205 |         if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |                          ~~~~~~~^~~~
+                  │      |                                 |
+                  │      |└───────────────────────────────>(32) ...to here
+                  │  206 |         a[F_t][0] = t + 1; a[F_r][0] = T - t; a[F_B][0] = T; a[F_n][0] = nb; a[F_ts][0] = x / 100;
+                  │  207 |         if (us >> F_u & 1) for (int i = 0; i < c; i++) a[F_u][i] = U(K4(key, 1, t, i));
+                  │      |            ~                     
+                  │      |            |
+                  │      |            (33) following ‘false’ branch... ─>─┐
+                  │      |                                                │
+                  │      |                                                │
+                  │      |┌───────────────────────────────────────────────┘
+                  │  208 |│        evalx(&p->S, feat, unif, c, s); *ops += (uint64_t)p->S.len * c;
+                  │      |│        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  │      |│        |
+                  │      |└───────>(34) ...to here
+                  │      |         (35) calling ‘evalx’ from ‘run_binpack’
+                  │
+                  └──> ‘evalx’: events 36-40
+                         │
+                         │   80 | static void evalx(const Expr *e, double *const feat[NFEAT], int unif, int n, double *restrict out) {
+                         │      |             ^~~~~
+                         │      |             |
+                         │      |             (36) entry to ‘evalx’
+                         │......
+                         │   83 |     int un[MAXNODE + 1], sp = 0;
+                         │      |         ~~   
+                         │      |         |
+                         │      |         (37) region created on stack here
+                         │   84 |     for (int i = e->len - 1; i >= 0; i--) {
+                         │      |                              ~~~~~~
+                         │      |                                |
+                         │      |                                (38) following ‘false’ branch (when ‘i < 0’)... ─>─┐
+                         │      |                                                                                   │
+                         │......
+                         │      |                                                                                   │
+                         │      |┌──────────────────────────────────────────────────────────────────────────────────┘
+                         │  115 |│    if (un[0]) for (int j = 0; j < n; j++) out[j] = p[0][0];
+                         │      |│        ~~~~~
+                         │      |│          |
+                         │      |└─────────>(39) ...to here
+                         │      |           (40) ⚠️  use of uninitialized value ‘un[0]’ here
+                         │
+/root/stage19/repo/experiments/stage_19/src/rsi19.c: In function ‘run_binpack’:
+/root/stage19/repo/experiments/stage_19/src/rsi19.c:204:62: warning: use of uninitialized value ‘fill[b]’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+  204 |         for (int b = 0; b < nb && c < MAXN - 1; b++) if (fill[b] + x <= 100) { idx[c] = b; a[F_m][c] = (100 - fill[b] - x) / 100; a[F_p][c] = cnt[b]; a[F_w][c] = fill[b] / 100; a[F_sd][c] = 0; c++; }
+      |                                                          ~~~~^~~
+  ‘score_single’: events 1-2
+    │
+    │  573 | double score_single(const Family *f, uint64_t key, uint64_t seed, const Prog *p) { uint64_t o = 0; return run_one(f, key, seed, p, &o); }
+    │      |        ^~~~~~~~~~~~                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │      |        |                                                                                                  |
+    │      |        (1) entry to ‘score_single’                                                                        (2) calling ‘run_one’ from ‘score_single’
+    │
+    └──> ‘run_one’: events 3-4
+           │
+           │  238 | static double run_one(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+           │      |               ^~~~~~~
+           │      |               |
+           │      |               (3) entry to ‘run_one’
+           │  239 |     return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |                                                           |
+           │      |                                                           (4) following ‘false’ branch... ─>─┐
+           │      |                                                                                              │
+           │
+         ‘run_one’: events 5-6
+           │
+           │      |                                                                                              │
+           │      |┌─────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                                                            |
+           │      |└───────────────────────────────────────────────────────────────────────────────────────────────────────────>(5) ...to here
+           │      |                                                                                                             (6) following ‘true’ branch... ─>─┐
+           │      |                                                                                                                                               │
+           │
+         ‘run_one’: events 7-8
+           │
+           │      |                                                                                                                                               │
+           │      |┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  239 |│    return f->cls == 0 ? run_bandit(f, key, seed, p, ops) : f->cls == 1 ? run_binpack(f, key, seed, p, ops) : run_dispatch(f, key, seed, p, ops);
+           │      |│                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                                                                          |
+           │      |└─────────────────────────────────────────────────────────────────────────>(7) ...to here
+           │      |                                                                           (8) calling ‘run_binpack’ from ‘run_one’
+           │
+           └──> ‘run_binpack’: events 9-10
+                  │
+                  │  192 | static double run_binpack(const Family *f, uint64_t key, uint64_t seed, const Prog *p, uint64_t *ops) {
+                  │      |               ^~~~~~~~~~~
+                  │      |               |
+                  │      |               (9) entry to ‘run_binpack’
+                  │  193 |     int T = f->B; double fill[MAXB], cnt[MAXB]; int nb = 0; double tot = 0;
+                  │      |                          ~~~~
+                  │      |                          |
+                  │      |                          (10) region created on stack here
+                  │
+                ‘run_binpack’: event 11
+                  │
+                  │  194 |     double a[NFEAT][MAXN], s[MAXN]; int idx[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |                                                                                           ^
+                  │      |                                                                                           |
+                  │      |                                                                                           (11) following ‘true’ branch (when ‘k <= 9’)... ─>─┐
+                  │      |                                                                                                                                              │
+                  │
+                ‘run_binpack’: events 12-17
+                  │
+                  │      |                                                                                                                                              │
+                  │      |┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                  │  194 |│    double a[NFEAT][MAXN], s[MAXN]; int idx[MAXN]; double *feat[NFEAT]; for (int k = 0; k < NFEAT; k++) feat[k] = a[k];
+                  │      |│                                                                                                                  ^
+                  │      |│                                                                                                                  |
+                  │      |└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────>(12) ...to here
+                  │......
+                  │  198 |     for (int t = 0; t < T; t++) {
+                  │      |                     ~~~~~                                                                                          
+                  │      |                       |
+                  │      |                       (13) following ‘true’ branch (when ‘t < T’)... ─>─┐
+                  │      |                                                                         │
+                  │      |                                                                         │
+                  │      |┌────────────────────────────────────────────────────────────────────────┘
+                  │  199 |│        double x = f->lo0 + (f->lo1 - f->lo0) * ru(&g);
+                  │      |│                   ~~~~~~                                                                                          
+                  │      |│                    |
+                  │      |└───────────────────>(14) ...to here
+                  │......
+                  │  204 |         for (int b = 0; b < nb && c < MAXN - 1; b++) if (fill[b] + x <= 100) { idx[c] = b; a[F_m][c] = (100 - fill[b] - x) / 100; a[F_p][c] = cnt[b]; a[F_w][c] = fill[b] / 100; a[F_sd][c] = 0; c++; }
+                  │      |                         ~~~~~~~~~~~~~~~~~~~~~~                                                                     
+                  │      |                                |
+                  │      |                                (15) following ‘false’ branch... ─>─┐
+                  │      |                                                                    │
+                  │      |                                                                    │
+                  │      |┌───────────────────────────────────────────────────────────────────┘
+                  │  205 |│        if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |│           ~                                                                                                       
+                  │      |│           |
+                  │      |└──────────>(16) ...to here
+                  │      |            (17) following ‘true’ branch (when ‘nb <= 255’)... ─>─┐
+                  │      |                                                                  │
+                  │
+                ‘run_binpack’: events 18-19
+                  │
+                  │      |                                                                  │
+                  │      |┌─────────────────────────────────────────────────────────────────┘
+                  │  205 |│        if (nb < MAXB) { idx[c] = nb; a[F_m][c] = (100 - x) / 100; a[F_p][c] = 0; a[F_w][c] = 0; a[F_sd][c] = 1; c++; }
+                  │      |│                         ~~~~~~~^~~~
+                  │      |│                                |
+                  │      |└───────────────────────────────>(18) ...to here
+                  │......
+                  │  209 |         int b = idx[argmax(s, c)];
+                  │      |                     ~~~~~~~~~~~~ 
+                  │      |                     |
+                  │      |                     (19) calling ‘argmax’ from ‘run_binpack’
+                  │
+                  └──> ‘argmax’: events 20-21
+                         │
+                         │  118 | static inline int argmax(const double *x, int n) { int b = 0; for (int j = 1; j < n; j++) if (x[j] > x[b]) b = j; return b; }
+                         │      |                   ^~~~~~                                                      ~~~~~
+                         │      |                   |                                                             |
+                         │      |                   (20) entry to ‘argmax’                                        (21) following ‘false’ branch (when ‘j >= n’)... ─>─┐
+                         │      |                                                                                                                                     │
+                         │
+                       ‘argmax’: event 22
+                         │
+                         │      |                                                                                                                                     │
+                         │      |┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                         │  118 |│static inline int argmax(const double *x, int n) { int b = 0; for (int j = 1; j < n; j++) if (x[j] > x[b]) b = j; return b; }
+                         │      |│                                                                                                                         ^
+                         │      |│                                                                                                                         |
+                         │      |└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────>(22) ...to here
+                         │
+                  <──────┘
+                  │
+                ‘run_binpack’: events 23-24
+                  │
+                  │  209 |         int b = idx[argmax(s, c)];
+                  │      |                     ^~~~~~~~~~~~
+                  │      |                     |
+                  │      |                     (23) returning to ‘run_binpack’ from ‘argmax’
+                  │  210 |         if (b == nb) { fill[nb] = 0; cnt[nb] = 0; nb++; }
+                  │      |            ~         
+                  │      |            |
+                  │      |            (24) following ‘true’ branch (when ‘nb == b’)... ─>─┐
+                  │      |                                                                │
+                  │
+                ‘run_binpack’: events 25-28
+                  │
+                  │      |                                                                │
+                  │      |┌───────────────────────────────────────────────────────────────┘
+                  │  198 |│    for (int t = 0; t < T; t++) {
+                  │      |│                    ~~~~~        
+                  │      |│                      |
+                  │      |│                      (26) following ‘true’ branch (when ‘t < T’)... ─>─┐
+                  │      |│                                                                        │
+                  │      |│                                                                        │
+                  │      |┌────────────────────────────────────────────────────────────────────────┘
+                  │  199 |│        double x = f->lo0 + (f->lo1 - f->lo0) * ru(&g);
+                  │      |│                   ~~~~~~        
+                  │      |│                    |
+                  │      |└───────────────────>(27) ...to here
+                  │......
+                  │  204 |         for (int b = 0; b < nb && c < MAXN - 1; b++) if (fill[b] + x <= 100) { idx[c] = b; a[F_m][c] = (100 - fill[b] - x) / 100; a[F_p][c] = cnt[b]; a[F_w][c] = fill[b] / 100; a[F_sd][c] = 0; c++; }
+                  │      |                         ~~~~~~~~~~~~~~~~~~~~~~
+                  │      |                                |
+                  │      |                                (28) following ‘true’ branch... ─>─┐
+                  │      |                                                                   │
+                  │......
+                  │      |                                                                   │
+                  │      |┌──────────────────────────────────────────────────────────────────┘
+                  │  210 |│        if (b == nb) { fill[nb] = 0; cnt[nb] = 0; nb++; }
+                  │      |│                       ~~~~~~~~~^~~
+                  │      |│                                |
+                  │      |└───────────────────────────────>(25) ...to here
+                  │
+                ‘run_binpack’: events 29-30
+                  │
+                  │  204 |         for (int b = 0; b < nb && c < MAXN - 1; b++) if (fill[b] + x <= 100) { idx[c] = b; a[F_m][c] = (100 - fill[b] - x) / 100; a[F_p][c] = cnt[b]; a[F_w][c] = fill[b] / 100; a[F_sd][c] = 0; c++; }
+                  │      |                                                          ~~~~^~~
+                  │      |                                                              |
+                  │      |└────────────────────────────────────────────────────────────>(29) ...to here
+                  │      |                                                              (30) ⚠️  use of uninitialized value ‘fill[b]’ here
+                  │
+--- exit 0

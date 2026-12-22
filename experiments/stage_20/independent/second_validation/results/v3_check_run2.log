@@ -1,0 +1,24 @@
+   padded or bl dist 13 rho v3 campaign/second 0.9227 0.9167 counts second/campaign True True ["add", ["sqrt", ["div", ["mul", "m", ["sub", 1, "m"]], ["add", "p", 1]]], ["mul", 2.192, ["add", "m", ["mul",
+   edited seed  dist 3 rho v3 campaign/second 1.0 1.0 counts second/campaign False False ["neg", ["add", "m", "n"]]
+   edited seed  dist 3 rho v3 campaign/second 0.8051 0.7908 counts second/campaign True True ["mul", ["inv", "p"], "sd"]
+   random       dist 6 rho v3 campaign/second 0.8049 0.7904 counts second/campaign True True ["ifpos", "p", "sd", ["min", ["log", "p"], "n"]]
+!! padded or bl dist 5 rho v3 campaign/second 0.925 0.955 counts second/campaign False True ["ifpos", ["sub", "r", 1.529], ["sqrt", ["div", ["log", "t"], ["add", "p", 1]]], "p"]
+   edited seed  dist 7 rho v3 campaign/second 0.8286 0.8852 counts second/campaign True True ["add", ["mul", "m", ["sub", 0.8307, "r"]], ["mul", ["sqrt", ["div", ["mul", "m", ["sub", 1, ["mul", "m", ["ne
+!! edited seed  dist 9 rho v3 campaign/second 0.9448 0.9504 counts second/campaign False True ["sub", ["sqrt", ["add", "sd", ["log", ["min", "w", "n"]]]], ["log", "n"]]
+   edited seed  dist 7 rho v3 campaign/second 0.7591 0.7676 counts second/campaign True True ["div", ["add", ["mul", "m", ["add", "u", "w"]], ["sqrt", ["div", ["log", "t"], ["add", "p", 1]]]], ["neg", "m
+   edited seed  dist 4 rho v3 campaign/second 0.742 0.7349 counts second/campaign True True ["sqrt", ["div", ["mul", ["sub", "ts", "u"], ["sub", ["neg", 1], "m"]], ["add", "p", 0.5145]]]
+   random       dist 15 rho v3 campaign/second 0.9095 0.9022 counts second/campaign True True ["add", ["min", ["sub", ["mul", 1.0218, "t"], ["sqrt", 1.2616]], ["min", ["min", "n", "m"], ["add", "p", "p"]]
+   random       dist 5 rho v3 campaign/second 0.9206 0.9247 counts second/campaign True True ["div", ["ifpos", "p", "w", "m"], "w"]
+   edited seed  dist 4 rho v3 campaign/second 0.9344 0.9396 counts second/campaign True True ["add", ["mul", "p", "w"], ["mul", ["sqrt", ["div", ["mul", "m", ["sub", 1, "m"]], ["add", "p", 3]]], 1.0299]]
+   edited seed  dist 7 rho v3 campaign/second 0.9699 0.9724 counts second/campaign False False ["neg", ["sqrt", ["div", ["mul", ["mul", "m", ["add", "sd", "w"]], ["sub", 1, ["inv", "n"]]], ["add", "p", 1]]
+   random       dist 3 rho v3 campaign/second 0.7264 0.7782 counts second/campaign True True ["max", ["log", ["inv", 1.4949]], "m"]
+!! edited seed  dist 4 rho v3 campaign/second 0.9362 0.9556 counts second/campaign False True ["add", ["sqrt", ["div", ["mul", "m", ["sub", 1, "m"]], ["add", "p", 1]]], ["max", "r", "w"]]
+   padded or bl dist 5 rho v3 campaign/second 0.8935 0.9242 counts second/campaign True True ["ifpos", ["sub", "r", 2.651], ["add", "m", ["mul", ["sqrt", ["div", ["mul", "m", ["sub", 1, "m"]], ["add", "p
+   random       dist 9 rho v3 campaign/second 0.8071 0.7928 counts second/campaign True True ["sub", ["mul", ["max", "n", "u"], ["neg", 1.8407]], ["mul", "B", ["inv", "p"]]]
+   must fail    dist 3 rho v3 campaign/second 1.0 1.0 counts second/campaign False False ["neg", ["add", "m", "n"]]
+   must fail    dist 3 rho v3 campaign/second 1.0 1.0 counts second/campaign False False ["neg", ["add", ["add", "m", ["sqrt", ["div", ["log", "t"], ["add", "p", 1]]]], "n"]]
+   must fail    dist 5 rho v3 campaign/second 1.0 1.0 counts second/campaign False False ["sub", ["neg", ["sqrt", ["div", ["log", "t"], ["add", "p", 1]]]], ["mul", "B", "B"]]
+   must fail    dist 5 rho v3 campaign/second 1.0 1.0 counts second/campaign False False ["neg", ["neg", ["neg", ["add", "m", "B"]]]]
+   must pass    dist 2 rho v3 campaign/second 0.8266 0.8489 counts second/campaign False False ["mul", "m", ["sub", "r", "p"]]
+   must pass    dist 10 rho v3 campaign/second 0.1483 0.1208 counts second/campaign True True ["ifpos", ["sub", "r", ["mul", 0.5, "B"]], ["neg", "p"], ["mul", "m", ["log", "p"]]]
+expectations broken: 1 | disagreements: 3

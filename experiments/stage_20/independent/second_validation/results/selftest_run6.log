@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys; sys.path.insert(0, sys.argv[1]); import analysis19 as a; a.BOOT = 100; a.main(sys.argv[2], sys.argv[3])
+                                                                                       ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/stage19/repo/experiments/stage_19/analysis19.py", line 76, in main
+    sl = res["D2-A"]["diff"] / math.log2(comp["D2"]["ops_per_lineage_relative_to_G0"])
+         ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: division by zero
+Traceback (most recent call last):
+  File "/root/stage19-verify/selftest.py", line 26, in <module>
+    subprocess.run([sys.executable, "-B", "-c", "import sys; sys.path.insert(0, sys.argv[1]); import analysis19 as a; a.BOOT = 100; a.main(sys.argv[2], sys.argv[3])", str(S), str(rows), str(W/"res.json")], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-B', '-c', 'import sys; sys.path.insert(0, sys.argv[1]); import analysis19 as a; a.BOOT = 100; a.main(sys.argv[2], sys.argv[3])', '/root/stage19/repo/experiments/stage_19', '/root/stage19-verify/selftest.1m30z460/rows.jsonl', '/root/stage19-verify/selftest.1m30z460/res.json']' returned non-zero exit status 1.
+
+real	0m3.883s
+user	0m3.480s
+sys	0m0.089s

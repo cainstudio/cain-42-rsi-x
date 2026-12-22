@@ -1,0 +1,1654 @@
+[
+ {
+  "scenario": "normal|both|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "normal",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 215,
+  "type1_p05": 0.05375,
+  "type1_p05_ci": [
+   0.04696420784246702,
+   0.06119651516544316
+  ],
+  "decision_rejections": 15,
+  "decision_type1": 0.00375,
+  "decision_type1_ci": [
+   0.0021003190668262527,
+   0.006177523774514804
+  ],
+  "power_at_3se": 0.5765,
+  "coverage": 0.9535,
+  "coverage_ci": [
+   0.9465105232795127,
+   0.959816938200059
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "right_skew_exp|family_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "right_skew_exp",
+  "variance": "family_dominant",
+  "sims": 4000,
+  "rejections_p05": 93,
+  "type1_p05": 0.02325,
+  "type1_p05_ci": [
+   0.018805777149312863,
+   0.028408004969481645
+  ],
+  "decision_rejections": 5,
+  "decision_type1": 0.00125,
+  "decision_type1_ci": [
+   0.0004059922299672605,
+   0.0029146521770669342
+  ],
+  "power_at_3se": 0.642,
+  "coverage": 0.9415,
+  "coverage_ci": [
+   0.9337736872062854,
+   0.9485732019134594
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "bounded_uniform|noise_only|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "bounded_uniform",
+  "variance": "noise_only",
+  "sims": 4000,
+  "rejections_p05": 130,
+  "type1_p05": 0.0325,
+  "type1_p05_ci": [
+   0.027223562077161922,
+   0.038472877339838896
+  ],
+  "decision_rejections": 10,
+  "decision_type1": 0.0025,
+  "decision_type1_ci": [
+   0.00119947789204992,
+   0.00459276768011757
+  ],
+  "power_at_3se": 0.42225,
+  "coverage": 0.97325,
+  "coverage_ci": [
+   0.9677658853490266,
+   0.9780271254270538
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "zero_inflated_right|replicate_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "zero_inflated_right",
+  "variance": "replicate_dominant",
+  "sims": 4000,
+  "rejections_p05": 18,
+  "type1_p05": 0.0045,
+  "type1_p05_ci": [
+   0.002669099734990515,
+   0.007102650379725628
+  ],
+  "decision_rejections": 0,
+  "decision_type1": 0.0,
+  "decision_type1_ci": [
+   0.0,
+   0.0009217947494841163
+  ],
+  "power_at_3se": 0.70025,
+  "coverage": 0.8095,
+  "coverage_ci": [
+   0.7969811098381924,
+   0.8215650886811356
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "heavy_t3|both|R10F12",
+  "R": 10,
+  "F": 12,
+  "shape": "heavy_t3",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 175,
+  "type1_p05": 0.04375,
+  "type1_p05_ci": [
+   0.03762185388937488,
+   0.05055524543322892
+  ],
+  "decision_rejections": 10,
+  "decision_type1": 0.0025,
+  "decision_type1_ci": [
+   0.00119947789204992,
+   0.00459276768011757
+  ],
+  "power_at_3se": 0.621,
+  "coverage": 0.958,
+  "coverage_ci": [
+   0.951315497322203,
+   0.9640044732820794
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "normal|replicate_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "normal",
+  "variance": "replicate_dominant",
+  "sims": 4000,
+  "rejections_p05": 213,
+  "type1_p05": 0.05325,
+  "type1_p05_ci": [
+   0.04649531722466184,
+   0.060666212384624156
+  ],
+  "decision_rejections": 18,
+  "decision_type1": 0.0045,
+  "decision_type1_ci": [
+   0.002669099734990515,
+   0.007102650379725628
+  ],
+  "power_at_3se": 0.457,
+  "coverage": 0.94775,
+  "coverage_ci": [
+   0.9403949058234918,
+   0.9544419480252873
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "right_skew_exp|high_dependence|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "right_skew_exp",
+  "variance": "high_dependence",
+  "sims": 4000,
+  "rejections_p05": 61,
+  "type1_p05": 0.01525,
+  "type1_p05_ci": [
+   0.011684591838821116,
+   0.019546666337770743
+  ],
+  "decision_rejections": 0,
+  "decision_type1": 0.0,
+  "decision_type1_ci": [
+   0.0,
+   0.0009217947494841163
+  ],
+  "power_at_3se": 0.6085,
+  "coverage": 0.922,
+  "coverage_ci": [
+   0.9132524178213862,
+   0.930125022438584
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "bounded_beta_asym|both|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "bounded_beta_asym",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 117,
+  "type1_p05": 0.02925,
+  "type1_p05_ci": [
+   0.02424925621084561,
+   0.034953068800980196
+  ],
+  "decision_rejections": 6,
+  "decision_type1": 0.0015,
+  "decision_type1_ci": [
+   0.0005506662182679272,
+   0.0032619881899603187
+  ],
+  "power_at_3se": 0.58175,
+  "coverage": 0.9425,
+  "coverage_ci": [
+   0.9348314199097871,
+   0.949513873799695
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "zero_inflated_right|family_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "zero_inflated_right",
+  "variance": "family_dominant",
+  "sims": 4000,
+  "rejections_p05": 74,
+  "type1_p05": 0.0185,
+  "type1_p05_ci": [
+   0.014553687920142432,
+   0.02317002600281365
+  ],
+  "decision_rejections": 1,
+  "decision_type1": 0.00025,
+  "decision_type1_ci": [
+   6.3294319651071435e-06,
+   0.0013921151219666297
+  ],
+  "power_at_3se": 0.707,
+  "coverage": 0.923,
+  "coverage_ci": [
+   0.9143005622745006,
+   0.931075331638889
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "bounded_uniform|both|R10F12",
+  "R": 10,
+  "F": 12,
+  "shape": "bounded_uniform",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 177,
+  "type1_p05": 0.04425,
+  "type1_p05_ci": [
+   0.0380870356963119,
+   0.05108923059154218
+  ],
+  "decision_rejections": 17,
+  "decision_type1": 0.00425,
+  "decision_type1_ci": [
+   0.002477671491900795,
+   0.006795968659734474
+  ],
+  "power_at_3se": 0.4815,
+  "coverage": 0.955,
+  "coverage_ci": [
+   0.9481102052515733,
+   0.961214774761069
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "right_skew_exp|both|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "right_skew_exp",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 86,
+  "type1_p05": 0.0215,
+  "type1_p05_ci": [
+   0.01723231553851589,
+   0.02648501115721896
+  ],
+  "decision_rejections": 3,
+  "decision_type1": 0.00075,
+  "decision_type1_ci": [
+   0.00015469474465791382,
+   0.00219023866287521
+  ],
+  "power_at_3se": 0.61775,
+  "coverage": 0.93725,
+  "coverage_ci": [
+   0.9292848099621017,
+   0.9445688222202846
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "bounded_uniform|family_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "bounded_uniform",
+  "variance": "family_dominant",
+  "sims": 4000,
+  "rejections_p05": 176,
+  "type1_p05": 0.044,
+  "type1_p05_ci": [
+   0.03785441670346935,
+   0.05082226588093569
+  ],
+  "decision_rejections": 18,
+  "decision_type1": 0.0045,
+  "decision_type1_ci": [
+   0.002669099734990515,
+   0.007102650379725628
+  ],
+  "power_at_3se": 0.61075,
+  "coverage": 0.95675,
+  "coverage_ci": [
+   0.9499789644967639,
+   0.9628431013543038
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "zero_inflated|noise_only|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "zero_inflated",
+  "variance": "noise_only",
+  "sims": 4000,
+  "rejections_p05": 131,
+  "type1_p05": 0.03275,
+  "type1_p05_ci": [
+   0.027452992586205482,
+   0.03874300115149148
+  ],
+  "decision_rejections": 4,
+  "decision_type1": 0.001,
+  "decision_type1_ci": [
+   0.00027253142615526246,
+   0.002558400143376105
+  ],
+  "power_at_3se": 0.417,
+  "coverage": 0.97225,
+  "coverage_ci": [
+   0.9666770172381678,
+   0.9771178754907547
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "left_skew_exp|both|R10F12",
+  "R": 10,
+  "F": 12,
+  "shape": "left_skew_exp",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 330,
+  "type1_p05": 0.0825,
+  "type1_p05_ci": [
+   0.07415624334046281,
+   0.09145937846388545
+  ],
+  "decision_rejections": 67,
+  "decision_type1": 0.01675,
+  "decision_type1_ci": [
+   0.01300398646050979,
+   0.021223690477075004
+  ],
+  "power_at_3se": 0.53,
+  "coverage": 0.938,
+  "coverage_ci": [
+   0.9300762278711175,
+   0.94527621849909
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "unequal_family_var|both|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "normal",
+  "variance": "het",
+  "sims": 4000,
+  "rejections_p05": 184,
+  "type1_p05": 0.046,
+  "type1_p05_ci": [
+   0.03971690429810492,
+   0.05295645978010193
+  ],
+  "decision_rejections": 17,
+  "decision_type1": 0.00425,
+  "decision_type1_ci": [
+   0.002477671491900795,
+   0.006795968659734474
+  ],
+  "power_at_3se": 0.49975,
+  "coverage": 0.95375,
+  "coverage_ci": [
+   0.9467770057896752,
+   0.9600500431063063
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "right_skew_exp|replicate_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "right_skew_exp",
+  "variance": "replicate_dominant",
+  "sims": 4000,
+  "rejections_p05": 78,
+  "type1_p05": 0.0195,
+  "type1_p05_ci": [
+   0.015443693335443383,
+   0.024277841082057938
+  ],
+  "decision_rejections": 2,
+  "decision_type1": 0.0005,
+  "decision_type1_ci": [
+   6.055805642047295e-05,
+   0.0018049927162647195
+  ],
+  "power_at_3se": 0.5225,
+  "coverage": 0.90975,
+  "coverage_ci": [
+   0.9004431710367378,
+   0.91845308640313
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "bounded_uniform|high_dependence|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "bounded_uniform",
+  "variance": "high_dependence",
+  "sims": 4000,
+  "rejections_p05": 215,
+  "type1_p05": 0.05375,
+  "type1_p05_ci": [
+   0.04696420784246702,
+   0.06119651516544316
+  ],
+  "decision_rejections": 28,
+  "decision_type1": 0.007,
+  "decision_type1_ci": [
+   0.004656342164425004,
+   0.010101172191994634
+  ],
+  "power_at_3se": 0.479,
+  "coverage": 0.9465,
+  "coverage_ci": [
+   0.939068615099997,
+   0.9532702587278562
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "zero_inflated_right|both|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "zero_inflated_right",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 65,
+  "type1_p05": 0.01625,
+  "type1_p05_ci": [
+   0.012563211652095306,
+   0.020665637988294627
+  ],
+  "decision_rejections": 0,
+  "decision_type1": 0.0,
+  "decision_type1_ci": [
+   0.0,
+   0.0009217947494841163
+  ],
+  "power_at_3se": 0.694,
+  "coverage": 0.91175,
+  "coverage_ci": [
+   0.9025308516632976,
+   0.9203623477675983
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "right_skew_exp|both|R10F12",
+  "R": 10,
+  "F": 12,
+  "shape": "right_skew_exp",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 91,
+  "type1_p05": 0.02275,
+  "type1_p05_ci": [
+   0.018355472485809033,
+   0.027859310847594687
+  ],
+  "decision_rejections": 1,
+  "decision_type1": 0.00025,
+  "decision_type1_ci": [
+   6.3294319651071435e-06,
+   0.0013921151219666297
+  ],
+  "power_at_3se": 0.52675,
+  "coverage": 0.937,
+  "coverage_ci": [
+   0.9290210718100649,
+   0.9443329552719708
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "normal|family_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "normal",
+  "variance": "family_dominant",
+  "sims": 4000,
+  "rejections_p05": 196,
+  "type1_p05": 0.049,
+  "type1_p05_ci": [
+   0.04251690223277428,
+   0.0561515308470249
+  ],
+  "decision_rejections": 20,
+  "decision_type1": 0.005,
+  "decision_type1_ci": [
+   0.0030567244542514466,
+   0.007711581527837297
+  ],
+  "power_at_3se": 0.60775,
+  "coverage": 0.9535,
+  "coverage_ci": [
+   0.9465105232795127,
+   0.959816938200059
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "right_skew_exp|noise_only|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "right_skew_exp",
+  "variance": "noise_only",
+  "sims": 4000,
+  "rejections_p05": 102,
+  "type1_p05": 0.0255,
+  "type1_p05_ci": [
+   0.020838923512702,
+   0.030870452289781414
+  ],
+  "decision_rejections": 3,
+  "decision_type1": 0.00075,
+  "decision_type1_ci": [
+   0.00015469474465791382,
+   0.00219023866287521
+  ],
+  "power_at_3se": 0.4115,
+  "coverage": 0.97125,
+  "coverage_ci": [
+   0.9655898789413763,
+   0.9762068737389427
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "bounded_beta_asym|replicate_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "bounded_beta_asym",
+  "variance": "replicate_dominant",
+  "sims": 4000,
+  "rejections_p05": 85,
+  "type1_p05": 0.02125,
+  "type1_p05_ci": [
+   0.017008150795128303,
+   0.026209692015388752
+  ],
+  "decision_rejections": 3,
+  "decision_type1": 0.00075,
+  "decision_type1_ci": [
+   0.00015469474465791382,
+   0.00219023866287521
+  ],
+  "power_at_3se": 0.42125,
+  "coverage": 0.92175,
+  "coverage_ci": [
+   0.9129904445033452,
+   0.9298873820712789
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "zero_inflated_right|high_dependence|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "zero_inflated_right",
+  "variance": "high_dependence",
+  "sims": 4000,
+  "rejections_p05": 21,
+  "type1_p05": 0.00525,
+  "type1_p05_ci": [
+   0.003252682189147903,
+   0.008014043554425974
+  ],
+  "decision_rejections": 0,
+  "decision_type1": 0.0,
+  "decision_type1_ci": [
+   0.0,
+   0.0009217947494841163
+  ],
+  "power_at_3se": 0.75875,
+  "coverage": 0.84225,
+  "coverage_ci": [
+   0.8305797612165948,
+   0.8534179024941753
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "bounded_beta_asym|both|R10F12",
+  "R": 10,
+  "F": 12,
+  "shape": "bounded_beta_asym",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 127,
+  "type1_p05": 0.03175,
+  "type1_p05_ci": [
+   0.026535796273010608,
+   0.03766198584081975
+  ],
+  "decision_rejections": 5,
+  "decision_type1": 0.00125,
+  "decision_type1_ci": [
+   0.0004059922299672605,
+   0.0029146521770669342
+  ],
+  "power_at_3se": 0.50025,
+  "coverage": 0.94925,
+  "coverage_ci": [
+   0.9419878997535818,
+   0.9558465205319081
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "normal|high_dependence|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "normal",
+  "variance": "high_dependence",
+  "sims": 4000,
+  "rejections_p05": 222,
+  "type1_p05": 0.0555,
+  "type1_p05_ci": [
+   0.048606641368425636,
+   0.06305126687640744
+  ],
+  "decision_rejections": 25,
+  "decision_type1": 0.00625,
+  "decision_type1_ci": [
+   0.004048633837598228,
+   0.009212496550315473
+  ],
+  "power_at_3se": 0.518,
+  "coverage": 0.948,
+  "coverage_ci": [
+   0.9406602938531698,
+   0.9546761551453136
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "heavy_t3|both|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "heavy_t3",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 187,
+  "type1_p05": 0.04675,
+  "type1_p05_ci": [
+   0.04041621861560342,
+   0.05375590770668753
+  ],
+  "decision_rejections": 19,
+  "decision_type1": 0.00475,
+  "decision_type1_ci": [
+   0.0028621598060578493,
+   0.007407816996075678
+  ],
+  "power_at_3se": 0.66425,
+  "coverage": 0.95425,
+  "coverage_ci": [
+   0.9473101269715903,
+   0.9605160955801854
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "bounded_beta_asym|family_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "bounded_beta_asym",
+  "variance": "family_dominant",
+  "sims": 4000,
+  "rejections_p05": 141,
+  "type1_p05": 0.03525,
+  "type1_p05_ci": [
+   0.0297518777092858,
+   0.04143970683281811
+  ],
+  "decision_rejections": 6,
+  "decision_type1": 0.0015,
+  "decision_type1_ci": [
+   0.0005506662182679272,
+   0.0032619881899603187
+  ],
+  "power_at_3se": 0.636,
+  "coverage": 0.94625,
+  "coverage_ci": [
+   0.9388034848345584,
+   0.9530357921575345
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "zero_inflated_right|noise_only|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "zero_inflated_right",
+  "variance": "noise_only",
+  "sims": 4000,
+  "rejections_p05": 104,
+  "type1_p05": 0.026,
+  "type1_p05_ci": [
+   0.021292144449132938,
+   0.03141627191975732
+  ],
+  "decision_rejections": 4,
+  "decision_type1": 0.001,
+  "decision_type1_ci": [
+   0.00027253142615526246,
+   0.002558400143376105
+  ],
+  "power_at_3se": 0.4085,
+  "coverage": 0.964,
+  "coverage_ci": [
+   0.9577528113916088,
+   0.9695569113090322
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "zero_inflated|both|R10F12",
+  "R": 10,
+  "F": 12,
+  "shape": "zero_inflated",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 144,
+  "type1_p05": 0.036,
+  "type1_p05_ci": [
+   0.03044308869096768,
+   0.042247188608390766
+  ],
+  "decision_rejections": 4,
+  "decision_type1": 0.001,
+  "decision_type1_ci": [
+   0.00027253142615526246,
+   0.002558400143376105
+  ],
+  "power_at_3se": 0.59425,
+  "coverage": 0.96975,
+  "coverage_ci": [
+   0.9639622279619222,
+   0.9748372773541781
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "normal|noise_only|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "normal",
+  "variance": "noise_only",
+  "sims": 4000,
+  "rejections_p05": 128,
+  "type1_p05": 0.032,
+  "type1_p05_ci": [
+   0.026764962930744922,
+   0.03793237065621563
+  ],
+  "decision_rejections": 17,
+  "decision_type1": 0.00425,
+  "decision_type1_ci": [
+   0.002477671491900795,
+   0.006795968659734474
+  ],
+  "power_at_3se": 0.42075,
+  "coverage": 0.9725,
+  "coverage_ci": [
+   0.9669490685534718,
+   0.9773453558267036
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "heavy_t3|replicate_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "heavy_t3",
+  "variance": "replicate_dominant",
+  "sims": 4000,
+  "rejections_p05": 191,
+  "type1_p05": 0.04775,
+  "type1_p05_ci": [
+   0.041349357131674105,
+   0.05482112415284207
+  ],
+  "decision_rejections": 15,
+  "decision_type1": 0.00375,
+  "decision_type1_ci": [
+   0.0021003190668262527,
+   0.006177523774514804
+  ],
+  "power_at_3se": 0.62775,
+  "coverage": 0.9555,
+  "coverage_ci": [
+   0.9486438599870886,
+   0.961680289586098
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "bounded_beta_asym|high_dependence|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "bounded_beta_asym",
+  "variance": "high_dependence",
+  "sims": 4000,
+  "rejections_p05": 87,
+  "type1_p05": 0.02175,
+  "type1_p05_ci": [
+   0.017456639327977152,
+   0.026760173827222008
+  ],
+  "decision_rejections": 1,
+  "decision_type1": 0.00025,
+  "decision_type1_ci": [
+   6.3294319651071435e-06,
+   0.0013921151219666297
+  ],
+  "power_at_3se": 0.53525,
+  "coverage": 0.9275,
+  "coverage_ci": [
+   0.9190223609570086,
+   0.9353465514682897
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "asym_lognormal|both|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "asym_lognormal",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 115,
+  "type1_p05": 0.02875,
+  "type1_p05_ci": [
+   0.02379312626105733,
+   0.03441012105862279
+  ],
+  "decision_rejections": 0,
+  "decision_type1": 0.0,
+  "decision_type1_ci": [
+   0.0,
+   0.0009217947494841163
+  ],
+  "power_at_3se": 0.6045,
+  "coverage": 0.94675,
+  "coverage_ci": [
+   0.9393337876153744,
+   0.9535046827753364
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "zero_inflated_right|both|R10F12",
+  "R": 10,
+  "F": 12,
+  "shape": "zero_inflated_right",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 41,
+  "type1_p05": 0.01025,
+  "type1_p05_ci": [
+   0.007365337198049317,
+   0.013879837135484628
+  ],
+  "decision_rejections": 0,
+  "decision_type1": 0.0,
+  "decision_type1_ci": [
+   0.0,
+   0.0009217947494841163
+  ],
+  "power_at_3se": 0.60025,
+  "coverage": 0.91225,
+  "coverage_ci": [
+   0.9030529816316583,
+   0.9208394525112424
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "left_skew_exp|both|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "left_skew_exp",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 329,
+  "type1_p05": 0.08225,
+  "type1_p05_ci": [
+   0.07391819218592817,
+   0.09119781422051326
+  ],
+  "decision_rejections": 60,
+  "decision_type1": 0.015,
+  "decision_type1_ci": [
+   0.011465581449998182,
+   0.019266293256296526
+  ],
+  "power_at_3se": 0.60525,
+  "coverage": 0.941,
+  "coverage_ci": [
+   0.9332450453408199,
+   0.9481026401603471
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "heavy_t3|family_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "heavy_t3",
+  "variance": "family_dominant",
+  "sims": 4000,
+  "rejections_p05": 189,
+  "type1_p05": 0.04725,
+  "type1_p05_ci": [
+   0.040882686396687115,
+   0.05428861666555023
+  ],
+  "decision_rejections": 11,
+  "decision_type1": 0.00275,
+  "decision_type1_ci": [
+   0.0013735646501069586,
+   0.004915170093666099
+  ],
+  "power_at_3se": 0.6925,
+  "coverage": 0.959,
+  "coverage_ci": [
+   0.9523857928294676,
+   0.9649324927024638
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "bounded_beta_asym|noise_only|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "bounded_beta_asym",
+  "variance": "noise_only",
+  "sims": 4000,
+  "rejections_p05": 102,
+  "type1_p05": 0.0255,
+  "type1_p05_ci": [
+   0.020838923512702,
+   0.030870452289781414
+  ],
+  "decision_rejections": 3,
+  "decision_type1": 0.00075,
+  "decision_type1_ci": [
+   0.00015469474465791382,
+   0.00219023866287521
+  ],
+  "power_at_3se": 0.4045,
+  "coverage": 0.971,
+  "coverage_ci": [
+   0.9653183543678364,
+   0.9759788600827629
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "asym_lognormal|replicate_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "asym_lognormal",
+  "variance": "replicate_dominant",
+  "sims": 4000,
+  "rejections_p05": 80,
+  "type1_p05": 0.02,
+  "type1_p05_ci": [
+   0.015889812239631363,
+   0.024830652500191282
+  ],
+  "decision_rejections": 3,
+  "decision_type1": 0.00075,
+  "decision_type1_ci": [
+   0.00015469474465791382,
+   0.00219023866287521
+  ],
+  "power_at_3se": 0.4805,
+  "coverage": 0.92075,
+  "coverage_ci": [
+   0.9119427991325151,
+   0.9289365716382174
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "asym_lognormal|both|R10F12",
+  "R": 10,
+  "F": 12,
+  "shape": "asym_lognormal",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 81,
+  "type1_p05": 0.02025,
+  "type1_p05_ci": [
+   0.01611313869044941,
+   0.025106795871687678
+  ],
+  "decision_rejections": 6,
+  "decision_type1": 0.0015,
+  "decision_type1_ci": [
+   0.0005506662182679272,
+   0.0032619881899603187
+  ],
+  "power_at_3se": 0.51525,
+  "coverage": 0.9485,
+  "coverage_ci": [
+   0.9411912021510784,
+   0.9551444362651571
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "left_skew_exp|replicate_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "left_skew_exp",
+  "variance": "replicate_dominant",
+  "sims": 4000,
+  "rejections_p05": 487,
+  "type1_p05": 0.12175,
+  "type1_p05_ci": [
+   0.11177044884166132,
+   0.13228563541594057
+  ],
+  "decision_rejections": 145,
+  "decision_type1": 0.03625,
+  "decision_type1_ci": [
+   0.030673643345942025,
+   0.04251619967033832
+  ],
+  "power_at_3se": 0.54925,
+  "coverage": 0.91225,
+  "coverage_ci": [
+   0.9030529816316583,
+   0.9208394525112424
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "heavy_t3|high_dependence|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "heavy_t3",
+  "variance": "high_dependence",
+  "sims": 4000,
+  "rejections_p05": 180,
+  "type1_p05": 0.045,
+  "type1_p05_ci": [
+   0.03878522523892914,
+   0.051889794748424194
+  ],
+  "decision_rejections": 11,
+  "decision_type1": 0.00275,
+  "decision_type1_ci": [
+   0.0013735646501069586,
+   0.004915170093666099
+  ],
+  "power_at_3se": 0.68075,
+  "coverage": 0.951,
+  "coverage_ci": [
+   0.9438484691529756,
+   0.9574830977672237
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "zero_inflated|both|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "zero_inflated",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 171,
+  "type1_p05": 0.04275,
+  "type1_p05_ci": [
+   0.03669217372851084,
+   0.04948659708978836
+  ],
+  "decision_rejections": 6,
+  "decision_type1": 0.0015,
+  "decision_type1_ci": [
+   0.0005506662182679272,
+   0.0032619881899603187
+  ],
+  "power_at_3se": 0.6315,
+  "coverage": 0.96425,
+  "coverage_ci": [
+   0.9580218967184617,
+   0.9697873909752609
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "asym_lognormal|family_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "asym_lognormal",
+  "variance": "family_dominant",
+  "sims": 4000,
+  "rejections_p05": 109,
+  "type1_p05": 0.02725,
+  "type1_p05_ci": [
+   0.022427274740563607,
+   0.032778770632851
+  ],
+  "decision_rejections": 10,
+  "decision_type1": 0.0025,
+  "decision_type1_ci": [
+   0.00119947789204992,
+   0.00459276768011757
+  ],
+  "power_at_3se": 0.64425,
+  "coverage": 0.94825,
+  "coverage_ci": [
+   0.9409257258622548,
+   0.9549103179932067
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "normal|both|R3F4",
+  "R": 3,
+  "F": 4,
+  "shape": "normal",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 100,
+  "type1_p05": 0.025,
+  "type1_p05_ci": [
+   0.02038619798299668,
+   0.030324144021516005
+  ],
+  "decision_rejections": 2,
+  "decision_type1": 0.0005,
+  "decision_type1_ci": [
+   6.055805642047295e-05,
+   0.0018049927162647195
+  ],
+  "power_at_3se": 0.06725,
+  "coverage": 0.9815,
+  "coverage_ci": [
+   0.9768299739971845,
+   0.9854463120798579
+  ],
+  "gated": false,
+  "pass": null
+ },
+ {
+  "scenario": "left_skew_exp|family_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "left_skew_exp",
+  "variance": "family_dominant",
+  "sims": 4000,
+  "rejections_p05": 277,
+  "type1_p05": 0.06925,
+  "type1_p05_ci": [
+   0.06157423654255977,
+   0.07756191893933068
+  ],
+  "decision_rejections": 60,
+  "decision_type1": 0.015,
+  "decision_type1_ci": [
+   0.011465581449998182,
+   0.019266293256296526
+  ],
+  "power_at_3se": 0.6175,
+  "coverage": 0.94875,
+  "coverage_ci": [
+   0.9414567230235605,
+   0.9553785096536884
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "heavy_t3|noise_only|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "heavy_t3",
+  "variance": "noise_only",
+  "sims": 4000,
+  "rejections_p05": 120,
+  "type1_p05": 0.03,
+  "type1_p05_ci": [
+   0.02493420829376845,
+   0.03576674224737025
+  ],
+  "decision_rejections": 6,
+  "decision_type1": 0.0015,
+  "decision_type1_ci": [
+   0.0005506662182679272,
+   0.0032619881899603187
+  ],
+  "power_at_3se": 0.45575,
+  "coverage": 0.97275,
+  "coverage_ci": [
+   0.9672212293671479,
+   0.9775727252594346
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "zero_inflated|replicate_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "zero_inflated",
+  "variance": "replicate_dominant",
+  "sims": 4000,
+  "rejections_p05": 95,
+  "type1_p05": 0.02375,
+  "type1_p05_ci": [
+   0.019256649010779732,
+   0.028956140389532037
+  ],
+  "decision_rejections": 1,
+  "decision_type1": 0.00025,
+  "decision_type1_ci": [
+   6.3294319651071435e-06,
+   0.0013921151219666297
+  ],
+  "power_at_3se": 0.622,
+  "coverage": 0.983,
+  "coverage_ci": [
+   0.9784976233089969,
+   0.9867752788833274
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "asym_lognormal|high_dependence|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "asym_lognormal",
+  "variance": "high_dependence",
+  "sims": 4000,
+  "rejections_p05": 95,
+  "type1_p05": 0.02375,
+  "type1_p05_ci": [
+   0.019256649010779732,
+   0.028956140389532037
+  ],
+  "decision_rejections": 3,
+  "decision_type1": 0.00075,
+  "decision_type1_ci": [
+   0.00015469474465791382,
+   0.00219023866287521
+  ],
+  "power_at_3se": 0.57425,
+  "coverage": 0.935,
+  "coverage_ci": [
+   0.9269123607317885,
+   0.942444819121885
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "normal|both|R3F48",
+  "R": 3,
+  "F": 48,
+  "shape": "normal",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 252,
+  "type1_p05": 0.063,
+  "type1_p05_ci": [
+   0.05566704472802896,
+   0.07097892818993806
+  ],
+  "decision_rejections": 51,
+  "decision_type1": 0.01275,
+  "decision_type1_ci": [
+   0.009507546277686128,
+   0.016730192875235857
+  ],
+  "power_at_3se": 0.29975,
+  "coverage": 0.92575,
+  "coverage_ci": [
+   0.9171850818316493,
+   0.9336865502592081
+  ],
+  "gated": false,
+  "pass": null
+ },
+ {
+  "scenario": "left_skew_exp|high_dependence|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "left_skew_exp",
+  "variance": "high_dependence",
+  "sims": 4000,
+  "rejections_p05": 476,
+  "type1_p05": 0.119,
+  "type1_p05_ci": [
+   0.10912185560390442,
+   0.1294383596601681
+  ],
+  "decision_rejections": 135,
+  "decision_type1": 0.03375,
+  "decision_type1_ci": [
+   0.028371565295155287,
+   0.039822654695397086
+  ],
+  "power_at_3se": 0.591,
+  "coverage": 0.90875,
+  "coverage_ci": [
+   0.8993998254842277,
+   0.9174979591338188
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "bounded_uniform|both|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "bounded_uniform",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 208,
+  "type1_p05": 0.052,
+  "type1_p05_ci": [
+   0.04532384485468733,
+   0.05933970614682954
+  ],
+  "decision_rejections": 24,
+  "decision_type1": 0.006,
+  "decision_type1_ci": [
+   0.0038479843203315846,
+   0.008914450862134325
+  ],
+  "power_at_3se": 0.57275,
+  "coverage": 0.9505,
+  "coverage_ci": [
+   0.9433166437886754,
+   0.9570157400110355
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "zero_inflated|family_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "zero_inflated",
+  "variance": "family_dominant",
+  "sims": 4000,
+  "rejections_p05": 211,
+  "type1_p05": 0.05275,
+  "type1_p05_ci": [
+   0.04602659783383431,
+   0.06013573948123058
+  ],
+  "decision_rejections": 6,
+  "decision_type1": 0.0015,
+  "decision_type1_ci": [
+   0.0005506662182679272,
+   0.0032619881899603187
+  ],
+  "power_at_3se": 0.63475,
+  "coverage": 0.95275,
+  "coverage_ci": [
+   0.9457113833344473,
+   0.9591173136033129
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "asym_lognormal|noise_only|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "asym_lognormal",
+  "variance": "noise_only",
+  "sims": 4000,
+  "rejections_p05": 94,
+  "type1_p05": 0.0235,
+  "type1_p05_ci": [
+   0.019031143291018838,
+   0.02868214143436104
+  ],
+  "decision_rejections": 3,
+  "decision_type1": 0.00075,
+  "decision_type1_ci": [
+   0.00015469474465791382,
+   0.00219023866287521
+  ],
+  "power_at_3se": 0.4045,
+  "coverage": 0.9765,
+  "coverage_ci": [
+   0.9713178585656371,
+   0.9809688567089824
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "normal|both|R5F12",
+  "R": 5,
+  "F": 12,
+  "shape": "normal",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 166,
+  "type1_p05": 0.0415,
+  "type1_p05_ci": [
+   0.03553139481189693,
+   0.04814947609982683
+  ],
+  "decision_rejections": 15,
+  "decision_type1": 0.00375,
+  "decision_type1_ci": [
+   0.0021003190668262527,
+   0.006177523774514804
+  ],
+  "power_at_3se": 0.3785,
+  "coverage": 0.9595,
+  "coverage_ci": [
+   0.9529213083423141,
+   0.9653961315311202
+  ],
+  "gated": false,
+  "pass": null
+ },
+ {
+  "scenario": "left_skew_exp|noise_only|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "left_skew_exp",
+  "variance": "noise_only",
+  "sims": 4000,
+  "rejections_p05": 155,
+  "type1_p05": 0.03875,
+  "type1_p05_ci": [
+   0.03298315613224244,
+   0.04520238131037118
+  ],
+  "decision_rejections": 18,
+  "decision_type1": 0.0045,
+  "decision_type1_ci": [
+   0.002669099734990515,
+   0.007102650379725628
+  ],
+  "power_at_3se": 0.4435,
+  "coverage": 0.97475,
+  "coverage_ci": [
+   0.969402639891512,
+   0.9793875020716301
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "bounded_uniform|replicate_dominant|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "bounded_uniform",
+  "variance": "replicate_dominant",
+  "sims": 4000,
+  "rejections_p05": 197,
+  "type1_p05": 0.04925,
+  "type1_p05_ci": [
+   0.04275055719772558,
+   0.056417467275033995
+  ],
+  "decision_rejections": 25,
+  "decision_type1": 0.00625,
+  "decision_type1_ci": [
+   0.004048633837598228,
+   0.009212496550315473
+  ],
+  "power_at_3se": 0.41625,
+  "coverage": 0.945,
+  "coverage_ci": [
+   0.9374784576813127,
+   0.9518628311452751
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "zero_inflated|high_dependence|R10F48",
+  "R": 10,
+  "F": 48,
+  "shape": "zero_inflated",
+  "variance": "high_dependence",
+  "sims": 4000,
+  "rejections_p05": 136,
+  "type1_p05": 0.034,
+  "type1_p05_ci": [
+   0.028601416552734384,
+   0.040092362162047535
+  ],
+  "decision_rejections": 1,
+  "decision_type1": 0.00025,
+  "decision_type1_ci": [
+   6.3294319651071435e-06,
+   0.0013921151219666297
+  ],
+  "power_at_3se": 0.6545,
+  "coverage": 0.9815,
+  "coverage_ci": [
+   0.9768299739971845,
+   0.9854463120798579
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "normal|both|R10F12",
+  "R": 10,
+  "F": 12,
+  "shape": "normal",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 180,
+  "type1_p05": 0.045,
+  "type1_p05_ci": [
+   0.03878522523892914,
+   0.051889794748424194
+  ],
+  "decision_rejections": 22,
+  "decision_type1": 0.0055,
+  "decision_type1_ci": [
+   0.003449934677700147,
+   0.008315291353326704
+  ],
+  "power_at_3se": 0.506,
+  "coverage": 0.95675,
+  "coverage_ci": [
+   0.9499789644967639,
+   0.9628431013543038
+  ],
+  "gated": true,
+  "pass": true
+ },
+ {
+  "scenario": "normal|both|R2F2",
+  "R": 2,
+  "F": 2,
+  "shape": "normal",
+  "variance": "both",
+  "sims": 4000,
+  "rejections_p05": 43,
+  "type1_p05": 0.01075,
+  "type1_p05_ci": [
+   0.00779044882694646,
+   0.01445313662364883
+  ],
+  "decision_rejections": 0,
+  "decision_type1": 0.0,
+  "decision_type1_ci": [
+   0.0,
+   0.0009217947494841163
+  ],
+  "power_at_3se": 0.003,
+  "coverage": 0.9945,
+  "coverage_ci": [
+   0.9916847086466721,
+   0.9965500653222994
+  ],
+  "gated": false,
+  "pass": null
+ }
+]

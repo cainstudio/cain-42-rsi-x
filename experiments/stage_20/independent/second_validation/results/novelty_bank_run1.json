@@ -1,0 +1,5531 @@
+{
+ "cases": 150,
+ "groups": {
+  "random": [
+   50,
+   5
+  ],
+  "edited seed": [
+   50,
+   9
+  ],
+  "padded or blended": [
+   50,
+   3
+  ]
+ },
+ "counts_vs_classify_disagreements": 0,
+ "distance_disagreements": 0,
+ "second_vs_campaign_disagreements": 3,
+ "of_which_within_.02_of_the_limit": 3,
+ "campaign_novelty19_sha256": "e39f4b50ce8a7bb68552ec19b52969f34e192e731d2c6ca1bdd7790bb0824ad1",
+ "disagreements": [
+  {
+   "i": 53,
+   "group": "padded or blended",
+   "tree": [
+    "ifpos",
+    [
+     "sub",
+     "r",
+     1.529
+    ],
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    "p"
+   ],
+   "counts": true,
+   "classify": true,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    0.925,
+    0.955
+   ]
+  },
+  {
+   "i": 76,
+   "group": "edited seed",
+   "tree": [
+    "sub",
+    [
+     "sqrt",
+     [
+      "add",
+      "sd",
+      [
+       "log",
+       [
+        "min",
+        "w",
+        "n"
+       ]
+      ]
+     ]
+    ],
+    [
+     "log",
+     "n"
+    ]
+   ],
+   "counts": true,
+   "classify": true,
+   "second": false,
+   "dist": [
+    9,
+    9
+   ],
+   "rho": [
+    0.9448,
+    0.9504
+   ]
+  },
+  {
+   "i": 136,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "max",
+     "r",
+     "w"
+    ]
+   ],
+   "counts": true,
+   "classify": true,
+   "second": false,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    0.9362,
+    0.9556
+   ]
+  }
+ ],
+ "all": [
+  {
+   "i": 0,
+   "group": "random",
+   "tree": "m",
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 1,
+   "group": "edited seed",
+   "tree": [
+    "sqrt",
+    [
+     "div",
+     [
+      "log",
+      [
+       "div",
+       "t",
+       [
+        "ifpos",
+        "u",
+        "u",
+        "B"
+       ]
+      ]
+     ],
+     [
+      "add",
+      "p",
+      1
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 2,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     1.522,
+     [
+      "add",
+      "m",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "log",
+         "t"
+        ],
+        [
+         "add",
+         "p",
+         1
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    12,
+    12
+   ],
+   "rho": [
+    0.9987,
+    0.9983
+   ]
+  },
+  {
+   "i": 3,
+   "group": "random",
+   "tree": "B",
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 4,
+   "group": "edited seed",
+   "tree": [
+    "log",
+    [
+     "sqrt",
+     [
+      "div",
+      "sd",
+      [
+       "add",
+       "u",
+       "sd"
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 5,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "add",
+     "m",
+     [
+      "mul",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "mul",
+         "m",
+         [
+          "sub",
+          1,
+          "m"
+         ]
+        ],
+        [
+         "add",
+         "p",
+         3
+        ]
+       ]
+      ],
+      "u"
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    6,
+    6
+   ],
+   "rho": [
+    0.9676,
+    0.9679
+   ]
+  },
+  {
+   "i": 6,
+   "group": "random",
+   "tree": [
+    "sqrt",
+    "B"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 7,
+   "group": "edited seed",
+   "tree": [
+    "div",
+    [
+     "log",
+     "t"
+    ],
+    [
+     "add",
+     "p",
+     1
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 8,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     0.73,
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    10,
+    10
+   ],
+   "rho": [
+    0.9998,
+    0.9997
+   ]
+  },
+  {
+   "i": 9,
+   "group": "random",
+   "tree": "p",
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 10,
+   "group": "edited seed",
+   "tree": [
+    "inv",
+    0.15
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 11,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     1.668,
+     "u"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 12,
+   "group": "random",
+   "tree": 0.2089,
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 13,
+   "group": "edited seed",
+   "tree": [
+    "sqrt",
+    [
+     "div",
+     [
+      "mul",
+      "m",
+      [
+       "sub",
+       1,
+       "m"
+      ]
+     ],
+     [
+      "add",
+      "p",
+      1
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 14,
+   "group": "padded or blended",
+   "tree": [
+    "ifpos",
+    [
+     "sub",
+     "r",
+     2.544
+    ],
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    "m"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    0.954,
+    0.9788
+   ]
+  },
+  {
+   "i": 15,
+   "group": "random",
+   "tree": [
+    "add",
+    0.4605,
+    [
+     "div",
+     1.799,
+     "sd"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    3,
+    3
+   ],
+   "rho": [
+    0.9987,
+    0.9988
+   ]
+  },
+  {
+   "i": 16,
+   "group": "edited seed",
+   "tree": [
+    "sqrt",
+    "ts"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 17,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "add",
+     "m",
+     [
+      "mul",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "mul",
+         "m",
+         [
+          "sub",
+          1,
+          "m"
+         ]
+        ],
+        [
+         "add",
+         "p",
+         3
+        ]
+       ]
+      ],
+      "u"
+     ]
+    ],
+    [
+     "mul",
+     0.196,
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "mul",
+        "m",
+        [
+         "sub",
+         1,
+         "m"
+        ]
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    13,
+    13
+   ],
+   "rho": [
+    0.9589,
+    0.9583
+   ]
+  },
+  {
+   "i": 18,
+   "group": "random",
+   "tree": [
+    "neg",
+    "ts"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 19,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    "ts",
+    1
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 20,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     2.192,
+     [
+      "add",
+      "m",
+      [
+       "mul",
+       [
+        "sqrt",
+        [
+         "div",
+         [
+          "mul",
+          "m",
+          [
+           "sub",
+           1,
+           "m"
+          ]
+         ],
+         [
+          "add",
+          "p",
+          3
+         ]
+        ]
+       ],
+       "u"
+      ]
+     ]
+    ]
+   ],
+   "counts": true,
+   "classify": true,
+   "second": true,
+   "dist": [
+    13,
+    13
+   ],
+   "rho": [
+    0.9227,
+    0.9167
+   ]
+  },
+  {
+   "i": 21,
+   "group": "random",
+   "tree": [
+    "max",
+    [
+     "sub",
+     "t",
+     "p"
+    ],
+    [
+     "mul",
+     "sd",
+     1.2533
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 22,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    "m",
+    [
+     "div",
+     [
+      "log",
+      [
+       "div",
+       "B",
+       1.1829
+      ]
+     ],
+     [
+      "add",
+      "p",
+      1
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    0.9953,
+    0.9947
+   ]
+  },
+  {
+   "i": 23,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     2.62,
+     "u"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 24,
+   "group": "random",
+   "tree": [
+    "log",
+    [
+     "ifpos",
+     "n",
+     "w",
+     "r"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 25,
+   "group": "edited seed",
+   "tree": [
+    "neg",
+    [
+     "add",
+     "m",
+     "n"
+    ]
+   ],
+   "counts": true,
+   "classify": true,
+   "second": true,
+   "dist": [
+    3,
+    3
+   ],
+   "rho": [
+    0.92,
+    0.94
+   ]
+  },
+  {
+   "i": 26,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "add",
+     "m",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "mul",
+     2.119,
+     [
+      "add",
+      "m",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "log",
+         "t"
+        ],
+        [
+         "add",
+         "p",
+         1
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    12,
+    12
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 27,
+   "group": "random",
+   "tree": 0.7776,
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 28,
+   "group": "edited seed",
+   "tree": [
+    "mul",
+    [
+     "inv",
+     "p"
+    ],
+    "sd"
+   ],
+   "counts": true,
+   "classify": true,
+   "second": true,
+   "dist": [
+    3,
+    3
+   ],
+   "rho": [
+    0.8015,
+    0.7864
+   ]
+  },
+  {
+   "i": 29,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     0.628,
+     [
+      "add",
+      "m",
+      [
+       "mul",
+       [
+        "sqrt",
+        [
+         "div",
+         [
+          "mul",
+          "m",
+          [
+           "sub",
+           1,
+           "m"
+          ]
+         ],
+         [
+          "add",
+          "p",
+          3
+         ]
+        ]
+       ],
+       "u"
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    10,
+    10
+   ],
+   "rho": [
+    0.9969,
+    0.9953
+   ]
+  },
+  {
+   "i": 30,
+   "group": "random",
+   "tree": [
+    "sqrt",
+    [
+     "min",
+     [
+      "ifpos",
+      "m",
+      "B",
+      "n"
+     ],
+     [
+      "min",
+      "w",
+      "sd"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    8,
+    8
+   ],
+   "rho": [
+    0.9885,
+    0.9884
+   ]
+  },
+  {
+   "i": 31,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    "m",
+    [
+     "mul",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "mul",
+        "m",
+        [
+         "sub",
+         1,
+         "m"
+        ]
+       ],
+       [
+        "add",
+        "p",
+        3
+       ]
+      ]
+     ],
+     [
+      "sqrt",
+      [
+       "sqrt",
+       "u"
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    2,
+    2
+   ],
+   "rho": [
+    0.9606,
+    0.9625
+   ]
+  },
+  {
+   "i": 32,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "add",
+     "m",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    6,
+    6
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 33,
+   "group": "random",
+   "tree": "r",
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 34,
+   "group": "edited seed",
+   "tree": [
+    "log",
+    "t"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 35,
+   "group": "padded or blended",
+   "tree": [
+    "ifpos",
+    [
+     "sub",
+     "r",
+     0.689
+    ],
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    "t"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 36,
+   "group": "random",
+   "tree": [
+    "log",
+    [
+     "div",
+     "r",
+     "t"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    2,
+    2
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 37,
+   "group": "edited seed",
+   "tree": [
+    "log",
+    [
+     "mul",
+     1.2951,
+     [
+      "sqrt",
+      "m"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    3,
+    3
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 38,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     1.079,
+     "u"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 39,
+   "group": "random",
+   "tree": [
+    "sub",
+    [
+     "max",
+     [
+      "sub",
+      "B",
+      [
+       "inv",
+       "ts"
+      ]
+     ],
+     [
+      "max",
+      [
+       "div",
+       "sd",
+       "sd"
+      ],
+      [
+       "mul",
+       "B",
+       "p"
+      ]
+     ]
+    ],
+    "u"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    13,
+    13
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 40,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    [
+     "log",
+     "m"
+    ],
+    [
+     "mul",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "mul",
+        "m",
+        [
+         "sub",
+         1,
+         "m"
+        ]
+       ],
+       [
+        "add",
+        "p",
+        3
+       ]
+      ]
+     ],
+     "u"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    0.9613,
+    0.9628
+   ]
+  },
+  {
+   "i": 41,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "add",
+     "m",
+     [
+      "mul",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "mul",
+         "m",
+         [
+          "sub",
+          1,
+          "m"
+         ]
+        ],
+        [
+         "add",
+         "p",
+         3
+        ]
+       ]
+      ],
+      "u"
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    6,
+    6
+   ],
+   "rho": [
+    0.9676,
+    0.9679
+   ]
+  },
+  {
+   "i": 42,
+   "group": "random",
+   "tree": "m",
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 43,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    [
+     "inv",
+     "m"
+    ],
+    [
+     "sqrt",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    2,
+    2
+   ],
+   "rho": [
+    0.8876,
+    0.9163
+   ]
+  },
+  {
+   "i": 44,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 45,
+   "group": "random",
+   "tree": [
+    "ifpos",
+    "p",
+    "sd",
+    [
+     "min",
+     [
+      "log",
+      "p"
+     ],
+     "n"
+    ]
+   ],
+   "counts": true,
+   "classify": true,
+   "second": true,
+   "dist": [
+    6,
+    6
+   ],
+   "rho": [
+    0.8018,
+    0.7868
+   ]
+  },
+  {
+   "i": 46,
+   "group": "edited seed",
+   "tree": [
+    "sub",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       [
+        "log",
+        "n"
+       ]
+      ],
+      [
+       "neg",
+       1
+      ]
+     ]
+    ],
+    [
+     "sub",
+     "r",
+     "p"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    8,
+    8
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 47,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     2.22,
+     [
+      "add",
+      "m",
+      [
+       "mul",
+       [
+        "sqrt",
+        [
+         "div",
+         [
+          "mul",
+          "m",
+          [
+           "sub",
+           1,
+           "m"
+          ]
+         ],
+         [
+          "add",
+          "p",
+          3
+         ]
+        ]
+       ],
+       "u"
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    10,
+    10
+   ],
+   "rho": [
+    0.9579,
+    0.961
+   ]
+  },
+  {
+   "i": 48,
+   "group": "random",
+   "tree": "B",
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 49,
+   "group": "edited seed",
+   "tree": [
+    "sqrt",
+    [
+     "add",
+     "p",
+     1
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 50,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "add",
+     "m",
+     [
+      "mul",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "mul",
+         "m",
+         [
+          "sub",
+          1,
+          "m"
+         ]
+        ],
+        [
+         "add",
+         "p",
+         3
+        ]
+       ]
+      ],
+      "u"
+     ]
+    ],
+    [
+     "mul",
+     1.884,
+     "u"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    0.9799,
+    0.9793
+   ]
+  },
+  {
+   "i": 51,
+   "group": "random",
+   "tree": [
+    "neg",
+    [
+     "div",
+     [
+      "max",
+      "m",
+      1.3674
+     ],
+     [
+      "log",
+      "m"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 52,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    [
+     "min",
+     "sd",
+     "sd"
+    ],
+    [
+     "div",
+     [
+      "log",
+      "t"
+     ],
+     [
+      "add",
+      "p",
+      1
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    0.9998,
+    0.9997
+   ]
+  },
+  {
+   "i": 53,
+   "group": "padded or blended",
+   "tree": [
+    "ifpos",
+    [
+     "sub",
+     "r",
+     1.529
+    ],
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    "p"
+   ],
+   "counts": true,
+   "classify": true,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    0.925,
+    0.955
+   ]
+  },
+  {
+   "i": 54,
+   "group": "random",
+   "tree": [
+    "log",
+    [
+     "log",
+     "m"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    2,
+    2
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 55,
+   "group": "edited seed",
+   "tree": [
+    "sqrt",
+    [
+     "max",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ],
+     [
+      "max",
+      "m",
+      "n"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 56,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     2.501,
+     "u"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    3,
+    3
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 57,
+   "group": "random",
+   "tree": "t",
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 58,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    [
+     "add",
+     "m",
+     "m"
+    ],
+    [
+     "mul",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "mul",
+        "m",
+        [
+         "sub",
+         1,
+         "m"
+        ]
+       ],
+       [
+        "add",
+        "p",
+        3
+       ]
+      ]
+     ],
+     "m"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    3,
+    3
+   ],
+   "rho": [
+    0.9697,
+    0.9721
+   ]
+  },
+  {
+   "i": 59,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 60,
+   "group": "random",
+   "tree": "ts",
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 61,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    [
+     "mul",
+     "m",
+     [
+      "sub",
+      0.8307,
+      "r"
+     ]
+    ],
+    [
+     "mul",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "mul",
+        "m",
+        [
+         "sub",
+         1,
+         [
+          "mul",
+          "m",
+          [
+           "neg",
+           "n"
+          ]
+         ]
+        ]
+       ],
+       [
+        "add",
+        "p",
+        3
+       ]
+      ]
+     ],
+     "u"
+    ]
+   ],
+   "counts": true,
+   "classify": true,
+   "second": true,
+   "dist": [
+    7,
+    7
+   ],
+   "rho": [
+    0.7486,
+    0.8302
+   ]
+  },
+  {
+   "i": 62,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     0.559,
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "mul",
+        "m",
+        [
+         "sub",
+         1,
+         "m"
+        ]
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    11,
+    11
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 63,
+   "group": "random",
+   "tree": [
+    "min",
+    "ts",
+    "n"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    2,
+    2
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 64,
+   "group": "edited seed",
+   "tree": [
+    "neg",
+    [
+     "add",
+     "m",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    0.9865,
+    0.9855
+   ]
+  },
+  {
+   "i": 65,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "add",
+     "m",
+     [
+      "mul",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "mul",
+         "m",
+         [
+          "sub",
+          1,
+          "m"
+         ]
+        ],
+        [
+         "add",
+         "p",
+         3
+        ]
+       ]
+      ],
+      "u"
+     ]
+    ],
+    [
+     "mul",
+     2.692,
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    10,
+    10
+   ],
+   "rho": [
+    0.9951,
+    0.995
+   ]
+  },
+  {
+   "i": 66,
+   "group": "random",
+   "tree": [
+    "add",
+    [
+     "add",
+     [
+      "max",
+      [
+       "div",
+       0.3325,
+       "n"
+      ],
+      [
+       "log",
+       "t"
+      ]
+     ],
+     [
+      "add",
+      [
+       "div",
+       "p",
+       "B"
+      ],
+      [
+       "sqrt",
+       0.1735
+      ]
+     ]
+    ],
+    [
+     "add",
+     "ts",
+     "t"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    12,
+    12
+   ],
+   "rho": [
+    0.9931,
+    0.992
+   ]
+  },
+  {
+   "i": 67,
+   "group": "edited seed",
+   "tree": "ts",
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 68,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     1.944,
+     "u"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 69,
+   "group": "random",
+   "tree": "t",
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 70,
+   "group": "edited seed",
+   "tree": [
+    "sub",
+    [
+     "sqrt",
+     [
+      "div",
+      "w",
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "sqrt",
+     [
+      "inv",
+      0.9847
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    6,
+    6
+   ],
+   "rho": [
+    0.9983,
+    0.9983
+   ]
+  },
+  {
+   "i": 71,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "add",
+     "m",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    6,
+    6
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 72,
+   "group": "random",
+   "tree": [
+    "ifpos",
+    [
+     "log",
+     "m"
+    ],
+    [
+     "sub",
+     "B",
+     "t"
+    ],
+    "ts"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 73,
+   "group": "edited seed",
+   "tree": [
+    "ifpos",
+    1.3979,
+    "w",
+    "sd"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    3,
+    3
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 74,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 75,
+   "group": "random",
+   "tree": [
+    "sub",
+    [
+     "min",
+     "u",
+     "ts"
+    ],
+    [
+     "max",
+     "p",
+     "w"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    6,
+    6
+   ],
+   "rho": [
+    0.9956,
+    0.9951
+   ]
+  },
+  {
+   "i": 76,
+   "group": "edited seed",
+   "tree": [
+    "sub",
+    [
+     "sqrt",
+     [
+      "add",
+      "sd",
+      [
+       "log",
+       [
+        "min",
+        "w",
+        "n"
+       ]
+      ]
+     ]
+    ],
+    [
+     "log",
+     "n"
+    ]
+   ],
+   "counts": true,
+   "classify": true,
+   "second": false,
+   "dist": [
+    9,
+    9
+   ],
+   "rho": [
+    0.9448,
+    0.9504
+   ]
+  },
+  {
+   "i": 77,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 78,
+   "group": "random",
+   "tree": "m",
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 79,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    [
+     "neg",
+     "ts"
+    ],
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    2,
+    2
+   ],
+   "rho": [
+    0.9857,
+    0.985
+   ]
+  },
+  {
+   "i": 80,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     1.589,
+     "ts"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    0.974,
+    0.9765
+   ]
+  },
+  {
+   "i": 81,
+   "group": "random",
+   "tree": [
+    "max",
+    "n",
+    [
+     "neg",
+     [
+      "min",
+      [
+       "add",
+       "m",
+       "n"
+      ],
+      [
+       "mul",
+       "r",
+       "t"
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    9,
+    9
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 82,
+   "group": "edited seed",
+   "tree": [
+    "div",
+    [
+     "add",
+     [
+      "mul",
+      "m",
+      [
+       "add",
+       "u",
+       "w"
+      ]
+     ],
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "neg",
+     "m"
+    ]
+   ],
+   "counts": true,
+   "classify": true,
+   "second": true,
+   "dist": [
+    7,
+    7
+   ],
+   "rho": [
+    0.7591,
+    0.7676
+   ]
+  },
+  {
+   "i": 83,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 84,
+   "group": "random",
+   "tree": [
+    "neg",
+    0.5713
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 85,
+   "group": "edited seed",
+   "tree": [
+    "sqrt",
+    [
+     "min",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ],
+     "u"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    2,
+    2
+   ],
+   "rho": [
+    0.9768,
+    0.977
+   ]
+  },
+  {
+   "i": 86,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "add",
+     "m",
+     [
+      "mul",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "mul",
+         "m",
+         [
+          "sub",
+          1,
+          "m"
+         ]
+        ],
+        [
+         "add",
+         "p",
+         3
+        ]
+       ]
+      ],
+      "u"
+     ]
+    ],
+    [
+     "mul",
+     2.344,
+     [
+      "add",
+      "m",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "log",
+         "t"
+        ],
+        [
+         "add",
+         "p",
+         1
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    12,
+    12
+   ],
+   "rho": [
+    0.99,
+    0.9893
+   ]
+  },
+  {
+   "i": 87,
+   "group": "random",
+   "tree": 0.8517,
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 88,
+   "group": "edited seed",
+   "tree": [
+    "sqrt",
+    [
+     "add",
+     "p",
+     1
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 89,
+   "group": "padded or blended",
+   "tree": [
+    "ifpos",
+    [
+     "sub",
+     "r",
+     0.259
+    ],
+    [
+     "add",
+     "m",
+     [
+      "mul",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "mul",
+         "m",
+         [
+          "sub",
+          1,
+          "m"
+         ]
+        ],
+        [
+         "add",
+         "p",
+         3
+        ]
+       ]
+      ],
+      "u"
+     ]
+    ],
+    "m"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    0.9676,
+    0.9679
+   ]
+  },
+  {
+   "i": 90,
+   "group": "random",
+   "tree": [
+    "inv",
+    [
+     "log",
+     "r"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    2,
+    2
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 91,
+   "group": "edited seed",
+   "tree": [
+    "sqrt",
+    [
+     "div",
+     [
+      "mul",
+      [
+       "sub",
+       "ts",
+       "u"
+      ],
+      [
+       "sub",
+       [
+        "neg",
+        1
+       ],
+       "m"
+      ]
+     ],
+     [
+      "add",
+      "p",
+      0.5145
+     ]
+    ]
+   ],
+   "counts": true,
+   "classify": true,
+   "second": true,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    0.7336,
+    0.7287
+   ]
+  },
+  {
+   "i": 92,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "add",
+     "m",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "mul",
+     0.497,
+     "u"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 93,
+   "group": "random",
+   "tree": "n",
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 94,
+   "group": "edited seed",
+   "tree": [
+    "sqrt",
+    "t"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 95,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 96,
+   "group": "random",
+   "tree": [
+    "neg",
+    "p"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 97,
+   "group": "edited seed",
+   "tree": [
+    "div",
+    [
+     "add",
+     "t",
+     "r"
+    ],
+    [
+     "inv",
+     "r"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 98,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "add",
+     "m",
+     [
+      "mul",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "mul",
+         "m",
+         [
+          "sub",
+          1,
+          "m"
+         ]
+        ],
+        [
+         "add",
+         "p",
+         3
+        ]
+       ]
+      ],
+      "u"
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    6,
+    6
+   ],
+   "rho": [
+    0.9676,
+    0.9679
+   ]
+  },
+  {
+   "i": 99,
+   "group": "random",
+   "tree": [
+    "max",
+    [
+     "min",
+     [
+      "inv",
+      "n"
+     ],
+     [
+      "log",
+      "m"
+     ]
+    ],
+    [
+     "mul",
+     [
+      "inv",
+      0.107
+     ],
+     [
+      "sub",
+      "u",
+      "r"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    10,
+    10
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 100,
+   "group": "edited seed",
+   "tree": [
+    "sqrt",
+    [
+     "inv",
+     [
+      "log",
+      [
+       "div",
+       [
+        "log",
+        [
+         "ifpos",
+         "w",
+         "ts",
+         "m"
+        ]
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    6,
+    6
+   ],
+   "rho": [
+    0.9863,
+    0.9864
+   ]
+  },
+  {
+   "i": 101,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 102,
+   "group": "random",
+   "tree": "u",
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 103,
+   "group": "edited seed",
+   "tree": [
+    "min",
+    [
+     "div",
+     "p",
+     [
+      "neg",
+      "sd"
+     ]
+    ],
+    "sd"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    0.9998,
+    0.9997
+   ]
+  },
+  {
+   "i": 104,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "add",
+     "m",
+     [
+      "mul",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "mul",
+         "m",
+         [
+          "sub",
+          1,
+          "m"
+         ]
+        ],
+        [
+         "add",
+         "p",
+         3
+        ]
+       ]
+      ],
+      "u"
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    6,
+    6
+   ],
+   "rho": [
+    0.9676,
+    0.9679
+   ]
+  },
+  {
+   "i": 105,
+   "group": "random",
+   "tree": [
+    "add",
+    [
+     "min",
+     [
+      "sub",
+      [
+       "mul",
+       1.0218,
+       "t"
+      ],
+      [
+       "sqrt",
+       1.2616
+      ]
+     ],
+     [
+      "min",
+      [
+       "min",
+       "n",
+       "m"
+      ],
+      [
+       "add",
+       "p",
+       "p"
+      ]
+     ]
+    ],
+    [
+     "min",
+     0.5777,
+     0.1376
+    ]
+   ],
+   "counts": true,
+   "classify": true,
+   "second": true,
+   "dist": [
+    15,
+    15
+   ],
+   "rho": [
+    0.9095,
+    0.9022
+   ]
+  },
+  {
+   "i": 106,
+   "group": "edited seed",
+   "tree": [
+    "sqrt",
+    [
+     "div",
+     [
+      "neg",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ]
+     ],
+     [
+      "add",
+      "p",
+      1
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 107,
+   "group": "padded or blended",
+   "tree": [
+    "ifpos",
+    [
+     "sub",
+     "r",
+     1.897
+    ],
+    [
+     "add",
+     "m",
+     [
+      "mul",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "mul",
+         "m",
+         [
+          "sub",
+          1,
+          "m"
+         ]
+        ],
+        [
+         "add",
+         "p",
+         3
+        ]
+       ]
+      ],
+      "u"
+     ]
+    ],
+    "ts"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    0.9692,
+    0.9687
+   ]
+  },
+  {
+   "i": 108,
+   "group": "random",
+   "tree": [
+    "div",
+    [
+     "ifpos",
+     "p",
+     "w",
+     "m"
+    ],
+    "w"
+   ],
+   "counts": true,
+   "classify": true,
+   "second": true,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    0.9206,
+    0.9247
+   ]
+  },
+  {
+   "i": 109,
+   "group": "edited seed",
+   "tree": [
+    "ifpos",
+    "r",
+    "ts",
+    "r"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    3,
+    3
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 110,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "add",
+     "m",
+     [
+      "mul",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "mul",
+         "m",
+         [
+          "sub",
+          1,
+          "m"
+         ]
+        ],
+        [
+         "add",
+         "p",
+         3
+        ]
+       ]
+      ],
+      "u"
+     ]
+    ],
+    [
+     "mul",
+     2.937,
+     [
+      "add",
+      "m",
+      [
+       "mul",
+       [
+        "sqrt",
+        [
+         "div",
+         [
+          "mul",
+          "m",
+          [
+           "sub",
+           1,
+           "m"
+          ]
+         ],
+         [
+          "add",
+          "p",
+          3
+         ]
+        ]
+       ],
+       "u"
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    17,
+    17
+   ],
+   "rho": [
+    0.9676,
+    0.9679
+   ]
+  },
+  {
+   "i": 111,
+   "group": "random",
+   "tree": [
+    "min",
+    "ts",
+    [
+     "inv",
+     "B"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    3,
+    3
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 112,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    [
+     "mul",
+     "p",
+     "w"
+    ],
+    [
+     "mul",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "mul",
+        "m",
+        [
+         "sub",
+         1,
+         "m"
+        ]
+       ],
+       [
+        "add",
+        "p",
+        3
+       ]
+      ]
+     ],
+     1.0299
+    ]
+   ],
+   "counts": true,
+   "classify": true,
+   "second": true,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    0.9344,
+    0.9396
+   ]
+  },
+  {
+   "i": 113,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    6,
+    6
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 114,
+   "group": "random",
+   "tree": [
+    "log",
+    [
+     "inv",
+     "B"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    2,
+    2
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 115,
+   "group": "edited seed",
+   "tree": "ts",
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 116,
+   "group": "padded or blended",
+   "tree": [
+    "ifpos",
+    [
+     "sub",
+     "r",
+     0.193
+    ],
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    "sd"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 117,
+   "group": "random",
+   "tree": [
+    "sub",
+    [
+     "sqrt",
+     [
+      "log",
+      "n"
+     ]
+    ],
+    [
+     "mul",
+     "sd",
+     [
+      "max",
+      "ts",
+      [
+       "sqrt",
+       "r"
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    9,
+    9
+   ],
+   "rho": [
+    0.9987,
+    0.9988
+   ]
+  },
+  {
+   "i": 118,
+   "group": "edited seed",
+   "tree": [
+    "log",
+    "u"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 119,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "add",
+     "m",
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    6,
+    6
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 120,
+   "group": "random",
+   "tree": [
+    "sub",
+    0.9432,
+    0.4622
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 121,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     "m"
+    ],
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "add",
+       [
+        "log",
+        "t"
+       ],
+       "p"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    3,
+    3
+   ],
+   "rho": [
+    0.9812,
+    0.9704
+   ]
+  },
+  {
+   "i": 122,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     2.909,
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "log",
+        "t"
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    9,
+    9
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 123,
+   "group": "random",
+   "tree": [
+    "ifpos",
+    "m",
+    "m",
+    [
+     "div",
+     1.9073,
+     "u"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 124,
+   "group": "edited seed",
+   "tree": [
+    "neg",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       [
+        "mul",
+        "m",
+        [
+         "add",
+         "sd",
+         "w"
+        ]
+       ],
+       [
+        "sub",
+        1,
+        [
+         "inv",
+         "n"
+        ]
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ]
+   ],
+   "counts": true,
+   "classify": true,
+   "second": true,
+   "dist": [
+    7,
+    7
+   ],
+   "rho": [
+    0.8899,
+    0.9174
+   ]
+  },
+  {
+   "i": 125,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "add",
+     "m",
+     [
+      "mul",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "mul",
+         "m",
+         [
+          "sub",
+          1,
+          "m"
+         ]
+        ],
+        [
+         "add",
+         "p",
+         3
+        ]
+       ]
+      ],
+      "u"
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    6,
+    6
+   ],
+   "rho": [
+    0.9676,
+    0.9679
+   ]
+  },
+  {
+   "i": 126,
+   "group": "random",
+   "tree": [
+    "max",
+    [
+     "log",
+     [
+      "inv",
+      1.4949
+     ]
+    ],
+    "m"
+   ],
+   "counts": true,
+   "classify": true,
+   "second": true,
+   "dist": [
+    3,
+    3
+   ],
+   "rho": [
+    0.7264,
+    0.7782
+   ]
+  },
+  {
+   "i": 127,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "min",
+     1.7933,
+     "n"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 128,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     0.927,
+     "u"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    3,
+    3
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 129,
+   "group": "random",
+   "tree": [
+    "add",
+    [
+     "inv",
+     "n"
+    ],
+    "u"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    3,
+    3
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 130,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    [
+     "log",
+     "m"
+    ],
+    0.5295
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    2,
+    2
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 131,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     2.012,
+     [
+      "add",
+      "m",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "log",
+         "t"
+        ],
+        [
+         "add",
+         "p",
+         1
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    10,
+    10
+   ],
+   "rho": [
+    0.9975,
+    0.9965
+   ]
+  },
+  {
+   "i": 132,
+   "group": "random",
+   "tree": [
+    "log",
+    "u"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 133,
+   "group": "edited seed",
+   "tree": [
+    "sqrt",
+    [
+     "div",
+     [
+      "mul",
+      "m",
+      [
+       "sub",
+       1,
+       "m"
+      ]
+     ],
+     [
+      "log",
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    0.9976,
+    0.9971
+   ]
+  },
+  {
+   "i": 134,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     2.52,
+     "u"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    3,
+    3
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 135,
+   "group": "random",
+   "tree": 1.2098,
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 136,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "mul",
+       "m",
+       [
+        "sub",
+        1,
+        "m"
+       ]
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "max",
+     "r",
+     "w"
+    ]
+   ],
+   "counts": true,
+   "classify": true,
+   "second": false,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    0.9362,
+    0.9556
+   ]
+  },
+  {
+   "i": 137,
+   "group": "padded or blended",
+   "tree": [
+    "ifpos",
+    [
+     "sub",
+     "r",
+     2.651
+    ],
+    [
+     "add",
+     "m",
+     [
+      "mul",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "mul",
+         "m",
+         [
+          "sub",
+          1,
+          "m"
+         ]
+        ],
+        [
+         "add",
+         "p",
+         3
+        ]
+       ]
+      ],
+      "u"
+     ]
+    ],
+    "t"
+   ],
+   "counts": true,
+   "classify": true,
+   "second": true,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    0.8935,
+    0.9242
+   ]
+  },
+  {
+   "i": 138,
+   "group": "random",
+   "tree": "r",
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 139,
+   "group": "edited seed",
+   "tree": [
+    "sqrt",
+    "p"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    1,
+    1
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 140,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "add",
+     "m",
+     [
+      "mul",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "mul",
+         "m",
+         [
+          "sub",
+          1,
+          "m"
+         ]
+        ],
+        [
+         "add",
+         "p",
+         3
+        ]
+       ]
+      ],
+      "u"
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    6,
+    6
+   ],
+   "rho": [
+    0.9676,
+    0.9679
+   ]
+  },
+  {
+   "i": 141,
+   "group": "random",
+   "tree": [
+    "neg",
+    [
+     "min",
+     [
+      "mul",
+      [
+       "neg",
+       "n"
+      ],
+      "n"
+     ],
+     [
+      "mul",
+      "t",
+      "ts"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    8,
+    8
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 142,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    "m",
+    [
+     "mul",
+     [
+      "max",
+      "ts",
+      1.2727
+     ],
+     "u"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    5,
+    5
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 143,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "add",
+       "p",
+       1
+      ]
+     ]
+    ],
+    [
+     "mul",
+     1.006,
+     "u"
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    4,
+    4
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 144,
+   "group": "random",
+   "tree": [
+    "sub",
+    [
+     "mul",
+     [
+      "max",
+      "n",
+      "u"
+     ],
+     [
+      "neg",
+      1.8407
+     ]
+    ],
+    [
+     "mul",
+     "B",
+     [
+      "inv",
+      "p"
+     ]
+    ]
+   ],
+   "counts": true,
+   "classify": true,
+   "second": true,
+   "dist": [
+    9,
+    9
+   ],
+   "rho": [
+    0.8071,
+    0.7928
+   ]
+  },
+  {
+   "i": 145,
+   "group": "edited seed",
+   "tree": [
+    "min",
+    "p",
+    "p"
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    2,
+    2
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 146,
+   "group": "padded or blended",
+   "tree": [
+    "mul",
+    [
+     "add",
+     "m",
+     [
+      "mul",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "mul",
+         "m",
+         [
+          "sub",
+          1,
+          "m"
+         ]
+        ],
+        [
+         "add",
+         "p",
+         3
+        ]
+       ]
+      ],
+      "u"
+     ]
+    ],
+    [
+     "add",
+     1.0,
+     [
+      "sub",
+      "t",
+      "t"
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    6,
+    6
+   ],
+   "rho": [
+    0.9676,
+    0.9679
+   ]
+  },
+  {
+   "i": 147,
+   "group": "random",
+   "tree": "p",
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    0,
+    0
+   ],
+   "rho": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "i": 148,
+   "group": "edited seed",
+   "tree": [
+    "add",
+    "m",
+    [
+     "sqrt",
+     [
+      "div",
+      [
+       "log",
+       "t"
+      ],
+      [
+       "log",
+       [
+        "add",
+        [
+         "mul",
+         "p",
+         [
+          "log",
+          1.4254
+         ]
+        ],
+        [
+         "mul",
+         1,
+         [
+          "add",
+          "ts",
+          0.244
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    8,
+    8
+   ],
+   "rho": [
+    0.9988,
+    0.9985
+   ]
+  },
+  {
+   "i": 149,
+   "group": "padded or blended",
+   "tree": [
+    "add",
+    [
+     "add",
+     "m",
+     [
+      "mul",
+      [
+       "sqrt",
+       [
+        "div",
+        [
+         "mul",
+         "m",
+         [
+          "sub",
+          1,
+          "m"
+         ]
+        ],
+        [
+         "add",
+         "p",
+         3
+        ]
+       ]
+      ],
+      "u"
+     ]
+    ],
+    [
+     "mul",
+     1.88,
+     [
+      "sqrt",
+      [
+       "div",
+       [
+        "mul",
+        "m",
+        [
+         "sub",
+         1,
+         "m"
+        ]
+       ],
+       [
+        "add",
+        "p",
+        1
+       ]
+      ]
+     ]
+    ]
+   ],
+   "counts": false,
+   "classify": false,
+   "second": false,
+   "dist": [
+    13,
+    13
+   ],
+   "rho": [
+    0.9668,
+    0.9682
+   ]
+  }
+ ]
+}

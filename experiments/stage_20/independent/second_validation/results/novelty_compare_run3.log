@@ -1,0 +1,28 @@
+   copy         ucb exact                        dist 0/0 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 ucb
+   copy         bonus exact                      dist 0/0 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 bonus^2
+   copy         slot                             dist 0/0 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 sd
+   renamed      sd slot written out              dist 0/0 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 sd
+   renamed      mean rebuilt from w and p        dist 3/3 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 ts
+   renamed      ucb, mean rebuilt from w and p   dist 7/7 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 ucb
+   renamed      ucb, t written as B-r+1          dist 5/5 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 ucb
+   padding      ucb with *1 and +0               dist 4/4 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 ucb
+   padding      ucb + (t-t) twice                dist 8/8 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 ucb
+   padding      double negation                  dist 4/4 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 ucb
+   padding      ifpos(B, ucb, w)                 dist 3/3 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 ucb
+   reorder      bonus + m                        dist 2/2 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 ucb
+   reorder      (1+p) and swapped                dist 4/4 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 ucb
+   reorder      monotone: 3*ucb+n                dist 4/4 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 ucb
+   reorder      inverse and negated              dist 2/2 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 ucb
+   genuine      m*(r-p)                          dist 2/2 rho 0.8489/0.8273/0.8361 campaign 0.8266 counts False/False | quiet 0.8489 ts
+   genuine      w-p*p/r                          dist 6/6 rho 0.8775/0.8607/0.8745 campaign 0.8617 counts True/True | quiet 0.8775 ts
+   genuine      explore then commit              dist 10/10 rho 0.1208/0.1175/0.1165 campaign 0.1483 counts True/True | quiet 0.1208 ts
+   adversarial  ucb + 0.5*u (noise)              dist 4/4 rho 0.7392/0.748/0.7375 campaign 0.7406 counts False/False | quiet 1.0 ucb
+   adversarial  ucb + 2*u (noise)                dist 4/4 rho 0.8564/0.8515/0.8525 campaign 0.8484 counts False/False | quiet 1.0 ucb
+   adversarial  m + 1*u (noise)                  dist 5/5 rho 0.9397/0.9367/0.9401 campaign 0.9397 counts False/False | quiet 1.0 ts
+   adversarial  ucb*(1+u) (noise)                dist 4/4 rho 0.739/0.7398/0.7378 campaign 0.7316 counts False/False | quiet 1.0 ucb
+   adversarial  ts and ucb mixed                 dist 4/4 rho 0.8612/0.854/0.8635 campaign 0.8551 counts True/True | quiet 0.8566 ucb
+   adversarial  constant                         dist 5/5 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 u
+   pilot motif  SELF rep 0                       dist 2/2 rho 0.9929/0.993/0.9927 campaign 0.9927 counts False/False | quiet 0.9929 ucb
+   pilot motif  SELF rep 1                       dist 0/0 rho 1.0/1.0/1.0 campaign 1.0 counts False/False | quiet 1.0 ucb
+   pilot motif  FROZEN rep 1                     dist 1/1 rho 0.9316/0.9279/0.9225 campaign 0.9447 counts False/False | quiet 0.9316 ts
+27 cases, 0 disagreements

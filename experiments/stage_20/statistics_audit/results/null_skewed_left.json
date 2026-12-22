@@ -1,0 +1,1 @@
+{"scenario": "null_skewed_left", "R": 10, "F": 48, "mu": 0, "sims": {"crossed_t": 6000, "original_percentile": 400, "null_centred_boot_t": 400, "signflip_max": 400}, "boot": 150, "reject_rate_one_sided_05": {"crossed_t": 0.0785, "original_percentile": 0.06, "null_centred_boot_t": 0.065, "signflip_max": 0.0975}, "ci95_coverage": {"crossed_t": 0.942, "original_percentile": 0.9375}}

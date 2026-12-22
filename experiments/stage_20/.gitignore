@@ -1,0 +1,3 @@
+__pycache__/
+*.so
+independent/second_validation/selftest.*/

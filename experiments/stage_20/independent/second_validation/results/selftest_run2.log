@@ -1,0 +1,10 @@
+ok   clean synthetic campaign passes, contrasts agree with analysis19
+ok   one edited gain is caught by the rows hash
+ok   one edited gain, ledger re-sealed, is caught by recalculation
+ok   deleted row is caught
+ok   duplicated row is caught
+ok   flipped verdict on P1 is caught
+ok   edited training ledger is caught
+ok   SELF/FROZEN divergence before adoption is caught
+ok   missing replicate is caught
+selftest failures: 0
