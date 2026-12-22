@@ -56,6 +56,7 @@ def main(rows, out):
         from stats19 import betainc
         lo, hi = k / n, 1.0
         for _ in range(60): mid = (lo + hi) / 2; lo, hi = (mid, hi) if k < n and 1 - betainc(k + 1, n - k, mid) > .05 else (lo, mid)
+        loo = [crossed_t(D[:i] + D[i + 1:]) for i in range(n)]; r["sensitivity_leave_one_replicate_out"] = {"min_diff": min(x["diff"] for x in loo), "max_diff": max(x["diff"] for x in loo), "max_p_null": max(x["p_null"] for x in loo)}          # descriptive
         r["tail"] = {"per_replicate": pr, "per_family": dict(zip(fs, pf)), "worst_replicate": min(pr), "worst_family": min(pf), "worst_cell": min(map(min, D)), "replicates_below_zero": k, "families_below_zero": sum(x < 0 for x in pf), "harmful_replicate_share_upper95": 1.0 if k == n else hi}
     fl = C["families_of_tests"]; dec = {}
     for grp, names in fl.items():
@@ -67,6 +68,8 @@ def main(rows, out):
     use = defaultdict(lambda: [0, 0.0, 0.0, 0, 0])
     for r in raw: u = use[r[0]]; u[0] += 1; u[1] += r[5]; u[2] += r[6]; u[3] += r[7]; u[4] += r[4] < 0
     comp = {a: {"lineages": u[0], "runs_per_lineage": u[1] / u[0], "ops_per_run": u[2] / u[1], "retains": u[3] / u[0], "regression_rate": u[4] / u[0]} for a, u in use.items()}
+    AB = ["ABL " + g for g in ("proposal", "vocab", "alloc", "gate", "rule", "library")]
+    if all("diff" in res[x] for x in AB + ["P1"]): res["P1"]["interaction"] = {"total_C_minus_A": res["P1"]["diff"], "sum_of_single_removals": sum(res[x]["diff"] for x in AB), "non_additive_part": res["P1"]["diff"] - sum(res[x]["diff"] for x in AB)}          # descriptive: far from 0 means the edits depend on each other
     for u in comp.values(): u["ops_per_lineage_relative_to_G0"] = u["runs_per_lineage"] * u["ops_per_run"] / (comp["A"]["runs_per_lineage"] * comp["A"]["ops_per_run"])          # "matched" means solver runs; node operations are disclosed
     strat = {a: {s: round(st.mean(v for (x, r, f), v in M.items() if x == a and f in set(fs)), 5) for s, fs in S.items()} for a in use}
     json.dump({"contrasts": res, "decisions": dec, "compute": comp, "mean_gain_by_stratum": strat}, open(out, "w"), indent=1); return res, dec, comp, strat
