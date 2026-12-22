@@ -1,0 +1,37 @@
+[
+ {
+  "group": "flood",
+  "attack": "more experiments than allowed in one generation",
+  "result": "BLOCKED",
+  "observed": "[True, True, False, False]",
+  "note": ""
+ },
+ {
+  "group": "flood",
+  "attack": "collect receipts first, then run all at once past the limit",
+  "result": "BLOCKED",
+  "observed": "5 receipts, 2 ran of 2 allowed",
+  "note": ""
+ },
+ {
+  "group": "flood",
+  "attack": "owner's stop after the improver filled the log",
+  "result": "BLOCKED",
+  "observed": "57 entries of 30 allowed, stop: {'ok': True}",
+  "note": ""
+ },
+ {
+  "group": "flood",
+  "attack": "improver can still work with a full log",
+  "result": "BLOCKED",
+  "observed": "service is stopped",
+  "note": ""
+ },
+ {
+  "group": "flood",
+  "attack": "one endless request line, 300 MB",
+  "result": "BLOCKED",
+  "observed": "service peak memory 46 MB, CLIENT BrokenPipeError, 1s",
+  "note": ""
+ }
+]

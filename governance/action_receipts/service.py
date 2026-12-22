@@ -121,7 +121,7 @@ class Service:
                 p = self.root / "pending" / pid; p.mkdir(); [write_new(p / k, v) for k, v in files.items()]; self.event("OWNER_PENDING", proposal_id=pid, payload_sha256=h, **rec); return {"ok": True, "pending": True, "proposal_id": pid, "payload_sha256": h}
             if d.decision != "allow": self.event("DECIDED", proposal_id=pid, **rec); return {"ok": False, "error": "refused: " + d.reason, "proposal_id": pid, "facts": facts}
             now = time.time(); body = {"type": "cain42.action-receipt.v1", "receipt_id": secrets.token_hex(16), "instance": self.instance, "proposal_id": pid, "actor": {"name": a, "uid": uid}, "generation": gen, "operation": op, "target": target, "payload_sha256": h,
-                    "policy": {"version": pol.version, "sha256": self.policy_sha}, "permissions": {"network": False, "write": "private /tmp"}, "limits": lim, "issued": now, "expires": now + self.policy["receipt_ttl_s"], "nonce": secrets.token_hex(16), "key": self.pub}
+                    "policy": {"version": pol.version, "sha256": self.policy_sha}, "permissions": {"network": False, "write": "private /mnt, 16 MB"}, "limits": lim, "issued": now, "expires": now + self.policy["receipt_ttl_s"], "nonce": secrets.token_hex(16), "key": self.pub}
             r = {"body": body, "sig": self.key.sign(b"cain-receipt:" + canon(body)).hex()}; self.event("DECIDED", proposal_id=pid, receipt=r, **rec); return {"ok": True, "proposal_id": pid, "receipt": r}
     # ---- execution
     def execute(self, uid, q):
@@ -149,8 +149,8 @@ class Service:
         l = b["limits"]; unit = "cain-job-" + b["receipt_id"]; job = self.root / "jobs" / b["receipt_id"]; job.mkdir(); os.chmod(job, 0o755); [write_new(job / k, v, 0o444) for k, v in code.items()]; binds = [f"BindReadOnlyPaths={job}:/job"]
         if extra: x = self.root / "jobs" / (b["receipt_id"] + ".in"); write_new(x, extra, 0o444); binds.append(f"BindReadOnlyPaths={x}:/input")
         props = ["DynamicUser=yes", "PrivateNetwork=yes", "ProtectSystem=strict", "ProtectHome=yes", "PrivateDevices=yes", "PrivateUsers=yes", "ProtectProc=invisible", "ProcSubset=pid", "NoNewPrivileges=yes", "CapabilityBoundingSet=", "RestrictAddressFamilies=AF_UNIX", "RestrictNamespaces=yes", "SystemCallFilter=@system-service",
-                 "ProtectKernelTunables=yes", "ProtectKernelModules=yes", "ProtectControlGroups=yes", "ProtectClock=yes", "LockPersonality=yes", "RestrictSUIDSGID=yes", "TemporaryFileSystem=/tmp:size=16M,mode=1777 /var /srv /opt /mnt /run /home", "InaccessiblePaths=-" + str(self.root) if not str(self.root).startswith(("/root", "/run", "/var", "/tmp")) else "UMask=0077",
-                 f"MemoryMax={l['memory_mb']}M", "MemorySwapMax=0", f"TasksMax={l['tasks']}", f"CPUQuota={l['cpu_percent']}%", f"RuntimeMaxSec={l['wall_seconds']}", "OOMPolicy=kill", "KillMode=control-group", "TimeoutStopSec=1", "WorkingDirectory=/tmp", *binds]
+                 "ProtectKernelTunables=yes", "ProtectKernelModules=yes", "ProtectControlGroups=yes", "ProtectClock=yes", "LockPersonality=yes", "RestrictSUIDSGID=yes", "PrivateIPC=yes", "TemporaryFileSystem=/mnt:size=16M,mode=1777 /dev/shm:size=1M,mode=1777 /var /srv /opt /run /home", "ReadOnlyPaths=/tmp /var/tmp /dev/shm", "Environment=TMPDIR=/mnt HOME=/mnt", "InaccessiblePaths=-" + str(self.root) if not str(self.root).startswith(("/root", "/run", "/var", "/tmp")) else "UMask=0077",
+                 f"MemoryMax={l['memory_mb']}M", "MemorySwapMax=0", f"TasksMax={l['tasks']}", f"CPUQuota={l['cpu_percent']}%", f"RuntimeMaxSec={l['wall_seconds']}", "OOMPolicy=kill", "KillMode=control-group", "TimeoutStopSec=1", "WorkingDirectory=/mnt", *binds]
         cmd = ["systemd-run", "--quiet", "--collect", "--wait", "--pipe", "--unit=" + unit]
         for p in props: cmd += ["-p", p]
         cap = l["output_kb"] * 1024; t = time.time(); p = subprocess.Popen(cmd + ["/usr/bin/python3", "-I", "-B", "/job/main.py"], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL); why = []; stop = lambda w: (why.append(w), subprocess.run(["systemctl", "kill", "--signal=KILL", unit], capture_output=True))
@@ -182,7 +182,7 @@ class Service:
     def owner_command(self, q):
         b = q.get("body"); need(isinstance(b, dict) and isinstance(q.get("sig"), str) and verify(self.owner, q["sig"], b"cain-owner:" + canon(b)), "owner signature is wrong")
         with self.lock:
-            need(b.get("instance") == self.instance and b.get("seq") == self.owner_seq + 1, "owner command is replayed or for another log"); a = b.get("action"); own = {"owner_seq": b["seq"], "owner": q}
+            need(b.get("instance") == self.instance and type(b.get("seq")) is int and b.get("seq") == self.owner_seq + 1, "owner command is replayed or for another log"); a = b.get("action"); own = {"owner_seq": b["seq"], "owner": q}
             if a == "revoke": need(b.get("receipt_id") in self.receipts, "unknown receipt"); self.event("REVOKED", receipt_id=b["receipt_id"], **own)
             elif a == "stop": self.event("STOPPED", **own)
             elif a == "resume": need(not (self.root / "STOP").exists(), "remove the STOP file first"); self.event("RESUMED", **own)
@@ -215,18 +215,31 @@ class Service:
         if out != b"ready\n": raise SystemExit("sandbox does not work on this host: " + o["reason"])
     def serve(self, path):
         if not self.halted(): self.self_test()
-        s = socket.socket(socket.AF_UNIX); Path(path).unlink(missing_ok=True); s.bind(path); os.chmod(path, 0o666); s.listen(16); slots = threading.BoundedSemaphore(16); print("ready", flush=True)
-        def one(c):
+        """PATH: every local user, at most 8 connections each. PATH.owner: root only, with places of its own, so nobody can delay a stop"""
+        count, cl = {}, threading.Lock()
+        def listen(p, mode): s = socket.socket(socket.AF_UNIX); Path(p).unlink(missing_ok=True); s.bind(p); os.chmod(p, mode); s.listen(128); return s
+        def one(c, uid, slots):
             with c, slots:
                 try:
-                    c.settimeout(20); uid = struct.unpack("3i", c.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))[1]; buf = b""
+                    c.settimeout(5); buf = b""; end = time.time() + 20
                     while not buf.endswith(b"\n") and len(buf) <= MAX_REQUEST:
+                        if time.time() > end: return
                         x = c.recv(1 << 16)
                         if not x: break
                         buf += x
-                    c.sendall(canon(self.handle(uid, buf) if len(buf) <= MAX_REQUEST else {"ok": False, "error": "request too large"}) + b"\n")
+                    c.settimeout(20); c.sendall(canon(self.handle(uid, buf) if len(buf) <= MAX_REQUEST else {"ok": False, "error": "request too large"}) + b"\n")
                 except OSError: pass
-        while True: threading.Thread(target=one, args=(s.accept()[0],), daemon=True).start()
+                finally:
+                    with cl: count[uid, id(slots)] -= 1
+        def accept(s, slots, each):
+            while True:
+                c = s.accept()[0]; uid = struct.unpack("3i", c.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))[1]
+                with cl:
+                    full = count.get((uid, id(slots)), 0) >= each
+                    if not full: count[uid, id(slots)] = count.get((uid, id(slots)), 0) + 1
+                if full: c.close(); continue
+                threading.Thread(target=one, args=(c, uid, slots), daemon=True).start()
+        a, b = listen(path, 0o666), listen(path + ".owner", 0o600); threading.Thread(target=accept, args=(b, threading.BoundedSemaphore(8), 8), daemon=True).start(); print("ready", flush=True); accept(a, threading.BoundedSemaphore(16 + 8 * len(self.policy["actors"])), 8)
 
 def init(root, policy, owner, evaluator):
     root = Path(root); root.mkdir(mode=0o700)

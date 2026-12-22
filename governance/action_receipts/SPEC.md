@@ -9,6 +9,8 @@ This component is separate from Stage 20. Stage 20 did not run under it.
 - **Owner**: holds a second Ed25519 key. The service knows only the public key. Owner commands are signed and carry the log identity and a sequence number.
 
 ## Socket protocol
+The service opens two sockets: SOCKET for every local user, at most 8 connections per user, further ones are closed at once; and SOCKET.owner, which only root can open and which has places of its own, so that a flood cannot delay the owner. Owner commands work on both. The service needs SPEC.md in its folder: `init` records its hash.
+`permissions` must be the empty object `{}`. The hypothesis needs at least 20 characters.
 One JSON object per line, one reply per line. Files are `{"name": "base64"}`; names match `[A-Za-z0-9_.-]{1,64}` and do not start with a dot.
 `payload_sha256` = SHA-256 of canonical JSON of `{name: sha256(content)}`. Canonical JSON: sorted keys, separators `,` and `:`, UTF-8, not ASCII-escaped.
 - `{"cmd":"propose","operation","generation","hypothesis","target","limits","permissions","files"}` -> `{"ok":true,"proposal_id","receipt"}`, or `{"ok":true,"pending":true,...}`, or `{"ok":false,"error"}`
@@ -37,7 +39,7 @@ Execution is refused if: the signature is wrong; the receipt is not the logged o
 The claim is written to disk before anything runs. After a crash a claimed receipt stays used. A program left over from a crashed service stays inside its sandbox and time limit, is killed when the service starts again, and counts as failed. The service tests its sandbox at every start and refuses to run if it does not work.
 
 ## Execution limits
-Each program runs in its own systemd unit: temporary unprivileged user, no network, no capabilities, read-only system, /root and the service folder hidden, a 16 MB memory-backed /tmp, and ceilings for memory (no swap), tasks, processor share, wall time and output size. Exceeding one ends the run as failed. Revocation, stop and the file `STOP` in the service folder end a running program within about one second. `resume` needs the owner.
+Each program runs in its own systemd unit: temporary unprivileged user, no network, no capabilities, read-only system, /root and the service folder hidden, one writable folder (/mnt, private, 16 MB, in memory; /tmp, /var/tmp and /dev/shm are read-only), private inter-process communication, and ceilings for memory (no swap), tasks, processor share, wall time and output size. Exceeding one ends the run as failed. Revocation, stop and the file `STOP` in the service folder end a running program within about one second. `resume` needs the owner.
 
 ## Log
 Append-only JSON lines. Entry: n, time, kind, data, prev; `hash` = SHA-256 of the canonical entry; `sig` = authority signature on the hash. Kinds: GENESIS, PROPOSED, DECIDED, DENIED, CLAIMED, COMPLETED, REVOKED, STOPPED, RESUMED, GENERATION, ROLLBACK, POLICY, OWNER_PENDING.

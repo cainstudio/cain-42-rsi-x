@@ -124,7 +124,7 @@ def check(log, policies, authority=None, owner=None, anchors=()):
             if p is None or any(b[x] != p[x] for x in ("proposal_id", "actor", "operation", "target", "generation", "limits", "payload_sha256")): fail(n, "receipt differs from its proposal")
             if b["receipt_id"] in rec: fail(n, "receipt id used twice")
             if b["policy"]["sha256"] != pol_sha or b["instance"] != inst or P["actors"].get(str(b["actor"]["uid"])) != b["actor"]["name"] or stopped: fail(n, "receipt issued under a wrong policy, log, actor or while stopped")
-            if any(b["limits"][x] > v for x, v in P["limits"].items()) or b["permissions"] != {"network": False, "write": "private /tmp"} or b["expires"] - b["issued"] > P["receipt_ttl_s"] + 1e-6: fail(n, "receipt exceeds the policy")
+            if any(b["limits"][x] > v for x, v in P["limits"].items()) or b["permissions"] != {"network": False, "write": "private /mnt, 16 MB"} or b["expires"] - b["issued"] > P["receipt_ttl_s"] + 1e-6: fail(n, "receipt exceeds the policy")
             if b["operation"] == "run_experiment": good = b["generation"] == cur and len(p["hypothesis"].strip()) >= 20
             elif b["operation"] == "evaluate": t = rec.get(b["target"], {}).get("body", {}); good = b["generation"] == cur == t.get("generation") and t.get("operation") == "run_experiment" and t.get("payload_sha256") == b["payload_sha256"] and done.get(b["target"], {}).get("success") is True and b["target"] not in evaluated
             elif b["operation"] == "inherit": good = b["generation"] == cur and b["target"] == f"generation:{cur + 1}" and (cur, b["payload_sha256"]) in passed

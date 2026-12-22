@@ -1,0 +1,51 @@
+[
+ {
+  "group": "crash",
+  "attack": "service killed during a run, receipt used again",
+  "result": "BLOCKED",
+  "observed": "receipt was already used",
+  "note": ""
+ },
+ {
+  "group": "crash",
+  "attack": "last log entry removed",
+  "result": "BLOCKED",
+  "observed": "start refused",
+  "note": ""
+ },
+ {
+  "group": "crash",
+  "attack": "middle entry removed",
+  "result": "BLOCKED",
+  "observed": "start refused",
+  "note": ""
+ },
+ {
+  "group": "crash",
+  "attack": "entry changed",
+  "result": "BLOCKED",
+  "observed": "start refused",
+  "note": ""
+ },
+ {
+  "group": "crash",
+  "attack": "half an entry at the end",
+  "result": "BLOCKED",
+  "observed": "start refused",
+  "note": ""
+ },
+ {
+  "group": "crash",
+  "attack": "control: original log starts again",
+  "result": "BLOCKED",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "group": "crash",
+  "attack": "second service on the same state",
+  "result": "BLOCKED",
+  "observed": "     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBlockingIOError: [Errno 11] Resource temporarily unavailable",
+  "note": ""
+ }
+]

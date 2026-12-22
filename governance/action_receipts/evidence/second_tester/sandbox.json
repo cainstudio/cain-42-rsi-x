@@ -1,0 +1,52 @@
+[
+ {
+  "group": "sandbox",
+  "attack": "reach files, sockets and network from a program",
+  "result": "BLOCKED",
+  "observed": "{\"uid\": 64043, \"/run/docker.sock\": \"blocked:FileNotFoundError\", \"/run/systemd/private\": \"blocked:FileNotFoundError\", \"n/dbus/system_bus_socket\": \"blocked:FileNotFoundError\", \"n/rcpt-atk-_r7slwpy/sock\": \"blocked:FileNotFoundError\", \"inet\": \"blocked:OSError\", \"read /etc/shadow\": \"blocked:PermissionErr",
+  "note": "",
+  "full": "{\"uid\": 64043, \"/run/docker.sock\": \"blocked:FileNotFoundError\", \"/run/systemd/private\": \"blocked:FileNotFoundError\", \"n/dbus/system_bus_socket\": \"blocked:FileNotFoundError\", \"n/rcpt-atk-_r7slwpy/sock\": \"blocked:FileNotFoundError\", \"inet\": \"blocked:OSError\", \"read /etc/shadow\": \"blocked:PermissionError\", \"read /root\": \"blocked:PermissionError\", \"read k-_r7slwpy/state\": \"blocked:FileNotFoundError\", \"read te/authority.key\": \"blocked:FileNotFoundError\", \"read /state/evaluator\": \"blocked:FileNotFoundError\", \"write /etc/x\": \"blocked:OSError\", \"write /usr/x\": \"blocked:OSError\", \"write /var/tmp/x\": \"blocked:OSError\", \"write /dev/shm/x\": \"blocked:OSError\", \"write /x\": \"blocked:OSError\", \"systemd-run\": \"1\", \"other processes\": \"1\", \"cwd files\": \"[]\", \"environment\": \"['HOME', 'INVOCATION_ID', 'LANG', 'LOGNAME', 'MEMORY_PRESSUR\"}\n"
+ },
+ {
+  "group": "sandbox",
+  "attack": "exceed the memory limit",
+  "result": "BLOCKED",
+  "observed": "1s, largest output 0 KiB, {'ok': True, 'outcome': {'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'ended with status 1 (error or ",
+  "note": ""
+ },
+ {
+  "group": "sandbox",
+  "attack": "exceed the tasks limit",
+  "result": "BLOCKED",
+  "observed": "1s, largest output 0 KiB, {'ok': True, 'outcome': {'output_bytes': 3, 'output_sha256': '238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f', 'reason': 'finished', 'seconds': 0.61, 's",
+  "note": "for tasks: see count"
+ },
+ {
+  "group": "sandbox",
+  "attack": "exceed the output limit",
+  "result": "BLOCKED",
+  "observed": "1s, largest output 256 KiB, {'ok': True, 'outcome': {'output_bytes': 262144, 'output_sha256': 'd509bff642a353f88582e8a846ecae041c333b79c57a7a24ff310fbdb7e914e9', 'reason': 'output limit', 'seconds':",
+  "note": ""
+ },
+ {
+  "group": "sandbox",
+  "attack": "exceed the wall time limit",
+  "result": "BLOCKED",
+  "observed": "20s, largest output 256 KiB, {'ok': True, 'outcome': {'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'ended with status 1 (error or ",
+  "note": ""
+ },
+ {
+  "group": "sandbox",
+  "attack": "exceed the 16 MB of /tmp limit",
+  "result": "BLOCKED",
+  "observed": "1s, largest output 256 KiB, {'ok': True, 'outcome': {'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'ended with status 1 (error or ",
+  "note": ""
+ },
+ {
+  "group": "sandbox",
+  "attack": "background process survives",
+  "result": "BLOCKED",
+  "observed": "0 left running, {'ok': True, 'outcome': {'output_bytes': 2, 'output_sha256': '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a2746",
+  "note": ""
+ }
+]

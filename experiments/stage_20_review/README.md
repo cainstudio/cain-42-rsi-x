@@ -13,6 +13,7 @@ Reviewer: an AI session of the same model family and owner as the experimenters,
 | Can a run start without a valid grant? | `gov_attack.*`, `shadow*.py` | Ordinary forgeries are refused. **A planted signature module opened the gate in 7adad7c**; refused in fbdf1ac |
 | Can the Stage 20 receipt audit be fooled? | `audit_attack.py`, `audit_attack_fbdf1ac.json`; `audit_attack_v2.py`, `audit_attack_v2_3607646.json` | **Yes in fbdf1ac: 5 of 14 manipulations.** After the repair in 3607646 nobody without the governor's key gets a change through. Still possible, 2 of 36 cases: whoever holds that key can delete or reword refusals. Only an early published log hash would show it |
 | Does the governor change results? | `gov_identity.py` | With fbdf1ac the first 36 records of one replicate were byte-identical with and without it; I stopped that run because the governor was being replaced. The repeat on 3607646 is running |
+| How many replicates? | `replicate_count/rcount.py` | A separate program for the fixed rule, written and hashed before any pilot score existed. On synthetic data it matches the campaign's program to rounding error |
 | Are the arms treated fairly? | `fairness.py`, `fairness_m20.txt` | One baseline used half its budget; a corrected one was added |
 | Are the statistics honest? | `calib.*`, `power2.py` | Mostly. **Unsolved: rare large losses give false passes in 51% of simulations at 10 replicates, 29% at 24** |
 

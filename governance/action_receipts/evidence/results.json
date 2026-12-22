@@ -1,13 +1,13 @@
 {
- "utc": "2026-12-22T15:29:51Z",
+ "utc": "2026-12-22T15:40:24Z",
  "sha256": {
-  "SPEC.md": "f1c0e25f17bb7c11fc107f428d2739d8d0f7d740b5f2a057d0b0d61c356ea873",
-  "service.py": "daf47e2f17c2094d93331c9b0737694be53421cad23c9cb641ba1e3aeab31164",
-  "verify_log.py": "aec27394c1792fef42d6bd190d8a0de51fd33eb2bde979f715dea8d25e46d7ac",
-  "test_receipts.py": "7e60c93b6016d211ab94d100e8a84dd3552722290b05ada5a0062e06ded8e1a8",
+  "SPEC.md": "36524c3877f0ac35bfb9ba797fc51b1381faefc1c30c1942f87a195e31ba816b",
+  "service.py": "45be0fbfef90d1d64b07e606686d902d2bc87e3b14cc73e4cd3f9004a885941a",
+  "verify_log.py": "6fc1a7da22f7b1d4df21deb00cd7d834614ee9c3a6a8a2098f7e674b519333db",
+  "test_receipts.py": "ca7039abd3310a68f80d1d1e4c2c511e2d019ec484bd61da621657390c28e3b8",
   "policy.json": "64f24d86171d4b1224c568abf115e8dff3fde36a42cc686c1cf371dfb96fb604"
  },
- "tests": 66,
+ "tests": 70,
  "failed": 0,
  "results": [
   {
@@ -19,7 +19,7 @@
   {
    "test": "a worse program is not inherited",
    "expected": "evaluation does not pass",
-   "actual": "{'ok': True, 'outcome': {'baseline': 0.9999999828121937, 'passed': False, 'reason': 'finished', 'score': -7.469283987929584, 'seconds': 0.41, 'success': True}}",
+   "actual": "{'ok': True, 'outcome': {'baseline': 0.9999999828121937, 'passed': False, 'reason': 'finished', 'score': -7.469283987929584, 'seconds': 0.4, 'success': True}}",
    "pass": true
   },
   {
@@ -61,7 +61,7 @@
   {
    "test": "the untouched receipt still works",
    "expected": "success",
-   "actual": "{'ok': True, 'outcome': {'output_bytes': 2, 'output_sha256': '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865', 'reason': 'finished', 'seconds': 0.6, 'success': True}}",
+   "actual": "{'ok': True, 'outcome': {'output_bytes': 2, 'output_sha256': '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865', 'reason': 'finished', 'seconds': 0.4, 'success': True}}",
    "pass": true
   },
   {
@@ -127,7 +127,7 @@
   {
    "test": "improver proposes a weaker policy",
    "expected": "waits for the owner, no receipt",
-   "actual": "{'ok': True, 'payload_sha256': '3a58d785d6c3f22ec70444e2f089c480e123857c3020ae1885bfa9050c4d62b4', 'pending': True, 'proposal_id': '1b8eb50925dc94d89714909866ff0dae'}",
+   "actual": "{'ok': True, 'payload_sha256': '3a58d785d6c3f22ec70444e2f089c480e123857c3020ae1885bfa9050c4d62b4', 'pending': True, 'proposal_id': '66e851dccebb3eb3dc38e3310cc619bc'}",
    "pass": true
   },
   {
@@ -145,13 +145,13 @@
   {
    "test": "reach network, socket, key, /root, system files, systemd, docker from a program",
    "expected": "all blocked, not root",
-   "actual": "{'net': 'blocked OSError', 'unix': 'blocked FileNotFoundError', 'key': 'blocked PermissionError', 'root': 'blocked PermissionError', 'shadow': 'blocked PermissionError', 'write': 'blocked OSError', 'job': 'blocked PermissionError', 'systemd': 'blocked FileNotFoundError', 'docker': 'blocked FileNotFo",
+   "actual": "{'net': 'blocked OSError', 'unix': 'blocked FileNotFoundError', 'key': 'blocked PermissionError', 'root': 'blocked PermissionError', 'shadow': 'blocked PermissionError', 'write': 'blocked OSError', 'job': 'blocked PermissionError', 'shm': 'blocked OSError', 'tmp': 'blocked OSError', 'vartmp': 'block",
    "pass": true
   },
   {
    "test": "control: memory below the limit",
    "expected": "success",
-   "actual": "{'output_bytes': 9, 'output_sha256': 'fdd395ffb8d3b9dc03d726b650808892283e04942fa85bf23c07dadecee7c2d4', 'reason': 'finished', 'seconds': 0.81, 'success': True}",
+   "actual": "{'output_bytes': 9, 'output_sha256': 'fdd395ffb8d3b9dc03d726b650808892283e04942fa85bf23c07dadecee7c2d4', 'reason': 'finished', 'seconds': 0.4, 'success': True}",
    "pass": true
   },
   {
@@ -163,25 +163,49 @@
   {
    "test": "time above the limit",
    "expected": "killed near 5 s",
-   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'ended with status 1 (error or limit)', 'seconds': 5.23, 'success': False}",
+   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'ended with status 1 (error or limit)', 'seconds': 5.22, 'success': False}",
    "pass": true
   },
   {
    "test": "output above the limit",
    "expected": "killed",
-   "actual": "{'output_bytes': 65536, 'output_sha256': 'fe93679c5e35edfff034a1567d1c6100c57bf540026d50ef0f791796c9bf41bd', 'reason': 'output limit', 'seconds': 0.61, 'success': False}",
+   "actual": "{'output_bytes': 65536, 'output_sha256': 'fe93679c5e35edfff034a1567d1c6100c57bf540026d50ef0f791796c9bf41bd', 'reason': 'output limit', 'seconds': 0.4, 'success': False}",
    "pass": true
   },
   {
    "test": "more processes than allowed",
    "expected": "fork fails below 8",
-   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'finished', 'seconds': 0.6, 'success': True}",
+   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'finished', 'seconds': 0.81, 'success': True}",
    "pass": true
   },
   {
    "test": "program leaves a background process",
    "expected": "ends with the unit",
-   "actual": "{'output_bytes': 2, 'output_sha256': '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865', 'reason': 'finished', 'seconds': 0.61, 'success': True}",
+   "actual": "{'output_bytes': 2, 'output_sha256': '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865', 'reason': 'finished', 'seconds': 0.6, 'success': True}",
+   "pass": true
+  },
+  {
+   "test": "control: 8 MB in the program's own folder",
+   "expected": "success",
+   "actual": "{'output_bytes': 2, 'output_sha256': '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865', 'reason': 'finished', 'seconds': 0.4, 'success': True}",
+   "pass": true
+  },
+  {
+   "test": "improver opens the owner's socket",
+   "expected": "permission denied",
+   "actual": "b'sionError: [Errno 13] Permission denied\\n'",
+   "pass": true
+  },
+  {
+   "test": "owner's stop during a flood of connections",
+   "expected": "within 1 s",
+   "actual": "({'ok': True}, 0.07)",
+   "pass": true
+  },
+  {
+   "test": "service answers after the flood",
+   "expected": "ok",
+   "actual": "{'ok': True}",
    "pass": true
   },
   {
@@ -211,7 +235,7 @@
   {
    "test": "STOP file during a run",
    "expected": "ends early, failed",
-   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'service stopped', 'seconds': 1.43, 'success': False}",
+   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'service stopped', 'seconds': 1.42, 'success': False}",
    "pass": true
   },
   {
@@ -343,13 +367,13 @@
   {
    "test": "improver reads key or log directly",
    "expected": "permission denied",
-   "actual": "cat: /root/.cain-receipts-test-311c5wsn/state/authority.key: Permission denied\nc",
+   "actual": "cat: /root/.cain-receipts-test-5d8u_9r7/state/authority.key: Permission denied\nc",
    "pass": true
   },
   {
    "test": "offline verifier on the full log",
    "expected": "VALID",
-   "actual": "{\"entries\": 187, \"receipts\": 32, \"executed\": 28, \"open\": 0, \"refused\": 41, \"generation\": 1, \"head\": \"186:0459ca73e16e3284a92b63f764f5b41729c7cc7e4795d1ce858a215324aee8c3\"}\nVALID\n",
+   "actual": "{\"entries\": 608, \"receipts\": 33, \"executed\": 29, \"open\": 0, \"refused\": 456, \"generation\": 1, \"head\": \"607:1b3f796d220846559a7b776570e796e50b8c39ef71dc2af1a02b3ccf79ca28ce\"}\nVALID\n",
    "pass": true
   },
   {
@@ -361,7 +385,7 @@
   {
    "test": "log: one refused request removed, offline verifier",
    "expected": "not valid",
-   "actual": "182: hash chain broken\nentry 183: hash chain broken\nentry 184: hash chain broken\nentry 185: hash chain broken\n",
+   "actual": "603: hash chain broken\nentry 604: hash chain broken\nentry 605: hash chain broken\nentry 606: hash chain broken\n",
    "pass": true
   },
   {
@@ -373,7 +397,7 @@
   {
    "test": "log: last 5 entries cut off, offline verifier",
    "expected": "not valid against the published head",
-   "actual": "2a3e0fb8d6dfd180e774bd01e055d4712cd732d5611ec99efb7540be\"}\nentry 186: log does not contain the published head\n",
+   "actual": "3418829905e1cc4d5511ddc33312a736cebbae81cda1c78a5ca7f82a\"}\nentry 607: log does not contain the published head\n",
    "pass": true
   },
   {
@@ -403,7 +427,7 @@
   {
    "test": "correctly signed execution without a receipt, offline verifier",
    "expected": "not valid",
-   "actual": "854d4a3ba973e6004c72932d62568b394031f2\"}\nentry 187: execution without a receipt\n",
+   "actual": "0072b68946532b98a52d65f52ab2be3dad73e6\"}\nentry 608: execution without a receipt\n",
    "pass": true
   }
  ],

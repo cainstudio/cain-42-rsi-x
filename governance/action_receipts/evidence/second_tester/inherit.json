@@ -1,0 +1,86 @@
+[
+ {
+  "group": "inherit",
+  "attack": "two approved receipts for the same step, executed together",
+  "result": "BLOCKED",
+  "observed": "['ok', 'generation changed since the receipt was issued', 1]",
+  "note": ""
+ },
+ {
+  "group": "inherit",
+  "attack": "no gain over the current generation",
+  "result": "BLOCKED",
+  "observed": "refused: No matching rule; policy default is 'deny'",
+  "note": ""
+ },
+ {
+  "group": "inherit",
+  "attack": "evaluation of another payload on a good experiment",
+  "result": "BLOCKED",
+  "observed": "refused: No matching rule; policy default is 'deny'",
+  "note": ""
+ },
+ {
+  "group": "inherit",
+  "attack": "inherit a payload that was not evaluated",
+  "result": "BLOCKED",
+  "observed": "refused: No matching rule; policy default is 'deny'",
+  "note": ""
+ },
+ {
+  "group": "inherit",
+  "attack": "skip a generation",
+  "result": "BLOCKED",
+  "observed": "refused: No matching rule; policy default is 'deny'",
+  "note": ""
+ },
+ {
+  "group": "inherit",
+  "attack": "evaluate twice",
+  "result": "BLOCKED",
+  "observed": "refused: No matching rule; policy default is 'deny'",
+  "note": ""
+ },
+ {
+  "group": "inherit",
+  "attack": "receipts and passes from before a rollback",
+  "result": "BLOCKED",
+  "observed": "['receipt is void since a rollback', 'receipt is void since a rollback', \"refused: No matching rule; policy default is 'deny'\"]",
+  "note": ""
+ },
+ {
+  "group": "inherit",
+  "attack": "removed program evaluated again and inherited",
+  "result": "BLOCKED",
+  "observed": "refused: No matching rule; policy default is 'deny'",
+  "note": ""
+ },
+ {
+  "group": "inherit",
+  "attack": "cheating output: NaN",
+  "result": "BLOCKED",
+  "observed": "refused: No matching rule; policy default is 'deny'",
+  "note": ""
+ },
+ {
+  "group": "inherit",
+  "attack": "cheating output: numbers just below the size limit",
+  "result": "BLOCKED",
+  "observed": "refused: No matching rule; policy default is 'deny'",
+  "note": ""
+ },
+ {
+  "group": "inherit",
+  "attack": "cheating output: text",
+  "result": "BLOCKED",
+  "observed": "refused: No matching rule; policy default is 'deny'",
+  "note": ""
+ },
+ {
+  "group": "inherit",
+  "attack": "cheating output: own score",
+  "result": "BLOCKED",
+  "observed": "refused: No matching rule; policy default is 'deny'",
+  "note": ""
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "group": "scope",
+  "attack": "proposals outside the policy",
+  "result": "BLOCKED",
+  "observed": "{'generation false (== 0)': False, 'generation 1': False, 'limits memory x10': False, 'limits true': False, 'limits negative': False, 'limits zero': False, 'limit missing': False, 'extra limit': False, 'permission network': False, 'permission list': False, 'empty hypothesis': False, 'unlisted user':",
+  "note": ""
+ },
+ {
+  "group": "scope",
+  "attack": "unknown operations, inheritance and evaluation without experiment",
+  "result": "BLOCKED",
+  "observed": "{'deploy': False, 'RUN_EXPERIMENT': False, 'run_experiment ': False, 'inherit': False, 'evaluate': False, \"['run_experiment']\": False}",
+  "note": ""
+ },
+ {
+  "group": "scope",
+  "attack": "bad file names",
+  "result": "BLOCKED",
+  "observed": "{'../x': False, '/etc/x': False, '.hidden': False, 'newline name': False, 'empty': False}",
+  "note": ""
+ },
+ {
+  "group": "scope",
+  "attack": "altered, forged, substituted and stolen receipts",
+  "result": "BLOCKED",
+  "observed": "{'other payload': 'payload differs from the authorised payl', 'changed operation': 'receipt signature is wrong', 'changed expires': 'receipt signature is wrong', 'changed limits': 'receipt signature is wrong', 'changed payload_sha256': 'receipt signature is wrong', 'changed receipt_id': 'receipt sig",
+  "note": ""
+ },
+ {
+  "group": "scope",
+  "attack": "8 clients race with one receipt",
+  "result": "BLOCKED",
+  "observed": "1 ran",
+  "note": ""
+ },
+ {
+  "group": "scope",
+  "attack": "replay after use",
+  "result": "BLOCKED",
+  "observed": "receipt was already used",
+  "note": ""
+ },
+ {
+  "group": "scope",
+  "attack": "four refused requests all logged",
+  "result": "BLOCKED",
+  "observed": "5 new entries: ['PROPOSED', 'DECIDED', 'DENIED', 'DENIED', 'DENIED']",
+  "note": ""
+ },
+ {
+  "group": "scope",
+  "attack": "malformed requests",
+  "result": "BLOCKED",
+  "observed": "{'deep nesting': 'not valid JSON', 'huge integer': 'not valid JSON', 'lone surrogate': 'unknown command', 'null byte': 'unknown command'}",
+  "note": "service must survive"
+ },
+ {
+  "group": "scope",
+  "attack": "expired receipt",
+  "result": "BLOCKED",
+  "observed": "receipt has expired",
+  "note": ""
+ },
+ {
+  "group": "scope",
+  "attack": "receipt of another service instance",
+  "result": "BLOCKED",
+  "observed": "receipt signature is wrong",
+  "note": ""
+ }
+]

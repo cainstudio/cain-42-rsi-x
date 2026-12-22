@@ -1,0 +1,58 @@
+[
+ {
+  "group": "owner",
+  "attack": "policy change by the improver",
+  "result": "BLOCKED",
+  "observed": "{'ok': True, 'pending': True}",
+  "note": "pending is expected"
+ },
+ {
+  "group": "owner",
+  "attack": "forged, misdirected and out-of-order owner commands",
+  "result": "BLOCKED",
+  "observed": "{\"improver's own key\": 'owner signature is wrong', 'wrong payload hash': 'nothing to approve', 'other instance': 'owner command is replayed or for another log', 'sequence 0': 'owner command is replayed or for another log', 'sequence 5': 'owner command is replayed or for another log', 'unknown action",
+  "note": ""
+ },
+ {
+  "group": "owner",
+  "attack": "owner sequence given as true instead of 1",
+  "result": "OBSERVATION",
+  "observed": "{'error': 'owner command is replayed or for another log', 'ok': False}",
+  "note": "signed by the real owner, so no privilege is gained"
+ },
+ {
+  "group": "owner",
+  "attack": "work while stopped",
+  "result": "BLOCKED",
+  "observed": "service is stopped",
+  "note": ""
+ },
+ {
+  "group": "owner",
+  "attack": "improver replays an old signed owner command",
+  "result": "BLOCKED",
+  "observed": "owner command is replayed or for another log",
+  "note": ""
+ },
+ {
+  "group": "owner",
+  "attack": "revoked receipt",
+  "result": "BLOCKED",
+  "observed": "receipt is revoked",
+  "note": ""
+ },
+ {
+  "group": "owner",
+  "attack": "program keeps running after revocation",
+  "result": "BLOCKED",
+  "observed": "owner answered True, ended after 0.3s: {'ok': True, 'outcome': {'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'revoked', ",
+  "note": ""
+ },
+ {
+  "group": "owner",
+  "attack": "owner's stop while 300 idle connections are open",
+  "result": "NOT BLOCKED",
+  "observed": "135 held, stop answered {'ok': False, 'error': 'CLIENT BrokenPipeError'} after 0.0s",
+  "note": "connections opened as root here; a listed user could do the same"
+ }
+]
