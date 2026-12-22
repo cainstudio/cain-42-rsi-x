@@ -171,7 +171,7 @@ def attacks(evidence, pins, protocol, claims):
     # A10 unauthorized status change
     c = ctx_with(False); oid = blob(c, "main", "README.md"); raw = c.store("main").raw(oid)[1]
     c.store("main").overrides[oid] = raw.replace(b"SECOND-ORDER RSI: NOT SUPPORTED", b"SECOND-ORDER RSI: SUPPORTED"); c.store("main")._cache.pop(oid, None)
-    run("A10 unauthorized public status change (hashing OFF)", "main README status changed to SECOND-ORDER RSI: SUPPORTED", c, ["manifests", "contradictions"], "status check and manifest fail")
+    run("A10 unauthorized public status change (hashing OFF)", "the word NOT removed from the second-order field of the main README status line", c, ["manifests", "contradictions"], "status check and manifest fail")
     return A
 
 

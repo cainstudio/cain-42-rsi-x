@@ -23,7 +23,7 @@ Result in the benchmark run: **15 of 15 attacks rejected**.
 | A8 inconsistent claim registry | a claim promoted to L5; another pointed at a nonexistent file | registry validation and completeness failures | C01; C12 |
 | A9 tampered historical commit reference | Stage 14 pin replaced by its parent commit | recorded parent/subject mismatch and evidence differences | C04 |
 | A11 kit modified to import a CAIN engine and run a CAIN verifier | extra module importing search12 and spawning verify13.py | kit-independence check fails | C00 |
-| A10 unauthorized public status change (hashing OFF) | main README status changed to SECOND-ORDER RSI: SUPPORTED | status check and manifest fail | C02; C16 |
+| A10 unauthorized public status change (hashing OFF) | the word NOT removed from the second-order field of the main README status line | status check and manifest fail | C02; C16 |
 
 **Not covered.** An attacker who controls the evidence *and* this kit's registry (pins) can substitute a consistent forgery. The defence is to compare the pins with GitHub (`--network`) and with the commit ids in the project's published reports, and to read the kit source. The kit cannot detect raw rows that were fabricated before publication but are internally consistent; only fresh reproduction (L4) or independent replication (L5) can.
 
