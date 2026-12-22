@@ -1,0 +1,295 @@
+{
+  "stage": 19,
+  "seed_suite": [
+    "S19-CAL-V1",
+    "S19-FWER-V1",
+    "S19-RARE-LOSS-V1"
+  ],
+  "elapsed_seconds": 342.1,
+  "unit_checks": {
+    "passed": 16,
+    "total": 16,
+    "all_passed": true,
+    "checks": [
+      {
+        "name": "t_sf_cauchy_t=0.0",
+        "passed": true,
+        "detail": "err=0.00e+00"
+      },
+      {
+        "name": "t_sf_cauchy_t=0.5",
+        "passed": true,
+        "detail": "err=3.33e-16"
+      },
+      {
+        "name": "t_sf_cauchy_t=1.0",
+        "passed": true,
+        "detail": "err=3.89e-16"
+      },
+      {
+        "name": "t_sf_cauchy_t=2.5",
+        "passed": true,
+        "detail": "err=1.11e-16"
+      },
+      {
+        "name": "t_sf_cauchy_t=10.0",
+        "passed": true,
+        "detail": "err=3.47e-17"
+      },
+      {
+        "name": "t_sf_df2_t=0.0",
+        "passed": true,
+        "detail": "err=0.00e+00"
+      },
+      {
+        "name": "t_sf_df2_t=1.0",
+        "passed": true,
+        "detail": "err=2.22e-16"
+      },
+      {
+        "name": "t_sf_df2_t=3.0",
+        "passed": true,
+        "detail": "err=3.47e-17"
+      },
+      {
+        "name": "t_sf_df2_t=8.0",
+        "passed": true,
+        "detail": "err=3.30e-17"
+      },
+      {
+        "name": "t_quantile_roundtrip",
+        "passed": true,
+        "detail": "max_err=5.00e-16"
+      },
+      {
+        "name": "holm_textbook_exact",
+        "passed": true,
+        "detail": "{'D': 0.02, 'A': 0.03, 'C': 0.06, 'B': 0.06}"
+      },
+      {
+        "name": "refuse_unbalanced_matrix",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "refuse_nan_cell",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "refuse_R_lt_2",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "zero_var_null_p_half",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "zero_var_pos_p_zero",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "null_calibration_R12_F24": [
+    {
+      "scenario": "normal_noise_only",
+      "R": 12,
+      "F": 24,
+      "sims": 1200,
+      "fp_rate_p05": 0.0275,
+      "fp_rate_strict_rule": 0.00167,
+      "fp_strict_ci95": [
+        0.0002,
+        0.00601
+      ],
+      "coverage_95": 0.97833,
+      "strict_calibrated_le_0_05": true
+    },
+    {
+      "scenario": "normal_rep_dominant",
+      "R": 12,
+      "F": 24,
+      "sims": 1200,
+      "fp_rate_p05": 0.04917,
+      "fp_rate_strict_rule": 0.00333,
+      "fp_strict_ci95": [
+        0.00091,
+        0.00851
+      ],
+      "coverage_95": 0.95333,
+      "strict_calibrated_le_0_05": true
+    },
+    {
+      "scenario": "normal_fam_dominant",
+      "R": 12,
+      "F": 24,
+      "sims": 1200,
+      "fp_rate_p05": 0.05,
+      "fp_rate_strict_rule": 0.0075,
+      "fp_strict_ci95": [
+        0.00344,
+        0.01419
+      ],
+      "coverage_95": 0.94667,
+      "strict_calibrated_le_0_05": true
+    },
+    {
+      "scenario": "normal_both_clusters",
+      "R": 12,
+      "F": 24,
+      "sims": 1200,
+      "fp_rate_p05": 0.04417,
+      "fp_rate_strict_rule": 0.0025,
+      "fp_strict_ci95": [
+        0.00052,
+        0.00729
+      ],
+      "coverage_95": 0.95083,
+      "strict_calibrated_le_0_05": true
+    },
+    {
+      "scenario": "normal_unequal_fam_var",
+      "R": 12,
+      "F": 24,
+      "sims": 1200,
+      "fp_rate_p05": 0.04417,
+      "fp_rate_strict_rule": 0.00333,
+      "fp_strict_ci95": [
+        0.00091,
+        0.00851
+      ],
+      "coverage_95": 0.95417,
+      "strict_calibrated_le_0_05": true
+    },
+    {
+      "scenario": "right_skew_both",
+      "R": 12,
+      "F": 24,
+      "sims": 1200,
+      "fp_rate_p05": 0.02333,
+      "fp_rate_strict_rule": 0.00167,
+      "fp_strict_ci95": [
+        0.0002,
+        0.00601
+      ],
+      "coverage_95": 0.92583,
+      "strict_calibrated_le_0_05": true
+    },
+    {
+      "scenario": "left_skew_both",
+      "R": 12,
+      "F": 24,
+      "sims": 1200,
+      "fp_rate_p05": 0.10167,
+      "fp_rate_strict_rule": 0.0325,
+      "fp_strict_ci95": [
+        0.02321,
+        0.04416
+      ],
+      "coverage_95": 0.92333,
+      "strict_calibrated_le_0_05": true
+    },
+    {
+      "scenario": "heavy_t3_both",
+      "R": 12,
+      "F": 24,
+      "sims": 1200,
+      "fp_rate_p05": 0.04917,
+      "fp_rate_strict_rule": 0.00333,
+      "fp_strict_ci95": [
+        0.00091,
+        0.00851
+      ],
+      "coverage_95": 0.95,
+      "strict_calibrated_le_0_05": true
+    },
+    {
+      "scenario": "uniform_both",
+      "R": 12,
+      "F": 24,
+      "sims": 1200,
+      "fp_rate_p05": 0.06083,
+      "fp_rate_strict_rule": 0.0075,
+      "fp_strict_ci95": [
+        0.00344,
+        0.01419
+      ],
+      "coverage_95": 0.95,
+      "strict_calibrated_le_0_05": true
+    },
+    {
+      "scenario": "zero_inflated_both",
+      "R": 12,
+      "F": 24,
+      "sims": 1200,
+      "fp_rate_p05": 0.04167,
+      "fp_rate_strict_rule": 0.00083,
+      "fp_strict_ci95": [
+        2e-05,
+        0.00463
+      ],
+      "coverage_95": 0.97,
+      "strict_calibrated_le_0_05": true
+    }
+  ],
+  "fwer_calibration_R12_F24": {
+    "R": 12,
+    "F": 24,
+    "sims": 800,
+    "fwer_holm_p05": 0.05,
+    "fwer_strict_rule": 0.0125,
+    "passed": true
+  },
+  "rare_large_loss_limitation_analysis": [
+    {
+      "R": 10,
+      "true_mean": -0.00015,
+      "sims": 1500,
+      "prob_zero_catastrophic_observed": 0.55,
+      "theoretical_prob_zero_events": 0.5987,
+      "fp_strict_rule": 0.5733,
+      "clopper_pearson_upper95_if_0_neg": 0.2589
+    },
+    {
+      "R": 12,
+      "true_mean": -0.00015,
+      "sims": 1500,
+      "prob_zero_catastrophic_observed": 0.48,
+      "theoretical_prob_zero_events": 0.5404,
+      "fp_strict_rule": 0.514,
+      "clopper_pearson_upper95_if_0_neg": 0.2209
+    },
+    {
+      "R": 16,
+      "true_mean": -0.00015,
+      "sims": 1500,
+      "prob_zero_catastrophic_observed": 0.414,
+      "theoretical_prob_zero_events": 0.4401,
+      "fp_strict_rule": 0.45,
+      "clopper_pearson_upper95_if_0_neg": 0.1707
+    },
+    {
+      "R": 20,
+      "true_mean": -0.00015,
+      "sims": 1500,
+      "prob_zero_catastrophic_observed": 0.3133,
+      "theoretical_prob_zero_events": 0.3585,
+      "fp_strict_rule": 0.358,
+      "clopper_pearson_upper95_if_0_neg": 0.1391
+    },
+    {
+      "R": 24,
+      "true_mean": -0.00015,
+      "sims": 1500,
+      "prob_zero_catastrophic_observed": 0.266,
+      "theoretical_prob_zero_events": 0.292,
+      "fp_strict_rule": 0.3013,
+      "clopper_pearson_upper95_if_0_neg": 0.1173
+    }
+  ],
+  "qualification_passed": true,
+  "disclosed_limitation": "As quantified in rare_large_loss_limitation_analysis, no finite sample of size R can detect a 5% catastrophic replicate event when 0 such events occur (P(0 events) = 0.95^R: 54.0% at R=12, 44.0% at R=16, 29.2% at R=24). Stage 19 therefore publishes per-replicate tail diagnostics and exact Clopper-Pearson 95% upper bounds on harm rate for every contrast, and explicitly refuses to claim safety against rare tail failures."
+}
