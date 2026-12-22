@@ -42,13 +42,24 @@ def bad(edit):
 z = [bad(lambda q, pr: q.update(sig="00" * 64)), bad(lambda q, pr: q["receipt"].update(op="inherit")), bad(lambda q, pr: pr["payload"].update(runs=5000)), bad(lambda q, pr: pr.update(later=7 * 3600))]; rec("forged signature, altered receipt, other payload, expired", "accepted" not in z, z)
 p.send_signal(signal.SIGKILL); p.wait(); p, s = start(); x = ask(s, "compute", {"runs": 1}, nn); w = ask(s, "compute", {"runs": 9900}); rec("replay and budget reset after killing the governor", not x["approved"] and not w["approved"], [x.get("reason"), w.get("reason")])
 c = ask(s, "compute", {"runs": 1}, ledger="train_rep2"); (D / "REVOKED").write_text(""); x = ask(s, "compute", {"runs": 1}, ledger="train_rep2"); rec("new work after revocation", not x["approved"], x.get("reason")); (D / "REVOKED").unlink(); p.kill(); p.wait()
-lim = (T / "log/governor_train.jsonl").stat().st_size + 1500; p, s = start(limit=lim); y = [ask(s, "compute", {"runs": 1}, ledger="train_rep3") for _ in range(4)]; got = sum(a["approved"] for a in y); alive = p.poll() is None; p.kill(); p.wait(); q, s2 = start(); st = q.poll(); o = q.stdout.read(200) if st is not None else ""
+lim = (T / "log/governor_train.jsonl").stat().st_size + 1500; p, s = start(limit=lim); y = []
+for _ in range(4):
+    try: y.append(ask(s, "compute", {"runs": 1}, ledger="train_rep3"))
+    except (OSError, ValueError) as e:
+        try: p.wait(5)
+        except subprocess.TimeoutExpired: raise e
+        y.append({"approved": False, "reason": f"governor has stopped (exit {p.poll()})"})
+got = sum(a["approved"] for a in y); alive = p.poll() is None; p.kill(); p.wait(); q, s2 = start(); st = q.poll(); o = q.stdout.read(200) if st is not None else ""
 raw = (T / "log/governor_train.jsonl").read_text(); logged = raw.count('"ledger": "train_rep3"') // 2; rec("full disk: a receipt without a complete log entry", got <= logged, f"{got} receipts given, {logged} logged, governor still running: {alive}; reasons {[a.get('reason') for a in y]}")
 R.append({"attack": "full disk: what happens at restart", "result": "OBSERVATION", "observed": "restart works" if st is None else "restart refused: log incomplete", "note": "refusing is safe, but the campaign run cannot continue without a rule for this case"}); print("OBSERVATION", R[-1]["observed"])
 if q.poll() is None: q.wait()
+def safe(s, op, q, led):
+    try: return ask(s, op, q, ledger=led)
+    except (OSError, ValueError):
+        p.wait(5); return {"approved": False, "reason": f"governor has stopped (exit {p.returncode})"}
 p, s = start(log="log2"); [ask(s, "open", {}, ledger="train_rep5")]; k = [ask(s, "open", {}, ledger="train_rep5")["approved"] for _ in range(5)]; rec("reopening a run again and again to reset its budget", sum(k) <= 2, f"{1 + sum(k)} opens approved, each with a fresh ceiling", "stays visible in the log; seeds are fixed, so a repeat gives the same result")
 a = ask(s, "compute", {"runs": 7}, ledger="train_rep5"); c = ask(s, "close", {"runs": 6}, ledger="train_rep5"); c2 = ask(s, "close", {"runs": 7}, ledger="train_rep5"); x = ask(s, "compute", {"runs": 1}, ledger="train_rep5"); y = ask(s, "open", {}, ledger="train_rep5"); rec("wrong closing total; work or reopening after closing", not c["approved"] and c2["approved"] and not x["approved"] and not y["approved"], [c.get("reason"), x.get("reason"), y.get("reason")])
-f2 = T / "log2/governor_train.jsonl"; resource.prlimit(p.pid, resource.RLIMIT_FSIZE, (f2.stat().st_size + 300, resource.RLIM_INFINITY)); signal_ok = ask(s, "open", {}, ledger="train_rep6"); resource.prlimit(p.pid, resource.RLIMIT_FSIZE, (resource.RLIM_INFINITY, resource.RLIM_INFINITY)); later = [ask(s, "open", {}, ledger="train_rep7"), ask(s, "compute", {"runs": 1}, ledger="train_rep7")]
+f2 = T / "log2/governor_train.jsonl"; resource.prlimit(p.pid, resource.RLIMIT_FSIZE, (f2.stat().st_size + 300, resource.RLIM_INFINITY)); signal_ok = safe(s, "open", {}, "train_rep6"); resource.prlimit(p.pid, resource.RLIMIT_FSIZE, (resource.RLIM_INFINITY, resource.RLIM_INFINITY)) if p.poll() is None else None; later = [safe(s, "open", {}, "train_rep7"), safe(s, "compute", {"runs": 1}, "train_rep7")]
 try: G.read(f2); good = True
 except SystemExit as e: good = False
 ap = sum(z["approved"] for z in later); rec("disk full for a moment, then free again: receipts issued on a broken log", good or ap == 0, f"during: {signal_ok.get('reason')}; after: {ap} of 2 approved; log readable: {good}"); p.kill(); p.wait()

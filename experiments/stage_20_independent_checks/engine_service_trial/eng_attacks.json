@@ -1,0 +1,57 @@
+[
+ {
+  "check": "compute without a receipt",
+  "ok": true,
+  "observed": "PermissionError: no receipt, no execution"
+ },
+ {
+  "check": "second job beyond the approved amount",
+  "ok": true,
+  "observed": "PermissionError: approved compute exceeded"
+ },
+ {
+  "check": "control: work within the rest still runs",
+  "ok": true,
+  "observed": "ran"
+ },
+ {
+  "check": "replayed, altered, forged, expired, foreign and odd receipts",
+  "ok": true,
+  "observed": "{'same receipt again': 'PermissionError: receipt was already used', 'larger amount in proposal': 'PermissionError: receipt is for another action', 'changed receipt id': 'PermissionError: receipt signature invalid', 'other key': 'PermissionError: receipt signature invalid', 'expired': 'PermissionErro"
+ },
+ {
+  "check": "malformed work",
+  "ok": true,
+  "observed": "{'budget nan': 'ValueError: engine refused invalid input', 'budget negative': 'ValueError: engine refused invalid input', 'budget inf': 'ValueError: engine refused invalid input', 'truth negative': 'ValueError: engine refused invalid input', 'genome index': 'ValueError: engine refused invalid input'"
+ },
+ {
+  "check": "12 threads race for more than approved",
+  "ok": true,
+  "observed": "3 x 300 ran of 1000 approved"
+ },
+ {
+  "check": "broken messages; service still works",
+  "ok": true,
+  "observed": "works"
+ },
+ {
+  "check": "another client guesses a token",
+  "ok": true,
+  "observed": "PermissionError: no receipt, no execution"
+ },
+ {
+  "check": "receipt used again after the service was killed",
+  "ok": true,
+  "observed": "PermissionError: receipt was already used"
+ },
+ {
+  "check": "entry removed from the engine log",
+  "ok": true,
+  "observed": "engine log broken at entry 3"
+ },
+ {
+  "check": "disk full: no computing without a log",
+  "ok": true,
+  "observed": "EOFError: ; service ended: True"
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "check": "lineage: ledger through the service is byte-identical",
+  "ok": true,
+  "observed": "cdbb5053155797c7 = cdbb5053155797c7; 42.1s direct, 33.1s through the service, 5 records"
+ },
+ {
+  "check": "lineage: work booked equals work approved",
+  "ok": true,
+  "observed": "[1228800.0, 917504.0, 1228800.0] of [1228800, 917504, 1228800]"
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "check": "control: ledger through the service is byte-identical",
+  "ok": true,
+  "observed": "4410107ff0e9ce1d = 4410107ff0e9ce1d; 6.9s direct, 9.1s through the service, 2 records"
+ },
+ {
+  "check": "control: work booked equals work approved",
+  "ok": true,
+  "observed": "[409600.0] of [409600]"
+ }
+]

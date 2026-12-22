@@ -19,3 +19,9 @@ Governor (`governor_results_3607646.json`): 15 blocked, 2 not blocked, 1 observa
 Not blocked: (a) after a disk that is full for a moment, the governor goes on issuing receipts although its log can no longer be read; the audit would then reject the run. (b) The engine still runs without a receipt; the protocol now says that this is audited, not prevented.
 
 Gate and checks (`attack_gov.py`, `gov_results_3607646.json`): 17 as expected including the control, 7 not blocked. Planted modules, forged budget multiples and unbound files are now refused. Still open: **a failed candidate with forged gate scores** (found only by re-execution), replacing key and policy together on this machine, and a rewritten attempt log before its hash is published. The other four do not go through the campaign runner, or concern the pilot that was started before the sandbox existed, or are covered by a later check. Three batches of one run each are enough to unlock an inheritance: batches are counted, not their cost.
+
+# Third round: commit 59365a3
+Governor (`governor_results_59365a3.json`): 16 blocked, 1 not blocked, 1 observation. After a failed log write the governor now exits and issues nothing more. Not blocked: the engine still runs without a receipt (audited, not prevented; see `../engine_service_trial/`).
+
+Gate and checks (`gov_results_59365a3.json`): 17 as expected including the control, 7 not blocked, the same seven as in round two. A failed candidate with forged gate scores still passes this gate check. The campaign's answer is to re-execute every training replicate before a verdict: that detects forgery, it does not prevent it, and these scripts do not test it.
+The scripts were extended between the rounds. In the second round, one case first counted as blocked for the wrong reason (its fake ledger began with an unknown genome); it was corrected and passes the gate again.
