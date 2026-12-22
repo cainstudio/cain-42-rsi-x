@@ -11,3 +11,4 @@ AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-
 | `run5_FAIL_C00_caught_nonliteral_subprocess_in_new_fetch.json` | C00 FAILED on the new `--fetch` code, which passed a variable command list to `subprocess.run`. A correct catch: the code was changed to literal `git` calls |
 | `run6_benchmark_final_3_of_3.json` | Final: 68 verified, 0 failed, 5 flagged; 15/15 attacks rejected; 26.0 s |
 | `run7_after_A10_wording_change.json` | Rerun after rewording the A10 description (verify17 run 1 flagged the quoted forged status string in the docs): 68 verified, 0 failed, 5 flagged; 15/15 |
+| `run8_pinned_workflow_allowance.json` | After allowing `.github/workflows/independent-audit.yml` on main only at blob `fb35c5b` (for the README badge); evidence fetched with main at b09fd48 |

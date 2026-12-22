@@ -156,6 +156,8 @@ def c04_provenance(ctx, network=False):
 
 
 DOC_ALLOW = ("README.md", "EVIDENCE_INDEX.md", "investors/*.md", "verification/SHA256SUMS.txt")
+# Non-documentation files allowed on main only with this exact content (git blob id): the workflow that runs this kit on GitHub.
+PINNED_EXTRA = {".github/workflows/independent-audit.yml": "fb35c5b006a3b2422af5d53e3391f0aa9d3da354"}
 
 
 def _files(s, commit):
@@ -181,9 +183,9 @@ def _advance(s, p, head, where):
         return res("C04", 4, name, FAIL, "integrity", expected=p["commit"], actual=head, detail="pin is not an ancestor of the head: history rewritten")
     a, b = _files(s, p["commit"]), _files(s, head)
     changed = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
-    other = [k for k in changed if not any(fnmatch.fnmatchcase(k, g) for g in DOC_ALLOW)]
+    other = [k for k in changed if not any(fnmatch.fnmatchcase(k, g) for g in DOC_ALLOW) and not (k in PINNED_EXTRA and b.get(k) == PINNED_EXTRA[k])]
     return res("C04", 4, name + (": documentation-only advance" if not other else ": non-documentation changes since the pin"), OK if not other else FLAG,
-               "integrity", expected=f"descendant of {p['commit'][:12]} changing only {', '.join(DOC_ALLOW)}", actual={"head": head, "changed": changed[:40], "non_documentation": other[:40]},
+               "integrity", expected=f"descendant of {p['commit'][:12]} changing only {', '.join(DOC_ALLOW)} (plus pinned-content {', '.join(PINNED_EXTRA)})", actual={"head": head, "changed": changed[:40], "non_documentation": other[:40]},
                detail=None if not other else "Files outside the documentation allow-list changed after the kit's pin. The pinned commit is still what is audited; "
                                              "the newer files are NOT audited by this run.")
 

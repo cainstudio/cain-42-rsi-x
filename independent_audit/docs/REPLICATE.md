@@ -21,6 +21,8 @@ git clone --depth 1 -b campaign-governed-rsi-stage17-independent-audit-2026-12-2
 sh cain42-audit/independent_audit/run_audit.sh        # or: python3 cain42-audit/independent_audit/independent_audit.py --all --fetch
 ```
 
+Without installing anything, open the **independent-audit** badge on the main README: GitHub runs the same commands and shows the report. It runs in the project's own repository (convenience, not independence); fork the repository to run it under your own account.
+
 ## Step 2: the authors' own verifiers (not independent)
 
 ```bash

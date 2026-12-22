@@ -23,6 +23,7 @@ PROTECTED = {"campaign-governed-rsi-stage16-review-2026-12-22": BASE,
              "campaign-governed-rsi-stage14-2026-12-21": "171aca5dc2006e7901f456578753026236a63076",
              "campaign-governed-rsi-stage17-rev5-verifier-diagnosis-2026-12-22": "b2748e303f88acda9fd92f9b704c9249dd325581"}
 DOC_ALLOW = ["README.md", "EVIDENCE_INDEX.md", "investors/*.md", "verification/SHA256SUMS.txt"]
+PINNED_EXTRA = {".github/workflows/independent-audit.yml": "fb35c5b006a3b2422af5d53e3391f0aa9d3da354"}  # allowed on main only with exactly this git blob id
 ADDED_ALLOW = ["experiments/stage_17/*", "experiments/stage_17_history/*", "independent_audit/*", "INDEPENDENT_AUDIT.md"]
 MANIFEST = "experiments/stage_17/STAGE17_SHA256SUMS.txt"
 checks = []
@@ -166,7 +167,9 @@ if REMOTE:
     if have:
         check(f"remote: main descends from {MAIN_PIN[:7]} (history not rewritten)", git("merge-base", "--is-ancestor", MAIN_PIN, m).returncode == 0, m)
         ch = [l for l in git("diff", "--name-only", MAIN_PIN, m).stdout.splitlines() if l]
-        check("remote: main changed only documentation paths since Stage 17 began", all(any(fnmatch.fnmatchcase(p, g) for g in DOC_ALLOW) for p in ch), ch)
+        blob = lambda p: git("rev-parse", f"{m}:{p}").stdout.strip()
+        badm = [p for p in ch if not any(fnmatch.fnmatchcase(p, g) for g in DOC_ALLOW) and not (p in PINNED_EXTRA and blob(p) == PINNED_EXTRA[p])]
+        check("remote: main changed only documentation paths (plus the audit workflow at its pinned content) since Stage 17 began", not badm, badm)
         for f in ("README.md", "investors/README.md"):
             t = git("show", f"{m}:{f}").stdout
             check(f"remote: main:{f} carries the exact status line and no positive status claim", STATUS in t and not POS.search(t))
