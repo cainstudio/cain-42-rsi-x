@@ -1,0 +1,141 @@
+{
+  "schema": "rsix.4f18.verifier_fixtures.v2",
+  "results": [
+    {
+      "name": "valid_receipt",
+      "expect": "accept",
+      "exit": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "invalid_signature",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "invalid_signature"
+      ]
+    },
+    {
+      "name": "payload_mismatch",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "payload_hash_mismatch"
+      ]
+    },
+    {
+      "name": "wrong_key",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "invalid_signature"
+      ]
+    },
+    {
+      "name": "broken_hash_chain",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "entry_hash_mismatch_at_0"
+      ]
+    },
+    {
+      "name": "receipt_absent_from_ledger",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "receipt_not_in_ledger_log"
+      ]
+    },
+    {
+      "name": "wrong_target",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "target_mismatch"
+      ]
+    },
+    {
+      "name": "expired_receipt_tampered",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "invalid_signature"
+      ]
+    },
+    {
+      "name": "revoked_receipt_ledger_tampered_chain",
+      "expect": "reject",
+      "exit": 1,
+      "ok": null,
+      "errors": null
+    },
+    {
+      "name": "replayed_duplicate_ledger_entries",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "prev_hash_mismatch_at_1"
+      ]
+    },
+    {
+      "name": "missing_execution_record",
+      "expect": "reject_or_not_detected",
+      "exit": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "altered_execution_result",
+      "expect": "not_detected_by_current_verifier",
+      "exit": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "truncated_ledger",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "receipt_not_in_ledger_log"
+      ]
+    },
+    {
+      "name": "policy_hash_mismatch_tampered",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "invalid_signature"
+      ]
+    },
+    {
+      "name": "unauthorized_governance_change_tampered",
+      "expect": "reject",
+      "exit": 1,
+      "ok": false,
+      "errors": [
+        "invalid_signature",
+        "operation_mismatch"
+      ]
+    },
+    {
+      "name": "missing_external_checkpoint",
+      "expect": "not_applicable_local_only",
+      "exit": 0,
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "note": "Some categories expose verifier limitations (no execution-record concept, no external checkpoint concept)."
+}

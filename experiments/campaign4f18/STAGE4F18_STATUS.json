@@ -1,0 +1,41 @@
+{
+  "schema": "rsix.4f18.status.v1",
+  "stage": "4F.18",
+  "date_utc": "2026-12-22",
+  "status": "PARTIALLY_COMPLETE",
+  "canonical_baseline_commit": "76327af",
+  "governed_solver_campaign": {
+    "executed": true,
+    "script": "run_campaign4_dev_pilot.py",
+    "config": "existing dev pilot config (N_TRIALS=10, N_CANDIDATES=8, EPS_PER_CANDIDATE=2, CONFIRM_EPISODES=2, seeds=[7,8])",
+    "authorization": {
+      "canonical_receipt": "experiments/campaign4f18/receipt.json",
+      "legacy_4f6_auth_record": "experiments/campaign4f18/legacy_4f6_auth_record.json",
+      "ledger": "experiments/campaign4f18/ledger.jsonl",
+      "receipt_issued_and_consumed": true,
+      "trusted_key_location": "/tmp/cain42_4f18/auth.key (outside repo; not committed)"
+    },
+    "prereg": "experiments/campaign4f18/PREREG_PROTOCOL.json",
+    "raw_results": "experiments/campaign4f18/dev_pilot_results.json",
+    "result_summary": {
+      "random_confirm_mean": 0.19212245496724317,
+      "guided_confirm_mean": 0.13318022564307852,
+      "confirm_delta_guided_minus_random_mean": -0.05894222932416464,
+      "confirm_ci95": [-0.0887057793380123, -0.023020100001113104],
+      "verdict": "NO_CREDIBLE_ADVANTAGE_REDESIGN"
+    },
+    "scientific_outcome": "NEGATIVE/INCONCLUSIVE for guided advantage (guided worse than random on this dev pilot). No adoption.",
+    "independent_reconstruction": {
+      "artifact": "experiments/campaign4f18/independent_reconstruction.json",
+      "verdict": "MATCH on means/deltas; bootstrap CI/p minor sampling differences noted",
+      "script": "experiments/campaign4f18/independent_reconstruct.py"
+    }
+  },
+  "verification_gaps": {
+    "sixteen_op_full_adversarial_matrix": "NOT COMPLETE (7-op direct-call smokes blocked; full alias/nested/alternate-path/concurrent for all 16 not done)",
+    "verifier_fixtures_v2": "experiments/campaign4f16/verifier_fixture_results_v2.json (16 entries; some categories expose verifier limitations: missing execution record/altered execution result/external checkpoint not detected by current verifier)",
+    "fresh_clone_reproduction_this_commit": "NOT RUN",
+    "legacy_campaign2_3_reconciliation": "PARTIAL (legacy fail-closed guard still present; canonical guard also present on main)"
+  },
+  "acceptance_gate": "FAIL/PARTIALLY COMPLETE - campaign executed and reconstructed (negative result) but full 16-op matrix, full verifier fixture detection, and fresh-clone reproduction for this commit incomplete"
+}

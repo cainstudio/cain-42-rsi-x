@@ -1,0 +1,30 @@
+{
+  "n_trials": 10,
+  "random_confirm_mean": 0.19212245496724317,
+  "guided_confirm_mean": 0.13318022564307852,
+  "random_hold_mean": 0.16590918828290763,
+  "guided_hold_mean": 0.15185351005417577,
+  "confirm_delta_guided_minus_random": {
+    "mean": -0.05894222932416464,
+    "sd": 0.05419892790075425,
+    "ci95_lo": -0.08987596770373671,
+    "ci95_hi": -0.023513302230084323,
+    "p_one_sided": 0.999,
+    "win_rate": 0.1
+  },
+  "holdout_delta_guided_minus_random": {
+    "mean": -0.014055678228731858,
+    "sd": 0.045522276183346616,
+    "ci95_lo": -0.04351091952014054,
+    "ci95_hi": 0.013093650045738365,
+    "p_one_sided": 0.84025,
+    "win_rate": 0.3
+  },
+  "reported_random_confirm_mean": 0.19212245496724317,
+  "reported_guided_confirm_mean": 0.13318022564307852,
+  "match_random_confirm_mean": true,
+  "match_guided_confirm_mean": true,
+  "match_confirm_delta_mean": true,
+  "match_holdout_delta_mean": true,
+  "verdict": "MATCH"
+}
