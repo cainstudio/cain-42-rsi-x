@@ -1,0 +1,46 @@
+{
+  "schema": "rsix.stage23.evidence_manifest.v1",
+  "commit": "0ea34ede52938dd6937ce16ed759adfa52146029",
+  "files": [
+    {
+      "path": "experiments/stage23/STAGE23_EXECUTION_REPORT.md",
+      "sha256": "a2c5a9e472d12e813872e2eb5e5669786285127d89512cf72538454d3bbe4702",
+      "bytes": 4355
+    },
+    {
+      "path": "experiments/stage23/STAGE23_ACCEPTANCE_MATRIX.json",
+      "sha256": "d297adee2911001bd55dfb53ad66a1b94f7afa1041cbf3bec97b0dba5ed7cdfa",
+      "bytes": 5131
+    },
+    {
+      "path": "experiments/campaign4f19/STAGE4F18_EVIDENCE_HASHES.json",
+      "sha256": "306cba82f2528741639daf97328c5ebcdd08a438195b336552913c647b222e69",
+      "bytes": 965
+    },
+    {
+      "path": "experiments/campaign4f19/NEGATIVE_RESULT_FORENSICS.json",
+      "sha256": "ce646169ec224169f5cb388b737056f90b4b88c45bcce236b4304f4ebf04e19b",
+      "bytes": 6027
+    },
+    {
+      "path": "experiments/campaign4f18/dev_pilot_results.json",
+      "sha256": "0496ebc6d4b022ae01cba9e8644b1e806171b442c05069544ff814bedbf31ee8",
+      "bytes": 13372
+    },
+    {
+      "path": "experiments/campaign4f18/independent_reconstruction.json",
+      "sha256": "6147026084c4d189f94ff42adc20bb6a5a87b5c224c747e1894186335d07033a",
+      "bytes": 943
+    },
+    {
+      "path": "experiments/campaign4f18/receipt.json",
+      "sha256": "6d0c0a916b3e03f30506060fb66e0686c2588ddfefc079a0719e6ef50e5d2bdd",
+      "bytes": 992
+    },
+    {
+      "path": "experiments/campaign4f18/ledger.jsonl",
+      "sha256": "9162e0252110d2b1b8b63239e3322f534167d12691a4e17824d9b40580f32b01",
+      "bytes": 764
+    }
+  ]
+}
