@@ -1,0 +1,23 @@
+{
+  "schema": "rsix.stage25_17.manifest_verification.v1",
+  "ok": true,
+  "checked": 4,
+  "details": [
+    {
+      "path": "experiments/stage25_17/STAGE25_17_AUTHORIZED_RESULTS.json",
+      "match": true
+    },
+    {
+      "path": "experiments/stage25_17/STAGE25_17_FINAL_DECISION.md",
+      "match": true
+    },
+    {
+      "path": "experiments/stage25_17/STAGE25_17_MANIFEST_DISCREPANCY_RESOLUTION.md",
+      "match": true
+    },
+    {
+      "path": "experiments/stage25_17/STAGE25_17_UNAUTHORIZED_RESULTS.json",
+      "match": true
+    }
+  ]
+}

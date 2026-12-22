@@ -1,0 +1,5 @@
+{
+  "schema": "rsix.stage25_17.authorized_results.v1",
+  "status": "PARTIAL",
+  "note": "Authorized end-to-end governed execution previously proven for scripts/generate_status.py (Stage 25.13). No new authorized campaign-runner executions performed in this pass."
+}

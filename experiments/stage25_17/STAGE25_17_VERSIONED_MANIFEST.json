@@ -1,0 +1,23 @@
+{
+  "schema": "rsix.stage25_17.versioned_manifest.v1",
+  "generated_from_commit": "ef3fca6",
+  "excludes_self": true,
+  "files": [
+    {
+      "path": "experiments/stage25_17/STAGE25_17_AUTHORIZED_RESULTS.json",
+      "sha256": "8740408f30702e868dbc1019120dc148316e3603ada8a0eaf9dd0ba96b110b82"
+    },
+    {
+      "path": "experiments/stage25_17/STAGE25_17_FINAL_DECISION.md",
+      "sha256": "25658eda308e77863f7acf826f5b43993e3bc8537a700584d8412bf113f605bc"
+    },
+    {
+      "path": "experiments/stage25_17/STAGE25_17_MANIFEST_DISCREPANCY_RESOLUTION.md",
+      "sha256": "b9ccd4a1c0c30fe486d068072993e52c30a5c500acbcf4e337295af00a1e2ecf"
+    },
+    {
+      "path": "experiments/stage25_17/STAGE25_17_UNAUTHORIZED_RESULTS.json",
+      "sha256": "c5b4ccf09a0adf32e2da8a9458e1ab753e0f89181b731b3f1bba14883aec170d"
+    }
+  ]
+}
