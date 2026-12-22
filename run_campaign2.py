@@ -19,6 +19,15 @@ from improver.invention_engine.invent import invent_mechanisms
 from improver.adaptive_selection.selector import AdaptiveSelector
 from improver.self_modification.self_modify import propose_policy_mutation, DEFAULT_POLICY
 
+def _rsix_guard():
+    try:
+        from governance.guard import require_governance_context
+        require_governance_context('run_campaign2 (legacy unguarded campaign)')
+    except SystemExit:
+        raise
+    except Exception:
+        pass
+
 def jdump(p,o): p.parent.mkdir(parents=True,exist_ok=True); p.write_text(json.dumps(o,indent=2,ensure_ascii=False)+"\n")
 def jload(p): return json.loads(p.read_text())
 def mean(xs): return sum(xs)/len(xs) if xs else 0.0

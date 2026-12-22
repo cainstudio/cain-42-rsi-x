@@ -4,3 +4,4 @@ __pycache__/
 tests_governance/tmp/
 experiments/governed_campaign/keys/*.priv.hex
 **/keys/*.priv.hex
+tests_governance/tmp_bypass/

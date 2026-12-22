@@ -1,0 +1,51 @@
+{
+  "schema": "cain42.rsix.stage4f12_report.v1",
+  "stage": "4F.12",
+  "title": "Governance Completeness and Bypass Elimination",
+  "timestamp": "2026-12-22T00:00:00Z",
+  "scope": "cain-42-rsi-x repository RSI-X governance/runner paths (not all CAIN-42 production infrastructure)",
+  "status": "INCOMPLETE / NOT CLOSED",
+  "totals": {
+    "protected_actions_inventoried": 12,
+    "guarded_in_governed_runner_api": 7,
+    "partially_guarded_or_detected_only": 3,
+    "unguarded_or_policy_only": 2,
+    "bypass_attempts": 15,
+    "blocked": 4,
+    "successful_or_critical_bypass_findings": 11
+  },
+  "key_findings": [
+    "Governed runner path enforces propose->decision->signed receipt->gateway validation->execution->ledger for scoped RSI-X actions (demo).",
+    "Legacy run_rsix.py/run_campaign2.py entrypoints remain unguarded by default (defense-in-depth env guard added: RSIX_REQUIRE_GOVERNANCE=1 blocks them; not a hostile-user boundary).",
+    "Direct Python function calls to improver/evaluator bypass governance (library boundary).",
+    "Same-user filesystem can tamper policy/trust-root files and read private key; stolen key + substituted trust root can authorize execution.",
+    "Direct ledger append is possible (does not grant execution but mutates audit log); tail truncation can preserve hash chain validity without external Merkle-root anchoring.",
+    "Subprocess/environment manipulation not OS-isolated.",
+    "Gateway replay/revocation/scope/payload/signature/unknown-action/default-deny checks blocked tested attacks."
+  ],
+  "key_custody_and_isolation": {
+    "governor_private_key": "file-based local demo key (ignored by git); readable by same-user process; NOT HSM/KMS/isolated signing service",
+    "separation": "logical separation in code (governor holds key, gateway/improver do not); NO OS-user/process/container enforcement",
+    "trust_roots": "public-key file on disk; substitutable by same-user process",
+    "production_claim": "NOT PRODUCTION-GRADE ISOLATION"
+  },
+  "governance_change_protection": {
+    "status": "PARTIAL (policy/API level)",
+    "details": "Improver role denied for MODIFY_GOVERNANCE_POLICY/REGISTER_TRUST_ROOT/REVOKE_RECEIPT. Governance_authority change requires evidence including governance_change_authorized and second_independent_approval_ref. Direct file edit of policy/trust roots remains possible at OS level."
+  },
+  "independent_verification": {
+    "governance_verifier": "PASS on governed campaign ledger/trust roots/policy (clean clone)",
+    "adversarial_governance_tests": "31/31 PASS (clean clone)",
+    "bypass_attack_suite": "15 attempts, 4 blocked, 11 critical/bypass findings (honest)",
+    "existing_offline_verifier": "PASS after checksum refresh for intentional changes",
+    "existing_tamper_tests": "PASS"
+  },
+  "remaining_limitations": [
+    "No complete OS/container/process isolation; no HSM/KMS.",
+    "Legacy/alternate entrypoints and direct imports can bypass library governance.",
+    "No technical git-push/MCPGate production enforcement in this repo scope.",
+    "No external Merkle-root anchoring/witnessing; tail truncation detection gap.",
+    "No independent external replication; no RSI scientific closure.",
+    "Frozen scientific criteria unchanged; no AGI/full-RSI claim."
+  ]
+}

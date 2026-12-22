@@ -1,0 +1,260 @@
+{
+  "schema": "cain42.rsix.protected_action_inventory.v1",
+  "scope": "cain-42-rsi-x repository (RSI-X experiment/generation/governance operations). Does NOT claim coverage of all CAIN-42 production infrastructure outside this repo.",
+  "generated_at": "2026-12-22T00:00:00Z",
+  "protected_actions": [
+    {
+      "id": "PA-001",
+      "action": "RUN_GENERATION_EXPERIMENT",
+      "description": "Execute candidate discovery/evaluation for a generation (mutates experiment state / produces promotable evidence)",
+      "entrypoints": [
+        "governance/governed_runner.py::GovernedRSIXRunner.run_governed_generation",
+        "run_rsix.py::run_generation (LEGACY UNGUARDED)",
+        "run_campaign2.py (LEGACY UNGUARDED)"
+      ],
+      "enforcement_point": "governance/gateway.py::ExecutionGateway.execute (governed path only)",
+      "authorization": "CAIN42Governor signed receipt + default-deny policy R-EXP-001",
+      "receipt_required": true,
+      "evidence": [
+        "audit_ledger.jsonl EXECUTION_STARTED/COMPLETED",
+        "governed_run_summary.json"
+      ],
+      "tests": [
+        "tests_governance/test_adversarial_governance.py::deny_execution_without_receipt",
+        "deny_resource_limit_exceeded",
+        "enforce_runtime_limit"
+      ],
+      "status": "GUARDED_IN_GOVERNED_RUNNER; UNGUARDED_LEGACY_PATH_EXISTS"
+    },
+    {
+      "id": "PA-002",
+      "action": "ADOPT_MECHANISM",
+      "description": "Adopt candidate mechanism into generation lineage",
+      "entrypoints": [
+        "governance/governed_runner.py (governed)",
+        "run_rsix.py (legacy direct assignment/write)"
+      ],
+      "enforcement_point": "gateway.execute + policy R-ADOPT-MECH-001",
+      "authorization": "signed receipt; evidence requires budget_matched and scores",
+      "receipt_required": true,
+      "evidence": [
+        "ledger DECISION_*/RECEIPT_ISSUED/EXECUTION_*",
+        "generation manifest"
+      ],
+      "tests": [
+        "deny_adoption_without_budget_match",
+        "deny_missing_evidence"
+      ],
+      "status": "GUARDED_IN_GOVERNED_RUNNER; UNGUARDED_LEGACY_PATH_EXISTS"
+    },
+    {
+      "id": "PA-003",
+      "action": "ADOPT_POLICY",
+      "description": "Adopt improver policy mutation into next generation",
+      "entrypoints": [
+        "governance/governed_runner.py (governed)",
+        "run_rsix.py (legacy)"
+      ],
+      "enforcement_point": "gateway.execute + policy R-ADOPT-POL-001",
+      "authorization": "signed receipt; budget_matched evidence",
+      "receipt_required": true,
+      "evidence": [
+        "ledger",
+        "generation policy_after.json"
+      ],
+      "tests": [
+        "deny_missing_evidence"
+      ],
+      "status": "GUARDED_IN_GOVERNED_RUNNER; UNGUARDED_LEGACY_PATH_EXISTS"
+    },
+    {
+      "id": "PA-004",
+      "action": "PROMOTE_GENERATION",
+      "description": "Promote generation as accepted lineage step",
+      "entrypoints": [
+        "governance/governed_runner.py (governed)",
+        "run_rsix.py (legacy implicit by writing G* dirs)"
+      ],
+      "enforcement_point": "gateway.execute + policy R-PROMOTE-001",
+      "authorization": "signed receipt; requires manifest_hash, evaluation_evidence_hash, independent_verification_ref",
+      "receipt_required": true,
+      "evidence": [
+        "ledger",
+        "manifest.json"
+      ],
+      "tests": [
+        "deny_promotion_without_verification_evidence"
+      ],
+      "status": "GUARDED_IN_GOVERNED_RUNNER; UNGUARDED_LEGACY_PATH_EXISTS"
+    },
+    {
+      "id": "PA-005",
+      "action": "WRITE_EVIDENCE_ARTIFACT",
+      "description": "Write governed evidence/manifest artifacts",
+      "entrypoints": [
+        "governance/governed_runner.py (governed)",
+        "run_rsix.py/scripts/* (legacy direct writes)"
+      ],
+      "enforcement_point": "gateway.execute + policy R-EVID-001",
+      "authorization": "signed receipt with artifact_path/hash/purpose",
+      "receipt_required": true,
+      "evidence": [
+        "ledger",
+        "artifact file"
+      ],
+      "tests": [
+        "deny_missing_evidence"
+      ],
+      "status": "GUARDED_IN_GOVERNED_RUNNER; UNGUARDED_LEGACY_PATH_EXISTS"
+    },
+    {
+      "id": "PA-006",
+      "action": "PUBLISH_EVIDENCE",
+      "description": "Publish evidence externally (git push / release)",
+      "entrypoints": [
+        "manual git push (unguarded by CAIN gateway)"
+      ],
+      "enforcement_point": "NONE (process/policy control only)",
+      "authorization": "policy R-PUBLISH-001 exists but no technical git-push gateway enforcement",
+      "receipt_required": true,
+      "evidence": [
+        "git remote verification"
+      ],
+      "tests": [
+        "policy rule exists; no runtime git hook enforcement"
+      ],
+      "status": "POLICY_DEFINED_NOT_TECHNICALLY_ENFORCED"
+    },
+    {
+      "id": "PA-007",
+      "action": "MODIFY_GOVERNANCE_POLICY",
+      "description": "Change governance policy",
+      "entrypoints": [
+        "direct file edit (unguarded)",
+        "governor policy load path"
+      ],
+      "enforcement_point": "gateway/governor policy R-GOV-CHANGE-001 (governed path only)",
+      "authorization": "governance_authority role + governance_change_authorized + second_independent_approval_ref + hashes",
+      "receipt_required": true,
+      "evidence": [
+        "ledger"
+      ],
+      "tests": [
+        "deny_improver_governance_policy_change",
+        "deny_governance_change_without_second_approval",
+        "allow_governance_change_with_authority_and_evidence"
+      ],
+      "status": "GUARDED_IN_GOVERNED_API; DIRECT_FILE_EDIT_BYPASS_POSSIBLE"
+    },
+    {
+      "id": "PA-008",
+      "action": "REGISTER_TRUST_ROOT",
+      "description": "Add/replace trust root / signing key",
+      "entrypoints": [
+        "direct file edit of trust_roots.json / keys (unguarded)"
+      ],
+      "enforcement_point": "policy R-GOV-CHANGE-001 (governed path only)",
+      "authorization": "governance_authority + second approval evidence",
+      "receipt_required": true,
+      "evidence": [
+        "ledger"
+      ],
+      "tests": [
+        "deny_improver_trust_root_change"
+      ],
+      "status": "GUARDED_IN_GOVERNED_API; DIRECT_FILE_EDIT_BYPASS_POSSIBLE"
+    },
+    {
+      "id": "PA-009",
+      "action": "REVOKE_RECEIPT",
+      "description": "Revoke issued receipt",
+      "entrypoints": [
+        "governance/governor.py::revoke"
+      ],
+      "enforcement_point": "governor.revoke role check + ledger record",
+      "authorization": "governance_authority role + justification",
+      "receipt_required": true,
+      "evidence": [
+        "ledger RECEIPT_REVOKED",
+        "revocations.json"
+      ],
+      "tests": [
+        "deny_improver_revocation",
+        "deny_revoked_receipt"
+      ],
+      "status": "GUARDED_IN_GOVERNED_API"
+    },
+    {
+      "id": "PA-010",
+      "action": "EXECUTE_SHELL_OR_SUBPROCESS",
+      "description": "Subprocess/tool execution used by experiments/scripts",
+      "entrypoints": [
+        "potentially any script via subprocess/os.system"
+      ],
+      "enforcement_point": "NONE in current RSI-X runner (no subprocess used by governed runner)",
+      "authorization": "should require governed authorization",
+      "receipt_required": true,
+      "evidence": [
+        "none"
+      ],
+      "tests": [
+        "none"
+      ],
+      "status": "NOT_INVENTORIED_OUTSIDE_SCOPE; NO_TECHNICAL_GATEWAY"
+    },
+    {
+      "id": "PA-011",
+      "action": "MODIFY_EVALUATOR_OR_FROZEN_CRITERIA",
+      "description": "Change evaluator/scoring/frozen criteria",
+      "entrypoints": [
+        "direct code edit to improver/evaluation_engine/* or status criteria files"
+      ],
+      "enforcement_point": "NONE technical; git/checksum/verifier detects some changes",
+      "authorization": "should be governance-protected",
+      "receipt_required": true,
+      "evidence": [
+        "git diff",
+        "checksum mismatch detected by offline verifier"
+      ],
+      "tests": [
+        "existing tamper/checksum tests detect some changes"
+      ],
+      "status": "DETECTED_NOT_PREVENTED"
+    },
+    {
+      "id": "PA-012",
+      "action": "LEDGER_APPEND/WRITE",
+      "description": "Append audit ledger entries",
+      "entrypoints": [
+        "governance/ledger.py::append",
+        "direct file write"
+      ],
+      "enforcement_point": "ledger is append-only by convention; verifier detects tamper",
+      "authorization": "should be gateway-mediated",
+      "receipt_required": true,
+      "evidence": [
+        "ledger hash chain"
+      ],
+      "tests": [
+        "detect_audit_log_tamper",
+        "detect_audit_log_truncation_via_merkle_root",
+        "ledger_append_does_not_grant_execution"
+      ],
+      "status": "DETECTED_NOT_PREVENTED_FOR_DIRECT_FILE_WRITE"
+    }
+  ],
+  "summary": {
+    "total_protected_actions_inventoried": 12,
+    "guarded_in_governed_runner_api": 7,
+    "partially_guarded_or_detected_only": 3,
+    "unguarded_or_policy_only": 2
+  },
+  "known_unguarded_paths": [
+    "run_rsix.py executes full generation loop and writes generation/evidence files without CAIN-42 authorization.",
+    "run_campaign2.py executes campaign experiments without CAIN-42 authorization.",
+    "Direct Python import/call of improver.* and governance.* can bypass gateway (library boundary, not OS boundary).",
+    "Direct filesystem edits can modify policy/trust roots/ledger/evaluator code; some detected by checksums/hash chain, not prevented.",
+    "git push/publish not technically gated by CAIN-42 receipt validation.",
+    "No OS/container sandbox preventing arbitrary file/network/subprocess actions by same-user process."
+  ]
+}
