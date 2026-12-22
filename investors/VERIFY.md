@@ -2,6 +2,12 @@
 
 ## 0. Fastest: verify CAIN-42 yourself: about 30 seconds, no account needed
 
+[![independent audit](https://github.com/cainstudio/cain-42-rsi-x/actions/workflows/independent-audit.yml/badge.svg?branch=main)](https://github.com/cainstudio/cain-42-rsi-x/actions/workflows/independent-audit.yml?query=branch%3Amain)
+
+**One click, no install:** open the badge to see the latest audit, run by GitHub after every change and daily, with the full report on the run page.
+- **Green** means 0 integrity failures and every recalculated number matches. It does **not** mean RSI is proven.
+- This run is started by the project's own repository: convenient, not independent. To verify independently, run the two commands below yourself (about 30 seconds), or fork the repository and run the `independent-audit` workflow in your own account.
+
 ```bash
 git clone --depth 1 -b campaign-governed-rsi-stage17-independent-audit-2026-12-22 https://github.com/cainstudio/cain-42-rsi-x.git cain42-audit
 sh cain42-audit/independent_audit/run_audit.sh

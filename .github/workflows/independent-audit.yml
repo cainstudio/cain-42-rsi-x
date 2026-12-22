@@ -1,0 +1,31 @@
+# Runs the CAIN-42 independent audit kit on GitHub's machines and publishes the report on the run page.
+# It downloads the kit and the evidence anonymously, exactly as an outside auditor would (no checkout, no secrets).
+# Convenience only: this workflow lives in the project's own repository. For an independent result, run the
+# two commands at the top of README.md yourself, or fork the repository and run this workflow in your account.
+name: independent-audit
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download the audit kit and the evidence anonymously, then audit
+        run: |
+          git -c credential.helper= clone -q --depth 1 -b campaign-governed-rsi-stage17-independent-audit-2026-12-22 https://github.com/cainstudio/cain-42-rsi-x.git cain42-audit
+          git -C cain42-audit log -1 --format='audit kit commit: %H'
+          python3 --version
+          python3 -I -B cain42-audit/independent_audit/independent_audit.py --all --fetch --network --evidence evidence --out audit_output
+      - name: Show the full audit report on this page
+        if: always()
+        run: |
+          if [ -f audit_output/AUDIT_REPORT.md ]; then cat audit_output/AUDIT_REPORT.md >> "$GITHUB_STEP_SUMMARY"; else echo "No report was produced: the audit could not run. See the log above." >> "$GITHUB_STEP_SUMMARY"; fi
