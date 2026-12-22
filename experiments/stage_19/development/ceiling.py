@@ -1,5 +1,5 @@
 """Surrogate meta-search: how much could ANY fixed controller gain over G0's controller? Edit effects drawn from the pilot-2 estimates
-(mean, SD per group), paired lineage noise SD 0.0081; effects add up (optimistic, no diminishing returns); the library step (+0.0055) can be taken once."""
+REJECTED ANALYSIS: it predicts 7.5 adoptions per 8 cycles, the real ledgers show 2 to 3, so its advantages are far too large. Kept for the record. Inputs: (mean, SD per group), paired lineage noise SD 0.0081; effects add up (optimistic, no diminishing returns); the library step (+0.0055) can be taken once."""
 import json, math, random, sys
 SD = .0081; G = {"alloc": (-.0011, .0029), "gate": (-.0003, .0014), "vocab": (-.0003, .0019), "proposal": (-.0009, .0027), "rule": (-.0123, .0164)}
 def run(r, T, K, scr, ref, full, vt, val, z, scale=1.0, evolve=None):

@@ -11,6 +11,9 @@ Effects are changes in mean lineage gain against a G0 baseline of 0.0349 on this
 | 5 | Compute split across screening stages | suspected | K 48 with screen 12: +0.0019; smaller generations: +0.0015 | within noise |
 | 6 | Larger validation sample | tested, no benefit | validation 400 | −0.0018 |
 | 7 | Constant-tuning operator | tested, no benefit | | −0.0012 |
+| – | Library gain comes from motif content, not from switching the operators on | tested | good motifs +0.0041 to +0.0048 (± 0.0006), exact seed copy +0.0004, six random motifs −0.0013 on average | `development/evidence/library_check.out` |
+| – | Little headroom at 13,184 runs per lineage | observed | four times the compute: +0.0044 ± 0.0007 | reason for the smaller budget |
+| – | Supply of good improver edits after the first adoption | observed | 2 to 3 adoptions in 8 cycles, later ones worth about 0.001 to 0.003 | target of the edit-supply redesign |
 | – | Small effects against lineage noise (SD about 0.03) | measurement | | needs many lineages |
 | – | The improver cannot edit its own source or authorise its own runs | governance | by design | not relaxed |
 | – | One expression language, small problem sizes | theoretical | | outside this stage |

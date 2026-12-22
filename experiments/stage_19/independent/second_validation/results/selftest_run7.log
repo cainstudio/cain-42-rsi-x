@@ -1,0 +1,46 @@
+synthetic motifs, real then padded copy: [(4, 0.7975, 0.7975, True), (4, 1.0, 1.0, False)]
+ok   clean synthetic campaign passes, contrasts agree with analysis19
+ok   one edited gain is caught by the rows hash
+ok   one edited gain, ledger re-sealed, is caught by recalculation
+ok   deleted row is caught
+ok   duplicated row is caught
+ok   flipped verdict on P1 is caught
+ok   edited training ledger is caught
+ok   SELF/FROZEN divergence before adoption is caught
+ok   reordered records, re-sealed, are caught
+ok   reordered ledger lines are caught
+ok   truncated ledger is caught
+ok   replicate cloned under another label is caught
+ok   truncated rows file is caught
+ok   arms C and E swapped, re-sealed, are caught
+BAD  rows reordered only: accepted, order carries no information
+6000/6600
+PASS rep 4: SELF equals FROZEN until SELF first adopts identical 2, first adoption 1
+PASS rep 4: budget and adoption count reconcile used 6000/6600
+PASS rep 5: SELF equals FROZEN until SELF first adopts identical 2, first adoption 1
+PASS rep 5: budget and adoption count reconcile used 6000/6600
+PASS rep 6: SELF equals FROZEN until SELF first adopts identical 2, first adoption 1
+PASS rep 6: budget and adoption count reconcile used 6000/6600
+PASS rep 7: SELF equals FROZEN until SELF first adopts identical 2, first adoption 1
+PASS rep 7: budget and adoption count reconcile used 6000/6600
+PASS rep 8: SELF equals FROZEN until SELF first adopts identical 2, first adoption 1
+PASS rep 8: budget and adoption count reconcile used 6000/6600
+PASS rep 9: SELF equals FROZEN until SELF first adopts identical 2, first adoption 1
+PASS rep 9: budget and adoption count reconcile used 6000/6600
+PASS every row parses 0 damaged
+PASS no duplicate rows 49680 rows
+PASS families per stratum {'T1_near': 12, 'T2_size': 12, 'T3_budget': 12, 'T4_reward': 12, 'T5_far': 12}
+PASS every registered cell is complete 27 arms
+PASS published contrasts, Holm p and verdicts reproduce 53 contrasts
+PASS final ledger chain and rows hash 
+{'PASS': 39}
+P1 C - A +0.06533 CI99 [+0.05660,+0.07405] holm 1.968e-26 SUPPORTED; replicates<0: 0/10
+P2 C - B +0.04753 CI99 [+0.04104,+0.05402] holm 1.343e-22 SUPPORTED; replicates<0: 0/10
+P3 C - E +0.05301 CI99 [+0.04513,+0.06088] holm 2.92e-21 SUPPORTED; replicates<0: 0/10
+
+ok   missing replicate is caught
+selftest failures: 1
+
+real	2m53.730s
+user	4m39.085s
+sys	0m1.924s

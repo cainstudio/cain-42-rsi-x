@@ -1,9 +1,9 @@
 """Writes the explicit contrast registry into prereg.json. The registry, not any name pattern, defines every inference."""
 import json; from pathlib import Path
-P = Path(__file__).resolve().parent / "prereg.json"; C = json.loads(P.read_text()); T1, T2, T3, T4, T5 = C["strata"]; BAND = [T1, T2, T3, T4]; R = []
+P = Path(__file__).resolve().parent / "prereg.json"; C = json.loads(P.read_text()); T1, T2, T3, T4, T5 = C["strata"]; BAND = [T1, T2, T3]; R = []          # primary strata: the problem type with headroom, near, larger and with shifted horizon. T4 and T5 test transfer only
 def add(name, a, b, strata=BAND, cls=None, unit="quality"): R.append({"name": name, "a": a, "b": b, "strata": strata, "problem_class": cls, "unit": unit})
 add("P1", "C", "A"); add("P2", "C", "B"); add("P3", "C", "E")
-for s in BAND: add("T:" + s, "C", "A", [s])
+for s in BAND + [T4]: add("T:" + s, "C", "A", [s])
 add("T:" + T5, "C", "A", [T5], None, "G0_sd"); add("T:far-packing", "C", "A", [T5], 1); add("T:far-dispatch", "C", "A", [T5], 2)
 add("P3-far", "C", "E", [T5], None, "G0_sd"); add("B-A far", "B", "A", [T5], None, "G0_sd"); add("CB-B far", "CB", "B", [T5], None, "G0_sd"); add("E-A far", "E", "A", [T5], None, "G0_sd")
 G = ["A", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "C"]

@@ -1,0 +1,27 @@
+synthetic motifs, real then padded copy: [(4, 0.7975, 0.7975, True), (4, 1.0, 1.0, False)]
+ok   clean synthetic campaign passes, contrasts agree with analysis19
+ok   one edited gain is caught by the rows hash
+ok   one edited gain, ledger re-sealed, is caught by recalculation
+ok   deleted row is caught
+ok   duplicated row is caught
+ok   flipped verdict on P1 is caught
+ok   edited training ledger is caught
+ok   SELF/FROZEN divergence before adoption is caught
+ok   reordered records, re-sealed, are caught
+ok   reordered ledger lines are caught
+ok   truncated ledger is caught
+ok   replicate cloned under another label is caught
+ok   truncated rows file is caught
+ok   arms C and E swapped, re-sealed, are caught
+ok   rows reordered only: accepted, order carries no information
+ok   missing replicate is caught
+ok   frozen arm secretly controlled by an evolved genome is caught
+ok   frozen arm on a wrong but constant controller is caught
+ok   SELF not run by its own genome is caught
+ok   transplant of a controller other than SELF's final one is caught
+ok   missing drift control is caught
+selftest failures: 0
+
+real	4m57.560s
+user	6m18.203s
+sys	0m3.788s

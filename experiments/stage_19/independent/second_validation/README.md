@@ -4,11 +4,13 @@ Written by another session of the same AI model, for the same user. This is inte
 
 | File | What it does | Independence |
 |---|---|---|
-| `scorer.c`, `score_rows.py` | re-score programs from raw rows | blind: written from SPEC.md only; rsi19.c and indep19.py not read |
+| `scorer.c`, `score_rows.py` | re-score programs from raw rows | blind: written from SPEC.md only, before any engine source was read. After it was finished and matched the engine, parts of rsi19.c (`gene_group_of`, `mutate_genome` and nearby code) were read for the design review; the scorer was not changed afterwards. indep19.py not read |
 | `blind_vs_engine.py` | compares that scorer with the engine as a black box | imports the engine only as the object under test |
 | `validate_stats.py` | derives and stress-tests the crossed-cluster test (needs numpy, scipy) | separately written, NOT blind: stats19.py was read first |
 | `verify_campaign.py` | ledgers, lineage, SELF/FROZEN symmetry, all contrasts, Holm, verdicts, G0 first-order gain, motif provenance, compute | stdlib, no campaign imports; NOT blind |
 | `verify_beacon.py` | held-out key: beacon, timing, derivation (BLS signature not checked) | separately written, NOT blind |
+| `novelty_behaviour.py` | does a motif rank arms differently from all seeded expressions | stdlib, no campaign code |
+| `NOVELTY_SPEC.md`, `novelty_second.py`, `novelty_compare.py` | full novelty definition, second implementation, adversarial comparison | separate algorithms; same session wrote `novelty_behaviour.py` |
 | `power.py` | replicate count from pilot variance (needs numpy, scipy) | separately written, NOT blind |
 | `selftest.py` | verifier on synthetic data, with 8 tamper cases | synthetic data only |
 

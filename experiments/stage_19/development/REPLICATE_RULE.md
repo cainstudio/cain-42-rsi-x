@@ -5,3 +5,9 @@
 3. Choose the smallest R in {10, 12, 16, 20, 24} whose simulated power for P3, at a true effect equal to the smallest effect of interest (0.0035), is at least 0.80 under the strictest Holm step (p < 0.05/3 and the 99% CI above 0).
 4. If R = 24 is not enough, use R = 24 and preregister that a null P3 is **inconclusive**, not evidence of no effect.
 5. The pilot effect sizes play no part in this choice. The calibration gate is rerun at the chosen R.
+
+## Version 2, 2026-12-22 14:23 UTC, before any pilot row on the new families existed (proposed by the peer session)
+
+* Bar = the larger of 0.0035 and 4% of G0's mean gain in the pilot (primary strata). Choose the smallest R in {10, 12, 16, 20, 24} with detection power of at least 0.80 for P3 at a true effect equal to the bar (upper 80% limit for the replicate SD, as before).
+* Detection is not the verdict SUPPORTED, which also needs the estimate to reach the bar. At a true effect equal to the bar that chance is at most about 50% at any R. The chance of the full verdict at 1, 1.5 and 2 times the bar is reported.
+* If R = 24 is not enough, R = 24 is used and a null P3 is inconclusive.

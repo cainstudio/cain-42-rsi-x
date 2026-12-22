@@ -14,7 +14,7 @@ def main(run, train, recalc, repro, out):
     for l in open(Path(run) / "rows.jsonl"):
         r = json.loads(l)
         if isinstance(r, dict): fam[r["family"]["name"]] = r["stratum"]
-        elif r[0] == "A" and fam[r[2]] != C["strata"][4]: G.setdefault(r[2], []).append(r[4])
+        elif r[0] == "A" and fam[r[2]] in C["strata"][:3]: G.setdefault(r[2], []).append(r[4])
     x = [st.mean(v) for v in G.values()]; m = st.mean(x); h = t_ppf(.995, len(x) - 1) * st.stdev(x) / len(x) ** .5
     F = [next(b for _, b in chain(p) if b["type"] == "final" and b["arm"] == "SELF") for p in sorted(Path(train).glob("train_rep*.jsonl"))]; found = []
     for f in F:

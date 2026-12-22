@@ -1,0 +1,12 @@
+  3296 as now                 start 0.7586 gain 0.0490±0.0088 16x +0.0141±0.0040 CI99 [+0.0025,+0.0258] ops/run 5675 drop
+  3296 large, tight budget    start 0.5660 gain 0.0889±0.0180 16x +0.0078±0.0028 CI99 [-0.0005,+0.0160] ops/run 13471 drop
+  3296 large, ample budget    start 0.8036 gain 0.0797±0.0109 16x +0.0152±0.0028 CI99 [+0.0071,+0.0233] ops/run 31734 drop
+  3296 small, long horizon    start 0.9355 gain 0.0167±0.0027 16x +0.0060±0.0013 CI99 [+0.0022,+0.0098] ops/run 6399 drop
+  3296 very tight budget      start 0.5086 gain 0.0259±0.0061 16x +0.0019±0.0036 CI99 [-0.0087,+0.0126] ops/run 1736 drop
+  3296 graded                 start 0.9064 gain 0.0398±0.0067 16x +0.0108±0.0020 CI99 [+0.0048,+0.0168] ops/run 6363 drop
+  3296 sparse                 start 0.6336 gain 0.0491±0.0068 16x +0.0126±0.0022 CI99 [+0.0060,+0.0191] ops/run 8419 drop
+  3296 wearing                start 0.7789 gain 0.0870±0.0087 16x +0.0086±0.0019 CI99 [+0.0031,+0.0140] ops/run 10035 drop
+  3296 mean reward            start 0.5918 gain 0.1047±0.0226 16x +0.0068±0.0022 CI99 [+0.0004,+0.0132] ops/run 5960 drop
+  3296 wearing, mean reward   start 0.5187 gain 0.0965±0.0163 16x +0.0790±0.0089 CI99 [+0.0528,+0.1052] ops/run 7065 KEEP
+  3296 high noise             start 0.7230 gain 0.0463±0.0108 16x +0.0077±0.0021 CI99 [+0.0014,+0.0140] ops/run 2704 drop
+run 1 stopped by the operator (own process) after the complete 3,296 pass, at the campaign session's request; the 13,184 pass was not evaluated

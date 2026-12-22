@@ -21,7 +21,8 @@ final, gens = {}, collections.defaultdict(list)
 def chain(p):
     prev = "GENESIS"; B = []
     for i, l in enumerate(open(p)):
-        r = json.loads(l); b = r["body"]
+        try: r = json.loads(l); b = r["body"]
+        except (ValueError, KeyError): return i, B          # truncated or damaged line
         if b["prev"] != prev or sha(json.dumps(b, sort_keys=True).encode()) != r["hash"]: return i, B
         prev = r["hash"]; B.append(b)
     return None, B
@@ -30,7 +31,20 @@ for p in A.ledgers:
     for b in B:
         if b["type"] == "final": final[b["arm"], b["rep"]] = b
         if b["type"] == "metagen": gens[b["arm"], b["rep"]].append(b)
-R = range(C["replicates"]); miss = [(a, r) for a in ("SELF", "FROZEN", "NONMETA") for r in R if (a, r) not in final]; ck("all training arms finished", not miss, str(miss) if miss else "")
+R = range(C["replicates"]); need_arms = ["SELF", "FROZEN", "NONMETA"]+(["TUNED", "DRIFT", "TRANS_SELF", "TRANS_G0"] if any(q["name"] == "C-FD" for q in C["contrasts"]) else []); miss = [(a, r) for a in need_arms for r in R if (a, r) not in final]; ck("all training arms finished", not miss, str(miss) if miss else "")
+prints = collections.defaultdict(list)
+for (a, r), G in gens.items():
+    if a == "SELF": prints[json.dumps([b["candidates"] for b in G], sort_keys=True)].append(r)
+clone = [v for v in prints.values() if len(v) > 1]; ck("no replicate is a copy of another", not clone, str(clone) if clone else "")
+order = []
+for p in A.ledgers:
+    B = chain(p)[1]; seq = collections.defaultdict(list)
+    for i, b in enumerate(B):
+        if b["type"] == "metagen":
+            seq[b["arm"]].append(b["gen"]); h = B[i-1]
+            if h["type"] != "hypothesis" or (h["arm"], h["gen"]) != (b["arm"], b["gen"]): order.append((p.rsplit("/", 1)[-1], b["arm"], b["gen"]))
+    if any(v != list(range(len(v))) for v in seq.values()): order.append((p.rsplit("/", 1)[-1], "cycles out of order"))
+ck("each cycle's hypothesis was recorded immediately before its test, cycles in order", not order, str(order[:4]) if order else "")
 lineage = {}
 for r in R:
     s, z = gens.get(("SELF", r), []), gens.get(("FROZEN", r), []); same = 0; k = ("alloc", "gates", "adopted", "candidates", "hypothesis_weights")
@@ -43,32 +57,37 @@ for r in R:
     if s and z: ck(f"rep {r}: SELF equals FROZEN until SELF first adopts", same >= (len(s) if first is None else first+1) or same == min(len(s), len(z)), f"identical {same}, first adoption {first}")
     if f:
         u = {b["used"]+0 for b in s}; ck(f"rep {r}: budget and adoption count reconcile", f["used"] <= C["T"] and f["adopted"] == sum(b["adopted"] is not None for b in s) and all(b["used"] <= f["used"] for b in s), f"used {f['used']}/{C['T']}")
-# provenance of library motifs: distance (nodes changed/inserted/deleted, ordered trees) to every subtree of the human-written start programs
-HUMAN = ["m", ["add", "m", ["sqrt", ["div", ["log", "t"], ["add", "p", 1.0]]]]]
-def subs(t): return [t]+([x for a in t[1:] for x in subs(a)] if isinstance(t, list) else [])
-def size(t): return 1+sum(map(size, t[1:])) if isinstance(t, list) else 1
-def dist(a, b):          # Selkow top-down tree edit distance
-    la, lb = (x[0] if isinstance(x, list) else x if isinstance(x, str) else "const" for x in (a, b)); A_, B_ = (x[1:] if isinstance(x, list) else [] for x in (a, b)); d = [[0]*(len(B_)+1) for _ in range(len(A_)+1)]
-    for i in range(1, len(A_)+1): d[i][0] = d[i-1][0]+size(A_[i-1])
-    for j in range(1, len(B_)+1): d[0][j] = d[0][j-1]+size(B_[j-1])
-    for i in range(1, len(A_)+1):
-        for j in range(1, len(B_)+1): d[i][j] = min(d[i-1][j]+size(A_[i-1]), d[i][j-1]+size(B_[j-1]), d[i-1][j-1]+dist(A_[i-1], B_[j-1]))
-    return (la != lb)+d[-1][-1]
+# controllers: every arm but SELF must keep one controller; G0's controller must be the same in FROZEN and TRANS_G0; SELF must run the genome it last adopted
+hyp = collections.defaultdict(list)
+for p in A.ledgers:
+    for b in chain(p)[1]:
+        if b["type"] == "hypothesis": hyp[b["arm"], b["rep"]].append(b)
+odd = [k for k, H in hyp.items() if k[0] not in ("SELF", "NONMETA") and len({h["controller_sha256_16"] for h in H}) != 1]; ck("fixed-controller arms never change controller", not odd, str(odd) if odd else f"{sum(k[0] not in ('SELF', 'NONMETA') for k in hyp)} lineages")
+odd = [k for k, H in hyp.items() if k[0] == "SELF" and any(h["controller_sha256_16"] != h["parent_sha256_16"] for h in H)]; ck("SELF is always run by its own current genome", not odd, str(odd) if odd else "")
+g0 = {hyp[k][0]["parent_sha256_16"] for k in hyp}; odd = [k for k, H in hyp.items() if k[0] in ("FROZEN", "TRANS_G0") and {H[0]["controller_sha256_16"]} != g0]; ck("all arms start from one genome, and FROZEN and TRANS_G0 are controlled by it", len(g0) == 1 and not odd, str(odd) if odd else "")
+if "TRANS_SELF" in need_arms:
+    odd = [r for r in R if hyp.get(("SELF", r)) and hyp.get(("TRANS_SELF", r)) and gens["SELF", r][-1]["adopted"] is None and hyp["TRANS_SELF", r][0]["controller_sha256_16"] != hyp["SELF", r][-1]["parent_sha256_16"]]; ck("the transplanted controller is SELF's final genome", not odd, str(odd) if odd else "checked where SELF's last cycle adopted nothing")
+    over = [(k, f["used"]) for k, f in final.items() if "used" in f and f["used"] > C["T"]]; ck("no arm exceeded the lineage budget T", not over, str(over) if over else "")
+# provenance of library motifs, NOVELTY_SPEC.md
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from novelty_second import Judge; J = None          # second implementation, no campaign code
 motifs = []
 for (a, r), f in sorted(final.items()):
     if a == "SELF":
         for w, t in (f["path"][8][1].get("lib", []) if isinstance(f["path"][8][1], dict) else []):
-            h = min((dist(t, u), json.dumps(u)) for q in HUMAN for u in subs(q)); motifs.append({"rep": r, "motif": t, "nodes": size(t), "distance_to_nearest_human_subtree": h[0], "nearest": json.loads(h[1]), "exact_copy_of_human_code": h[0] == 0})
+            J = J or Judge(); motifs.append({"rep": r, "motif": t, **J.classify(t)})
+inv = {"replicates_with_a_counting_motif": len({x["rep"] for x in motifs if x["counts"]}), "replicates": len(R)}; inv["at_least_half"] = 2*inv["replicates_with_a_counting_motif"] >= len(R)
 ops = {f"{a} rep {r}": {k: f.get(k) for k in ("used", "runs", "ops")} for (a, r), f in final.items() if a != "NONMETA"}
 # rows --------------------------------------------------------------------------------------------------------------
 use = collections.defaultdict(lambda: [0, 0., 0.]); fam, V, own, seen, dup = {}, collections.defaultdict(list), collections.defaultdict(list), set(), 0; shared = set(C["shared_arms"])
+broken = 0
 for l in open(A.rows):
-    r = json.loads(l)
+    try: r = json.loads(l)
+    except ValueError: broken += 1; continue
     if isinstance(r, dict): fam[r["family"]["name"]] = (r["stratum"], r["family"]["cls"]); continue
     k = tuple(r[:4]); dup += k in seen; seen.add(k); V[r[0], r[1], r[2]].append(r[4])
     u = use[r[0]]; u[0] += 1; u[1] += r[5]; u[2] += r[6]
     if r[0] == "A": own[r[2]].append(r[4])
-ck("no duplicate rows", dup == 0, f"{len(seen)} rows"); cnt = collections.Counter(s for s, _ in fam.values()); ck("families per stratum", dict(cnt) == {s: C["families_per_stratum"] for s in C["strata"]}, str(dict(cnt)))
+ck("every row parses", broken == 0, f"{broken} damaged"); ck("no duplicate rows", dup == 0, f"{len(seen)} rows"); cnt = collections.Counter(s for s, _ in fam.values()); ck("families per stratum", dict(cnt) == {s: C["families_per_stratum"] for s in C["strata"]}, str(dict(cnt)))
 arms = {q[x] for q in C["contrasts"] for x in "ab"}; hole = [(a, r, f) for a in arms for r in ([None] if a in shared else R) for f in fam if len(V.get((a, r, f), [])) != C["lineages_per_cell"]]
 ck("every registered cell is complete", not hole, f"{len(hole)} incomplete, e.g. {hole[:3]}" if hole else f"{len(arms)} arms")
 M = {k: sum(v)/len(v) for k, v in V.items()}; res = {}
@@ -82,7 +101,7 @@ for q in C["contrasts"]:
     df = max(1, T*T/(MR*MR/(nr-1)+MF*MF/(nf-1)+ME*ME/((nr-1)*(nf-1)))) if T > top else (nr-1 if MR >= MF else nf-1); se = math.sqrt(max(T, top)/(nr*nf))
     if se > 0: p = tcdf_upper(mu/se, df); h95, h99 = (tq(x, df)*se for x in (.025, .005))
     else: p = .5 if mu == 0 else float(mu < 0); h95 = h99 = 0.
-    res[q["name"]] = {"a": q["a"], "b": q["b"], "diff": mu, "se": se, "df": df, "p": p, "ci95": [mu-h95, mu+h95], "ci99": [mu-h99, mu+h99], "unit": q["unit"], "n_rep": nr, "n_fam": nf, "variance_components": {"rep": (MR-ME)/nf, "fam": (MF-ME)/nr, "cell": ME},
+    res[q["name"]] = {"a": q["a"], "b": q["b"], "mean_b": st.fmean(at(q["b"], r, f) for r in R for f in fs), "diff": mu, "se": se, "df": df, "p": p, "ci95": [mu-h95, mu+h95], "ci99": [mu-h99, mu+h99], "unit": q["unit"], "n_rep": nr, "n_fam": nf, "variance_components": {"rep": (MR-ME)/nf, "fam": (MF-ME)/nr, "cell": ME},
         "replicate_means": rm, "replicates_below_zero": sum(x < 0 for x in rm), "worst_replicate": min(rm), "families_below_zero": sum(x < 0 for x in cm), "worst_family": min(cm)}
 first = {}
 for s in [*C["strata"], "ALL"]:          # first-order: does unmodified G0 improve solvers over the start programs, families as the unit
@@ -109,5 +128,5 @@ n = collections.Counter(c["status"] for c in checks); print(dict(n))
 for k in ("P1", "P2", "P3"):
     x = res.get(k)
     if x and "diff" in x: print(k, x["a"], "-", x["b"], f"{x['diff']:+.5f} CI99 [{x['ci99'][0]:+.5f},{x['ci99'][1]:+.5f}] holm {x['p_holm']:.4g} {x['verdict']}; replicates<0: {x['replicates_below_zero']}/{x['n_rep']}")
-if A.out: json.dump({"summary": n, "checks": checks, "contrasts": res, "lineage": lineage, "first_order_G0": first, "motif_provenance": motifs, "training_compute": ops, "deployment_compute_per_lineage": {a: {"runs": u[1]/u[0], "ops": u[2]/u[0]} for a, u in use.items()}, "inputs": {p: sha(open(p, "rb").read()) for p in [A.prereg, A.rows, *A.ledgers]}}, open(A.out, "w"), indent=1)
+if A.out: json.dump({"summary": n, "checks": checks, "contrasts": res, "lineage": lineage, "first_order_G0": first, "motif_provenance": motifs, "invention_flag": inv, "training_compute": ops, "rows": len(seen), "deployment_compute_per_lineage": {a: {"runs": u[1]/u[0], "ops": u[2]/u[0]} for a, u in use.items()}, "inputs": {p: sha(open(p, "rb").read()) for p in [A.prereg, A.rows, *A.ledgers]}}, open(A.out, "w"), indent=1)
 raise SystemExit(n["FAIL"] > 0)

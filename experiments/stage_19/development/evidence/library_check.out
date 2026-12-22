@@ -1,0 +1,12 @@
+G0                       0.0875 +0.0000 ± 0.0000 []
+seed copy (ucb bonus)    0.0879 +0.0004 ± 0.0006 ['sqrt(div(log(t), add(p, 1.0)))']
+near copy                0.0923 +0.0048 ± 0.0006 ['sqrt(div(m, add(p, 1.0)))']
+p-only motif             0.0916 +0.0041 ± 0.0006 ['mul(add(p, B), min(2.0, 0.5))']
+novel: m+sd+c            0.0921 +0.0046 ± 0.0006 ['add(add(sd, 0.0574), m)']
+random 0                 0.0857 -0.0018 ± 0.0006 ['ifpos(w, neg(0.4609), p)']
+random 1                 0.0863 -0.0011 ± 0.0006 ['sqrt(log(min(add(0.2, w), 0.5)))']
+random 2                 0.0880 +0.0005 ± 0.0006 ['max(add(inv(sqrt(0.3013)), min(sd, t)), B)']
+random 3                 0.0857 -0.0017 ± 0.0006 ['min(min(p, ts), r)']
+random 4                 0.0848 -0.0027 ± 0.0006 ['inv(max(min(u, 1.5), log(u)))']
+random 5                 0.0866 -0.0009 ± 0.0006 ['div(1.0, log(min(inv(w), mul(r, B))))']
+mean of 6 random motifs vs G0 -0.0013 ± 0.0005

@@ -2,7 +2,7 @@
  "stage": 19,
  "status": "DRAFT - NOT FROZEN",
  "replicates": 10,
- "families_per_stratum": 12,
+ "families_per_stratum": 16,
  "lineages_per_cell": 4,
  "T": 6600,
  "train_salt": "S19-TRAIN-DRAFT",
@@ -75,8 +75,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -88,8 +87,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -101,8 +99,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -224,8 +221,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -237,8 +233,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -250,8 +245,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -263,8 +257,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -276,8 +269,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -289,8 +281,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -302,8 +293,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -315,8 +305,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -328,8 +317,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -341,8 +329,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -354,8 +341,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -367,8 +353,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -380,8 +365,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -393,8 +377,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -406,8 +389,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -419,8 +401,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -432,8 +413,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -445,8 +425,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -458,8 +437,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -471,8 +449,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -484,8 +461,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -497,8 +473,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -510,8 +485,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -523,8 +497,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -536,8 +509,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -549,8 +521,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -562,8 +533,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -575,8 +545,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -588,8 +557,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -601,8 +569,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -614,8 +581,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -627,8 +593,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -640,8 +605,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -653,8 +617,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -666,8 +629,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -679,8 +641,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -692,8 +653,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -705,8 +665,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -718,8 +677,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -731,8 +689,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -744,8 +701,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -757,8 +713,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -770,8 +725,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"
@@ -783,8 +737,7 @@
    "strata": [
     "T1_near",
     "T2_size",
-    "T3_budget",
-    "T4_reward"
+    "T3_budget"
    ],
    "problem_class": null,
    "unit": "quality"

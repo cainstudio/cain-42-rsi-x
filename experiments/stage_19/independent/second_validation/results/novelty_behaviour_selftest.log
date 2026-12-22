@@ -1,0 +1,4 @@
+["add", ["mul", "m", 1.0], ["sqrt", ["div", ["log", ["add", "t", 0.0]], ["add", "p", 1.0]]]] {'max_abs_rank_correlation': 1.0, 'nearest_seed': 'ucb'}
+["sqrt", ["div", "m", ["add", "p", 1.0]]] {'max_abs_rank_correlation': 0.9927, 'nearest_seed': 'ucb'}
+["add", "m", ["sqrt", ["div", ["log", "t"], ["add", ["add", "p", 1.0], ["div", "B", "r"]]]]] {'max_abs_rank_correlation': 0.8322, 'nearest_seed': 'ucb'}
+["mul", "m", ["sub", "r", "p"]] {'max_abs_rank_correlation': 0.8266, 'nearest_seed': 'm'}
