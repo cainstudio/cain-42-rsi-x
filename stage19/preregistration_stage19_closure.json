@@ -1,0 +1,34 @@
+{
+  "stage": "Stage 19 - Full RSI Closure Audit & Publication",
+  "date_frozen_utc": "2026-12-22T00:00:00Z",
+  "frozen_by": "automated closure audit session (OpenCode)",
+  "scope": "Closure audit of existing CAIN-42 RSI-X evidence (G0-G10 + campaigns 2/3/4*) against the full recursive self-improvement closure criteria. No new confirmatory training was executed as part of this closure audit because (a) existing preregistered confirmatory results (campaign2, campaign3) are already INCONCLUSIVE/NOT SUPPORTED for second-order RSI, (b) no public randomness source was scheduled/available for a new held-out run in this session, and (c) no external authorization was provided to launch new long-running confirmatory campaigns. This is documented as a blocker/constraint, not hidden.",
+  "no_post_hoc_threshold_changes": true,
+  "no_fabricated_results": true,
+  "evidence_basis": {
+    "repo": "cainstudio/cain-42-rsi-x",
+    "local_path": "/root/cain-42-rsi-x-4f4",
+    "branch_at_audit_start": "campaign4f10-state-mutation-and-ledger-2026-12-20",
+    "head_at_audit_start": "e8215428f2a72369a036baf9e353dd0f1cd1ed36"
+  },
+  "primary_criteria": {
+    "second_order_rsi_supported": "Requires preregistered confirmatory delta_mean > 0 AND ci95_lo > 0 AND p_one_sided <= 0.05 on an equal-compute comparison, with selected policy beating random-policy null. BOTH campaign2 and campaign3 must not contradict.",
+    "sustained_compounding": "Requires repeated multi-generation gains (not a single G0->G1 jump then plateau) with no unresolved regressions dominating.",
+    "transfer_real_world": "Requires held-out transfer beyond synthetic task families with documented provenance.",
+    "functional_inheritance": "Requires execution evidence that inherited mechanisms contribute (ablation), not just lineage declarations.",
+    "external_replication": "Requires an unrelated third party to reproduce key claims.",
+    "full_rsi_loop_closed": "Requires the complete chain LIMITATION→INVENTION→TEST→VALIDATED_IMPROVEMENT→TRANSFER→FUNCTIONAL_INHERITANCE→IMPROVED_IMPROVER→BETTER_SUBSEQUENT_IMPROVEMENT demonstrated, independently recalculated, and reproducible from published package."
+  },
+  "verdict_rules": {
+    "CLOSED": "All essential criteria pass with independently verified evidence.",
+    "PARTIALLY_CLOSED": "Some criteria pass but one or more essential criteria fail or are unestablished.",
+    "NOT_CLOSED": "Essential recursive-loop criteria fail or are not demonstrated."
+  },
+  "known_blockers_at_freeze": [
+    "No public randomness source scheduled for new held-out run",
+    "No external independent replication arranged",
+    "No investor evidence portal accessible in this workspace",
+    "Campaign2/Campaign3 confirmatory second-order results already inconclusive/not supported",
+    "Existing SHA256SUMS.txt manifest is stale relative to 5 tracked files (integrity finding, documented)"
+  ]
+}

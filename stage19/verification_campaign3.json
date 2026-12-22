@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "errors": [],
+  "n_confirmatory_episodes": 20,
+  "n_variance_episodes": 20,
+  "n_random_policies": 5,
+  "artifact_sha256": {
+    "experiments/campaign3/preregistration_campaign3.json": "e7b34aeb20aa1032f556cd1ce15937743eda5490092482283cc98967472f7adc",
+    "experiments/campaign3/variance_comparison.json": "58dc47b3d567e08a079aadaad45a70bd1e21b5afdc57986af17fda730b595d67",
+    "experiments/campaign3/second_order_campaign3.json": "6d087f960dbbe13daf0643f9f0d51041e4b0ba53dc003c331a37d065ab34cf4c",
+    "experiments/campaign3/random_policy_null.json": "45f481c7097671ef69682aee17b4f4c20c40ddecef6b29a6b2be80628d575221",
+    "reports/CAMPAIGN3_REPORT.md": "8ae5959dec7fe587cb7f89ef1c4e4ef10ce812983a88969a80fcb686f6ad3003"
+  }
+}

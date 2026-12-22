@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "n_checks": 65,
+  "n_errors": 1,
+  "errors": [
+    "checksums_match: mismatch:README.md:expected=1a6dbcf3743985d7bf0f656f4dc262e813ed8353ff36f27a088d6d886ae03a2f:got=5c521cae9fd8ed1c89d2beeda0421a97e7228db7a6dcff2191270cdc39310dd7; mismatch:improver/evaluation_engine/evaluator.py:expected=2ecb88e3437e42f1ec1069e51c7e53df5ea5159882f58d36253edf91df1f7ffa:got=0f5b8fd55168dc71ab0d18f274c683bf3680eddfdc76ca9eace11dbfdb002dd6; mismatch:run_campaign2.py:expected=2a51791f1fbd0e4c24c4e1f8bca1e5d4b817ac947d6165e093b4f49d3b274863:got=53dce82d990618c8227a57663fd4ea5f9963ee403b43759d0de2e176c690f67b; mismatch:run_rsix.py:expected=89159919b62f9873e485268b06c7decc41c38d98e57ffcdc13664117a68e5769:got=eae488ebea3b2c2b4ac876fc8ca74224f61ed2349e9d650ecfc028adeae8b030; mismatch:status.json:expected=d857a0588b2c45d9248a4b6a5d310c5a3b0d7865c571682c139eb22b45ea671c:got=3dff30cf6f41fd62652d3140adce3dd912851e450b9f8698b2b0a9505a13cd99"
+  ]
+}

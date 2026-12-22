@@ -5,6 +5,13 @@
 **Current generation reached:** G10  
 **Independent external replications:** 0
 
+
+## Stage 19 closure audit (2026-12-22)
+- Closure-audit package added: `stage19/` (preregistration, independent recompute, closure matrix, final report).
+- Independent recompute (stdlib-only, no campaign imports) confirmed key arithmetic for C2/C3/compounding/transfer.
+- Verifier integrity finding: existing `verification/SHA256SUMS.txt` is stale for 5 files; offline verifier and tamper baseline fail (preserved).
+- Verdict: **NOT CLOSED**. Second-order RSI NOT SUPPORTED. Full RSI loop NOT demonstrated. External replication NOT ESTABLISHED.
+
 ## Plain-language summary
 RSI-X is a small, local, synthetic-harness research system that tries to improve how it searches for solver mechanisms. It produced a real measured solver improvement from G0 to G1/G5/G10 on a sealed synthetic suite and preserved generation lineage/evidence. It did **not** demonstrate statistically supported second-order self-improvement (the improver becoming reliably better at improving), and it did **not** show sustained compounding across generations. Transfer gains were observed on synthetic task-family shifts, not real-world domains.
 

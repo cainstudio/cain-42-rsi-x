@@ -107,3 +107,23 @@ This index links major claims to concrete evidence artifacts in this repository.
 | Evaluation engine | [improver/evaluation_engine/evaluator.py](improver/evaluation_engine/evaluator.py) |
 | Baseline runner | [run_rsix.py](run_rsix.py) |
 | Campaign 2 runner | [run_campaign2.py](run_campaign2.py) |
+
+
+## Stage 19 (2026-12-22) — Full RSI Closure Audit (NOT CLOSED)
+
+- `stage19/README_STAGE19.md`
+- `stage19/preregistration_stage19_closure.json`
+- `stage19/STAGE19_FINAL_CLOSURE_REPORT.md`
+- `stage19/closure_matrix.json`
+- `stage19/closure_matrix.md`
+- `stage19/independent_recompute.py`
+- `stage19/independent_recompute_results.json`
+- `stage19/verification_offline_verifier.json`
+- `stage19/verification_campaign3.json`
+- `stage19/verification_tamper_tests.txt`
+- `stage19/BLOCKERS.md`
+- `stage19/task_ledger.md`
+- `stage19/environment.txt`
+- `stage19/PUBLICATION_MANIFEST.sha256`
+
+Verdict: NOT CLOSED. Second-order RSI NOT SUPPORTED. Independent external replication NOT ESTABLISHED.

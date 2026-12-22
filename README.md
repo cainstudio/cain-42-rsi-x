@@ -5,6 +5,21 @@
 This repository contains a runnable, stdlib-only recursive-self-improvement harness that produces
 measurable evidence for the 7 demanded outcomes within a synthetic, auditable scope.
 
+
+## Stage 19 Closure Audit (2026-12-22)
+
+**Verdict: NOT CLOSED.** A Stage 19 closure audit package was added under [`stage19/`](stage19/). It independently recomputes key published metrics (stdlib-only, no campaign imports) and records verifier outputs.
+
+- Overall: **NOT CLOSED** (full recursive self-improvement loop not demonstrated)
+- Second-order RSI: **NOT SUPPORTED** (Campaign2/3 confirmatory CIs include 0; Campaign3 selected policy within random-policy range)
+- Sustained compounding: **NOT ESTABLISHED** (G1 jump then plateau/regressions)
+- Transfer: **SYNTHETIC ONLY**
+- Independent external replication: **NOT ESTABLISHED** (0)
+- Integrity finding: existing `verification/SHA256SUMS.txt` is stale for 5 files; offline verifier/tamper baseline fail (preserved in `stage19/`).
+
+See: [`stage19/STAGE19_FINAL_CLOSURE_REPORT.md`](stage19/STAGE19_FINAL_CLOSURE_REPORT.md), [`stage19/closure_matrix.md`](stage19/closure_matrix.md), [`stage19/BLOCKERS.md`](stage19/BLOCKERS.md).
+
+
 ## What is real here
 - Actual source code for an improver (candidate generation, invention engine, adaptive selection, self-modification, evaluation).
 - G0-G5 frozen generation snapshots with lineage/config/mechanism/policy/candidates.

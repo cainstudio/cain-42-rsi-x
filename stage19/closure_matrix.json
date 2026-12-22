@@ -1,0 +1,249 @@
+{
+  "stage": "Stage 19",
+  "date": "2026-12-22",
+  "overall_verdict": "NOT CLOSED",
+  "matrix": [
+    {
+      "id": 1,
+      "requirement": "Statistical qualification",
+      "status": "PARTIALLY CLOSED",
+      "required": "Crossed-cluster variance, df, t-tail, bootstrap, null calibration, Type I/II, FWE, power, coverage, Holm, missing data, unequal variance, unbalanced, cluster dependence, heavy-tail, skew, bounded/zero-inflated; simulation counts/seeds/CI/failures reported.",
+      "actual": "Bootstrap CI and permutation-style null used in campaign2/3 artifacts; independent recompute confirmed delta/CI consistency. No full crossed-cluster variance validation suite, no Type I error / power / FWE / Holm / missing-data / heavy-tail / skew simulation battery found in published artifacts. Previously identified false-positive risk (rare large losses, small n) remains unresolved.",
+      "evidence": [
+        "experiments/campaign2/second_order_campaign2.json",
+        "experiments/campaign3/second_order_campaign3.json",
+        "experiments/campaign3/variance_comparison.json",
+        "stage19/independent_recompute_results.json"
+      ],
+      "limitation": "No complete statistical qualification battery. Small n (20-30) underpowered for rare large losses."
+    },
+    {
+      "id": 2,
+      "requirement": "Baseline validity",
+      "status": "PARTIALLY CLOSED",
+      "required": "Frozen baseline, clearly identified candidate, identical evaluation conditions, appropriate comparison arms.",
+      "actual": "G0 baseline and selected G9/G10 candidates identified in artifacts; campaign2/campaign3 compare selected policy vs G0. Preregistration files exist for campaigns. Full 'frozen before confirmatory training' chain for original campaigns is documented in-repo but not independently time-attested by external randomness.",
+      "evidence": [
+        "generations/G0/",
+        "experiments/campaign2/preregistration_campaign2.json",
+        "experiments/campaign3/preregistration_campaign3.json",
+        "results/statistics/generational_comparison_g0_g10.json"
+      ],
+      "limitation": "No external timestamp/randomness attestation; baseline freeze predates this closure audit."
+    },
+    {
+      "id": 3,
+      "requirement": "Genuine invention",
+      "status": "PARTIALLY CLOSED",
+      "required": "Novelty relative to human-written starting library; reject renames/reorders/padding/syntax-only/copy; behavioral equivalence/difference tests; provenance; independent recompute of invention classifications.",
+      "actual": "Invention provenance exists (grammar-synthesized, AST/sandbox-validated, logged). No independent novelty verifier re-implementing classification spec from scratch was run; novelty implementation is not independently reclassified here. Human-authored grammar is explicitly acknowledged.",
+      "evidence": [
+        "inventions/INVENTION_PROVENANCE.json",
+        "inventions/INVENTION_PROVENANCE.md",
+        "verification/offline_verifier.py"
+      ],
+      "limitation": "Autonomous invention is PARTIAL (human-authored grammar). No independent behavioral-equivalence classifier executed."
+    },
+    {
+      "id": 4,
+      "requirement": "Causal attribution",
+      "status": "NOT CLOSED",
+      "required": "Ablations, component removal, relevant controls, interaction analysis, compute-matched comparisons, replicated results, negative controls, sensitivity analysis.",
+      "actual": "Some controls exist (random policy null in campaign3). No full ablation/component-removal/interaction/sensitivity suite demonstrating which mechanism caused gains. Random-policy null shows selected policy within random range.",
+      "evidence": [
+        "experiments/campaign3/random_policy_null.json",
+        "reports/PLATEAU_DIAGNOSIS.md"
+      ],
+      "limitation": "Cannot attribute improvements to specific invented mechanisms with causal confidence."
+    },
+    {
+      "id": 5,
+      "requirement": "First-order improvement",
+      "status": "PARTIALLY CLOSED",
+      "required": "Measurable improvement vs frozen baseline, compute accounting, raw results, independent scoring, uncertainty, repeated experiments, failure analysis, held-out evaluation.",
+      "actual": "G10 mean 0.572306 > G0 mean 0.458398 on sealed synthetic suite (5 seeds) per published stats. Independent recompute confirmed these numbers from raw artifact. But improvement is on synthetic sealed suite; no real-world task; compute-matching not fully demonstrated; independent scorer for task quality is not a separate implementation (recompute verified arithmetic, not rescored tasks).",
+      "evidence": [
+        "results/statistics/generational_comparison_g0_g10.json",
+        "experiments/campaign2/compounding_g0_g10.json",
+        "stage19/independent_recompute_results.json"
+      ],
+      "limitation": "Synthetic only; task-level rescoring by independent scorer not performed; compute-matching incomplete."
+    },
+    {
+      "id": 6,
+      "requirement": "Generalization / held-out performance",
+      "status": "NOT CLOSED",
+      "required": "Frozen held-out tasks not used for invention/selection/tuning; documented provenance; public randomness; no access to answers before eval; independent scoring; complete task-level results; performance breakdown by family; transfer beyond original distribution.",
+      "actual": "Transfer experiment exists within synthetic task-family shifts. No real-world held-out evaluation; no public-randomness-seeded held-out generation demonstrated; no evidence of transfer beyond synthetic distribution.",
+      "evidence": [
+        "experiments/campaign2/cross_domain_transfer.json",
+        "stage19/independent_recompute_results.json"
+      ],
+      "limitation": "Synthetic-only transfer. No real-world or truly unseen external held-out benchmark."
+    },
+    {
+      "id": 7,
+      "requirement": "Transfer",
+      "status": "PARTIALLY CLOSED",
+      "required": "Transfer beyond original task distribution with preserved failure reporting.",
+      "actual": "Synthetic task-family transfer measured (G0 0.58147 -> G10 0.63452, delta +0.05305 per artifact). Independent recompute confirmed. Still synthetic.",
+      "evidence": [
+        "experiments/campaign2/cross_domain_transfer.json",
+        "stage19/independent_recompute_results.json"
+      ],
+      "limitation": "Synthetic family shift only; not real-world/domain transfer."
+    },
+    {
+      "id": 8,
+      "requirement": "Functional inheritance",
+      "status": "PARTIALLY CLOSED",
+      "required": "Every subsequent generation demonstrably inherits and uses previous validated improvements; execution evidence; ablations proving contribution.",
+      "actual": "Lineage files exist for G0-G5; offline verifier checks lineage consistency (inherit_mech/policy). No ablation proving inherited capabilities causally contribute to later performance. No execution-trace proof beyond lineage declarations for all generations.",
+      "evidence": [
+        "generations/G0-G5/lineage.json",
+        "verification/offline_verifier.py",
+        "experiments/campaign2/inheritance_g0_g10.json"
+      ],
+      "limitation": "Lineage consistency checked; causal/functional contribution not ablation-proven."
+    },
+    {
+      "id": 9,
+      "requirement": "Second-order improvement",
+      "status": "NOT CLOSED",
+      "required": "Improved improver compared to frozen-improver control; matched resources; preregistered thresholds; independent statistical analysis; selected policy beats random-policy null.",
+      "actual": "Campaign2: delta +0.00525, 95% CI [-0.02055, 0.03087], p=0.332 (n=30) INCONCLUSIVE/NOT SUPPORTED. Campaign3: delta +0.02126, 95% CI [-0.00907, 0.05019], p=0.08525 (n=20) INCONCLUSIVE/NOT SUPPORTED. Random-policy null: selected beats 4/5 but is within random range; best random > selected. Independent recompute confirmed arithmetic.",
+      "evidence": [
+        "experiments/campaign2/second_order_campaign2.json",
+        "experiments/campaign3/second_order_campaign3.json",
+        "experiments/campaign3/random_policy_null.json",
+        "stage19/independent_recompute_results.json"
+      ],
+      "limitation": "Primary second-order criterion fails (CI includes 0 in both campaigns). Cannot claim second-order RSI."
+    },
+    {
+      "id": 10,
+      "requirement": "Repeated recursive improvement",
+      "status": "NOT CLOSED",
+      "required": "Improved improver produces further improvements across preregistered generations; complete loop demonstrated.",
+      "actual": "G1 shows jump then plateau/regressions across G2-G10 (deltas include 0 and negative). No demonstrated repeated compounding. Second-order not supported, so 'improved improver -> better subsequent improvement' is not established.",
+      "evidence": [
+        "experiments/campaign2/compounding_g0_g10.json",
+        "experiments/campaign2/plateau_diagnosis_g0_g10.json",
+        "stage19/independent_recompute_results.json"
+      ],
+      "limitation": "No sustained compounding; loop not closed."
+    },
+    {
+      "id": 11,
+      "requirement": "Compute matching",
+      "status": "NOT CLOSED",
+      "required": "Match solver runs and total operations; report CPU/wall-clock/memory; unequal-resource comparisons not presented as equivalent.",
+      "actual": "Campaign2 states 'discovery_budget_equal' and campaign3 uses equal-episode paired design; but no complete total-operations/CPU/wall-clock/memory accounting published as a verifiable manifest for all arms.",
+      "evidence": [
+        "experiments/campaign2/second_order_campaign2.json",
+        "experiments/campaign3/second_order_campaign3.json"
+      ],
+      "limitation": "Equal-budget claim exists but full compute accounting (total ops/CPU/wall-clock/memory) not independently verifiable."
+    },
+    {
+      "id": 12,
+      "requirement": "Scoring independence",
+      "status": "PARTIALLY CLOSED",
+      "required": "Independently written scorer based on written spec; recalculates every score/flag; does not import campaign scoring implementation.",
+      "actual": "This Stage 19 adds an independent recompute script (stdlib only, no campaign imports) that recalculates reported aggregate metrics from raw JSON artifacts. It does NOT rescore raw task executions because raw per-task execution traces are not fully published in a form enabling independent task-level rescoring.",
+      "evidence": [
+        "stage19/independent_recompute.py",
+        "stage19/independent_recompute_results.json"
+      ],
+      "limitation": "Aggregate arithmetic independently recomputed; task-level scoring not independently re-executed from raw traces."
+    },
+    {
+      "id": 13,
+      "requirement": "Verifier integrity",
+      "status": "PARTIALLY CLOSED",
+      "required": "Verifier checks integrity/lineage/provenance/scoring/stats/compute/inheritance/transfer/second-order/pass-fail/manifest; adversarial realistic cases; run on actual results.",
+      "actual": "Existing offline_verifier.py checks dirs/files/checksums/lineage/summary/invention counts/prereg/second-order/compounding/transfer. Tamper tests exist but baseline fails due to stale SHA256SUMS (manifest drift). Independent recompute script added. No full adversarial suite covering malformed/missing/duplicated/substituted/reordered evidence beyond existing tamper tests.",
+      "evidence": [
+        "verification/offline_verifier.py",
+        "verification/tamper_tests/tamper_test.py",
+        "stage19/verification_offline_verifier.json",
+        "stage19/verification_tamper_tests.txt",
+        "stage19/independent_recompute.py"
+      ],
+      "limitation": "Baseline manifest is stale (5 mismatches) causing verifier/tamper baseline failure. Adversarial coverage incomplete."
+    },
+    {
+      "id": 14,
+      "requirement": "Clean-clone reproducibility",
+      "status": "PENDING",
+      "required": "Fresh clone, no unpublished local files, recorded env/commands/deps/logs/hashes; distinguish verifier reproducibility from full experiment reproducibility.",
+      "actual": "To be executed after push (this audit).",
+      "evidence": [
+        "stage19/clean_clone_verification.json"
+      ],
+      "limitation": "Will be attempted after push; full experiment reproduction not claimed."
+    },
+    {
+      "id": 15,
+      "requirement": "GitHub publication",
+      "status": "PENDING",
+      "required": "Dedicated Stage 19 branch pushed; actual remote URL/branch/commit recorded; clone verified; manifest recalculated; docs verification commands run.",
+      "actual": "To be executed (commit/push/clone/verify).",
+      "evidence": [
+        "stage19/publication_record.json"
+      ],
+      "limitation": "Pending execution in this session."
+    },
+    {
+      "id": 16,
+      "requirement": "README and evidence-index publication",
+      "status": "PENDING",
+      "required": "Update Stage 19 README/evidence index with exact protocol/results/limitations/commands/commit hashes/verdict.",
+      "actual": "To be updated in this session.",
+      "evidence": [
+        "README.md",
+        "EVIDENCE_INDEX.md",
+        "CURRENT_STATUS.md",
+        "stage19/README_STAGE19.md"
+      ],
+      "limitation": "Pending."
+    },
+    {
+      "id": 17,
+      "requirement": "Investor portal publication",
+      "status": "NOT CLOSED",
+      "required": "Update investor-facing evidence portal with Stage 19 section; access-controlled if private.",
+      "actual": "No investor evidence portal exists in /root workspace or accessible repos. No credentials/URL provided. Cannot publish without inventing a target.",
+      "evidence": [
+        "stage19/BLOCKERS.md"
+      ],
+      "limitation": "Portal not accessible in this environment; external authorization/target required."
+    },
+    {
+      "id": 18,
+      "requirement": "External replication",
+      "status": "NOT CLOSED",
+      "required": "Unrelated third party reproduces; not a self-run or same-model session.",
+      "actual": "No independent external replication documented. status.json reports independent_external_replications: 0.",
+      "evidence": [
+        "status.json",
+        "EXTERNAL_REPLICATION_STATUS.json"
+      ],
+      "limitation": "INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED."
+    },
+    {
+      "id": 19,
+      "requirement": "Full RSI loop closure",
+      "status": "NOT CLOSED",
+      "required": "Complete chain LIMITATION\u2192INVENTION\u2192TEST\u2192VALIDATED_IMPROVEMENT\u2192TRANSFER\u2192FUNCTIONAL_INHERITANCE\u2192IMPROVED_IMPROVER\u2192BETTER_SUBSEQUENT_IMPROVEMENT demonstrated across preregistered generations with independent verification.",
+      "actual": "Chain is broken at multiple points: second-order not supported (C2/C3 inconclusive, selected within random range), no sustained compounding, transfer synthetic-only, no causal ablation of inheritance, no external replication. First-order synthetic improvement (G0->G10) exists but is insufficient.",
+      "evidence": [
+        "stage19/independent_recompute_results.json",
+        "stage19/closure_matrix.json",
+        "reports/CAMPAIGN2_REPORT.md",
+        "reports/CAMPAIGN3_REPORT.md"
+      ],
+      "limitation": "Full RSI loop not demonstrated. See blockers."
+    }
+  ]
+}
