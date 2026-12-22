@@ -1,0 +1,26 @@
+{
+  "schema": "rsix.stage24.evidence_manifest.v1",
+  "commit": "1724693b720b84f61d22bfa576aa1345d0308879",
+  "files": [
+    {
+      "path": "experiments/stage24/STAGE24_EXECUTION_REPORT.md",
+      "sha256": "6ea2358707f54916b605a3c1d9c67191b7f5b93c751dc4c0461f7a648261c0f6"
+    },
+    {
+      "path": "experiments/stage24/STAGE24_ACCEPTANCE_MATRIX.json",
+      "sha256": "78779562aa17523187dfde05a11819a92565ad910144b17fafa4a90f1d01c9ff"
+    },
+    {
+      "path": "experiments/stage24/STAGE24_RSI_CLOSURE_VERDICT.md",
+      "sha256": "50ac334e0241da29b735c5d81c79aff368929b93b38e63a7c00fbd966c2f7a78"
+    },
+    {
+      "path": "experiments/campaign4f19/PREREG_DIAGNOSTIC_V2.json",
+      "sha256": "f9f7dbe4416e61e83c65a55112d5749cfb3368aaba0cae7e959dc4b91449e961"
+    },
+    {
+      "path": "experiments/campaign4f19/PREREG_DIAGNOSTIC_V2.sha256",
+      "sha256": "6e74c9aebd95d2624b8b2cf3abc7bfa2d27e2acd935bbc94ee67c5ede9e6770a"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "rsix.stage24.acceptance_matrix.v1",
+  "commit": "1724693b720b84f61d22bfa576aa1345d0308879",
+  "criteria": [
+    {
+      "criterion": "Governance",
+      "required_evidence": "Actual authorization enforcement",
+      "verdict": "PARTIAL",
+      "evidence": "experiments/stage24/STAGE24_EXECUTION_REPORT.md",
+      "note": "Local gateway/guards/tests pass; full 16-op matrix incomplete; same-process limit"
+    },
+    {
+      "criterion": "Reproducibility",
+      "required_evidence": "Fresh anonymous-clone reproduction",
+      "verdict": "NOT_RUN",
+      "evidence": "experiments/stage24/STAGE24_EXECUTION_REPORT.md",
+      "note": "Only 849308f local clean-clone recorded (same machine)"
+    },
+    {
+      "criterion": "Solver improvement",
+      "required_evidence": "Independently measured qualifying gain",
+      "verdict": "NOT_SUPPORTED",
+      "evidence": "experiments/stage24/STAGE24_EXECUTION_REPORT.md",
+      "note": "4F.18 governed pilot negative (guided worse than random); no adoption"
+    },
+    {
+      "criterion": "G0->G1",
+      "required_evidence": "Improver-level improvement",
+      "verdict": "NOT_RUN",
+      "evidence": "experiments/stage24/STAGE24_EXECUTION_REPORT.md",
+      "note": "No G0-G3 experiment executed"
+    },
+    {
+      "criterion": "G1->G2",
+      "required_evidence": "Successor improver-level improvement",
+      "verdict": "NOT_RUN",
+      "evidence": "experiments/stage24/STAGE24_EXECUTION_REPORT.md",
+      "note": "No G0-G3 experiment executed"
+    },
+    {
+      "criterion": "G2->G3",
+      "required_evidence": "Further qualifying generation",
+      "verdict": "NOT_RUN",
+      "evidence": "experiments/stage24/STAGE24_EXECUTION_REPORT.md",
+      "note": "No G0-G3 experiment executed"
+    },
+    {
+      "criterion": "Causal inheritance",
+      "required_evidence": "Controlled ablation evidence",
+      "verdict": "NOT_RUN",
+      "evidence": "experiments/stage24/STAGE24_EXECUTION_REPORT.md",
+      "note": "No ablations executed"
+    },
+    {
+      "criterion": "Resource fairness",
+      "required_evidence": "Enforced and measured equal budgets",
+      "verdict": "NOT_RUN",
+      "evidence": "experiments/stage24/STAGE24_EXECUTION_REPORT.md",
+      "note": "Declared only; OS enforcement not measured"
+    },
+    {
+      "criterion": "Transfer",
+      "required_evidence": "Unseen task distribution",
+      "verdict": "NOT_RUN",
+      "evidence": "experiments/stage24/STAGE24_EXECUTION_REPORT.md",
+      "note": "No transfer experiment executed"
+    },
+    {
+      "criterion": "Repeated recursion",
+      "required_evidence": "Multiple consecutive qualifying generations",
+      "verdict": "NOT_RUN",
+      "evidence": "experiments/stage24/STAGE24_EXECUTION_REPORT.md",
+      "note": "No multi-generation run"
+    },
+    {
+      "criterion": "Independent verification",
+      "required_evidence": "Separate reconstruction and verifier",
+      "verdict": "PARTIAL",
+      "evidence": "experiments/stage24/STAGE24_EXECUTION_REPORT.md",
+      "note": "Local standalone verifier partial; means/deltas reconstructed for 4F.18"
+    },
+    {
+      "criterion": "External replication",
+      "required_evidence": "Unrelated research group reproduces central findings",
+      "verdict": "NOT_RUN",
+      "evidence": "experiments/stage24/STAGE24_EXECUTION_REPORT.md",
+      "note": "No external replication; not fabricated"
+    }
+  ]
+}
