@@ -1,0 +1,22 @@
+{
+  "schema": "rsix.stage25_9.evidence_manifest.v1",
+  "commit": "20e5e9f",
+  "files": [
+    {
+      "path": "experiments/stage25_9/STAGE25_9_BASELINE_VERIFICATION.md",
+      "sha256": "7c508a2e69653b54d31aa5f0d7d8a22597e63fc03cb2f5107fb6de996f78e7a4"
+    },
+    {
+      "path": "experiments/stage25_9/STAGE25_9_FINAL_DECISION.md",
+      "sha256": "0c1763cf18350b0d99d34c2547012df946a9e4acd492b03090b07a8f4378d83d"
+    },
+    {
+      "path": "experiments/stage25_9/STAGE25_9_RESOURCE_BOUNDARY_REPORT.md",
+      "sha256": "441698ba238ebb23615ed1193263cbed646a58fadee5ab67ff5c0bc63f95abd2"
+    },
+    {
+      "path": "governance/launcher.py",
+      "sha256": "dadb7a20f0fe6e1c1db26b824ce415c2325b4e1109e9becb1da303214db05771"
+    }
+  ]
+}
