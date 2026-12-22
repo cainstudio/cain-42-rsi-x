@@ -1,0 +1,15 @@
+{
+  "status": "PARTIAL",
+  "enforced": [
+    "wall-clock timeout",
+    "RLIMIT_CPU",
+    "RLIMIT_FSIZE (OS-level, detection caveat)"
+  ],
+  "not_enforced_or_not_tested": [
+    "RLIMIT_NPROC",
+    "memory hard cap",
+    "disk quota",
+    "network isolation",
+    "API spend"
+  ]
+}

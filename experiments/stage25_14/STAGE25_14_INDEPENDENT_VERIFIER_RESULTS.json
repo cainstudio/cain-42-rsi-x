@@ -1,0 +1,9 @@
+{
+  "status": "PARTIAL",
+  "verifier_fixture_suite": "18/18 PASS (local clean clone evidence prior)",
+  "gaps": [
+    "merkle-proof negative",
+    "anchor crypto",
+    "mutation matrix"
+  ]
+}

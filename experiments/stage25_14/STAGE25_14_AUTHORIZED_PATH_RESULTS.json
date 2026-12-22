@@ -1,0 +1,7 @@
+{
+  "status": "PARTIAL",
+  "proven": [
+    "scripts/generate_status.py::main via gateway+launcher child (Stage 25.13)"
+  ],
+  "not_tested": "most other protected paths"
+}

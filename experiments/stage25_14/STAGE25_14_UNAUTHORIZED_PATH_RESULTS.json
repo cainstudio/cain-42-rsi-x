@@ -1,0 +1,12 @@
+{
+  "status": "PARTIAL",
+  "proven_blocked": [
+    "run_rsix.write_csv/run_generation/run_all direct no-auth",
+    "generate_status direct/subprocess/launcher no-auth",
+    "ledger.revoke no-auth",
+    "run_campaign4_dev_pilot subprocess no-auth",
+    "run_rsix subprocess no-auth",
+    "gateway replay/wrong-payload/wrong-target/expired/revoked blocked"
+  ],
+  "not_tested": "many discovered paths"
+}

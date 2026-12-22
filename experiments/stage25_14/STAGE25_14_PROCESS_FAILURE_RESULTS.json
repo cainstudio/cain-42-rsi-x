@@ -1,0 +1,12 @@
+{
+  "status": "PARTIAL",
+  "tests": [
+    "revoke-vs-consume race smoke",
+    "expired-before-consume",
+    "cross-process single-use consume 2/5/10"
+  ],
+  "not_run": [
+    "full SIGKILL lifecycle matrix",
+    "parent/child crash handoff matrix"
+  ]
+}

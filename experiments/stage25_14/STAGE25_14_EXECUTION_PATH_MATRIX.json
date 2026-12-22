@@ -1,0 +1,1276 @@
+{
+  "schema": "rsix.stage25_14.execution_path_matrix.v1",
+  "scope": "static scan; not complete runtime coverage",
+  "count": 141,
+  "entries": [
+    {
+      "path": "experiments/baseline_snapshot/code/improver/__init__.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/code/improver/adaptive_selection/__init__.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/code/improver/adaptive_selection/selector.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/code/improver/candidate_generation/__init__.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/code/improver/candidate_generation/generator.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/code/improver/evaluation_engine/__init__.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/code/improver/evaluation_engine/evaluator.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/code/improver/invention_engine/__init__.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/code/improver/invention_engine/invent.py",
+      "is_main": false,
+      "has_subprocess": true,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/code/improver/self_modification/__init__.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/code/improver/self_modification/self_modify.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/code/run_rsix.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": true,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/generations/G1/invented/inv_e0455d68dd.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/generations/G1/invented/inv_e9aeaa4853.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/generations/G2/invented/inv_0fd41a9caa.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/generations/G2/invented/inv_64f9252f6e.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/generations/G3/invented/inv_368c0ee599.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/generations/G3/invented/inv_b131399dbc.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/generations/G4/invented/inv_0af6ab9133.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/generations/G4/invented/inv_b001bd5e86.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/generations/G5/invented/inv_cb6bf1c6bf.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/generations/G5/invented/inv_d3b1ac118b.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/generations/G5/invented/inv_d803e46f0c.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/inventions/candidates/G1_inv_e0455d68dd.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/inventions/candidates/G1_inv_e9aeaa4853.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/inventions/candidates/G2_inv_0fd41a9caa.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/inventions/candidates/G2_inv_64f9252f6e.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/inventions/candidates/G3_inv_368c0ee599.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/inventions/candidates/G3_inv_b131399dbc.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/inventions/candidates/G4_inv_0af6ab9133.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/inventions/candidates/G4_inv_b001bd5e86.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/inventions/candidates/G5_inv_cb6bf1c6bf.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/inventions/candidates/G5_inv_d3b1ac118b.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/inventions/candidates/G5_inv_d803e46f0c.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/baseline_snapshot/inventions/validated/G1_inv_e9aeaa4853.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_DIAGNOSTIC_FROM_C3.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": true,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/campaign4b/CAMPAIGN4B_POWER_ANALYSIS.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": true,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/campaign4b/run_campaign4b_dev.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": true,
+      "guard_marker": true,
+      "launcher_wired": false,
+      "classification_guess": "AUTH_GUARD_ONLY"
+    },
+    {
+      "path": "experiments/campaign4b/run_campaign4b_dev_pilot_instrumented.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": true,
+      "guard_marker": true,
+      "launcher_wired": false,
+      "classification_guess": "AUTH_GUARD_ONLY"
+    },
+    {
+      "path": "experiments/campaign4b_confirmatory/run_promotion_gate_validation.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": true,
+      "guard_marker": true,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/campaign4c/run_campaign4c_dev.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": true,
+      "guard_marker": true,
+      "launcher_wired": false,
+      "classification_guess": "AUTH_GUARD_ONLY"
+    },
+    {
+      "path": "experiments/campaign4c/verify_campaign4c.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "experiments/campaign4d/EVIDENCE_GRAPH_VERIFIER.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "experiments/campaign4d/RESEARCH_CONTROLLER.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/campaign4f/execution_gate/runner_gate.py",
+      "is_main": true,
+      "has_subprocess": true,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/campaign4f/tests/test_adversarial_controller.py",
+      "is_main": false,
+      "has_subprocess": true,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "experiments/campaign4f/tests/test_execution_gate.py",
+      "is_main": false,
+      "has_subprocess": true,
+      "writes_state": true,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/campaign4f10/operation_auth.py",
+      "is_main": false,
+      "has_subprocess": true,
+      "writes_state": true,
+      "guard_marker": true,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/campaign4f18/independent_reconstruct.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": true,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/campaign4f19/test_validate_prereg.py",
+      "is_main": false,
+      "has_subprocess": true,
+      "writes_state": true,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/campaign4f19/validate_prereg.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/campaign4f2/canonical_gate/authorization_gate.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "experiments/campaign4f2/canonical_gate/run_experiment_gate.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/campaign4f3/execution_boundary.py",
+      "is_main": true,
+      "has_subprocess": true,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/campaign4f3/test_execution_boundary.py",
+      "is_main": false,
+      "has_subprocess": true,
+      "writes_state": true,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/campaign4f6/fail_closed_guard.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "experiments/campaign4f6/test_import_callable_block.py",
+      "is_main": false,
+      "has_subprocess": true,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "experiments/campaign4f6/test_real_runner_block.py",
+      "is_main": false,
+      "has_subprocess": true,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "experiments/higher_order_protocol_2026-12-20/independent_eval.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "experiments/higher_order_rerun_2026-12-20/independent_recompute.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "experiments/stage25/run_verifier_fixture_suite.py",
+      "is_main": true,
+      "has_subprocess": true,
+      "writes_state": true,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/stage25_13/run_generate_status_governed.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/stage25_2/run_adversarial_matrix.py",
+      "is_main": true,
+      "has_subprocess": true,
+      "writes_state": true,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/stage25_3/run_adversarial_matrix_v2.py",
+      "is_main": true,
+      "has_subprocess": true,
+      "writes_state": true,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/stage25_4/test_cross_process_receipt.py",
+      "is_main": true,
+      "has_subprocess": true,
+      "writes_state": true,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/stage25_4/test_resource_overruns.py",
+      "is_main": true,
+      "has_subprocess": true,
+      "writes_state": true,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "experiments/stage25_5/test_races.py",
+      "is_main": true,
+      "has_subprocess": true,
+      "writes_state": true,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "generations/G1/invented/inv_e0455d68dd.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G1/invented/inv_e9aeaa4853.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G10/invented/inv_5c31c6d7de.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G10/invented/inv_c225dae4d4.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G10/invented/inv_ebc9546d87.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G2/invented/inv_0fd41a9caa.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G2/invented/inv_64f9252f6e.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G3/invented/inv_368c0ee599.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G3/invented/inv_b131399dbc.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G4/invented/inv_0af6ab9133.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G4/invented/inv_b001bd5e86.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G5/invented/inv_cb6bf1c6bf.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G5/invented/inv_d3b1ac118b.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G5/invented/inv_d803e46f0c.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G6/invented/inv_0529688399.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G6/invented/inv_2fcdfcd8f4.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G6/invented/inv_bcfd2d5dff.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G7/invented/inv_114ceee5e2.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G7/invented/inv_69b631c298.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G7/invented/inv_fffc98df32.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G8/invented/inv_0f4aea3f41.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G8/invented/inv_182b7b5af1.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G8/invented/inv_7d5c667dbe.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G9/invented/inv_2b1318f49b.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G9/invented/inv_6c4b2dfb24.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "generations/G9/invented/inv_e3107f6d50.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "governance/__init__.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "governance/auth_context.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": true,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "governance/gateway.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "governance/governed_run.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": true,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "governance/launcher.py",
+      "is_main": false,
+      "has_subprocess": true,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "governance/ledger.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": true,
+      "guard_marker": true,
+      "launcher_wired": false,
+      "classification_guess": "GOVERNED_AND_TESTED"
+    },
+    {
+      "path": "governance/operation_guard.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": true,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "governance/receipt.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "governance/runner_guard.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": true,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "improver/__init__.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "improver/adaptive_selection/__init__.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "improver/adaptive_selection/selector.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "improver/candidate_generation/__init__.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "improver/candidate_generation/generator.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "improver/evaluation_engine/__init__.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "improver/evaluation_engine/evaluator.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "improver/invention_engine/__init__.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "improver/invention_engine/invent.py",
+      "is_main": false,
+      "has_subprocess": true,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "improver/policy_search/__init__.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "improver/policy_search/search.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "improver/policy_search/space.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "improver/self_modification/__init__.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "improver/self_modification/self_modify.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "inventions/candidates/G1_inv_e0455d68dd.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "inventions/candidates/G1_inv_e9aeaa4853.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "inventions/candidates/G2_inv_0fd41a9caa.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "inventions/candidates/G2_inv_64f9252f6e.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "inventions/candidates/G3_inv_368c0ee599.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "inventions/candidates/G3_inv_b131399dbc.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "inventions/candidates/G4_inv_0af6ab9133.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "inventions/candidates/G4_inv_b001bd5e86.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "inventions/candidates/G5_inv_cb6bf1c6bf.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "inventions/candidates/G5_inv_d3b1ac118b.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "inventions/candidates/G5_inv_d803e46f0c.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "inventions/validated/G1_inv_e9aeaa4853.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "run_campaign2.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": true,
+      "guard_marker": true,
+      "launcher_wired": false,
+      "classification_guess": "AUTH_GUARD_ONLY"
+    },
+    {
+      "path": "run_campaign3.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": true,
+      "guard_marker": true,
+      "launcher_wired": false,
+      "classification_guess": "AUTH_GUARD_ONLY"
+    },
+    {
+      "path": "run_campaign4_dev_pilot.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": true,
+      "guard_marker": true,
+      "launcher_wired": false,
+      "classification_guess": "AUTH_GUARD_ONLY"
+    },
+    {
+      "path": "run_rsix.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": true,
+      "guard_marker": true,
+      "launcher_wired": false,
+      "classification_guess": "AUTH_GUARD_ONLY"
+    },
+    {
+      "path": "scripts/generate_status.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": true,
+      "guard_marker": true,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "scripts/verify_campaign3.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "scripts/verify_ecosystem_index.py",
+      "is_main": false,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "stage19/independent_recompute.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NOT_TESTED"
+    },
+    {
+      "path": "tests/governance/test_adversarial_bypass.py",
+      "is_main": true,
+      "has_subprocess": true,
+      "writes_state": true,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "tests/governance/test_governance_lifecycle.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": true,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "NON_ACTIVE"
+    },
+    {
+      "path": "verification/independent_governance_verifier.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "verification/offline_verifier.py",
+      "is_main": true,
+      "has_subprocess": false,
+      "writes_state": false,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    },
+    {
+      "path": "verification/tamper_tests/tamper_test.py",
+      "is_main": true,
+      "has_subprocess": true,
+      "writes_state": true,
+      "guard_marker": false,
+      "launcher_wired": false,
+      "classification_guess": "READ_ONLY"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "status": "PARTIAL",
+  "adversarial_v1": "8/8 PASS no unauthorized mutation",
+  "adversarial_v2": "7/7 PASS",
+  "stage25_13_replay": "blocked no mutation"
+}

@@ -1,0 +1,4 @@
+{
+  "status": "NOT_RUN",
+  "note": "No clean-clone reproduction of final Stage 25.14 commit in this turn; prior 0b3fccf reproduced locally."
+}

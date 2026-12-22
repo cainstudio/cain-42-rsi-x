@@ -1,0 +1,53 @@
+{
+  "schema": "rsix.stage25_14.evidence_manifest.v1",
+  "commit": "a491098",
+  "classification_summary": {
+    "NON_ACTIVE": 37,
+    "NOT_TESTED": 22,
+    "AUTH_GUARD_ONLY": 7,
+    "READ_ONLY": 74,
+    "GOVERNED_AND_TESTED": 1
+  },
+  "files": [
+    {
+      "path": "experiments/stage25_14/STAGE25_14_AUTHORIZED_PATH_RESULTS.json",
+      "sha256": "9da6c8c42f1420f1df121f92202bee12539319be9009c230ec6e552fe20c451d"
+    },
+    {
+      "path": "experiments/stage25_14/STAGE25_14_EXECUTION_PATH_MATRIX.json",
+      "sha256": "a8798f7f2ac323ab58e681d52aa84619e7cad87e8bf72f88d31575ff04790f7d"
+    },
+    {
+      "path": "experiments/stage25_14/STAGE25_14_EXECUTION_SURFACE_INVENTORY.md",
+      "sha256": "3ca5fbe4592175a5ccdcc6ca07b65a357c9f25ad42aaad6d803149e8b74d1536"
+    },
+    {
+      "path": "experiments/stage25_14/STAGE25_14_FINAL_COMMIT_REPRODUCTION.json",
+      "sha256": "026b67249326dffc58e3f15b3332152f6137fbace508c2bce913016ed804b9f0"
+    },
+    {
+      "path": "experiments/stage25_14/STAGE25_14_FINAL_DECISION.md",
+      "sha256": "26530aeca356c26a0c3b092bd3b4ff61a75e582999a0f9d18613c31eb0f585b6"
+    },
+    {
+      "path": "experiments/stage25_14/STAGE25_14_INDEPENDENT_VERIFIER_RESULTS.json",
+      "sha256": "72c0ee12435bd55e98bb3627e315b022df3a39aefee23d26092b8ebfe587b23b"
+    },
+    {
+      "path": "experiments/stage25_14/STAGE25_14_PROCESS_FAILURE_RESULTS.json",
+      "sha256": "a9e40447b3403d6c62ec154bc1f29f9a43df2429f8563d7c699bfb4eb28927ea"
+    },
+    {
+      "path": "experiments/stage25_14/STAGE25_14_RESOURCE_ENFORCEMENT_RESULTS.json",
+      "sha256": "77e1da6b47a6618f302850fcb813e628d1fa926aebd6d1e3dd3c2b6838c1a04b"
+    },
+    {
+      "path": "experiments/stage25_14/STAGE25_14_STATE_INTEGRITY_RESULTS.json",
+      "sha256": "7c117b81db6b8024902893a211f1d28578adfa7f0212868e1063ee016b8868e9"
+    },
+    {
+      "path": "experiments/stage25_14/STAGE25_14_UNAUTHORIZED_PATH_RESULTS.json",
+      "sha256": "6fc2ed7c040da1d1a1a1e363dc94808f47b02b3b686d8a9da3d03b61eb24369d"
+    }
+  ]
+}
