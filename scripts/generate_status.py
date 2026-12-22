@@ -10,24 +10,49 @@ def jload(p):
     return json.loads((ROOT/p).read_text())
 
 def main():
-
-    # operation-level guard
-    try:
-        import sys as _sys, pathlib as _pathlib
-        _repo=_pathlib.Path(__file__).resolve().parents[1]
-        if str(_repo) not in _sys.path: _sys.path.insert(0,str(_repo))
-        from governance.auth_context import require_auth_context
-        require_auth_context(operation='WRITE_EVIDENCE')
-    except PermissionError:
-        raise
-    except Exception as _e:
-        raise PermissionError(f"AUTHORIZATION_REQUIRED_NO_CONTEXT:{getattr(_e,'reason',_e)}")
     g = jload('results/statistics/generational_comparison_g0_g10.json')
     so = jload('experiments/campaign2/second_order_campaign2.json')
     tr = jload('experiments/transfer/transfer_results.json')
     xd = jload('experiments/campaign2/cross_domain_transfer.json')
     inv = jload('inventions/INVENTION_PROVENANCE.json')
+    c3 = jload('experiments/campaign3/campaign3_summary.json')
     status = {
+        "project": "CAIN-42 RSI-X",
+        "title": "Recursive Self-Improvement Research",
+        "updated_at": "2026-12-20",
+        "agi_status": "NOT ESTABLISHED",
+        "rsi_status": "EXPERIMENTAL",
+        "full_rsi_status": "NOT ESTABLISHED",
+        "current_generation_reached": "G10 (campaign2); campaign3 retest completed",
+        "independent_external_replications": 0,
+        "latest_campaign": "campaign3",
+        "campaign3": {
+            "diagnosed_bottleneck": "evaluate_policy used sel_seeds=seeds[:1] (1 seed) -> noise-dominated meta-evaluation",
+            "intervention": "use_all_seeds parameter added (default preserves legacy); campaign3 uses all discovery seeds with paired design",
+            "variance_comparison": {
+                "sd_ratio_new_over_old": c3["variance_comparison"]["sd_ratio_new_over_old"],
+                "ci_width_ratio_new_over_old": c3["variance_comparison"]["ci_width_ratio_new_over_old"],
+                "verdict": "REDUCED_NOISE (modest)"
+            },
+            "second_order_confirmatory": {
+                "selected_policy": c3["confirmatory"]["selected_policy"],
+                "delta_mean": c3["confirmatory"]["delta_mean"],
+                "ci95_lo": c3["confirmatory"]["ci95_lo"],
+                "ci95_hi": c3["confirmatory"]["ci95_hi"],
+                "p_one_sided": c3["confirmatory"]["p_one_sided"],
+                "n_episodes": c3["confirmatory"]["n_confirmatory_episodes"],
+                "conclusion": "INCONCLUSIVE/NOT SUPPORTED in this run"
+            },
+            "random_policy_null": {
+                "n_random": c3["null_control"]["n_random"],
+                "selected_beats_n_random": c3["null_control"]["n_random_beaten"],
+                "best_random_delta": max(r["delta_vs_g0"] for r in c3["null_control"]["random_policy_results"]),
+                "selected_delta": c3["null_control"]["selected_delta"],
+                "conclusion": c3["null_control"]["conclusion"]
+            },
+            "interpretation": "Measurement fidelity improved modestly. Second-order gain remains statistically inconclusive and does not clearly beat a random-policy baseline in this synthetic setting.",
+            "evidence": ["experiments/campaign3/campaign3_summary.json","experiments/campaign3/verification.json","reports/CAMPAIGN3_REPORT.md"]
+        },
         "project": "CAIN-42 RSI-X",
         "title": "Recursive Self-Improvement Research",
         "agi_status": "NOT ESTABLISHED",

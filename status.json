@@ -5,7 +5,7 @@
   "agi_status": "NOT ESTABLISHED",
   "rsi_status": "EXPERIMENTAL",
   "full_rsi_status": "NOT ESTABLISHED",
-  "current_generation_reached": "G10 (campaign2); campaign3 retest completed",
+  "current_generation_reached": "G10",
   "independent_external_replications": 0,
   "latest_campaign": "campaign3",
   "campaign3": {
@@ -28,21 +28,115 @@
     "random_policy_null": {
       "n_random": 5,
       "selected_beats_n_random": 4,
-      "best_random_delta": 0.02275528345511959,
+      "best_random_delta": 0.02275973978994001,
       "selected_delta": 0.021264498115106414,
       "conclusion": "SELECTED_WITHIN_RANDOM_RANGE"
     },
-    "verification": {
-      "ok": true,
-      "verifier": "scripts/verify_campaign3.py"
+    "interpretation": "Measurement fidelity improved modestly. Second-order gain remains statistically inconclusive and does not clearly beat a random-policy baseline in this synthetic setting.",
+    "evidence": [
+      "experiments/campaign3/campaign3_summary.json",
+      "experiments/campaign3/verification.json",
+      "reports/CAMPAIGN3_REPORT.md"
+    ]
+  },
+  "capabilities": {
+    "solver_improvement": {
+      "status": "PARTIAL",
+      "evidence": [
+        "results/statistics/generational_comparison_g0_g10.json",
+        "reports/CAMPAIGN2_REPORT.md"
+      ]
+    },
+    "better_improver": {
+      "status": "IMPLEMENTED, NOT VALIDATED",
+      "evidence": [
+        "improver/",
+        "experiments/campaign2/second_order_campaign2.json"
+      ]
+    },
+    "second_order_rsi": {
+      "status": "INCONCLUSIVE / NOT SUPPORTED",
+      "evidence": [
+        "experiments/campaign2/second_order_campaign2.json"
+      ]
+    },
+    "autonomous_invention": {
+      "status": "PARTIAL",
+      "evidence": [
+        "inventions/INVENTION_PROVENANCE.json"
+      ]
+    },
+    "generational_inheritance": {
+      "status": "REPRODUCED LOCALLY",
+      "evidence": [
+        "generations/",
+        "verification/offline_verifier.py"
+      ]
+    },
+    "sustained_compounding": {
+      "status": "NOT ESTABLISHED",
+      "evidence": [
+        "experiments/campaign2/compounding_g0_g10.json"
+      ]
+    },
+    "cross_domain_transfer": {
+      "status": "PARTIAL, SYNTHETIC",
+      "evidence": [
+        "experiments/campaign2/cross_domain_transfer.json"
+      ]
+    },
+    "autonomous_research": {
+      "status": "PARTIAL",
+      "evidence": [
+        "reports/PLATEAU_DIAGNOSIS.md",
+        "experiments/ps1_objective_repair/ps1_results.json"
+      ]
+    },
+    "public_reproducibility": {
+      "status": "PARTIAL UNTIL EXTERNAL REPLICATION",
+      "evidence": [
+        "verification/",
+        "REPRODUCIBILITY.md"
+      ]
     }
   },
-  "claims": {
-    "second_order_rsi": "INCONCLUSIVE / NOT SUPPORTED (campaign2 and campaign3)",
-    "sustained_compounding": "NOT ESTABLISHED",
-    "cross_domain_transfer": "PARTIAL, SYNTHETIC",
-    "autonomous_invention": "PARTIAL (human-authored grammar)",
-    "external_replication": "NOT ESTABLISHED"
+  "key_results": {
+    "sealed_original_suite": {
+      "g0_mean": 0.4583977367476354,
+      "g5_mean": 0.5648257647895928,
+      "g10_mean": 0.5723060408708907,
+      "g5_minus_g0": 0.10642802804195739,
+      "g10_minus_g5": 0.007480276081297865,
+      "g10_minus_g0": 0.11390830412325526
+    },
+    "second_order_30_episode_confirmatory": {
+      "selected_policy": "G7",
+      "g0_mean_yield": 0.1881836575543732,
+      "selected_mean_yield": 0.19343042164821392,
+      "delta_mean": 0.005246764093840739,
+      "ci95_lo": -0.020551194497611,
+      "ci95_hi": 0.030868443427457436,
+      "p_one_sided": 0.332,
+      "conclusion": "INCONCLUSIVE / NOT SUPPORTED"
+    },
+    "cross_domain_transfer_sched_route": {
+      "g0_mean": 0.5814749235046056,
+      "g5_mean": 0.7529988598730869,
+      "g10_mean": 0.7395830844270579,
+      "random_control_mean": 0.5138075368036454
+    },
+    "original_transfer_synthetic": {
+      "g0_mean": 0.48532910951379693,
+      "g5_mean": 0.7192263507607802,
+      "random_control_mean": 0.49989243733231775
+    },
+    "inventions": {
+      "total": 11,
+      "adopted_as_generation_mechanism": 1
+    }
   },
-  "honesty_note": "No AGI. No full RSI. No fabricated results. Campaign 3 improved measurement fidelity and found the selected policy does not reliably beat random policy mutations under equal budget."
+  "central_question": {
+    "question": "Can RSI-X independently improve its own improvement process, demonstrate that improvement under equal-compute controls, and repeatedly inherit further validated improvements?",
+    "answer": "NOT ESTABLISHED"
+  }
 }
