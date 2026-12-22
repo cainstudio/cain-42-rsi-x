@@ -17,6 +17,10 @@
     {
       "path": "governance/launcher.py",
       "sha256": "dadb7a20f0fe6e1c1db26b824ce415c2325b4e1109e9becb1da303214db05771"
+    },
+    {
+      "path": "experiments/stage25_9/STAGE25_9_REPRODUCTION_RESULTS.json",
+      "sha256": "3aada38b50df05c65eab0400d664b6bd81ebcdee429ea4fd679e7e144e50c10a"
     }
   ]
 }
