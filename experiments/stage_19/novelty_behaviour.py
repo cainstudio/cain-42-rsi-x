@@ -3,12 +3,11 @@ max |Spearman| between the motif and each seeded expression over simulated decis
 import json, math, random, sys
 UCB = ["sqrt", ["div", ["log", "t"], ["add", "p", 1.0]]]; SL = ["m", "p", "w", "t", "r", "B", "n", "u", "sd", "ts"]
 SEED = {**{s: s for s in SL}, "ucb_bonus": UCB, "ucb": ["add", "m", UCB], "log t/(p+1)": UCB[1], "p+1": ["add", "p", 1.0]}
+OPS = {"sqrt": lambda a: math.sqrt(abs(a)), "log": lambda a: math.log1p(abs(a)), "neg": lambda a: -a, "inv": lambda a: 0. if abs(a) <= 1e-9 else 1/a, "add": lambda a, b: a+b, "sub": lambda a, b: a-b, "mul": lambda a, b: a*b, "div": lambda a, b: a if abs(b) <= 1e-9 else a/b, "min": min, "max": max, "ifpos": lambda a, b, c: b if a > 0 else c}
 def ev(t, v):
     if isinstance(t, str): return v[t]
     if isinstance(t, (int, float)): return float(t)
-    x = [ev(a, v) for a in t[1:]]; o = t[0]; a = x[0]; b = x[1] if len(x) > 1 else 0
-    r = {"sqrt": lambda: math.sqrt(abs(a)), "log": lambda: math.log1p(abs(a)), "neg": lambda: -a, "inv": lambda: 0. if abs(a) <= 1e-9 else 1/a, "add": lambda: a+b, "sub": lambda: a-b, "mul": lambda: a*b, "div": lambda: a if abs(b) <= 1e-9 else a/b, "min": lambda: min(a, b), "max": lambda: max(a, b), "ifpos": lambda: b if a > 0 else x[2]}[o]()
-    return r if math.isfinite(r) else 0.
+    r = OPS[t[0]](*[ev(a, v) for a in t[1:]]); return r if math.isfinite(r) else 0.
 def states(N=400, seed=7):
     """N decisions; at each, the arms of one bandit state. Rankings are compared WITHIN a decision, because only that changes behaviour"""
     r = random.Random(seed); S = []
@@ -31,10 +30,14 @@ def sp(a, b):
     return 1. if x == y == 0 else 0. if x == 0 or y == 0 else sum((p-m)*(q-m) for p, q in zip(a, b))/math.sqrt(x*y)
 S = states()
 QUIET = [[{**v, "u": .5, "ts": v["m"]} for v in z] for z in S]          # random slots switched off: seeded code plus noise scores 1 here
+_C = {}
+def seed_ranks(S):          # cached: the seeds' ranks do not depend on the motif
+    if id(S) not in _C: _C[id(S)] = {k: [rk([ev(e, v) for v in z]) for z in S] for k, e in SEED.items()}
+    return _C[id(S)]
 def nearest(t, S=S):
     best = (0., "")
     A = [rk([ev(t, v) for v in z]) for z in S]
-    for k, e in SEED.items(): c = sum(sp(a, rk([ev(e, v) for v in z])) for a, z in zip(A, S))/len(S); best = max(best, (abs(c), k))
+    for k, Q in seed_ranks(S).items(): c = sum(map(sp, A, Q))/len(S); best = max(best, (abs(c), k))
     return {"max_abs_rank_correlation": round(best[0], 4), "nearest_seed": best[1]}
 if __name__ == "__main__":
     T = [["add", ["mul", "m", 1.0], ["sqrt", ["div", ["log", ["add", "t", 0.0]], ["add", "p", 1.0]]]], ["sqrt", ["div", "m", ["add", "p", 1.0]]], ["add", "m", ["sqrt", ["div", ["log", "t"], ["add", ["add", "p", 1.0], ["div", "B", "r"]]]]], ["mul", "m", ["sub", "r", "p"]]] if "--selftest" in sys.argv else [json.loads(x) for x in sys.argv[1:]]

@@ -1,0 +1,10 @@
+0 SELF 7 adopted 2 294s {'op_libleaf': [0.0, 1.0], 'op_compose': [0.0, 1.0], 'p_lib': [0.0, 0.15], 'val_top': [2.0, 3.0], 'val_n': [200.0, 226.3338], 'gate_z': [1.984, 1.6144], 'meta_sigma': [0.5, 0.7763], 'meta_rate': [0.3, 0.3318], 'lib': [[1.0, 'sqrt(div(m, add(p, 1.0)))']]}
+0 FROZEN 8 adopted 2 641s {'op_libleaf': [0.0, 1.0], 'op_compose': [0.0, 1.0], 'p_lib': [0.0, 0.15], 'gate_z': [1.984, 0.8503], 'bank': [0.0, 1.0], 'meta_sigma': [0.5, 0.4362], 'meta_rate': [0.3, 0.5569], 'lib': [[1.0, 'sqrt(div(m, add(p, 1.0)))']]}
+0 add(m, sqrt(div(log(t), add(add(p, 1.0), div(B, r))))) 0.8152044002089223 1233s
+Traceback (most recent call last):
+  File "/root/stage19/repo/experiments/stage_19/development/pilot.py", line 9, in <module>
+    led = Ledger(out / f"pilot_rep{r}.jsonl", 1e12, {"phase": "development pilot", "rep": r})
+  File "/root/stage19/repo/experiments/stage_19/src/meta19.py", line 44, in __init__
+    self.f = open(path, "x"); self.h = "GENESIS"; self.runs = 0; self.max = max_runs; self.write({"type": "header", **header, "max_runs": max_runs})
+             ~~~~^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '/root/stage19/work/pilot2/pilot_rep1.jsonl'

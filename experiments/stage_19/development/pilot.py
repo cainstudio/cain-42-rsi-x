@@ -1,19 +1,20 @@
 """Development pilot (exploratory, development families + pseudo-held-out families from a throw-away key). Never used as evidence of advancement.
-usage: pilot.py train OUT REP...   |   pilot.py eval OUT REPS FAMS M"""
+usage: pilot.py train OUT REP...   |   pilot.py power-train OUT REP... (SELF and FROZEN only)   |   pilot.py power-eval OUT REPS FAMS M (arms A, C, E only)   |   pilot.py eval OUT REPS FAMS M"""
 import json, sys, time; from pathlib import Path
 S = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(S), str(S / "src")]
 from meta19 import *; from families19 import *; from control19 import nonmeta; import eval19 as E, run19
 out = Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True); t = time.time()
-if sys.argv[1] == "train":
+if sys.argv[1].endswith("train"):
     for r in map(int, sys.argv[3:]):
         led = Ledger(out / f"pilot_rep{r}.jsonl", 1e12, {"phase": "development pilot", "rep": r})
         for arm in ("SELF", "FROZEN"): o = meta_lineage(arm, r, 6600, dev_families(), led, "PILOT2"); print(r, arm, o["metagens"], "adopted", o["adopted"], f"{time.time()-t:.0f}s", diff(X.genome(), X.genome_from(o["path"][-1][1])), flush=True)
+        if sys.argv[1] == "power-train": continue
         o = nonmeta(r, 6600, dev_families(), led, "PILOT2"); print(r, X.show(o["solver"][0]), o["dev_score"], f"{time.time()-t:.0f}s", flush=True)
 else:
-    R, F, m = map(int, sys.argv[3:6]); meta = run19.load_meta([out / f"pilot_rep{r}.jsonl" for r in range(R)]); led = Ledger(out / f"eval_{int(t)}.jsonl", 1e12, {"phase": "pilot eval"})
+    R, F, m = map(int, sys.argv[3:6]); meta = run19.load_meta([out / f"pilot_rep{r}.jsonl" for r in range(R)]); only = {"A", "C", "E"} if sys.argv[1] == "power-eval" else None; [meta.setdefault(("NONMETA", r), {"solver": ["m", "m"]}) for r in range(R)]; led = Ledger(out / f"eval_{int(t)}.jsonl", 1e12, {"phase": "pilot eval"})
     with open(out / "rows.jsonl", "w") as fo:
-        for s in STRATA:
+        for s in (STRATA[:4] if only else STRATA):
             for f in final_families("DEVELOPMENT-PSEUDO-HELDOUT", s, F):
                 fo.write(json.dumps({"family": {k: getattr(f, k) for k in X.FAMF + X.FAMD + ["id", "name"]}, "stratum": s}) + "\n")
-                for row in E.evaluate(meta, [f], m, led, "DEVELOPMENT-PSEUDO-HELDOUT"): fo.write(json.dumps(row) + "\n")
+                for row in E.evaluate(meta, [f], m, led, "DEVELOPMENT-PSEUDO-HELDOUT", only): fo.write(json.dumps(row) + "\n")
                 fo.flush(); print(f.name, f"{time.time()-t:.0f}s", flush=True)

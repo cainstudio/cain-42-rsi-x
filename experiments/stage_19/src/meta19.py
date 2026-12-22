@@ -4,7 +4,12 @@ One meta-lineage starts from G0 and spends T lineage-evaluations. Each meta-gene
 screens, refines and gates them on fresh development lineages (paired: same family, same seed), and adopts at most one.
 
 The search procedure at this level is read from a CONTROLLER genome, using the same genes that run level 1
-(K, screen_n, refine_top, full_n, val_top, val_n, gate_z, pool_w, promotion rule), scaled by T / LINEAGE_BUDGET:
+(K, screen_n, refine_top, full_n, val_top, val_n, gate_z, pool_w, promotion rule), scaled so that one G0 cycle costs CYCLE lineages
+whatever T is; T therefore sets the number of cycles. Edit GENERATION is read from the controller too, in the same form as at level 1:
+  op_cross share   a child recombines two earlier candidates that looked better than their parent but were not adopted
+  op_macro2 share  a child carries two edits
+  grp_* genes      inherited weights over the six limitation hypotheses, multiplied by this lineage's own win rates
+  meta_sigma/rate  size and rate of gene edits
   arm SELF   controller = the current improver itself
   arm FROZEN controller = G0 forever
 The controller genome is the ONLY difference. Both arms learn group weights by the same fixed rule and both draw and store the
@@ -12,16 +17,35 @@ same perturbations of meta_sigma / meta_rate; in FROZEN those stored values are 
 two arms are run-for-run identical until SELF's controller first differs from G0.
 """
 import ctypes as ct, hashlib, json, math, statistics as st
+import os, sys; sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from novelty19 import classify
 import lib19 as X
 from lib19 import L, GI, h64
 
 LB = 13184          # level-1 run budget per lineage (= Stage 13's 8 x 1648)
 TRUTH_DEV = 800
 
+CYCLE = 824         # lineages per cycle under G0's allocation
+
+def shares(ctrl):
+    t = sum(ctrl.g[GI["op_" + o]] for o in X.OPS); return ctrl.g[GI["op_cross"]] / t, ctrl.g[GI["op_macro2"]] / t
+
+def graft(base, cand, parent):
+    """apply to `base` the changes that turned `parent` into `cand`"""
+    c = X.clone(base)
+    for i in range(X.NG):
+        if cand.g[i] != parent.g[i]: c.g[i] = cand.g[i]
+    if bytes(cand.rule) != bytes(parent.rule): c.rule = cand.rule
+    have = [bytes(base.lib[i]) for i in range(base.nlib)]; old = [bytes(parent.lib[i]) for i in range(parent.nlib)]
+    for i in range(cand.nlib):
+        b = bytes(cand.lib[i])
+        if b not in old and b not in have and c.nlib < len(c.lib): c.lib[c.nlib] = cand.lib[i]; c.libw[c.nlib] = cand.libw[i]; c.nlib += 1
+    return c if X.gen_cost(c) <= LB and bytes(c) != bytes(base) else None
+
 def alloc(ctrl, T):
     g = lambda k: ctrl.g[GI[k]]
     K = max(2, round(g("K"))); ref = max(1, min(K, round(g("refine_top")))); vt = max(1, min(ref, round(g("val_top"))))
-    lam = T / LB
+    lam = CYCLE / X.gen_cost(X.genome())          # G0 generation cost -> CYCLE lineages
     while True:
         s = max(2, round(g("screen_n") * lam)); f = max(2, round(g("full_n") * lam)); v = max(4, round(g("val_n") * lam))
         cost = (K + 1) * s + (ref + 1) * f + (vt + 1) * v
@@ -38,6 +62,17 @@ def paired(a, b):
     d = [x - y for x, y in zip(a, b)]; n = len(d); m = sum(d) / n
     return m, (math.sqrt(max(0, sum((x - m) ** 2 for x in d) / (n - 1)) / n) if n > 1 else 1.0), sum(x != 0 for x in d) / n
 
+_N = {}
+def novel_pool(pool, k, scan=192):
+    """the k most frequent harvested motifs (seen at least 3 times, among the `scan` most frequent) that satisfy the frozen novelty rule.
+    Without this filter the library filled with copies of code seeded by the author (development pilot 2). Same for SELF and FROZEN."""
+    out = []
+    for c, m in sorted(((c, m) for m, c in pool.items() if c >= 3), key=lambda z: (-z[0], z[1]))[:scan]:
+        if m not in _N: _N[m] = classify(json.loads(m))["counts_as_invention"]
+        if _N[m]: out.append((c, m))
+        if len(out) == k: break
+    return out
+
 class Ledger:
     """append-only, hash-chained; refuses work beyond the authorised run ceiling"""
     def __init__(self, path, max_runs, header):
@@ -48,9 +83,10 @@ class Ledger:
         if self.runs + runs > self.max: raise SystemExit(f"DENIED: authorised compute exceeded ({self.runs}+{runs}>{self.max})")
         self.runs += runs
 
-def meta_lineage(arm, rep, T, fams, led, salt, log=None):
+def meta_lineage(arm, rep, T, fams, led, salt, log=None, controller=None):
+    """controller: fixed genome for the transplant test; otherwise SELF uses the incumbent and FROZEN uses G0"""
     G0 = X.genome(); inc = X.clone(G0); used = 0; gen = 0; path = [(0, X.genome_json(inc))]; nx = 1
-    wins = [1.0] * 6; trials = [2.0] * 6; pool = {}; adopted = 0; ops = runs = 0.0
+    wins = [1.0] * 6; trials = [2.0] * 6; pool = {}; bank = []; adopted = 0; ops = runs = 0.0
     def ev(gs, stage, n):
         """evaluate genomes on the same n fresh (family, seed) lineages; returns gains per genome"""
         nonlocal used, ops, runs
@@ -65,25 +101,34 @@ def meta_lineage(arm, rep, T, fams, led, salt, log=None):
                     k = json.dumps(X.from_expr(buf[j])); pool[k] = pool.get(k, 0) + 1
         return [[R[k * n + i].final_truth - R[k * n + i].start_truth for i in range(n)] for k in range(len(gs))]
     while True:
-        ctrl = inc if arm == "SELF" else G0; a = alloc(ctrl, T)
+        ctrl = controller if controller is not None else inc if arm == "SELF" else G0; a = alloc(ctrl, T)
         if used + a["cost"] > T: break
         ck = lambda k: ctrl.g[GI[k]]
-        gw = [wins[i] / trials[i] for i in range(6)]
+        pc, pm = shares(ctrl); gw = [ck("grp_" + X.GROUPS[i]) * wins[i] / trials[i] for i in range(6)]
         led.write({"type": "hypothesis", "arm": arm, "rep": rep, "gen": gen, "used": used, "limitation_ranking": sorted(zip(X.GROUPS, gw), key=lambda z: -z[1]), "evidence": {g: [wins[i], trials[i]] for i, g in enumerate(X.GROUPS)},
                    "controller_sha256_16": hashlib.sha256(bytes(ctrl)).hexdigest()[:16], "parent_sha256_16": hashlib.sha256(bytes(inc)).hexdigest()[:16], "alloc": a})          # written before any candidate of this cycle is evaluated
-        mot = sorted(((c, k) for k, c in pool.items() if c >= 3), key=lambda z: (-z[0], z[1]))[:48]; M = (X.Expr * max(1, len(mot)))(*[X.to_expr(json.loads(k)) for _, k in mot])
+        mot = novel_pool(pool, 48); M = (X.Expr * max(1, len(mot)))(*[X.to_expr(json.loads(k)) for _, k in mot])
         import random; r = random.Random(h64(salt, "prop", rep, gen)); C = []
         for i in range(a["K"]):
             grp = r.choices(range(6), gw)[0]
             if grp == 5 and not mot and not inc.nlib: grp = r.choice(range(5))
-            c = X.Genome(); L.mutate_genome(ct.byref(inc), h64(salt, "mut", rep, gen, i), grp, ck("meta_sigma"), ck("meta_rate"), M, len(mot), LB, ct.byref(c))
+            c = X.Genome(); L.mutate_genome(ct.byref(inc), h64(salt, "mut", rep, gen, i), grp, ck("meta_sigma"), ck("meta_rate"), M, len(mot), LB, ct.byref(c)); kind = "single"; v = r.random()
+            if v < pc and len(bank) >= 2:
+                (g1, c1, p1), (g2, c2, p2) = r.sample(bank, 2); x = graft(inc, c1, p1); x = x and graft(x, c2, p2)
+                if x: c, grp, kind = x, r.choice((g1, g2)), "cross"
+            elif pc <= v < pc + pm:
+                g2 = r.choices(range(5 if not mot and not c.nlib else 6), gw[:5] if not mot and not c.nlib else gw)[0]; x = X.Genome(); L.mutate_genome(ct.byref(c), h64(salt, "mut2", rep, gen, i), g2, ck("meta_sigma"), ck("meta_rate"), M, len(mot), LB, ct.byref(x)); c, kind = x, "double"
             z1, z2 = r.gauss(0, 1), r.gauss(0, 1)
             c.g[GI["meta_sigma"]] = round(min(1.5, max(.1, inc.g[GI["meta_sigma"]] * 2 ** (.4 * z1))), 4); c.g[GI["meta_rate"]] = round(min(.9, max(.05, inc.g[GI["meta_rate"]] * 2 ** (.4 * z2))), 4)
-            C.append((grp, c))
-        s = ev([inc] + [c for _, c in C], "screen", a["scr"]); S = [paired(x, s[0]) for x in s[1:]]; sz = [c.nlib + c.rule.len for _, c in C]; left = 1 - used / T
+            for j, q in enumerate(X.GROUPS): c.g[GI["grp_" + q]] = round(min(10., max(.05, inc.g[GI["grp_" + q]] * 2 ** (.3 * r.gauss(0, 1)))), 4)
+            C.append((grp, c, kind))
+        s = ev([inc] + [c for _, c, _ in C], "screen", a["scr"]); S = [paired(x, s[0]) for x in s[1:]]; sz = [c.nlib + c.rule.len for _, c, _ in C]; left = 1 - used / T
         o = rank(ctrl.rule, *map(list, zip(*S)), gen + 1, left, sz, 0, h64(salt, "rk", rep, gen))[:a["ref"]]
         f = ev([inc] + [C[i][1] for i in o], "full", a["full"]); Fs = [paired(x, f[0]) for x in f[1:]]
         for i, q in zip(o, Fs): trials[C[i][0]] += 1; wins[C[i][0]] += q[0] > 0
+        for i, q in zip(o, Fs):
+            if q[0] > 0 and C[i][2] != "cross": bank.append((C[i][0], X.clone(C[i][1]), X.clone(inc)))
+        bank = bank[-16:]
         o2 = rank(ctrl.rule, *map(list, zip(*Fs)), gen + 1, left, [sz[i] for i in o], 1, h64(salt, "rk2", rep, gen))[:a["vt"]]
         v = ev([inc] + [C[o[j]][1] for j in o2], "val", a["val"]); best, win, gates = 0.0, None, []
         w = ck("pool_w") if ck("pool_w") >= .05 else 0
@@ -93,13 +138,13 @@ def meta_lineage(arm, rep, T, fams, led, salt, log=None):
             lb = mu - ck("gate_z") * math.sqrt(var / N); gates.append({"cand": o[j], "group": X.GROUPS[C[o[j]][0]], "refine": Fs[j][0], "val": sum(d) / len(d), "lb": lb})
             if lb > best: best, win = lb, o[j]
         led.write({"type": "metagen", "arm": arm, "rep": rep, "gen": gen, "used": used, "alloc": a, "hypothesis_weights": gw, "inc_gain": sum(v[0]) / len(v[0]), "gates": gates, "adopted": win,
-                   "candidates": [{"group": X.GROUPS[g], "screen": S[i][0], "refine": Fs[o.index(i)][0] if i in o else None, "genome": hashlib.sha256(bytes(c)).hexdigest()[:16], "diff": diff(inc, c)} for i, (g, c) in enumerate(C)]})
-        if win is not None: inc = X.clone(C[win][1]); adopted += 1
+                   "candidates": [{"group": X.GROUPS[g], "kind": kd, "screen": S[i][0], "refine": Fs[o.index(i)][0] if i in o else None, "genome": hashlib.sha256(bytes(c)).hexdigest()[:16], "diff": diff(inc, c)} for i, (g, c, kd) in enumerate(C)]})
+        if win is not None: inc = X.clone(C[win][1]); adopted += 1; bank = [z for z in bank if bytes(z[1]) != bytes(inc)]
         gen += 1
         while nx <= 8 and used >= nx * T / 8 - a["cost"] / 2: path.append((used, X.genome_json(inc))); nx += 1
         if log: print(f"{arm} r{rep} g{gen} used {used} inc {sum(v[0])/len(v[0]):.4f} " + ("ADOPT " + gates[[g['cand'] for g in gates].index(win)]["group"] + f" {[g['val'] for g in gates if g['cand']==win][0]:+.4f}" if win is not None else "-"), flush=True)
     while len(path) < 9: path.append((used, X.genome_json(inc)))
-    mot = [json.loads(k) for c, k in sorted(((c, k) for k, c in pool.items() if c >= 3), key=lambda z: (-z[0], z[1]))[:48]]
+    mot = [json.loads(k) for _, k in novel_pool(pool, 48)]
     out = {"motifs": mot, "arm": arm, "rep": rep, "T": T, "used": used, "metagens": gen, "adopted": adopted, "runs": runs, "ops": ops, "path": path}
     led.write({"type": "final", **out}); return out
 

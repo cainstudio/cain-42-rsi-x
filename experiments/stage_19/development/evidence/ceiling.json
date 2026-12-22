@@ -1,0 +1,164 @@
+[
+ {
+  "T": 6600,
+  "controller": "G0",
+  "mean_total": 0.06735768774526513,
+  "sd_between_runs": 0.021559112933086596,
+  "advantage_over_G0": 0.0,
+  "cycles": 8.0,
+  "adoptions": 7.544
+ },
+ {
+  "T": 6600,
+  "controller": "z=1",
+  "mean_total": 0.06718486552367058,
+  "sd_between_runs": 0.021165837650360026,
+  "advantage_over_G0": -0.0001728222215945513,
+  "cycles": 8.0,
+  "adoptions": 7.848
+ },
+ {
+  "T": 6600,
+  "controller": "z=0",
+  "mean_total": 0.06807997506421841,
+  "sd_between_runs": 0.02115405172423619,
+  "advantage_over_G0": 0.0007222873189532825,
+  "cycles": 8.0,
+  "adoptions": 7.955333333333333
+ },
+ {
+  "T": 6600,
+  "controller": "K48 small val, z=1",
+  "mean_total": 0.08630598121802122,
+  "sd_between_runs": 0.022420792248340256,
+  "advantage_over_G0": 0.01894829347275609,
+  "cycles": 7.0,
+  "adoptions": 6.963333333333333
+ },
+ {
+  "T": 6600,
+  "controller": "half size, z=1",
+  "mean_total": 0.1306542329448617,
+  "sd_between_runs": 0.030195440081440844,
+  "advantage_over_G0": 0.06329654519959657,
+  "cycles": 16.0,
+  "adoptions": 14.969333333333333
+ },
+ {
+  "T": 6600,
+  "controller": "third size, z=.5",
+  "mean_total": 0.13419647016206973,
+  "sd_between_runs": 0.03388059492003267,
+  "advantage_over_G0": 0.0668387824168046,
+  "cycles": 21.0,
+  "adoptions": 19.232
+ },
+ {
+  "T": 13200,
+  "controller": "G0",
+  "mean_total": 0.1328832104717336,
+  "sd_between_runs": 0.029931330922108167,
+  "advantage_over_G0": 0.0,
+  "cycles": 16.0,
+  "adoptions": 14.932
+ },
+ {
+  "T": 13200,
+  "controller": "z=1",
+  "mean_total": 0.13432897081701525,
+  "sd_between_runs": 0.030560783442838614,
+  "advantage_over_G0": 0.0014457603452816548,
+  "cycles": 16.0,
+  "adoptions": 15.622
+ },
+ {
+  "T": 13200,
+  "controller": "z=0",
+  "mean_total": 0.13366882163307184,
+  "sd_between_runs": 0.030660264683758594,
+  "advantage_over_G0": 0.0007856111613382399,
+  "cycles": 16.0,
+  "adoptions": 15.896666666666667
+ },
+ {
+  "T": 13200,
+  "controller": "K48 small val, z=1",
+  "mean_total": 0.18169479435763614,
+  "sd_between_runs": 0.03277947393842111,
+  "advantage_over_G0": 0.04881158388590254,
+  "cycles": 15.0,
+  "adoptions": 14.874666666666666
+ },
+ {
+  "T": 13200,
+  "controller": "half size, z=1",
+  "mean_total": 0.2571639348235037,
+  "sd_between_runs": 0.04329965452021886,
+  "advantage_over_G0": 0.1242807243517701,
+  "cycles": 32.0,
+  "adoptions": 29.830666666666666
+ },
+ {
+  "T": 13200,
+  "controller": "third size, z=.5",
+  "mean_total": 0.26618331595462147,
+  "sd_between_runs": 0.04683814382465829,
+  "advantage_over_G0": 0.13330010548288787,
+  "cycles": 43.0,
+  "adoptions": 39.176
+ },
+ {
+  "T": 26400,
+  "controller": "G0",
+  "mean_total": 0.26379633271156344,
+  "sd_between_runs": 0.0435370132356733,
+  "advantage_over_G0": 0.0,
+  "cycles": 32.0,
+  "adoptions": 29.747333333333334
+ },
+ {
+  "T": 26400,
+  "controller": "z=1",
+  "mean_total": 0.26500692454405544,
+  "sd_between_runs": 0.04333957859853421,
+  "advantage_over_G0": 0.0012105918324920029,
+  "cycles": 32.0,
+  "adoptions": 31.2
+ },
+ {
+  "T": 26400,
+  "controller": "z=0",
+  "mean_total": 0.26795003597705574,
+  "sd_between_runs": 0.04349274491478067,
+  "advantage_over_G0": 0.004153703265492303,
+  "cycles": 32.0,
+  "adoptions": 31.782
+ },
+ {
+  "T": 26400,
+  "controller": "K48 small val, z=1",
+  "mean_total": 0.36065354942933714,
+  "sd_between_runs": 0.0463249608824652,
+  "advantage_over_G0": 0.0968572167177737,
+  "cycles": 30.0,
+  "adoptions": 29.741333333333333
+ },
+ {
+  "T": 26400,
+  "controller": "half size, z=1",
+  "mean_total": 0.5134850355367784,
+  "sd_between_runs": 0.06359097586601217,
+  "advantage_over_G0": 0.24968870282521494,
+  "cycles": 64.0,
+  "adoptions": 59.33866666666667
+ },
+ {
+  "T": 26400,
+  "controller": "third size, z=.5",
+  "mean_total": 0.5390514526340174,
+  "sd_between_runs": 0.06635717877002668,
+  "advantage_over_G0": 0.275255119922454,
+  "cycles": 87.0,
+  "adoptions": 79.428
+ }
+]
