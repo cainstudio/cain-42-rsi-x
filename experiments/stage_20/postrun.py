@@ -13,7 +13,7 @@ go("analysis", py, "analysis19.py", rows, "results/RESULTS.json")
 (R / "recalc").mkdir(exist_ok=True); n = json.loads((S / "prereg.json").read_text())["min_rescored"]
 with ThreadPoolExecutor(W) as ex: list(ex.map(lambda i: go(f"recalc_{i}", py, "independent/recalc19.py", rows, "results/RESULTS.json", n + 40, f"{i}/{W}", f"results/recalc/recalc_{i}.json"), range(W)))
 go("build_scorer", "gcc", "-O2", "-ffp-contract=off", "-o", f"{V}/scorer", f"{V}/scorer.c", "-lm"); go("blind_rescore", py, f"{V}/score_rows.py", rows, "results/BLIND_RESCORE.json", "all", W)
-need = go("required", py, "reproduce19.py", "required").stdout.split(); fam = [x[7:] for x in need if x.startswith("family_")]; rep = [x for x in need if x.startswith("train_rep")]
+need = go("required", py, "reproduce19.py", "required").stdout.split(); fam = [x[7:] for x in need if x.startswith("family_")]; rep = [x for x in need if x.startswith("train_rep") and not (R / "repro" / f"{x}.json").is_file()]          # records delivered by the reviewing session are used as they are; collect fails if one is not identical
 with ThreadPoolExecutor(max(1, W // 2)) as ex: list(ex.map(lambda x: go(f"reproduce_{x}", "env", "STAGE19_THREADS=2", py, "reproduce19.py", "train", x[9:], f"results/train/{x}.jsonl"), rep))
 go("reproduce_families", py, "reproduce19.py", "final", *fam); go("reproduce_collect", py, "reproduce19.py", "collect")
 go("checks", py, "checks19.py", "results/final", "results/train", "results/recalc", "results/REPRO.json", "results/CHECKS.json", "results/BLIND_RESCORE.json")
