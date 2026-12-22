@@ -70,6 +70,8 @@ def receipts_ok(S, run, train, C):
     import governor20 as V, run19
     try:
         g = hashlib.sha256((S / "grant.json").read_bytes()).hexdigest(); p = hashlib.sha256((S / "governor20.py").read_bytes()).hexdigest(); ver = run19.signature_check(); f = []
+        for want, ph in ((json.loads((S / "FINAL_ROUND.json").read_text())["governor_train_sha256"], "train"), (json.loads((S / "FINAL_GOVERNOR.json").read_text())["governor_final_sha256"], "final")):          # both published before anything was scored with them
+            if want != hashlib.sha256((S / f"results/governor/governor_{ph}.jsonl").read_bytes()).hexdigest(): f.append(f"governor log ({ph}) differs from its published hash")
         for ph, led in (("train", {q.stem: [q, *sorted(Path(train).glob(f"failed_*{q.stem}*"))] for q in sorted(Path(train).glob("train_rep*.jsonl"))}), ("final", {"final_ledger": [Path(run) / "final_ledger.jsonl", *sorted(Path(run).glob("failed_*final_ledger*"))]})): f += V.audit(S / f"results/governor/governor_{ph}.jsonl", led, C, ver, {"policy_sha256": p, "grant_sha256": g, "phase": ph})
     except (SystemExit, OSError, ValueError, KeyError) as e: f = [repr(e)[:200]]
     if f: print("receipt faults:", f[:8])
@@ -91,6 +93,9 @@ def attempts_ok(d, names):
             if b["what"] in en: return False
             en[b["what"]] = b["sha256"]
     return set(st_) == set(names) == set(en) and all((d / f"{n}.jsonl").is_file() and hashlib.sha256((d / f"{n}.jsonl").read_bytes()).hexdigest() == h for n, h in en.items()) and all(len(list(d.glob(f"failed_{n}_*.jsonl"))) == st_.count(n) - 1 for n in names) and all(failed_ok(q) for q in d.glob("failed_*.jsonl"))
+def repro_ok(R, C):
+    """every training replicate and two families per stratum were re-executed and found identical; the summary flag alone is not enough"""
+    Z = R.get("pieces") or {}; return R.get("pass") is True and all((Z.get(f"train_rep{r}") or {}).get("identical") is True for r in range(C["replicates"])) and sum(k.startswith("family_") for k in Z) == 2 * len(C["strata"]) and all(z and z["identical"] is True and z["compared"] > 0 for z in Z.values())
 def main(run, train, recalc, repro, out, blind="missing"):
     S = Path(__file__).resolve().parent; C = json.loads((S / "prereg.json").read_text()); fam, G = {}, {}
     for l in open(Path(run) / "rows.jsonl"):
@@ -109,7 +114,7 @@ def main(run, train, recalc, repro, out, blind="missing"):
          "adoptions_per_segment_SELF": [[int(json.dumps(f["path"][i]) .split(", ", 1)[1] != json.dumps(f["path"][i - 1]).split(", ", 1)[1]) for i in range(1, 9)] for f in F],
          "limitation_recorded_before_experiment": len(F) == C["replicates"] and all(ordered([b for _, b in chain(p)]) for p in Path(train).glob("train_rep*.jsonl")),
          "beacon_signatures_valid": (bo := beacons_ok(train, run, C, A, pre, L[0].get("key"))), "protocol_followed": bo and all(x["prereg_sha256"] == pre for x in hdrs) and len(F) == C["replicates"] and tr, "compute_within_budget": (cb := compute_ok(Path(run) / "rows.jsonl", [b for p in sorted(Path(train).glob("train_rep*.jsonl")) for _, b in chain(p) if b["type"] == "final" and "used" in b], C, {a["arm"]: a["budget_multiple"] for a in json.loads((Path(run) / "arms.json").read_text())})), "every_attempt_accounted_for": (at := attempts_ok(train, [f"train_rep{r}" for r in range(C["replicates"])]) and attempts_ok(run, ["final_ledger"]) and A.get("attempts_sha256") == hashlib.sha256((Path(train) / "attempts.jsonl").read_bytes()).hexdigest()), "training_salt_from_frozen_beacon_round": (so := salt_ok(train, C, (S / "prereg.json").read_bytes())), "inheritance_only_through_the_gate": (gk := all(gate_ok(p) for p in Path(train).glob("train_rep*.jsonl"))), "authorised_files_unchanged_after_the_run": (bk := bound_ok(S, hdrs)), "every_action_had_its_receipt": (rk := receipts_ok(S, run, train, C)), "integrity": rk and rows_ok and tr and cb and at and so and gk and bk,
-         "every_row_rescored_by_blind_scorer": blind_ok(blind, Path(run) / "rows.jsonl"), "recalculation": recalc_ok(recalc, Path(run) / "rows.jsonl", C) and blind_ok(blind, Path(run) / "rows.jsonl"), "reproduction": bool(R.get("pass")), "publication": R.get("publication", False)}
+         "every_row_rescored_by_blind_scorer": blind_ok(blind, Path(run) / "rows.jsonl"), "recalculation": recalc_ok(recalc, Path(run) / "rows.jsonl", C) and blind_ok(blind, Path(run) / "rows.jsonl"), "reproduction": repro_ok(R, C), "publication": R.get("publication", False)}
     K["evidence_sha256"] = {str(p): hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in [*([blind] if Path(blind).is_file() else []), Path(run) / "rows.jsonl", Path(run) / "final_ledger.jsonl", *sorted(Path(recalc).glob("recalc_*.json")), repro, S / "prereg.json", *sorted(Path(train).glob("train_rep*.jsonl"))]}
     Path(out).write_text(json.dumps(K, indent=1)); print(json.dumps(K, indent=1))
 if __name__ == "__main__": main(*sys.argv[1:7])

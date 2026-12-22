@@ -93,6 +93,7 @@ def main():
         if D.round_time(rnd) < A["announced_unix"] + C["beacon_min_lead_s"]: deny("round was too close to the announcement")
         if time.time() < D.round_time(rnd): deny("beacon round not yet published")
         if A.get("attempts_sha256") != sha(S / "results/train/attempts.jsonl"): deny("training attempt log differs from the announcement")
+        if not A.get("governor_train_sha256") or A["governor_train_sha256"] != sha(S / "results/governor/governor_train.jsonl"): deny("governor log of the training differs from the announcement")
         for p, h in A["training_sha256"].items():
             if sha(S / p) != h: deny(f"training record {p} changed after the announcement")
         if not (out / "beacon.json").exists(): (out / "beacon.json").write_text(json.dumps(D.fetch(rnd), indent=1))

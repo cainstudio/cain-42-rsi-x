@@ -25,7 +25,8 @@ usage = sh("systemctl", "show", f"{N}job0", "-p", "CPUUsageNSec,MemoryPeak,Tasks
 try: J[1].wait(120)
 except subprocess.TimeoutExpired: sh("systemctl", "stop", f"{N}job1"); J[1].wait()
 case("revocation during a real run", "job stops itself, exit 3, 'stopped' recorded", f"exit {J[1].returncode} after {time.time()-t:.0f}s, last record {L(1)[-1]['body']['type'] if L(1) else None}", J[1].returncode == 3 and L(1) and L(1)[-1]["body"]["type"] == "stopped")
-sh("systemctl", "stop", N); lg = Path(f"/var/lib/private/{N}/governor_train.jsonl"); G = [json.loads(x)["body"] for x in lg.read_text().splitlines()] if lg.exists() else []; import governor20 as V; V.read(lg) if G else None
+sh("systemctl", "stop", N); mk = f"shm_{N}"; (D / "results/shm.py").write_text(f"import os; open('/dev/shm/{mk}', 'w').write('x'); print(os.path.exists('/dev/shm/{mk}'))"); sh("sh", "isolated.sh", f"{N}shm", "/usr/bin/python3", "results/shm.py", GOVERNOR="", ISOLATED_WAIT="1"); wrote = (D / f"results/{N}shm.log").read_text().strip(); seen = Path(f"/dev/shm/{mk}").exists(); case("shared memory of the host", "written inside, invisible outside", f"inside {wrote}, visible outside {seen}", wrote == "True" and not seen)
+lg = Path(f"/var/lib/private/{N}/governor_train.jsonl"); G = [json.loads(x)["body"] for x in lg.read_text().splitlines()] if lg.exists() else []; import governor20 as V; V.read(lg) if G else None
 rc = {r: [x for x in G if x["type"] == "receipt" and x["proposal"]["ledger"] == f"train_rep{r}"] for r in (0, 1)}
 for r in (0, 1): H = {x["hash"] for x in L(r)} | {"GENESIS"}; case(f"replicate {r}: receipts in the governor's log, all anchored in the ledger", "at least one, none loose", f"{len(rc[r])} receipts, {len(L(r))} records", rc[r] and all(x["proposal"]["ledger_head"] in H for x in rc[r]))
 log = "".join(q.read_text() for q in (D / "results").glob("*.log")); print(log[-1500:]); shutil.copy(lg, W / "governor_train.jsonl") if G else None

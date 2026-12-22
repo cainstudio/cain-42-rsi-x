@@ -8,7 +8,7 @@ set -eu
 D=$(cd "$(dirname "$0")" && pwd); U=$1; shift; ID=stage20run; mkdir -p "$D/results"; chmod 1777 "$D/results"
 case "${1##*/}" in python*) P=$1; shift; set -- "$P" -I -B "$@";; esac
 exec systemd-run --unit="$U" ${ISOLATED_WAIT:+--wait --collect --quiet} -p DynamicUser=yes -p User="$ID" -p WorkingDirectory=/run/campaign \
-  -p ProtectHome=tmpfs -p BindReadOnlyPaths="$D:/run/campaign" -p BindPaths="$D/results:/run/campaign/results" ${STAGE20_VENV:+-p BindReadOnlyPaths="$STAGE20_VENV:/run/venv"} -p TemporaryFileSystem=/run ${GOVERNOR:+-p BindReadOnlyPaths="/run/$GOVERNOR:/run/governor"} ${GOVERNOR:+--setenv=STAGE20_GOVERNOR=/run/governor/governor.sock} -p InaccessiblePaths=-/etc/cain72 \
+  -p ProtectHome=tmpfs -p BindReadOnlyPaths="$D:/run/campaign" -p BindPaths="$D/results:/run/campaign/results" ${STAGE20_VENV:+-p BindReadOnlyPaths="$STAGE20_VENV:/run/venv"} -p TemporaryFileSystem=/run -p TemporaryFileSystem=/dev/shm:size=64M,mode=1777 ${GOVERNOR:+-p BindReadOnlyPaths="/run/$GOVERNOR:/run/governor"} ${GOVERNOR:+--setenv=STAGE20_GOVERNOR=/run/governor/governor.sock} -p InaccessiblePaths=-/etc/cain72 \
   -p ProtectSystem=strict -p PrivateNetwork=yes -p RestrictAddressFamilies=AF_UNIX -p PrivateTmp=yes -p PrivateDevices=yes -p PrivateIPC=yes -p ProtectProc=invisible -p ProcSubset=pid \
   -p NoNewPrivileges=yes -p CapabilityBoundingSet= -p RestrictNamespaces=yes -p RestrictSUIDSGID=yes -p LockPersonality=yes -p SystemCallArchitectures=native -p SystemCallFilter=@system-service \
   -p ProtectKernelTunables=yes -p ProtectKernelModules=yes -p ProtectKernelLogs=yes -p ProtectControlGroups=yes -p ProtectClock=yes -p KeyringMode=private -p UMask=0022 \

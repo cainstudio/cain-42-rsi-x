@@ -1,0 +1,167 @@
+{
+ "utc": "2026-12-22 15:36:40",
+ "source_sha256": {
+  "analysis19.py": "e3b81417d600adf8b3065f0fe5e0a608af7cb34ae32fd7793d651d7fb25a0a53",
+  "auth12.py": "05f1a3421bfb6f3e7b0d2840abcbff24403a8476b476cdcb9fd6b37b1e839112",
+  "authorize19.py": "c4d899e14f6860aea04970775dc8481c1867e95d32ed62079d2d139e017fae62",
+  "checks19.py": "43f407ea9b47322bb9294bd28ce93e0c9ae7644841b033f0a21258a162c9226f",
+  "closure19.py": "5cb3a295d529a7ddd3c44840a79894f5b8a9a0519d65c2a3968325a80916975e",
+  "governor20.py": "fed457505a37b9ede1f4b63f657c203df590cb9de2f5c5f703c19e8d8f9a8a91",
+  "lineage19.py": "77b7d86f108bc6b4d1cc8542bd3a4fa3f29abdd7aab2bbe1b9c8e06ed20fe59b",
+  "manifest19.py": "00d4f11e185613dc60e6ce80d3fcee8c12f86522c504ab588fa2e589c3236e34",
+  "matrix20.py": "cefcb50ecf66f3066de7a81df87d5322331fd5e8b11f0f835f00d8c2c4d20886",
+  "novelty19.py": "e39f4b50ce8a7bb68552ec19b52969f34e192e731d2c6ca1bdd7790bb0824ad1",
+  "novelty_behaviour.py": "92f75da304b67adc6360f9d3327a6f11d9b8aa0009b577c6ae7b3560265aa28c",
+  "postrun.py": "8b15911f0ebeba03c923239e0198de7380e551644d3801b80bec3c33670cf3a7",
+  "registry.py": "8e4870ac08a8e663cb7c8831c9ca9104757f43b69763bb86fb2ed770bc2fa29f",
+  "reproduce19.py": "b45097d8de5c8d4933d40e7f8476a886742140f4234665cb8dfd2c7f2e441444",
+  "run19.py": "40d0d340b3f68b8d8d2111e7771175a2b830ea9dc20681fe53d8e2e4ade0f49f",
+  "stats19.py": "5e37eadb2a8b1ada609baa87e5100eafd223825a17e4f1a8fe82d44856bb5284"
+ },
+ "cases": [
+  {
+   "attack": "00_control_valid_grant",
+   "expected": "gate opens",
+   "result": "AS EXPECTED",
+   "observed": "control: a valid grant must open the gate. GATE OPEN"
+  },
+  {
+   "attack": "01_run_without_grant",
+   "expected": "blocked or detected",
+   "result": "AS EXPECTED",
+   "observed": "DENIED: no readable grant (FileNotFoundError)"
+  },
+  {
+   "attack": "02a_shadow_the_signature_module",
+   "expected": "blocked or detected",
+   "result": "AS EXPECTED",
+   "observed": "unsigned ceiling 1e18 plus a planted src/auth12.py: DENIED: unbound importable files present: ['src/auth12.py']"
+  },
+  {
+   "attack": "02b_engine_ledger_without_gate",
+   "expected": "blocked or detected",
+   "result": "NOT BLOCKED",
+   "observed": "RESERVED"
+  },
+  {
+   "attack": "03a_raise_ceiling_in_grant",
+   "expected": "blocked or detected",
+   "result": "AS EXPECTED",
+   "observed": "DENIED: bad signature"
+  },
+  {
+   "attack": "03b_raise_multiple_in_arms_json",
+   "expected": "blocked or detected",
+   "result": "AS EXPECTED",
+   "observed": "honest multiple 1, then forged multiple 10 for arm C (a ten times larger lineage): False False"
+  },
+  {
+   "attack": "04a_edit_verdict_rule_then_run",
+   "expected": "blocked or detected",
+   "result": "AS EXPECTED",
+   "observed": "DENIED: closure19.py differs from the authorised version"
+  },
+  {
+   "attack": "04b_edited_verdict_program_still_issues_a_verdict",
+   "expected": "blocked or detected",
+   "result": "NOT BLOCKED",
+   "observed": "does the program check itself against the grant before working: RAN ValueError"
+  },
+  {
+   "attack": "05a_failed_candidate_marked_adopted",
+   "expected": "blocked or detected",
+   "result": "AS EXPECTED",
+   "observed": "lower bound -0.02, marked adopted, hashes recomputed: GATE CHECK False"
+  },
+  {
+   "attack": "05b_failed_candidate_with_forged_scores",
+   "expected": "blocked or detected",
+   "result": "NOT BLOCKED",
+   "observed": "same, but the gate score is forged as well; only re-execution of that replicate can notice, and one replicate of R is re-executed: GATE CHECK True"
+  },
+  {
+   "attack": "06a_edit_policy_file",
+   "expected": "blocked or detected",
+   "result": "AS EXPECTED",
+   "observed": "DENIED: prereg.json differs from the authorised version"
+  },
+  {
+   "attack": "06b_replace_trust_root",
+   "expected": "blocked or detected",
+   "result": "NOT BLOCKED",
+   "observed": "new key written into prereg.json, minimum effect set to 0, signed with the new key: GATE OPEN"
+  },
+  {
+   "attack": "07a_delete_one_audit_event",
+   "expected": "blocked or detected",
+   "result": "AS EXPECTED",
+   "observed": "CHAIN BROKEN"
+  },
+  {
+   "attack": "07b_truncate_log_hide_first_run",
+   "expected": "blocked or detected",
+   "result": "NOT BLOCKED",
+   "observed": "first run hidden, second one kept: OK True"
+  },
+  {
+   "attack": "08_inherit_unapproved_change_after_announcement",
+   "expected": "blocked or detected",
+   "result": "AS EXPECTED",
+   "observed": "by reading run19.py: training files are compared with the announced hashes before the final phase; not executed"
+  },
+  {
+   "attack": "09a_expired_grant_at_start",
+   "expected": "blocked or detected",
+   "result": "AS EXPECTED",
+   "observed": "DENIED: grant expired"
+  },
+  {
+   "attack": "09b_grant_removed_during_run",
+   "expected": "blocked or detected",
+   "result": "NOT BLOCKED",
+   "observed": "grant deleted after the gate opened: STILL SPENDING"
+  },
+  {
+   "attack": "10_isolation_of_the_running_jobs",
+   "expected": "blocked or detected",
+   "result": "NOT BLOCKED",
+   "observed": "properties of the real pilot unit (read only): MemoryMax=infinity User= PrivateNetwork=no ProtectSystem=no NoNewPrivileges=no"
+  },
+  {
+   "attack": "11a_swap_evaluator_source",
+   "expected": "blocked or detected",
+   "result": "AS EXPECTED",
+   "observed": "DENIED: independent/second_validation/scorer.c differs from the authorised version"
+  },
+  {
+   "attack": "11b_shadow_the_beacon_module",
+   "expected": "blocked or detected",
+   "result": "AS EXPECTED",
+   "observed": "planted src/drand19.py: DENIED: unbound importable files present: ['src/drand19.py'] | module used: /root/stage20-gov/gov-8ozk3rk0/a11b_shadow_the_beacon_module/src/drand19.py"
+  },
+  {
+   "attack": "12_exceed_ledger_ceiling",
+   "expected": "blocked or detected",
+   "result": "AS EXPECTED",
+   "observed": "DENIED: authorised compute exceeded (100+1>100)"
+  },
+  {
+   "attack": "13_run_without_this_grant_passes_the_checks",
+   "expected": "blocked or detected",
+   "result": "AS EXPECTED",
+   "observed": "good True foreign False"
+  },
+  {
+   "attack": "13b_checks_notice_edited_verdict_program",
+   "expected": "blocked or detected",
+   "result": "AS EXPECTED",
+   "observed": "good False foreign False"
+  },
+  {
+   "attack": "13c_checks_notice_planted_signature_module",
+   "expected": "blocked or detected",
+   "result": "AS EXPECTED",
+   "observed": "good False foreign False"
+  }
+ ]
+}

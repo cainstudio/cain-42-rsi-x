@@ -17,7 +17,7 @@ Not solved by the governor: it approves the gate scores the experiment reports a
 |---|---|
 | 02b, 09b | The attack uses the engine's plain ledger directly, not `run19.py`. The campaign's runner needs a governor receipt for each batch and stops if the grant disappears; work done outside it has no receipts and fails the audit |
 | 04b | Open by design: the verdict program does not check itself; `checks19.py` does |
-| 05b | **Open.** Forged gate scores with recomputed hashes are found only if that replicate is re-executed (chance 1/R) |
+| 05b | Not prevented. The registered re-execution now covers **every** training replicate (before: 1 of R), which detects it before a verdict |
 | 06b | **Open on this machine.** Replacing key and policy together passes locally; the final check must use the pushed freeze commit |
 | 07b | **Open until published.** A rewritten attempt log is noticed only against an already published hash |
 | 10 | The running pilot was started before the sandbox existed and is not sandboxed |
@@ -31,7 +31,7 @@ Two other sessions attacked the governor itself. Not stopped or not noticed at f
 - the first inheritance of a lineage accepted any parent; one paid batch was enough for many inheritances;
 - a compute receipt could be removed if the closing total was lowered to match; the last ledger record could be changed; refusals and the start entry could be removed from the governor's log.
 
-Changed since: starting genomes are fixed (G0, or SELF's halfway improver for the NEXT lineages); three batches per cycle are required before an inheritance; `open` and `close` need receipts too; every log entry is signed and on disk before an answer leaves; the log ends with a signed entry; the audit replays every approval through the policy. These attacks are now part of `engineering/governor_tests.py`. The two sessions have **not** yet attacked this version.
+Changed since: starting genomes are fixed (G0, or SELF's halfway improver for the NEXT lineages); three batches per cycle are required before an inheritance; `open` and `close` need receipts too; every log entry is signed and on disk before an answer leaves; the log ends with a signed entry; the audit replays every approval through the policy. These attacks are now part of `engineering/governor_tests.py`. One reviewer repeated the audit attacks on 3607646 (`reviewer/audit_attack2_3607646.json`): without the governor's key none of 36 manipulations passed; with the key, a refusal can be deleted or reworded, which is why the log hashes are published before scoring. The other session also repeated its attacks on 3607646: 15 blocked, 2 not (forged gate scores; a full disk that becomes free again, after which the governor went on with an unreadable log). It also found that the sandbox shared `/dev/shm` with the machine. The last two are fixed and tested (`receipts.json`, `services.json`); the fixes have not been attacked again yet.
 
 Unchanged limits: code other than `run19.py` could call the engine directly, so against that compute is audited and not enforced; scores are approved as reported.
 

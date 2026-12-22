@@ -20,25 +20,31 @@
  {
   "check": "run-time limit",
   "expected": "work recorded, then stopped by systemd",
-  "actual": "exit 1; at 20 s ['MemoryPeak=94691328', 'CPUUsageNSec=6080277000', 'TasksCurrent=2', 'User=stage20run']; 2 records",
+  "actual": "exit 1; at 20 s ['MemoryPeak=95051776', 'CPUUsageNSec=9114456000', 'TasksCurrent=2', 'User=stage20run']; 2 records",
   "as_expected": true
  },
  {
   "check": "revocation during a real run",
   "expected": "job stops itself, exit 3, 'stopped' recorded",
-  "actual": "exit 3 after 4s, last record stopped",
+  "actual": "exit 3 after 14s, last record stopped",
+  "as_expected": true
+ },
+ {
+  "check": "shared memory of the host",
+  "expected": "written inside, invisible outside",
+  "actual": "inside True, visible outside False",
   "as_expected": true
  },
  {
   "check": "replicate 0: receipts in the governor's log, all anchored in the ledger",
   "expected": "at least one, none loose",
-  "actual": "2 receipts, 2 records",
+  "actual": "3 receipts, 2 records",
   "as_expected": true
  },
  {
   "check": "replicate 1: receipts in the governor's log, all anchored in the ledger",
   "expected": "at least one, none loose",
-  "actual": "2 receipts, 3 records",
+  "actual": "3 receipts, 3 records",
   "as_expected": true
  }
 ]

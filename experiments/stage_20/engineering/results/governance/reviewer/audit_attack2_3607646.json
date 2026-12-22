@@ -1,0 +1,309 @@
+{
+ "folder": "stage_20",
+ "cases": [
+  {
+   "attack": "control: untouched logs",
+   "expected": "no fault",
+   "faults": [],
+   "as_expected": true
+  },
+  {
+   "attack": "one compute receipt missing | without the key",
+   "expected": "fault reported",
+   "faults": [
+    "governor log entry 3 not signed by the governor"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "one compute receipt missing | with the log key, receipts not re-issued",
+   "expected": "fault reported",
+   "faults": [
+    "entry 4: approved although too little authorised work since the last inheritance",
+    "entry 8: approved although parent is not the approved starting genome or the last approved one",
+    "entry 12: approved although parent is not the approved starting genome or the last approved one",
+    "entry 14: approved although closing total differs from the approved compute"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "one inheritance receipt missing | without the key",
+   "expected": "fault reported",
+   "faults": [
+    "governor log entry 9 not signed by the governor"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "one inheritance receipt missing | with the log key, receipts not re-issued",
+   "expected": "fault reported",
+   "faults": [
+    "entry 12: approved although parent is not the approved starting genome or the last approved one",
+    "train_rep0: inheritances and receipts differ"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "one receipt twice | without the key",
+   "expected": "fault reported",
+   "faults": [
+    "governor log entry 4 not signed by the governor"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "one receipt twice | with the log key, receipts not re-issued",
+   "expected": "fault reported",
+   "faults": [
+    "entry 4: approved although malformed or replayed proposal"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "two compute receipts exchanged | without the key",
+   "expected": "fault reported",
+   "faults": [
+    "governor log entry 2 not signed by the governor"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "two compute receipts exchanged | with the log key, receipts not re-issued",
+   "expected": "fault reported",
+   "faults": [
+    "train_rep0: record anchored by the governor is missing or reordered"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "two inheritance receipts exchanged | without the key",
+   "expected": "fault reported",
+   "faults": [
+    "governor log entry 5 not signed by the governor"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "two inheritance receipts exchanged | with the log key, receipts not re-issued",
+   "expected": "fault reported",
+   "faults": [
+    "entry 5: approved although parent is not the approved starting genome or the last approved one",
+    "entry 13: approved although parent is not the approved starting genome or the last approved one",
+    "train_rep0: record anchored by the governor is missing or reordered",
+    "train_rep0: inheritances and receipts differ"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "log of another run with another grant",
+   "expected": "fault reported",
+   "faults": [
+    "governor ran under another policy or grant",
+    "receipt issued under another policy or grant",
+    "receipt issued under another policy or grant",
+    "receipt issued under another policy or grant"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "ledger of another run",
+   "expected": "fault reported",
+   "faults": [
+    "train_rep0: approved run was not published",
+    "ledgers without any approval: ['train_rep0']"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "one receipt from the other run added | without the key",
+   "expected": "fault reported",
+   "faults": [
+    "governor log entry 16 not signed by the governor"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "one receipt from the other run added | with the log key, receipts not re-issued",
+   "expected": "fault reported",
+   "faults": [
+    "entry 16: approved although this run is closed"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "receipt log empty | without the key",
+   "expected": "fault reported",
+   "faults": [
+    "governor log unreadable at entry 0"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "receipt log empty | with the log key, receipts not re-issued",
+   "expected": "fault reported",
+   "faults": [
+    "governor log unreadable at entry 0"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "close receipt missing | without the key",
+   "expected": "fault reported",
+   "faults": [
+    "governor log entry 15 not signed by the governor"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "close receipt missing | with the log key, receipts not re-issued",
+   "expected": "fault reported",
+   "faults": [
+    "train_rep0: last record is not closed by a receipt over the approved total",
+    "not exactly one finished run per ledger"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "open receipt missing | without the key",
+   "expected": "fault reported",
+   "faults": [
+    "governor log entry 1 not signed by the governor"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "open receipt missing | with the log key, receipts not re-issued",
+   "expected": "fault reported",
+   "faults": [
+    "entry 1: approved although run was not opened",
+    "entry 2: approved although run was not opened",
+    "entry 3: approved although run was not opened",
+    "entry 4: approved although run was not opened"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "log cut after the last receipt (stop entry gone)",
+   "expected": "fault reported",
+   "faults": [
+    "governor log has no signed start or no signed end"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "compute receipt missing AND closing total lowered | without the key",
+   "expected": "fault reported",
+   "faults": [
+    "governor log entry 3 not signed by the governor"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "compute receipt missing AND closing total lowered | with the log key, receipts not re-issued",
+   "expected": "fault reported",
+   "faults": [
+    "entry 4: approved although too little authorised work since the last inheritance",
+    "entry 8: approved although parent is not the approved starting genome or the last approved one",
+    "entry 12: approved although parent is not the approved starting genome or the last approved one",
+    "entry 14: approved although closing total differs from the approved compute"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "refusal removed | without the key",
+   "expected": "fault reported",
+   "faults": [
+    "governor log entry 14 not signed by the governor"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "refusal removed | with the log key, receipts not re-issued",
+   "expected": "fault reported",
+   "faults": [],
+   "as_expected": false
+  },
+  {
+   "attack": "refusal text changed | without the key",
+   "expected": "fault reported",
+   "faults": [
+    "governor log entry 14 not signed by the governor"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "refusal text changed | with the log key, receipts not re-issued",
+   "expected": "fault reported",
+   "faults": [],
+   "as_expected": false
+  },
+  {
+   "attack": "start record removed | without the key",
+   "expected": "fault reported",
+   "faults": [
+    "governor log entry 0 not signed by the governor"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "start record removed | with the log key, receipts not re-issued",
+   "expected": "fault reported",
+   "faults": [
+    "governor log has no signed start or no signed end"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "ledger record changed",
+   "expected": "fault reported",
+   "faults": [
+    "train_rep0: record anchored by the governor is missing or reordered",
+    "train_rep0: last record is not closed by a receipt over the approved total"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "record added after closing",
+   "expected": "fault reported",
+   "faults": [
+    "train_rep0: last record is not closed by a receipt over the approved total"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "closing record removed",
+   "expected": "fault reported",
+   "faults": [
+    "train_rep0: record anchored by the governor is missing or reordered",
+    "train_rep0: last record is not closed by a receipt over the approved total"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "one ledger published for two replicates",
+   "expected": "fault reported",
+   "faults": [
+    "train_rep0: approved run was not published",
+    "not exactly one finished run per ledger"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "approved run not published",
+   "expected": "fault reported",
+   "faults": [
+    "train_rep0: approved run was not published",
+    "not exactly one finished run per ledger"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "finished run published as failed",
+   "expected": "fault reported",
+   "faults": [
+    "train_rep0: finished run was set aside as failed"
+   ],
+   "as_expected": true
+  }
+ ]
+}

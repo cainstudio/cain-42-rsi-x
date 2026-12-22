@@ -322,5 +322,11 @@
   "expected": "at least one fault",
   "actual": "['governor log unreadable at entry 0']",
   "as_expected": true
+ },
+ {
+  "attack": "disk full while writing the log",
+  "expected": "governor exits before any answer",
+  "actual": "exit 4 governor stops: log write failed (OSError)",
+  "as_expected": true
  }
 ]

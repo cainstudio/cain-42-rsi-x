@@ -57,7 +57,10 @@ class Log:
         from auth12 import ed25519_sign; self.sign = lambda h: ed25519_sign(seed, h.encode()).hex(); self.p = Path(path); self.B = read(self.p) if self.p.exists() else []; self.n = len(self.B)
         self.h = json.loads(self.p.read_text().splitlines()[-1])["hash"] if self.B else "GENESIS"; self.f = open(self.p, "a")
     def add(self, b):
-        b = {"prev": self.h, "n": self.n, **b}; h = H(b); self.f.write(json.dumps({"hash": h, "body": b, "sig": self.sign(h)}, sort_keys=True) + "\n"); self.f.flush(); os.fsync(self.f.fileno()); self.h = h; self.n += 1
+        b = {"prev": self.h, "n": self.n, **b}; h = H(b); l = json.dumps({"hash": h, "body": b, "sig": self.sign(h)}, sort_keys=True) + "\n"
+        try: self.f.write(l); self.f.flush(); os.fsync(self.f.fileno())
+        except OSError as e: print(f"governor stops: log write failed ({type(e).__name__})", file=sys.stderr, flush=True); os._exit(4)          # never decide on a log that may be damaged
+        self.h = h; self.n += 1
 def read(p, check_sig=None):
     prev = "GENESIS"; out = []
     for i, l in enumerate(Path(p).read_text().splitlines()):

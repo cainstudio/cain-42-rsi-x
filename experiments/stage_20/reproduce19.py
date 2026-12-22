@@ -5,12 +5,12 @@ C = json.loads((S / "prereg.json").read_text()); t = time.time(); O = S / "resul
 def note(name, ok, n):          # one record per re-executed piece; collect() turns them into the verdict
     O.mkdir(parents=True, exist_ok=True); (O / f"{name}.json").write_text(json.dumps({"piece": name, "identical": bool(ok), "compared": n, "seconds": time.time() - t}))
 def required():
-    """frozen choice: the training replicate named by the final random value, and the first two families of every stratum"""
-    k = json.loads(open(S / "results/final/final_ledger.jsonl").readline())["body"]["key"]; fam = {}
+    """frozen choice: every training replicate, and the first two families of every stratum"""
+    fam = {}
     for l in gzip.open(S / "results/final/rows.jsonl.gz", "rt"):
         r = json.loads(l)
         if isinstance(r, dict): fam.setdefault(r["stratum"], []).append(r["family"]["name"])
-    return [f"train_rep{int(k, 16) % C['replicates']}"] + [f"family_{f}" for s in C["strata"] for f in fam[s][:2]]
+    return [f"train_rep{r}" for r in range(C["replicates"])] + [f"family_{f}" for s in C["strata"] for f in fam[s][:2]]
 if sys.argv[1] == "required": print(*required()); sys.exit()
 if sys.argv[1] == "collect":
     Z = {n: json.loads((O / f"{n}.json").read_text()) if (O / f"{n}.json").is_file() else None for n in required()}; ok = all(z and z["identical"] and z["compared"] > 0 for z in Z.values()); (S / "results/REPRO.json").write_text(json.dumps({"pass": ok, "pieces": Z}, indent=1)); print("re-execution", "PASS" if ok else "FAIL", [n for n, z in Z.items() if not z]); sys.exit(not ok)
