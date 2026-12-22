@@ -13,3 +13,9 @@ Internal test on throw-away copies with throw-away keys. Run: `python3 -I -B att
 **Observation:** after a full disk the governor refuses to restart, because its log is incomplete. That is safe, but the protocol needs a rule for it.
 
 **Both services together:** the real governor in its own unit and a small client inside `isolated.sh` worked. The client got a receipt; a caller with uid 0 was refused; a file planted in the campaign folder stopped the start. The engine itself was not run this way.
+
+# Second round: commit 3607646
+Governor (`governor_results_3607646.json`): 15 blocked, 2 not blocked, 1 observation. The unknown starting parent, unlimited inheritance and missing `fsync` are fixed.
+Not blocked: (a) after a disk that is full for a moment, the governor goes on issuing receipts although its log can no longer be read; the audit would then reject the run. (b) The engine still runs without a receipt; the protocol now says that this is audited, not prevented.
+
+Gate and checks (`attack_gov.py`, `gov_results_3607646.json`): 17 as expected including the control, 7 not blocked. Planted modules, forged budget multiples and unbound files are now refused. Still open: **a failed candidate with forged gate scores** (found only by re-execution), replacing key and policy together on this machine, and a rewritten attempt log before its hash is published. The other four do not go through the campaign runner, or concern the pilot that was started before the sandbox existed, or are covered by a later check. Three batches of one run each are enough to unlock an inheritance: batches are counted, not their cost.

@@ -9,7 +9,8 @@ By the third Claude session on this project, 2026-12-22. **Internal evidence:** 
 | `blind_verdict/` | Statistics and verdict program written from the protocol text without reading the campaign's verdict code. The author had seen pilot development gains: code-blind, not outcome-blind (`STATUS.md`) | Self-tests 14/14. On synthetic campaigns it agrees with the campaign programs; the campaign session counted 1,077 numbers with 0 differences on its 3 cases, the review session 0 verdict differences on 5 |
 | `blind_verdict/AMBIGUITIES.md` | Places where the protocol did not decide a verdict | Settled in the protocol text by the campaign session, by its account always in the stricter direction |
 | `sandbox_escape/` | Raw proof that `isolated.sh` of commit 7adad7c could be escaped, and the same probe on the replacement | Before: a program inside started an unrestricted root service. After: blocked |
-| `governor_attacks/` | Attacks on the signed-receipt governor of commit fbdf1ac | 9 blocked, **4 not blocked**, 1 observation |
+| `governor_attacks/` | Attacks on the signed-receipt governor, two rounds | fbdf1ac: 9 blocked, **4 not blocked**. 3607646: 15 blocked, **2 not blocked** |
+| `receipt_service_attacks/` | Attacks on a separate receipt service that is not part of Stage 20 | 46 blocked, **2 not blocked, plus one shared-memory hole** |
 | `search_second_implementation/` | Start of a second implementation of the search: bandit scoring only, written from SPEC.md | **Incomplete**, not compared with the engine; the search needs a written specification first |
 
 The governance attacks and the findings are on the campaign branch, `experiments/stage_20/engineering/results/governance/third_session/`.
