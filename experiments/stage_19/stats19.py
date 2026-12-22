@@ -40,8 +40,8 @@ def se_df(D):
 def crossed_t(D, alpha=0.05):
     if len(D) < 2 or len(D[0]) < 2 or any(len(r) != len(D[0]) or any(x is None or not math.isfinite(x) for x in r) for r in D): raise Missing("incomplete replicate x family matrix")
     m, se, df = se_df(D)
-    if se == 0: return {"diff": m, "se": 0.0, "df": df, "ci95": [m, m], "p_null": 0.5 if m == 0 else float(m < 0)}
-    q = t_ppf(1 - alpha / 2, df); return {"diff": m, "se": se, "df": df, "ci95": [m - q * se, m + q * se], "p_null": t_sf(m / se, df)}
+    if se == 0: return {"diff": m, "se": 0.0, "df": df, "ci95": [m, m], "ci99": [m, m], "p_null": 0.5 if m == 0 else float(m < 0)}
+    q = t_ppf(1 - alpha / 2, df); z = t_ppf(0.995, df); return {"diff": m, "se": se, "df": df, "ci95": [m - q * se, m + q * se], "ci99": [m - z * se, m + z * se], "p_null": t_sf(m / se, df)}
 def resample(D, r):
     R, F = len(D), len(D[0]); ff = [int(r.random() * F) for _ in range(F)]; return [[D[i][j] for j in ff] for i in (int(r.random() * R) for _ in range(R))]
 def boot_original(D, seed, B): r = random.Random(seed); c = sorted(sum(map(sum, x)) / len(x) / len(x[0]) for x in (resample(D, r) for _ in range(B))); return (1 + sum(x <= 0 for x in c)) / (B + 1), [c[int(.025 * B)], c[int(.975 * B)]]

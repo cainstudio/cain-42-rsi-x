@@ -1,0 +1,12 @@
+left_skew_exp|both|R10 t: CI95>0: 0.054/0.86; t: CI99>0: 0.016/0.71; johnson .025: 0.033/0.68; johnson .01: 0.013/0.53; max(t,johnson) .01: 0.013/0.53
+left_skew_exp|both|R16 t: CI95>0: 0.052/0.88; t: CI99>0: 0.017/0.75; johnson .025: 0.029/0.76; johnson .01: 0.014/0.61; max(t,johnson) .01: 0.014/0.61
+left_skew_exp|high_dependence|R10 t: CI95>0: 0.073/0.83; t: CI99>0: 0.034/0.68; johnson .025: 0.043/0.50; johnson .01: 0.023/0.38; max(t,johnson) .01: 0.023/0.38
+left_skew_exp|high_dependence|R16 t: CI95>0: 0.059/0.86; t: CI99>0: 0.019/0.73; johnson .025: 0.029/0.63; johnson .01: 0.011/0.47; max(t,johnson) .01: 0.011/0.47
+left_skew_exp|replicate_dominant|R10 t: CI95>0: 0.087/0.81; t: CI99>0: 0.040/0.64; johnson .025: 0.050/0.39; johnson .01: 0.030/0.30; max(t,johnson) .01: 0.030/0.30
+left_skew_exp|replicate_dominant|R16 t: CI95>0: 0.075/0.83; t: CI99>0: 0.030/0.68; johnson .025: 0.043/0.48; johnson .01: 0.020/0.35; max(t,johnson) .01: 0.019/0.35
+normal|both|R10 t: CI95>0: 0.022/0.91; t: CI99>0: 0.003/0.74; johnson .025: 0.022/0.90; johnson .01: 0.006/0.81; max(t,johnson) .01: 0.005/0.79
+normal|both|R16 t: CI95>0: 0.024/0.93; t: CI99>0: 0.006/0.79; johnson .025: 0.023/0.93; johnson .01: 0.010/0.85; max(t,johnson) .01: 0.009/0.84
+normal|replicate_dominant|R10 t: CI95>0: 0.026/0.88; t: CI99>0: 0.006/0.62; johnson .025: 0.031/0.79; johnson .01: 0.015/0.65; max(t,johnson) .01: 0.010/0.61
+normal|replicate_dominant|R16 t: CI95>0: 0.024/0.91; t: CI99>0: 0.005/0.70; johnson .025: 0.022/0.88; johnson .01: 0.012/0.76; max(t,johnson) .01: 0.009/0.74
+right_skew_exp|replicate_dominant|R10 t: CI95>0: 0.005/0.98; t: CI99>0: 0.001/0.75; johnson .025: 0.011/1.00; johnson .01: 0.003/0.99; max(t,johnson) .01: 0.001/0.89
+right_skew_exp|replicate_dominant|R16 t: CI95>0: 0.007/0.99; t: CI99>0: 0.000/0.85; johnson .025: 0.017/1.00; johnson .01: 0.005/1.00; max(t,johnson) .01: 0.001/0.94

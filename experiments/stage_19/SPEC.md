@@ -7,7 +7,13 @@ Reward type 0: u2 < p. Type 1 (graded): clip(q_i + (2·u2−1)·scale). Type 2 (
 
 Slots: m = (w+1)/(p+2), p pulls, w reward sum, t = step+1, r = B−step, B, n, u = U(H(rk,1,step,i)), sd = sqrt(m(1−m)/(p+1)), ts = clip(m + sqrt(m(1−m)/(p+3))·z) with z = (sum of the four 16-bit fields of H(rk,3,step,i)·2^-16 − 2)·sqrt(3), rk = H(key,22,seed).
 
-**Online bin packing (cls 1)** and **single-machine weighted tardiness (cls 2):** same ten slots with other meanings; see the comments in `rsi19.c` and the 15-line versions in `independent/indep19.py`. F is not used. Scores: ceil(total/100)/bins, and 1 − tardiness/(ΣW·P).
+Bandit arms are never masked; a pulled arm can be pulled again.
+
+**Online bin packing (cls 1).** One stream with key H(key, 11, family id, seed). For item t = 0..B−1: draw x = lo0 + (lo1−lo0)·u; then draw u' and, if u' < scale, draw u'' and replace x by b0 + (b1−b0)·u''. Round: x = floor(100x + 0.5), at least 1. Bin capacity is 100. Candidates are the open bins that can still hold x, in opening order (at most 127 of them), then one new bin (if fewer than 256 bins are open). S scores every candidate; the first maximal one gets the item.
+Slots per candidate: m = (100 − fill − x)/100, p = items already in the bin, w = fill/100, sd = 1 for the new bin and 0 otherwise (for the new bin fill = 0, p = 0). Shared slots: t = item number from 1, r = B − t(0-based), B, n = open bins, ts = x/100. u = U(H(key, 1, t(0-based), candidate position)), where key is the instance key. Score = ceil(sum of x / 100) / bins opened. F is not used.
+
+**Single-machine weighted tardiness (cls 2).** One stream with key H(key, 11, family id, seed). For each of n jobs draw processing time pr = lo0 + (lo1−lo0)·u, then weight wt = b0 + (b1−b0)·u. P = Σpr, W = Σwt. After all jobs, draw due dates du = P·(m0 + (m1−m0)·u) in job order. While jobs remain, S scores every waiting job (in original order) and the first maximal one runs next.
+Slots per job: m = wt, p = pr, w = du, r = du − now − pr, ts = wt/pr. Shared slots: t = now, B = P, n = waiting jobs, sd = (remaining processing time)/(waiting jobs). u = U(H(key, 1, waiting jobs, original job index)). Tardiness Σ wt·max(0, completion − du). Score = 1 − tardiness/(W·P). F is not used.
 
 **Operators.** sqrt|x|, log(1+|x|) (atanh series in SPEC order, see `lg`), neg, inv (0 if |x| ≤ 1e-9), add, sub, mul, div (x if |y| ≤ 1e-9), min, max, ifpos(x,y,z) = y if x > 0 else z. Non-finite results become 0. Programs: at most 40 nodes, depth 8.
 

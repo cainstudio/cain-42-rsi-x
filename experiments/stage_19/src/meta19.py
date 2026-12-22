@@ -5,9 +5,11 @@ screens, refines and gates them on fresh development lineages (paired: same fami
 
 The search procedure at this level is read from a CONTROLLER genome, using the same genes that run level 1
 (K, screen_n, refine_top, full_n, val_top, val_n, gate_z, pool_w, promotion rule), scaled by T / LINEAGE_BUDGET:
-  arm SELF   controller = the current improver itself (plus its evolving edit size/rate and learned group weights)
-  arm FROZEN controller = G0 forever, uniform group weights
-At generation 0 the two arms are identical; nothing else differs.
+  arm SELF   controller = the current improver itself
+  arm FROZEN controller = G0 forever
+The controller genome is the ONLY difference. Both arms learn group weights by the same fixed rule and both draw and store the
+same perturbations of meta_sigma / meta_rate; in FROZEN those stored values are never read. Seeds do not depend on the arm, so the
+two arms are run-for-run identical until SELF's controller first differs from G0.
 """
 import ctypes as ct, hashlib, json, math, statistics as st
 import lib19 as X
@@ -66,7 +68,7 @@ def meta_lineage(arm, rep, T, fams, led, salt, log=None):
         ctrl = inc if arm == "SELF" else G0; a = alloc(ctrl, T)
         if used + a["cost"] > T: break
         ck = lambda k: ctrl.g[GI[k]]
-        gw = [wins[i] / trials[i] for i in range(6)] if arm == "SELF" else [1.0] * 6
+        gw = [wins[i] / trials[i] for i in range(6)]
         mot = sorted(((c, k) for k, c in pool.items() if c >= 3), key=lambda z: (-z[0], z[1]))[:48]; M = (X.Expr * max(1, len(mot)))(*[X.to_expr(json.loads(k)) for _, k in mot])
         import random; r = random.Random(h64(salt, "prop", rep, gen)); C = []
         for i in range(a["K"]):
@@ -74,8 +76,7 @@ def meta_lineage(arm, rep, T, fams, led, salt, log=None):
             if grp == 5 and not mot and not inc.nlib: grp = r.choice(range(5))
             c = X.Genome(); L.mutate_genome(ct.byref(inc), h64(salt, "mut", rep, gen, i), grp, ck("meta_sigma"), ck("meta_rate"), M, len(mot), LB, ct.byref(c))
             z1, z2 = r.gauss(0, 1), r.gauss(0, 1)
-            if arm == "SELF":
-                c.g[GI["meta_sigma"]] = round(min(1.5, max(.1, inc.g[GI["meta_sigma"]] * 2 ** (.4 * z1))), 4); c.g[GI["meta_rate"]] = round(min(.9, max(.05, inc.g[GI["meta_rate"]] * 2 ** (.4 * z2))), 4)
+            c.g[GI["meta_sigma"]] = round(min(1.5, max(.1, inc.g[GI["meta_sigma"]] * 2 ** (.4 * z1))), 4); c.g[GI["meta_rate"]] = round(min(.9, max(.05, inc.g[GI["meta_rate"]] * 2 ** (.4 * z2))), 4)
             C.append((grp, c))
         s = ev([inc] + [c for _, c in C], "screen", a["scr"]); S = [paired(x, s[0]) for x in s[1:]]; sz = [c.nlib + c.rule.len for _, c in C]; left = 1 - used / T
         o = rank(ctrl.rule, *map(list, zip(*S)), gen + 1, left, sz, 0, h64(salt, "rk", rep, gen))[:a["ref"]]

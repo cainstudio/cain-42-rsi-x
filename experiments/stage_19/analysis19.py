@@ -54,8 +54,8 @@ def main(rows, out):
         for n, p in zip(names, holm([res[n].get("p_null", 1.0) for n in names])):          # a non-evaluable test stays in the family with p = 1
             r = res[n]; r["p_holm"] = p; r["family_of_tests"] = grp
             if "missing" in r: dec[n] = r["verdict"]; continue
-            pos = p < C["alpha"] and r["ci95"][0] > 0; se = C["sesoi_far"] if r["unit"] == "G0_sd" else C["sesoi"]
-            r["verdict"] = ("SUPPORTED" if r["diff"] >= se else "SUPPORTED, BELOW SMALLEST EFFECT OF INTEREST") if pos else "CONTRADICTED" if r["ci95"][1] < 0 else "NOT SUPPORTED"; dec[n] = r["verdict"]
+            pos = p < C["alpha"] and r["ci99"][0] > 0; se = C["sesoi_far"] if r["unit"] == "G0_sd" else C["sesoi"]
+            r["verdict"] = ("SUPPORTED" if r["diff"] >= se else "SUPPORTED, BELOW SMALLEST EFFECT OF INTEREST") if pos else "CONTRADICTED" if r["ci99"][1] < 0 else "NOT SUPPORTED"; dec[n] = r["verdict"]
     use = defaultdict(lambda: [0, 0.0, 0.0, 0, 0])
     for r in raw: u = use[r[0]]; u[0] += 1; u[1] += r[5]; u[2] += r[6]; u[3] += r[7]; u[4] += r[4] < 0
     comp = {a: {"lineages": u[0], "runs_per_lineage": u[1] / u[0], "ops_per_run": u[2] / u[1], "retains": u[3] / u[0], "regression_rate": u[4] / u[0]} for a, u in use.items()}

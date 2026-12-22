@@ -1,7 +1,8 @@
 """Calibration of the ACTUAL decision rule. usage: calibrate2.py OUT.json [NSIM] [SHARD/SHARDS]
 Acceptance rule fixed before the first run of this script (2026-12-22): at campaign size (R=10; F=48 or 12), for every null shape, the
-decision 'p_null < 0.05 AND ci95 lower > 0' must have a false-positive rate whose exact 95% upper confidence limit is <= 0.05.
-Small designs (R=3..5) and nominal p<0.05 alone are reported, not gated. Seeds: random.Random('cal2|'+scenario)."""
+decision must have ... [v1 rule: p_null < 0.05 AND ci95 lower > 0: FAILED for strong left skew, see results/calibration_v1.json;
+v2 rule, adopted 2026-12-22 before any held-out outcome existed: p_null < 0.05 AND ci99 lower > 0]; the decision must have a false-positive rate whose exact 95% upper confidence limit is <= 0.05.
+Small designs (R=3..5) and nominal p<0.05 alone are reported, not gated. Seeds: random.Random('cal2v2|'+scenario) (fresh seeds for v2; v1 used 'cal2|')."""
 import json, math, random, sys; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1])); from stats19 import *
 SH = {"normal": lambda r: r.gauss(0, 1), "left_skew_exp": lambda r: 1 - r.expovariate(1), "right_skew_exp": lambda r: r.expovariate(1) - 1, "heavy_t3": lambda r: r.gauss(0, 1) / math.sqrt(r.gammavariate(1.5, 2) / 3) / math.sqrt(3),
@@ -18,11 +19,11 @@ def cp(k, n):
 if __name__ == "__main__":
     N = int(sys.argv[2]) if len(sys.argv) > 2 else 4000; sh, ns = map(int, (sys.argv[3] if len(sys.argv) > 3 else "0/1").split("/")); out = []
     for nm, R, F, s, v in S[sh::ns]:
-        r = random.Random("cal2|" + nm); z = SH[s]; a, b, e = VC["both"] if v == "het" else VC[v]; sd = math.sqrt(a * a / R + b * b / F + e * e / R / F); c = [0] * 5
+        r = random.Random("cal2v2|" + nm); z = SH[s]; a, b, e = VC["both"] if v == "het" else VC[v]; sd = math.sqrt(a * a / R + b * b / F + e * e / R / F); c = [0] * 5
         for _ in range(N):
             x = [a * z(r) for _ in range(R)]; y = [b * z(r) for _ in range(F)]; w = [e * (math.exp(r.gauss(-.32, .8)) if v == "het" else 1) for _ in range(F)]
-            t = crossed_t([[x[i] + y[j] + w[j] * z(r) for j in range(F)] for i in range(R)]); c[0] += t["p_null"] < .05; c[1] += t["p_null"] < .05 and t["ci95"][0] > 0; c[2] += t["ci95"][0] <= 0 <= t["ci95"][1]
+            t = crossed_t([[x[i] + y[j] + w[j] * z(r) for j in range(F)] for i in range(R)]); c[0] += t["p_null"] < .05; c[1] += t["p_null"] < .05 and t["ci99"][0] > 0; c[2] += t["ci95"][0] <= 0 <= t["ci95"][1]
             if t["se"] > 0:          # power at a true effect of 3 standard errors: shift the same null draw
-                m = t["diff"] + 3 * sd; c[3] += t_sf(m / t["se"], t["df"]) < .05 and t["ci95"][0] + 3 * sd > 0
+                m = t["diff"] + 3 * sd; c[3] += t_sf(m / t["se"], t["df"]) < .05 and t["ci99"][0] + 3 * sd > 0
         gate = R == 10; dr = cp(c[1], N); out.append({"scenario": nm, "R": R, "F": F, "shape": s, "variance": v, "sims": N, "rejections_p05": c[0], "type1_p05": c[0] / N, "type1_p05_ci": cp(c[0], N), "decision_rejections": c[1], "decision_type1": c[1] / N, "decision_type1_ci": dr, "power_at_3se": c[3] / N, "coverage": c[2] / N, "coverage_ci": cp(c[2], N), "gated": gate, "pass": dr[1] <= .05 if gate else None})
     Path(sys.argv[1]).write_text(json.dumps(out, indent=1))
