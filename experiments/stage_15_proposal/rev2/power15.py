@@ -1,4 +1,5 @@
-"""Stage 15 rev2: sample sizes and compute budget. Pure arithmetic; no oracle runs.
+"""REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED.
+Stage 15 rev2: sample sizes and compute budget. Pure arithmetic; no oracle runs.
 Run: python3 -I power15.py
 Variance inputs come from Stage 14 (D14L_CF_ANALYSIS.json): the largest paired SD per endpoint family.
 SESOIs were committed in v1 (ee7ca8a), before those variances were inspected."""

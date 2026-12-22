@@ -1,5 +1,7 @@
 # Stage 15 rev2: resource budget
 
+**REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED.**
+
 **UNFROZEN. UNAUTHORIZED.** All figures come from `python3 -I power15.py`, which does arithmetic only. Units are oracle runs: search compute at 1,648 runs per lineage-generation.
 
 ## Line items
@@ -29,12 +31,12 @@
 | **Required total** (0 + A + B + R) | | **51.96** |
 | With truth, transfer and ablation scoring (≈ +10%) | | **≈ 57** |
 
-For scale: Stage 13 used 3.0 M runs. The required total is about **17–19× Stage 13**.
+For scale: Stage 13 used 3.0 M runs (2,998,272). Recalculated in `audit15_review.py`: 51.96 M = 17.3× (search only), 57.15 M = 19.1× (with scoring). The required total is about **17–19× Stage 13**.
 
 ## Wall-clock estimate
 
 - Stage 13 processed about 3.0 M runs in roughly 53 minutes of active runtime on 6 workers (two segments in the console logs). That is about 3.4 M runs per hour on this host.
-- At that rate, 57 M runs take about 17 hours. Run costs vary by domain, and the sealed domains are untested, so plan with a **2× margin: about 1.5 days** on the current 6-core host, excluding the pre-freeze engineering work.
+- At that rate, 57 M runs take about 17 hours. Run costs vary by domain, and the sealed domains are untested, so plan with a **2× margin: about 1.4–1.5 days** (audit recomputation: 52.9 active minutes in Stage 13 → 3.40 M runs/h → 16.8 h, 1.40 days with 2× margin; order-of-magnitude only) on the current 6-core host, excluding the pre-freeze engineering work.
 - The reproduction (tier R) runs on a **different machine under a different operator**. Its wall clock depends on that host.
 
 ## Engineering work before tier 0 (not compute)

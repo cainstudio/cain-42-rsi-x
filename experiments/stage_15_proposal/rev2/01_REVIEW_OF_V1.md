@@ -1,5 +1,7 @@
 # Review of the Stage 15 v1 proposal against the Stage 14 findings
 
+**REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED.**
+
 **Reviewer:** the AI system that wrote v1. This is a critical self-review, not an independent one (see `00_STATUS.md`).
 **Inputs:**
 - `../STAGE_15_PREREG_PROPOSAL.md` (v1, commit ee7ca8a, power section added in 2c38334);

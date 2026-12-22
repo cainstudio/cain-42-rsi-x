@@ -1,0 +1,49 @@
+{
+ "method": "Monte Carlo paired t-tests, normal outcomes, SDs from Stage 14; Cornish-Fisher t quantiles",
+ "sims_per_scenario": 4000,
+ "seed": 20261222,
+ "I_main_effect": {
+  "claimed_n": 48,
+  "n_t_formula_sd1": 25,
+  "n_t_formula_sd1.5": 51,
+  "mc_power_n48_sd1": 0.99075,
+  "mc_power_n48_sd1.5": 0.76675
+ },
+ "I_H2_simple_contrast": {
+  "claimed_mde_in_SAP": 0.015,
+  "recomputed_mde_normal": 0.0128,
+  "mc_power_at_0.01_n48": 0.5055,
+  "n_needed_for_0.01": 82
+ },
+ "II_conj3": {
+  "claimed_n": 86,
+  "n_t_formula": 87,
+  "mc_per_test_power": 0.92375,
+  "mc_joint_power": 0.819
+ },
+ "III_conj3": {
+  "claimed_n": 130,
+  "n_t_formula": 131,
+  "mc_per_test_power": 0.9265,
+  "mc_joint_power": 0.83325
+ },
+ "R_conj3": {
+  "claimed_n": 102,
+  "n_t_formula": 103,
+  "mc_per_test_power": 0.92825,
+  "mc_joint_power": 0.8355,
+  "mc_joint_power_n40": 0.30575
+ },
+ "III_H8_two_hop_power_if_hop2_eff_0.15": 0.313,
+ "budget": {
+  "required_runs_M": 51.96,
+  "with_10pct_scoring_M": 57.15,
+  "x_stage13_search_only": 17.3,
+  "x_stage13_with_scoring": 19.1,
+  "stage13_active_minutes": 52.9,
+  "stage13_rate_M_per_h": 3.4,
+  "est_hours_no_margin": 16.8,
+  "est_days_2x_margin": 1.4,
+  "caveat": "Stage 13 rate includes its own truth/test scoring and ledger overhead; G=12, the sealed domains and the 1,648-run gate differ from Stage 13, so the rate is an order-of-magnitude estimate"
+ }
+}

@@ -1,5 +1,7 @@
 # CAIN-42 Stage 15: preregistration proposal, revision 2
 
+**REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED.**
+
 **Status: UNFROZEN. UNAUTHORIZED. AWAITING HUMAN REVIEW. NOT EXECUTED.**
 
 - No SHA-256 freeze exists and no Ed25519 grant has been requested or issued. NO AUTHORIZATION → NO EXECUTION.
@@ -24,9 +26,10 @@ Stage 15 is **confirmatory** for the hypotheses listed in `03_HYPOTHESIS_TEST_MA
 | R1 | First-order self-improvement | H1: final truth gain over the start program > 0 and ≥ SESOI, on truth tasks with new salts |
 | R2 | Functional inheritance | H4a–c: V beats U, S and E at equal recipient compute, plus H4d functional ablation, plus blinded truth scoring |
 | R2T | Transferable inheritance | R2, plus H5 on sealed untouched domains (set A) |
-| R4 | Sustained recursion (first-order) | H2: sustained truth gain from generation 4 to 12 and second-or-later truth-confirmed retains, both above the A0B0C0 baseline and the A/A reference |
+| RS | Improved search process (effect of a **human-designed** intervention, not self-improvement) | H3a–c: main effects of A, B, C on P1 |
+| R4 | Sustained multi-cycle first-order improvement (not recursion of the improver) | H2: sustained truth gain from generation 4 to 12 and second-or-later truth-confirmed retains, both above the A0B0C0 baseline and the A/A reference |
 | R5 | Transferable improvement capability (one hop) | H6a–c: the learned process state raises the recipient's *improvement rate* on sealed domain set B, against naive, scrambled and yoked states; H6d manipulation check passes |
-| R6 | Second-order RSI | R5, plus H7 experimental dose-response, plus H8 two-hop persistence, plus H9 independent reproduction by a different operator |
+| R6 | Second-order improvement of a bounded search process (the rung previously called "second-order RSI") | R5, plus H7 experimental dose-response, plus H8 two-hop persistence, plus H9 independent reproduction by a different operator |
 
 Lineage records, primitive usage counts, retain counts without truth scoring, code complexity and passing software tests are **never** evidence for any rung.
 
@@ -106,7 +109,7 @@ Lineage records, primitive usage counts, retain counts without truth scoring, co
 
 ### Design
 
-- 8 cells, paired by replicate. **n = 48 replicates** (SAP §3: computed n = 22; 48 still holds 80% power if the pilot SD is up to 1.5× the Stage 14 value).
+- 8 cells, paired by replicate. **n = 48 replicates** (SAP §3: computed n = 22 by the normal formula, 25 by the t formula; 48 holds 80% power if the true SD is up to about 1.45× the Stage 14 value, not 1.5× as first stated; see `08_AUDIT_2026-12-22.md` C2).
 - Plus the A/A twins from §2.2.
 
 ### Endpoints
@@ -127,7 +130,7 @@ Lineage records, primitive usage counts, retain counts without truth scoring, co
   - the clone rate and its correlation with available gain [E6].
 - **Optional diagnostic D1, oracle gate.** 48 lineages identical to A1B1C1, except that the retain decision uses a separate oracle suite of 1,200 runs per finalist.
   - It sits outside the equal-compute claims and is labelled as an upper bound.
-  - If even D1 shows no sustained improvement, gate power cannot be the binding constraint.
+  - If even D1 shows no sustained improvement, gate power is unlikely to be the *only* binding constraint at that oracle resolution (1,200 runs per finalist is not a perfect gate).
 
 ## 4. Part II: functional inheritance
 
@@ -169,7 +172,7 @@ Lineage records, primitive usage counts, retain counts without truth scoring, co
   - U ≈ S > E means operator availability. It is not inheritance.
   - V > U, S, E with a failed ablation means an unexplained benefit. It is not functional inheritance.
 
-## 5. Part III: transplantation, improvement of the improver
+## 5. Part III: transplantation (tests of transferable improvement capability)
 
 ### Systems and transfer artifact [B10–B13, B18]
 
@@ -279,4 +282,7 @@ Null and inconclusive results are published with the same prominence as positive
 - RSI: EXPERIMENTAL
 - LEVEL E: NOT ESTABLISHED
 - SECOND-ORDER RSI: NOT SUPPORTED
+- INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED
 - Stage 15: UNFROZEN, UNAUTHORIZED.
+
+Open corrections required before freeze are listed in `08_AUDIT_2026-12-22.md` §4.

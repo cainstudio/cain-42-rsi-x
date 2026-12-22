@@ -1,5 +1,7 @@
 # Stage 15 rev2: unresolved methodological risks
 
+**REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED.**
+
 **UNFROZEN. UNAUTHORIZED.**
 
 The redesign does not remove the risks below. Each one has a severity rating, a mitigation (where one exists), and what happens to the claims if the risk materialises.
@@ -26,6 +28,8 @@ The redesign does not remove the risks below. Each one has a severity rating, a 
 | U18 | **Engineering defects** in the large amount of new code | MAJOR | Unit tests, smoke tests, A/A identity, analysis validation, the verifier | A bug found after unsealing makes the affected verdicts INCONCLUSIVE (SAP §8) |
 
 ## Expected-outcome note (stated before any data)
+
+These are **hypotheses, not findings**. They must not influence data collection, exclusion, analysis or verdict assignment, which are governed only by the frozen SAP. They are recorded so that hindsight cannot reframe the results.
 
 Given Stage 13 and Stage 14, the most probable outcomes are:
 

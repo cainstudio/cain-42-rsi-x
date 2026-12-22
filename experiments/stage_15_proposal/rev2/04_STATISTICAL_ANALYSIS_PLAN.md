@@ -1,5 +1,7 @@
 # Stage 15 rev2: statistical analysis plan (SAP)
 
+**REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED.**
+
 **UNFROZEN. UNAUTHORIZED.** This plan becomes binding only once a frozen copy has been hashed and granted. After freeze, any change is a documented deviation, never an edit.
 
 ## 1. Units, clustering and dependence
@@ -40,8 +42,8 @@ All figures can be reproduced with `python3 -I power15.py`.
 **Part I.**
 - The main-effect contrast in a 2×2×2 design has SD = paired SD / 2 = 0.0127.
 - Per-test α = 0.05/3/3. With power 0.8 the computed n is 22.
-- **Chosen n = 48.** That keeps 80% power if the true SD is 1.5× the Stage 14 value.
-- The simple contrast A1B1C1 vs A0B0C0 (H2) at n = 48 has lower power. This is disclosed: H2 is powered for about 0.015 truth gain, not 0.01, at α_fam/2. If the pilot shows that H2 needs more, n is raised.
+- **Chosen n = 48.** The t-based n is 25. 48 keeps 80% power up to about 1.45× the Stage 14 SD; 1.5× needs 51 (audit C2; Monte Carlo power at 1.5× and n = 48: 0.77).
+- The simple contrast A1B1C1 vs A0B0C0 (H2) at n = 48 has lower power. This is disclosed: H2 is powered (0.8) for about 0.013 truth gain, not 0.01, at α_fam/2; power at 0.01 is about 0.51, and 0.01 needs n = 82 (audit C1; the earlier figure 0.015 was a calculation error). If the pilot shows that H2 needs more, n is raised.
 
 **Parts II and III.**
 - Each claim needs 3 conjunctive tests. Per-test power is set to 0.8^(1/3) = 0.928, so that joint power is ≥ 0.8 (an independence approximation; positively correlated tests do better).

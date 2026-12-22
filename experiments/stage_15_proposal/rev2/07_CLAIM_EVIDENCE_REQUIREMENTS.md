@@ -1,5 +1,7 @@
 # Stage 15 rev2: evidence required before any claim
 
+**REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED.**
+
 **UNFROZEN. UNAUTHORIZED.**
 
 **Shared preconditions.** Every claim below also requires all of the following. If any one is missing, the claim is **not permitted**.
@@ -11,6 +13,18 @@
 - **(P-e)** The fresh-anonymous-clone verifier reproduces every number exactly.
 - **(P-f)** All failures, exclusions, deviations and partial results are published.
 - **(P-g)** Worst-case and complete-case analyses agree.
+- **(P-h)** Any claim not independently reproduced (everything except R6) must carry the words "single preregistered experiment, not independently reproduced".
+
+## The six distinct claim types
+
+| # | Claim type | Rung | Kept separate because |
+|---|---|---|---|
+| 1 | First-order improvement | R1 (and R4 for multi-cycle) | Improving task programs is not improving the improver |
+| 2 | Improved search-process capability | RS (H3a–c) | Factors A, B and C are **human-designed**; a positive effect shows a better human-designed process, not self-improvement |
+| 3 | Functional inheritance | R2 / R2T | Reuse of validated content, at equal recipient compute |
+| 4 | Transfer of improvement capability | R5 | A learned *process state* raises improvement rate in fresh lineages on sealed domains |
+| 5 | Two-hop recursive improvement of improvers | H8 within R6 | The improved improver's own learned state must help a further generation |
+| 6 | Independent reproduction | H9 | Different human operator, different machine; self-verification never counts |
 
 ## Functional inheritance (R2)
 
@@ -29,13 +43,13 @@
 - V > S alone;
 - improved retain counts without truth scoring.
 
-**Wording permitted if met:** "functional inheritance demonstrated at equal recipient compute in CAIN-42 search domains". Efficiency over re-search needs E24 as well.
+**Wording permitted if met:** "functional inheritance supported at equal recipient compute in CAIN-42 search domains (single preregistered experiment, not independently reproduced)". Efficiency over re-search needs E24 as well.
 
 ## Transferable inheritance (R2T)
 
 Requires R2 plus H5 on sealed domain set A, where set A satisfies §2.5.
 
-## Recursive improvement, first order sustained (R4)
+## Sustained multi-cycle first-order improvement (R4)
 
 **Required:**
 - H2a: P2, the generation-4 → 12 truth gain, A1B1C1 > A0B0C0, outside the A/A range.
@@ -61,7 +75,7 @@ Requires R2 plus H5 on sealed domain set A, where set A satisfies §2.5.
 - transfer of incumbents or solutions;
 - a donor-count correlation.
 
-## Second-order RSI (R6)
+## Second-order improvement of a bounded search process (R6; the "second-order RSI" rung)
 
 **Required:**
 - R5;
@@ -86,4 +100,5 @@ Requires R2 plus H5 on sealed domain set A, where set A satisfies §2.5.
 | AGI: NOT ESTABLISHED | **Unchanged by any Stage 15 outcome.** No result in this design bears on AGI |
 | RSI: EXPERIMENTAL | Unchanged unless R6 is met. Even then, only the bounded R6 wording above is allowed, never an unqualified "RSI established" |
 | LEVEL E: NOT ESTABLISHED | Unchanged by Stage 15. Changing it needs a criterion defined and reviewed separately |
+| INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED | Changes only after H9 passes with a different human operator on a different machine |
 | SECOND-ORDER RSI: NOT SUPPORTED | May change only if R6 is met in full. With R5 alone it becomes "NOT ESTABLISHED (one-hop transfer of improvement capability observed)" |

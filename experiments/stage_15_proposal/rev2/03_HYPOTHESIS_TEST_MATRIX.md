@@ -1,5 +1,7 @@
 # Stage 15 rev2: hypothesis-to-test matrix
 
+**REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED.**
+
 **UNFROZEN. UNAUTHORIZED.**
 
 ## Notation
@@ -43,7 +45,7 @@
 | H6c | …beats an equal-exposure process with credit decoupled | III, vs T-yoked | IR | as H6a | 130 | as H6a | as H6a | "Running vs learning from improvement" |
 | H6d | The donor process actually changed (precondition) | III donors | ‖θ_learned − θ_naive‖ | Threshold τ, fixed from the pilot | 130 | Fails → Part III NOT TESTABLE | — | B13 |
 | H7 | Dose-response | III, α ∈ {0, 0.25, 0.5, 1} | IR | Paired trend (donor-clustered slope), α_fam | 130 | Slope CI within ±0.3 per unit α, or slope < 0 | Otherwise | R6 |
-| H8 | The improved improver yields improved improvers (two hop) | III, Hop2-learned vs Hop2-naive | IR | Paired, α_fam; effect ≥ 50% of the H6a effect | 130 | Equivalence within ±0.3, or hop-2 effect < 50% of hop-1 with CI upper bound < 50% | Otherwise | Recursion requirement |
+| H8 | The transplant benefit persists to a second hop (recipient's learned state helps fresh recipients) | III, Hop2-learned vs Hop2-naive | IR | Paired, α_fam; effect ≥ 50% of the H6a effect | 130 | Equivalence within ±0.3, or hop-2 effect < 50% of hop-1 with CI upper bound < 50% | Otherwise | Recursion requirement |
 | H9 | Independent reproduction of H6a–c and H8 | R, new salts, new donors, different operator | IR | IUT at α = 0.05 | 102 | Any component fails, or direction reversed | Underpowered or incomplete | I6 |
 
 ## Claim dependencies
@@ -53,6 +55,7 @@
 | R1 | H1 |
 | R2 | H4a ∧ H4b ∧ H4c ∧ H4d |
 | R2T | R2 ∧ H5 |
+| RS | H3a, H3b, H3c, each separately (human-designed intervention effects; not self-improvement) |
 | R4 | H2a ∧ H2b |
 | R5 | H6d ∧ H6a ∧ H6b ∧ H6c |
 | R6 | R5 ∧ H7 ∧ H8 ∧ H9 |

@@ -1,0 +1,49 @@
+{
+ "R_reproduction_III_conj3_alpha05": {
+  "n": 101
+ },
+ "I_main_effect": {
+  "sd": 0.0127,
+  "alpha_per_test": 0.005555555555555556,
+  "power": 0.8,
+  "n": 22,
+  "n_if_sd_x1.5": 48,
+  "n_equivalence": 24
+ },
+ "II_conjunctive_3": {
+  "sd": 0.0238,
+  "alpha_per_test": 0.016666666666666666,
+  "power_per_test": 0.9283177667225558,
+  "n": 85,
+  "n_equivalence": 66
+ },
+ "III_conjunctive_3": {
+  "sd": 0.878,
+  "alpha_per_test": 0.016666666666666666,
+  "power_per_test": 0.9283177667225558,
+  "n": 128,
+  "n_equivalence": 100
+ }
+}
+[  0]   3.16 M  Pre-freeze: variance pilot, 16 reps x 8 cells + A/A twins of 000 and ABC (160 lineages x 12 gen)
+[  0]   1.32 M  Pre-freeze: gate null calibration, 400 null generations x {C off, C on}
+[  0]   0.79 M  Pre-freeze: 20 kill/resume ledger smoke runs (small)
+[  A]   7.59 M  Part I factorial 8 cells x 48 x 12 gen
+[  A]   0.63 M  Part I seed-crossed A/A twins: reps 0-15 x {000, ABC} x 12 gen
+[  A]   1.62 M  Part III donor top-up: extra A+B+C lineages to 130 donors
+[  A]   6.86 M  Part III recipients: learned/naive/scrambled/yoked x 130 x 8 gen
+[  A]   3.43 M  Part III dose arms alpha 0.25, 0.5 x 130 x 8 gen
+[  A]   3.43 M  Part III two-hop: hop2-learned, hop2-naive x 130 x 8 gen
+[  B]   1.70 M  Part II library pool: 86 independent library-learning lineages x 12 gen
+[  B]   6.80 M  Part II recipients V/U/S/E x 86 x 12 gen
+[  B]   4.54 M  Part II-T transfer recipients V/U/S/E x 86 x 8 gen (sealed set A)
+[  R]   2.02 M  Reproduction donors: 102 new A+B+C lineages x 12 gen
+[  R]   8.07 M  Independent reproduction: Part III core 4 cells + two-hop 2 cells x 102 x 8 gen
+[opt]   2.33 M  Optional D1 oracle-gate diagnostic: 48 x 12 gen x (1648 + 2400 oracle-suite runs)
+[opt]   1.90 M  Optional E24 compute-amortisation arm: 48 x 24 gen
+tier 0: 5.27 M
+tier A: 23.56 M
+tier B: 13.04 M
+tier R: 10.09 M
+tier opt: 4.23 M
+all required tiers (0+A+B+R): 51.96 M search runs; +~10% truth/transfer scoring = 57.2 M
