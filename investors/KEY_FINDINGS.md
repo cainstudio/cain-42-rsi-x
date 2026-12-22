@@ -96,6 +96,23 @@ Verification from a fresh anonymous clone: 19/19 checks, including re-execution 
 | What blocks it? | No sealed evaluation domains yet; no independent operator identified; no external statistical review done; a human decision is needed on the verdict rule (as written, a true effect exactly at the minimum meaningful size is declared SUPPORTED only about half the time) |
 | Expected outcome, stated in advance | The most likely results are first-order improvement supported, the interventions small or inconclusive, and inheritance and transplant null or inconclusive. These are hypotheses, not findings |
 
+## 3f. Stage 15 rev4 review and rev5 handoff (2026-12-22; preparation for independent review, not a result)
+
+[Handoff](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-rev5-handoff-2026-12-22/experiments/stage_15_proposal/rev5_handoff/STAGE15_EXTERNAL_REVIEW_HANDOFF.md) · [questions for the reviewer](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-rev5-handoff-2026-12-22/experiments/stage_15_proposal/rev5_handoff/STAGE15_EXTERNAL_REVIEW_QUESTIONS.md) · [operator decision docket](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-rev5-handoff-2026-12-22/experiments/stage_15_proposal/rev5_handoff/STAGE15_INDEPENDENT_OPERATOR_DECISION_DOCKET.md) · [roadmap](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-rev5-handoff-2026-12-22/experiments/stage_15_proposal/rev5_handoff/STAGE15_CORRECTIVE_ACTION_ROADMAP.md) · [rev4 blocker register](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-rev4-review-2026-12-22/experiments/stage_15_proposal/rev4/STAGE15_BLOCKER_REGISTER.md) · [rev4 audit](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-rev4-review-2026-12-22/experiments/stage_15_proposal/rev4/STAGE15_INDEPENDENT_STATISTICAL_AUDIT.md).
+
+**Status: REVIEW-ONLY — NOT FROZEN — NOT AUTHORIZED. No Stage 15 experiment, pilot or calibration has run. No external reviewer or independent operator has been identified.**
+
+| Question | Answer |
+|---|---|
+| What did rev4 find? | The authoring AI re-checked the rev3 design with independent methods (still not independent review). rev3's main power figures reproduced, but five new problems appeared: H2b has power 0.649 and H5 joint power 0.569 (both too low); the stated programme-wide error control is not delivered (worst case 0.067 instead of 0.05); the missing-data rule drops power from 0.80 to 0.47 with 2.5% missing; rev3's gate-calibration rule would accept a gate with a true 5% false-retain rate up to 12.4% of the time; the library-similarity signature mislabels 32.9% of matches on real Stage 13 primitives |
+| What was built? | A custody mechanism for sealed test domains (signed ledger, operator-signed access, aggregate-only results, leak scans), tested 31/31 with a throwaway synthetic domain. **No sealed domain exists.** The 12 experiment components still to be built have contract tests written; **0 are implemented** |
+| What is the rev5 handoff? | A self-contained brief an outside scientist can use without the authors' help; 14 questions they must answer with reasons and evidence (including whether the design should run at all); a docket of nine decisions for an independent operator, every decision and signature field left blank; and a roadmap showing that most remaining blockers need people, methodological decisions or data, not more code |
+| Blockers | None closed. 15 OPEN; X8 (the two-hop test, and so any second-order claim) NOT TESTABLE at this budget |
+| Is it ready? | Ready to hand to a human reviewer. **Not** ready for a pilot or for preregistration |
+| Verification | Fresh anonymous clones: rev4 40/40 at `884c80c`, rev5 40/40 at `e96baed`. These checks show the documents are intact and the calculations reproducible, not that any hypothesis is true |
+
+The next milestone is an outside reviewer finding weaknesses the authors missed, and the authors responding to them openly.
+
 ## 4. Governance engineering that holds up under attack (Stages 10.13 and 10.14)
 - **10.12 failed, and that was disclosed**: restarts were rejected, and later runs deadlocked.
 - **10.13** fixed both root causes. In 3/3 real runs: the process is SIGKILLed between G0 and G1, a fresh process recovers G0

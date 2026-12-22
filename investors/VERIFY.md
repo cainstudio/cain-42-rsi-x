@@ -49,5 +49,13 @@ python3 -I -B experiments/stage_15_proposal/rev3/verify15_rev3.py .   # about 8 
 ```
 This re-runs every power, threshold, audit and numerical-test script and compares the output byte for byte. A pass shows the proposal is intact and its arithmetic reproducible. It does not show that any hypothesis is true.
 
+## 6. Stage 15 rev4 review and rev5 handoff (documents and calculations, not experimental evidence)
+```bash
+git checkout campaign-governed-rsi-stage15-rev5-handoff-2026-12-22
+python3 -I -B experiments/stage_15_proposal/rev5_handoff/verify15_rev5.py .   # seconds; expected "passed": 40, "total": 40 with --remote, 35 without
+python3 -I -B experiments/stage_15_proposal/rev4/verify15_rev4.py .           # about 7 minutes, run as root; expected 36/36 (40/40 with --remote on the rev4 branch)
+```
+The rev5 check confirms the handoff is complete, consistent with the rev4 outputs, leaves every operator decision and signature blank, and changes nothing earlier. A pass is not a review.
+
 ## Independent replication
 None has been reported. To submit one, follow [`EXTERNAL_REPLICATION_PACKAGE.md`](../EXTERNAL_REPLICATION_PACKAGE.md).
