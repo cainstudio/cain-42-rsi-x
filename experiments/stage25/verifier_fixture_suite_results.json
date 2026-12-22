@@ -1,0 +1,99 @@
+{
+  "schema": "rsix.stage25_1.fixture_suite.v1",
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "all_passed": true,
+  "results": [
+    {
+      "name": "valid_positive",
+      "ok": true,
+      "detail": "exit=0 errors=[]"
+    },
+    {
+      "name": "invalid_signature",
+      "ok": true,
+      "detail": "exit=1 errors=['invalid_signature']"
+    },
+    {
+      "name": "payload_hash_mismatch",
+      "ok": true,
+      "detail": "exit=1 errors=['payload_hash_mismatch', 'invalid_signature']"
+    },
+    {
+      "name": "altered_payload_file",
+      "ok": true,
+      "detail": "exit=1 errors=['payload_hash_mismatch']"
+    },
+    {
+      "name": "wrong_operation",
+      "ok": true,
+      "detail": "exit=1 errors=['operation_mismatch']"
+    },
+    {
+      "name": "wrong_target",
+      "ok": true,
+      "detail": "exit=1 errors=['target_mismatch']"
+    },
+    {
+      "name": "wrong_actor",
+      "ok": true,
+      "detail": "exit=1 errors=['actor_mismatch']"
+    },
+    {
+      "name": "wrong_policy_hash",
+      "ok": true,
+      "detail": "exit=1 errors=['policy_hash_mismatch']"
+    },
+    {
+      "name": "expired_receipt",
+      "ok": true,
+      "detail": "exit=1 errors=['receipt_expired']"
+    },
+    {
+      "name": "missing_execution_record_required",
+      "ok": true,
+      "detail": "exit=1 errors=['missing_execution_record_required']"
+    },
+    {
+      "name": "altered_execution_result",
+      "ok": true,
+      "detail": "exit=1 errors=['altered_execution_result_hash_mismatch']"
+    },
+    {
+      "name": "missing_external_checkpoint_required",
+      "ok": true,
+      "detail": "exit=1 errors=['missing_external_checkpoint_required']"
+    },
+    {
+      "name": "checkpoint_not_externally_anchored",
+      "ok": true,
+      "detail": "exit=1 errors=['checkpoint_not_externally_anchored']"
+    },
+    {
+      "name": "checkpoint_merkle_root_mismatch",
+      "ok": true,
+      "detail": "exit=1 errors=['checkpoint_merkle_root_mismatch']"
+    },
+    {
+      "name": "replay_duplicate_consumption",
+      "ok": true,
+      "detail": "exit=1 errors=['prev_hash_mismatch_at_2', 'receipt_replayed_duplicate_consumption']"
+    },
+    {
+      "name": "revoked_receipt",
+      "ok": true,
+      "detail": "exit=1 errors=['receipt_revoked']"
+    },
+    {
+      "name": "broken_hash_chain",
+      "ok": true,
+      "detail": "exit=1 errors=['entry_hash_mismatch_at_0']"
+    },
+    {
+      "name": "receipt_absent_from_ledger",
+      "ok": true,
+      "detail": "exit=1 errors=['receipt_not_in_ledger_log']"
+    }
+  ]
+}

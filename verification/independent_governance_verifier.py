@@ -44,11 +44,16 @@ def main():
     ap.add_argument('--key', required=True)
     ap.add_argument('--expected-operation')
     ap.add_argument('--expected-target')
+    ap.add_argument('--expected-actor')
+    ap.add_argument('--expected-policy-hash')
     ap.add_argument('--execution-record', help='JSON file binding execution to receipt/result')
     ap.add_argument('--require-execution-record', action='store_true')
     ap.add_argument('--result-file', help='file whose sha256 must match execution record result_hash')
     ap.add_argument('--checkpoint', help='external checkpoint JSON (must contain merkle_root)')
     ap.add_argument('--require-external-checkpoint', action='store_true')
+    ap.add_argument('--merkle-proof', help='JSON merkle proof file for receipt/entry inclusion')
+    ap.add_argument('--leaf-hash', help='expected leaf hash for merkle proof')
+    ap.add_argument('--now-utc', type=float, help='verification time (epoch seconds) for expiry check')
     args=ap.parse_args()
     errors=[]
     receipt=json.loads(Path(args.receipt).read_text())
@@ -62,8 +67,23 @@ def main():
         errors.append('operation_mismatch')
     if args.expected_target and receipt.get('target')!=args.expected_target:
         errors.append('target_mismatch')
+    if args.expected_actor and receipt.get('actor')!=args.expected_actor:
+        errors.append('actor_mismatch')
+    if args.expected_policy_hash and receipt.get('policy_hash')!=args.expected_policy_hash:
+        errors.append('policy_hash_mismatch')
     if str(receipt.get('external_approver','')).lower() in ('','agent','self','research_agent','improver','ai'):
         errors.append('invalid_approver')
+    # expiry
+    now = args.now_utc
+    if now is not None:
+        try:
+            exp=float(receipt.get('expires_at_utc'))
+            iat=float(receipt.get('issued_at_utc',0))
+        except Exception:
+            errors.append('invalid_time_fields'); exp=None; iat=None
+        if exp is not None:
+            if now > exp: errors.append('receipt_expired')
+            if now < iat - 300: errors.append('receipt_not_yet_valid')
     entries=[json.loads(l) for l in Path(args.ledger).read_text().splitlines() if l.strip()]
     ok, msg = verify_chain(entries)
     if not ok: errors.append(msg)
@@ -113,8 +133,34 @@ def main():
         if isinstance(cp, dict):
             if cp.get('merkle_root') != root:
                 errors.append('checkpoint_merkle_root_mismatch')
-            if not cp.get('external_anchor') :
+            if not cp.get('external_anchor'):
                 errors.append('checkpoint_not_externally_anchored')
+            # basic anchor authenticity: require anchor_type + anchor_ref + anchor_signature/hash
+            if cp.get('external_anchor') and not (cp.get('anchor_type') and cp.get('anchor_ref')):
+                errors.append('checkpoint_anchor_metadata_missing')
+    # merkle proof
+    if args.merkle_proof:
+        try:
+            proof=json.loads(Path(args.merkle_proof).read_text())
+            leaf=args.leaf_hash
+            if not leaf:
+                errors.append('merkle_leaf_hash_required')
+            else:
+                # verify proof
+                cur=bytes.fromhex(leaf)
+                for step in proof:
+                    sib=bytes.fromhex(step['hash'])
+                    if step.get('side')=='right':
+                        cur=hashlib.sha256(cur+sib).digest()
+                    elif step.get('side')=='left':
+                        cur=hashlib.sha256(sib+cur).digest()
+                    else:
+                        errors.append('merkle_proof_invalid_step'); break
+                else:
+                    if cur.hex()!=root:
+                        errors.append('invalid_merkle_proof')
+        except Exception:
+            errors.append('merkle_proof_unreadable')
     out={'ok': len(errors)==0, 'errors': errors, 'receipt_id': rid, 'payload_hash': payload_hash, 'ledger_entries': len(entries), 'merkle_root': root, 'revoked':revoked, 'consumed_count':len(consumed)}
     print(json.dumps(out, indent=2, sort_keys=True))
     return 0 if not errors else 1

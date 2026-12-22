@@ -1,0 +1,78 @@
+{
+  "schema": "rsix.stage25_1.acceptance_matrix.v1",
+  "commit": "456efaf",
+  "rows": [
+    {
+      "criterion": "Signature verification",
+      "test": "valid+invalid signature fixtures",
+      "verdict": "PASS",
+      "note": "invalid_signature rejected"
+    },
+    {
+      "criterion": "Payload/result binding",
+      "test": "payload mismatch + altered result fixtures",
+      "verdict": "PASS",
+      "note": "payload_hash_mismatch / altered_execution_result_hash_mismatch"
+    },
+    {
+      "criterion": "Actor/policy/operation/target binding",
+      "test": "wrong actor/policy/op/target fixtures",
+      "verdict": "PASS",
+      "note": "intended reasons"
+    },
+    {
+      "criterion": "Expiry",
+      "test": "expired fixture",
+      "verdict": "PASS",
+      "note": "receipt_expired"
+    },
+    {
+      "criterion": "Revocation",
+      "test": "revoked fixture",
+      "verdict": "PASS",
+      "note": "receipt_revoked"
+    },
+    {
+      "criterion": "Replay/duplicate consumption",
+      "test": "duplicate consumption fixture",
+      "verdict": "PASS",
+      "note": "receipt_replayed_duplicate_consumption (also chain break in naive fixture)"
+    },
+    {
+      "criterion": "Execution-record required/binding",
+      "test": "missing + bound fixtures",
+      "verdict": "PASS",
+      "note": "missing_execution_record_required; bound accepted"
+    },
+    {
+      "criterion": "Ledger continuity/absence",
+      "test": "broken chain + absent ledger fixtures",
+      "verdict": "PASS",
+      "note": "entry_hash_mismatch_at_0 / receipt_not_in_ledger_log"
+    },
+    {
+      "criterion": "External checkpoint required/anchoring/root",
+      "test": "missing/no-anchor/root-mismatch fixtures",
+      "verdict": "PARTIAL",
+      "note": "metadata/root checks; no cryptographic external anchor verification"
+    },
+    {
+      "criterion": "Merkle proof validity",
+      "test": "option added",
+      "verdict": "NOT_RUN",
+      "note": "no fixture in this suite"
+    },
+    {
+      "criterion": "Full adversarial combinations/mutation matrix",
+      "test": "required by mandate",
+      "verdict": "NOT_RUN",
+      "note": "not completed"
+    },
+    {
+      "criterion": "Clean-environment reproduction",
+      "test": "required",
+      "verdict": "NOT_RUN",
+      "note": "not executed"
+    }
+  ]
+}

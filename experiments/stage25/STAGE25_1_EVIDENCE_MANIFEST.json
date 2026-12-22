@@ -1,0 +1,26 @@
+{
+  "schema": "rsix.stage25_1.evidence_manifest.v1",
+  "commit": "456efaf",
+  "files": [
+    {
+      "path": "experiments/stage25/STAGE25_1_EXECUTION_REPORT.md",
+      "sha256": "425ff5ab47366792090d69fbccd5b2d3f6e7b24bbdf1adb9b5da3e3959be41b5"
+    },
+    {
+      "path": "experiments/stage25/STAGE25_1_ACCEPTANCE_MATRIX.json",
+      "sha256": "80c0b191f8e217772d5684eebc82bdb6ae07b3681d236ae376052ddb31cfebd2"
+    },
+    {
+      "path": "experiments/stage25/run_verifier_fixture_suite.py",
+      "sha256": "cf3178dea4061978aa23092e8b7055c7b4d54d76ea14dd1c4da1c89fb75a32bc"
+    },
+    {
+      "path": "experiments/stage25/verifier_fixture_suite_results.json",
+      "sha256": "9677a07161ec5746f00517e85bd8f41531ca0553771d827cf20c84cf5f9a5563"
+    },
+    {
+      "path": "verification/independent_governance_verifier.py",
+      "sha256": "2d24342aa658cfeab28de4b5b1fa1105fc4669fdabff342cb5241f9f36346405"
+    }
+  ]
+}
