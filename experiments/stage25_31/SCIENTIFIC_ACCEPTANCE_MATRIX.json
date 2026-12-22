@@ -1,0 +1,20 @@
+{
+  "schema":"rsix.stage25_31.acceptance_matrix.v1",
+  "gates":{
+    "A_baseline_provenance_reconciliation":"PASS",
+    "B_g0_g1_mechanism_audit":"PARTIAL",
+    "C_primary_improver_quality_endpoint":"PARTIAL",
+    "D_matched_experimental_arms":"PASS (design)",
+    "E_equal_compute_opportunity_enforcement":"PARTIAL (design)",
+    "F_causal_inheritance_isolation":"PARTIAL (design)",
+    "G_untouched_holdout_protection":"PARTIAL (design)",
+    "H_g0_g1_g2_generational_design":"PARTIAL (design)",
+    "I_transfer_evaluation":"PARTIAL (design)",
+    "J_statistical_preregistration_completeness":"PARTIAL (draft)",
+    "K_sample_size_power_rationale":"NOT_RUN/BLOCKED",
+    "L_independent_reproduction_design":"PARTIAL",
+    "M_governance_authorization_compatibility":"PASS (bounded)",
+    "N_artifact_integrity_freeze_verification":"PARTIAL"
+  },
+  "confirmatory_execution_authorized": false
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "rsix.stage25_31.preregistration.draft.v1",
+  "status": "DRAFT_NOT_FROZEN",
+  "confirmatory_execution_authorized": false,
+  "baseline_commit": "81af79e",
+  "frozen_historical_diagnostic_prereg_sha256": "f9f7dbe4416e61e83c65a55112d5749cfb3368aaba0cae7e959dc4b91449e961",
+  "primary_hypothesis": "Candidate improver G1 yields >= SESOI higher successor-improver validated yield than frozen G0 under equal compute/opportunities on untouched confirmatory holdouts.",
+  "primary_endpoint": "paired_delta_successor_improver_yield (G1-G0)",
+  "sesoi": "TBD_BY_PILOT_POWER_ANALYSIS",
+  "arms": ["G0_BASELINE","G1_CANDIDATE","RANDOM_MATCHED","NO_INHERITANCE"],
+  "controls": {"equal_compute": true, "equal_task_exposure": true, "equal_eval_opportunities": true, "independent_scoring": true},
+  "holdouts": {"status": "NOT_SEALED"},
+  "seeds": {"status": "TBD"},
+  "statistics": {"test": "paired bootstrap/delta CI (TBD)", "alpha": 0.05, "multiplicity": "Holm (planned)", "missing_data": "predeclare; invalid runs preserved"},
+  "stop_rules": {"no_post_hoc_threshold_changes": true, "no_tuning_on_confirmatory_holdouts": true},
+  "blocking_requirements": ["SESOI/power justification", "sealed holdouts", "independent seed plan", "governance authorization for confirmatory run"]
+}

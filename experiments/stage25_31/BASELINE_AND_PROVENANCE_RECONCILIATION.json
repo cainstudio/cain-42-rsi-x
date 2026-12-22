@@ -1,0 +1,9 @@
+{
+  "schema": "rsix.stage25_31.baseline_reconciliation.v1",
+  "verified_head": "81af79e",
+  "stage_25_30_reported_starting_baseline": "2bf4634",
+  "stage_25_29_reported_final_head": "5563192",
+  "explanation": "2bf4634 was an actual earlier commit (README snapshot) present in ancestry; later stage commits advanced HEAD through 5563192..81af79e. No rewrite detected; discrepancy is reporting/reference drift, not missing ancestry.",
+  "frozen_diagnostic_prereg_sha256": "f9f7dbe4416e61e83c65a55112d5749cfb3368aaba0cae7e959dc4b91449e961",
+  "operation_auth_py_unchanged": true
+}

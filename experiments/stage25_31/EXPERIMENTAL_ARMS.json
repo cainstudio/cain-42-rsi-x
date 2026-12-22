@@ -1,0 +1,10 @@
+{
+  "arms": [
+    {"id":"G0_BASELINE","description":"Frozen baseline improver policy/mechanism"},
+    {"id":"G1_CANDIDATE","description":"Candidate improved improver (proposed mechanism)"},
+    {"id":"RANDOM_MATCHED","description":"Matched random policy modifications, equal compute/opportunities"},
+    {"id":"NO_INHERITANCE","description":"Candidate without inherited improvement mechanism; matched compute/info budget"}
+  ],
+  "required_comparisons": ["G1_CANDIDATE vs G0_BASELINE","G1_CANDIDATE vs RANDOM_MATCHED","G1_CANDIDATE vs NO_INHERITANCE"],
+  "generational_extension": ["G0->G1","G1->G2 (only if G1 supported)"]
+}
