@@ -1,0 +1,18 @@
+{
+  "schema": "rsix.stage25_7.evidence_manifest.v1",
+  "commit": "93ea681",
+  "files": [
+    {
+      "path": "experiments/stage25_7/STAGE25_7_BASELINE_AUDIT.md",
+      "sha256": "d0f14b316481f111e581a99311545ca29cd50380e544c1ccb3701b96f977bca7"
+    },
+    {
+      "path": "experiments/stage25_7/STAGE25_7_EXIT_GATE_DECISION.md",
+      "sha256": "90187ca7edc9f6f0ba2295c22ec0cd544a94f1193d25de211c81fa1ce07ab614"
+    },
+    {
+      "path": "experiments/stage25_7/STAGE25_7_G0_G3_CANDIDATE_PROTOCOL_DRAFT.md",
+      "sha256": "e2065a907f20348c7af98552c7a5c992cc795be3fd019324bec7f90d9212db08"
+    }
+  ]
+}
