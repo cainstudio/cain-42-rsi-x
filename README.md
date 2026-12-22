@@ -22,13 +22,15 @@ See: [`stage19/STAGE19_FINAL_CLOSURE_REPORT.md`](stage19/STAGE19_FINAL_CLOSURE_R
 
 ## RSI-X GUARDRAILS AND EVIDENCE BOUNDARIES
 
-**Status:** AGI: NOT ESTABLISHED. RSI-X CLOSURE: NOT ESTABLISHED. IMPROVER IMPROVEMENT: NOT SUPPORTED. CAUSAL INHERITANCE: NOT ESTABLISHED. REPEATED RECURSION: NOT ESTABLISHED. EXTERNAL REPLICATION: NOT ESTABLISHED. STAGE 42: NOT ESTABLISHED.
+**Status:** AGI: NOT ESTABLISHED. RSI: EXPERIMENTAL. RSI-X CLOSURE: NOT ESTABLISHED. IMPROVER IMPROVEMENT: NOT SUPPORTED. CAUSAL INHERITANCE: NOT ESTABLISHED. REPEATED RECURSION: NOT ESTABLISHED. EXTERNAL REPLICATION: NOT ESTABLISHED. STAGE 42: NOT ESTABLISHED.
+
+**Independent holdout custody: NOT ESTABLISHED. Evaluator independence: NOT ESTABLISHED.** Stage 25.35 adds local technical isolation, tested with fixture data. No confirmatory experiment has been run.
 
 - **No authorization, no execution.** Protected operations require signed, scoped authorization; default-deny.
 - **Human/independent authorization boundary.** Self-approval/agent approval forbidden by policy.
 - **Immutable historical evidence.** Negative/failed/interrupted results preserved.
 - **No retroactive prereg changes.** Confirmatory prereg must be frozen before execution.
-- **No confirmatory holdout access during development.** Holdout separation required (currently BLOCKED for confirmatory freeze).
+- **No confirmatory holdout access during development.** Live confirmatory use is disabled in code (`mode_not_enabled`).
 - **Equal compute/opportunity required** for comparative claims.
 - **Independent scoring required** for confirmatory claims.
 - **No automatic promotion of failed generations.**
@@ -37,7 +39,12 @@ See: [`stage19/STAGE19_FINAL_CLOSURE_REPORT.md`](stage19/STAGE19_FINAL_CLOSURE_R
 
 | Claim | Required evidence | Current status | Evidence location |
 |---|---|---|---|
-| Governance enforcement | Adversarial auth/execution tests | PARTIAL (local bounded) | `governance/`, `tests/governance/`, `experiments/stage25_12/` |
+| Governance enforcement | Adversarial auth/execution tests | PARTIAL (local bounded) | `governance/`, `tests/governance/`, `experiments/stage25_35/GOVERNANCE_SCOPE_AUDIT.md` |
+| Evaluation authorization | Scoped single-use grants, adversarial tests | PARTIAL (fixture mode only) | `independent_eval/grants.py`, scenarios A03–A07, A22 |
+| Local holdout isolation | Executable custody, adversarial tests | PARTIAL (single operator has root) | `independent_eval/custodian.py`, scenarios A01, A02, A16–A18, A23, A24 |
+| Independent holdout custody | Custodian outside the project | NOT ESTABLISHED | `experiments/stage25_35/EXTERNAL_CUSTODIAN_REQUIREMENTS.md` |
+| Local evaluator separation | Separate processes, adversarial tests | PARTIAL (same author, same host) | `independent_eval/`, scenarios A08–A15, A19–A21 |
+| Evaluator independence | Evaluation by an unrelated party | NOT ESTABLISHED | `experiments/stage25_35/EVALUATOR_ARCHITECTURE.md` |
 | Successor-improver improvement | Frozen, powered, independent confirmatory experiment | NOT SUPPORTED | `experiments/stage25_33/`, `experiments/stage25_32/` |
 | Causal inheritance | Controlled inheritance ablations | NOT ESTABLISHED | `experiments/stage25_32/CAUSAL_INHERITANCE_AUDIT.md` |
 | Repeated recursion | Multiple successful successor-improver generations | NOT ESTABLISHED | — |
@@ -46,7 +53,22 @@ See: [`stage19/STAGE19_FINAL_CLOSURE_REPORT.md`](stage19/STAGE19_FINAL_CLOSURE_R
 | External replication | Unrelated external research group | NOT ESTABLISHED | — |
 | Full RSI-X closure | All required scientific + governance gates | NOT ESTABLISHED | `stage19/`, `experiments/stage25_*/` |
 
-Machine-checkable registry: `experiments/stage25_33/CLAIM_REGISTRY.json` (verifier: `python3 scripts/verify_claim_registry.py`).
+### Evaluation boundary (Stage 25.35)
+
+- **Holdout.** A custodian process under its own uid holds the tasks, labels and observation keys. It publishes commitments before any evaluation and allows one confirmatory session, even after a crash. Its hash-chained log is mirrored to a witness process.
+- **Evaluator.** Each candidate runs in a fresh process with no network, no writable files and no labels. It gets observations through a pipe, within a budget the custodian enforces. Two scorers, an adjudicator and an analyst run under separate uids and sign their records. Gaps and disagreements make a session invalid.
+- **Authorization.** Sealing, evaluation, label access, release and backup each need a signed grant bound to exact hashes. Grants expire, can be revoked and work once.
+- **Trust boundary.** Whoever has root on the host can defeat all of this. That is why it is isolation and not custody.
+- **Test results.** 24 attack scenarios: 13 PASS, 11 PARTIAL, 0 FAIL ([details](experiments/stage25_35/ADVERSARIAL_TEST_RESULTS.md)). PARTIAL means every check passed but a gap in coverage is disclosed.
+- **Known weakness in earlier campaigns.** The older in-process evaluator lets a candidate that passes the repository's own validator read the labels, giving zero regret with no oracle calls (A19). A text search found no use of this in the stored inventions or generations. New confirmatory work must not use that evaluator.
+
+```bash
+sudo python3 -B -m tests.independent_eval.run_suite          # all scenarios, each also with its defence removed
+python3 -B -m unittest tests.independent_eval.test_unprivileged
+python3 scripts/verify_claim_registry.py                     # registry vs README vs evidence
+```
+
+Machine-checkable registry: `experiments/stage25_33/CLAIM_REGISTRY.json`. Report: `experiments/stage25_35/STAGE25_35_FINAL_REPORT.md`.
 
 ## Latest evidence snapshot (2026-12-22, branch `stage19-full-rsi-closure-2026-12-22`)
 

@@ -1,0 +1,65 @@
+{
+  "schema": "rsix.stage25_35.acceptance_matrix.v1",
+  "gates": {
+    "A_baseline_and_historical_integrity": {
+      "status": "PARTIAL",
+      "explanation": "Commit, ancestry, frozen preregistration, pilot data and main checksums verified. Some older manifests do not match and Stage 25.34 lists documents that were never published. Recorded, not altered."
+    },
+    "B_holdout_architecture_quality": {
+      "status": "PASS",
+      "explanation": "Three options compared; the strongest feasible one chosen and labelled as isolation, not custody."
+    },
+    "C_actual_custody_implementation": {
+      "status": "PARTIAL",
+      "explanation": "Working and attacked, but with fixture data only, and local root can read everything."
+    },
+    "D_external_custody_status": {
+      "status": "BLOCKED",
+      "explanation": "Needs a person or organisation outside the project. None exists. Remote transport is also not built."
+    },
+    "E_evaluator_separation": {
+      "status": "PARTIAL",
+      "explanation": "Seven steps run as separate processes with separate uids. One author wrote them all and one operator runs them."
+    },
+    "F_evaluator_adversarial_resistance": {
+      "status": "PARTIAL",
+      "explanation": "No scenario failed. Disclosed gaps include collusion, equivalent duplicates, kernel exploits and executor lies before release."
+    },
+    "G_governance_authorization": {
+      "status": "PARTIAL",
+      "explanation": "Every new operation has its own tested grant. Stage 25.30 authorization does not cover them, no live authorization exists, and three gaps remain in the older layer."
+    },
+    "H_sesoi_review_readiness": {
+      "status": "PARTIAL",
+      "explanation": "Protocol written. SESOI stays NOT JUSTIFIED: no reviewers, no value evidence, and no pilot on the real endpoint."
+    },
+    "I_claim_registry_integrity": {
+      "status": "PASS",
+      "explanation": "Bad paths fixed, seven evidence levels, tamper tests."
+    },
+    "J_readme_consistency": {
+      "status": "PASS",
+      "explanation": "README table and status lines are compared with the registry by the verifier."
+    },
+    "K_clean_clone_reproducibility": {
+      "status": "PASS",
+      "explanation": "Full suite and verifiers pass in a clean clone on the same host. That is local reproduction only."
+    },
+    "L_independent_review_readiness": {
+      "status": "PARTIAL",
+      "explanation": "Code, tests and commands are ready to review. No reviewer has been named and no review has happened."
+    }
+  },
+  "confirmatory_execution_authorized": false,
+  "confirmatory_experiment_executed": false,
+  "scientific_status": {
+    "AGI": "NOT ESTABLISHED",
+    "RSI": "EXPERIMENTAL",
+    "RSI-X CLOSURE": "NOT ESTABLISHED",
+    "SUCCESSOR-IMPROVER IMPROVEMENT": "NOT SUPPORTED",
+    "CAUSAL INHERITANCE": "NOT ESTABLISHED",
+    "REPEATED RECURSION": "NOT ESTABLISHED",
+    "EXTERNAL REPLICATION": "NOT ESTABLISHED",
+    "STAGE 42": "NOT ESTABLISHED"
+  }
+}

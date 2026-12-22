@@ -1,30 +1,142 @@
 {
-  "schema": "rsix.claim_registry.v1",
-  "policy": "A claim may be marked SUPPORTED only when required evidence artifacts exist, hashes match, and required verification commands pass. Scientific claims require independent reproduction/replication evidence as specified.",
+  "schema": "rsix.claim_registry.v2",
+  "policy": "Documents alone support only ARCHITECTURE_SPECIFIED. The last three levels need outside parties and human review; the verifier refuses them. No status may exceed PARTIAL without outside verification.",
   "claims": [
     {
       "id": "governance_enforcement",
       "claim": "Governance enforcement (default-deny, receipt-bound execution)",
       "status": "PARTIAL",
-      "required_evidence": ["governance/receipt.py","governance/gateway.py","governance/ledger.py","tests/governance/test_governance_lifecycle.py","experiments/stage25_12/STAGE25_12_UNAUTHORIZED_EXECUTION_RESULTS.json"],
-      "verification_commands": ["PYTHONPATH=. python3 -m unittest discover -s tests/governance -v"],
-      "limitations": "Local bounded scope; no OS-isolated key custody/HSM; not full protected-path coverage; no external security review."
+      "required_evidence": [
+        "governance/receipt.py",
+        "governance/gateway.py",
+        "governance/ledger.py",
+        "tests/governance/test_governance_lifecycle.py",
+        "experiments/stage25_12/STAGE25_12_UNAUTHORIZED_EXECUTION_RESULTS.json"
+      ],
+      "verification_commands": [
+        "PYTHONPATH=. python3 -m unittest discover -s tests/governance -v"
+      ],
+      "limitations": "Local bounded scope; no OS-isolated key custody/HSM; not full protected-path coverage; no external security review. Stage 25.35 confirmed three gaps by test: the gateway allows replay when no ledger is attached, HMAC lets any verifier forge receipts, and ledger tail truncation is undetected.",
+      "readme_label": "Governance enforcement",
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_30/GOVERNANCE_EXIT_DECISION.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "YES",
+          "evidence": [
+            "governance/receipt.py",
+            "governance/gateway.py",
+            "governance/ledger.py"
+          ]
+        },
+        "LOCALLY_TESTED": {
+          "state": "YES",
+          "evidence": [
+            "tests/governance/test_governance_lifecycle.py"
+          ]
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "PARTIAL",
+          "evidence": [
+            "tests/governance/test_adversarial_bypass.py",
+            "experiments/stage25_35/GOVERNANCE_SCOPE_AUDIT.md"
+          ],
+          "tests": [
+            "tests/governance",
+            "tests/independent_eval/test_unprivileged.py"
+          ]
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
     },
     {
       "id": "successor_improver_improvement",
       "claim": "Successor-improver improvement over frozen baseline",
       "status": "NOT_SUPPORTED",
-      "required_evidence": ["experiments/stage25_33/SESOI_JUSTIFICATION.md","experiments/stage25_33/POWER_AND_SAMPLE_SIZE.md"],
+      "required_evidence": [
+        "experiments/stage25_33/dev_pilot_results.json",
+        "experiments/stage25_32/SESOI_JUSTIFICATION.md",
+        "experiments/stage25_32/SAMPLE_SIZE_AND_POWER_ANALYSIS.md"
+      ],
       "verification_commands": [],
-      "limitations": "Stage 25.33 dev pilot negative (delta -0.05894). SESOI not justified. No confirmatory prereg frozen/executed."
+      "limitations": "Stage 25.33 dev pilot negative (delta -0.05894). SESOI not justified. No confirmatory prereg frozen/executed.",
+      "readme_label": "Successor-improver improvement",
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_31/SCIENTIFIC_HYPOTHESIS.md",
+            "experiments/stage25_31/PRIMARY_ENDPOINT_SPEC.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "NO"
+        },
+        "LOCALLY_TESTED": {
+          "state": "NO"
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
     },
     {
       "id": "causal_inheritance",
       "claim": "Causal inheritance of improved improver mechanism",
       "status": "NOT_ESTABLISHED",
-      "required_evidence": ["experiments/stage25_33/CAUSAL_INHERITANCE_AUDIT.md"],
+      "required_evidence": [
+        "experiments/stage25_32/CAUSAL_INHERITANCE_AUDIT.md"
+      ],
       "verification_commands": [],
-      "limitations": "No controlled ablation execution showing causal effect under matched compute."
+      "limitations": "No controlled ablation execution showing causal effect under matched compute.",
+      "readme_label": "Causal inheritance",
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_31/CAUSAL_INHERITANCE_ABLATION.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "NO"
+        },
+        "LOCALLY_TESTED": {
+          "state": "NO"
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
     },
     {
       "id": "repeated_recursion",
@@ -32,7 +144,34 @@
       "status": "NOT_ESTABLISHED",
       "required_evidence": [],
       "verification_commands": [],
-      "limitations": "No preregistered multi-generation confirmatory evidence."
+      "limitations": "No preregistered multi-generation confirmatory evidence.",
+      "readme_label": "Repeated recursion",
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_31/GENERATIONAL_TEST_SPEC.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "NO"
+        },
+        "LOCALLY_TESTED": {
+          "state": "NO"
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
     },
     {
       "id": "transfer",
@@ -40,7 +179,34 @@
       "status": "NOT_ESTABLISHED",
       "required_evidence": [],
       "verification_commands": [],
-      "limitations": "Existing transfer evidence synthetic only."
+      "limitations": "Existing transfer evidence synthetic only.",
+      "readme_label": "Transfer",
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_31/TRANSFER_EVALUATION_SPEC.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "NO"
+        },
+        "LOCALLY_TESTED": {
+          "state": "NO"
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
     },
     {
       "id": "independent_reproduction",
@@ -48,7 +214,34 @@
       "status": "NOT_ESTABLISHED",
       "required_evidence": [],
       "verification_commands": [],
-      "limitations": "Only local clean-clone checks performed; not independent external reproduction."
+      "limitations": "Only local clean-clone checks performed; not independent external reproduction.",
+      "readme_label": "Independent reproduction",
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_31/INDEPENDENT_REPRODUCIBILITY_SPEC.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "NO"
+        },
+        "LOCALLY_TESTED": {
+          "state": "NO"
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
     },
     {
       "id": "external_replication",
@@ -56,7 +249,31 @@
       "status": "NOT_ESTABLISHED",
       "required_evidence": [],
       "verification_commands": [],
-      "limitations": "No external replication."
+      "limitations": "No external replication.",
+      "readme_label": "External replication",
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "NO"
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "NO"
+        },
+        "LOCALLY_TESTED": {
+          "state": "NO"
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
     },
     {
       "id": "full_rsi_x_closure",
@@ -64,7 +281,305 @@
       "status": "NOT_ESTABLISHED",
       "required_evidence": [],
       "verification_commands": [],
-      "limitations": "Multiple required gates NOT RUN/NOT SUPPORTED/NOT ESTABLISHED."
+      "limitations": "Multiple required gates NOT RUN/NOT SUPPORTED/NOT ESTABLISHED.",
+      "readme_label": "Full RSI-X closure",
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "NO"
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "NO"
+        },
+        "LOCALLY_TESTED": {
+          "state": "NO"
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
+    },
+    {
+      "id": "holdout_custody_local",
+      "claim": "Holdout protected by local technical isolation (uid, namespaces, signed grants, witnessed log)",
+      "status": "PARTIAL",
+      "readme_label": "Local holdout isolation",
+      "required_evidence": [
+        "independent_eval/custodian.py",
+        "independent_eval/witness.py",
+        "independent_eval/grants.py",
+        "experiments/stage25_35/ADVERSARIAL_TEST_MATRIX.json"
+      ],
+      "verification_commands": [
+        "python3 -B -m tests.independent_eval.run_suite --only A01,A02,A16,A17,A18,A23,A24"
+      ],
+      "limitations": "Not independent custody: one operator with root controls custodian, witness, authority key and host. Fixture data only.",
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_35/HOLDOUT_ARCHITECTURE_COMPARISON.md",
+            "experiments/stage25_35/HOLDOUT_THREAT_MODEL.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "YES",
+          "evidence": [
+            "independent_eval/custodian.py",
+            "independent_eval/witness.py"
+          ]
+        },
+        "LOCALLY_TESTED": {
+          "state": "YES",
+          "evidence": [
+            "tests/independent_eval/scenarios.py"
+          ]
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_35/ADVERSARIAL_TEST_MATRIX.json"
+          ],
+          "scenarios": [
+            "A01",
+            "A02",
+            "A16",
+            "A17",
+            "A18",
+            "A23",
+            "A24"
+          ]
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
+    },
+    {
+      "id": "independent_holdout_custody",
+      "claim": "Holdout held by a custodian independent of the project",
+      "status": "NOT_ESTABLISHED",
+      "readme_label": "Independent holdout custody",
+      "required_evidence": [
+        "experiments/stage25_35/EXTERNAL_CUSTODIAN_REQUIREMENTS.md",
+        "independent_eval/external_custody.py"
+      ],
+      "verification_commands": [],
+      "limitations": "No external custodian exists. The evidence checker can never return ESTABLISHED.",
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_35/EXTERNAL_CUSTODIAN_REQUIREMENTS.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "NO"
+        },
+        "LOCALLY_TESTED": {
+          "state": "NO"
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
+    },
+    {
+      "id": "evaluator_separation_local",
+      "claim": "Candidate generation separated from execution, scoring, adjudication and analysis",
+      "status": "PARTIAL",
+      "readme_label": "Local evaluator separation",
+      "required_evidence": [
+        "independent_eval/sandbox.py",
+        "independent_eval/executor.py",
+        "independent_eval/scorer_a.py",
+        "independent_eval/scorer_b.py",
+        "independent_eval/adjudicator.py",
+        "independent_eval/analyst.py"
+      ],
+      "verification_commands": [
+        "python3 -B -m tests.independent_eval.run_suite --only A08,A09,A10,A11,A12,A13,A14,A15,A19,A20,A21"
+      ],
+      "limitations": "All roles were written by the same author and run on one host. Legacy campaigns do not use this path; their in-process evaluator can leak labels (A19).",
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_35/EVALUATOR_ARCHITECTURE.md",
+            "experiments/stage25_35/EVALUATOR_THREAT_MODEL.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "YES",
+          "evidence": [
+            "independent_eval/executor.py",
+            "independent_eval/sandbox.py",
+            "independent_eval/analyst.py"
+          ]
+        },
+        "LOCALLY_TESTED": {
+          "state": "YES",
+          "evidence": [
+            "tests/independent_eval/scenarios.py"
+          ]
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_35/ADVERSARIAL_TEST_MATRIX.json"
+          ],
+          "scenarios": [
+            "A08",
+            "A09",
+            "A10",
+            "A11",
+            "A12",
+            "A13",
+            "A14",
+            "A15",
+            "A19",
+            "A20",
+            "A21"
+          ]
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
+    },
+    {
+      "id": "evaluator_independence",
+      "claim": "Evaluation performed by a party independent of the candidate's authors",
+      "status": "NOT_ESTABLISHED",
+      "readme_label": "Evaluator independence",
+      "required_evidence": [
+        "experiments/stage25_35/EVALUATOR_ARCHITECTURE.md"
+      ],
+      "verification_commands": [],
+      "limitations": "Internal role separation is not independence.",
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_35/EVALUATOR_ARCHITECTURE.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "NO"
+        },
+        "LOCALLY_TESTED": {
+          "state": "NO"
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
+    },
+    {
+      "id": "evaluation_authorization",
+      "claim": "Every new protected evaluation operation needs a scoped, expiring, single-use signed grant",
+      "status": "PARTIAL",
+      "readme_label": "Evaluation authorization",
+      "required_evidence": [
+        "independent_eval/grants.py",
+        "experiments/stage25_35/GOVERNANCE_SCOPE_AUDIT.md"
+      ],
+      "verification_commands": [
+        "python3 -B -m tests.independent_eval.run_suite --only A03,A04,A05,A06,A07,A22",
+        "python3 -B -m unittest tests.independent_eval.test_unprivileged.GrantTests"
+      ],
+      "limitations": "Only TEST_FIXTURE mode exists. The authority key is a throwaway key on the same host; no live authorization has been issued.",
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_35/GOVERNANCE_SCOPE_AUDIT.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "YES",
+          "evidence": [
+            "independent_eval/grants.py"
+          ]
+        },
+        "LOCALLY_TESTED": {
+          "state": "YES",
+          "evidence": [
+            "tests/independent_eval/scenarios.py",
+            "tests/independent_eval/test_unprivileged.py"
+          ]
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_35/ADVERSARIAL_TEST_MATRIX.json"
+          ],
+          "scenarios": [
+            "A03",
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A22"
+          ]
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
     }
+  ],
+  "evidence_level_order": [
+    "ARCHITECTURE_SPECIFIED",
+    "PROTOTYPE_IMPLEMENTED",
+    "LOCALLY_TESTED",
+    "ADVERSARIALLY_TESTED",
+    "INDEPENDENTLY_VERIFIED",
+    "INDEPENDENTLY_REPRODUCED",
+    "EXTERNALLY_REPLICATED"
   ]
 }

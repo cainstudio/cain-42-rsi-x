@@ -1,0 +1,47 @@
+{
+  "schema": "rsix.stage25_35.baseline.v1",
+  "repository": "https://github.com/cainstudio/cain-42-rsi-x",
+  "branch": "stage19-full-rsi-closure-2026-12-22",
+  "branch_note": "The mission text names 'stage19-full-rsi-closure'. No such branch exists on the remote; the dated branch holds the named starting commit.",
+  "starting_commit": "30d7e0f1150096a7f025490c9728112ec0e67c6c",
+  "remote_head_at_start": "30d7e0f1150096a7f025490c9728112ec0e67c6c",
+  "working_tree_at_start": "one untracked directory, experiments/campaign4f10/, left untouched and not published",
+  "ci_at_start": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51182917853 (success)",
+  "verified_in_clean_clone": {
+    "offline_verifier": "65/65 checks",
+    "tamper_tests": "3/3 detected",
+    "governance_tests": "25 passed",
+    "verifier_fixture_suite": "18/18",
+    "verification/SHA256SUMS.txt": "626/626 match"
+  },
+  "frozen_preregistration": {
+    "file": "experiments/campaign4f19/PREREG_DIAGNOSTIC_V2.json",
+    "sha256": "f9f7dbe4416e61e83c65a55112d5749cfb3368aaba0cae7e959dc4b91449e961",
+    "matches": true
+  },
+  "pilot_preserved": {
+    "file": "experiments/stage25_33/dev_pilot_results.json",
+    "effect": -0.05894222932416464,
+    "reported_sd": 0.05419892790075425,
+    "n": 10
+  },
+  "discrepancies_found": [
+    "Stage 25.34 report lists architecture, threat-model, evaluator and claim-audit documents. Its directory contains only the report.",
+    "CLAIM_REGISTRY cited three nonexistent files; the verifier did not check them. Corrected in this stage.",
+    "185 entries in the stage 23 to 25.32 manifests: 180 match, 5 do not. Two refer to PRIMARY_ENDPOINT_SPEC.md, whose correction Stage 25.32 documents; one is a manifest hashing itself; two refer to source files whose hashes differ (governance/launcher.py, stage25_13/run_generate_status_governed.py).",
+    "Older per-campaign SHA256SUMS files do not fully match, using the better of the two possible base paths: baseline_snapshot 7 of 136, campaign4b 3 of 23, campaign4c 1 of 19, campaign4f6 1 of 6. Not investigated further and not altered.",
+    "operation_auth.py, reported as untouched by several stages, is not in the repository history. Local copy sha256 693bb116c53e2c7a1495b17d3299ced0092f0a91eee70d0244bb9cfa089d2bfd, unchanged by this stage."
+  ],
+  "existing_code_weaknesses_confirmed_by_execution": [
+    "A candidate accepted by validate_program can read hidden labels through the pull callback in evaluator.py: zero regret with zero oracle calls (scenario A19). A text search of inventions/ and generations/ for getattr, __self__ and qualities found no match.",
+    "ExecutionGateway without a ledger permits replay; HMAC receipts can be forged by any verifier; ledger tail truncation is undetected (ExistingGovernanceGaps)."
+  ],
+  "files_changed_outside_this_stage": [
+    "README.md",
+    "experiments/stage25_33/CLAIM_REGISTRY.json",
+    "scripts/verify_claim_registry.py",
+    "verification/SHA256SUMS.txt"
+  ],
+  "governance_code_modified": false,
+  "historical_results_modified": false
+}

@@ -1,0 +1,38 @@
+name: evaluation-boundary
+
+on:
+  push:
+    branches: [main, master, "stage*", "campaign*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  adversarial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Adversarial scenarios and defence-removal controls (root needed for uid separation)
+        run: sudo "$(which python)" -B -m tests.independent_eval.run_suite --out "$RUNNER_TEMP/matrix.json"
+  unprivileged:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Grants, governance gaps, external custody, claim-registry tampering
+        run: python -B -m unittest tests.independent_eval.test_unprivileged
+      - name: Governance tests
+        run: PYTHONPATH=. python -B -m unittest discover -s tests/governance
+      - name: Claim registry against README and evidence
+        run: python scripts/verify_claim_registry.py
+      - name: Stage 25.35 manifest
+        run: python experiments/stage25_35/build_manifest.py --check
