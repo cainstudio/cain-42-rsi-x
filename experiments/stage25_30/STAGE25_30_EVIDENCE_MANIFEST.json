@@ -1,0 +1,26 @@
+{
+  "schema": "rsix.stage25_30.evidence_manifest.v1",
+  "commit": "2bf4634",
+  "files": [
+    {
+      "path": "experiments/stage25_30/GOVERNANCE_ACCEPTANCE_MATRIX.json",
+      "sha256": "61f75cefcb81e7033d9beca1cda513f83b5d5e45d6eb1f32c4e953ecac544723"
+    },
+    {
+      "path": "experiments/stage25_30/GOVERNANCE_EXIT_DECISION.md",
+      "sha256": "678317fe36bc22d7c975ae63a394fed4d143f0fce15b7c797f7a400f8b106cf5"
+    },
+    {
+      "path": "experiments/stage25_30/RECOVERY_OUTCOME_RESULTS.json",
+      "sha256": "73054f9125da6df7faf160bb8cb74af05cd33a3e2a6502c514fc79e33ce5588c"
+    },
+    {
+      "path": "experiments/stage25_30/SCIENTIFIC_RSI_X_TRANSITION_PLAN.md",
+      "sha256": "098fd5939d11f9285875588d4c61d9dd8f0105be4e1b271dfd16041f3daa4c38"
+    },
+    {
+      "path": "experiments/stage25_30/STAGE25_30_FINAL_REPORT.md",
+      "sha256": "113a1223d95565c36559155975979322bcad5cf022930da3b99972909b8f4aeb"
+    }
+  ]
+}

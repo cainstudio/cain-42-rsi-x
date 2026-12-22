@@ -1,0 +1,22 @@
+{
+  "schema":"rsix.stage25_30.governance_acceptance_matrix.v1",
+  "gates":{
+    "A_baseline_preservation":"PASS",
+    "B_critical_crash_window_validation":"PARTIAL",
+    "C_independent_reconstruction":"PARTIAL",
+    "D_already_committed_behavior":"PASS (bounded)",
+    "E_ambiguous_partial_handling":"PASS (bounded UNKNOWN)",
+    "F_safe_reconciliation":"PASS (bounded)",
+    "G_no_false_completion":"PASS (tested cases)",
+    "H_no_unsafe_automatic_replay":"PASS (tested cases)",
+    "I_independent_post_crash_verifier":"PARTIAL",
+    "J_verifier_tamper_resistance":"PARTIAL",
+    "K_cross_process_recovery_concurrency":"NOT_RUN",
+    "L_database_wal_integrity":"PARTIAL",
+    "M_governance_acceptance_matrix":"PASS",
+    "N_formal_governance_exit_decision":"PASS (CONDITIONAL_GO bounded)",
+    "O_scientific_transition_plan":"PASS",
+    "P_fresh_clone_reproducibility":"NOT_RUN (this head)",
+    "Q_final_head_ci":"NOT_RUN (this head)"
+  }
+}

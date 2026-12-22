@@ -1,0 +1,9 @@
+{
+  "schema": "rsix.stage25_30.recovery_outcome_results.v1",
+  "baseline": "2bf4634",
+  "outcomes": [
+    {"case":"already_committed_after_completion","exec_state":"COMPLETED","classifier":"ALREADY_COMMITTED","auto_rerun":false,"receipt_reused":false},
+    {"case":"sigkill_after_started","signal":"SIGKILL","rc":-9,"exec_state":"STARTED","classifier":"UNKNOWN","auto_rerun":false,"false_completion":false},
+    {"case":"failed_terminal","exec_state":"FAILED","classifier":"SAFE_TO_RECONCILE","requires_new_authorization":true,"receipt_reused":false}
+  ]
+}
