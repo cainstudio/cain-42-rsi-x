@@ -1,0 +1,11 @@
+{
+  "schema": "rsix.stage25_33.prereg_dev_pilot.v1",
+  "status": "DEV_PILOT_NOT_CONFIRMATORY",
+  "baseline_commit": "f51b2e4",
+  "script": "run_campaign4_dev_pilot.py",
+  "config": "existing script defaults (N_TRIALS=10, N_CANDIDATES=8, EPS_PER_CANDIDATE=2, CONFIRM_EPISODES=2, seeds=[7,8])",
+  "primary_metric": "confirm_delta_guided_minus_random_mean",
+  "sesoi": "NOT_JUSTIFIED (pilot)",
+  "decision_rule": "DEV ONLY: no adoption, no confirmatory claim. Preserve result.",
+  "holdout_note": "development distribution as implemented by script; not a sealed confirmatory holdout."
+}
