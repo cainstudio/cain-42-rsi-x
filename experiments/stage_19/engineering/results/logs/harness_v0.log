@@ -1,0 +1,5 @@
+$ gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -DOLDAPI -DENGINE='"/root/stage19/repo/experiments/stage_19/engineering/engine_history/v0.c"' /root/stage19/repo/experiments/stage_19/engineering/harness.c -o /root/stage19/work/qual3/bin/h_v0 -lm -lpthread && /root/stage19/work/qual3/bin/h_v0 4 3
+--- stdout
+hash 55702191500fcbd2 lineages 28 runs 148777 ops 2423787082
+--- stderr
+--- exit 0

@@ -1,0 +1,721 @@
+{
+ "stage": 19,
+ "status": "DRAFT - NOT FROZEN",
+ "replicates": 10,
+ "families_per_stratum": 12,
+ "lineages_per_cell": 4,
+ "T": 6600,
+ "train_salt": "S19-TRAIN-DRAFT",
+ "beacon_min_lead_s": 300,
+ "strata": [
+  "T1_near",
+  "T2_size",
+  "T3_budget",
+  "T4_reward",
+  "T5_far"
+ ],
+ "shared_arms": [
+  "A",
+  "AA",
+  "H",
+  "RANDOM",
+  "D2",
+  "D4",
+  "D8"
+ ],
+ "alpha": 0.05,
+ "sesoi": 0.0035,
+ "sesoi_far": 0.1,
+ "families_of_tests": {
+  "primary": [
+   "P1",
+   "P2",
+   "P3"
+  ],
+  "transfer": [
+   "T:T2_size",
+   "T:T3_budget",
+   "T:T4_reward",
+   "T:T5_far"
+  ],
+  "generations": [
+   "LATE",
+   "G1-G0",
+   "G2-G1",
+   "G3-G2",
+   "G4-G3",
+   "G5-G4",
+   "G6-G5",
+   "G7-G6",
+   "G8-G7"
+  ],
+  "inheritance": [
+   "ABL proposal",
+   "ABL vocab",
+   "ABL alloc",
+   "ABL gate",
+   "ABL rule",
+   "ABL library",
+   "ABL scrambled"
+  ]
+ },
+ "grant_pubkey": "",
+ "contrasts": [
+  {
+   "name": "P1",
+   "a": "C",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "P2",
+   "a": "C",
+   "b": "B",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "P3",
+   "a": "C",
+   "b": "E",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "T:T1_near",
+   "a": "C",
+   "b": "A",
+   "strata": [
+    "T1_near"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "T:T2_size",
+   "a": "C",
+   "b": "A",
+   "strata": [
+    "T2_size"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "T:T3_budget",
+   "a": "C",
+   "b": "A",
+   "strata": [
+    "T3_budget"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "T:T4_reward",
+   "a": "C",
+   "b": "A",
+   "strata": [
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "T:T5_far",
+   "a": "C",
+   "b": "A",
+   "strata": [
+    "T5_far"
+   ],
+   "problem_class": null,
+   "unit": "G0_sd"
+  },
+  {
+   "name": "T:far-packing",
+   "a": "C",
+   "b": "A",
+   "strata": [
+    "T5_far"
+   ],
+   "problem_class": 1,
+   "unit": "quality"
+  },
+  {
+   "name": "T:far-dispatch",
+   "a": "C",
+   "b": "A",
+   "strata": [
+    "T5_far"
+   ],
+   "problem_class": 2,
+   "unit": "quality"
+  },
+  {
+   "name": "P3-far",
+   "a": "C",
+   "b": "E",
+   "strata": [
+    "T5_far"
+   ],
+   "problem_class": null,
+   "unit": "G0_sd"
+  },
+  {
+   "name": "B-A far",
+   "a": "B",
+   "b": "A",
+   "strata": [
+    "T5_far"
+   ],
+   "problem_class": null,
+   "unit": "G0_sd"
+  },
+  {
+   "name": "CB-B far",
+   "a": "CB",
+   "b": "B",
+   "strata": [
+    "T5_far"
+   ],
+   "problem_class": null,
+   "unit": "G0_sd"
+  },
+  {
+   "name": "E-A far",
+   "a": "E",
+   "b": "A",
+   "strata": [
+    "T5_far"
+   ],
+   "problem_class": null,
+   "unit": "G0_sd"
+  },
+  {
+   "name": "G1-G0",
+   "a": "S1",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "G2-G1",
+   "a": "S2",
+   "b": "S1",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "G3-G2",
+   "a": "S3",
+   "b": "S2",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "G4-G3",
+   "a": "S4",
+   "b": "S3",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "G5-G4",
+   "a": "S5",
+   "b": "S4",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "G6-G5",
+   "a": "S6",
+   "b": "S5",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "G7-G6",
+   "a": "S7",
+   "b": "S6",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "G8-G7",
+   "a": "C",
+   "b": "S7",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "G2-G0",
+   "a": "S2",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "G3-G0",
+   "a": "S3",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "G4-G0",
+   "a": "S4",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "G5-G0",
+   "a": "S5",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "G6-G0",
+   "a": "S6",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "G7-G0",
+   "a": "S7",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "G8-G0",
+   "a": "C",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "LATE",
+   "a": "C",
+   "b": "S4",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "C-D2",
+   "a": "C",
+   "b": "D2",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "D2-A",
+   "a": "D2",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "C-D4",
+   "a": "C",
+   "b": "D4",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "D4-A",
+   "a": "D4",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "C-D8",
+   "a": "C",
+   "b": "D8",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "D8-A",
+   "a": "D8",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "E-A",
+   "a": "E",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "B-A",
+   "a": "B",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "CB-B",
+   "a": "CB",
+   "b": "B",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "H-A",
+   "a": "H",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "C-H",
+   "a": "C",
+   "b": "H",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "RANDOM-A",
+   "a": "RANDOM",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "PLACEBO-A",
+   "a": "PLACEBO",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "C-PLACEBO",
+   "a": "C",
+   "b": "PLACEBO",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "NULL AA-A",
+   "a": "AA",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "ABL proposal",
+   "a": "C",
+   "b": "C-proposal",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "ABL vocab",
+   "a": "C",
+   "b": "C-vocab",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "ABL alloc",
+   "a": "C",
+   "b": "C-alloc",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "ABL gate",
+   "a": "C",
+   "b": "C-gate",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "ABL rule",
+   "a": "C",
+   "b": "C-rule",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "ABL library",
+   "a": "C",
+   "b": "C-library",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "ABL scrambled",
+   "a": "C",
+   "b": "C-scrambled",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "ABL only-library",
+   "a": "Conly-library",
+   "b": "A",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  }
+ ]
+}

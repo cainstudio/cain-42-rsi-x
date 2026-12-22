@@ -18,7 +18,7 @@ har("asan_ubsan_leak", "-g -O1 -fsanitize=address,undefined -fno-sanitize-recove
 har("tsan", "-g -O1 -fsanitize=thread", pre="setarch -R ")
 har("stack_uninit_pattern", "-O3 -march=native -ftrivial-auto-var-init=pattern"); har("fortify_strict", "-O2 -D_FORTIFY_SOURCE=3 -fstack-protector-all -Wall -Wextra -Wno-misleading-indentation")
 for v in ("v4", "v5", "v6"): har(v, "-O3 -march=native", src=H[v])
-for v in ("v0", "v1", "v3"): har(v, "-O3 -march=native", "24 3", src=H[v], expect="record")      # different ts/log semantics by declaration: recorded, not required equal
+for v in ("v0", "v1", "v3"): har(v, "-O3 -march=native", "4 3", src=H[v], expect="record")      # different ts/log semantics by declaration: recorded, not required equal
 T("gcc_analyzer", f"gcc -O1 -fanalyzer {base} -c {CUR} -o /dev/null 2>&1 | tee /dev/stderr | grep -c 'Wanalyzer' | sed 's/^/analyzer warnings: /'", expect="record")
 for v, p in ALL.items(): T(f"corpus:{v}", f"gcc -O3 -march=native {base} -shared -fPIC {p} -o {B}/{v}.so -lm -lpthread && {sys.executable} {E}/corpus.py {B}/{v}.so {OUT}/corpus_{v}.txt", p, expect="record")
 T("corpus:sse2", f"gcc -O3 -march=x86-64 {base} -shared -fPIC {CUR} -o {B}/sse2.so -lm -lpthread && {sys.executable} {E}/corpus.py {B}/sse2.so {OUT}/corpus_sse2.txt", expect="record")
@@ -30,8 +30,10 @@ def run(t):
     t0 = time.time(); r = subprocess.run(["bash", "-o", "pipefail", "-c", t["cmd"]], capture_output=True, text=True, timeout=570); o = r.stdout
     (OUT / "logs").mkdir(exist_ok=True); lg = OUT / "logs" / (t["name"].replace(":", "_") + ".log"); lg.write_text(f"$ {t['cmd']}\n--- stdout\n{o}--- stderr\n{r.stderr}--- exit {r.returncode}\n")
     h = o.split("hash ")[-1].split()[0] if "hash " in o else None
-    return {**t, "exit": r.returncode, "output_hash": h, "stdout_sha256": hashlib.sha256(o.encode()).hexdigest()[:16], "tail": o.strip()[-160:], "seconds": round(time.time() - t0, 1), "log": str(lg.relative_to(OUT))}
+    rec = {**t, "exit": r.returncode, "output_hash": h, "stdout_sha256": hashlib.sha256(o.encode()).hexdigest()[:16], "tail": o.strip()[-160:], "seconds": round(time.time() - t0, 1), "log": str(lg.relative_to(OUT))}
+    (OUT / "results").mkdir(exist_ok=True); (OUT / "results" / (t["name"].replace(":", "_") + ".json")).write_text(json.dumps(rec, indent=1)); return rec
 with cf.ThreadPoolExecutor(W) as ex: R = list(ex.map(run, tests))
+stable = all(sha(S / t["source"]) == t["source_sha256"] for t in tests)          # sources must not change while the suite runs
 ref = next(r["output_hash"] for r in R if r["name"] == "harness:v7")
 for r in R: r["pass"] = r["exit"] == r["expect_rc"] and (r["expect"] != "hash" or r["output_hash"] == ref)
 C = {v: (OUT / f"corpus_{v}.txt").read_text().split("\n")[:-1] for v in list(ALL) + ["sse2"]}; cmpx = {}
@@ -41,7 +43,7 @@ for v in C:
         tag = b.split()[1]; k = d.setdefault(tag, [0, 0]); k[0] += 1; k[1] += a != b
     cmpx[v] = {"cases": len(C[v]), "by_tag[total,differing_from_v7]": d, "differing": sum(x[1] for x in d.values())}
 must0 = {v: cmpx[v]["differing"] for v in ("v4", "v5", "v6", "sse2")}; neutral = {v: cmpx[v]["by_tag[total,differing_from_v7]"]["-"][1] for v in ("v0", "v1", "v3")}
-res = {"env": ENV, "harness_reference_hash": ref, "tests": R, "corpus_vs_v7": cmpx, "tags": "T uses ts (bandit), L uses log, W wearing arms; - none", "corpus_pass": not any(must0.values()) and not any(neutral.values()), "passed": sum(r["pass"] for r in R), "total": len(R)}
+res = {"env": ENV, "harness_reference_hash": ref, "tests": R, "corpus_vs_v7": cmpx, "tags": "T uses ts (bandit), L uses log, W wearing arms; - none", "sources_unchanged_during_run": stable, "corpus_pass": stable and not any(must0.values()) and not any(neutral.values()), "passed": sum(r["pass"] for r in R), "total": len(R)}
 (OUT / "QUALIFICATION.json").write_text(json.dumps(res, indent=1).replace(str(S) + "/", "").replace(str(OUT), "OUT"))
 for r in R: print("PASS" if r["pass"] else "FAIL", f"{r['name']:32s} rc {r['exit']} {r['seconds']:6.1f}s {r['output_hash'] or ''} {r['tail'].splitlines()[-1][:90] if r['tail'] else ''}")
-print("corpus: must be identical to v7", must0, "| cases without ts/log/wearing, old engines", neutral, "| v0/v1/v3 differing", {v: (cmpx[v]['differing'], cmpx[v]['by_tag[total,differing_from_v7]']) for v in ('v1', 'v3')}); print(res["passed"], "/", res["total"], "corpus_pass", res["corpus_pass"])
+print("corpus: must be identical to v7", must0, "| cases without ts/log/wearing, old engines", neutral, "| v0/v1/v3 differing", {v: (cmpx[v]['differing'], cmpx[v]['by_tag[total,differing_from_v7]']) for v in ('v1', 'v3')}); print("sources unchanged during run:", stable); print(res["passed"], "/", res["total"], "corpus_pass", res["corpus_pass"])

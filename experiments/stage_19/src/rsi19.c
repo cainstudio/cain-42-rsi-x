@@ -576,6 +576,7 @@ double score_single(const Family *f, uint64_t key, uint64_t seed, const Prog *p)
 /* gene groups = hypotheses about what limits the improver */
 enum { GP_PROP, GP_VOCAB, GP_ALLOC, GP_GATE, GP_RULE, GP_LIB, NGRP };
 static int gene_group(int i) { return i < G_FEAT ? GP_PROP : i < G_PCONST ? GP_VOCAB : i <= G_PINC || i == G_E || i == G_TOUR || i == G_FRESH ? GP_PROP : i == G_Z || i == G_BANK || i == G_POOL || i == G_VAL || i == G_VTOP ? GP_GATE : i <= G_SPT ? GP_ALLOC : -1; }
+int gene_group_of(int i) { return gene_group(i); }
 static const double GLO[NG] = {[G_K] = 2, [G_SCR] = 2, [G_REF] = 1, [G_FULL] = 0, [G_VTOP] = 1, [G_VAL] = 4, [G_Z] = -0.5, [G_E] = 1, [G_SPT] = 1, [G_TOUR] = 1};
 static double ghi(int i) {
     if (i < G_PCONST) return 50; if (i <= G_PINC) return 0.95;

@@ -1,0 +1,5 @@
+$ gcc -O3 -march=native -std=gnu11 -ffp-contract=off -fno-math-errno -shared -fPIC /root/stage19/repo/experiments/stage_19/engineering/engine_history/v1.c -o /root/stage19/work/qual3/bin/v1.so -lm -lpthread && /usr/bin/python3 /root/stage19/repo/experiments/stage_19/engineering/corpus.py /root/stage19/work/qual3/bin/v1.so /root/stage19/work/qual3/corpus_v1.txt
+--- stdout
+hash 7e198efda23ed799
+--- stderr
+--- exit 0

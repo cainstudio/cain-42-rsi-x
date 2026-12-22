@@ -1,0 +1,5 @@
+$ gcc -O3 -mavx2 -std=gnu11 -ffp-contract=off -fno-math-errno -DENGINE='"/root/stage19/repo/experiments/stage_19/src/rsi19.c"' /root/stage19/repo/experiments/stage_19/engineering/harness.c -o /root/stage19/work/qual3/bin/h_avx2 -lm -lpthread && /root/stage19/work/qual3/bin/h_avx2 24 2
+--- stdout
+hash 5f37925c81aff575 lineages 168 runs 841860 ops 12292161445
+--- stderr
+--- exit 0

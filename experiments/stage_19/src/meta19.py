@@ -48,7 +48,7 @@ class Ledger:
 
 def meta_lineage(arm, rep, T, fams, led, salt, log=None):
     G0 = X.genome(); inc = X.clone(G0); used = 0; gen = 0; path = [(0, X.genome_json(inc))]; nx = 1
-    wins = [1.0] * 6; trials = [2.0] * 6; pool = {}; ops = runs = 0.0
+    wins = [1.0] * 6; trials = [2.0] * 6; pool = {}; adopted = 0; ops = runs = 0.0
     def ev(gs, stage, n):
         """evaluate genomes on the same n fresh (family, seed) lineages; returns gains per genome"""
         nonlocal used, ops, runs
@@ -91,13 +91,17 @@ def meta_lineage(arm, rep, T, fams, led, salt, log=None):
             if lb > best: best, win = lb, o[j]
         led.write({"type": "metagen", "arm": arm, "rep": rep, "gen": gen, "used": used, "alloc": a, "hypothesis_weights": gw, "inc_gain": sum(v[0]) / len(v[0]), "gates": gates, "adopted": win,
                    "candidates": [{"group": X.GROUPS[g], "screen": S[i][0], "refine": Fs[o.index(i)][0] if i in o else None, "genome": hashlib.sha256(bytes(c)).hexdigest()[:16], "diff": diff(inc, c)} for i, (g, c) in enumerate(C)]})
-        if win is not None: inc = X.clone(C[win][1])
+        if win is not None: inc = X.clone(C[win][1]); adopted += 1
         gen += 1
         while nx <= 8 and used >= nx * T / 8 - a["cost"] / 2: path.append((used, X.genome_json(inc))); nx += 1
         if log: print(f"{arm} r{rep} g{gen} used {used} inc {sum(v[0])/len(v[0]):.4f} " + ("ADOPT " + gates[[g['cand'] for g in gates].index(win)]["group"] + f" {[g['val'] for g in gates if g['cand']==win][0]:+.4f}" if win is not None else "-"), flush=True)
     while len(path) < 9: path.append((used, X.genome_json(inc)))
-    out = {"arm": arm, "rep": rep, "T": T, "used": used, "metagens": gen, "runs": runs, "ops": ops, "path": path}
+    mot = [json.loads(k) for c, k in sorted(((c, k) for k, c in pool.items() if c >= 3), key=lambda z: (-z[0], z[1]))[:48]]
+    out = {"motifs": mot, "arm": arm, "rep": rep, "T": T, "used": used, "metagens": gen, "adopted": adopted, "runs": runs, "ops": ops, "path": path}
     led.write({"type": "final", **out}); return out
+
+def gene_groups():
+    return [None if (x := L.gene_group_of(i)) < 0 else X.GROUPS[x] for i in range(X.NG)]
 
 def diff(a, b):
     A, B = X.genome_json(a), X.genome_json(b); d = {k: [A["genes"][k], B["genes"][k]] for k in A["genes"] if A["genes"][k] != B["genes"][k]}

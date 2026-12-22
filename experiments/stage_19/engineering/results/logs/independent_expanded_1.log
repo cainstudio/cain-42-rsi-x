@@ -1,0 +1,5 @@
+$ /usr/bin/python3 /root/stage19/repo/experiments/stage_19/engineering/xcheck.py 1 6 14400
+--- stdout
+shard 1: 7200 runs, 0 mismatches, coverage {(0, 0, 0): 5892, (0, 2, 0): 327, (1, 0, 0): 654, (0, 0, 1): 327}
+--- stderr
+--- exit 0
