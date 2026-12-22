@@ -32,7 +32,7 @@ def main():
             assert LB == C["lineage_budget"]; train_replicate(r, C["T"], F.dev_families(), led, C["train_salt"], lambda o: print(f"rep {r} {o['arm']} cycles {o['metagens']} adopted {o['adopted']} used {o['used']} {time.time()-t:.0f}s", flush=True))
             o = nonmeta(r, C["T"], F.dev_families(), led, C["train_salt"]); print(f"rep {r} NONMETA {X.show(o['solver'][0])} dev {o['dev_score']:.4f} {time.time()-t:.0f}s", flush=True); usage(out / f"resources_train_rep{r}.json", t)
     elif phase == "final":
-        import drand19 as D; from eval19 import evaluate; rnd = int(sys.argv[3]); A = json.loads((S / "FINAL_ROUND.json").read_text())
+        import drand19 as D; from eval19 import arms_record, evaluate; rnd = int(sys.argv[3]); A = json.loads((S / "FINAL_ROUND.json").read_text())
         if rnd != A["round"]: deny("round differs from the committed announcement")
         if D.round_time(rnd) < A["announced_unix"] + C["beacon_min_lead_s"]: deny("round was too close to the announcement")
         if time.time() < D.round_time(rnd): deny("beacon round not yet published")
@@ -40,6 +40,7 @@ def main():
             if sha(S / p) != h: deny(f"training record {p} changed after the announcement")
         b = D.fetch(rnd); assert D.check_hash(b); (out / "beacon.json").write_text(json.dumps(b, indent=1)); key = hashlib.sha256(bytes.fromhex(b["randomness"]) + bytes.fromhex(sha(S / "prereg.json"))).hexdigest()
         meta = load_meta([S / p for p in A["training_sha256"]]); led = Ledger(out / "final_ledger.jsonl", g["max_runs_final"], {**hdr, "round": rnd, "key": key}); t = time.time()
+        (out / "arms.json").write_text(json.dumps(arms_record(meta), indent=1))
         with open(out / "rows.jsonl", "x") as fo:
             for s in F.STRATA:
                 for f in F.final_families(key, s, C["families_per_stratum"]):

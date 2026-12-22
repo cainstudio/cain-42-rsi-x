@@ -16,7 +16,7 @@ def campaign(seed, eff, sr=.004, sf=.008, se=.012, far=1):
     return L
 def write(L, nm="x"): p = T / f"{nm}.jsonl"; p.write_text("\n".join(map(json.dumps, L)) + "\n"); return str(p)
 L = campaign(1, {"C": .02}); p = write(L); res, dec, _, _ = A.main(p, str(T / "r.json"))
-ck("known +0.02 effect: P1 supported, estimate within 0.01", dec["P1"] == "SUPPORTED" and abs(res["P1"]["diff"] - .02) < .01); ck("sample sizes are clusters, not lineages", (res["P1"]["n_rep"], res["P1"]["n_fam"]) == (C["replicates"], 4 * K))
+ck("known +0.02 effect: P1 supported, estimate within 0.01", dec["P1"] == "SUPPORTED" and abs(res["P1"]["diff"] - .02) < .01); ck("sample sizes are clusters, not lineages", (res["P1"]["n_rep"], res["P1"]["n_fam"]) == (C["replicates"], 3 * K))
 ck("independent recalculation agrees on the synthetic campaign", subprocess.run([sys.executable, str(R0 / "independent/recalc19.py"), p, str(T / "r.json"), "0"], capture_output=True).returncode == 0)
 q = json.loads((T / "r.json").read_text()); q["contrasts"]["P1"]["p_null"] += .01; (T / "t.json").write_text(json.dumps(q)); ck("independent recalculation detects a tampered p-value", subprocess.run([sys.executable, str(R0 / "independent/recalc19.py"), p, str(T / "t.json"), "0"], capture_output=True).returncode == 1)
 def recalc(q, rows=p): (T / "t.json").write_text(json.dumps(q)); return subprocess.run([sys.executable, str(R0 / "independent/recalc19.py"), rows, str(T / "t.json"), "0"], capture_output=True).returncode

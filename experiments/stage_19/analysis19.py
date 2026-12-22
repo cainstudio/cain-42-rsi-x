@@ -70,6 +70,8 @@ def main(rows, out):
     comp = {a: {"lineages": u[0], "runs_per_lineage": u[1] / u[0], "ops_per_run": u[2] / u[1], "retains": u[3] / u[0], "regression_rate": u[4] / u[0], "generations_per_lineage": st.mean(gen[a]), "lineages_with_zero_generations": sum(g < 1 for g in gen[a])} for a, u in use.items()}
     AB = ["ABL " + g for g in ("proposal", "vocab", "alloc", "gate", "rule", "library")]
     if all("diff" in res[x] for x in AB + ["P1"]): res["P1"]["interaction"] = {"total_C_minus_A": res["P1"]["diff"], "sum_of_single_removals": sum(res[x]["diff"] for x in AB), "non_additive_part": res["P1"]["diff"] - sum(res[x]["diff"] for x in AB)}          # descriptive: far from 0 means the edits depend on each other
+    for x in AB + ["ABL scrambled"]:          # descriptive: how much of the whole advantage goes when one inherited part is removed
+        if "diff" in res[x] and "diff" in res["P1"] and res["P1"]["diff"] > 0: res[x]["share_of_total_advantage"] = {"share": res[x]["diff"] / res["P1"]["diff"], "ci99_scaled": [z / res["P1"]["diff"] for z in res[x]["ci99"]]}
     for u in comp.values(): u["ops_per_lineage_relative_to_G0"] = u["runs_per_lineage"] * u["ops_per_run"] / (comp["A"]["runs_per_lineage"] * comp["A"]["ops_per_run"])          # "matched" means solver runs; node operations are disclosed
     strat = {a: {s: round(st.mean(v for (x, r, f), v in M.items() if x == a and f in set(fs)), 5) for s, fs in S.items()} for a in use}
     if "diff" in res["D2-A"] and comp["D2"]["ops_per_lineage_relative_to_G0"] > 0 and abs(math.log2(comp["D2"]["ops_per_lineage_relative_to_G0"])) > .1:          # descriptive: what remains if the arm with more node operations is charged for them at the measured price of compute

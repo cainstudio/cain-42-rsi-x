@@ -19,7 +19,9 @@ def revert(g, groups):
         k *= .98
         for q, v in full.items(): c.g[GI[q]] = max({"screen_n": 2, "full_n": 0, "val_n": 4}[q], v * k)
         assert k > .01
+    if k < 1: SHRUNK.append({"groups": groups, "factor": k})
     return c
+SHRUNK = []
 def scramble(g, seed):
     """same number, sizes and weights of motifs, random content"""
     c = X.clone(g); u = X.genome()
@@ -37,6 +39,16 @@ def arms(meta):
         A += [("Cx4", r, C, 4, None), ("Ex4", r, E, 4, None)]
         A.append(("C-scrambled", r, scramble(C, r), 1, None)); A.append(("Conly-library", r, revert(C, [g for g in X.GROUPS if g != "library"]), 1, None))
     assert all(a[2] is not None and X.gen_cost(a[2]) <= LB for a in A); return A
+def arms_record(meta):
+    """what each arm is, for the record: genome hash, cost of one generation, and whether an ablated genome had to be shrunk to fit the budget"""
+    out = []
+    for r in [None] + sorted({k[1] for k in meta}):
+        for nm, q, g, b, sp in arms(meta):
+            if q != r: continue
+            sh = None
+            if nm.startswith("C-") and nm[2:] in X.GROUPS: SHRUNK.clear(); revert(X.genome_from(meta["SELF", r]["path"][8][1]), [nm[2:]]); sh = SHRUNK[0]["factor"] if SHRUNK else None
+            out.append({"arm": nm, "rep": r, "genome_sha256": hashlib.sha256(bytes(g)).hexdigest(), "budget_multiple": b, "runs_per_generation": X.gen_cost(g), "shrunk_factor": sh, "library": [X.show(t) for _, t in X.genome_json(g)["lib"]], "rule": X.show(X.genome_json(g)["rule"])})
+    return out
 def evaluate(meta, fams, m, led, key, only=None, progress=None):
     """rows: one per (arm, rep, family, j). All arms share lineage seeds (family, j) except AA, the A/A control."""
     AR = [a for a in arms(meta) if only is None or a[0] in only]; rows = []
