@@ -1,0 +1,48 @@
+== remote heads
+171aca5dc2006e7901f456578753026236a63076	refs/heads/campaign-governed-rsi-stage14-2026-12-21
+884c80cf8c3eda6ea85860d928e393a90295d89d	refs/heads/campaign-governed-rsi-stage15-rev4-review-2026-12-22
+e96baed1957b8867a09781d3c510ecd1bcb1f74b	refs/heads/campaign-governed-rsi-stage15-rev5-handoff-2026-12-22
+111107e78ef323bd7726e0e29b871917e8608242	refs/heads/campaign-governed-rsi-stage15-review-2026-12-21
+8e4c908240ddc9f1b4d8894a62066d2b300d369b	refs/heads/main
+== config:0 HOME:0 pycache:0
+e96baed full=e96baed1957b8867a09781d3c510ecd1bcb1f74b parent=1dfcb213a49fab7a2387813c179189fd37473e8a
+1dfcb21 full=1dfcb213a49fab7a2387813c179189fd37473e8a parent=96721a0160d1ba65d6eca93f428d37b2753e2127
+96721a0 full=96721a0160d1ba65d6eca93f428d37b2753e2127 parent=884c80cf8c3eda6ea85860d928e393a90295d89d
+884c80c full=884c80cf8c3eda6ea85860d928e393a90295d89d parent=ff62df43ab6d23971deddff86e9b737d641e2f74
+ff62df4 full=ff62df43ab6d23971deddff86e9b737d641e2f74 parent=758671c8fa2919f789f47d3d27d2dba70c4e21db
+758671c full=758671c8fa2919f789f47d3d27d2dba70c4e21db parent=111107e78ef323bd7726e0e29b871917e8608242
+111107e full=111107e78ef323bd7726e0e29b871917e8608242 parent=56f836ea956be1f97b1f4b07dfb5fe8ed7475837
+171aca5 full=171aca5dc2006e7901f456578753026236a63076 parent=84866c6276ad1a1e9e2b196aa0c52aaad1e59aa9
+884c80c ancestor of e96baed: yes
+111107e ancestor of e96baed: yes
+171aca5 ancestor of e96baed: yes
+e96baed in main: no (expected)
+main head 8e4c908240ddc9f1b4d8894a62066d2b300d369b parent 7a138bed36880f92a1f70f0ff16bd1a6be408a74
+main 8e4c908 changed files:
+README.md
+investors/CLAIMS_AND_LIMITS.md
+investors/EVIDENCE_CATALOG.md
+investors/KEY_FINDINGS.md
+investors/README.md
+investors/VERIFY.md
+verification/SHA256SUMS.txt
+== manifests
+rev4 OK
+rev3 OK
+rev2 OK
+stage14 OK
+rev5 handoff OK
+== rev5 verifier --remote
+rc=1
+e96baed1957b8867a09781d3c510ecd1bcb1f74b 39 / 40
+== published verifier records
+96721a0 34 / 35  run1_local_FAIL_34of35_unresolved_references.json
+1dfcb21 35 / 35  run2_local_1dfcb21_PASS.json
+1dfcb21 35 / 35  run3_anonymous_local_clone_1dfcb21_PASS.json
+1dfcb21 32 / 35  run4_NEGATIVE_CONTROL_fake_operator_signature_1dfcb21_EXPECTED_FAIL.json
+758671c 36 / 36  run1_local_758671c_PASS.json
+758671c 36 / 36  run2_anonymous_local_clone_758671c_PASS.json
+758671c 33 / 36  run3_NEGATIVE_CONTROL_X2_tampered_to_CLOSED_758671c_EXPECTED_FAIL.json
+ff62df4 40 / 40 remote run4_anonymous_GITHUB_clone_ff62df4_remote_PASS.json
+884c80c 40 / 40 remote rev4_verifier_anonymous_github_clone_884c80c.json
+status:0 pycache:0

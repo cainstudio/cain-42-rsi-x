@@ -1,0 +1,48 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "record": "Stage 16 baseline, established from a fresh anonymous GitHub clone (empty HOME, no git config, no credentials, no bytecode cache)",
+ "date": "2026-12-22",
+ "verified": {
+  "rev5 handoff remote head e96baed": true,
+  "rev4 remote head 884c80c": true,
+  "rev3 remote head 111107e": true,
+  "stage14 remote head 171aca5": true,
+  "main remote head 8e4c908 (moved from 7a138be)": true,
+  "e96baed parent 1dfcb21": true,
+  "1dfcb21 parent 96721a0": true,
+  "96721a0 parent 884c80c": true,
+  "884c80c ancestor": true,
+  "111107e ancestor": true,
+  "171aca5 ancestor": true,
+  "main 8e4c908 parent 7a138be": true,
+  "rev4 manifest": true,
+  "rev3 manifest": true,
+  "rev2 manifest": true,
+  "stage14 manifest": true,
+  "rev5 handoff manifest": true,
+  "clean anonymous clone": true,
+  "clean after": true
+ },
+ "rev5_verifier_rerun": {
+  "head": "e96baed1957b8867a09781d3c510ecd1bcb1f74b",
+  "passed": 39,
+  "total": 40,
+  "failed": [
+   "remote: main unchanged (7a138be)"
+  ],
+  "explanation": "verify15_rev5.py --remote pins main at 7a138be. main legitimately moved to 8e4c908 (a README/investor-portal documentation commit made on the user's explicit request after rev5 was published; it changed only README.md, investors/*.md and verification/SHA256SUMS.txt). All 39 other checks pass, including every content, manifest and preservation check. The rev5 handoff is not modified; Stage 16's verifier checks main by content instead of by a pinned hash."
+ },
+ "reported_but_not_reverified_here": [
+  "The rev4 verifier (including its byte-for-byte script reruns) was executed at 884c80c in rev5 Phase 1 (40/40, recorded in rev5_handoff/phase1/); Stage 16 re-checked manifests, ancestry and the rev5 verifier but did not re-run the 7-minute rev4 verifier again.",
+  "Statements about how many oracle runs past stages used come from earlier records; Stage 16 performed none."
+ ],
+ "main_8e4c908_changed_files": [
+  "README.md",
+  "investors/CLAIMS_AND_LIMITS.md",
+  "investors/EVIDENCE_CATALOG.md",
+  "investors/KEY_FINDINGS.md",
+  "investors/README.md",
+  "investors/VERIFY.md",
+  "verification/SHA256SUMS.txt"
+ ]
+}

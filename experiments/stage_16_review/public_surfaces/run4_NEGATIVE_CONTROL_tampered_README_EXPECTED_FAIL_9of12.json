@@ -1,0 +1,54 @@
+{
+ "passed": 9,
+ "total": 12,
+ "checks": [
+  {
+   "check": "exact status string in README",
+   "pass": false
+  },
+  {
+   "check": "exact status string in portal",
+   "pass": true
+  },
+  {
+   "check": "rev5 is a handoff, not an approved experiment",
+   "pass": true
+  },
+  {
+   "check": "published at e96baed",
+   "pass": true
+  },
+  {
+   "check": "no independent scientist has reviewed it",
+   "pass": true
+  },
+  {
+   "check": "nine operator decisions unsigned and unanswered",
+   "pass": true
+  },
+  {
+   "check": "X1–X7 and X9–X16 OPEN",
+   "pass": false
+  },
+  {
+   "check": "X8 NOT TESTABLE within current budget",
+   "pass": true
+  },
+  {
+   "check": "nothing run, accessed, granted or frozen",
+   "pass": true
+  },
+  {
+   "check": "verification is not independent validation",
+   "pass": true
+  },
+  {
+   "check": "no positive status claim on any public surface",
+   "pass": false
+  },
+  {
+   "check": "no claim of external review having occurred",
+   "pass": true
+  }
+ ]
+}
