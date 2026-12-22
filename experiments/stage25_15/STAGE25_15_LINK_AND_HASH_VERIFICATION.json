@@ -1,0 +1,47 @@
+{
+  "schema": "rsix.stage25_15.hash_verification.v1",
+  "head": "196c351f946e077290681ecab4d789af5ea46ded",
+  "files": [
+    {
+      "path": "experiments/stage25_15/STAGE25_15_EVIDENCE_COMPLETENESS_REPORT.md",
+      "sha256": "eefb4f2df8d609efe8e3d2b0ab1988c0ca9a9b1a1825dcae1b3854ab6d88f585",
+      "exists": true
+    },
+    {
+      "path": "experiments/stage25_15/STAGE25_15_GITHUB_ORGANIZATION_AUDIT.md",
+      "sha256": "0a61dade3ab44ca305cf0597b18c00225446a84438c3d631c09a7188c6f76ec2",
+      "exists": true
+    },
+    {
+      "path": "experiments/stage25_15/STAGE25_15_INVESTOR_PORTAL_DISCOVERY_REPORT.md",
+      "sha256": "40c37248c966277d8a02e63c3fb0f4d7922aa70f0b0c141d6b11e6e1309aa834",
+      "exists": true
+    },
+    {
+      "path": "experiments/stage25_15/STAGE25_15_INVESTOR_PORTAL_INTEGRATION_REPORT.md",
+      "sha256": "e8a4248b4183566adb37493448f64d9a7ed399102432bf4a9c253de0e5e5988e",
+      "exists": true
+    },
+    {
+      "path": "experiments/stage25_15/STAGE25_15_MASTER_EVIDENCE_INVENTORY.json",
+      "sha256": "7e5b1ed5b8588dd1102f0d7905aea312af06dbd786463b47202159b4cfcde431",
+      "exists": true
+    },
+    {
+      "path": "experiments/stage25_15/STAGE25_15_PROFILE_README_PUBLICATION_REPORT.md",
+      "sha256": "7de318cddd3ecc44db22aa3ef299a17c5edb47ee6391b743b65fd2a84fbc4cab",
+      "exists": true
+    },
+    {
+      "path": "experiments/stage25_15/STAGE25_15_PUBLICATION_COVERAGE_MATRIX.json",
+      "sha256": "52af77297669ab2e574d7f4e24a2cff34424a86e147291f65ef22a1f6531d14a",
+      "exists": true
+    },
+    {
+      "path": "experiments/stage25_15/STAGE25_15_PUBLIC_CLAIM_AUDIT.md",
+      "sha256": "71c7c583c8196288b7ee3d1e4d7035184482a9173048fbd298d06d8f4907d926",
+      "exists": true
+    }
+  ],
+  "note": "Links not externally crawled; local hash verification only."
+}

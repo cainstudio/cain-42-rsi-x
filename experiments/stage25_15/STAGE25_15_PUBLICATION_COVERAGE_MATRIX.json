@@ -1,0 +1,8 @@
+{
+  "schema": "rsix.stage25_15.publication_coverage_matrix.v1",
+  "canonical_repo": {"repo": "cainstudio/cain-42-rsi-x", "branch": "stage19-full-rsi-closure-2026-12-22", "head": "196c351", "status": "PUBLISHED"},
+  "profile_readme": {"repo": "cainstudio/cainstudio", "status": "ALREADY_LINKS_TO_CANONICAL_REPO_NO_CHANGE"},
+  "investor_portal": {"status": "NOT_LOCATED_NOT_INTEGRATED"},
+  "evidence_inventory": {"status": "CREATED", "items": 739},
+  "claims_audit": {"status": "SCOPED_PARTIAL"}
+}
