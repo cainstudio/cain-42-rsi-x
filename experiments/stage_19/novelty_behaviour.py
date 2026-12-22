@@ -30,7 +30,8 @@ def sp(a, b):
     n = len(a); m = (n-1)/2; x = sum((p-m)**2 for p in a); y = sum((q-m)**2 for q in b)
     return 1. if x == y == 0 else 0. if x == 0 or y == 0 else sum((p-m)*(q-m) for p, q in zip(a, b))/math.sqrt(x*y)
 S = states()
-def nearest(t):
+QUIET = [[{**v, "u": .5, "ts": v["m"]} for v in z] for z in S]          # random slots switched off: seeded code plus noise scores 1 here
+def nearest(t, S=S):
     best = (0., "")
     A = [rk([ev(t, v) for v in z]) for z in S]
     for k, e in SEED.items(): c = sum(sp(a, rk([ev(e, v) for v in z])) for a, z in zip(A, S))/len(S); best = max(best, (abs(c), k))

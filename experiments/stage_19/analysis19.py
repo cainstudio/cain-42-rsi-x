@@ -1,7 +1,7 @@
 """Preregistered analysis. usage: analysis19.py ROWS.jsonl OUT.json  (stdlib only, no engine import)
 Unit of analysis: the replicate x family cell (mean over lineages). Primary test: stats19.crossed_t (true null p-value, calibrated in
 statistics_audit/). The original percentile-bootstrap p/CI are still computed and reported as `original_*`; they decide nothing."""
-import json, random, sys, statistics as st; from pathlib import Path
+import math, json, random, sys, statistics as st; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent)); from stats19 import crossed_t, holm, wtl, boot_original, Missing
 from collections import defaultdict
 C = json.load(open(__file__.rsplit("/", 1)[0] + "/prereg.json" if "/" in __file__ else "prereg.json"))
@@ -72,6 +72,10 @@ def main(rows, out):
     if all("diff" in res[x] for x in AB + ["P1"]): res["P1"]["interaction"] = {"total_C_minus_A": res["P1"]["diff"], "sum_of_single_removals": sum(res[x]["diff"] for x in AB), "non_additive_part": res["P1"]["diff"] - sum(res[x]["diff"] for x in AB)}          # descriptive: far from 0 means the edits depend on each other
     for u in comp.values(): u["ops_per_lineage_relative_to_G0"] = u["runs_per_lineage"] * u["ops_per_run"] / (comp["A"]["runs_per_lineage"] * comp["A"]["ops_per_run"])          # "matched" means solver runs; node operations are disclosed
     strat = {a: {s: round(st.mean(v for (x, r, f), v in M.items() if x == a and f in set(fs)), 5) for s, fs in S.items()} for a in use}
+    if "diff" in res["D2-A"]:          # descriptive: what remains if the arm with more node operations is charged for them at the measured price of compute
+        sl = res["D2-A"]["diff"] / math.log2(comp["D2"]["ops_per_lineage_relative_to_G0"])
+        for nm, b in (("P1", "A"), ("P2", "B"), ("P3", "E")):
+            if "diff" in res[nm]: q = comp["C"]["ops_per_lineage_relative_to_G0"] / comp[b]["ops_per_lineage_relative_to_G0"]; res[nm]["operations_adjusted"] = {"operations_ratio": q, "gain_per_doubling_of_operations": sl, "adjusted_diff": res[nm]["diff"] - sl * math.log2(q)}
     json.dump({"contrasts": res, "decisions": dec, "compute": comp, "mean_gain_by_stratum": strat}, open(out, "w"), indent=1); return res, dec, comp, strat
 if __name__ == "__main__":
     res, dec, comp, strat = main(sys.argv[1], sys.argv[2])
