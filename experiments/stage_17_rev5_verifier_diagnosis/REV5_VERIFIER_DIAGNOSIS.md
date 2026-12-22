@@ -70,4 +70,25 @@ Result: **10/10 as expected** (`history/test_run2_PASS.json`).
 - Original rev5 verifier: **39/40**, unchanged and preserved (`experiments/stage_16_review/baseline/`, `experiments/stage_17/baseline/`).
 - **This is not a 40/40 result.** The accurate statement is: 39 of the original checks pass, and the one failing check is replaced, in this separate branch, by a corrected check of different scope, which passes.
 
+## 7. Addendum (2026-12-22, after publication at `b2748e3`): pinned allowance for the audit-badge workflow
+
+On the project owner's request, main gained `.github/workflows/independent-audit.yml`. That workflow runs the independent audit kit for the README badge, in main commits `0f6f275` and `2354642`. The workflow file is not documentation, so the check as published at `b2748e3` correctly reported **FAIL (UNEXPECTED_MAIN_CHANGE)** against main `2354642` (`history/real_state_main_2354642_FAIL_before_workflow_allowance.json`).
+
+**Change, made on the owner's explicit request:**
+- That one path is now accepted on main **only if its git blob id is exactly `fb35c5b006a3b2422af5d53e3391f0aa9d3da354`**. This is the same pin used by the Stage 17 kit and `verify17.py` (Stage 17 branch `e09f8ef`).
+- Any other content in that file, and any other non-documentation path, is still UNEXPECTED_MAIN_CHANGE.
+
+**New scenarios** (`history/test_run3_PASS_13_scenarios_with_workflow_allowance.json`; **13/13 as expected**):
+
+| Scenario | Original | Corrected |
+|---|---|---|
+| S11 audit workflow added with exactly its pinned content | fail | PASS (MAIN_DOCS_ONLY_UPDATE) |
+| S12 audit workflow with altered content | fail | FAIL (UNEXPECTED_MAIN_CHANGE) |
+| S13 a different workflow file added | fail | FAIL (UNEXPECTED_MAIN_CHANGE) |
+
+**Real repository after the change:** PASS, MAIN_DOCS_ONLY_UPDATE, main `2354642` (`history/real_state_main_2354642_PASS_after_workflow_allowance.json`).
+- The classification name is kept for compatibility. It now means "documentation-only, plus pinned-content files".
+- **The relaxation is one file at one exact content, and it is disclosed.** Updating the workflow later will require updating the pin in all three places (this check, the kit and `verify17.py`). Until then, the check fails as it should.
+- **The original rev5 verifier still gives 39/40.** This remains a different check of different scope, not a 40/40 result.
+
 AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED

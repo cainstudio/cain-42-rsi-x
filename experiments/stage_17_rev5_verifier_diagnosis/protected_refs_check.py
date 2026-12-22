@@ -23,6 +23,8 @@ PROTECTED = {"campaign-governed-rsi-stage15-rev5-handoff-2026-12-22": "e96baed19
              "campaign-governed-rsi-stage15-review-2026-12-21": "111107e78ef323bd7726e0e29b871917e8608242",
              "campaign-governed-rsi-stage14-2026-12-21": "171aca5dc2006e7901f456578753026236a63076"}
 DOC_ALLOW = ["README.md", "EVIDENCE_INDEX.md", "investors/*.md", "verification/SHA256SUMS.txt"]
+# Non-documentation files allowed on main only with this exact content (git blob id): the README audit-badge workflow.
+PINNED_EXTRA = {".github/workflows/independent-audit.yml": "fb35c5b006a3b2422af5d53e3391f0aa9d3da354"}
 STATUS = "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED"
 STATUS_FILES = ["README.md", "investors/README.md"]
 
@@ -31,7 +33,7 @@ def git(repo, *a):
     return subprocess.run(["git", "-C", repo, *a], capture_output=True, text=True)
 
 
-def evaluate(repo, heads, main_base=MAIN_BASE, protected=PROTECTED):
+def evaluate(repo, heads, main_base=MAIN_BASE, protected=PROTECTED, pinned_extra=PINNED_EXTRA):
     checks, cls = [], []
 
     def chk(name, ok, detail=None):
@@ -51,8 +53,9 @@ def evaluate(repo, heads, main_base=MAIN_BASE, protected=PROTECTED):
         cls.append("HISTORY_REWRITTEN")
         return {"result": "FAIL", "classification": cls, "checks": checks}
     changed = [l for l in git(repo, "diff", "--name-only", main_base, main).stdout.splitlines() if l]
-    bad = [p for p in changed if not any(fnmatch.fnmatchcase(p, g) for g in DOC_ALLOW)]
-    if not chk("every path changed on main since the base is on the documentation allow-list", not bad, bad):
+    blob = lambda p: git(repo, "rev-parse", "-q", "--verify", f"{main}:{p}").stdout.strip()
+    bad = [p for p in changed if not any(fnmatch.fnmatchcase(p, g) for g in DOC_ALLOW) and not (p in pinned_extra and blob(p) == pinned_extra[p])]
+    if not chk("every path changed on main since the base is on the documentation allow-list, or is a pinned-content file with exactly its pinned blob", not bad, bad):
         cls.append("UNEXPECTED_MAIN_CHANGE")
     for f in STATUS_FILES:
         r = git(repo, "show", f"{main}:{f}")

@@ -70,7 +70,23 @@ def scenarios():
     def docs_and_evid(d, base, prot):
         write(d, "README.md", f"# CAIN-42\n\nnote\n\n{P.STATUS}\n"); write(d, "experiments/stage_14/data.jsonl", '{"x": 3}\n'); commit(d, "mixed"); return {}
     sc("S10 docs update that also edits evidence", False, "FAIL", ["UNEXPECTED_MAIN_CHANGE"], docs_and_evid)
+    def wf_ok(d, base, prot):
+        write(d, ".github/workflows/independent-audit.yml", WF); commit(d, "add audit workflow"); return {}
+    sc("S11 audit workflow added to main with exactly its pinned content", False, "PASS", ["MAIN_DOCS_ONLY_UPDATE"], wf_ok)
+    def wf_bad(d, base, prot):
+        write(d, ".github/workflows/independent-audit.yml", WF + "      - run: echo extra-step\n"); commit(d, "tampered workflow"); return {}
+    sc("S12 audit workflow on main with altered content", False, "FAIL", ["UNEXPECTED_MAIN_CHANGE"], wf_bad)
+    def wf_other(d, base, prot):
+        write(d, ".github/workflows/other.yml", WF); commit(d, "another workflow"); return {}
+    sc("S13 a different workflow file added to main", False, "FAIL", ["UNEXPECTED_MAIN_CHANGE"], wf_other)
     return S
+
+
+WF = "name: independent-audit\non: [push]\n"
+
+
+def wf_blob():
+    return subprocess.run(["git", "hash-object", "--stdin"], input=WF, capture_output=True, text=True, env=ENV).stdout.strip()
 
 
 def main():
@@ -85,7 +101,7 @@ def main():
             protected = {names[k]: v for k, v in prot.items()}
             for k in ("rev5", "rev4", "rev3", "stage14"):
                 heads[names[k]] = over.get(k, prot[k])
-            r = P.evaluate(d, heads, main_base=base, protected=protected)
+            r = P.evaluate(d, heads, main_base=base, protected=protected, pinned_extra={".github/workflows/independent-audit.yml": wf_blob()})
             orig = P.original_assertion(heads, main_base=base) and all(heads[n] == protected[n] for n in protected)
             ok = orig == eo and r["result"] == ec and set(ecls) <= set(r["classification"])
             out.append({"scenario": name, "original_rev5_remote_checks_pass": orig, "corrected_result": r["result"], "classification": r["classification"],

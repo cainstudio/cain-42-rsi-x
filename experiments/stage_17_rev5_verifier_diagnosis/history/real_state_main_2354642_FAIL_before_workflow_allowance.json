@@ -1,0 +1,64 @@
+{
+ "result": "FAIL",
+ "classification": [
+  "UNEXPECTED_MAIN_CHANGE"
+ ],
+ "main": "235464227ecb142341e159cb7f2995990e18d8c3",
+ "main_paths_changed_since_base": [
+  ".github/workflows/independent-audit.yml",
+  "EVIDENCE_INDEX.md",
+  "README.md",
+  "investors/CLAIMS_AND_LIMITS.md",
+  "investors/EVIDENCE_CATALOG.md",
+  "investors/KEY_FINDINGS.md",
+  "investors/README.md",
+  "investors/VERIFY.md",
+  "verification/SHA256SUMS.txt"
+ ],
+ "checks": [
+  {
+   "check": "protected branch campaign-governed-rsi-stage15-rev5-handoff-2026-12-22 equals pinned e96baed",
+   "pass": true
+  },
+  {
+   "check": "protected branch campaign-governed-rsi-stage15-rev4-review-2026-12-22 equals pinned 884c80c",
+   "pass": true
+  },
+  {
+   "check": "protected branch campaign-governed-rsi-stage15-review-2026-12-21 equals pinned 111107e",
+   "pass": true
+  },
+  {
+   "check": "protected branch campaign-governed-rsi-stage14-2026-12-21 equals pinned 171aca5",
+   "pass": true
+  },
+  {
+   "check": "main exists on the remote",
+   "pass": true
+  },
+  {
+   "check": "current main commit is present locally (fetch all branches first)",
+   "pass": true
+  },
+  {
+   "check": "main still descends from 7a138be (history not rewritten)",
+   "pass": true
+  },
+  {
+   "check": "every path changed on main since the base is on the documentation allow-list",
+   "pass": false,
+   "detail": [
+    ".github/workflows/independent-audit.yml"
+   ]
+  },
+  {
+   "check": "main:README.md carries the exact public status line",
+   "pass": true
+  },
+  {
+   "check": "main:investors/README.md carries the exact public status line",
+   "pass": true
+  }
+ ],
+ "original_rev5_assertion_main_equals_7a138be": false
+}
