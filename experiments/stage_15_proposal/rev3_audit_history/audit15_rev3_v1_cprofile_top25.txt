@@ -1,0 +1,36 @@
+Tue Dec 22 00:47:10 2026    /tmp/claude-0/s/126682140618/scratchpad/audit_prof.out
+
+         634742734 function calls (634742222 primitive calls) in 457.966 seconds
+
+   Ordered by: cumulative time
+   List reduced from 351 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     11/1    0.000    0.000  457.967  457.967 {built-in method builtins.exec}
+        1    0.005    0.005  457.967  457.967 experiments/stage_15_proposal/rev3/audit15_rev3.py:1(<module>)
+       64    0.014    0.000  309.161    4.831 experiments/stage_15_proposal/rev3/audit15_rev3.py:86(D_mc)
+      960   36.532    0.038  309.139    0.322 experiments/stage_15_proposal/rev3/audit15_rev3.py:80(ts_mc)
+ 26880000   40.143    0.000  253.006    0.000 /usr/lib/python3.14/random.py:736(betavariate)
+ 54016476  143.907    0.000  214.123    0.000 /usr/lib/python3.14/random.py:667(gammavariate)
+      291    0.017    0.000  129.724    0.446 experiments/stage_15_proposal/rev3/audit15_rev3.py:34(bisect)
+   155763    8.504    0.000  103.310    0.001 {built-in method builtins.sum}
+      206    0.001    0.000   98.255    0.477 experiments/stage_15_proposal/rev3/audit15_rev3.py:142(t_crit)
+    10300    0.013    0.000   98.242    0.010 experiments/stage_15_proposal/rev3/audit15_rev3.py:142(<lambda>)
+    10300    0.034    0.000   98.228    0.010 experiments/stage_15_proposal/rev3/audit15_rev3.py:140(t_cdf)
+      195    0.002    0.000   96.813    0.496 experiments/stage_15_proposal/rev3/audit15_rev3.py:143(power_t)
+        6    0.001    0.000   90.429   15.072 experiments/stage_15_proposal/rev3/audit15_rev3.py:149(n_req)
+ 30910300   33.604    0.000   89.028    0.000 experiments/stage_15_proposal/rev3/audit15_rev3.py:141(<genexpr>)
+ 32076000   28.666    0.000   50.265    0.000 experiments/stage_15_proposal/rev3/audit15_rev3.py:139(<lambda>)
+       12    4.366    0.364   41.827    3.486 experiments/stage_15_proposal/rev3/audit15_rev3.py:45(mc_power)
+   140000   20.900    0.000   35.744    0.000 /usr/lib/python3.14/random.py:460(choices)
+131663617   30.332    0.000   30.332    0.000 {method 'random' of '_random.Random' objects}
+       10    0.000    0.000   29.827    2.983 experiments/stage_15_proposal/rev3/audit15_rev3.py:53(<lambda>)
+100401444   25.610    0.000   25.610    0.000 {built-in method math.sqrt}
+ 85284383   24.947    0.000   24.947    0.000 {built-in method math.log}
+ 59529886   17.368    0.000   17.368    0.000 {built-in method builtins.max}
+ 43234750   12.843    0.000   12.843    0.000 {built-in method math.exp}
+ 32076000   12.834    0.000   12.834    0.000 {built-in method math.erfc}
+ 26880000    8.311    0.000    8.311    0.000 {built-in method _bisect.bisect_right}
+
+
+

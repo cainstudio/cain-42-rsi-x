@@ -1,0 +1,18 @@
+{
+ "tau_calibration": {
+  "chi2_crit_df11_a05": 19.688,
+  "power_by_d_spread_shape": {
+   "0.050": 0.1116,
+   "0.075": 0.21645,
+   "0.100": 0.39505,
+   "0.125": 0.61775,
+   "0.150": 0.82075,
+   "0.175": 0.9418,
+   "0.200": 0.9872
+  },
+  "tau": 0.147,
+  "analytic_check_tau": 0.139
+ },
+ "D_naive": 0.0,
+ "quadrature_vs_montecarlo_max_abs_err": 0.0019
+}

@@ -1,0 +1,104 @@
+{
+ "tau": {
+  "chi2_crit_df11_exact": 19.675,
+  "tau_asymptotic_noncentral_chi2": 0.1479,
+  "tau_independent_multinomial_mc": 0.147,
+  "power_at_0.10": {
+   "asymptotic": 0.4,
+   "multinomial_mc": 0.38985
+  },
+  "power_at_0.147": {
+   "asymptotic": 0.794,
+   "multinomial_mc": 0.7978
+  },
+  "alternative_conventions": {
+   "mode_stratified_test_df55_power0.8": 0.2023,
+   "pooled_test_power0.5": 0.1115,
+   "note": "tau depends on the detection convention; pooling across modes can also cancel opposite shifts (pooled TV <= mean per-mode TV)"
+  },
+  "least_detectable_shape_check": "for fixed TV d with uniform q, sum (p-q)^2/q is minimised when all |p-q| are equal (Cauchy-Schwarz), giving lambda = 4 N d^2"
+ },
+ "not_testable_rule": {
+  "n_donors": 131,
+  "min_donors_with_D_ge_tau_for_testable": 78,
+  "share": 0.595,
+  "cp_lower_at_kmin": 0.5062
+ },
+ "D_independent_mc": {
+  "learned_median": 0.284,
+  "learned_min": 0.175,
+  "learned_max": 0.355,
+  "recorded_quadrature_median_min_max": [
+   0.28255,
+   0.1773,
+   0.354
+  ],
+  "agreement_within_0.01": true,
+  "scrambled_derangement_median": 0.27,
+  "scrambled_minus_learned_median_abs": 0.01,
+  "entries_hitting_cap_18_after_shrink": 0,
+  "note": "MC with 6000 draws per table: SE about 0.004 per choice probability"
+ },
+ "power": {
+  "alpha_family": 0.016666666666666666,
+  "alpha_H2": 0.008333333333333333,
+  "alpha_H3_worst_holm": 0.005555555555555556,
+  "H2_power_n82_eff0.01": 0.8023,
+  "H2_power_n48_eff0.01": 0.4954,
+  "H2_tost_n82": 0.732,
+  "H2_tost_n48": 0.2149,
+  "H2_n_required_power0.8": 82,
+  "II_n_required_per_test_0.928": 88,
+  "III_n_required_per_test_0.928": 131,
+  "R_n_required_per_test_0.928_alpha0.05": 103,
+  "H7_sd_per_donor_slope": 0.8395,
+  "H7_power_n131": 0.9506,
+  "H7_n_required_0.8": 85,
+  "H8_power_n131_eff0.15": 0.3227,
+  "H8_n_required_0.8": 362,
+  "II_joint_n87": 0.831,
+  "III_joint_n131": 0.838,
+  "R_joint_n103": 0.839,
+  "variance_misspecification": {
+   "sd_x0.75": {
+    "H2_n82": 0.978,
+    "II_joint_n87": 0.992,
+    "III_joint_n131": 0.991,
+    "H7_n131": 0.999,
+    "H8_n131": 0.573
+   },
+   "sd_x1.25": {
+    "H2_n82": 0.561,
+    "II_joint_n87": 0.537,
+    "III_joint_n131": 0.55,
+    "H7_n131": 0.8,
+    "H8_n131": 0.199
+   },
+   "sd_x1.5": {
+    "H2_n82": 0.377,
+    "II_joint_n87": 0.316,
+    "III_joint_n131": 0.313,
+    "H7_n131": 0.619,
+    "H8_n131": 0.135
+   }
+  }
+ },
+ "library_overlap_metric": {
+  "probe_vec_length": 12,
+  "smallest_nonzero_distance": 0.0833,
+  "finding": "with 12 discrete positions, normalised Hamming distance <= 0.05 admits only d = 0, which U construction already rejects, so the overlap limit as written is vacuous"
+ },
+ "budget": {
+  "tiers_M": {
+   "0": 5.91,
+   "I": 13.61,
+   "III": 11.33,
+   "II": 13.19,
+   "R": 7.47
+  },
+  "part_I_only_with_scoring_M": 21.46,
+  "full_required_search_M": 51.5,
+  "full_with_scoring_M": 56.65,
+  "x_stage13": 18.9
+ }
+}

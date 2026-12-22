@@ -1,0 +1,377 @@
+{
+ "inputs": {
+  "sd_paired_gain_I": 0.0254,
+  "sd_paired_gain_II": 0.0238,
+  "sd_paired_retains": 0.878,
+  "sesoi_gain": 0.01,
+  "sesoi_retains": 0.3,
+  "alpha_family": 0.016666666666666666,
+  "source": "experiments/stage_14/diagnostics/D14L_CF_ANALYSIS.json (n=32 per variant, G=8, library-on condition C)"
+ },
+ "H2": {
+  "alpha_two_sided": 0.008333333333333333,
+  "test": "paired t on replicate differences (bootstrap in the SAP; t used for planning)",
+  "n48": {
+   "sd_x1.0": {
+    "eff_0.005": 0.082,
+    "eff_0.0075": 0.239,
+    "eff_0.01": 0.489,
+    "eff_0.0128": 0.769,
+    "eff_0.015": 0.909,
+    "eff_0.02": 0.997,
+    "equivalence_power_true0_margin0.01": 0.194,
+    "mde_power0.8": 0.0132
+   },
+   "sd_x1.25": {
+    "eff_0.005": 0.048,
+    "eff_0.0075": 0.132,
+    "eff_0.01": 0.284,
+    "eff_0.0128": 0.515,
+    "eff_0.015": 0.698,
+    "eff_0.02": 0.946,
+    "equivalence_power_true0_margin0.01": 0.0,
+    "mde_power0.8": 0.0165
+   },
+   "sd_x1.5": {
+    "eff_0.005": 0.033,
+    "eff_0.0075": 0.082,
+    "eff_0.01": 0.175,
+    "eff_0.0128": 0.335,
+    "eff_0.015": 0.489,
+    "eff_0.02": 0.811,
+    "equivalence_power_true0_margin0.01": 0.0,
+    "mde_power0.8": 0.0198
+   }
+  },
+  "n82": {
+   "sd_x1.0": {
+    "eff_0.005": 0.178,
+    "eff_0.0075": 0.488,
+    "eff_0.01": 0.805,
+    "eff_0.0128": 0.968,
+    "eff_0.015": 0.996,
+    "eff_0.02": 1.0,
+    "equivalence_power_true0_margin0.01": 0.737,
+    "mde_power0.8": 0.0099
+   },
+   "sd_x1.25": {
+    "eff_0.005": 0.101,
+    "eff_0.0075": 0.286,
+    "eff_0.01": 0.559,
+    "eff_0.0128": 0.828,
+    "eff_0.015": 0.942,
+    "eff_0.02": 0.999,
+    "equivalence_power_true0_margin0.01": 0.316,
+    "mde_power0.8": 0.0124
+   },
+   "sd_x1.5": {
+    "eff_0.005": 0.065,
+    "eff_0.0075": 0.178,
+    "eff_0.01": 0.372,
+    "eff_0.0128": 0.632,
+    "eff_0.015": 0.805,
+    "eff_0.02": 0.98,
+    "equivalence_power_true0_margin0.01": 0.0,
+    "mde_power0.8": 0.0149
+   }
+  },
+  "n88": {
+   "sd_x1.0": {
+    "eff_0.005": 0.197,
+    "eff_0.0075": 0.528,
+    "eff_0.01": 0.84,
+    "eff_0.0128": 0.979,
+    "eff_0.015": 0.998,
+    "eff_0.02": 1.0,
+    "equivalence_power_true0_margin0.01": 0.789,
+    "mde_power0.8": 0.0096
+   },
+   "sd_x1.25": {
+    "eff_0.005": 0.111,
+    "eff_0.0075": 0.314,
+    "eff_0.01": 0.601,
+    "eff_0.0128": 0.86,
+    "eff_0.015": 0.958,
+    "eff_0.02": 0.999,
+    "equivalence_power_true0_margin0.01": 0.392,
+    "mde_power0.8": 0.012
+   },
+   "sd_x1.5": {
+    "eff_0.005": 0.071,
+    "eff_0.0075": 0.197,
+    "eff_0.01": 0.406,
+    "eff_0.0128": 0.674,
+    "eff_0.015": 0.84,
+    "eff_0.02": 0.987,
+    "equivalence_power_true0_margin0.01": 0.017,
+    "mde_power0.8": 0.0144
+   }
+  },
+  "n_needed_eff0.01_power0.8": 82,
+  "mc_check_eff0.01": {
+   "n48": 0.49525,
+   "n82": 0.806
+  },
+  "verdict_probabilities": {
+   "n48_true0.0": {
+    "SUPPORTED": 0.002,
+    "TRIVIAL": 0.002,
+    "NO EFFECT": 0.221,
+    "INCONCLUSIVE": 0.775
+   },
+   "n48_true0.005": {
+    "SUPPORTED": 0.073,
+    "TRIVIAL": 0.02,
+    "NO EFFECT": 0.088,
+    "INCONCLUSIVE": 0.818
+   },
+   "n48_true0.01": {
+    "SUPPORTED": 0.442,
+    "TRIVIAL": 0.036,
+    "NO EFFECT": 0.006,
+    "INCONCLUSIVE": 0.516
+   },
+   "n48_true0.015": {
+    "SUPPORTED": 0.892,
+    "TRIVIAL": 0.011,
+    "NO EFFECT": 0.001,
+    "INCONCLUSIVE": 0.097
+   },
+   "n82_true0.0": {
+    "SUPPORTED": 0.001,
+    "TRIVIAL": 0.004,
+    "NO EFFECT": 0.73,
+    "INCONCLUSIVE": 0.266
+   },
+   "n82_true0.005": {
+    "SUPPORTED": 0.035,
+    "TRIVIAL": 0.154,
+    "NO EFFECT": 0.254,
+    "INCONCLUSIVE": 0.557
+   },
+   "n82_true0.01": {
+    "SUPPORTED": 0.501,
+    "TRIVIAL": 0.304,
+    "NO EFFECT": 0.01,
+    "INCONCLUSIVE": 0.184
+   },
+   "n82_true0.015": {
+    "SUPPORTED": 0.959,
+    "TRIVIAL": 0.037,
+    "NO EFFECT": 0.0,
+    "INCONCLUSIVE": 0.005
+   }
+  }
+ },
+ "transplantation": {
+  "n_donors": 131,
+  "per_cell_sd": 0.6208,
+  "dose_levels": [
+   0.0,
+   0.25,
+   0.5,
+   1.0
+  ],
+  "Sxx": 0.5469,
+  "sd_of_per_donor_slope": 0.8395,
+  "mme": {
+   "H6_effect_retains": 0.3,
+   "H7_slope_retains_per_unit_alpha": 0.3,
+   "H8_hop2_effect_retains": 0.15,
+   "H8_mme_reason": "rev2 rule: hop-2 effect >= 50% of the hop-1 effect, whose minimum meaningful value is 0.3"
+  },
+  "assumption": "hop-2 and dose-arm per-lineage SD equal to hop-1 (no hop-2 data exist); linear dose-response for H7",
+  "power_at_n131_by_effect_scale": {
+   "effect_scale_0.33": {
+    "H6_per_test": 0.128,
+    "H6abc_joint_indep_approx": 0.002,
+    "H7": 0.141,
+    "H8": 0.038
+   },
+   "effect_scale_0.5": {
+    "H6_per_test": 0.319,
+    "H6abc_joint_indep_approx": 0.033,
+    "H7": 0.352,
+    "H8": 0.074
+   },
+   "effect_scale_0.67": {
+    "H6_per_test": 0.577,
+    "H6abc_joint_indep_approx": 0.192,
+    "H7": 0.624,
+    "H8": 0.132
+   },
+   "effect_scale_1.0": {
+    "H6_per_test": 0.931,
+    "H6abc_joint_indep_approx": 0.808,
+    "H7": 0.952,
+    "H8": 0.319
+   },
+   "effect_scale_1.5": {
+    "H6_per_test": 1.0,
+    "H6abc_joint_indep_approx": 0.999,
+    "H7": 1.0,
+    "H8": 0.694
+   }
+  },
+  "mc_joint_n131_scale1": {
+   "H6abc_joint": 0.832,
+   "H7": 0.951,
+   "H6abc_and_H7": 0.828
+  },
+  "mc_joint_n131_scale0.67": {
+   "H6abc_joint": 0.336,
+   "H7": 0.628,
+   "H6abc_and_H7": 0.326
+  },
+  "n_needed": {
+   "H7_power0.8": 85,
+   "H8_power0.8": 362,
+   "H8_power0.9": 466
+  },
+  "R6_joint_probability_current_design": 0.213,
+  "R6_testable_design": {
+   "block_power": 0.9457,
+   "n_H6": 174,
+   "n_H7": 128,
+   "n_H8": 550,
+   "n_main": 550,
+   "n_reproduction": 595
+  }
+ },
+ "p_supported_verdict": {
+  "true_effect_1.0x_SESOI": {
+   "H2_n82": 0.503,
+   "H3_main_effect_n82": 0.496,
+   "R2_H4abc_n88": 0.247,
+   "R5_H6abc_n131": 0.251
+  },
+  "true_effect_1.25x_SESOI": {
+   "H2_n82": 0.819,
+   "H3_main_effect_n82": 0.965,
+   "R2_H4abc_n88": 0.669,
+   "R5_H6abc_n131": 0.665
+  },
+  "true_effect_1.5x_SESOI": {
+   "H2_n82": 0.957,
+   "H3_main_effect_n82": 1.0,
+   "R2_H4abc_n88": 0.941,
+   "R5_H6abc_n131": 0.949
+  }
+ },
+ "p_supported_note": "Because SUPPORTED also requires the point estimate >= SESOI, P(SUPPORTED) at a true effect exactly equal to SESOI is capped near 0.5 per comparison at any n; the 'power 0.8' figures above are significance power only.",
+ "budget": {
+  "lines": [
+   {
+    "tier": "0",
+    "item": "Variance pilot (160 lineages x 12)",
+    "runs_M": 3.16
+   },
+   {
+    "tier": "0",
+    "item": "Gate null calibration (400 null generations x {C off, C on})",
+    "runs_M": 1.32
+   },
+   {
+    "tier": "0",
+    "item": "Ledger kill/resume smoke (20 x 2 x 12)",
+    "runs_M": 0.79
+   },
+   {
+    "tier": "0",
+    "item": "Synthetic-domain practice runs for integration (32 lineages x 12; no sealed data)",
+    "runs_M": 0.63
+   },
+   {
+    "tier": "I",
+    "item": "Part I factorial 8 x 82 x 12",
+    "runs_M": 12.97
+   },
+   {
+    "tier": "I",
+    "item": "Part I A/A seed twins (16 reps x 2 cells x 12)",
+    "runs_M": 0.63
+   },
+   {
+    "tier": "III",
+    "item": "Part III donor top-up to 131 (131 - 82) x 12",
+    "runs_M": 0.97
+   },
+   {
+    "tier": "III",
+    "item": "Part III recipients learned/naive/scrambled/yoked 4 x 131 x 8",
+    "runs_M": 6.91
+   },
+   {
+    "tier": "III",
+    "item": "Part III dose arms 0.25, 0.5: 2 x 131 x 8",
+    "runs_M": 3.45
+   },
+   {
+    "tier": "II",
+    "item": "Part II library pool 88 x 12",
+    "runs_M": 1.74
+   },
+   {
+    "tier": "II",
+    "item": "Part II recipients V/U/S/E 4 x 88 x 12",
+    "runs_M": 6.96
+   },
+   {
+    "tier": "II",
+    "item": "Part II-T transfer V/U/S/E 4 x 88 x 8",
+    "runs_M": 4.64
+   },
+   {
+    "tier": "R",
+    "item": "Reproduction donors 103 x 12",
+    "runs_M": 2.04
+   },
+   {
+    "tier": "R",
+    "item": "Reproduction of R5 core 4 x 103 x 8",
+    "runs_M": 5.43
+   },
+   {
+    "tier": "opt",
+    "item": "Two-hop estimation only (H8 underpowered): 2 x 131 x 8",
+    "runs_M": 3.45
+   },
+   {
+    "tier": "opt",
+    "item": "D1 oracle-gate diagnostic 82 x 12 x (1648 + 2400)/1648",
+    "runs_M": 3.98
+   },
+   {
+    "tier": "opt",
+    "item": "E24 compute-amortisation 48 x 24",
+    "runs_M": 1.9
+   }
+  ],
+  "tiers_M": {
+   "0": 5.9,
+   "I": 13.6,
+   "III": 11.33,
+   "II": 13.34,
+   "R": 7.47,
+   "opt": 9.33
+  },
+  "initial_experiment_Part_I_only": {
+   "tiers": "0 + I",
+   "search_M": 19.5,
+   "with_scoring_M": 21.45,
+   "x_stage13": 7.2
+  },
+  "full_programme_required": {
+   "tiers": "0 + I + III + II + R",
+   "search_M": 51.64,
+   "with_scoring_M": 56.8,
+   "x_stage13": 18.9
+  },
+  "part_I_change_48_to_82_M": 5.38,
+  "R6_testable_extra_M": 96.25,
+  "runtime_hours_no_margin": {
+   "part_I_only": 6.3,
+   "full_programme": 16.7
+  }
+ }
+}

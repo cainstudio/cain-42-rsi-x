@@ -1,0 +1,46 @@
+{
+ "B13_NONE_ADAPT": {
+  "transplanted_state_after_shrink": {
+   "n": 32,
+   "median": 0.28255,
+   "min": 0.1773,
+   "max": 0.354,
+   "frac_ge_0.05": 1.0,
+   "frac_ge_0.1": 1.0,
+   "frac_ge_0.147": 1.0,
+   "frac_ge_0.2": 0.938
+  },
+  "unshrunk_state": {
+   "n": 32,
+   "median": 0.34240000000000004,
+   "min": 0.2158,
+   "max": 0.4218,
+   "frac_ge_0.05": 1.0,
+   "frac_ge_0.1": 1.0,
+   "frac_ge_0.147": 1.0,
+   "frac_ge_0.2": 1.0
+  }
+ },
+ "B13_NONE_FROZEN": {
+  "transplanted_state_after_shrink": {
+   "n": 32,
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "frac_ge_0.05": 0.0,
+   "frac_ge_0.1": 0.0,
+   "frac_ge_0.147": 0.0,
+   "frac_ge_0.2": 0.0
+  },
+  "unshrunk_state": {
+   "n": 32,
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "frac_ge_0.05": 0.0,
+   "frac_ge_0.1": 0.0,
+   "frac_ge_0.147": 0.0,
+   "frac_ge_0.2": 0.0
+  }
+ }
+}
