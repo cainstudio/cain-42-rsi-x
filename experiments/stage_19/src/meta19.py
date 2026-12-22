@@ -12,6 +12,7 @@ whatever T is; T therefore sets the number of cycles. Edit GENERATION is read fr
   meta_sigma/rate  size and rate of gene edits
   arm SELF   controller = the current improver itself
   arm FROZEN controller = G0 forever
+  other arms: a fixed controller passed in (hand-tuned, drift control, transplant test)
 The controller genome is the ONLY difference. Both arms learn group weights by the same fixed rule and both draw and store the
 same perturbations of meta_sigma / meta_rate; in FROZEN those stored values are never read. Seeds do not depend on the arm, so the
 two arms are run-for-run identical until SELF's controller first differs from G0.
@@ -22,7 +23,7 @@ from novelty19 import classify
 import lib19 as X
 from lib19 import L, GI, h64
 
-LB = 13184          # level-1 run budget per lineage (= Stage 13's 8 x 1648)
+LB = 3296           # level-1 run budget per lineage: two G0 generations (development/BUDGET_RULE.md)
 TRUTH_DEV = 800
 
 CYCLE = 824         # lineages per cycle under G0's allocation
@@ -83,6 +84,20 @@ class Ledger:
         if self.runs + runs > self.max: raise SystemExit(f"DENIED: authorised compute exceeded ({self.runs}+{runs}>{self.max})")
         self.runs += runs
 
+TUNED = {"gate_z": 1.0, "screen_n": 12, "full_n": 32, "val_n": 100}          # hand-tuned fixed controller: half-price cycles and an easier gate (development choice of the author)
+def drift(rep, k, motifs):
+    """k unselected edits of G0"""
+    import random
+    g = X.genome(); M = (X.Expr * max(1, len(motifs)))(*motifs); r = random.Random(h64("drift", rep))
+    for i in range(k): n = X.Genome(); L.mutate_genome(ct.byref(g), h64("drift", rep, i), r.randrange(6 if motifs else 5), .5, .3, M, len(motifs), LB, ct.byref(n)); g = n
+    return g
+def train_replicate(rep, T, fams, led, salt, report=lambda *a: None):
+    """all meta-lineages of one replicate, equal T each"""
+    O = {}
+    def go(arm, sl=salt, c=None): O[arm] = meta_lineage(arm, rep, T, fams, led, sl, controller=c); report(O[arm])
+    go("SELF"); go("FROZEN"); S = X.genome_from(O["SELF"]["path"][8][1]); go("TUNED", c=X.genome(TUNED)); go("DRIFT", c=drift(rep, O["SELF"]["adopted"], [X.to_expr(t) for t in O["SELF"]["motifs"]]))
+    go("TRANS_SELF", salt + "-TRANSPLANT", S); go("TRANS_G0", salt + "-TRANSPLANT", X.genome()); return O
+
 def meta_lineage(arm, rep, T, fams, led, salt, log=None, controller=None):
     """controller: fixed genome for the transplant test; otherwise SELF uses the incumbent and FROZEN uses G0"""
     G0 = X.genome(); inc = X.clone(G0); used = 0; gen = 0; path = [(0, X.genome_json(inc))]; nx = 1
@@ -110,22 +125,24 @@ def meta_lineage(arm, rep, T, fams, led, salt, log=None, controller=None):
         mot = novel_pool(pool, 48); M = (X.Expr * max(1, len(mot)))(*[X.to_expr(json.loads(k)) for _, k in mot])
         import random; r = random.Random(h64(salt, "prop", rep, gen)); C = []
         for i in range(a["K"]):
-            grp = r.choices(range(6), gw)[0]
+            # the child's own step size, rate and group weights are drawn from the controller's FIRST and then used to make the child, so that values
+            # which produce good edits are inherited together with those edits. Under a fixed controller the draws always start from that controller.
+            own = {"meta_sigma": min(1.5, max(.1, ck("meta_sigma") * 2 ** (.4 * r.gauss(0, 1)))), "meta_rate": min(.9, max(.05, ck("meta_rate") * 2 ** (.4 * r.gauss(0, 1)))), **{"grp_" + q: min(10., max(.05, ck("grp_" + q) * 2 ** (.3 * r.gauss(0, 1)))) for q in X.GROUPS}}; own = {k: round(v, 4) for k, v in own.items()}
+            gwc = [own["grp_" + q] * wins[j] / trials[j] for j, q in enumerate(X.GROUPS)]; grp = r.choices(range(6), gwc)[0]
             if grp == 5 and not mot and not inc.nlib: grp = r.choice(range(5))
-            c = X.Genome(); L.mutate_genome(ct.byref(inc), h64(salt, "mut", rep, gen, i), grp, ck("meta_sigma"), ck("meta_rate"), M, len(mot), LB, ct.byref(c)); kind = "single"; v = r.random()
+            c = X.Genome(); L.mutate_genome(ct.byref(inc), h64(salt, "mut", rep, gen, i), grp, own["meta_sigma"], own["meta_rate"], M, len(mot), LB, ct.byref(c)); kind = "single"; gs = {grp}; v = r.random()
             if v < pc and len(bank) >= 2:
                 (g1, c1, p1), (g2, c2, p2) = r.sample(bank, 2); x = graft(inc, c1, p1); x = x and graft(x, c2, p2)
-                if x: c, grp, kind = x, r.choice((g1, g2)), "cross"
+                if x: c, grp, kind, gs = x, g1, "cross", {g1, g2}
             elif pc <= v < pc + pm:
-                g2 = r.choices(range(5 if not mot and not c.nlib else 6), gw[:5] if not mot and not c.nlib else gw)[0]; x = X.Genome(); L.mutate_genome(ct.byref(c), h64(salt, "mut2", rep, gen, i), g2, ck("meta_sigma"), ck("meta_rate"), M, len(mot), LB, ct.byref(x)); c, kind = x, "double"
-            z1, z2 = r.gauss(0, 1), r.gauss(0, 1)
-            c.g[GI["meta_sigma"]] = round(min(1.5, max(.1, inc.g[GI["meta_sigma"]] * 2 ** (.4 * z1))), 4); c.g[GI["meta_rate"]] = round(min(.9, max(.05, inc.g[GI["meta_rate"]] * 2 ** (.4 * z2))), 4)
-            for j, q in enumerate(X.GROUPS): c.g[GI["grp_" + q]] = round(min(10., max(.05, inc.g[GI["grp_" + q]] * 2 ** (.3 * r.gauss(0, 1)))), 4)
-            C.append((grp, c, kind))
-        s = ev([inc] + [c for _, c, _ in C], "screen", a["scr"]); S = [paired(x, s[0]) for x in s[1:]]; sz = [c.nlib + c.rule.len for _, c, _ in C]; left = 1 - used / T
+                g2 = r.choices(range(5 if not mot and not c.nlib else 6), gwc[:5] if not mot and not c.nlib else gwc)[0]; x = X.Genome(); L.mutate_genome(ct.byref(c), h64(salt, "mut2", rep, gen, i), g2, own["meta_sigma"], own["meta_rate"], M, len(mot), LB, ct.byref(x)); c, kind, gs = x, "double", {grp, g2}
+            for k_, v_ in own.items(): c.g[GI[k_]] = v_
+            C.append((grp, c, kind, gs))
+        s = ev([inc] + [c for _, c, *_ in C], "screen", a["scr"]); S = [paired(x, s[0]) for x in s[1:]]; sz = [c.nlib + c.rule.len for _, c, *_ in C]; left = 1 - used / T
         o = rank(ctrl.rule, *map(list, zip(*S)), gen + 1, left, sz, 0, h64(salt, "rk", rep, gen))[:a["ref"]]
         f = ev([inc] + [C[i][1] for i in o], "full", a["full"]); Fs = [paired(x, f[0]) for x in f[1:]]
-        for i, q in zip(o, Fs): trials[C[i][0]] += 1; wins[C[i][0]] += q[0] > 0
+        for i, q in zip(o, Fs):
+            for g in C[i][3]: trials[g] += 1; wins[g] += q[0] > 0          # a two-part edit counts for both of its groups
         for i, q in zip(o, Fs):
             if q[0] > 0 and C[i][2] != "cross": bank.append((C[i][0], X.clone(C[i][1]), X.clone(inc)))
         bank = bank[-16:]
@@ -138,7 +155,7 @@ def meta_lineage(arm, rep, T, fams, led, salt, log=None, controller=None):
             lb = mu - ck("gate_z") * math.sqrt(var / N); gates.append({"cand": o[j], "group": X.GROUPS[C[o[j]][0]], "refine": Fs[j][0], "val": sum(d) / len(d), "lb": lb})
             if lb > best: best, win = lb, o[j]
         led.write({"type": "metagen", "arm": arm, "rep": rep, "gen": gen, "used": used, "alloc": a, "hypothesis_weights": gw, "inc_gain": sum(v[0]) / len(v[0]), "gates": gates, "adopted": win,
-                   "candidates": [{"group": X.GROUPS[g], "kind": kd, "screen": S[i][0], "refine": Fs[o.index(i)][0] if i in o else None, "genome": hashlib.sha256(bytes(c)).hexdigest()[:16], "diff": diff(inc, c)} for i, (g, c, kd) in enumerate(C)]})
+                   "candidates": [{"group": X.GROUPS[g], "groups": sorted(X.GROUPS[z] for z in gs), "kind": kd, "screen": S[i][0], "refine": Fs[o.index(i)][0] if i in o else None, "genome": hashlib.sha256(bytes(c)).hexdigest()[:16], "diff": diff(inc, c)} for i, (g, c, kd, gs) in enumerate(C)]})
         if win is not None: inc = X.clone(C[win][1]); adopted += 1; bank = [z for z in bank if bytes(z[1]) != bytes(inc)]
         gen += 1
         while nx <= 8 and used >= nx * T / 8 - a["cost"] / 2: path.append((used, X.genome_json(inc))); nx += 1

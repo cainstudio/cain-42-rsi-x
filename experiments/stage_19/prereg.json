@@ -57,6 +57,13 @@
    "ABL rule",
    "ABL library",
    "ABL scrambled"
+  ],
+  "second_order_controls": [
+   "C-FD",
+   "C-FT",
+   "TS-T0",
+   "Cx4-Ex4",
+   "Cx4-D4"
   ]
  },
  "grant_pubkey": "",
@@ -614,6 +621,71 @@
    "unit": "quality"
   },
   {
+   "name": "C-FT",
+   "a": "C",
+   "b": "FT",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "C-FD",
+   "a": "C",
+   "b": "FD",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "TS-T0",
+   "a": "TS",
+   "b": "T0",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "Cx4-D4",
+   "a": "Cx4",
+   "b": "D4",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
+   "name": "Cx4-Ex4",
+   "a": "Cx4",
+   "b": "Ex4",
+   "strata": [
+    "T1_near",
+    "T2_size",
+    "T3_budget",
+    "T4_reward"
+   ],
+   "problem_class": null,
+   "unit": "quality"
+  },
+  {
    "name": "ABL proposal",
    "a": "C",
    "b": "C-proposal",
@@ -719,5 +791,7 @@
   }
  ],
  "min_rescored": 600,
- "trials_note": "DRAFT"
+ "trials_note": "DRAFT",
+ "lineage_budget": 3296,
+ "sesoi_relative_P3": 0.04
 }

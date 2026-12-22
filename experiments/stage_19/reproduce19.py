@@ -3,9 +3,9 @@ import gzip, hashlib, json, sys, tempfile, time; from pathlib import Path
 S = Path(__file__).resolve().parent; sys.path[:0] = [str(S), str(S / "src")]
 C = json.loads((S / "prereg.json").read_text()); t = time.time()
 if sys.argv[1] == "train":
-    from meta19 import Ledger, meta_lineage; from control19 import nonmeta; from families19 import dev_families
+    from meta19 import Ledger, train_replicate; from control19 import nonmeta; from families19 import dev_families
     r = int(sys.argv[2]); p = Path(tempfile.mkdtemp()) / "l"; led = Ledger(p, 1e15, {})
-    for arm in ("SELF", "FROZEN"): meta_lineage(arm, r, C["T"], dev_families(), led, C["train_salt"])
+    train_replicate(r, C["T"], dev_families(), led, C["train_salt"])
     nonmeta(r, C["T"], dev_families(), led, C["train_salt"]); B = lambda q: [{k: v for k, v in json.loads(l)["body"].items() if k != "prev"} for l in open(q)][1:]
     a, b = B(p), B(sys.argv[3]); ok = json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True); print(f"replicate {r}: {len(a)} records, identical to published: {ok} ({time.time()-t:.0f}s)"); sys.exit(not ok)
 import run19; from eval19 import evaluate; from families19 import STRATA, final_families; from meta19 import Ledger

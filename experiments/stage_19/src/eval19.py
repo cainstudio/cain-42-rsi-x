@@ -1,7 +1,7 @@
 """Held-out evaluation. Families come only from families19.final_families(key); key = sha256(beacon randomness || preregistration sha256)."""
 import ctypes as ct, hashlib, json, random, lib19 as X, families19 as F
 from lib19 import h64, GI, OPS
-from meta19 import LB, gene_groups
+from meta19 import LB, gene_groups, drift
 TRUTH_FINAL = 2000
 HUMAN = {"gate_z": 1.0, "K": 48, "screen_n": 12, "feat_u": .2, "feat_B": .2, "feat_n": .2, "feat_sd": 3, "feat_m": 2, "hard_frac": .7}
 def revert(g, groups):
@@ -21,11 +21,6 @@ def scramble(g, seed):
     c = X.clone(g); u = X.genome()
     for i in range(c.nlib): X.L.random_expr(ct.byref(u), h64("scr", seed, i), c.lib[i].len, ct.byref(c.lib[i]))
     return c
-def drift(rep, k, motifs):
-    """placebo: k unselected edits"""
-    g = X.genome(); M = (X.Expr * max(1, len(motifs)))(*motifs); r = random.Random(h64("drift", rep))
-    for i in range(k): n = X.Genome(); X.L.mutate_genome(ct.byref(g), h64("drift", rep, i), r.randrange(6 if motifs else 5), .5, .3, M, len(motifs), LB, ct.byref(n)); g = n
-    return g
 def arms(meta):
     """meta: {(arm, rep): final record}. returns [(name, rep|None, genome, budget_multiplier, start program json|None)]"""
     A = [("A", None, X.genome(), 1, None), ("AA", None, X.genome(), 1, None), ("H", None, X.genome(HUMAN), 1, None), ("RANDOM", None, X.genome({"p_fresh": 1.0}), 1, None)] + [(f"D{m}", None, X.genome(), m, None) for m in (2, 4, 8)]
@@ -34,6 +29,8 @@ def arms(meta):
         A += [(f"S{i}", r, X.genome_from(S["path"][i][1]), 1, None) for i in range(1, 8)] + [("C", r, C, 1, None), ("E", r, E, 1, None), ("E4", r, X.genome_from(Z["path"][4][1]), 1, None), ("B", r, X.genome(), 1, N["solver"]), ("CB", r, C, 1, N["solver"])]
         A.append(("PLACEBO", r, drift(r, S["adopted"], [X.to_expr(t) for t in S["motifs"]]), 1, None))
         for g in X.GROUPS: A.append((f"C-{g}", r, revert(C, [g]), 1, None))
+        if ("TUNED", r) in meta: A += [(n_, r, X.genome_from(meta[m_, r]["path"][8][1]), 1, None) for n_, m_ in (("FT", "TUNED"), ("FD", "DRIFT"), ("TS", "TRANS_SELF"), ("T0", "TRANS_G0"))]
+        A += [("Cx4", r, C, 4, None), ("Ex4", r, E, 4, None)]
         A.append(("C-scrambled", r, scramble(C, r), 1, None)); A.append(("Conly-library", r, revert(C, [g for g in X.GROUPS if g != "library"]), 1, None))
     return [a for a in A if a[2] is not None]
 def evaluate(meta, fams, m, led, key, only=None, progress=None):

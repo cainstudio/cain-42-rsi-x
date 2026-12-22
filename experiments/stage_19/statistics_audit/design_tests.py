@@ -4,7 +4,7 @@ R0 = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(R0)); import an
 A.BOOT = 50; C = A.C; bad = n = 0; T = Path(tempfile.mkdtemp()); K = C["families_per_stratum"]
 def ck(nm, ok):
     global bad, n; n += 1; bad += not ok; print("ok  " if ok else "FAIL", nm)
-REP = [f"S{i}" for i in range(1, 8)] + ["C", "E", "E4", "B", "CB", "PLACEBO", "C-scrambled", "Conly-library"] + ["C-" + g for g in ("proposal", "vocab", "alloc", "gate", "rule", "library")]
+REP = [f"S{i}" for i in range(1, 8)] + ["C", "E", "E4", "B", "CB", "PLACEBO", "FT", "FD", "TS", "T0", "Cx4", "Ex4", "C-scrambled", "Conly-library"] + ["C-" + g for g in ("proposal", "vocab", "alloc", "gate", "rule", "library")]
 def campaign(seed, eff, sr=.004, sf=.008, se=.012, far=1):
     r = random.Random(seed); L = []; reps = range(C["replicates"]); ar = {(a, q): r.gauss(0, sr) for a in REP for q in reps}
     for s in C["strata"]:

@@ -22,14 +22,14 @@ def usage(p, t0):          # descriptive; whole process so far, so replicates ru
     import resource; u = resource.getrusage(resource.RUSAGE_SELF); p.write_text(json.dumps({"wall_seconds": time.time() - t0, "cpu_seconds_process_total": u.ru_utime + u.ru_stime, "max_memory_mib": u.ru_maxrss / 1024, "threads": os.environ.get("STAGE19_THREADS", os.cpu_count()), "cpu_count": os.cpu_count()}, indent=1))
 def main():
     phase, out = sys.argv[1], Path(sys.argv[2]); g = grant(phase); C = json.loads((S / "prereg.json").read_text()); out.mkdir(parents=True, exist_ok=True)
-    import families19 as F, lib19 as X; from meta19 import Ledger, meta_lineage
+    import families19 as F, lib19 as X; from meta19 import LB, Ledger, train_replicate
     hdr = {"phase": phase, "grant_sha256": sha(S / "grant.json"), "prereg_sha256": sha(S / "prereg.json"), "started_unix": int(time.time())}
     if phase == "train":
         from control19 import nonmeta
         for r in map(int, sys.argv[3:]):
             if r not in range(C["replicates"]): deny("replicate outside preregistration")
             led = Ledger(out / f"train_rep{r}.jsonl", g["max_runs_train_per_rep"], {**hdr, "rep": r}); t = time.time()          # mode x: an existing ledger is never overwritten
-            for arm in ("SELF", "FROZEN"): o = meta_lineage(arm, r, C["T"], F.dev_families(), led, C["train_salt"]); print(f"rep {r} {arm} gens {o['metagens']} adopted {o['adopted']} used {o['used']} {time.time()-t:.0f}s", flush=True)
+            assert LB == C["lineage_budget"]; train_replicate(r, C["T"], F.dev_families(), led, C["train_salt"], lambda o: print(f"rep {r} {o['arm']} cycles {o['metagens']} adopted {o['adopted']} used {o['used']} {time.time()-t:.0f}s", flush=True))
             o = nonmeta(r, C["T"], F.dev_families(), led, C["train_salt"]); print(f"rep {r} NONMETA {X.show(o['solver'][0])} dev {o['dev_score']:.4f} {time.time()-t:.0f}s", flush=True); usage(out / f"resources_train_rep{r}.json", t)
     elif phase == "final":
         import drand19 as D; from eval19 import evaluate; rnd = int(sys.argv[3]); A = json.loads((S / "FINAL_ROUND.json").read_text())

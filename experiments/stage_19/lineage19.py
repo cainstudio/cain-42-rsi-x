@@ -9,7 +9,7 @@ def main(md, js, paths):
     A = []; T = Counter(); V = Counter(); L = ["# Generation lineage", "", "Extracted from hash-chained ledgers. An *adopted* row is one generation of the improver. Rejected candidates stay in the ledgers.", ""]
     for p in paths:
         C = chain(p); hdr = C[0][1]; fin = {b["arm"]: b for _, b in C if b["type"] == "final"}
-        for arm in ("SELF", "FROZEN"):
+        for arm in [a for a in ("SELF", "FROZEN", "TUNED", "DRIFT", "TRANS_SELF", "TRANS_G0") if a in fin]:
             n = 0; L += [f"## Replicate {hdr['rep']}, arm {arm}", "", f"Parent of generation 1: frozen G0. Budget {hdr['max_runs']:.3g} runs per replicate, grant `{hdr.get('grant_sha256','-')[:12]}`.", "", "| Cycle | Limitation hypothesis (learned group weights) | Candidates | Gate results: group, fresh gain vs parent, lower bound | Adopted change (inherited by all later generations) | Child genome |", "|---|---|---|---|---|---|"]
             for h, b in C:
                 if b["type"] != "metagen" or b["arm"] != arm: continue
