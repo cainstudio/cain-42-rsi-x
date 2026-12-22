@@ -1,0 +1,20 @@
+{
+  "schema":"rsix.stage25_32.scientific_acceptance_matrix.v1",
+  "gates":{
+    "A_repo_provenance_integrity":"PASS",
+    "B_stage25_31_artifact_consistency":"PASS (endpoint contradiction corrected to TBD)",
+    "C_endpoint_operational_definition":"PARTIAL",
+    "D_calibration_protocol_preregistration":"NOT_RUN (dev pilot used as calibration evidence only)",
+    "E_calibration_confirmatory_data_separation":"BLOCKED",
+    "F_pilot_variance_reliability_evidence":"PARTIAL (n=10 dev pilot)",
+    "G_SESOI_justification":"BLOCKED",
+    "H_power_sample_size_justification":"PARTIAL (variance-based table produced; SESOI unjustified)",
+    "I_causal_inheritance_audit":"PARTIAL",
+    "J_holdout_protection":"BLOCKED",
+    "K_governance_authorization_specific_pilot":"PARTIAL",
+    "L_calibration_results_raw_data_integrity":"PASS (stage25_33 raw results preserved)",
+    "M_confirmatory_preregistration_candidate":"COMPLETE_NOT_FROZEN",
+    "N_public_github_publication_remote_verification":"PENDING",
+    "O_independent_reproducibility_readiness":"PARTIAL"
+  }
+}

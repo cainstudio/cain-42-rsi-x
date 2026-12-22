@@ -1,0 +1,153 @@
+{
+  "schema": "rsix.stage25_32.publication_manifest.v1",
+  "repository": "https://github.com/cainstudio/cain-42-rsi-x.git",
+  "branch": "stage19-full-rsi-closure-2026-12-22",
+  "baseline_commit": "81af79e61671a9f4f2149f28e7d63c896a903e82",
+  "stage25_31_commit": "16d9903f2653603b58523ae0646b0813a2b86469",
+  "publication_commit": "1f82d16bc649e7f1d2317bc5febea9bbf863c087",
+  "files": [
+    {
+      "path": "experiments/stage25_31/BASELINE_AND_PROVENANCE_RECONCILIATION.json",
+      "sha256": "a18b3256d12109ba3882e8712d126072857b9dd0e826eb87854e0f2ce38464e4",
+      "bytes": 579
+    },
+    {
+      "path": "experiments/stage25_31/CAUSAL_INHERITANCE_ABLATION.md",
+      "sha256": "bcf850fd25c39975434cb81ba548a153f3edc105c0370a4f608b4c2002fb5b27",
+      "bytes": 442
+    },
+    {
+      "path": "experiments/stage25_31/COMPUTE_AND_OPPORTUNITY_MATCHING.md",
+      "sha256": "51bf3d10b8c74bbf5f8ba58e0d54b6b3a357545a1013a63b92f0bd3f1f96234a",
+      "bytes": 306
+    },
+    {
+      "path": "experiments/stage25_31/EXPERIMENTAL_ARMS.json",
+      "sha256": "73fa520e4276dda2f0af7365f7c09d362cfe1650b4b9c3b66436809e0acaeb27",
+      "bytes": 626
+    },
+    {
+      "path": "experiments/stage25_31/GENERATIONAL_TEST_SPEC.md",
+      "sha256": "f4f591148b2c29ec474ebafaebf3ed3f4648405676426df674f71c69cbe905fa",
+      "bytes": 357
+    },
+    {
+      "path": "experiments/stage25_31/GOVERNANCE_EXECUTION_REQUIREMENTS.md",
+      "sha256": "20afc716e61720163c98f9029fba02ffe26f9f21195900ed9dded4c4c5ef62ba",
+      "bytes": 355
+    },
+    {
+      "path": "experiments/stage25_31/HOLDOUT_PROTECTION_PROTOCOL.md",
+      "sha256": "ba530716f65b3ddd7f58fdc7ac6a3a6b04e8b0d8ce42903c99901872fb14a4fa",
+      "bytes": 385
+    },
+    {
+      "path": "experiments/stage25_31/IMPROVER_MECHANISM_AUDIT.md",
+      "sha256": "bc41443116964ba4287755dea357cb283488f645404711ce47e42748f27944fa",
+      "bytes": 1220
+    },
+    {
+      "path": "experiments/stage25_31/INDEPENDENT_REPRODUCIBILITY_SPEC.md",
+      "sha256": "323c96da504c57f46f96f65b38f72abb56248a04e3e4c768d09c5a4b0bad4bcf",
+      "bytes": 382
+    },
+    {
+      "path": "experiments/stage25_31/PRIMARY_ENDPOINT_SPEC.md",
+      "sha256": "b80198f44c9ec74827679a743ded8ada11e8e97b07bfc22fbe7e92f5ad801fdd",
+      "bytes": 938
+    },
+    {
+      "path": "experiments/stage25_31/SAMPLE_SIZE_AND_POWER_ANALYSIS.md",
+      "sha256": "cb30fac20262f2e2ec686962e76ba015f439e299af67ea44fc320a4a0199d380",
+      "bytes": 625
+    },
+    {
+      "path": "experiments/stage25_31/SCIENTIFIC_ACCEPTANCE_MATRIX.json",
+      "sha256": "938d67ee8cd0438d4a2f870d9fc2d15af45c083dbb887f3c49c64a6e25be1bba",
+      "bytes": 894
+    },
+    {
+      "path": "experiments/stage25_31/SCIENTIFIC_HYPOTHESIS.md",
+      "sha256": "94edea1dff445e29346d2910bac292f2ab6d227d5ece45801b70372eaa37138b",
+      "bytes": 814
+    },
+    {
+      "path": "experiments/stage25_31/STAGE25_31_EVIDENCE_MANIFEST.json",
+      "sha256": "a740289ba8666c7ac9bf249a59b7a564efb3dd1c049fd53c9a493a5720593efd",
+      "bytes": 2923
+    },
+    {
+      "path": "experiments/stage25_31/STAGE25_31_FINAL_REPORT.md",
+      "sha256": "6260c34660370c6997dbf2d02c11a621ede0990671a784e6e2be36a325fd2fe8",
+      "bytes": 688
+    },
+    {
+      "path": "experiments/stage25_31/STAGE25_31_PLAN.md",
+      "sha256": "5d4c4b7e26db0fbdc9ab93bd3346d4eee9bbb3efe97a1e209b83e09df30ecfb6",
+      "bytes": 701
+    },
+    {
+      "path": "experiments/stage25_31/STATISTICAL_PREREGISTRATION.json",
+      "sha256": "a840187d5ce008bac27352741719972979b662e6823e9e1bacfab97a70f6812e",
+      "bytes": 1283
+    },
+    {
+      "path": "experiments/stage25_31/TRANSFER_EVALUATION_SPEC.md",
+      "sha256": "5daf69d8566217c260e01eea6bf75051b5f9086c471081af73288ddbbbb12eb5",
+      "bytes": 285
+    }
+  ],
+  "notes": "Manifest excludes itself. Checksums prove file integrity only, not scientific validity.",
+  "stage25_32_files": [
+    {
+      "path": "experiments/stage25_32/CALIBRATION_PILOT_RESULTS.json",
+      "sha256": "76932acb0961992e91b7c15fdc739f7d6f5d0b6b0cb8553721f3d0bf509fbf2a",
+      "bytes": 510
+    },
+    {
+      "path": "experiments/stage25_32/CAUSAL_INHERITANCE_AUDIT.md",
+      "sha256": "d3d7befdb27f1a5f65e0b739716ded0e9db9e2f2121a9d38e695b762f2a06cec",
+      "bytes": 297
+    },
+    {
+      "path": "experiments/stage25_32/CONFIRMATORY_PREREGISTRATION_CANDIDATE.json",
+      "sha256": "11eeb121e9272162b56b0187a15bb19050fb1a6f35452c0b8062ca1188960076",
+      "bytes": 645
+    },
+    {
+      "path": "experiments/stage25_32/GOVERNANCE_AUTHORIZATION_AUDIT.md",
+      "sha256": "f1e1eea4d52e450e11a69ae2bcc9c1a9c2a9e334ae64c8ded11977b110211487",
+      "bytes": 333
+    },
+    {
+      "path": "experiments/stage25_32/HOLDOUT_SEPARATION_AUDIT.md",
+      "sha256": "0069e60dda412954034fe56244f98779f482c63b060817c78393ec14723cb043",
+      "bytes": 274
+    },
+    {
+      "path": "experiments/stage25_32/SAMPLE_SIZE_AND_POWER_ANALYSIS.md",
+      "sha256": "59424997802717917f6890d294f53e5b042672d387f160a8a402bbd0ef94b6d2",
+      "bytes": 1123
+    },
+    {
+      "path": "experiments/stage25_32/SCIENTIFIC_ACCEPTANCE_MATRIX.json",
+      "sha256": "def5d667ebaab1b4e2b53d555a97f27bae736b7a8c1639c658bfdec9f17833a0",
+      "bytes": 1062
+    },
+    {
+      "path": "experiments/stage25_32/SESOI_JUSTIFICATION.md",
+      "sha256": "8c170f63708f61f78e7de5319393f6214f7304bb953c97920b6c4138e98d5918",
+      "bytes": 590
+    },
+    {
+      "path": "experiments/stage25_32/STAGE25_32_FINAL_REPORT.md",
+      "sha256": "b29a3282369b42552ca2cf853d7496f66994499333c2f34efa3807dc7c3ddd26",
+      "bytes": 1438
+    },
+    {
+      "path": "experiments/stage25_32/STAGE25_32_PLAN.md",
+      "sha256": "ed3f3d789b7f875a5c7809c80f7203b1fb542c72ac48233f552e665c8ede6fdf",
+      "bytes": 440
+    }
+  ]
+}

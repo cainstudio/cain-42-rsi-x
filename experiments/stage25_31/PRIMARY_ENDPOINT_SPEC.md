@@ -9,7 +9,7 @@ Where `successor_improver_yield` is measured on predeclared unseen evaluation ta
 One preregistered seed-paired episode (same task seed family, same budget) = one paired observation. Analysis uses paired deltas.
 
 ## SESOI
-Proposed SESOI: +0.02 mean paired delta (must be justified/updated by pilot power analysis before freeze). Below SESOI => not practically meaningful.
+Proposed candidate: +0.02 mean paired delta (NOT JUSTIFIED). Must be justified/updated by calibration pilot variance + practical significance before freeze. Below SESOI => not practically meaningful. Current status: TBD/BLOCKED.
 
 ## Decision rule (draft)
 SUPPORTED only if mean delta >= SESOI and 95% CI lower bound > 0 and beats random + no-inheritance controls per preregistered multiplicity rule. Otherwise NOT_SUPPORTED/INCONCLUSIVE per prereg.

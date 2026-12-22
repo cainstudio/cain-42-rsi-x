@@ -1,0 +1,11 @@
+{
+  "schema": "rsix.stage25_32.calibration_pilot_results.v1",
+  "source": "experiments/stage25_33/dev_pilot_results.json",
+  "status": "DEV_PILOT_USED_AS_CALIBRATION_EVIDENCE_NOT_CONFIRMATORY",
+  "n_trials": 10,
+  "confirm_delta_mean": -0.05894222932416464,
+  "confirm_delta_sd": 0.05419892790075425,
+  "holdout_delta_mean": -0.014055678228731858,
+  "holdout_delta_sd": 0.045522276183346616,
+  "notes": "Guided worse than random. Variance estimate usable for power planning only; not confirmatory evidence."
+}

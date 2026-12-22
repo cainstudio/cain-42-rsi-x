@@ -1,0 +1,12 @@
+{
+  "schema": "rsix.stage25_32.confirmatory_prereg_candidate.v1",
+  "status": "NOT_FROZEN",
+  "confirmatory_execution_authorized": false,
+  "based_on": "experiments/stage25_31/STATISTICAL_PREREGISTRATION.json",
+  "calibration_evidence": "experiments/stage25_33/dev_pilot_results.json",
+  "pilot_variance_sd": 0.05419892790075425,
+  "sesoi": "TBD_NOT_JUSTIFIED",
+  "required_n_for_sesoi_0_02_two_sided_bonferroni3": 77,
+  "blocking_gates": ["SESOI_PRACTICAL_JUSTIFICATION","SEALED_HOLDOUTS","SEED_PLAN","GOVERNANCE_SCOPE_AUTHORIZATION","LARGER_CALIBRATION_IF_NEEDED"],
+  "arms": ["G0_BASELINE","G1_CANDIDATE","RANDOM_MATCHED","NO_INHERITANCE"]
+}
