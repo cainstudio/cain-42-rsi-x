@@ -20,6 +20,26 @@ measurable evidence for the 7 demanded outcomes within a synthetic, auditable sc
 See: [`stage19/STAGE19_FINAL_CLOSURE_REPORT.md`](stage19/STAGE19_FINAL_CLOSURE_REPORT.md), [`stage19/closure_matrix.md`](stage19/closure_matrix.md), [`stage19/BLOCKERS.md`](stage19/BLOCKERS.md).
 
 
+## Latest evidence snapshot (2026-12-22, branch `stage19-full-rsi-closure-2026-12-22`)
+
+**Status (unchanged):** AGI NOT ESTABLISHED. RSI-X CLOSURE NOT ESTABLISHED. Improver improvement NOT SUPPORTED. Causal inheritance NOT ESTABLISHED. Repeated recursion NOT ESTABLISHED. External replication NOT ESTABLISHED.
+
+**New evidence added (Stage 25.x, local/clean-clone verified where noted):**
+- Governance lifecycle (real code): signed receipts (HMAC-SHA256), hash-chained/Merkle ledger, default-deny gateway, atomic single-use consume, revocation/expiry/payload/op/target/policy binding. (`governance/`)
+- Adversarial governance tests: 25 PASS (local). (`tests/governance/`, `experiments/campaign4f11/`, `experiments/campaign4f12/`)
+- Bounded governed execution: authorized campaign2/campaign3 completed under dual guards; 5 campaign entrypoints blocked on unauthorized subprocess (0 mutations observed). (`experiments/stage25_19/`, `experiments/stage25_20/`, `experiments/stage25_17/`)
+- Execution-state durability: durable execution-state module + parent-side completion verification + forged-child rejection + SIGKILL crash classified UNKNOWN (no false completion). (`governance/execution_state.py`, `experiments/stage25_24/`–`stage25_29/`)
+- CI: verify-evidence workflow fixed and passing on final head (see Actions). (`.github/workflows/verify.yml`)
+- Evidence index: 739-file master inventory. (`experiments/stage25_15/STAGE25_15_MASTER_EVIDENCE_INVENTORY.json`)
+
+**Reproduce (local):**
+```bash
+python3 verification/offline_verifier.py --root .
+python3 verification/tamper_tests/tamper_test.py --root .
+PYTHONPATH=. python3 -m unittest discover -s tests/governance -v
+PYTHONPATH=. python3 experiments/stage25/run_verifier_fixture_suite.py
+```
+
 ## What is real here
 - Actual source code for an improver (candidate generation, invention engine, adaptive selection, self-modification, evaluation).
 - G0-G5 frozen generation snapshots with lineage/config/mechanism/policy/candidates.
