@@ -1,0 +1,18 @@
+{
+  "schema": "cain42.evaluator_status.v1",
+  "evaluators": [
+    {
+      "path": "improver/evaluation_engine/evaluator.py",
+      "sha256": "0f5b8fd55168dc71ab0d18f274c683bf3680eddfdc76ca9eace11dbfdb002dd6",
+      "status": "UNSAFE_FOR_CONFIRMATORY_USE",
+      "allowed_use": "Reproducing historical results; generating tasks and running parameter strategies inside the isolated evaluator, where its scores are not used.",
+      "reasons": [
+        "A candidate that makes no observations still receives the hidden quality of the arm it names.",
+        "Candidate code runs in the same process as the labels and can read them (scenario A19).",
+        "A crashed program is replaced by a random arm and still scored."
+      ],
+      "notice": "experiments/stage25_36/EVALUATOR_RETIREMENT_NOTICE.md",
+      "replacement": "independent_eval/"
+    }
+  ]
+}

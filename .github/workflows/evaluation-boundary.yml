@@ -20,6 +20,16 @@ jobs:
           python-version: '3.11'
       - name: Adversarial scenarios and defence-removal controls (root needed for uid separation)
         run: sudo "$(which python)" -B -m tests.independent_eval.run_suite --out "$RUNNER_TEMP/matrix.json"
+  governance-separate-uids:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Ledger writer and checkpoint process under different users
+        run: sudo "$(which python)" -B -m unittest tests.governance.test_remediation.SeparateProcesses
   unprivileged:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -28,11 +38,17 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - name: Grants, governance gaps, external custody, claim-registry tampering
+      - name: Grants, confirmatory gate, external custody, claim-registry tampering
         run: python -B -m unittest tests.independent_eval.test_unprivileged
       - name: Governance tests
         run: PYTHONPATH=. python -B -m unittest discover -s tests/governance
+      - name: Governance defence-removal controls
+        run: python -B tests/governance/run_controls.py
+      - name: Vulnerabilities still reproduce on the preserved old code, and its fixtures still pass
+        run: python -I experiments/stage25_36/reproduce_vulnerabilities.py && python -B experiments/stage25_36/run_historical_fixtures.py
+      - name: Paired-analysis tests
+        run: python -B -m unittest tests.stage25_36.test_paired_analysis
       - name: Claim registry against README and evidence
         run: python scripts/verify_claim_registry.py
-      - name: Stage 25.35 manifest
-        run: python experiments/stage25_35/build_manifest.py --check
+      - name: Stage 25.36 manifest
+        run: python experiments/stage25_36/build_manifest.py --check

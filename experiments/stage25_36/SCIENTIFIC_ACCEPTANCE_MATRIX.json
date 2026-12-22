@@ -1,0 +1,91 @@
+{
+ "schema": "rsix.stage25_36.acceptance_matrix.v1",
+ "gates": {
+  "credential_incident_containment": {
+   "status": "BLOCKED",
+   "explanation": "Local copies removed. Three exposed tokens still work, the security log is unreviewed and no replacement exists. Only the account owner can do these."
+  },
+  "governance_change_authorization": {
+   "status": "PARTIAL",
+   "explanation": "Owner's written instruction recorded. No signed MODIFY_GOVERNANCE receipt could be obtained."
+  },
+  "receipt_replay_protection": {
+   "status": "PARTIAL",
+   "explanation": "Fixed; all required replay attacks refused; 6 of 6 controls effective. No outside review."
+  },
+  "receipt_authenticity": {
+   "status": "PARTIAL",
+   "explanation": "Ed25519 signatures; all required forgery attacks refused; 5 of 5 controls effective. No real approver key or outside review."
+  },
+  "ledger_truncation_detection": {
+   "status": "PARTIAL",
+   "explanation": "All required attacks detected; 4 of 4 controls effective. The checkpoint is not in an independent trust boundary."
+  },
+  "governance_migration_and_compatibility": {
+   "status": "PASS",
+   "explanation": "Old receipts and ledgers readable but refused for authorization; earlier tests and historical fixtures pass."
+  },
+  "evaluator_retirement": {
+   "status": "PASS",
+   "explanation": "Marked UNSAFE_FOR_CONFIRMATORY_USE, unchanged and still available; a gate refuses it."
+  },
+  "evaluator_validity": {
+   "status": "PARTIAL",
+   "explanation": "All twelve required attacks tested with no failure, on fixtures. Disclosed gaps remain and one author wrote it."
+  },
+  "pilot_methodology_correction": {
+   "status": "PASS",
+   "explanation": "Correction published beside unchanged raw data; future analysis refuses mismatched tasks."
+  },
+  "successor_improver_endpoint": {
+   "status": "PARTIAL",
+   "explanation": "Draft protocol. Not calibrated, reviewed or frozen."
+  },
+  "sesoi_justification": {
+   "status": "BLOCKED",
+   "explanation": "Needs two outside reviewers. None appointed."
+  },
+  "external_reviewers": {
+   "status": "BLOCKED",
+   "explanation": "REVIEWERS NOT APPOINTED. Nobody contacted."
+  },
+  "external_holdout_custody": {
+   "status": "BLOCKED",
+   "explanation": "No outside custodian exists."
+  },
+  "external_witness": {
+   "status": "BLOCKED",
+   "explanation": "No outside operator exists."
+  },
+  "claim_registry_integrity": {
+   "status": "PASS",
+   "explanation": "19 claims; paths, hashes, controls and README checked; tamper tests pass."
+  },
+  "local_verification": {
+   "status": "PASS",
+   "explanation": "See the test table in STAGE25_36_FINAL_REPORT.md."
+  },
+  "publication_and_ci_on_final_commit": {
+   "status": "NOT RUN",
+   "explanation": "Not pushed. Every available credential was exposed, so publication waits for revocation and a repository-limited token."
+  },
+  "confirmatory_readiness": {
+   "status": "BLOCKED",
+   "explanation": "No justified SESOI, no external custody, no frozen preregistration."
+  },
+  "confirmatory_experiment": {
+   "status": "NOT RUN",
+   "explanation": "Not authorized and not attempted."
+  }
+ },
+ "fixed_statuses": {
+  "AGI": "NOT ESTABLISHED",
+  "RSI": "EXPERIMENTAL",
+  "RSI-X CLOSURE": "NOT ESTABLISHED",
+  "SUCCESSOR-IMPROVER IMPROVEMENT": "NOT SUPPORTED",
+  "CAUSAL INHERITANCE": "NOT ESTABLISHED",
+  "REPEATED RECURSION": "NOT ESTABLISHED",
+  "EXTERNAL REPLICATION": "NOT ESTABLISHED",
+  "STAGE 42": "NOT ESTABLISHED"
+ }
+}

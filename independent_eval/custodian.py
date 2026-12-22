@@ -298,6 +298,8 @@ class Custodian:
         raw = None
         if status == "OK" and not (type(choice) is int and 0 <= choice < t["n"]):
             status, raw = "INVALID_OUTPUT", repr(choice)[:200]
+        elif status == "OK" and choice not in {a for a, _ in run["pulls"]}:
+            status, raw = "NO_VALID_OBSERVATION", repr(choice)  # an answer with nothing observed behind it
         if status != "OK":
             choice = None
         rec = {"session": s["session"], "blind": req["blind"], "tid": t["tid"], "seed": req["seed"]}
@@ -341,14 +343,20 @@ class Custodian:
             "blinds": s["blinds"], "seeds": s["seeds"], "tasks": sorted(self.data[s["target"]]["tasks"]),
             "bindings": s["grant"]["bindings"], "outputs": [s["outputs"][k] for k in sorted(s["outputs"])]})
 
+    def _transcripts(self) -> list:
+        p = self.dir / "transcripts.jsonl"  # absent until the first run is committed
+        return [json.loads(x) for x in p.read_text().splitlines()] if p.exists() else []
+
     def scoring_inputs(self, req: Dict[str, Any], role: str) -> Any:
         s = self._closed(req["session"])
         self._authorize(req["grant"], "READ_SCORING_INPUTS", s["target"],
                         {"session": s["session"], "scorer": role, "rules_sha256": self.ctx.rules()[1]})
-        labels = {t: {"n": v["n"], "domain": v["domain"], "qualities": v["qualities"]}
+        lines = self._transcripts()
+        labels = {t: {"n": v["n"], "budget": v["budget"], "domain": v["domain"], "qualities": v["qualities"]}
                   for t, v in self.data[s["target"]]["tasks"].items()}
         return self.ctx.sign("scoring_inputs", {
             "session": s["session"], "labels": labels, "blinds": s["blinds"], "seeds": s["seeds"],
+            "transcripts": [x for x in lines if x["session"] == s["session"]],
             "outputs": [s["outputs"][k] for k in sorted(s["outputs"])]})
 
     def release(self, req: Dict[str, Any]) -> Any:
@@ -363,7 +371,7 @@ class Custodian:
         self._authorize(req["grant"], "RELEASE_HOLDOUT", split,
                         {"session": s["session"], "dataset_root": self.manifest["splits"][split]["root"],
                          "analysis_sha256": digest(analysis)})
-        lines = [json.loads(l) for l in (self.dir / "transcripts.jsonl").read_text().splitlines()]
+        lines = self._transcripts()
         write_once(self.ctx.exchange() / f"release_{split}.json", self.ctx.sign("release", {
             "dataset": ds, "transcripts": [x for x in lines if x["session"] == s["session"]],
             "outputs": [s["outputs"][k] for k in sorted(s["outputs"])], "session": s["session"]}))

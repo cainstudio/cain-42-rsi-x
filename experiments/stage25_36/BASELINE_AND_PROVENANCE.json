@@ -1,0 +1,26 @@
+{
+ "schema": "rsix.stage25_36.baseline.v1",
+ "repository": "https://github.com/cainstudio/cain-42-rsi-x",
+ "branch": "stage19-full-rsi-closure-2026-12-22",
+ "starting_commit": "824c73a86bc733559f661e0dd9e2645ec586c64b",
+ "remote_head_at_start": "824c73a86bc733559f661e0dd9e2645ec586c64b",
+ "ci_at_start": [
+  "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51197701416 (success)",
+  "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51197701280 (success)"
+ ],
+ "working_tree_at_start": "one untracked directory, experiments/campaign4f10/, left untouched and not committed",
+ "authorization": "Owner's written instruction, 2026-12-22: 'yes, fix the three governance gaps'. No signed receipt exists.",
+ "vulnerable_code_preserved": "experiments/stage25_36/pre_fix/governance/",
+ "historical_files_unchanged": [
+  "experiments/stage25_33/dev_pilot_results.json",
+  "experiments/stage25_33/STAGE25_33_FINAL_REPORT.md",
+  "improver/evaluation_engine/evaluator.py",
+  "experiments/stage25_35/ (all files)"
+ ],
+ "known_consequences": [
+  "experiments/stage25_35/build_manifest.py --check reports differences on this commit, because it covers files changed since. It passes at 824c73a.",
+  "The Stage 25.35 results describe the code at 824c73a. Current results are in this directory."
+ ],
+ "correction_to_an_earlier_statement": "Stage 25.35 was pushed with a GitHub token that had been exposed. See GITHUB_CREDENTIAL_INCIDENT_REPORT.md.",
+ "confirmatory_experiments_run": 0
+}

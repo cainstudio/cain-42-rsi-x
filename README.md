@@ -39,12 +39,18 @@ See: [`stage19/STAGE19_FINAL_CLOSURE_REPORT.md`](stage19/STAGE19_FINAL_CLOSURE_R
 
 | Claim | Required evidence | Current status | Evidence location |
 |---|---|---|---|
-| Governance enforcement | Adversarial auth/execution tests | PARTIAL (local bounded) | `governance/`, `tests/governance/`, `experiments/stage25_35/GOVERNANCE_SCOPE_AUDIT.md` |
+| Governance enforcement | Adversarial auth/execution tests | PARTIAL (local bounded) | `governance/`, `tests/governance/` |
+| Receipt replay protection | Replay attacks across threads, processes, restarts and lost state | PARTIAL (fixed and attacked locally) | `experiments/stage25_36/RECEIPT_REPLAY_REMEDIATION.md` |
+| Receipt authenticity | Public-key signatures, forgery attacks | PARTIAL (no real approver key yet) | `experiments/stage25_36/RECEIPT_AUTHENTICITY_REMEDIATION.md` |
+| Ledger truncation detection | Checkpoint outside the ledger, rollback attacks | PARTIAL (host administrator can still roll back) | `experiments/stage25_36/LEDGER_TRUNCATION_REMEDIATION.md` |
 | Evaluation authorization | Scoped single-use grants, adversarial tests | PARTIAL (fixture mode only) | `independent_eval/grants.py`, scenarios A03–A07, A22 |
 | Local holdout isolation | Executable custody, adversarial tests | PARTIAL (single operator has root) | `independent_eval/custodian.py`, scenarios A01, A02, A16–A18, A23, A24 |
 | Independent holdout custody | Custodian outside the project | NOT ESTABLISHED | `experiments/stage25_35/EXTERNAL_CUSTODIAN_REQUIREMENTS.md` |
 | Local evaluator separation | Separate processes, adversarial tests | PARTIAL (same author, same host) | `independent_eval/`, scenarios A08–A15, A19–A21 |
+| Evaluator validity | No credit without recorded observations | PARTIAL (fixture data, one author) | `experiments/stage25_36/EVALUATOR_VALIDITY_SPEC.md`, scenarios A25–A27 |
 | Evaluator independence | Evaluation by an unrelated party | NOT ESTABLISHED | `experiments/stage25_35/EVALUATOR_ARCHITECTURE.md` |
+| External witness independence | Log witness run by an outside party | NOT ESTABLISHED | `experiments/stage25_36/EXTERNAL_REVIEW_RECRUITMENT_PACKAGE.md` |
+| Scientific endpoint validity | Calibrated endpoint with working controls | NOT ESTABLISHED | `experiments/stage25_36/SUCCESSOR_IMPROVER_ENDPOINT.md` (draft) |
 | Successor-improver improvement | Frozen, powered, independent confirmatory experiment | NOT SUPPORTED | `experiments/stage25_33/`, `experiments/stage25_32/` |
 | Causal inheritance | Controlled inheritance ablations | NOT ESTABLISHED | `experiments/stage25_32/CAUSAL_INHERITANCE_AUDIT.md` |
 | Repeated recursion | Multiple successful successor-improver generations | NOT ESTABLISHED | — |
@@ -53,14 +59,28 @@ See: [`stage19/STAGE19_FINAL_CLOSURE_REPORT.md`](stage19/STAGE19_FINAL_CLOSURE_R
 | External replication | Unrelated external research group | NOT ESTABLISHED | — |
 | Full RSI-X closure | All required scientific + governance gates | NOT ESTABLISHED | `stage19/`, `experiments/stage25_*/` |
 
-### Evaluation boundary (Stage 25.35)
+### Known vulnerabilities, incident and review status (Stage 25.36)
+
+| Vulnerability in `governance/` | Reproduced | Fixed | Attacked locally | Independently reviewed |
+|---|---|---|---|---|
+| One receipt could be used repeatedly when no ledger was attached | Yes | Yes | Yes | **No** |
+| Anyone able to check a receipt could forge one | Yes | Yes | Yes | **No** |
+| Deleting the end of the ledger went unnoticed | Yes | Yes | Yes | **No** |
+
+- **Authorization of the fix.** The owner instructed it in writing. No signed receipt exists, because no approver key has ever been created ([details](experiments/stage25_36/GOVERNANCE_MIGRATION_AND_COMPATIBILITY.md)).
+- **Old evaluator retired.** `improver/evaluation_engine/evaluator.py` is `UNSAFE_FOR_CONFIRMATORY_USE`: it credits candidates that observed nothing, and candidates can read its labels ([notice](experiments/stage25_36/EVALUATOR_RETIREMENT_NOTICE.md)).
+- **Pilot corrected.** The Stage 25.33 pilot compared two search methods on different tasks. It is not evidence about successor improvers ([correction](experiments/stage25_36/PILOT_METHODOLOGY_CORRECTION.md)).
+- **Credential incident.** GitHub tokens with full account access were exposed on the development machine. Containment is claimed only once the report shows verified revocation and replacement ([status](experiments/stage25_36/GITHUB_CREDENTIAL_INCIDENT_REPORT.md)).
+- **Outside reviewers: NOT APPOINTED.** All testing so far was done by the project itself.
+
+### Evaluation boundary (Stage 25.35, updated in 25.36)
 
 - **Holdout.** A custodian process under its own uid holds the tasks, labels and observation keys. It publishes commitments before any evaluation and allows one confirmatory session, even after a crash. Its hash-chained log is mirrored to a witness process.
 - **Evaluator.** Each candidate runs in a fresh process with no network, no writable files and no labels. It gets observations through a pipe, within a budget the custodian enforces. Two scorers, an adjudicator and an analyst run under separate uids and sign their records. Gaps and disagreements make a session invalid.
 - **Authorization.** Sealing, evaluation, label access, release and backup each need a signed grant bound to exact hashes. Grants expire, can be revoked and work once.
 - **Trust boundary.** Whoever has root on the host can defeat all of this. That is why it is isolation and not custody.
-- **Test results.** 24 attack scenarios: 13 PASS, 11 PARTIAL, 0 FAIL ([details](experiments/stage25_35/ADVERSARIAL_TEST_RESULTS.md)). PARTIAL means every check passed but a gap in coverage is disclosed.
-- **Known weakness in earlier campaigns.** The older in-process evaluator lets a candidate that passes the repository's own validator read the labels, giving zero regret with no oracle calls (A19). A text search found no use of this in the stored inventions or generations. New confirmatory work must not use that evaluator.
+- **Test results.** 27 attack scenarios: 15 PASS, 12 PARTIAL, 0 FAIL ([details](experiments/stage25_36/EVALUATOR_ADVERSARIAL_TEST_RESULTS.md)). PARTIAL means every check passed but a gap in coverage is disclosed.
+- **Known weakness in earlier campaigns.** The older in-process evaluator lets a candidate that passes the repository's own validator read the labels, giving zero regret with no oracle calls (A19). A text search found no use of this in the stored inventions or generations. That evaluator is now retired.
 
 ```bash
 sudo python3 -B -m tests.independent_eval.run_suite          # all scenarios, each also with its defence removed
@@ -68,14 +88,14 @@ python3 -B -m unittest tests.independent_eval.test_unprivileged
 python3 scripts/verify_claim_registry.py                     # registry vs README vs evidence
 ```
 
-Machine-checkable registry: `experiments/stage25_33/CLAIM_REGISTRY.json`. Report: `experiments/stage25_35/STAGE25_35_FINAL_REPORT.md`.
+Machine-checkable registry: `experiments/stage25_33/CLAIM_REGISTRY.json`. Reports: `experiments/stage25_36/STAGE25_36_FINAL_REPORT.md`, `experiments/stage25_35/STAGE25_35_FINAL_REPORT.md`.
 
 ## Latest evidence snapshot (2026-12-22, branch `stage19-full-rsi-closure-2026-12-22`)
 
 **Status (unchanged):** AGI NOT ESTABLISHED. RSI-X CLOSURE NOT ESTABLISHED. Improver improvement NOT SUPPORTED. Causal inheritance NOT ESTABLISHED. Repeated recursion NOT ESTABLISHED. External replication NOT ESTABLISHED.
 
 **New evidence added (Stage 25.x, local/clean-clone verified where noted):**
-- Governance lifecycle (real code): signed receipts (HMAC-SHA256), hash-chained/Merkle ledger, default-deny gateway, atomic single-use consume, revocation/expiry/payload/op/target/policy binding. (`governance/`)
+- Governance lifecycle (real code): signed receipts (Ed25519 since Stage 25.36, HMAC-SHA256 before), hash-chained/Merkle ledger with an outside checkpoint, default-deny gateway, atomic single-use consume, revocation/expiry/payload/op/target/policy binding. (`governance/`)
 - Adversarial governance tests: 25 PASS (local). (`tests/governance/`, `experiments/campaign4f11/`, `experiments/campaign4f12/`)
 - Bounded governed execution: authorized campaign2/campaign3 completed under dual guards; 5 campaign entrypoints blocked on unauthorized subprocess (0 mutations observed). (`experiments/stage25_19/`, `experiments/stage25_20/`, `experiments/stage25_17/`)
 - Execution-state durability: durable execution-state module + parent-side completion verification + forged-child rejection + SIGKILL crash classified UNKNOWN (no false completion). (`governance/execution_state.py`, `experiments/stage25_24/`–`stage25_29/`)
@@ -88,7 +108,7 @@ Machine-checkable registry: `experiments/stage25_33/CLAIM_REGISTRY.json`. Report
 python3 verification/offline_verifier.py --root .
 python3 verification/tamper_tests/tamper_test.py --root .
 PYTHONPATH=. python3 -m unittest discover -s tests/governance -v
-PYTHONPATH=. python3 experiments/stage25/run_verifier_fixture_suite.py
+python3 experiments/stage25_36/run_historical_fixtures.py   # Stage 25 fixtures, run on the code they were written for
 ```
 
 ## What is real here

@@ -36,6 +36,9 @@ class ReleasedOracle:
             self.pulls.append((arm, obs))
             return {"obs": obs}
         ok = kw["status"] == "OK" and type(kw["choice"]) is int and 0 <= kw["choice"] < t["n"]
+        if ok and kw["choice"] not in {a for a, _ in self.pulls}:
+            self.final = ("NO_VALID_OBSERVATION", None)
+            return {"status": self.final[0]}
         self.final = ("OK", kw["choice"]) if ok else ("INVALID_OUTPUT" if kw["status"] == "OK" else kw["status"], None)
         return {"status": self.final[0]}
 

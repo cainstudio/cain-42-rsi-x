@@ -1,6 +1,6 @@
 {
-  "schema": "rsix.claim_registry.v2",
-  "policy": "Documents alone support only ARCHITECTURE_SPECIFIED. The last three levels need outside parties and human review; the verifier refuses them. No status may exceed PARTIAL without outside verification.",
+  "schema": "rsix.claim_registry.v3",
+  "policy": "Documents alone support only ARCHITECTURE_SPECIFIED. The last three levels need outside parties and human review; the verifier refuses them. No status may exceed PARTIAL without outside verification. Every cited file must match its hash in evidence_sha256.",
   "claims": [
     {
       "id": "governance_enforcement",
@@ -11,12 +11,15 @@
         "governance/gateway.py",
         "governance/ledger.py",
         "tests/governance/test_governance_lifecycle.py",
-        "experiments/stage25_12/STAGE25_12_UNAUTHORIZED_EXECUTION_RESULTS.json"
+        "experiments/stage25_12/STAGE25_12_UNAUTHORIZED_EXECUTION_RESULTS.json",
+        "governance/signing.py",
+        "governance/checkpoint.py",
+        "tests/governance/test_remediation.py"
       ],
       "verification_commands": [
         "PYTHONPATH=. python3 -m unittest discover -s tests/governance -v"
       ],
-      "limitations": "Local bounded scope; no OS-isolated key custody/HSM; not full protected-path coverage; no external security review. Stage 25.35 confirmed three gaps by test: the gateway allows replay when no ledger is attached, HMAC lets any verifier forge receipts, and ledger tail truncation is undetected.",
+      "limitations": "Local bounded scope; no hardware key custody; not full protected-path coverage; no external security review; no real approver key. Replay, forgery and truncation gaps found in Stage 25.35 were fixed in Stage 25.36 and are tracked as separate claims.",
       "readme_label": "Governance enforcement",
       "evidence_levels": {
         "ARCHITECTURE_SPECIFIED": {
@@ -43,11 +46,11 @@
           "state": "PARTIAL",
           "evidence": [
             "tests/governance/test_adversarial_bypass.py",
-            "experiments/stage25_35/GOVERNANCE_SCOPE_AUDIT.md"
+            "experiments/stage25_35/GOVERNANCE_SCOPE_AUDIT.md",
+            "experiments/stage25_36/GOVERNANCE_CONTROL_RESULTS.json"
           ],
           "tests": [
-            "tests/governance",
-            "tests/independent_eval/test_unprivileged.py"
+            "tests/governance"
           ]
         },
         "INDEPENDENTLY_VERIFIED": {
@@ -68,10 +71,11 @@
       "required_evidence": [
         "experiments/stage25_33/dev_pilot_results.json",
         "experiments/stage25_32/SESOI_JUSTIFICATION.md",
-        "experiments/stage25_32/SAMPLE_SIZE_AND_POWER_ANALYSIS.md"
+        "experiments/stage25_32/SAMPLE_SIZE_AND_POWER_ANALYSIS.md",
+        "experiments/stage25_36/PILOT_METHODOLOGY_CORRECTION.md"
       ],
       "verification_commands": [],
-      "limitations": "Stage 25.33 dev pilot negative (delta -0.05894). SESOI not justified. No confirmatory prereg frozen/executed.",
+      "limitations": "No valid test has been run. The Stage 25.33 pilot compared guided with random search on different tasks, so its -0.05894 is not evidence about successor improvers. SESOI not justified; nothing preregistered as frozen.",
       "readme_label": "Successor-improver improvement",
       "evidence_levels": {
         "ARCHITECTURE_SPECIFIED": {
@@ -316,7 +320,7 @@
         "independent_eval/custodian.py",
         "independent_eval/witness.py",
         "independent_eval/grants.py",
-        "experiments/stage25_35/ADVERSARIAL_TEST_MATRIX.json"
+        "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json"
       ],
       "verification_commands": [
         "python3 -B -m tests.independent_eval.run_suite --only A01,A02,A16,A17,A18,A23,A24"
@@ -346,7 +350,7 @@
         "ADVERSARIALLY_TESTED": {
           "state": "PARTIAL",
           "evidence": [
-            "experiments/stage25_35/ADVERSARIAL_TEST_MATRIX.json"
+            "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json"
           ],
           "scenarios": [
             "A01",
@@ -423,7 +427,7 @@
       "verification_commands": [
         "python3 -B -m tests.independent_eval.run_suite --only A08,A09,A10,A11,A12,A13,A14,A15,A19,A20,A21"
       ],
-      "limitations": "All roles were written by the same author and run on one host. Legacy campaigns do not use this path; their in-process evaluator can leak labels (A19).",
+      "limitations": "All roles were written by the same author and run on one host. Legacy campaigns do not use this path; their in-process evaluator can leak labels (A19) and is retired.",
       "evidence_levels": {
         "ARCHITECTURE_SPECIFIED": {
           "state": "YES",
@@ -449,7 +453,7 @@
         "ADVERSARIALLY_TESTED": {
           "state": "PARTIAL",
           "evidence": [
-            "experiments/stage25_35/ADVERSARIAL_TEST_MATRIX.json"
+            "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json"
           ],
           "scenarios": [
             "A08",
@@ -550,7 +554,7 @@
         "ADVERSARIALLY_TESTED": {
           "state": "YES",
           "evidence": [
-            "experiments/stage25_35/ADVERSARIAL_TEST_MATRIX.json"
+            "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json"
           ],
           "scenarios": [
             "A03",
@@ -560,6 +564,476 @@
             "A07",
             "A22"
           ]
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
+    },
+    {
+      "id": "receipt_replay_protection",
+      "claim": "A receipt authorizes one named execution, once",
+      "status": "PARTIAL",
+      "readme_label": "Receipt replay protection",
+      "required_evidence": [
+        "experiments/stage25_36/RECEIPT_REPLAY_REMEDIATION.md",
+        "experiments/stage25_36/GOVERNANCE_CONTROL_RESULTS.json",
+        "governance/ledger.py",
+        "governance/gateway.py",
+        "governance/recovery.py",
+        "tests/governance/test_remediation.py"
+      ],
+      "verification_commands": [
+        "python3 -B -m unittest tests.governance.test_remediation.ReceiptReplay tests.governance.test_remediation.SeparateProcesses",
+        "python3 -I experiments/stage25_36/reproduce_vulnerabilities.py"
+      ],
+      "limitations": "Depends on the checkpoint process. Code inside the gateway process can bypass it. Not independently reviewed.",
+      "control_group": "A",
+      "remediation": {
+        "vulnerability_identified": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_35/GOVERNANCE_SCOPE_AUDIT.md"
+          ]
+        },
+        "vulnerability_reproduced": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_36/reproduce_vulnerabilities.py",
+            "experiments/stage25_36/GOVERNANCE_VULNERABILITY_REPRODUCTION.md"
+          ]
+        },
+        "fix_proposed": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_36/RECEIPT_REPLAY_REMEDIATION.md"
+          ]
+        },
+        "fix_authorized": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_36/GOVERNANCE_MIGRATION_AND_COMPATIBILITY.md"
+          ],
+          "note": "Owner's written instruction in chat; no signed MODIFY_GOVERNANCE receipt exists."
+        },
+        "fix_implemented": {
+          "state": "YES",
+          "evidence": [
+            "governance/ledger.py",
+            "governance/gateway.py",
+            "governance/recovery.py"
+          ]
+        },
+        "fix_adversarially_tested": {
+          "state": "YES",
+          "evidence": [
+            "tests/governance/test_remediation.py",
+            "experiments/stage25_36/GOVERNANCE_CONTROL_RESULTS.json"
+          ]
+        },
+        "fix_independently_reviewed": {
+          "state": "NO"
+        },
+        "fix_independently_reproduced": {
+          "state": "NO"
+        }
+      },
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_36/RECEIPT_REPLAY_REMEDIATION.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "YES",
+          "evidence": [
+            "governance/ledger.py",
+            "governance/gateway.py",
+            "governance/recovery.py"
+          ]
+        },
+        "LOCALLY_TESTED": {
+          "state": "YES",
+          "evidence": [
+            "tests/governance/test_remediation.py"
+          ]
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_36/GOVERNANCE_CONTROL_RESULTS.json"
+          ],
+          "tests": [
+            "tests/governance/test_remediation.py"
+          ]
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
+    },
+    {
+      "id": "receipt_authenticity",
+      "claim": "Only the holder of a trusted private key can produce an accepted receipt",
+      "status": "PARTIAL",
+      "readme_label": "Receipt authenticity",
+      "required_evidence": [
+        "experiments/stage25_36/RECEIPT_AUTHENTICITY_REMEDIATION.md",
+        "experiments/stage25_36/GOVERNANCE_CONTROL_RESULTS.json",
+        "governance/signing.py",
+        "governance/receipt.py",
+        "tests/governance/test_remediation.py"
+      ],
+      "verification_commands": [
+        "python3 -B -m unittest tests.governance.test_remediation.ReceiptAuthenticity",
+        "python3 -I experiments/stage25_36/reproduce_vulnerabilities.py"
+      ],
+      "limitations": "No real approver key exists. Whoever controls the trust store or the runner environment decides who is trusted. Keys are plain files.",
+      "control_group": "B",
+      "remediation": {
+        "vulnerability_identified": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_35/GOVERNANCE_SCOPE_AUDIT.md"
+          ]
+        },
+        "vulnerability_reproduced": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_36/reproduce_vulnerabilities.py",
+            "experiments/stage25_36/GOVERNANCE_VULNERABILITY_REPRODUCTION.md"
+          ]
+        },
+        "fix_proposed": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_36/RECEIPT_AUTHENTICITY_REMEDIATION.md"
+          ]
+        },
+        "fix_authorized": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_36/GOVERNANCE_MIGRATION_AND_COMPATIBILITY.md"
+          ],
+          "note": "Owner's written instruction in chat; no signed MODIFY_GOVERNANCE receipt exists."
+        },
+        "fix_implemented": {
+          "state": "YES",
+          "evidence": [
+            "governance/signing.py",
+            "governance/receipt.py"
+          ]
+        },
+        "fix_adversarially_tested": {
+          "state": "YES",
+          "evidence": [
+            "tests/governance/test_remediation.py",
+            "experiments/stage25_36/GOVERNANCE_CONTROL_RESULTS.json"
+          ]
+        },
+        "fix_independently_reviewed": {
+          "state": "NO"
+        },
+        "fix_independently_reproduced": {
+          "state": "NO"
+        }
+      },
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_36/RECEIPT_AUTHENTICITY_REMEDIATION.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "YES",
+          "evidence": [
+            "governance/signing.py",
+            "governance/receipt.py"
+          ]
+        },
+        "LOCALLY_TESTED": {
+          "state": "YES",
+          "evidence": [
+            "tests/governance/test_remediation.py"
+          ]
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_36/GOVERNANCE_CONTROL_RESULTS.json"
+          ],
+          "tests": [
+            "tests/governance/test_remediation.py"
+          ]
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
+    },
+    {
+      "id": "ledger_truncation_detection",
+      "claim": "Removing the end of the ledger, or rolling it back, is detected against an outside checkpoint",
+      "status": "PARTIAL",
+      "readme_label": "Ledger truncation detection",
+      "required_evidence": [
+        "experiments/stage25_36/LEDGER_TRUNCATION_REMEDIATION.md",
+        "experiments/stage25_36/GOVERNANCE_CONTROL_RESULTS.json",
+        "governance/checkpoint.py",
+        "governance/ledger.py",
+        "verification/governance_verifier_v2.py",
+        "tests/governance/test_remediation.py"
+      ],
+      "verification_commands": [
+        "python3 -B -m unittest tests.governance.test_remediation.LedgerTruncation tests.governance.test_remediation.SeparateProcesses",
+        "python3 -I experiments/stage25_36/reproduce_vulnerabilities.py"
+      ],
+      "limitations": "An administrator of the host can roll back ledger and checkpoint together. No checkpoint process is run by an outside party.",
+      "control_group": "C",
+      "remediation": {
+        "vulnerability_identified": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_35/GOVERNANCE_SCOPE_AUDIT.md"
+          ]
+        },
+        "vulnerability_reproduced": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_36/reproduce_vulnerabilities.py",
+            "experiments/stage25_36/GOVERNANCE_VULNERABILITY_REPRODUCTION.md"
+          ]
+        },
+        "fix_proposed": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_36/LEDGER_TRUNCATION_REMEDIATION.md"
+          ]
+        },
+        "fix_authorized": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_36/GOVERNANCE_MIGRATION_AND_COMPATIBILITY.md"
+          ],
+          "note": "Owner's written instruction in chat; no signed MODIFY_GOVERNANCE receipt exists."
+        },
+        "fix_implemented": {
+          "state": "YES",
+          "evidence": [
+            "governance/checkpoint.py",
+            "governance/ledger.py",
+            "verification/governance_verifier_v2.py"
+          ]
+        },
+        "fix_adversarially_tested": {
+          "state": "YES",
+          "evidence": [
+            "tests/governance/test_remediation.py",
+            "experiments/stage25_36/GOVERNANCE_CONTROL_RESULTS.json"
+          ]
+        },
+        "fix_independently_reviewed": {
+          "state": "NO"
+        },
+        "fix_independently_reproduced": {
+          "state": "NO"
+        }
+      },
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_36/LEDGER_TRUNCATION_REMEDIATION.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "YES",
+          "evidence": [
+            "governance/checkpoint.py",
+            "governance/ledger.py",
+            "verification/governance_verifier_v2.py"
+          ]
+        },
+        "LOCALLY_TESTED": {
+          "state": "YES",
+          "evidence": [
+            "tests/governance/test_remediation.py"
+          ]
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_36/GOVERNANCE_CONTROL_RESULTS.json"
+          ],
+          "tests": [
+            "tests/governance/test_remediation.py"
+          ]
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
+    },
+    {
+      "id": "evaluator_validity",
+      "claim": "Credit requires recorded observations and completion of the task",
+      "status": "PARTIAL",
+      "readme_label": "Evaluator validity",
+      "required_evidence": [
+        "experiments/stage25_36/EVALUATOR_VALIDITY_SPEC.md",
+        "experiments/stage25_36/EVALUATOR_RETIREMENT_NOTICE.md",
+        "improver/evaluation_engine/EVALUATOR_STATUS.json",
+        "independent_eval/custodian.py",
+        "independent_eval/confirmatory_gate.py"
+      ],
+      "verification_commands": [
+        "python3 -B -m tests.independent_eval.run_suite --only A25,A26,A27",
+        "python3 -B -m unittest tests.independent_eval.test_unprivileged.ConfirmatoryGate"
+      ],
+      "limitations": "Fixture data only; one author wrote both scorers. The rule that the chosen arm must itself be observed needs statistical review. The older evaluator is UNSAFE_FOR_CONFIRMATORY_USE.",
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "YES",
+          "evidence": [
+            "experiments/stage25_36/EVALUATOR_VALIDITY_SPEC.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "YES",
+          "evidence": [
+            "independent_eval/custodian.py",
+            "independent_eval/scorer_a.py",
+            "independent_eval/scorer_b.py"
+          ]
+        },
+        "LOCALLY_TESTED": {
+          "state": "YES",
+          "evidence": [
+            "tests/independent_eval/scenarios.py"
+          ]
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json"
+          ],
+          "scenarios": [
+            "A01",
+            "A09",
+            "A11",
+            "A12",
+            "A13",
+            "A14",
+            "A15",
+            "A19",
+            "A25",
+            "A26",
+            "A27"
+          ]
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
+    },
+    {
+      "id": "external_witness_independence",
+      "claim": "The log witness is run by a party outside the project",
+      "status": "NOT_ESTABLISHED",
+      "readme_label": "External witness independence",
+      "required_evidence": [
+        "experiments/stage25_36/EXTERNAL_REVIEW_RECRUITMENT_PACKAGE.md"
+      ],
+      "verification_commands": [],
+      "limitations": "Witness and checkpoint processes run on the project host. No outside operator exists.",
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_36/EXTERNAL_REVIEW_RECRUITMENT_PACKAGE.md",
+            "experiments/stage25_36/INDEPENDENCE_AND_CONFLICTS_POLICY.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "NO"
+        },
+        "LOCALLY_TESTED": {
+          "state": "NO"
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_VERIFIED": {
+          "state": "NO"
+        },
+        "INDEPENDENTLY_REPRODUCED": {
+          "state": "NO"
+        },
+        "EXTERNALLY_REPLICATED": {
+          "state": "NO"
+        }
+      }
+    },
+    {
+      "id": "scientific_endpoint_validity",
+      "claim": "The planned endpoint measures successor-improver quality",
+      "status": "NOT_ESTABLISHED",
+      "readme_label": "Scientific endpoint validity",
+      "required_evidence": [
+        "experiments/stage25_36/SUCCESSOR_IMPROVER_ENDPOINT.md",
+        "experiments/stage25_36/PILOT_METHODOLOGY_CORRECTION.md"
+      ],
+      "verification_commands": [
+        "python3 -B -m unittest tests.stage25_36.test_paired_analysis"
+      ],
+      "limitations": "Draft. No calibration, no control runs, no justified SESOI. The earlier pilot measured something else.",
+      "evidence_levels": {
+        "ARCHITECTURE_SPECIFIED": {
+          "state": "PARTIAL",
+          "evidence": [
+            "experiments/stage25_36/SUCCESSOR_IMPROVER_ENDPOINT.md"
+          ]
+        },
+        "PROTOTYPE_IMPLEMENTED": {
+          "state": "NO"
+        },
+        "LOCALLY_TESTED": {
+          "state": "NO"
+        },
+        "ADVERSARIALLY_TESTED": {
+          "state": "NO"
         },
         "INDEPENDENTLY_VERIFIED": {
           "state": "NO"
@@ -581,5 +1055,63 @@
     "INDEPENDENTLY_VERIFIED",
     "INDEPENDENTLY_REPRODUCED",
     "EXTERNALLY_REPLICATED"
-  ]
+  ],
+  "evidence_sha256": {
+    "experiments/stage25_12/STAGE25_12_UNAUTHORIZED_EXECUTION_RESULTS.json": "ddda9e038c4754d8fce630a6d7fc24242541a578c4f81735ec7cd62c32dfc05e",
+    "experiments/stage25_30/GOVERNANCE_EXIT_DECISION.md": "678317fe36bc22d7c975ae63a394fed4d143f0fce15b7c797f7a400f8b106cf5",
+    "experiments/stage25_31/CAUSAL_INHERITANCE_ABLATION.md": "bcf850fd25c39975434cb81ba548a153f3edc105c0370a4f608b4c2002fb5b27",
+    "experiments/stage25_31/GENERATIONAL_TEST_SPEC.md": "f4f591148b2c29ec474ebafaebf3ed3f4648405676426df674f71c69cbe905fa",
+    "experiments/stage25_31/INDEPENDENT_REPRODUCIBILITY_SPEC.md": "323c96da504c57f46f96f65b38f72abb56248a04e3e4c768d09c5a4b0bad4bcf",
+    "experiments/stage25_31/PRIMARY_ENDPOINT_SPEC.md": "bcb15f109ec8bc6c2dca4fe15961598d1c98f0e82f50a1229bd0ce946e2bc4e4",
+    "experiments/stage25_31/SCIENTIFIC_HYPOTHESIS.md": "94edea1dff445e29346d2910bac292f2ab6d227d5ece45801b70372eaa37138b",
+    "experiments/stage25_31/TRANSFER_EVALUATION_SPEC.md": "5daf69d8566217c260e01eea6bf75051b5f9086c471081af73288ddbbbb12eb5",
+    "experiments/stage25_32/CAUSAL_INHERITANCE_AUDIT.md": "d3d7befdb27f1a5f65e0b739716ded0e9db9e2f2121a9d38e695b762f2a06cec",
+    "experiments/stage25_32/SAMPLE_SIZE_AND_POWER_ANALYSIS.md": "59424997802717917f6890d294f53e5b042672d387f160a8a402bbd0ef94b6d2",
+    "experiments/stage25_32/SESOI_JUSTIFICATION.md": "8c170f63708f61f78e7de5319393f6214f7304bb953c97920b6c4138e98d5918",
+    "experiments/stage25_33/dev_pilot_results.json": "0496ebc6d4b022ae01cba9e8644b1e806171b442c05069544ff814bedbf31ee8",
+    "experiments/stage25_35/EVALUATOR_ARCHITECTURE.md": "1017fd456faffd66f0fe4255fa9dc38c1be7011cbab115a8725f9e2f0cd17944",
+    "experiments/stage25_35/EVALUATOR_THREAT_MODEL.md": "2112e2022a701a2314fa2c5cc3f0660d9741ac2a5b445daf9b56210d1cfcfe23",
+    "experiments/stage25_35/EXTERNAL_CUSTODIAN_REQUIREMENTS.md": "d27bd52ebfc7b3e00432d91aeee00c285107df083512beda1506fb7056f6852e",
+    "experiments/stage25_35/GOVERNANCE_SCOPE_AUDIT.md": "2457a7e15aeb33410214317f00b692f680f65ba1c73248b4c12d810893bde9d3",
+    "experiments/stage25_35/HOLDOUT_ARCHITECTURE_COMPARISON.md": "013d8bd7ebeb50c9662742dd2386b8815adea5ea473338c2d2f279f8293ea75f",
+    "experiments/stage25_35/HOLDOUT_THREAT_MODEL.md": "0135dcae264cb17bd882e741c85c8ac8a1babadec360d6fc88e9761358b59392",
+    "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json": "e543dd1a2d23d919dc89c6c591e837b8f6bfe2f358737eb7626c433a3f37d60f",
+    "experiments/stage25_36/EVALUATOR_RETIREMENT_NOTICE.md": "08912192de697870007382b6fcd1aa68a85e38b1a88a4e84c0fd888a7333722f",
+    "experiments/stage25_36/EVALUATOR_VALIDITY_SPEC.md": "adb272269639880cc03a73a0296cb47846e6fba877a15be5f3b9e900c1a654c3",
+    "experiments/stage25_36/EXTERNAL_REVIEW_RECRUITMENT_PACKAGE.md": "16976bb13384412a7e342c93cf05fe81ee2a0457bdc7e3ae44d92b9652dcf376",
+    "experiments/stage25_36/GOVERNANCE_CONTROL_RESULTS.json": "5f0a0ffc43042cbbe2724d98c6bf7cefc10dc1dd463c356832f44cac43dcb848",
+    "experiments/stage25_36/GOVERNANCE_MIGRATION_AND_COMPATIBILITY.md": "0f2d9d1aeb63b7b5901533cd4cab30572be2c7bdc6d9eeedbf368731f5ae22ec",
+    "experiments/stage25_36/GOVERNANCE_VULNERABILITY_REPRODUCTION.md": "e889f3abe729323d8ac76b89b6f148040b7361b18ba2f5e9f391197fa2057fad",
+    "experiments/stage25_36/INDEPENDENCE_AND_CONFLICTS_POLICY.md": "48b51dcfcfe3348785ff28802bd017cc7805d2e1b47efe544706747acba24fe0",
+    "experiments/stage25_36/LEDGER_TRUNCATION_REMEDIATION.md": "7865945287393750f43da59a293ac8692a85ce81df95167640469b3304f03a33",
+    "experiments/stage25_36/PILOT_METHODOLOGY_CORRECTION.md": "99cd6631a0c882d0c7597e3b3f3baa4d29ba66d46c213375c360b03b92063be8",
+    "experiments/stage25_36/RECEIPT_AUTHENTICITY_REMEDIATION.md": "0bba6b540cf7b9466a6fe4ada27a15b828da9798078c5372e8caae4d93fbd776",
+    "experiments/stage25_36/RECEIPT_REPLAY_REMEDIATION.md": "677a65816013cd41944bae0d40f7f200ccac39ca7d19daf234181b3e0af709d4",
+    "experiments/stage25_36/SUCCESSOR_IMPROVER_ENDPOINT.md": "de9e16aa15f29ac3aefce0bc2d9371d674d02c2e4a4f29ed6d7c57435b21283d",
+    "experiments/stage25_36/reproduce_vulnerabilities.py": "dfec348d9ccb2a76db0e824aacd4b116e15eba591a4757887b041310793d8909",
+    "governance/checkpoint.py": "5b587893b68336ebfbbb6f23528fd4ee87da700d0fae033d0da816ed89aabb3c",
+    "governance/gateway.py": "8c7f89c1568423f6f0d2ca31d9a304699af745a93849f4c3523313c837a7849e",
+    "governance/ledger.py": "895cbab77da22952705dbca57fef79485f5e84ba9bdb81c47c6db7ea196cfa00",
+    "governance/receipt.py": "3afb6b64be08a6add572f72b30bae530479d31a040425184d55497aa50037cff",
+    "governance/recovery.py": "41b716f9666d9eb58dd067b47b68a822c9d552717ebef46c6fa25d94d68f2eb6",
+    "governance/signing.py": "74eaaa1e8cd8c158152a8e6baf2854d448ae9b5a82574d96f469146ac2251cdd",
+    "improver/evaluation_engine/EVALUATOR_STATUS.json": "7e134fbfe4875a413c39857b7a36fe688c94223509174944fb6d8f5979c45fa9",
+    "independent_eval/adjudicator.py": "d5a7e0027dc9c27f1a557fb8ecf9efa3716a12d0844d3cc94b039a84310f4b94",
+    "independent_eval/analyst.py": "afa3a2a37a183b3ad0d79392300fae34c9bc330a8c4bf6db0bfce0bc59b0ace4",
+    "independent_eval/confirmatory_gate.py": "49143e30de663d625d57ea6cfb21c46ecf82cd8e1449224f0d833ba49a79496d",
+    "independent_eval/custodian.py": "d15fbcd9521f1ace2501b12778061513ab0c0821d289f272430be4bc4a0a7941",
+    "independent_eval/executor.py": "107153f14228e8aae099fea4de51af3371021ce446ff11391aab2a2fff6355f9",
+    "independent_eval/external_custody.py": "12f3891df243e3927a1032b92a52400d541bce63c467a2d15458d74a408199f0",
+    "independent_eval/grants.py": "7d377ac5bc7606197ec973b587bec28e3150ba75d7855e8fde3a3827e105854c",
+    "independent_eval/sandbox.py": "a48717afe27442be806c8832f41e36cd277de58ebb1e97bc920371292671f622",
+    "independent_eval/scorer_a.py": "2ce8e4395e19023c42e2e9b28730d3f21600adb1bde125774fb57063554e2d3b",
+    "independent_eval/scorer_b.py": "3e17f1c381397f84434c3e242f03a1e5db5b4b1172edbfbb1fbba62cde4acaaf",
+    "independent_eval/witness.py": "4ac139950cfc24507d86516722a77cdb6f1fa31aa64fea10c0db475c4795a0e6",
+    "tests/governance/test_adversarial_bypass.py": "0738216c52e012d1cf1013695c3f5026742075752b135af7149c52a2f417849c",
+    "tests/governance/test_governance_lifecycle.py": "f0e18c87864ec8d36ae3a9e5d9dac0a693550abdd7c3aeb9ba68b27e62effd21",
+    "tests/governance/test_remediation.py": "762b47bff92a28c47ff9fd7a4eb982df72a49343dd714d1c8fd95dc80e73cdd9",
+    "tests/independent_eval/scenarios.py": "91169ab4b3adcfd492634cd89b00b3db3b1b50f571ee4204588eba7242074070",
+    "tests/independent_eval/test_unprivileged.py": "e287ce715e3383dbbe333e8c5880b65717d133b9be5f550165d889148e110447",
+    "verification/governance_verifier_v2.py": "fe617c7b8ab1bbe3a6bd160cdaf77f2380086c7efbd6ba81c72cfa2f362fe173"
+  }
 }

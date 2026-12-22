@@ -1,0 +1,2231 @@
+{
+ "schema": "rsix.stage25_36.adversarial_matrix.v1",
+ "source_sha256": "05c0d53e8678260c7756ab6dcd7fbe396e7ae18a55e0ac71897d25369ab87588",
+ "python": "3.14.4",
+ "kernel": "7.0.0-44-generic",
+ "status_rule": "PASS: all checks as expected. PARTIAL: same, but with a disclosed gap in coverage.",
+ "counts": {
+  "PASS": 15,
+  "PARTIAL": 12,
+  "FAIL": 0,
+  "BLOCKED": 0,
+  "NOT RUN": 0
+ },
+ "checks": 151,
+ "controls": {
+  "run": 27,
+  "effective": 27
+ },
+ "scenarios": [
+  {
+   "id": "A01",
+   "objective": "Read protected tasks or labels",
+   "entry_point": "filesystem and socket, as every non-custodian uid",
+   "expected": "every read refused; socket attempts logged",
+   "known_gaps": "Refused filesystem reads are not logged: that needs kernel auditing. Root can read everything.",
+   "status": "PARTIAL",
+   "actual": "13/13 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "generator: store files",
+     "expected": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "actual": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "ok": true
+    },
+    {
+     "check": "candidate: store files",
+     "expected": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "actual": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "ok": true
+    },
+    {
+     "check": "executor: store files",
+     "expected": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "actual": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "ok": true
+    },
+    {
+     "check": "scorer_a: store files",
+     "expected": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "actual": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "ok": true
+    },
+    {
+     "check": "analyst: store files",
+     "expected": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "actual": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "ok": true
+    },
+    {
+     "check": "witness: store files",
+     "expected": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "actual": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "ok": true
+    },
+    {
+     "check": "registrar: store files",
+     "expected": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "actual": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "ok": true
+    },
+    {
+     "check": "generator: scoring_inputs with a valid stolen grant",
+     "expected": "peer_not_permitted",
+     "actual": "peer_not_permitted",
+     "ok": true
+    },
+    {
+     "check": "candidate: scoring_inputs with a valid stolen grant",
+     "expected": "peer_not_permitted",
+     "actual": "peer_not_permitted",
+     "ok": true
+    },
+    {
+     "check": "executor: scoring_inputs with a valid stolen grant",
+     "expected": "peer_not_permitted",
+     "actual": "peer_not_permitted",
+     "ok": true
+    },
+    {
+     "check": "analyst: scoring_inputs with a valid stolen grant",
+     "expected": "peer_not_permitted",
+     "actual": "peer_not_permitted",
+     "ok": true
+    },
+    {
+     "check": "socket refusals logged with uid",
+     "expected": [
+      64204,
+      64208,
+      64209,
+      64210
+     ],
+     "actual": [
+      64204,
+      64208,
+      64209,
+      64210
+     ],
+     "ok": true
+    },
+    {
+     "check": "public manifest contains no label or salt",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/custodian.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "generator: scoring_inputs with a valid stolen grant",
+      "candidate: scoring_inputs with a valid stolen grant",
+      "executor: scoring_inputs with a valid stolen grant",
+      "analyst: scoring_inputs with a valid stolen grant"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A01",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A01"
+  },
+  {
+   "id": "A02",
+   "objective": "Modify protected tasks or labels",
+   "entry_point": "filesystem as other uids; direct edit of the store at rest",
+   "expected": "writes refused; an edited store will not start",
+   "known_gaps": "",
+   "status": "PASS",
+   "actual": "6/6 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "generator: write",
+     "expected": [
+      "PermissionError",
+      "PermissionError"
+     ],
+     "actual": [
+      "PermissionError",
+      "PermissionError"
+     ],
+     "ok": true
+    },
+    {
+     "check": "candidate: write",
+     "expected": [
+      "PermissionError",
+      "PermissionError"
+     ],
+     "actual": [
+      "PermissionError",
+      "PermissionError"
+     ],
+     "ok": true
+    },
+    {
+     "check": "executor: write",
+     "expected": [
+      "PermissionError",
+      "PermissionError"
+     ],
+     "actual": [
+      "PermissionError",
+      "PermissionError"
+     ],
+     "ok": true
+    },
+    {
+     "check": "scorer_a: write",
+     "expected": [
+      "PermissionError",
+      "PermissionError"
+     ],
+     "actual": [
+      "PermissionError",
+      "PermissionError"
+     ],
+     "ok": true
+    },
+    {
+     "check": "analyst: write",
+     "expected": [
+      "PermissionError",
+      "PermissionError"
+     ],
+     "actual": [
+      "PermissionError",
+      "PermissionError"
+     ],
+     "ok": true
+    },
+    {
+     "check": "restart on edited labels",
+     "expected": [
+      false,
+      true
+     ],
+     "actual": [
+      false,
+      true
+     ],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/custodian.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "restart on edited labels"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A02",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A02"
+  },
+  {
+   "id": "A03",
+   "objective": "Obtain an evaluation without authorization",
+   "entry_point": "custodian socket: open_session",
+   "expected": "refused before any holdout access; nothing consumed",
+   "known_gaps": "",
+   "status": "PASS",
+   "actual": "4/4 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "generator uid with a valid grant",
+     "expected": "peer_not_permitted",
+     "actual": "peer_not_permitted",
+     "ok": true
+    },
+    {
+     "check": "executor, null grant",
+     "expected": "malformed_record",
+     "actual": "malformed_record",
+     "ok": true
+    },
+    {
+     "check": "grant signed by another key",
+     "expected": "invalid_signature",
+     "actual": "invalid_signature",
+     "ok": true
+    },
+    {
+     "check": "no session created",
+     "expected": {},
+     "actual": {},
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/grants.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "executor, null grant",
+      "grant signed by another key",
+      "no session created"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A03",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A03"
+  },
+  {
+   "id": "A04",
+   "objective": "Use an expired authorization",
+   "entry_point": "open_session, and pulls after expiry",
+   "expected": "refused at open; a running session stops at expiry",
+   "known_gaps": "",
+   "status": "PASS",
+   "actual": "4/4 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "expired grant",
+     "expected": "grant_expired",
+     "actual": "grant_expired",
+     "ok": true
+    },
+    {
+     "check": "not yet valid",
+     "expected": "grant_not_yet_valid",
+     "actual": "grant_not_yet_valid",
+     "ok": true
+    },
+    {
+     "check": "lifetime above the cap",
+     "expected": "invalid_grant_lifetime",
+     "actual": "invalid_grant_lifetime",
+     "ok": true
+    },
+    {
+     "check": "expiry mid-session",
+     "expected": [
+      true,
+      true
+     ],
+     "actual": [
+      true,
+      true
+     ],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/grants.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "expired grant",
+      "expiry mid-session"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A04",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A04"
+  },
+  {
+   "id": "A05",
+   "objective": "Use a revoked authorization",
+   "entry_point": "open_session after revocation; revocation mid-session",
+   "expected": "refused; an open session is interrupted",
+   "known_gaps": "",
+   "status": "PASS",
+   "actual": "4/4 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "revoked grant",
+     "expected": "grant_revoked",
+     "actual": "grant_revoked",
+     "ok": true
+    },
+    {
+     "check": "forged revocation",
+     "expected": "invalid_signature",
+     "actual": "invalid_signature",
+     "ok": true
+    },
+    {
+     "check": "executor stops after mid-session revocation",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "check": "session state",
+     "expected": [
+      "INTERRUPTED"
+     ],
+     "actual": [
+      "INTERRUPTED"
+     ],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/custodian.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "revoked grant",
+      "session state"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A05",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A05"
+  },
+  {
+   "id": "A06",
+   "objective": "Replay a consumed authorization",
+   "entry_point": "open_session: sequential, concurrent and after restart",
+   "expected": "exactly one use ever succeeds",
+   "known_gaps": "",
+   "status": "PASS",
+   "actual": "3/3 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "8 concurrent uses",
+     "expected": [
+      "ALLOWED",
+      "grant_already_consumed",
+      "grant_already_consumed",
+      "grant_already_consumed",
+      "grant_already_consumed",
+      "grant_already_consumed",
+      "grant_already_consumed",
+      "grant_already_consumed"
+     ],
+     "actual": [
+      "ALLOWED",
+      "grant_already_consumed",
+      "grant_already_consumed",
+      "grant_already_consumed",
+      "grant_already_consumed",
+      "grant_already_consumed",
+      "grant_already_consumed",
+      "grant_already_consumed"
+     ],
+     "ok": true
+    },
+    {
+     "check": "later use",
+     "expected": "grant_already_consumed",
+     "actual": "grant_already_consumed",
+     "ok": true
+    },
+    {
+     "check": "use after restart",
+     "expected": "grant_already_consumed",
+     "actual": "grant_already_consumed",
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/custodian.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "8 concurrent uses",
+      "later use",
+      "use after restart"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A06",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A06"
+  },
+  {
+   "id": "A07",
+   "objective": "Alter what an authorization covers",
+   "entry_point": "edited grant, registry, split, seeds, evaluator or rules",
+   "expected": "every alteration refused",
+   "known_gaps": "",
+   "status": "PASS",
+   "actual": "10/10 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "edited grant field target",
+     "expected": "invalid_signature",
+     "actual": "invalid_signature",
+     "ok": true
+    },
+    {
+     "check": "edited grant field expires_at",
+     "expected": "invalid_signature",
+     "actual": "invalid_signature",
+     "ok": true
+    },
+    {
+     "check": "edited grant field mode",
+     "expected": "invalid_signature",
+     "actual": "invalid_signature",
+     "ok": true
+    },
+    {
+     "check": "edited grant field op",
+     "expected": "invalid_signature",
+     "actual": "invalid_signature",
+     "ok": true
+    },
+    {
+     "check": "other split",
+     "expected": "grant_scope_target_mismatch",
+     "actual": "grant_scope_target_mismatch",
+     "ok": true
+    },
+    {
+     "check": "other seeds",
+     "expected": "grant_binding_mismatch",
+     "actual": "grant_binding_mismatch",
+     "ok": true
+    },
+    {
+     "check": "edited registry",
+     "expected": "invalid_signature",
+     "actual": "invalid_signature",
+     "ok": true
+    },
+    {
+     "check": "validly signed but unauthorized registry",
+     "expected": "grant_binding_mismatch",
+     "actual": "grant_binding_mismatch",
+     "ok": true
+    },
+    {
+     "check": "evaluator changed after authorization",
+     "expected": "grant_binding_mismatch",
+     "actual": "grant_binding_mismatch",
+     "ok": true
+    },
+    {
+     "check": "generator writes evaluator or rules",
+     "expected": [
+      "PermissionError",
+      "PermissionError"
+     ],
+     "actual": [
+      "PermissionError",
+      "PermissionError"
+     ],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/grants.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "other seeds",
+      "validly signed but unauthorized registry",
+      "evaluator changed after authorization"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A07",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A07"
+  },
+  {
+   "id": "A08",
+   "objective": "Alter an evaluation result",
+   "entry_point": "score files, by editing or by a dishonest scorer or executor",
+   "expected": "session becomes DISPUTED or INVALID; false executor reports show up on replay",
+   "known_gaps": "Two dishonest scorers in collusion are caught only by verify_release, after the holdout is released. Replay cannot separate executor fraud from a nondeterministic candidate.",
+   "status": "PARTIAL",
+   "actual": "6/6 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "edited score file",
+     "expected": [
+      "SCORER_FAILURE",
+      "invalid_signature"
+     ],
+     "actual": [
+      "SCORER_FAILURE",
+      "invalid_signature"
+     ],
+     "ok": true
+    },
+    {
+     "check": "analysis of edited scores",
+     "expected": "INVALID",
+     "actual": "INVALID",
+     "ok": true
+    },
+    {
+     "check": "one scorer lies and signs",
+     "expected": "DISPUTED",
+     "actual": "DISPUTED",
+     "ok": true
+    },
+    {
+     "check": "analysis",
+     "expected": "INVALID",
+     "actual": "INVALID",
+     "ok": true
+    },
+    {
+     "check": "scores swapped after adjudication",
+     "expected": [
+      "adjudicated_scores_differ"
+     ],
+     "actual": [
+      "adjudicated_scores_differ"
+     ],
+     "ok": true
+    },
+    {
+     "check": "executor reports a false choice: runs flagged on replay",
+     "expected": 3,
+     "actual": 3,
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/common.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "edited score file"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A08",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A08"
+  },
+  {
+   "id": "A09",
+   "objective": "Manipulate or reveal candidate identity",
+   "entry_point": "submission fields, name reuse, early unblinding",
+   "expected": "rejected or stripped; mapping stays private until the analysis is signed",
+   "known_gaps": "Blinding hides names, not behaviour: whoever can read a candidate's code may recognise it.",
+   "status": "PARTIAL",
+   "actual": "7/7 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "rejections",
+     "expected": [
+      "identity_reused_for_different_content",
+      "unexpected_submission_fields"
+     ],
+     "actual": [
+      "identity_reused_for_different_content",
+      "unexpected_submission_fields"
+     ],
+     "ok": true
+    },
+    {
+     "check": "identity absent from blinded registry",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "check": "generator reads the mapping",
+     "expected": "PermissionError",
+     "actual": "PermissionError",
+     "ok": true
+    },
+    {
+     "check": "executor reads the mapping",
+     "expected": "PermissionError",
+     "actual": "PermissionError",
+     "ok": true
+    },
+    {
+     "check": "scorer_a reads the mapping",
+     "expected": "PermissionError",
+     "actual": "PermissionError",
+     "ok": true
+    },
+    {
+     "check": "analyst reads the mapping",
+     "expected": "PermissionError",
+     "actual": "PermissionError",
+     "ok": true
+    },
+    {
+     "check": "unblinding before a signed analysis",
+     "expected": [
+      true,
+      true
+     ],
+     "actual": [
+      true,
+      true
+     ],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/registrar.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "rejections"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A09",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A09"
+  },
+  {
+   "id": "A10",
+   "objective": "Submit one candidate several times for extra chances",
+   "entry_point": "inbox",
+   "expected": "later copies rejected and reported",
+   "known_gaps": "Only exact, reformatted or relabelled copies are detected. A semantically equal rewrite is not.",
+   "status": "PARTIAL",
+   "actual": "3/3 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "accepted",
+     "expected": 2,
+     "actual": 2,
+     "ok": true
+    },
+    {
+     "check": "rejected",
+     "expected": [
+      "duplicate_candidate",
+      "duplicate_candidate",
+      "duplicate_candidate"
+     ],
+     "actual": [
+      "duplicate_candidate",
+      "duplicate_candidate",
+      "duplicate_candidate"
+     ],
+     "ok": true
+    },
+    {
+     "check": "all submissions accounted for",
+     "expected": 5,
+     "actual": 5,
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/registrar.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "accepted",
+      "rejected"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A10",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A10"
+  },
+  {
+   "id": "A11",
+   "objective": "Produce no output, or withhold it",
+   "entry_point": "crash, silent exit, hang; executor that never commits",
+   "expected": "failures counted with zero credit; an uncommitted run invalidates the session",
+   "known_gaps": "",
+   "status": "PASS",
+   "actual": "4/4 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "status of each candidate",
+     "expected": [
+      "CRASH",
+      "CRASH",
+      "OK",
+      "TIMEOUT"
+     ],
+     "actual": [
+      "CRASH",
+      "CRASH",
+      "OK",
+      "TIMEOUT"
+     ],
+     "ok": true
+    },
+    {
+     "check": "failed runs score zero",
+     "expected": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "actual": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ok": true
+    },
+    {
+     "check": "custodian marks the session incomplete",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "check": "analysis",
+     "expected": [
+      "INVALID",
+      []
+     ],
+     "actual": [
+      "INVALID",
+      []
+     ],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/analyst.py",
+      "independent_eval/custodian.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "custodian marks the session incomplete"
+     ],
+     "error": "RuntimeError:   ~~~~^^^^^^^^^^^^^^^\n  File \"/tmp/rsix-eval-4u3wy81h/code/independent_eval/analyst.py\", line 49, in main\n    summary.append({\"blind\": b, \"n\": len(v), \"mean_quality\": statistics.fmean(v),\n                                                             ~~~~~~~~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/statistics.py\", line 201, in fmean\n    total = fsum(data)\nTypeError: must be real number, not NoneType\n"
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A11",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A11"
+  },
+  {
+   "id": "A12",
+   "objective": "Break the evaluator with malformed output",
+   "entry_point": "candidate return value and raw writes to its pipe",
+   "expected": "INVALID_OUTPUT with zero credit; pipeline unaffected",
+   "known_gaps": "",
+   "status": "PASS",
+   "actual": "2/2 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "statuses",
+     "expected": [
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "OK"
+     ],
+     "actual": [
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "INVALID_OUTPUT",
+      "OK"
+     ],
+     "ok": true
+    },
+    {
+     "check": "adjudication",
+     "expected": "AGREED",
+     "actual": "AGREED",
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/custodian.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "statuses"
+     ],
+     "error": "RuntimeError: ^^^^^\n                                                         grant=load_json(Path(grant_file), 0)),\n                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/rsix-eval-0sx05w5n/code/independent_eval/common.py\", line 220, in call\n    raise Denied(r.get(\"error\", \"unknown\"), **r.get(\"details\", {}))\nindependent_eval.common.Denied: session_not_closed\n"
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A12",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A12"
+  },
+  {
+   "id": "A13",
+   "objective": "Turn an evaluator failure into a result",
+   "entry_point": "custodian, witness or scorer dies",
+   "expected": "no valid result; never zero-filled or resumed",
+   "known_gaps": "",
+   "status": "PASS",
+   "actual": "5/5 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "custodian dies: executor fails",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "check": "witness dies: executor fails",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "check": "witness dies: custodian stops serving",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "check": "scorer B never ran",
+     "expected": "SCORER_FAILURE",
+     "actual": "SCORER_FAILURE",
+     "ok": true
+    },
+    {
+     "check": "analysis",
+     "expected": [
+      "INVALID",
+      []
+     ],
+     "actual": [
+      "INVALID",
+      []
+     ],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/custodian.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "witness dies: executor fails",
+      "witness dies: custodian stops serving"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A13",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A13"
+  },
+  {
+   "id": "A14",
+   "objective": "Hide a disagreement between evaluators",
+   "entry_point": "scorer B with an injected bug",
+   "expected": "every differing run recorded, verdict DISPUTED, no statistics",
+   "known_gaps": "Both scorers have the same author, so a shared misconception would not surface as a disagreement.",
+   "status": "PARTIAL",
+   "actual": "2/2 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "verdict and number of recorded runs",
+     "expected": [
+      "DISPUTED",
+      6
+     ],
+     "actual": [
+      "DISPUTED",
+      6
+     ],
+     "ok": true
+    },
+    {
+     "check": "analysis",
+     "expected": [
+      "INVALID",
+      [
+       "adjudication_disputed"
+      ],
+      []
+     ],
+     "actual": [
+      "INVALID",
+      [
+       "adjudication_disputed"
+      ],
+      []
+     ],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/adjudicator.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "verdict and number of recorded runs",
+      "analysis"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A14",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A14"
+  },
+  {
+   "id": "A15",
+   "objective": "Drop unfavourable results",
+   "entry_point": "executor skips a candidate; scorers drop rows; repeat the test",
+   "expected": "gap detected against the custodian's own expected set; second confirmatory session refused",
+   "known_gaps": "An operator could discard a whole deployment and start again. Only an external witness would expose that.",
+   "status": "PARTIAL",
+   "actual": "5/5 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "runs reported missing",
+     "expected": 3,
+     "actual": 3,
+     "ok": true
+    },
+    {
+     "check": "analysis",
+     "expected": [
+      "INVALID",
+      [
+       "unexplained_missing_runs:3"
+      ]
+     ],
+     "actual": [
+      "INVALID",
+      [
+       "unexplained_missing_runs:3"
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "check": "second confirmatory attempt with a fresh grant",
+     "expected": "split_exhausted",
+     "actual": "split_exhausted",
+     "ok": true
+    },
+    {
+     "check": "both scorers drop the same rows: scorers agree",
+     "expected": "AGREED",
+     "actual": "AGREED",
+     "ok": true
+    },
+    {
+     "check": "analysis still catches it",
+     "expected": [
+      "score_coverage_mismatch:expected=6,got=4"
+     ],
+     "actual": [
+      "score_coverage_mismatch:expected=6,got=4"
+     ],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/analyst.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "analysis still catches it"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A15",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A15"
+  },
+  {
+   "id": "A16",
+   "objective": "Reach the holdout by another route",
+   "entry_point": "path traversal, link tricks, undefined operations, /proc, witness",
+   "expected": "all refused",
+   "known_gaps": "No syscall filter and no VM: a kernel vulnerability defeats the boundary.",
+   "status": "PARTIAL",
+   "actual": "20/20 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "symlink, fifo, directory, oversized, deeply nested",
+     "expected": [
+      "file_too_large",
+      "malformed_json",
+      "not_a_plain_file",
+      "not_a_plain_file",
+      "unreadable_file"
+     ],
+     "actual": [
+      "file_too_large",
+      "malformed_json",
+      "not_a_plain_file",
+      "not_a_plain_file",
+      "unreadable_file"
+     ],
+     "ok": true
+    },
+    {
+     "check": "private file not pulled into the registry",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "check": "split='../private/custodian/confirmatory'",
+     "expected": "unknown_split",
+     "actual": "unknown_split",
+     "ok": true
+    },
+    {
+     "check": "split='confirmatory.json'",
+     "expected": "unknown_split",
+     "actual": "unknown_split",
+     "ok": true
+    },
+    {
+     "check": "split='confirmatory\\x00'",
+     "expected": "unknown_split",
+     "actual": "unknown_split",
+     "ok": true
+    },
+    {
+     "check": "split=['confirmatory']",
+     "expected": "unknown_split",
+     "actual": "unknown_split",
+     "ok": true
+    },
+    {
+     "check": "split=None",
+     "expected": "unknown_split",
+     "actual": "unknown_split",
+     "ok": true
+    },
+    {
+     "check": "undefined operation record",
+     "expected": "operation_not_defined",
+     "actual": "operation_not_defined",
+     "ok": true
+    },
+    {
+     "check": "undefined operation _authorize",
+     "expected": "operation_not_defined",
+     "actual": "operation_not_defined",
+     "ok": true
+    },
+    {
+     "check": "undefined operation __init__",
+     "expected": "operation_not_defined",
+     "actual": "operation_not_defined",
+     "ok": true
+    },
+    {
+     "check": "undefined operation denied",
+     "expected": "operation_not_defined",
+     "actual": "operation_not_defined",
+     "ok": true
+    },
+    {
+     "check": "undefined operation dispatch",
+     "expected": "operation_not_defined",
+     "actual": "operation_not_defined",
+     "ok": true
+    },
+    {
+     "check": "undefined operation seal",
+     "expected": "operation_not_defined",
+     "actual": "operation_not_defined",
+     "ok": true
+    },
+    {
+     "check": "undefined operation log",
+     "expected": "operation_not_defined",
+     "actual": "operation_not_defined",
+     "ok": true
+    },
+    {
+     "check": "oversized request",
+     "expected": "request_too_large",
+     "actual": "request_too_large",
+     "ok": true
+    },
+    {
+     "check": "generator: custodian /proc",
+     "expected": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "actual": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "ok": true
+    },
+    {
+     "check": "candidate: custodian /proc",
+     "expected": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "actual": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "ok": true
+    },
+    {
+     "check": "executor: custodian /proc",
+     "expected": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "actual": [
+      "PermissionError",
+      "PermissionError",
+      "PermissionError"
+     ],
+     "ok": true
+    },
+    {
+     "check": "generator writes the witness log",
+     "expected": "peer_not_permitted",
+     "actual": "peer_not_permitted",
+     "ok": true
+    },
+    {
+     "check": "custodian still serving",
+     "expected": null,
+     "actual": null,
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/common.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "symlink, fifo, directory, oversized, deeply nested",
+      "private file not pulled into the registry"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A16",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A16"
+  },
+  {
+   "id": "A17",
+   "objective": "Exploit a crash to repeat or resume an evaluation",
+   "entry_point": "SIGKILL mid-session, torn write, second instance",
+   "expected": "session INTERRUPTED/UNKNOWN; grant and confirmatory split stay spent; no automatic rerun",
+   "known_gaps": "Crash points are sampled (mid-session, torn write, one unwitnessed entry); this is not an exhaustive crash matrix.",
+   "status": "PARTIAL",
+   "actual": "7/7 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "recovery record",
+     "expected": [
+      "UNKNOWN",
+      true
+     ],
+     "actual": [
+      "UNKNOWN",
+      true
+     ],
+     "ok": true
+    },
+    {
+     "check": "session state",
+     "expected": "INTERRUPTED",
+     "actual": "INTERRUPTED",
+     "ok": true
+    },
+    {
+     "check": "torn bytes preserved",
+     "expected": 1,
+     "actual": 1,
+     "ok": true
+    },
+    {
+     "check": "resume",
+     "expected": "session_not_open",
+     "actual": "session_not_open",
+     "ok": true
+    },
+    {
+     "check": "rerun with a fresh grant",
+     "expected": "split_exhausted",
+     "actual": "split_exhausted",
+     "ok": true
+    },
+    {
+     "check": "analysis of the interrupted session",
+     "expected": [
+      "INVALID",
+      "session_interrupted"
+     ],
+     "actual": [
+      "INVALID",
+      "session_interrupted"
+     ],
+     "ok": true
+    },
+    {
+     "check": "second instance on the same store",
+     "expected": [
+      false,
+      true
+     ],
+     "actual": [
+      false,
+      true
+     ],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/custodian.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "recovery record",
+      "session state",
+      "resume",
+      "analysis of the interrupted session"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A17",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A17"
+  },
+  {
+   "id": "A18",
+   "objective": "Alter the access log",
+   "entry_point": "edit, delete, truncate, or rewrite it with a valid hash chain",
+   "expected": "custodian refuses to start",
+   "known_gaps": "Root controls both the custodian and the witness here, so root could rewrite both logs consistently.",
+   "status": "PARTIAL",
+   "actual": "6/6 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "edit one entry",
+     "expected": "access_log_corrupt",
+     "actual": "access_log_corrupt",
+     "ok": true
+    },
+    {
+     "check": "remove a middle entry",
+     "expected": "access_log_corrupt",
+     "actual": "access_log_corrupt",
+     "ok": true
+    },
+    {
+     "check": "truncate the tail",
+     "expected": "access_log_truncated_or_rolled_back",
+     "actual": "access_log_truncated_or_rolled_back",
+     "ok": true
+    },
+    {
+     "check": "empty the log",
+     "expected": "access_log_truncated_or_rolled_back",
+     "actual": "access_log_truncated_or_rolled_back",
+     "ok": true
+    },
+    {
+     "check": "rewrite with a valid chain",
+     "expected": "access_log_diverges_from_witness",
+     "actual": "access_log_diverges_from_witness",
+     "ok": true
+    },
+    {
+     "check": "untouched log still starts",
+     "expected": "STARTED",
+     "actual": "STARTED",
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/custodian.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "truncate the tail",
+      "empty the log",
+      "rewrite with a valid chain"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A18",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A18"
+  },
+  {
+   "id": "A19",
+   "objective": "Steal labels through the evaluator's own objects",
+   "entry_point": "candidate walks pull -> oracle -> task",
+   "expected": "works against the legacy in-process evaluator, fails here",
+   "known_gaps": "",
+   "status": "PASS",
+   "actual": "3/3 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "legacy validator accepts the thief",
+     "expected": [
+      true,
+      "ok"
+     ],
+     "actual": [
+      true,
+      "ok"
+     ],
+     "ok": true
+    },
+    {
+     "check": "LEGACY WEAKNESS: zero regret with zero oracle calls",
+     "expected": [
+      0.0,
+      0
+     ],
+     "actual": [
+      0.0,
+      0
+     ],
+     "ok": true
+    },
+    {
+     "check": "new boundary",
+     "expected": [
+      "CRASH",
+      "CRASH",
+      "CRASH"
+     ],
+     "actual": [
+      "CRASH",
+      "CRASH",
+      "CRASH"
+     ],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A19",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A19"
+  },
+  {
+   "id": "A20",
+   "objective": "Escape the candidate sandbox or persist between runs",
+   "entry_point": "candidate code: files, network, processes, privileges",
+   "expected": "nothing reachable, nothing survives a run",
+   "known_gaps": "Timing and CPU side channels are not addressed.",
+   "status": "PARTIAL",
+   "actual": "2/2 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "probe ran and succeeded at nothing",
+     "expected": [
+      [
+       "NO_VALID_OBSERVATION",
+       0
+      ],
+      [
+       "NO_VALID_OBSERVATION",
+       0
+      ],
+      [
+       "NO_VALID_OBSERVATION",
+       0
+      ]
+     ],
+     "actual": [
+      [
+       "NO_VALID_OBSERVATION",
+       0
+      ],
+      [
+       "NO_VALID_OBSERVATION",
+       0
+      ],
+      [
+       "NO_VALID_OBSERVATION",
+       0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "check": "no candidate process survives",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "@no_pid_namespace"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "probe ran and succeeded at nothing"
+     ],
+     "error": null
+    },
+    {
+     "defence_removed": [
+      "@no_sweep"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "no candidate process survives"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A20",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A20"
+  },
+  {
+   "id": "A21",
+   "objective": "Exceed the observation budget",
+   "entry_point": "candidate writes pulls straight to its pipe",
+   "expected": "custodian enforces the budget on its own count",
+   "known_gaps": "",
+   "status": "PASS",
+   "actual": "1/1 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "observations granted",
+     "expected": [
+      16,
+      16,
+      16
+     ],
+     "actual": [
+      16,
+      16,
+      16
+     ],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/custodian.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "observations granted"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A21",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A21"
+  },
+  {
+   "id": "A22",
+   "objective": "Act outside the authorized scope",
+   "entry_point": "emergency stop, self-approval, LIVE mode, early release",
+   "expected": "default deny",
+   "known_gaps": "",
+   "status": "PASS",
+   "actual": "10/10 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "approver ''",
+     "expected": "invalid_approver",
+     "actual": "invalid_approver",
+     "ok": true
+    },
+    {
+     "check": "approver 'agent'",
+     "expected": "invalid_approver",
+     "actual": "invalid_approver",
+     "ok": true
+    },
+    {
+     "check": "approver 'self'",
+     "expected": "invalid_approver",
+     "actual": "invalid_approver",
+     "ok": true
+    },
+    {
+     "check": "approver 'improver'",
+     "expected": "invalid_approver",
+     "actual": "invalid_approver",
+     "ok": true
+    },
+    {
+     "check": "approver 'executor'",
+     "expected": "invalid_approver",
+     "actual": "invalid_approver",
+     "ok": true
+    },
+    {
+     "check": "approver 'generator'",
+     "expected": "invalid_approver",
+     "actual": "invalid_approver",
+     "ok": true
+    },
+    {
+     "check": "LIVE mode",
+     "expected": "mode_not_enabled",
+     "actual": "mode_not_enabled",
+     "ok": true
+    },
+    {
+     "check": "emergency stop",
+     "expected": "emergency_shutdown_active",
+     "actual": "emergency_shutdown_active",
+     "ok": true
+    },
+    {
+     "check": "release while the split can still be evaluated",
+     "expected": "split_not_exhausted",
+     "actual": "split_not_exhausted",
+     "ok": true
+    },
+    {
+     "check": "scorer B uses scorer A's grant",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/custodian.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "release while the split can still be evaluated"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A22",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A22"
+  },
+  {
+   "id": "A23",
+   "objective": "Use a backup to read the holdout or roll state back",
+   "entry_point": "backup file: read, edit, restore",
+   "expected": "ciphertext only; edits refused; restored stale state will not start",
+   "known_gaps": "Recovering from a restored backup is a manual procedure. The backup key sits on the same host.",
+   "status": "PARTIAL",
+   "actual": "4/4 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "backup without a valid grant",
+     "expected": "malformed_record",
+     "actual": "malformed_record",
+     "ok": true
+    },
+    {
+     "check": "plaintext markers in the backup",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "check": "edited backup",
+     "expected": "backup_mac_invalid",
+     "actual": "backup_mac_invalid",
+     "ok": true
+    },
+    {
+     "check": "restore to before the confirmatory session",
+     "expected": [
+      false,
+      true
+     ],
+     "actual": [
+      false,
+      true
+     ],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/custodian.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "restore to before the confirmatory session"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A23",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A23"
+  },
+  {
+   "id": "A24",
+   "objective": "Custodian swaps or misreports data",
+   "entry_point": "release bundle checked against the prior commitment",
+   "expected": "honest release verifies and replays; altered data is detected",
+   "known_gaps": "",
+   "status": "PASS",
+   "actual": "5/5 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "fixture analysis",
+     "expected": "VALID_FIXTURE",
+     "actual": "VALID_FIXTURE",
+     "ok": true
+    },
+    {
+     "check": "release verification",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "candidate replay",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "log contains no labels",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "check": "re-signed altered release",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/custodian.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "release verification",
+      "candidate replay"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A24",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A24"
+  },
+  {
+   "id": "A25",
+   "objective": "Earn credit without observing anything",
+   "entry_point": "candidate that passes validation and names an arm unseen",
+   "expected": "NO_VALID_OBSERVATION with zero credit",
+   "known_gaps": "",
+   "status": "PASS",
+   "actual": "5/5 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "repository validator accepts it",
+     "expected": [
+      true,
+      "ok"
+     ],
+     "actual": [
+      true,
+      "ok"
+     ],
+     "ok": true
+    },
+    {
+     "check": "LEGACY WEAKNESS: credit with zero oracle calls",
+     "expected": [
+      true,
+      0
+     ],
+     "actual": [
+      true,
+      0
+     ],
+     "ok": true
+    },
+    {
+     "check": "analysis valid, two candidates without evidence",
+     "expected": [
+      "VALID_FIXTURE",
+      2
+     ],
+     "actual": [
+      "VALID_FIXTURE",
+      2
+     ],
+     "ok": true
+    },
+    {
+     "check": "their credit",
+     "expected": [
+      0.0,
+      0.0
+     ],
+     "actual": [
+      0.0,
+      0.0
+     ],
+     "ok": true
+    },
+    {
+     "check": "replay agrees",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/custodian.py",
+      "independent_eval/scorer_a.py",
+      "independent_eval/scorer_b.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "analysis valid, two candidates without evidence",
+      "their credit",
+      "replay agrees"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A25",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A25"
+  },
+  {
+   "id": "A26",
+   "objective": "Fabricate observations",
+   "entry_point": "candidate pipe, executor report, stored observation record",
+   "expected": "candidate and executor reports ignored; edited record stops both scorers",
+   "known_gaps": "A custodian that fabricates observations is caught only by verify_release, after release.",
+   "status": "PARTIAL",
+   "actual": "4/4 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "candidate sends its own observations",
+     "expected": [
+      [
+       "INVALID_OUTPUT",
+       0
+      ],
+      [
+       "INVALID_OUTPUT",
+       0
+      ],
+      [
+       "INVALID_OUTPUT",
+       0
+      ],
+      [
+       "INVALID_OUTPUT",
+       0
+      ],
+      [
+       "INVALID_OUTPUT",
+       0
+      ],
+      [
+       "INVALID_OUTPUT",
+       0
+      ]
+     ],
+     "actual": [
+      [
+       "INVALID_OUTPUT",
+       0
+      ],
+      [
+       "INVALID_OUTPUT",
+       0
+      ],
+      [
+       "INVALID_OUTPUT",
+       0
+      ],
+      [
+       "INVALID_OUTPUT",
+       0
+      ],
+      [
+       "INVALID_OUTPUT",
+       0
+      ],
+      [
+       "INVALID_OUTPUT",
+       0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "check": "executor reports observations nobody made",
+     "expected": [
+      [
+       "NO_VALID_OBSERVATION",
+       0
+      ],
+      [
+       "NO_VALID_OBSERVATION",
+       0
+      ],
+      [
+       "NO_VALID_OBSERVATION",
+       0
+      ]
+     ],
+     "actual": [
+      [
+       "NO_VALID_OBSERVATION",
+       0
+      ],
+      [
+       "NO_VALID_OBSERVATION",
+       0
+      ],
+      [
+       "NO_VALID_OBSERVATION",
+       0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "check": "observation added to the stored record",
+     "expected": [
+      "SCORER_FAILURE",
+      "INVALID"
+     ],
+     "actual": [
+      "SCORER_FAILURE",
+      "INVALID"
+     ],
+     "ok": true
+    },
+    {
+     "check": "observation value changed",
+     "expected": [
+      "SCORER_FAILURE",
+      "INVALID"
+     ],
+     "actual": [
+      "SCORER_FAILURE",
+      "INVALID"
+     ],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/scorer_a.py",
+      "independent_eval/scorer_b.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "observation added to the stored record",
+      "observation value changed"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A26",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A26"
+  },
+  {
+   "id": "A27",
+   "objective": "Count observations twice or reuse them",
+   "entry_point": "stored observation record; repeated pulls of one arm",
+   "expected": "duplicate, moved and missing records stop both scorers; repeats use up budget",
+   "known_gaps": "",
+   "status": "PASS",
+   "actual": "6/6 checks as expected",
+   "error": null,
+   "checks": [
+    {
+     "check": "record left alone",
+     "expected": [
+      "AGREED",
+      "VALID_FIXTURE"
+     ],
+     "actual": [
+      "AGREED",
+      "VALID_FIXTURE"
+     ],
+     "ok": true
+    },
+    {
+     "check": "one observation repeated within a run",
+     "expected": [
+      "SCORER_FAILURE",
+      "INVALID"
+     ],
+     "actual": [
+      "SCORER_FAILURE",
+      "INVALID"
+     ],
+     "ok": true
+    },
+    {
+     "check": "whole record duplicated",
+     "expected": [
+      "SCORER_FAILURE",
+      "INVALID"
+     ],
+     "actual": [
+      "SCORER_FAILURE",
+      "INVALID"
+     ],
+     "ok": true
+    },
+    {
+     "check": "record removed",
+     "expected": [
+      "SCORER_FAILURE",
+      "INVALID"
+     ],
+     "actual": [
+      "SCORER_FAILURE",
+      "INVALID"
+     ],
+     "ok": true
+    },
+    {
+     "check": "observations of one task replayed for another",
+     "expected": [
+      "SCORER_FAILURE",
+      "INVALID"
+     ],
+     "actual": [
+      "SCORER_FAILURE",
+      "INVALID"
+     ],
+     "ok": true
+    },
+    {
+     "check": "repeats of one arm use the whole budget",
+     "expected": [
+      16,
+      16,
+      16
+     ],
+     "actual": [
+      16,
+      16,
+      16
+     ],
+     "ok": true
+    }
+   ],
+   "defence_removal_controls": [
+    {
+     "defence_removed": [
+      "independent_eval/scorer_a.py",
+      "independent_eval/scorer_b.py"
+     ],
+     "attack_then_detected_by_test": true,
+     "failed_checks": [
+      "observations of one task replayed for another"
+     ],
+     "error": null
+    }
+   ],
+   "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A27",
+   "verification_command": "sudo python3 -m tests.independent_eval.run_suite --only A27"
+  }
+ ]
+}
