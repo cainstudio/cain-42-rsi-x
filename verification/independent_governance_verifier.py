@@ -44,6 +44,11 @@ def main():
     ap.add_argument('--key', required=True)
     ap.add_argument('--expected-operation')
     ap.add_argument('--expected-target')
+    ap.add_argument('--execution-record', help='JSON file binding execution to receipt/result')
+    ap.add_argument('--require-execution-record', action='store_true')
+    ap.add_argument('--result-file', help='file whose sha256 must match execution record result_hash')
+    ap.add_argument('--checkpoint', help='external checkpoint JSON (must contain merkle_root)')
+    ap.add_argument('--require-external-checkpoint', action='store_true')
     args=ap.parse_args()
     errors=[]
     receipt=json.loads(Path(args.receipt).read_text())
@@ -67,7 +72,50 @@ def main():
     rid=receipt.get('receipt_id')
     if not any(e.get('receipt_id')==rid for e in entries):
         errors.append('receipt_not_in_ledger_log')
-    out={'ok': len(errors)==0, 'errors': errors, 'receipt_id': rid, 'payload_hash': payload_hash, 'ledger_entries': len(entries), 'merkle_root': root}
+    # semantic state checks
+    events=[e for e in entries if e.get('receipt_id')==rid]
+    revoked=any(e.get('event')=='RECEIPT_REVOKED' for e in events)
+    consumed=[e for e in events if e.get('event')=='RECEIPT_CONSUMED']
+    issued=[e for e in events if e.get('event')=='RECEIPT_ISSUED']
+    if revoked:
+        errors.append('receipt_revoked')
+    if len(consumed) > 1:
+        errors.append('receipt_replayed_duplicate_consumption')
+    if len(issued) > 1:
+        errors.append('receipt_duplicate_issuance')
+    # execution record binding
+    if args.require_execution_record and not args.execution_record:
+        errors.append('missing_execution_record_required')
+    if args.execution_record:
+        try:
+            er=json.loads(Path(args.execution_record).read_text())
+        except Exception:
+            er=None; errors.append('execution_record_unreadable')
+        if isinstance(er, dict):
+            if er.get('receipt_id') != rid:
+                errors.append('execution_record_receipt_mismatch')
+            if er.get('payload_hash') != receipt.get('payload_hash'):
+                errors.append('execution_record_payload_hash_mismatch')
+            if args.result_file:
+                rh=sha256_file(args.result_file)
+                if er.get('result_hash') != rh:
+                    errors.append('altered_execution_result_hash_mismatch')
+            elif args.require_execution_record and not er.get('result_hash'):
+                errors.append('execution_record_missing_result_hash')
+    # external checkpoint
+    if args.require_external_checkpoint and not args.checkpoint:
+        errors.append('missing_external_checkpoint_required')
+    if args.checkpoint:
+        try:
+            cp=json.loads(Path(args.checkpoint).read_text())
+        except Exception:
+            cp=None; errors.append('checkpoint_unreadable')
+        if isinstance(cp, dict):
+            if cp.get('merkle_root') != root:
+                errors.append('checkpoint_merkle_root_mismatch')
+            if not cp.get('external_anchor') :
+                errors.append('checkpoint_not_externally_anchored')
+    out={'ok': len(errors)==0, 'errors': errors, 'receipt_id': rid, 'payload_hash': payload_hash, 'ledger_entries': len(entries), 'merkle_root': root, 'revoked':revoked, 'consumed_count':len(consumed)}
     print(json.dumps(out, indent=2, sort_keys=True))
     return 0 if not errors else 1
 
