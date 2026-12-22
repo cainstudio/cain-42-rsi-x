@@ -1,0 +1,44 @@
+[
+ {
+  "check": "governor service starts",
+  "expected": "socket present",
+  "actual": "socket present",
+  "as_expected": true
+ },
+ {
+  "check": "root, not the experiment, asks the governor",
+  "expected": "refused",
+  "actual": "unknown caller",
+  "as_expected": true
+ },
+ {
+  "check": "random value fetched in its own step",
+  "expected": "exit 0",
+  "actual": "3",
+  "as_expected": false
+ },
+ {
+  "check": "run-time limit",
+  "expected": "stopped by systemd",
+  "actual": "exit 3; at 20 s ['MemoryPeak=[not', 'set]', 'CPUUsageNSec=[not', 'set]', 'TasksCurrent=[not', 'set]', 'User=']",
+  "as_expected": true
+ },
+ {
+  "check": "revocation during a real run",
+  "expected": "job stops itself, exit 3, 'stopped' recorded",
+  "actual": "exit 3 after 0s, last record None",
+  "as_expected": false
+ },
+ {
+  "check": "replicate 0: receipts in the governor's log, all anchored in the ledger",
+  "expected": "at least one, none loose",
+  "actual": "0 receipts, 0 records",
+  "as_expected": false
+ },
+ {
+  "check": "replicate 1: receipts in the governor's log, all anchored in the ledger",
+  "expected": "at least one, none loose",
+  "actual": "0 receipts, 0 records",
+  "as_expected": false
+ }
+]

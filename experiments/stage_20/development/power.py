@@ -30,9 +30,9 @@ G0 = st.mean(M["A", None, f] for f in F); BAR = max(C["sesoi"], C["sesoi_relativ
 for R in (10, 12, 16, 20, 24):
     for label, s_ in (("upper80", sU), ("point", max(.001, v["sd_replicate"]))):
         for mult in (1, 1.5, 2):
-            h = full = 0
-            for _ in range(N):
+            h = full = 0; n = 20 * N if (label, mult) == ("upper80", 1) else N          # the condition that decides R: simulation error below 0.003
+            for _ in range(n):
                 a = [r.gauss(0, s_) for _ in range(R)]; b = [r.gauss(0, v["sd_family"]) for _ in range(48)]; t = crossed_t([[mult * BAR + x + y + r.gauss(0, v["sd_cell"]) for y in b] for x in a]); d = t["p_null"] < .05 / len(C["families_of_tests"]["primary"]) and t["ci99"][0] > 0; h += d; full += d and t["diff"] >= BAR
-            out["power"].append({"R": R, "sd": label, "effect_in_bars": mult, "power_P3": h / N, "chance_of_SUPPORTED": full / N, "sims": N})
+            out["power"].append({"R": R, "sd": label, "effect_in_bars": mult, "power_P3": h / n, "chance_of_SUPPORTED": full / n, "sims": n})
 ok = [x["R"] for x in out["power"] if x["sd"] == "upper80" and x["effect_in_bars"] == 1 and x["power_P3"] >= .8]; out["chosen_R"] = min(ok) if ok else 24; out["P3_null_is_inconclusive"] = not ok
 Path(sys.argv[2]).write_text(json.dumps(out, indent=1)); print("P3 replicate SD point, upper80:", v["sd_replicate"], sU); [print(x) for x in out["power"]]; print("chosen R", out["chosen_R"], "null P3 inconclusive:", out["P3_null_is_inconclusive"])

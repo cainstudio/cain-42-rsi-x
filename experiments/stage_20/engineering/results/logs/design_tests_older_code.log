@@ -1,0 +1,16 @@
+ok   known +0.02 effect: P1 supported, estimate within 0.01
+ok   sample sizes are clusters, not lineages
+ok   independent recalculation agrees on the synthetic campaign
+ok   independent recalculation detects a tampered p-value
+ok   independent recalculation detects a flipped verdict
+ok   a contrast hidden as NOT EVALUABLE is detected
+ok   recalculation gate: clean passes; 10 mismatches, no work, wrong rows, ok=False and empty folder all fail
+ok   negative effect: CONTRADICTED
+ok   one missing lineage is refused
+ok   duplicate row is refused
+ok   row for undeclared family is refused
+ok   replicate arm labelled as shared is refused
+ok   shared arm labelled with a replicate is refused
+ok   missing whole cell: contrast NOT EVALUABLE, no pooling, no dropped replicate
+ok   non-evaluable tests still count in their Holm family
+ok   marker effects: 3600 arm x stratum x contrast cells, 0 wrong (expected effects present, no cross-stratum contamination)

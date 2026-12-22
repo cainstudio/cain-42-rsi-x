@@ -36,3 +36,5 @@ Changed since: starting genomes are fixed (G0, or SELF's halfway improver for th
 Unchanged limits: code other than `run19.py` could call the engine directly, so against that compute is audited and not enforced; scores are approved as reported.
 
 Further evidence by the third session: branch `stage20-independent-checks-2026-12-22`, folder `experiments/stage_20_independent_checks`.
+
+`services_first_attempt_test_error.json`: first run of the service test. It failed because the test announced its random round too close to its own grant and the runner refused; the test was corrected, the rule was not.

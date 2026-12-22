@@ -1,0 +1,15 @@
+{
+ "note": "development machine, 2026-12-22; written again at the freeze",
+ "python": "3.14.4",
+ "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+ "libc": "glibc 2.43",
+ "machine": "x86_64",
+ "kernel": "7.0.0-44-generic",
+ "cpu": "Intel Xeon Processor (Skylake, IBRS)",
+ "systemd": "systemd 259 (259.5-0ubuntu3.4)",
+ "libraries": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "py_ecc": "8.0.0"
+ }
+}

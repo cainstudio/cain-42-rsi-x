@@ -15,3 +15,7 @@
 Before any pilot row existed, C − H joined the primary family at the user's demand, so the strictest Holm step is 0.05/4.
 
 Before any pilot arm was scored, C − H2 and C − H3 joined as well (final audit, `engineering/FAILURES.md` D9, D11). The strictest Holm step is therefore 0.05/6; `power.py` reads the family size from `prereg.json`.
+
+## Version 3, 2026-12-22 15:44 UTC, before any pilot arm was scored (requested by the reviewer)
+
+The rule is unchanged. The condition that decides R (upper 80% SD, effect equal to the bar) is simulated 20,000 times instead of 1,000, so that simulation error (now below 0.003) does not decide R. The first R whose estimate is at least 0.80 is used, also when it is close.
