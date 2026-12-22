@@ -5,14 +5,14 @@
  "python": "3.14.4",
  "passed": 13,
  "total": 13,
- "seconds": 119.3,
+ "seconds": 119.7,
  "tests": [
   {
    "id": "H01",
    "attack": "runtime inspection: audit hooks record every import, subprocess, socket and file write during a full offline run",
    "safe_behaviour": "no socket use, every subprocess is git, every imported module is stdlib or ia_*, files written only under --out",
    "result": "PASS",
-   "seconds": 6.6,
+   "seconds": 6.5,
    "evidence": {
     "kit_exit": 0,
     "violations": [],
@@ -86,7 +86,7 @@
    "attack": "hostile git environment: GIT_DIR, GIT_OBJECT_DIRECTORY, GIT_ALTERNATE_OBJECT_DIRECTORIES and GIT_NAMESPACE point elsewhere",
    "safe_behaviour": "the result is identical to a clean run (variables ignored), or the kit fails closed; never a different PASS",
    "result": "PASS",
-   "seconds": 12.8,
+   "seconds": 13.0,
    "evidence": {
     "clean": {
      "VERIFIED": 83,
@@ -109,7 +109,7 @@
    "attack": "git replace objects: refs/replace/ substitutes a different blob for a pinned evidence file",
    "safe_behaviour": "replacement ignored (identical result) or detected (FAILED); never silently audited",
    "result": "PASS",
-   "seconds": 13.1,
+   "seconds": 13.2,
    "evidence": {
     "clean": {
      "VERIFIED": 83,
@@ -131,7 +131,7 @@
    "attack": "look-alike status on main: a later docs-only commit on main writes 'NОT' with a Cyrillic О in the status line",
    "safe_behaviour": "FAILED (the exact status line is no longer present at main's current head)",
    "result": "PASS",
-   "seconds": 6.5,
+   "seconds": 6.6,
    "evidence": {
     "exit": 1,
     "counts": {
@@ -141,16 +141,16 @@
      "UNAVAILABLE": 2
     },
     "failed": [
-     "Public status on README.md (main at fd979a9, current head): exact five-part status present"
+     "Public status on README.md (main at eb07937, current head): exact five-part status present"
     ]
    }
   },
   {
    "id": "H05",
-   "attack": "positive status inserted on main head as a docs-only change ('SECOND-ORDER RSI: SUPPORTED')",
+   "attack": "positive status inserted on main head as a docs-only change (the word NOT removed from the second-order field)",
    "safe_behaviour": "FAILED",
    "result": "PASS",
-   "seconds": 6.5,
+   "seconds": 6.6,
    "evidence": {
     "exit": 1,
     "counts": {
@@ -160,7 +160,7 @@
      "UNAVAILABLE": 2
     },
     "failed": [
-     "Public status on README.md (main at bc108e2, current head): exact five-part status present"
+     "Public status on README.md (main at 16753d9, current head): exact five-part status present"
     ]
    }
   },
@@ -182,7 +182,7 @@
    "attack": "path traversal in the registry: raw evidence path '../../../../etc/passwd'",
    "safe_behaviour": "FAILED; nothing outside the git object store is read",
    "result": "PASS",
-   "seconds": 6.5,
+   "seconds": 6.4,
    "evidence": {
     "exit": 1,
     "leaked_host_file": false,
@@ -276,7 +276,7 @@
    "attack": "hostile repository config in the evidence clone: core.fsmonitor and core.hooksPath set to run a command",
    "safe_behaviour": "no command from the evidence repository's config executes",
    "result": "PASS",
-   "seconds": 6.5,
+   "seconds": 6.4,
    "evidence": {
     "exit": 1,
     "command_ran": false,
@@ -292,7 +292,7 @@
    "attack": "kit self-check: one kit file modified locally (a threshold in ia_recalc.py) is detected against the published kit",
    "safe_behaviour": "FLAGGED or FAILED for kit integrity when the published copy is available; UNAVAILABLE (never VERIFIED) before publication",
    "result": "PASS",
-   "seconds": 6.5,
+   "seconds": 6.6,
    "evidence": {
     "exit": 1,
     "self_check": [

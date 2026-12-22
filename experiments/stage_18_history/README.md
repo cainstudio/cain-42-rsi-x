@@ -11,3 +11,5 @@ AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-
 | `hostile_run3_after_hardening_2.json` | 13/13 (copied to `hostile/HOSTILE_RESULTS.json`) |
 
 Audit-kit runs for Stage 18 are in `independent_audit/audit_history/` (run 9: FAILED on the HDA-1 ops-ratio tolerance, which was below the published 4-decimal precision; run 10: C12 caught the unregistered new check C21; run 11: hardened kit, 0 failed).
+| `hostile_run4_reworded_H05.json` | 13/13 after rewording H05's description (the summary document had quoted the forged status string; verify18 run 1 caught it) |
+| `verify18_run1_local_2b2a17f_FAIL_35of37.json` | verify18 FAILED 35/37: (1) HOSTILE_SUITE.md quoted a forged positive status string; reworded. (2) verify18's own pattern for attack names missed A1 (f-string) and A11 (appended directly); pattern fixed, still requires all 11 families |

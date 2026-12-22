@@ -248,7 +248,7 @@ def main():
     check("audit-kit history runs 1-8 untouched (only additions in audit_history)", not hist_kit, hist_kit)
     check(f"HEAD descends from the Stage 17 head {BASE[:7]}", git("merge-base", "--is-ancestor", BASE, "HEAD").returncode == 0)
     src = T("independent_audit/independent_audit.py")
-    check("all 11 historical attack families A1-A11 still present in the kit", all(re.search(rf'run\("A{i}[ ab]', src) for i in range(1, 12)))
+    check("all 11 historical attack families A1-A11 still present in the kit", all(re.search(rf'f?["\']A{i}[ab]? ', src) for i in range(1, 12)))
     for p in ("independent_audit/audit_history/run9_FAIL_stage18_hda1_ops_ratio_rounding_tolerance.json", "independent_audit/audit_history/run10_FAIL_stage18_C12_caught_unregistered_check_C21.json",
               "experiments/stage_17_history/run1_local_7043726_FAIL_31of32.json"):
         check(f"failed run preserved: {p.split('/')[-1]}", os.path.isfile(os.path.join(ROOT, p)))

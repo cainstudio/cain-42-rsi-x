@@ -184,7 +184,7 @@ def h04(tmp):
     return any("status" in n.lower() for n in failed_names(rep)), {"exit": p.returncode, "counts": counts(rep), "failed": failed_names(rep)[:4]}
 
 
-@test("H05", "positive status inserted on main head as a docs-only change ('SECOND-ORDER RSI: SUPPORTED')",
+@test("H05", "positive status inserted on main head as a docs-only change (the word NOT removed from the second-order field)",
       "FAILED")
 def h05(tmp):
     ev = copy_ev(tmp); r = os.path.join(ev, RX)

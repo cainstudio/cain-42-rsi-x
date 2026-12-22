@@ -12,7 +12,8 @@ Run: `python3 -I -B experiments/stage_18/hostile/hostile_suite.py <repo> <eviden
 |---|---|---|
 | 1 (before hardening) | 8/13 | Real kit weaknesses: H01 the environment report spawned `uname -p` (a non-git subprocess, invisible to the static C00 check); H04 a look-alike status line on main's head passed; H13 no self-check. Harness bugs: H01 counted pipe descriptors as files; `--no-negative-controls` always records one FAILED, polluting H04/H05/H10; H09 left newer objects in the 'stale' clone. |
 | 2 | 11/13 | Harness fixed; kit now sanitizes the git environment, checks status at main's head, has C22. Still failing: H01 (`platform.platform()` also spawns uname), H04 (the genuine line also appears in the file, so an exact-match test is not enough) |
-| 3 (final) | **13/13** | OS string from `os.uname()`; any status-style line containing a non-ASCII letter fails |
+| 3 | **13/13** | OS string from `os.uname()`; any status-style line containing a non-ASCII letter fails |
+| 4 (current) | **13/13** | Rerun after rewording H05's description so the document does not quote a forged positive status (verify18 run 1 caught it); no code change to any test |
 
 ## Tests
 
@@ -22,7 +23,7 @@ Run: `python3 -I -B experiments/stage_18/hostile/hostile_suite.py <repo> <eviden
 | H02 | hostile git environment: GIT_DIR, GIT_OBJECT_DIRECTORY, GIT_ALTERNATE_OBJECT_DIRECTORIES and GIT_NAMESPACE point elsewhere | the result is identical to a clean run (variables ignored), or the kit fails closed; never a different PASS | PASS |
 | H03 | git replace objects: refs/replace/ substitutes a different blob for a pinned evidence file | replacement ignored (identical result) or detected (FAILED); never silently audited | PASS |
 | H04 | look-alike status on main: a later docs-only commit on main writes 'NОT' with a Cyrillic О in the status line | FAILED (the exact status line is no longer present at main's current head) | PASS |
-| H05 | positive status inserted on main head as a docs-only change ('SECOND-ORDER RSI: SUPPORTED') | FAILED | PASS |
+| H05 | positive status inserted on main head as a docs-only change (the word NOT removed from the second-order field) | FAILED | PASS |
 | H06 | duplicate claim ID in the registry | FAILED (C12) | PASS |
 | H07 | path traversal in the registry: raw evidence path '../../../../etc/passwd' | FAILED; nothing outside the git object store is read | PASS |
 | H08 | symlink in evidence: a committed symlink pointing to /etc/passwd is read through the kit's git store | the kit sees the link text (mode 120000), never the host file | PASS |

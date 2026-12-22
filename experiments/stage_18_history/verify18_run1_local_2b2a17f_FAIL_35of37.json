@@ -1,0 +1,159 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "verifier": "verify18.py",
+ "head": "2b2a17f747615e9ccf7aafe65f59da08638dadf2",
+ "remote_checks": false,
+ "passed": 35,
+ "total": 37,
+ "checks": [
+  {
+   "check": "manifest: all 86 listed files present with matching SHA-256",
+   "pass": true
+  },
+  {
+   "check": "manifest covers every committed Stage 18 and audit-kit file",
+   "pass": true
+  },
+  {
+   "check": "no operational Stage 18 code embeds an approved workflow hash (all read the manifest; genesis anchor read from Stage 17 git history)",
+   "pass": true
+  },
+  {
+   "check": "genesis anchor found in the Stage 17 verifier at the Stage 17 head",
+   "pass": true
+  },
+  {
+   "check": "manifest declares project-controlled governance, not independent approval",
+   "pass": true
+  },
+  {
+   "check": "workflow-approval manifest is append-only across this branch's history",
+   "pass": true
+  },
+  {
+   "check": "workflow-approval scenarios: all three validators give the expected result in every scenario",
+   "pass": true
+  },
+  {
+   "check": "remediation register covers F1-F6 with every required field",
+   "pass": true
+  },
+  {
+   "check": "F1: standalone rule check finds SUPPORTED not reached and disposition NOT SUPPORTED",
+   "pass": true
+  },
+  {
+   "check": "F1 addendum preserves the original verdict text and does not change the preregistered rule",
+   "pass": true
+  },
+  {
+   "check": "F2: frozen-seed replay run A: 160 of 160 rows identical, labelled not independent",
+   "pass": true
+  },
+  {
+   "check": "F2: frozen-seed replay run B: 160 of 160 rows identical, labelled not independent",
+   "pass": true
+  },
+  {
+   "check": "F2: HDA VERIFY.py passed in two separate fresh clones with identical output",
+   "pass": true
+  },
+  {
+   "check": "F2: proposed HDA patch adds files only and leaves the hash-locked reproduce.sh unchanged",
+   "pass": true
+  },
+  {
+   "check": "F3: terminology register complete; corrections not applied without authorization",
+   "pass": true
+  },
+  {
+   "check": "F4: original Stage 13 freeze manifest unchanged; supplemental record labelled as such; every recorded version hash matches git",
+   "pass": true
+  },
+  {
+   "check": "claim registry v2: 17 unique claims; levels only L1 or L2; no L3/L4",
+   "pass": true
+  },
+  {
+   "check": "every Stage 18 L1->L2 upgrade cites the C21 recalculation",
+   "pass": true
+  },
+  {
+   "check": "evidence matrix lists the same 17 claims with the same levels",
+   "pass": true
+  },
+  {
+   "check": "render_registry.py regenerates its outputs byte-identically",
+   "pass": true
+  },
+  {
+   "check": "build_matrix.py regenerates its outputs byte-identically",
+   "pass": true
+  },
+  {
+   "check": "build_gates.py regenerates its outputs byte-identically",
+   "pass": true
+  },
+  {
+   "check": "17 advancement gates; none needing an outside party is marked PASSED",
+   "pass": true
+  },
+  {
+   "check": "no reviewer recorded, contacted or responding (register, contact log and responses empty)",
+   "pass": true
+  },
+  {
+   "check": "review package states NO INDEPENDENT REVIEWER RECRUITED and NO INDEPENDENT EXTERNAL REPLICATION COMPLETED",
+   "pass": true
+  },
+  {
+   "check": "all 13 Stage 18 and 9 kit documents carry the exact five-part status line",
+   "pass": true
+  },
+  {
+   "check": "all Stage 18 documents (except the proposed patch for another repository) carry the REVIEW PROPOSAL marking",
+   "pass": true
+  },
+  {
+   "check": "no positive AGI / Level E / second-order / external-replication status in any Stage 18 or kit document",
+   "pass": false,
+   "detail": "['experiments/stage_18/hostile/HOSTILE_SUITE.md']"
+  },
+  {
+   "check": "since Stage 17 head dd2822c: changes only under experiments/stage_18*/ and independent_audit/",
+   "pass": true
+  },
+  {
+   "check": "audit-kit history runs 1-8 untouched (only additions in audit_history)",
+   "pass": true
+  },
+  {
+   "check": "HEAD descends from the Stage 17 head dd2822c",
+   "pass": true
+  },
+  {
+   "check": "all 11 historical attack families A1-A11 still present in the kit",
+   "pass": false
+  },
+  {
+   "check": "failed run preserved: run9_FAIL_stage18_hda1_ops_ratio_rounding_tolerance.json",
+   "pass": true
+  },
+  {
+   "check": "failed run preserved: run10_FAIL_stage18_C12_caught_unregistered_check_C21.json",
+   "pass": true
+  },
+  {
+   "check": "failed run preserved: run1_local_7043726_FAIL_31of32.json",
+   "pass": true
+  },
+  {
+   "check": "no credentials or private keys added",
+   "pass": true
+  },
+  {
+   "check": "working tree clean",
+   "pass": true
+  }
+ ]
+}
