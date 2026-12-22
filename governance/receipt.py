@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import hashlib
-import hmac
 import json
 import os
 import secrets
@@ -50,17 +49,6 @@ def sha256_file(path: str | Path) -> str:
     return sha256_bytes(p.read_bytes())
 
 
-def sign_payload(payload: Dict[str, Any], key: bytes) -> str:
-    return hmac.new(key, canonical_json(payload), hashlib.sha256).hexdigest()
-
-
-def verify_signature(payload: Dict[str, Any], signature: str, key: bytes) -> bool:
-    if not isinstance(signature, str) or len(signature) != 64:
-        return False
-    expected = sign_payload(payload, key)
-    return hmac.compare_digest(expected, signature)
-
-
 def _is_inside_repo(path: Path) -> bool:
     try:
         path.resolve().relative_to(REPO_ROOT.resolve())
@@ -69,28 +57,12 @@ def _is_inside_repo(path: Path) -> bool:
         return False
 
 
-def load_trusted_key(key_path: Optional[str] = None) -> bytes:
-    key_path_str = (key_path or os.environ.get("CAIN42_TRUSTED_AUTH_KEY_PATH", "/etc/cain42_auth.key")).strip()
-    if not key_path_str:
-        raise AuthorizationError("trusted_auth_key_path_empty")
-    p = Path(key_path_str)
-    if _is_inside_repo(p):
-        raise AuthorizationError("trusted_auth_key_inside_repo_forbidden", {"path": str(p)})
-    if not p.is_file():
-        raise AuthorizationError("trusted_auth_key_not_found", {"path": str(p)})
-    raw = p.read_bytes().strip()
-    if len(raw) < 16:
-        raise AuthorizationError("trusted_auth_key_too_short")
-    return raw
-
-
 def load_revocations(rev_path: Optional[str] = None) -> set[str]:
+    """A missing list is an error: otherwise deleting the file would silently un-revoke receipts."""
     p_str = (rev_path or os.environ.get("CAIN42_AUTH_REVOCATION_LIST", "/etc/cain42_auth_revocations.json")).strip()
-    if not p_str:
-        return set()
-    p = Path(p_str)
-    if not p.exists():
-        return set()
+    p = Path(p_str) if p_str else None
+    if p is None or not p.is_file():
+        raise AuthorizationError("revocation_list_missing_fail_closed", {"path": p_str})
     try:
         data = json.loads(p.read_text(encoding="utf-8"))
         ids = data.get("revoked_receipt_ids", data.get("revoked_auth_ids", []))
@@ -209,7 +181,12 @@ REQUIRED_RECEIPT_FIELDS = (
     "payload_hash", "policy_id", "policy_version", "policy_hash", "granted_permissions",
     "resource_limits", "issued_at_utc", "expires_at_utc", "nonce", "external_approver",
     "signature_alg", "signature", "status", "evidence_refs", "decision",
+    "receipt_version", "execution_id", "ledger_id", "signer_key_id", "proposal_digest",
 )
+
+RECEIPT_TYPE = "cain42.execution_receipt.v2"
+RECEIPT_VERSION = 2
+SIGNATURE_ALG = "Ed25519"
 
 
 def build_receipt(
@@ -218,7 +195,9 @@ def build_receipt(
     policy: Policy,
     approved: bool,
     external_approver: str,
-    key: bytes,
+    signing_key_path: str | Path,
+    ledger_id: str,
+    execution_id: Optional[str] = None,
     granted_permissions: Optional[List[str]] = None,
     resource_limits: Optional[Dict[str, Any]] = None,
     issued_at_utc: Optional[float] = None,
@@ -226,6 +205,8 @@ def build_receipt(
     evidence_refs: Optional[List[str]] = None,
     receipt_id: Optional[str] = None,
 ) -> Dict[str, Any]:
+    """Sign a receipt for exactly one execution, usable with exactly one ledger."""
+    from . import signing
     if not approved:
         raise AuthorizationError("build_receipt_called_for_unapproved_proposal")
     approver = str(external_approver).strip()
@@ -262,27 +243,34 @@ def build_receipt(
         "expires_at_utc": expires,
         "nonce": proposal.nonce,
         "external_approver": approver,
-        "signature_alg": "HMAC-SHA256",
+        "receipt_version": RECEIPT_VERSION,
+        "execution_id": execution_id or f"exec-{secrets.token_hex(16)}",
+        "ledger_id": ledger_id,
+        "signature_alg": SIGNATURE_ALG,
+        "signer_key_id": signing.key_id(signing.public_key(signing_key_path)),
         "status": "ISSUED",
         "evidence_refs": list(evidence_refs or []),
         "decision": "APPROVED",
         "proposal_digest": proposal.digest(),
     }
-    signature = sign_payload(body, key)
-    body["signature"] = signature
-    return body
+    return {**body, "signature": signing.sign(RECEIPT_TYPE, body, signing_key_path)}
 
 
 def _require_fields(receipt: Dict[str, Any]) -> None:
+    if receipt.get("signature_alg") != SIGNATURE_ALG or receipt.get("receipt_version") != RECEIPT_VERSION:
+        # Includes every HMAC receipt issued before Stage 25.36: anyone able to verify one could forge one.
+        raise AuthorizationError("unsupported_receipt_version_or_algorithm")
     missing = [f for f in REQUIRED_RECEIPT_FIELDS if f not in receipt]
     if missing:
         raise AuthorizationError("missing_required_fields", {"missing": missing})
+    if set(receipt) != set(REQUIRED_RECEIPT_FIELDS):
+        raise AuthorizationError("unexpected_receipt_fields")
 
 
 def verify_receipt(
     receipt: Dict[str, Any],
     *,
-    key: bytes,
+    trust: Any,
     policy: Optional[Policy] = None,
     now_utc: Optional[float] = None,
     revoked_ids: Optional[set[str]] = None,
@@ -291,8 +279,12 @@ def verify_receipt(
     expected_payload_hash: Optional[str] = None,
     expected_actor: Optional[str] = None,
     expected_generation: Optional[str] = None,
+    expected_execution_id: Optional[str] = None,
+    expected_ledger_id: Optional[str] = None,
+    historical: bool = False,
     require_status: str = "ISSUED",
 ) -> Dict[str, Any]:
+    """Check authenticity and scope. Success means "genuine", not "may execute": see ExecutionGateway."""
     if not isinstance(receipt, dict):
         raise AuthorizationError("receipt_not_dict")
     _require_fields(receipt)
@@ -312,8 +304,10 @@ def verify_receipt(
 
     sig = receipt.get("signature")
     body = {k: v for k, v in receipt.items() if k != "signature"}
-    if not verify_signature(body, str(sig), key):
-        raise AuthorizationError("invalid_signature")
+    now = float(time.time() if now_utc is None else now_utc)
+    trust.verify(RECEIPT_TYPE, body, sig, receipt["signer_key_id"], role="receipt",
+                 at_utc=float(receipt["issued_at_utc"]) if historical else now,
+                 operation=str(receipt["operation"]), principal=approver, historical=historical)
 
     if policy is not None:
         if receipt.get("policy_id") != policy.policy_id:
@@ -323,7 +317,6 @@ def verify_receipt(
         if receipt.get("policy_hash") != policy.policy_hash:
             raise AuthorizationError("policy_hash_mismatch")
 
-    now = float(time.time() if now_utc is None else now_utc)
     try:
         issued = float(receipt["issued_at_utc"])
         expires = float(receipt["expires_at_utc"])
@@ -351,5 +344,10 @@ def verify_receipt(
         raise AuthorizationError("actor_mismatch")
     if expected_generation and str(receipt.get("generation_identity")) != str(expected_generation):
         raise AuthorizationError("generation_mismatch")
+
+    if expected_execution_id is not None and receipt["execution_id"] != expected_execution_id:
+        raise AuthorizationError("execution_identity_mismatch")
+    if expected_ledger_id is not None and receipt["ledger_id"] != expected_ledger_id:
+        raise AuthorizationError("ledger_identity_mismatch")
 
     return {"ok": True, "receipt_id": rid, "proposal_id": receipt.get("proposal_id"), "operation": receipt.get("operation"), "target": receipt.get("target")}

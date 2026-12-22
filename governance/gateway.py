@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import json
 import os
-import time
 from pathlib import Path
 from typing import Any, Dict, Optional
 
+from .checkpoint import SocketAnchor
 from .ledger import AuditLedger
 from .receipt import (
     AuthorizationError,
@@ -13,18 +13,17 @@ from .receipt import (
     check_emergency_stop,
     default_policy,
     load_revocations,
-    load_trusted_key,
-    sha256_bytes,
     sha256_file,
     verify_receipt,
-    canonical_json,
 )
+from .signing import TrustStore
 
 
 class ExecutionGateway:
     """Default-deny execution gateway.
 
     No valid, unexpired, unrevoked, unconsumed, scope-matching receipt => no execution.
+    There is no mode without a ledger, and none without an anchor: both would allow undetected replay.
     """
 
     def __init__(
@@ -32,18 +31,15 @@ class ExecutionGateway:
         *,
         policy: Optional[Policy] = None,
         ledger: Optional[AuditLedger] = None,
-        key_path: Optional[str] = None,
+        trust: Optional[TrustStore] = None,
         revocation_path: Optional[str] = None,
         emergency_stop_path: Optional[str] = None,
     ):
         self.policy = policy or default_policy()
         self.ledger = ledger
-        self.key_path = key_path
+        self.trust = trust
         self.revocation_path = revocation_path
         self.emergency_stop_path = emergency_stop_path
-
-    def _key(self) -> bytes:
-        return load_trusted_key(self.key_path)
 
     def _revocations(self) -> set[str]:
         return load_revocations(self.revocation_path)
@@ -60,21 +56,30 @@ class ExecutionGateway:
         payload_hash: str,
         actor: Optional[str] = None,
         generation: Optional[str] = None,
+        execution_id: Optional[str] = None,
         now_utc: Optional[float] = None,
         consume: bool = True,
         evidence_hash: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """Validate receipt and (optionally) atomically consume it. Fail closed."""
+        """Validate a receipt and use it up for the one execution it names. Fail closed.
+
+        consume=False only validates: the result then has authorized=False and permits nothing.
+        """
         self._check_stop()
+        if self.trust is None:
+            raise AuthorizationError("AUTHORIZATION_REQUIRED_NO_TRUST_STORE")
+        if self.ledger is None:
+            raise AuthorizationError("AUTHORIZATION_REQUIRED_NO_LEDGER")
+        if self.ledger.anchor is None:
+            raise AuthorizationError("AUTHORIZATION_REQUIRED_NO_CHECKPOINT_ANCHOR")
         op = operation.strip().upper()
         if self.policy.default_deny and op not in set(self.policy.allowed_operations):
             raise AuthorizationError("operation_not_allowed_by_policy", {"operation": op})
 
-        key = self._key()
         revoked = self._revocations()
         verified = verify_receipt(
             receipt,
-            key=key,
+            trust=self.trust,
             policy=self.policy,
             now_utc=now_utc,
             revoked_ids=revoked,
@@ -83,6 +88,8 @@ class ExecutionGateway:
             expected_payload_hash=payload_hash,
             expected_actor=actor,
             expected_generation=generation,
+            expected_execution_id=execution_id,
+            expected_ledger_id=self.ledger.ledger_id,
             require_status="ISSUED",
         )
 
@@ -92,28 +99,29 @@ class ExecutionGateway:
             raise AuthorizationError("missing_resource_limits")
 
         rid = str(receipt["receipt_id"])
-        ledger_status = None
-        if self.ledger is not None:
-            ledger_status = self.ledger.status(rid)
-            if ledger_status is None:
-                # Receipt must be recorded in ledger before execution.
-                raise AuthorizationError("receipt_not_recorded_in_ledger", {"receipt_id": rid})
-            if ledger_status != "ISSUED":
-                raise AuthorizationError("receipt_not_issuable", {"receipt_id": rid, "ledger_status": ledger_status})
-            if consume:
-                self.ledger.consume(rid, evidence_hash=evidence_hash)
+        ledger_status = self.ledger.status(rid)  # also checks the whole ledger against its checkpoint
+        if ledger_status is None:
+            raise AuthorizationError("receipt_not_recorded_in_ledger", {"receipt_id": rid})
+        if ledger_status != "ISSUED":
+            raise AuthorizationError("receipt_not_issuable", {"receipt_id": rid, "ledger_status": ledger_status})
+        if consume:
+            if not execution_id:
+                raise AuthorizationError("AUTHORIZATION_REQUIRED_NO_EXECUTION_ID")
+            self.ledger.consume(receipt, execution_id=execution_id, evidence_hash=evidence_hash)
 
         return {
             "ok": True,
-            "authorized": True,
-            "consumed": bool(consume and self.ledger is not None),
+            "authorized": bool(consume),
+            "validated": True,
+            "consumed": bool(consume),
+            "execution_id": receipt["execution_id"],
             "receipt_id": rid,
             "proposal_id": receipt.get("proposal_id"),
             "operation": op,
             "target": target,
             "payload_hash": payload_hash,
             "policy_hash": self.policy.policy_hash,
-            "ledger_status_after": (self.ledger.status(rid) if (self.ledger is not None) else None),
+            "ledger_status_after": "CONSUMED" if consume else ledger_status,
         }
 
     def authorize_file(
@@ -125,6 +133,7 @@ class ExecutionGateway:
         payload_path: str | Path,
         actor: Optional[str] = None,
         generation: Optional[str] = None,
+        execution_id: Optional[str] = None,
         now_utc: Optional[float] = None,
         consume: bool = True,
         evidence_hash: Optional[str] = None,
@@ -144,6 +153,7 @@ class ExecutionGateway:
             payload_hash=payload_hash,
             actor=actor,
             generation=generation,
+            execution_id=execution_id,
             now_utc=now_utc,
             consume=consume,
             evidence_hash=evidence_hash,
@@ -163,6 +173,20 @@ def load_receipt(path: str | Path) -> Dict[str, Any]:
     return obj
 
 
+def open_gateway(*, ledger_db_path: str = "", trust_store_path: str = "", checkpoint_socket: str = "",
+                 policy: Optional[Policy] = None) -> ExecutionGateway:
+    """The gateway used by real runs: public keys from the trust store, ledger anchored in another process."""
+    lp = ledger_db_path or os.environ.get("CAIN42_LEDGER_DB_PATH", "").strip()
+    if not lp:
+        raise AuthorizationError("AUTHORIZATION_REQUIRED_NO_LEDGER")
+    trust = TrustStore.load(trust_store_path or os.environ.get("CAIN42_TRUST_STORE_PATH", "/etc/cain42/trust_store.json").strip())
+    sock = checkpoint_socket or os.environ.get("CAIN42_CHECKPOINT_SOCKET", "").strip()
+    if not sock:
+        raise AuthorizationError("AUTHORIZATION_REQUIRED_NO_CHECKPOINT_ANCHOR")
+    return ExecutionGateway(policy=policy or default_policy(), trust=trust,
+                            ledger=AuditLedger(lp, anchor=SocketAnchor(sock, trust)))
+
+
 def require_gateway_authorization(
     *,
     runner_id: str,
@@ -174,6 +198,7 @@ def require_gateway_authorization(
     policy: Optional[Policy] = None,
     actor: Optional[str] = None,
     generation: Optional[str] = None,
+    execution_id: str = "",
     consume: bool = True,
 ) -> Dict[str, Any]:
     """Fail-closed entrypoint guard. No receipt => no execution."""
@@ -181,9 +206,7 @@ def require_gateway_authorization(
     rp = receipt_path or os.environ.get("CAIN42_RECEIPT_PATH", "").strip()
     if not rp:
         raise AuthorizationError("AUTHORIZATION_REQUIRED_NO_RECEIPT", {"runner_id": runner_id, "operation": operation, "target": target})
-    lp = ledger_db_path or os.environ.get("CAIN42_LEDGER_DB_PATH", "").strip()
-    ledger = AuditLedger(lp) if lp else None
-    gw = ExecutionGateway(policy=policy or default_policy(), ledger=ledger)
+    gw = open_gateway(ledger_db_path=ledger_db_path, policy=policy)
     return gw.authorize_file(
         rp,
         operation=operation,
@@ -191,5 +214,6 @@ def require_gateway_authorization(
         payload_path=payload_path,
         actor=actor,
         generation=generation,
+        execution_id=execution_id or os.environ.get("CAIN42_EXECUTION_ID", "").strip() or None,
         consume=consume,
     )

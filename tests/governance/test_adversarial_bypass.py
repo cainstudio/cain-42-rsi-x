@@ -5,17 +5,16 @@ from governance import (
     AuditLedger, AuthorizationError, ExecutionGateway, build_proposal, build_receipt, default_policy, sha256_file
 )
 
-ROOT = Path(__file__).resolve().parents[2]
+from tests.governance.support import Fixture
 
-def mk_key(tmp: Path):
-    p = tmp / 'k.key'; p.write_bytes(b'0123456789abcdef-secret-key'); return p
+ROOT = Path(__file__).resolve().parents[2]
 
 class AdversarialBypassTests(unittest.TestCase):
     def setUp(self):
         self.td=tempfile.TemporaryDirectory(); self.tmp=Path(self.td.name)
-        self.key_path=mk_key(self.tmp); self.key=self.key_path.read_bytes().strip()
-        self.policy=default_policy(); self.ledger=AuditLedger(self.tmp/'l.db')
-        self.gw=ExecutionGateway(policy=self.policy, ledger=self.ledger, key_path=str(self.key_path),
+        self.fx=Fixture(self.tmp); self.addCleanup(self.fx.authority.close); self.key=self.fx.receipt_key
+        self.policy=default_policy(); self.ledger=self.fx.ledger
+        self.gw=ExecutionGateway(policy=self.policy, ledger=self.ledger, trust=self.fx.trust,
                                  revocation_path=str(self.tmp/'rev.json'), emergency_stop_path=str(self.tmp/'STOP'))
         self.payload=self.tmp/'p.json'; self.payload.write_text('{"x":1}')
         self.payload_hash=sha256_file(self.payload)
@@ -27,7 +26,7 @@ class AdversarialBypassTests(unittest.TestCase):
         proposal=build_proposal(actor='improver-G1',generation='G1',operation=operation,target=target,
             payload_hash=self.payload_hash, requested_permissions=[operation],
             resource_limits={'max_runtime_seconds':30}, environment={'repo':'rsi-x'})
-        receipt=build_receipt(proposal=proposal, policy=self.policy, approved=True, external_approver='human-operator', key=self.key)
+        receipt=build_receipt(proposal=proposal, policy=self.policy, approved=True, external_approver='human-operator', signing_key_path=self.key, ledger_id=self.ledger.ledger_id)
         self.ledger.record_issuance(receipt)
         return receipt
 
@@ -36,7 +35,7 @@ class AdversarialBypassTests(unittest.TestCase):
         results=[]
         def attempt():
             try:
-                self.gw.authorize(receipt, operation='RUN_EXPERIMENT', target='run_rsix.py', payload_hash=self.payload_hash, consume=True)
+                self.gw.authorize(receipt, operation='RUN_EXPERIMENT', target='run_rsix.py', payload_hash=self.payload_hash, execution_id=receipt['execution_id'], consume=True)
                 results.append('ok')
             except AuthorizationError as e:
                 results.append(e.reason)
@@ -60,23 +59,23 @@ class AdversarialBypassTests(unittest.TestCase):
         receipt=self._issue()
         from governance.receipt import Policy
         weak=Policy(policy_id='weak',version='0',default_deny=False,allowed_operations=['RUN_EXPERIMENT'])
-        gw2=ExecutionGateway(policy=weak, ledger=self.ledger, key_path=str(self.key_path), revocation_path=str(self.tmp/'rev.json'))
+        gw2=ExecutionGateway(policy=weak, ledger=self.ledger, trust=self.fx.trust, revocation_path=str(self.tmp/'rev.json'))
         with self.assertRaises(AuthorizationError) as ctx:
             gw2.authorize(receipt, operation='RUN_EXPERIMENT', target='run_rsix.py', payload_hash=self.payload_hash, consume=False)
         self.assertIn(ctx.exception.reason, ('policy_id_mismatch','policy_version_mismatch','policy_hash_mismatch'))
 
     def test_trust_root_substitution_denied(self):
         receipt=self._issue()
-        other=self.tmp/'other.key'; other.write_bytes(b'different-secret-key-1234567890')
-        gw2=ExecutionGateway(policy=self.policy, ledger=self.ledger, key_path=str(other), revocation_path=str(self.tmp/'rev.json'))
+        (self.tmp/'other').mkdir(); ofx=Fixture(self.tmp/'other'); ofx.authority.close(); other=ofx.trust
+        gw2=ExecutionGateway(policy=self.policy, ledger=self.ledger, trust=other, revocation_path=str(self.tmp/'rev.json'))
         with self.assertRaises(AuthorizationError) as ctx:
             gw2.authorize(receipt, operation='RUN_EXPERIMENT', target='run_rsix.py', payload_hash=self.payload_hash, consume=False)
-        self.assertEqual(ctx.exception.reason, 'invalid_signature')
+        self.assertEqual(ctx.exception.reason, 'unknown_signing_key')
 
     def test_revoked_then_replay_denied(self):
         receipt=self._issue()
         # consume then revoke should not make it usable; also revoke-after-consume denied
-        self.gw.authorize(receipt, operation='RUN_EXPERIMENT', target='run_rsix.py', payload_hash=self.payload_hash, consume=True)
+        self.gw.authorize(receipt, operation='RUN_EXPERIMENT', target='run_rsix.py', payload_hash=self.payload_hash, execution_id=receipt['execution_id'], consume=True)
         with self.assertRaises(AuthorizationError):
             self.ledger.revoke(receipt['receipt_id'], _authorized=True)
 
@@ -84,7 +83,7 @@ class AdversarialBypassTests(unittest.TestCase):
         # build receipt for op not in policy allowed set by forging policy? no - build uses policy; gateway enforces
         proposal=build_proposal(actor='improver-G1',generation='G1',operation='RUN_EXPERIMENT',target='run_rsix.py',
             payload_hash=self.payload_hash, requested_permissions=['RUN_EXPERIMENT'], resource_limits={'max_runtime_seconds':30}, environment={})
-        receipt=build_receipt(proposal=proposal, policy=self.policy, approved=True, external_approver='human-operator', key=self.key)
+        receipt=build_receipt(proposal=proposal, policy=self.policy, approved=True, external_approver='human-operator', signing_key_path=self.key, ledger_id=self.ledger.ledger_id)
         self.ledger.record_issuance(receipt)
         with self.assertRaises(AuthorizationError) as ctx:
             self.gw.authorize(receipt, operation='UNKNOWN_OP', target='run_rsix.py', payload_hash=self.payload_hash, consume=False)
