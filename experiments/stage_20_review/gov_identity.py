@@ -1,6 +1,6 @@
 """Does the governor change results? One replicate of the real engine, small T: governed through run19.py, and ungoverned with the plain ledger, same header and seeds. Throw-away keys. usage: gov_identity.py T"""
 import sys,json,os,subprocess,shutil,time,hashlib; from pathlib import Path
-R=Path('/root/stage20-recheck/gov3/experiments/stage_20'); T=int(sys.argv[1]); B=Path('/root/stage20-recheck/gov_identity'); shutil.rmtree(B,ignore_errors=True); B.mkdir(); W=B/'s'; shutil.copytree(R,W,ignore=shutil.ignore_patterns('results','evidence')); PY='/root/stage20/venv/bin/python'; sys.dont_write_bytecode=True
+R=Path('/root/stage20-recheck/gov4/experiments/stage_20'); T=int(sys.argv[1]); B=Path('/root/stage20-recheck/gov_identity'); shutil.rmtree(B,ignore_errors=True); B.mkdir(); W=B/'s'; shutil.copytree(R,W,ignore=shutil.ignore_patterns('results','evidence')); PY='/root/stage20/venv/bin/python'; sys.dont_write_bytecode=True
 sys.path[:0]=[str(W),str(W/'src'),str(W/'beacon')]; import run19,drand19 as D,governor20 as V; from auth12 import ed25519_public_from_seed as pub, ed25519_sign
 now=int(time.time()); rnd=1
 while D.round_time(rnd*2)<now-3600: rnd*=2
