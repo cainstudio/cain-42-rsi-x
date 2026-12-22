@@ -17,10 +17,10 @@ AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-
 | Repository | https://github.com/cainstudio/cain-42-rsi-x |
 | This handoff | branch `campaign-governed-rsi-stage15-rev5-handoff-2026-12-22`, based on `884c80cf8c3eda6ea85860d928e393a90295d89d` |
 | rev4 review package (latest design review) | branch `campaign-governed-rsi-stage15-rev4-review-2026-12-22`: package `758671c`, head `884c80c` (fresh anonymous-clone verification 40/40 at `884c80c`, recorded in `phase1/`) |
-| rev3 proposal (the protocol under review) | branch `campaign-governed-rsi-stage15-review-2026-12-21`, head `111107e`; protocol `experiments/stage_15_proposal/rev3/02_STAGE_15_PREREG_PROPOSAL_rev3.md`; SAP `.../rev3/04_STATISTICAL_ANALYSIS_PLAN.md`; hypothesis matrix `.../rev3/03_HYPOTHESIS_TEST_MATRIX.md` |
+| rev3 proposal (the protocol under review) | branch `campaign-governed-rsi-stage15-review-2026-12-21`, head `111107e`; protocol `experiments/stage_15_proposal/rev3/02_STAGE_15_PREREG_PROPOSAL_rev3.md`; SAP `rev3/04_STATISTICAL_ANALYSIS_PLAN.md`; hypothesis matrix `rev3/03_HYPOTHESIS_TEST_MATRIX.md` |
 | Stage 14 diagnostics | branch `campaign-governed-rsi-stage14-2026-12-21`, head `171aca5`; `experiments/stage_14/STAGE_14_DIAGNOSTIC_REPORT.md` |
 | Stage 13 raw lineages | `experiments/stage_13/evidence/main_1fe732d/lineages/` |
-| Search-system source | `experiments/stage_13/src/search12.py`, `core12.py`; `experiments/stage_11/src/core11.py` |
+| Search-system source | `experiments/stage_13/src/search12.py`, `experiments/stage_13/src/core12.py`; `experiments/stage_11/src/core11.py` |
 
 Paths in the rest of this document are relative to `experiments/stage_15_proposal/` unless they start with `experiments/`.
 
