@@ -114,6 +114,22 @@ Verification from a fresh anonymous clone: 19/19 checks, including re-execution 
 
 The next milestone is an outside reviewer finding weaknesses the authors missed, and the authors responding to them openly.
 
+## 3g. Stage 16: getting the design independently reviewed (2026-12-22; documents only, not a result)
+
+[Stage 16 report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage16-review-2026-12-22/experiments/stage_16_review/STAGE16_REPORT.md), [reviewer invitation](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage16-review-2026-12-22/experiments/stage_16_review/reviewer_recruitment/REVIEWER_INVITATION.md), [operator procedure](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage16-review-2026-12-22/experiments/stage_16_review/operator/OPERATOR_ONBOARDING_AND_DECISION_PROCEDURE.md), [blocker traceability matrix](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage16-review-2026-12-22/experiments/stage_16_review/BLOCKER_TRACEABILITY_MATRIX.md), [next-stage research proposal](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage16-review-2026-12-22/experiments/stage_16_review/STAGE16_RESEARCH_ARCHITECTURE_PROPOSAL.md).
+
+**Status: REVIEW-ONLY — NOT FROZEN — NOT AUTHORIZED. No experiment, pilot, calibration, oracle call, sealed-domain access, grant or protocol freeze. No reviewer, operator, signature or approval exists.**
+
+| Question | Answer |
+|---|---|
+| What was done? | The Stage 15 design was packaged for people outside the project. For an external scientist: an invitation template naming the known weaknesses, a conflict-of-interest disclosure form, and a response template in which the authors cannot close a disagreement themselves. For an independent operator: a procedure for decisions D1–D9, with every option's consequences and what would make a decision invalid, all fields blank |
+| Blockers | A traceability matrix maps all 16 blockers to evidence, responsible role, deadline and acceptance test. X1–X7 and X9–X16 OPEN; X8 NOT TESTABLE. Only one (X7, unwritten code) can be solved by software |
+| What next? | A research proposal separating five levels of claim, from better programs up to second-order improvement. Every level has a test that can come out negative. It spends nothing on second-order claims unless the level below is established, reproduced and judged valid by the reviewer |
+| Defects found | The rev5 verifier pinned the main branch's commit, so it now reports 39/40 after the documentation updates moved main. The failure is kept on record, not hidden. The Stage 16 checker found and fixed two of its own documentation gaps (first run 34/38) |
+| Verification | Fresh anonymous clone of `a7e0d06`: 43/43, including two tampering tests that were correctly rejected. This shows the documents are intact and consistent, not that the design is sound |
+
+The next milestone needs people outside the project: a reviewer who finds weaknesses the authors missed, and an operator who makes the decisions.
+
 ## 4. Governance engineering that holds up under attack (Stages 10.13 and 10.14)
 - **10.12 failed, and that was disclosed**: restarts were rejected, and later runs deadlocked.
 - **10.13** fixed both root causes. In 3/3 real runs: the process is SIGKILLed between G0 and G1, a fresh process recovers G0

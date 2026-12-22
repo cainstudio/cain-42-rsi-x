@@ -57,5 +57,12 @@ python3 -I -B experiments/stage_15_proposal/rev4/verify15_rev4.py .           # 
 ```
 The rev5 check confirms the handoff is complete, consistent with the rev4 outputs, leaves every operator decision and signature blank, and changes nothing earlier. A pass is not a review.
 
+## 7. Stage 16 review preparation (documents only)
+```bash
+git checkout campaign-governed-rsi-stage16-review-2026-12-22
+python3 -I -B experiments/stage_16_review/verify16.py . --remote   # seconds; expected "passed": 43, "total": 43 (38 without --remote)
+```
+This checks the Stage 16 files and their consistency with the rev4 record and rev5 roadmap. It confirms that every operator decision and signature is blank and that no earlier evidence changed. A pass is not a review.
+
 ## Independent replication
 None has been reported. To submit one, follow [`EXTERNAL_REPLICATION_PACKAGE.md`](../EXTERNAL_REPLICATION_PACKAGE.md).
