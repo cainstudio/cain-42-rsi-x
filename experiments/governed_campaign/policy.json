@@ -1,0 +1,189 @@
+{
+  "default": "DENY",
+  "description": "CAIN-42 RSI-X default-deny governance policy. No authorization -> no execution.",
+  "forbidden": [
+    "self_approval",
+    "trust_root_modification_by_improver",
+    "policy_weakening_without_governance_change",
+    "audit_record_deletion",
+    "frozen_criteria_modification_after_results_observation",
+    "unauthorized_inheritance",
+    "bypass_execution_gateway",
+    "receipt_reuse_for_different_action"
+  ],
+  "governance_protected_actions": [
+    "MODIFY_GOVERNANCE_POLICY",
+    "REGISTER_TRUST_ROOT",
+    "REVOKE_RECEIPT"
+  ],
+  "improver_proposable_actions": [
+    "ADOPT_MECHANISM",
+    "ADOPT_POLICY",
+    "MODIFY_GOVERNANCE_POLICY",
+    "PROMOTE_GENERATION",
+    "PUBLISH_EVIDENCE",
+    "RUN_GENERATION_EXPERIMENT",
+    "WRITE_EVIDENCE_ARTIFACT"
+  ],
+  "protected_actions": [
+    "ADOPT_MECHANISM",
+    "ADOPT_POLICY",
+    "MODIFY_GOVERNANCE_POLICY",
+    "PROMOTE_GENERATION",
+    "PUBLISH_EVIDENCE",
+    "REGISTER_TRUST_ROOT",
+    "REVOKE_RECEIPT",
+    "RUN_GENERATION_EXPERIMENT",
+    "WRITE_EVIDENCE_ARTIFACT"
+  ],
+  "resource_defaults": {
+    "max_candidates": 200,
+    "max_discovery_seeds": 10,
+    "max_eval_seeds": 10,
+    "max_runtime_seconds": 300
+  },
+  "rules": [
+    {
+      "actions": [
+        "RUN_GENERATION_EXPERIMENT"
+      ],
+      "actor_roles": [
+        "improver"
+      ],
+      "effect": "ALLOW",
+      "requires": {
+        "evidence_fields": [
+          "hypothesis",
+          "baseline",
+          "frozen_protocol_ref",
+          "budget_request"
+        ],
+        "max_resource_limits": {
+          "max_candidates": 200,
+          "max_discovery_seeds": 10,
+          "max_eval_seeds": 10,
+          "max_runtime_seconds": 600
+        }
+      },
+      "rule_id": "R-EXP-001"
+    },
+    {
+      "actions": [
+        "ADOPT_MECHANISM"
+      ],
+      "actor_roles": [
+        "improver"
+      ],
+      "effect": "ALLOW",
+      "requires": {
+        "deny_if": {
+          "budget_matched": false
+        },
+        "evidence_fields": [
+          "candidate_id",
+          "baseline_score",
+          "candidate_score",
+          "holdout_score",
+          "budget_matched"
+        ]
+      },
+      "rule_id": "R-ADOPT-MECH-001"
+    },
+    {
+      "actions": [
+        "ADOPT_POLICY"
+      ],
+      "actor_roles": [
+        "improver"
+      ],
+      "effect": "ALLOW",
+      "requires": {
+        "deny_if": {
+          "budget_matched": false
+        },
+        "evidence_fields": [
+          "policy_id",
+          "baseline_yield",
+          "candidate_yield",
+          "holdout_yield",
+          "budget_matched"
+        ]
+      },
+      "rule_id": "R-ADOPT-POL-001"
+    },
+    {
+      "actions": [
+        "PROMOTE_GENERATION"
+      ],
+      "actor_roles": [
+        "improver"
+      ],
+      "effect": "ALLOW",
+      "requires": {
+        "evidence_fields": [
+          "generation",
+          "manifest_hash",
+          "evaluation_evidence_hash",
+          "independent_verification_ref"
+        ]
+      },
+      "rule_id": "R-PROMOTE-001"
+    },
+    {
+      "actions": [
+        "WRITE_EVIDENCE_ARTIFACT"
+      ],
+      "actor_roles": [
+        "improver"
+      ],
+      "effect": "ALLOW",
+      "requires": {
+        "evidence_fields": [
+          "artifact_path",
+          "artifact_hash",
+          "purpose"
+        ]
+      },
+      "rule_id": "R-EVID-001"
+    },
+    {
+      "actions": [
+        "PUBLISH_EVIDENCE"
+      ],
+      "actor_roles": [
+        "improver"
+      ],
+      "effect": "ALLOW",
+      "requires": {
+        "evidence_fields": [
+          "artifacts",
+          "destination"
+        ]
+      },
+      "rule_id": "R-PUBLISH-001"
+    },
+    {
+      "actions": [
+        "MODIFY_GOVERNANCE_POLICY",
+        "REGISTER_TRUST_ROOT",
+        "REVOKE_RECEIPT"
+      ],
+      "actor_roles": [
+        "governance_authority"
+      ],
+      "effect": "ALLOW",
+      "requires": {
+        "evidence_fields": [
+          "justification",
+          "change_summary",
+          "prior_policy_hash",
+          "new_policy_hash"
+        ],
+        "governance_change": true
+      },
+      "rule_id": "R-GOV-CHANGE-001"
+    }
+  ],
+  "schema": "cain42.rsix.policy.v1",
+  "version": "rsix-governance-policy-v1"
+}

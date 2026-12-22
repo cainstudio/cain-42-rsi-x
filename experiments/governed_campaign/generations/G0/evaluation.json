@@ -1,0 +1,31 @@
+{
+  "manifest": {
+    "adopted_mechanism": "baseline_g0",
+    "adopted_policy": "policy_g0",
+    "delta_vs_parent_sealed": null,
+    "generation": 0,
+    "governed": true,
+    "note": "frozen baseline",
+    "parent_sealed_quality_mean": null,
+    "salt": "RSIX-GOV-2026-12-22",
+    "sealed_quality_by_domain": {
+      "CAUSAL": 0.38820790149167983,
+      "MATH": 0.41275614106883474,
+      "REPAIR": 0.49771208716387305
+    },
+    "sealed_quality_mean": 0.4328920432414625
+  },
+  "sealed": {
+    "by_domain": {
+      "CAUSAL": 0.38820790149167983,
+      "MATH": 0.41275614106883474,
+      "REPAIR": 0.49771208716387305
+    },
+    "mean_normalized": 0.465688327902694,
+    "mean_quality": 0.4328920432414625,
+    "mean_regret": 0.4915962923996177,
+    "mechanism_id": "baseline_g0",
+    "n_evals": 75,
+    "oracle_calls": 1200
+  }
+}

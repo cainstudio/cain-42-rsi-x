@@ -1,0 +1,61 @@
+{
+  "candidates": [
+    {
+      "accepted_candidate": false,
+      "delta": -0.005625403948156665,
+      "policy_id": "pol_c393307c",
+      "yield": 0.12219185656176762
+    },
+    {
+      "accepted_candidate": true,
+      "delta": 0.03814850360653291,
+      "policy_id": "pol_e6852d42",
+      "yield": 0.1659657641164572
+    },
+    {
+      "accepted_candidate": false,
+      "delta": -0.01171364405828515,
+      "policy_id": "pol_3d1dea49",
+      "yield": 0.15425212005817204
+    },
+    {
+      "accepted_candidate": true,
+      "delta": 0.003267131465857831,
+      "policy_id": "pol_96592453",
+      "yield": 0.16923289558231502
+    },
+    {
+      "accepted_candidate": true,
+      "delta": 0.009723091800105221,
+      "policy_id": "pol_81c417dd",
+      "yield": 0.17895598738242025
+    },
+    {
+      "accepted_candidate": false,
+      "delta": -0.023702087888121254,
+      "policy_id": "pol_83d884a0",
+      "yield": 0.155253899494299
+    },
+    {
+      "accepted_candidate": false,
+      "delta": -0.06831543420964997,
+      "policy_id": "pol_794a3b5c",
+      "yield": 0.11064055317277027
+    },
+    {
+      "accepted_candidate": false,
+      "delta": -0.024775502006797206,
+      "policy_id": "pol_d062a3cf",
+      "yield": 0.15418048537562304
+    }
+  ],
+  "meta": {
+    "adopted": true,
+    "base_meta_dev_yield": 0.12781726050992429,
+    "base_meta_hold_yield": 0.18694254515619166,
+    "best_meta_dev_yield": 0.17895598738242025,
+    "cand_meta_hold_yield": 0.24520063930669214,
+    "n_dev_episodes": 3,
+    "n_hold_episodes": 3
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "code": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.669 / (1.0 + 0.192 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.54))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n",
+  "id": "inv_a76c886f2f",
+  "kind": "program",
+  "origin": "invention_engine",
+  "params": {
+    "decay": 0.192,
+    "drop_frac_inv": 4,
+    "eps0": 0.669,
+    "prior": 0.54,
+    "tau": 0.388,
+    "ucb_c": 0.224,
+    "warmup": 3
+  },
+  "provenance": {
+    "generator": "invention_engine.v1",
+    "grammar_template": "epsilon_decay",
+    "human_authored": [
+      "grammar_templates",
+      "validator",
+      "evaluator"
+    ],
+    "machine_authored": [
+      "template_selection",
+      "parameter_sampling",
+      "code_instantiation"
+    ],
+    "salt": "g1"
+  },
+  "template": "epsilon_decay",
+  "validated": true,
+  "validation": "ok"
+}

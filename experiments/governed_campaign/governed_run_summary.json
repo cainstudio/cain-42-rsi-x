@@ -1,0 +1,35 @@
+{
+  "generations": 2,
+  "ledger_entries": 46,
+  "ledger_merkle_root": "397a1fe849ec91703b2bcf4946b4415715f520dc9de78f9eb3c5674b5a2e3464",
+  "ledger_verify": true,
+  "policy_hash": "38e718927e7a0ea29fdbd960a4a134074be85f2d3170e420821e3af3537fa3de",
+  "results": [
+    {
+      "delta_vs_parent_sealed": null,
+      "generation": "G0",
+      "mechanism_adopted": null,
+      "policy_adopted": null,
+      "sealed_quality_mean": 0.4328920432414625,
+      "status": null
+    },
+    {
+      "delta_vs_parent_sealed": 0.25987753591582624,
+      "generation": "G1",
+      "mechanism_adopted": true,
+      "policy_adopted": false,
+      "sealed_quality_mean": 0.6927695791572888,
+      "status": "COMPLETED"
+    },
+    {
+      "delta_vs_parent_sealed": 0.0,
+      "generation": "G2",
+      "mechanism_adopted": false,
+      "policy_adopted": true,
+      "sealed_quality_mean": 0.6927695791572888,
+      "status": "COMPLETED"
+    }
+  ],
+  "salt": "RSIX-GOV-2026-12-22",
+  "schema": "cain42.rsix.governed_run.v1"
+}

@@ -1,11 +1,6 @@
 __pycache__/
 *.pyc
-*.pyo
-.DS_Store
-.env
-.env.*
-*.pem
-*.key
-id_rsa
-id_ed25519
-.git-credentials
+.pytest_cache/
+tests_governance/tmp/
+experiments/governed_campaign/keys/*.priv.hex
+**/keys/*.priv.hex

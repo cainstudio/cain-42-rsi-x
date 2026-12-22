@@ -1,10 +1,18 @@
 # Current Status (RSI-X)
 
-**Date:** 2026-12-19 (last evidence package update committed locally; see git history for commit timestamp)  
-**AGI: NOT ESTABLISHED | RSI: EXPERIMENTAL | FULL RSI: NOT ESTABLISHED**  
-**Current generation reached:** G10  
+**Date:** 2026-12-22 (governance-layer engineering update; prior evidence preserved)  
+**AGI: NOT ESTABLISHED | RSI: EXPERIMENTAL | FULL RSI-X LOOP: NOT ESTABLISHED | INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED**  
+**Current generation reached (historical campaign):** G10  
+**Governed demo campaign (new):** G0-G2 under CAIN-42 authorization gateway (local)  
 **Independent external replications:** 0
 
+
+## Governance engineering update (2026-12-22, locally verified)
+- Implemented a CAIN-42 governance layer in `governance/`: default-deny policy, Ed25519-signed authorization receipts, hash-chained audit ledger + Merkle roots, execution gateway (fail-closed), revocation, and independent verifier.
+- Adversarial governance tests: **31/31 PASS** (`tests_governance/adversarial_test_report.json`). Covered no-receipt execution, forged/modified receipts, payload substitution, replay, expiry/revocation, scope escalation, self-approval, improver governance/trust-root change attempts, missing evidence, resource overrun denial, audit tamper/truncation detection, runtime limit enforcement.
+- Governed RSI-X demo run: `experiments/governed_campaign/` (G0-G2) produced signed decisions/receipts in ledger, gateway-enforced execution, resource usage records, and a verified hash chain (46 entries, Merkle root recorded in `governed_run_summary.json`).
+- Independent governance verifier PASS on the governed campaign ledger (`verification/governance/independent_governance_verifier.py`).
+- **Not established by this update:** full RSI-X scientific closure, second-order improver improvement, causal inheritance proof, independent external replication, HSM-backed key custody, OS-level sandbox/network isolation for hostile code.
 ## Plain-language summary
 RSI-X is a small, local, synthetic-harness research system that tries to improve how it searches for solver mechanisms. It produced a real measured solver improvement from G0 to G1/G5/G10 on a sealed synthetic suite and preserved generation lineage/evidence. It did **not** demonstrate statistically supported second-order self-improvement (the improver becoming reliably better at improving), and it did **not** show sustained compounding across generations. Transfer gains were observed on synthetic task-family shifts, not real-world domains.
 

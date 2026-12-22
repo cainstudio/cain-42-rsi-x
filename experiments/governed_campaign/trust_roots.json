@@ -1,0 +1,8 @@
+{
+  "governors": {
+    "cain42-governor": "dc17ed92539f01f6cfd027ffcb2978d9438e34e6826cdc01d86f52090d0f782c"
+  },
+  "policy_hash": "38e718927e7a0ea29fdbd960a4a134074be85f2d3170e420821e3af3537fa3de",
+  "policy_version": "rsix-governance-policy-v1",
+  "schema": "cain42.rsix.trust_roots.v1"
+}

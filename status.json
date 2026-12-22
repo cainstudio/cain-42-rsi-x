@@ -65,6 +65,18 @@
         "verification/",
         "REPRODUCIBILITY.md"
       ]
+    },
+    "governance_authorization": {
+      "status": "IMPLEMENTED, LOCALLY VERIFIED (DEMO SCOPE)",
+      "evidence": [
+        "governance/",
+        "GOVERNANCE_ARCHITECTURE.md",
+        "tests_governance/adversarial_test_report.json",
+        "experiments/governed_campaign/governed_run_summary.json",
+        "experiments/governed_campaign/audit_ledger.jsonl",
+        "verification/governance/independent_governance_verifier.py"
+      ],
+      "notes": "Default-deny CAIN-42 authorization, Ed25519 receipts, hash-chained+Merkle audit ledger, gateway enforcement, 31/31 adversarial tests pass locally. Not HSM-backed production; not independent external replication; does not establish scientific RSI closure."
     }
   },
   "key_results": {
@@ -105,5 +117,8 @@
   "central_question": {
     "question": "Can RSI-X independently improve its own improvement process, demonstrate that improvement under equal-compute controls, and repeatedly inherit further validated improvements?",
     "answer": "NOT ESTABLISHED"
-  }
+  },
+  "date": "2026-12-22",
+  "full_rsi_x_loop_status": "NOT ESTABLISHED",
+  "independent_external_replication_status": "NOT ESTABLISHED"
 }

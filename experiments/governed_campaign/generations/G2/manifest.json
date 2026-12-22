@@ -1,0 +1,33 @@
+{
+  "adopted_mechanism": "inv_a76c886f2f",
+  "best_hold_quality": 0.48692813930887263,
+  "delta_vs_parent_sealed": 0.0,
+  "dev_best_quality": 0.5315635141041369,
+  "dev_incumbent_quality": 0.503399140536406,
+  "generation": 2,
+  "mechanism_adopted": false,
+  "meta": {
+    "adopted": true,
+    "base_meta_dev_yield": 0.12781726050992429,
+    "base_meta_hold_yield": 0.18694254515619166,
+    "best_meta_dev_yield": 0.17895598738242025,
+    "cand_meta_hold_yield": 0.24520063930669214,
+    "n_dev_episodes": 3,
+    "n_hold_episodes": 3
+  },
+  "n_candidates_evaluated": 24,
+  "n_invented": 2,
+  "parent_hold_quality": 0.6421800900842363,
+  "parent_mechanism": "inv_a76c886f2f",
+  "parent_sealed_quality_mean": 0.6927695791572888,
+  "policy_adopted": true,
+  "policy_after": "pol_81c417dd",
+  "policy_before": "policy_g0",
+  "salt": "RSIX-GOV-2026-12-22",
+  "sealed_quality_by_domain": {
+    "CAUSAL": 0.7104888378728441,
+    "MATH": 0.6658664810320423,
+    "REPAIR": 0.7019534185669801
+  },
+  "sealed_quality_mean": 0.6927695791572888
+}

@@ -1,0 +1,11 @@
+{
+  "adopted_mechanism": "inv_a76c886f2f",
+  "adopted_policy": "policy_g0",
+  "generation": 1,
+  "governed": true,
+  "inherited_mechanism": "baseline_g0",
+  "inherited_policy": "policy_g0",
+  "mechanism_changed": true,
+  "parent_generation": 0,
+  "policy_changed": false
+}

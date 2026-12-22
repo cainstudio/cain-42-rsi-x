@@ -1,0 +1,31 @@
+{
+  "generation": 0,
+  "governed": true,
+  "mechanism": {
+    "epsilon": 0.3,
+    "id": "baseline_g0",
+    "kind": "param",
+    "origin": "baseline",
+    "prior": 0.5,
+    "strategy": "epsilon_greedy",
+    "ucb_c": 1.0,
+    "warmup": 1
+  },
+  "note": "frozen baseline",
+  "policy": {
+    "accept_margin": 0.0,
+    "discovery_budget": 24,
+    "eval_budget": 16,
+    "id": "policy_g0",
+    "invention_quota": 2,
+    "operator_weights": {
+      "compose_hybrid": 0.7,
+      "crossover": 0.5,
+      "local_refine": 0.6,
+      "mutate_param": 1.0,
+      "novelty": 0.4,
+      "strategy_switch": 0.8
+    },
+    "selection_ucb_c": 0.5
+  }
+}

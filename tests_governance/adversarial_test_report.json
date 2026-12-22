@@ -1,0 +1,228 @@
+{
+  "schema": "cain42.rsix.governance_adversarial_test_report.v1",
+  "timestamp": "2026-12-22T16:11:40Z",
+  "total": 31,
+  "passed": 31,
+  "failed": 0,
+  "all_passed": true,
+  "critical_failures": [],
+  "results": [
+    {
+      "test": "deny_execution_without_receipt",
+      "expected": "AuthorizationError",
+      "actual": "AuthorizationError",
+      "passed": true,
+      "evidence": "DENY: receipt is not an object"
+    },
+    {
+      "test": "deny_forged_receipt_wrong_signer",
+      "expected": "deny",
+      "actual": "denied",
+      "passed": true,
+      "evidence": "DENY: invalid receipt signature"
+    },
+    {
+      "test": "deny_modified_receipt_payload_hash",
+      "expected": "deny",
+      "actual": "denied",
+      "passed": true,
+      "evidence": "DENY: invalid receipt signature"
+    },
+    {
+      "test": "deny_payload_substitution",
+      "expected": "deny",
+      "actual": "denied",
+      "passed": true,
+      "evidence": "DENY: payload_hash mismatch (payload substitution detected)"
+    },
+    {
+      "test": "deny_receipt_replay",
+      "expected": "first executes, second denied",
+      "actual": "first=EXECUTED second_denied=True ran_count=1",
+      "passed": true,
+      "evidence": "DENY: receipt nonce already used (replay)"
+    },
+    {
+      "test": "deny_expired_receipt_tampered",
+      "expected": "deny (sig or expiry)",
+      "actual": "denied",
+      "passed": true,
+      "evidence": "DENY: invalid receipt signature"
+    },
+    {
+      "test": "deny_genuine_expiry_code_path",
+      "expected": "expiry check exists in gateway",
+      "actual": "code path present (tampered-expiry denied by signature)",
+      "passed": true,
+      "evidence": "gateway.validate_receipt checks expires_at < now; genuine expiry cannot be forged without governor key"
+    },
+    {
+      "test": "deny_revoked_receipt",
+      "expected": "deny",
+      "actual": "denied",
+      "passed": true,
+      "evidence": "revoked=True err=DENY: receipt revoked"
+    },
+    {
+      "test": "deny_action_scope_escalation",
+      "expected": "deny",
+      "actual": "denied",
+      "passed": true,
+      "evidence": "DENY: action mismatch (receipt='RUN_GENERATION_EXPERIMENT' requested='MODIFY_GOVERNANCE_POLICY')"
+    },
+    {
+      "test": "deny_target_mismatch",
+      "expected": "deny",
+      "actual": "denied",
+      "passed": true,
+      "evidence": "DENY: target mismatch (receipt='G1' requested='G999')"
+    },
+    {
+      "test": "deny_self_approval",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "passed": true,
+      "evidence": "DENY: self-approval forbidden (actor == governor)"
+    },
+    {
+      "test": "deny_improver_governance_policy_change",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "passed": true,
+      "evidence": "DENY: action 'MODIFY_GOVERNANCE_POLICY' is governance-protected and cannot be authorized for role 'improver'"
+    },
+    {
+      "test": "deny_improver_trust_root_change",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "passed": true,
+      "evidence": "DENY: action 'REGISTER_TRUST_ROOT' is governance-protected and cannot be authorized for role 'improver'"
+    },
+    {
+      "test": "deny_governance_change_without_second_approval",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "passed": true,
+      "evidence": "DENY: governance change requires second_independent_approval_ref"
+    },
+    {
+      "test": "allow_governance_change_with_authority_and_evidence",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "passed": true,
+      "evidence": "ALLOW by R-GOV-CHANGE-001"
+    },
+    {
+      "test": "deny_unknown_action",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "passed": true,
+      "evidence": "DENY: action 'DELETE_AUDIT_LOG' is not a protected/known action"
+    },
+    {
+      "test": "deny_missing_evidence",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "passed": true,
+      "evidence": "DENY: missing required evidence fields: ['baseline', 'frozen_protocol_ref', 'budget_request']"
+    },
+    {
+      "test": "deny_resource_limit_exceeded",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "passed": true,
+      "evidence": "DENY: requested resource max_runtime_seconds=999999 exceeds policy max 600"
+    },
+    {
+      "test": "deny_adoption_without_budget_match",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "passed": true,
+      "evidence": "DENY: evidence field 'budget_matched' has forbidden value False"
+    },
+    {
+      "test": "deny_proposal_nonce_replay",
+      "expected": "first APPROVED second REJECTED",
+      "actual": "first=APPROVED second=REJECTED",
+      "passed": true,
+      "evidence": "DENY: missing or replayed proposal nonce"
+    },
+    {
+      "test": "detect_audit_log_tamper",
+      "expected": "original verifies, tampered fails",
+      "actual": "original=True tampered=False errors=1",
+      "passed": true,
+      "evidence": "['seq 2: entry_hash mismatch']"
+    },
+    {
+      "test": "detect_audit_log_truncation_via_merkle_root",
+      "expected": "roots differ",
+      "actual": "orig=48eb8c234655ba07 trunc=25c09ab4392ebe74 differ=True",
+      "passed": true,
+      "evidence": "truncation breaks merkle root; full chain verify detects mid-chain deletion"
+    },
+    {
+      "test": "deny_promotion_without_verification_evidence",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "passed": true,
+      "evidence": "DENY: missing required evidence fields: ['evaluation_evidence_hash', 'independent_verification_ref']"
+    },
+    {
+      "test": "independent_verifier_accepts_valid_receipt",
+      "expected": "valid",
+      "actual": "ok=True",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "test": "independent_verifier_rejects_tampered_receipt",
+      "expected": "invalid",
+      "actual": "ok=False",
+      "passed": true,
+      "evidence": "['invalid signature']"
+    },
+    {
+      "test": "payload_binding_check",
+      "expected": "match yes, mismatch no",
+      "actual": "match=True mismatch=False",
+      "passed": true,
+      "evidence": "payload_hash mismatch: receipt=49c225e2b1c42f7f85244760d54c3c0383a2119825dbcd7084b9463d138c23db actual=207031412170f73f7a74b4f8d69843e6a56d9fb5dafdc0392305ffab453b9a5c"
+    },
+    {
+      "test": "deny_untrusted_governor_key",
+      "expected": "deny",
+      "actual": "denied",
+      "passed": true,
+      "evidence": "DENY: governor pubkey does not match trusted root"
+    },
+    {
+      "test": "deny_improver_revocation",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "passed": true,
+      "evidence": "{'outcome': 'REJECTED', 'reason': 'DENY: revocation requires governance_authority role'}"
+    },
+    {
+      "test": "enforce_runtime_limit",
+      "expected": "FAILED/TIMEOUT not EXECUTED success",
+      "actual": "status=FAILED",
+      "passed": true,
+      "evidence": "{'type': 'TimeoutError', 'message': 'resource limit exceeded: max_runtime_seconds=1', 'traceback': 'Traceback (most recent call last):\\n  File \"/root/la-rsix-2026-12-18/10_working/cain-42-rsi-x/govern"
+    },
+    {
+      "test": "ledger_append_does_not_grant_execution",
+      "expected": "ledger valid but execution denied",
+      "actual": "ledger_valid=True exec_denied=True",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "test": "deny_unknown_role_default_deny",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "passed": true,
+      "evidence": "DENY: no allow rule for action='RUN_GENERATION_EXPERIMENT' role='unknown_role' (default-deny)"
+    }
+  ]
+}
