@@ -1,0 +1,160 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED",
+ "allowed_states": [
+  "EMPTY",
+  "PENDING",
+  "DECIDED",
+  "INVALIDATED"
+ ],
+ "operator": null,
+ "operator_public_key": null,
+ "operator_key_publication": null,
+ "note": "No operator exists. No identity or key has been generated. Only a qualified operator (operator/OPERATOR_QUALIFICATION_PROTOCOL.md) may move a decision out of EMPTY; a DECIDED entry needs a signature that verifies against a key the operator published in two independent places.",
+ "decisions": [
+  {
+   "id": "D1",
+   "blocker": "X4",
+   "question": "What does SUPPORTED mean?",
+   "state": "EMPTY",
+   "authorization": "NOT AUTHORIZED",
+   "decision": null,
+   "reasons": null,
+   "alternatives_rejected": null,
+   "decided_at": null,
+   "signature": null,
+   "missing_inputs": [
+    "independent operator (X2)",
+    "reviewer advice on C2/Q4"
+   ]
+  },
+  {
+   "id": "D2",
+   "blocker": "X11",
+   "question": "Donor-threshold τ convention; Part III testability gate",
+   "state": "EMPTY",
+   "authorization": "NOT AUTHORIZED",
+   "decision": null,
+   "reasons": null,
+   "alternatives_rejected": null,
+   "decided_at": null,
+   "signature": null,
+   "missing_inputs": [
+    "independent operator (X2)",
+    "reviewer advice Q3"
+   ]
+  },
+  {
+   "id": "D3",
+   "blocker": "X12",
+   "question": "Credit for multi-step mutations",
+   "state": "EMPTY",
+   "authorization": "NOT AUTHORIZED",
+   "decision": null,
+   "reasons": null,
+   "alternatives_rejected": null,
+   "decided_at": null,
+   "signature": null,
+   "missing_inputs": [
+    "independent operator (X2)",
+    "reviewer advice Q3/Q10"
+   ]
+  },
+  {
+   "id": "D4",
+   "blocker": "X13",
+   "question": "Library functional-identity signature",
+   "state": "EMPTY",
+   "authorization": "NOT AUTHORIZED",
+   "decision": null,
+   "reasons": null,
+   "alternatives_rejected": null,
+   "decided_at": null,
+   "signature": null,
+   "missing_inputs": [
+    "independent operator (X2)",
+    "reviewer advice Q9"
+   ]
+  },
+  {
+   "id": "D5",
+   "blocker": "X14",
+   "question": "Programme-wide error control",
+   "state": "EMPTY",
+   "authorization": "NOT AUTHORIZED",
+   "decision": null,
+   "reasons": null,
+   "alternatives_rejected": null,
+   "decided_at": null,
+   "signature": null,
+   "missing_inputs": [
+    "independent operator (X2)",
+    "reviewer advice Q6/C4"
+   ]
+  },
+  {
+   "id": "D6",
+   "blocker": "X15",
+   "question": "Missing-lineage rule",
+   "state": "EMPTY",
+   "authorization": "NOT AUTHORIZED",
+   "decision": null,
+   "reasons": null,
+   "alternatives_rejected": null,
+   "decided_at": null,
+   "signature": null,
+   "missing_inputs": [
+    "independent operator (X2)",
+    "reviewer advice Q7/C5"
+   ]
+  },
+  {
+   "id": "D7",
+   "blocker": "X16",
+   "question": "Sample sizes for underpowered hypotheses",
+   "state": "EMPTY",
+   "authorization": "NOT AUTHORIZED",
+   "decision": null,
+   "reasons": null,
+   "alternatives_rejected": null,
+   "decided_at": null,
+   "signature": null,
+   "missing_inputs": [
+    "independent operator (X2)",
+    "budget (X10); reviewer advice C9"
+   ]
+  },
+  {
+   "id": "D8",
+   "blocker": "X2, X3, X7, X10, X15, X16",
+   "question": "May the pilot be run?",
+   "state": "EMPTY",
+   "authorization": "NOT AUTHORIZED",
+   "decision": null,
+   "reasons": null,
+   "alternatives_rejected": null,
+   "decided_at": null,
+   "signature": null,
+   "missing_inputs": [
+    "independent operator (X2)",
+    "D6 and D7 DECIDED; implementation (X7); budget (X10); external review received"
+   ]
+  },
+  {
+   "id": "D9",
+   "blocker": "X1, X4–X6, X9, X11–X14",
+   "question": "May the confirmatory experiment be run?",
+   "state": "EMPTY",
+   "authorization": "NOT AUTHORIZED",
+   "decision": null,
+   "reasons": null,
+   "alternatives_rejected": null,
+   "decided_at": null,
+   "signature": null,
+   "missing_inputs": [
+    "independent operator (X2)",
+    "D1–D8 DECIDED; pilot run and reviewed; sealed domains (X1); frozen preregistration"
+   ]
+  }
+ ]
+}

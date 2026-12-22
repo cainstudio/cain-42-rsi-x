@@ -1,0 +1,735 @@
+{
+ "note": "Claim registry for the independent audit kit. Verification levels: L1 artifact integrity; L2 published calculation independently reproduced from raw evidence. L3 (method independently implemented), L4 (fresh reproduction) and L5 (independent external replication) cannot be awarded by this software and are recorded as not achieved for every claim.",
+ "scope": "Pinned evidence of cain-42-rsi-x (Stages 12-16 and main's RSI-X index) and cain42-hda1-stream-v2-rsi-evidence. All other cainstudio repositories are NOT AUDITED (registry/not_audited_repositories.json).",
+ "claims": [
+  {
+   "id": "S14-C1",
+   "statement": "After a lineage's first retain, the per-generation probability of a truth-verified retain falls from 0.472 to 0.0034 (1 of 295 generations).",
+   "hypothesis": "Exploratory diagnostic (no confirmatory hypothesis): decomposition of genuine retention TR = f1*f2*f3 before vs after the first retain.",
+   "experiment": "Stage 14 truth-scored replay of Stage 13 Phase B (8 replicates x 6 arms x 8 generations)",
+   "raw_evidence": [
+    {
+     "pin": "stage14",
+     "path": "experiments/stage_14/data/replay_rep0.jsonl"
+    },
+    {
+     "pin": "stage14",
+     "path": "experiments/stage_14/data/replay_reps1_7.jsonl"
+    }
+   ],
+   "protocol_files": [
+    {
+     "pin": "stage14",
+     "path": "experiments/stage_14/diagnostics/DIAGNOSTIC_ANALYSIS_PLAN.md"
+    }
+   ],
+   "published_result": "f1 0.787->0.136; f2 0.914->0.525; f3 0.656->0.048; TR 0.472->0.0034; precision 45/46 vs 6/9",
+   "published_result_files": [
+    {
+     "pin": "stage14",
+     "path": "experiments/stage_14/STAGE_14_DIAGNOSTIC_REPORT.md"
+    },
+    {
+     "pin": "stage14",
+     "path": "experiments/stage_14/diagnostics/D14R_REPLAY_ANALYSIS.json"
+    }
+   ],
+   "independent_procedure": "Split each lineage's generations at its first retain (that generation counts as 'before'); f1 = share with any candidate truth gain > 0.02; f2 = share of those with such a finalist; f3 = share of those whose retained candidate has truth gain > 0.02; TR = genuine retains / generations. Lineage-clustered bootstrap CI computed independently.",
+   "independent_checks": [
+    "C08",
+    "C11",
+    "C14"
+   ],
+   "confounds": [
+    "Exploratory re-analysis of already-seen data",
+    "After-phase factors rest on very few events (f3: 1 of 21)",
+    "Truth suite is a finite sample"
+   ],
+   "negative_controls": [
+    "Self-test attack A1 (altered raw observation) and A7 (altered published statistic)"
+   ],
+   "reproduction_requirements": "L3/L4 need an independent implementation of the Stage 13 search system and gate, and fresh lineages (oracle compute).",
+   "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
+   "limitations": "Exploratory; describes Stage 13 lineages only.",
+   "evidence_gaps": "none for L2",
+   "verification_level_claimable_by_kit": "L2",
+   "evidence_commit_pins": [
+    "stage14"
+   ]
+  },
+  {
+   "id": "S14-LIB",
+   "statement": "Validated, scrambled and empty libraries were indistinguishable in confirmed retains (L1-L3 UNRESOLVED).",
+   "hypothesis": "Library content changes confirmed retains (superiority) or not (equivalence within ±0.3).",
+   "experiment": "Stage 14 library counterfactual (C_REPRO, C_SCR, C_EMPTY x 32)",
+   "raw_evidence": [
+    {
+     "pin": "stage14",
+     "path": "experiments/stage_14/data/cf14/cf14_rows.jsonl"
+    }
+   ],
+   "protocol_files": [
+    {
+     "pin": "stage14",
+     "path": "experiments/stage_14/diagnostics/DIAGNOSTIC_ANALYSIS_PLAN.md"
+    }
+   ],
+   "published_result": "D1 0.0625, D2 0.1875, D3 0.125; all UNRESOLVED",
+   "published_result_files": [
+    {
+     "pin": "stage14",
+     "path": "experiments/stage_14/diagnostics/D14L_VERDICTS.json"
+    },
+    {
+     "pin": "stage14",
+     "path": "experiments/stage_14/diagnostics/D14L_CF_ANALYSIS.json"
+    }
+   ],
+   "independent_procedure": "Per lineage count generations with retained and confirm_gain > 0; paired differences across replicates; t and bootstrap CIs; compare to ±0.3 margin.",
+   "independent_checks": [
+    "C08",
+    "C09",
+    "C11"
+   ],
+   "confounds": [
+    "Paired arms did not share proposal randomness (Stage 14 A5)",
+    "n = 32 per variant"
+   ],
+   "negative_controls": [
+    "Self-test A2 (missing file)"
+   ],
+   "reproduction_requirements": "Fresh counterfactual lineages need the CAIN search engine or an independent reimplementation (oracle compute).",
+   "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
+   "limitations": "Exploratory; underpowered for equivalence.",
+   "evidence_gaps": "CIs use a different bootstrap stream than the published ones (reported, not asserted).",
+   "verification_level_claimable_by_kit": "L2",
+   "evidence_commit_pins": [
+    "stage14"
+   ]
+  },
+  {
+   "id": "S14-A5",
+   "statement": "Stage 13's paired conditions did not share proposal randomness.",
+   "hypothesis": "Diagnostic finding about the Stage 13 code.",
+   "experiment": "Stage 14 re-execution with swapped RNG tags",
+   "raw_evidence": [
+    {
+     "pin": "stage14",
+     "path": "experiments/stage_14/diagnostics/D14L_CF_ANALYSIS.json"
+    }
+   ],
+   "protocol_files": [],
+   "published_result": "C_EMPTY byte-identical to E only under E's RNG tag",
+   "published_result_files": [
+    {
+     "pin": "stage14",
+     "path": "experiments/stage_14/STAGE_14_DIAGNOSTIC_REPORT.md"
+    }
+   ],
+   "independent_procedure": "Not recomputable from data: requires re-executing the CAIN search engine with altered RNG tags.",
+   "independent_checks": [
+    "C02"
+   ],
+   "confounds": [],
+   "negative_controls": [],
+   "reproduction_requirements": "Running CAIN code (excluded by zero-dependency rule) or an independent reimplementation.",
+   "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
+   "limitations": "Integrity only.",
+   "evidence_gaps": "Needs code execution; see NOT_INDEPENDENTLY_REPRODUCIBLE.md",
+   "verification_level_claimable_by_kit": "L1",
+   "evidence_commit_pins": [
+    "stage14"
+   ]
+  },
+  {
+   "id": "S13-G1",
+   "statement": "The Stage 13 retention gate failed null calibration: 17 of 200 null generations falsely retained (8.5%, 95% CP [0.050, 0.133]).",
+   "hypothesis": "Gate false-retain rate under the null <= 5% (preregistered G1).",
+   "experiment": "Stage 13 gate calibration (200 null, 60 positive)",
+   "raw_evidence": [
+    {
+     "pin": "stage13",
+     "path": "experiments/stage_13/evidence/main_1fe732d/RESULTS.json"
+    }
+   ],
+   "protocol_files": [
+    {
+     "pin": "stage13",
+     "path": "experiments/stage_13/prereg/PREREGISTRATION.json"
+    }
+   ],
+   "published_result": "G1 NOT SUPPORTED; 17/200",
+   "published_result_files": [
+    {
+     "pin": "stage13",
+     "path": "experiments/stage_13/evidence/main_1fe732d/REPORT.md"
+    }
+   ],
+   "independent_procedure": "Count clustered_bonf_retain over the 200 raw null rows; exact Clopper-Pearson two-sided and one-sided bounds.",
+   "independent_checks": [
+    "C06",
+    "C11"
+   ],
+   "confounds": [
+    "Null rows may cluster by program (greedy/ucb1)"
+   ],
+   "negative_controls": [
+    "Self-test A3 (changed configuration)"
+   ],
+   "reproduction_requirements": "Fresh null generations need the CAIN gate or an independent reimplementation.",
+   "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
+   "limitations": "Raw rows are embedded in RESULTS.json (produced by CAIN), not separate run logs.",
+   "evidence_gaps": "per-null-run ledger entries not cross-linked",
+   "verification_level_claimable_by_kit": "L2",
+   "evidence_commit_pins": [
+    "stage13"
+   ]
+  },
+  {
+   "id": "S13-P1R1",
+   "statement": "Stage 13: inheritance did not raise successful cycles (P1 mean diff 0.0) and improvement was not repeatable (R1 7/32).",
+   "hypothesis": "P1: FULL > NONE_ADAPT by MESI 0.4 successful cycles; R1: >= 50% lineages with >= 2 successful cycles, CP lower >= 0.3.",
+   "experiment": "Stage 13 Phase B (6 arms x 32 lineages x 8 generations)",
+   "raw_evidence": [
+    {
+     "pin": "stage13",
+     "path": "experiments/stage_13/evidence/main_1fe732d/RESULTS.json"
+    },
+    {
+     "pin": "stage13",
+     "path": "experiments/stage_13/evidence/main_1fe732d/auth_ledger.jsonl"
+    }
+   ],
+   "protocol_files": [
+    {
+     "pin": "stage13",
+     "path": "experiments/stage_13/prereg/PREREGISTRATION.json"
+    }
+   ],
+   "published_result": "P1 NOT SUPPORTED (0.0, lb -0.219); R1 NOT SUPPORTED (0.219, CP [0.093, 0.400])",
+   "published_result_files": [
+    {
+     "pin": "stage13",
+     "path": "experiments/stage_13/evidence/main_1fe732d/REPORT.md"
+    }
+   ],
+   "independent_procedure": "Count successful cycles per lineage from per-cycle records; paired differences; exact CP for R1.",
+   "independent_checks": [
+    "C08",
+    "C11",
+    "C14"
+   ],
+   "confounds": [
+    "Arms did not share proposal randomness (S14-A5)",
+    "'successful' is CAIN's per-cycle classification"
+   ],
+   "negative_controls": [
+    "Self-test A5 (fabricated lineage), A6 (fake signature)"
+   ],
+   "reproduction_requirements": "Re-deriving 'successful' needs criteria c1-c8 evaluated by the CAIN engine; fresh runs need oracle compute.",
+   "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
+   "limitations": "Per-cycle success labels are CAIN outputs; the kit recounts them but cannot re-derive them.",
+   "evidence_gaps": "independent derivation of per-cycle success",
+   "verification_level_claimable_by_kit": "L2",
+   "evidence_commit_pins": [
+    "stage13"
+   ]
+  },
+  {
+   "id": "S13-GOV",
+   "statement": "Stage 13 ran under a signed grant and a hash-chained ledger; every checkpoint is committed in the ledger.",
+   "hypothesis": "Governance integrity (not an RSI claim).",
+   "experiment": "Stage 13 execution",
+   "raw_evidence": [
+    {
+     "pin": "stage13",
+     "path": "experiments/stage_13/evidence/main_1fe732d/auth_ledger.jsonl"
+    },
+    {
+     "pin": "stage13",
+     "path": "experiments/stage_13/evidence/main_1fe732d/grant_used.json"
+    },
+    {
+     "pin": "stage13",
+     "path": "experiments/stage_13/evidence/main_1fe732d/authority_pubkey.hex"
+    }
+   ],
+   "protocol_files": [
+    {
+     "pin": "stage13",
+     "path": "experiments/stage_13/prereg/PREREGISTRATION.json"
+    }
+   ],
+   "published_result": "1795 events; 1792 generations; 2,998,272 oracle runs",
+   "published_result_files": [
+    {
+     "pin": "stage13",
+     "path": "experiments/stage_13/evidence/main_1fe732d/RESULTS.json"
+    }
+   ],
+   "independent_procedure": "Ed25519 verify of the grant (own implementation); recompute ledger hash chain; match ledger checkpoint hashes to published checkpoint files.",
+   "independent_checks": [
+    "C14"
+   ],
+   "confounds": [
+    "The signing key is CAIN's; a valid signature proves key possession, not independence"
+   ],
+   "negative_controls": [
+    "Self-test A6, A5"
+   ],
+   "reproduction_requirements": "n/a",
+   "external_replication_requirements": "n/a",
+   "limitations": "Checkpoint hashes are compared, not recomputed (CAIN's checkpoint canonicalisation is not reimplemented).",
+   "evidence_gaps": "checkpoint hash recomputation",
+   "verification_level_claimable_by_kit": "L2",
+   "evidence_commit_pins": [
+    "stage13"
+   ]
+  },
+  {
+   "id": "S12-SO",
+   "statement": "Stage 12: repeatable second-order RSI not established (mixed/partial evidence).",
+   "hypothesis": "Stage 12 preregistered tests.",
+   "experiment": "Stage 12",
+   "raw_evidence": [
+    {
+     "pin": "stage12",
+     "path": "experiments/stage_12/STAGE_12_STATUS.md"
+    }
+   ],
+   "protocol_files": [],
+   "published_result": "NOT ESTABLISHED",
+   "published_result_files": [
+    {
+     "pin": "stage12",
+     "path": "experiments/stage_12/STAGE_12_STATUS.md"
+    }
+   ],
+   "independent_procedure": "Integrity only (manifest).",
+   "independent_checks": [
+    "C02"
+   ],
+   "confounds": [],
+   "negative_controls": [],
+   "reproduction_requirements": "not implemented",
+   "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
+   "limitations": "Not recomputed by this kit.",
+   "evidence_gaps": "Stage 12 statistics not recomputed",
+   "verification_level_claimable_by_kit": "L1",
+   "evidence_commit_pins": [
+    "stage12"
+   ]
+  },
+  {
+   "id": "RSIX-LINEAGE",
+   "statement": "G0-G10 generation lineage exists (main evidence index: REPRODUCED LOCALLY / PUBLISHED)",
+   "hypothesis": "As stated in EVIDENCE_INDEX.md (main).",
+   "experiment": "RSI-X synthetic-harness campaigns (2026-12-18 to 20)",
+   "raw_evidence": [
+    {
+     "pin": "main",
+     "path": "TIMELINE.md"
+    },
+    {
+     "pin": "main",
+     "path": "experiments/inheritance/inheritance.json"
+    }
+   ],
+   "protocol_files": [],
+   "published_result": "published",
+   "published_result_files": [
+    {
+     "pin": "main",
+     "path": "EVIDENCE_INDEX.md"
+    }
+   ],
+   "independent_procedure": "Integrity only: main's SHA-256 manifest.",
+   "independent_checks": [
+    "C01",
+    "C02"
+   ],
+   "confounds": [
+    "synthetic harness built by the same organisation"
+   ],
+   "negative_controls": [],
+   "reproduction_requirements": "not implemented",
+   "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
+   "limitations": "Integrity only.",
+   "evidence_gaps": "lineage records not recomputed",
+   "verification_level_claimable_by_kit": "L1",
+   "evidence_commit_pins": [
+    "main"
+   ]
+  },
+  {
+   "id": "RSIX-SOLVER",
+   "statement": "Solver improved over G0 in synthetic sealed suite (PARTIAL)",
+   "hypothesis": "As stated in EVIDENCE_INDEX.md (main).",
+   "experiment": "RSI-X synthetic-harness campaigns (2026-12-18 to 20)",
+   "raw_evidence": [
+    {
+     "pin": "main",
+     "path": "results/statistics/generational_comparison_g0_g10.json"
+    },
+    {
+     "pin": "main",
+     "path": "results/statistics/g5_vs_g0.json"
+    }
+   ],
+   "protocol_files": [],
+   "published_result": "PARTIAL",
+   "published_result_files": [
+    {
+     "pin": "main",
+     "path": "EVIDENCE_INDEX.md"
+    }
+   ],
+   "independent_procedure": "Integrity only: main's SHA-256 manifest.",
+   "independent_checks": [
+    "C01",
+    "C02"
+   ],
+   "confounds": [
+    "synthetic harness built by the same organisation"
+   ],
+   "negative_controls": [],
+   "reproduction_requirements": "not implemented",
+   "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
+   "limitations": "Integrity only.",
+   "evidence_gaps": "statistics not recomputed; raw per-task scores not mapped",
+   "verification_level_claimable_by_kit": "L1",
+   "evidence_commit_pins": [
+    "main"
+   ]
+  },
+  {
+   "id": "RSIX-SO",
+   "statement": "Second-order RSI in campaign 2 (INCONCLUSIVE / NOT SUPPORTED)",
+   "hypothesis": "As stated in EVIDENCE_INDEX.md (main).",
+   "experiment": "RSI-X synthetic-harness campaigns (2026-12-18 to 20)",
+   "raw_evidence": [
+    {
+     "pin": "main",
+     "path": "experiments/campaign2/second_order_campaign2.json"
+    }
+   ],
+   "protocol_files": [],
+   "published_result": "INCONCLUSIVE / NOT SUPPORTED",
+   "published_result_files": [
+    {
+     "pin": "main",
+     "path": "EVIDENCE_INDEX.md"
+    }
+   ],
+   "independent_procedure": "Integrity only: main's SHA-256 manifest.",
+   "independent_checks": [
+    "C01",
+    "C02"
+   ],
+   "confounds": [
+    "synthetic harness built by the same organisation"
+   ],
+   "negative_controls": [],
+   "reproduction_requirements": "not implemented",
+   "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
+   "limitations": "Integrity only.",
+   "evidence_gaps": "not recomputed",
+   "verification_level_claimable_by_kit": "L1",
+   "evidence_commit_pins": [
+    "main"
+   ]
+  },
+  {
+   "id": "RSIX-COMPOUND",
+   "statement": "Sustained compounding (NOT ESTABLISHED)",
+   "hypothesis": "As stated in EVIDENCE_INDEX.md (main).",
+   "experiment": "RSI-X synthetic-harness campaigns (2026-12-18 to 20)",
+   "raw_evidence": [
+    {
+     "pin": "main",
+     "path": "experiments/campaign2/compounding_g0_g10.json"
+    }
+   ],
+   "protocol_files": [],
+   "published_result": "NOT ESTABLISHED",
+   "published_result_files": [
+    {
+     "pin": "main",
+     "path": "EVIDENCE_INDEX.md"
+    }
+   ],
+   "independent_procedure": "Integrity only: main's SHA-256 manifest.",
+   "independent_checks": [
+    "C01",
+    "C02"
+   ],
+   "confounds": [
+    "synthetic harness built by the same organisation"
+   ],
+   "negative_controls": [],
+   "reproduction_requirements": "not implemented",
+   "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
+   "limitations": "Integrity only.",
+   "evidence_gaps": "not recomputed",
+   "verification_level_claimable_by_kit": "L1",
+   "evidence_commit_pins": [
+    "main"
+   ]
+  },
+  {
+   "id": "RSIX-TRANSFER",
+   "statement": "Cross-domain transfer SCHED/ROUTE (listed evidence)",
+   "hypothesis": "As stated in EVIDENCE_INDEX.md (main).",
+   "experiment": "RSI-X synthetic-harness campaigns (2026-12-18 to 20)",
+   "raw_evidence": [
+    {
+     "pin": "main",
+     "path": "experiments/campaign2/cross_domain_transfer.json"
+    }
+   ],
+   "protocol_files": [],
+   "published_result": "listed",
+   "published_result_files": [
+    {
+     "pin": "main",
+     "path": "EVIDENCE_INDEX.md"
+    }
+   ],
+   "independent_procedure": "Integrity only: main's SHA-256 manifest.",
+   "independent_checks": [
+    "C01",
+    "C02"
+   ],
+   "confounds": [
+    "synthetic harness built by the same organisation"
+   ],
+   "negative_controls": [],
+   "reproduction_requirements": "not implemented",
+   "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
+   "limitations": "Integrity only.",
+   "evidence_gaps": "not recomputed",
+   "verification_level_claimable_by_kit": "L1",
+   "evidence_commit_pins": [
+    "main"
+   ]
+  },
+  {
+   "id": "RSIX-INVENTION",
+   "statement": "Autonomous invention, scoped (PARTIAL)",
+   "hypothesis": "As stated in EVIDENCE_INDEX.md (main).",
+   "experiment": "RSI-X synthetic-harness campaigns (2026-12-18 to 20)",
+   "raw_evidence": [
+    {
+     "pin": "main",
+     "path": "inventions/INVENTION_PROVENANCE.json"
+    }
+   ],
+   "protocol_files": [],
+   "published_result": "PARTIAL",
+   "published_result_files": [
+    {
+     "pin": "main",
+     "path": "EVIDENCE_INDEX.md"
+    }
+   ],
+   "independent_procedure": "Integrity only: main's SHA-256 manifest.",
+   "independent_checks": [
+    "C01",
+    "C02"
+   ],
+   "confounds": [
+    "synthetic harness built by the same organisation"
+   ],
+   "negative_controls": [],
+   "reproduction_requirements": "not implemented",
+   "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
+   "limitations": "Integrity only.",
+   "evidence_gaps": "not recomputed",
+   "verification_level_claimable_by_kit": "L1",
+   "evidence_commit_pins": [
+    "main"
+   ]
+  },
+  {
+   "id": "S15-PROP",
+   "statement": "Stage 15 is a review proposal with no results; X1-X7, X9-X16 OPEN; X8 NOT TESTABLE; nothing authorized.",
+   "hypothesis": "None tested (no Stage 15 experiment exists).",
+   "experiment": "none",
+   "raw_evidence": [
+    {
+     "pin": "stage15_rev4",
+     "path": "experiments/stage_15_proposal/rev4/STAGE15_REV4_RECORD.json"
+    }
+   ],
+   "protocol_files": [
+    {
+     "pin": "stage15_rev3_and_rev2",
+     "path": "experiments/stage_15_proposal/rev3/02_STAGE_15_PREREG_PROPOSAL_rev3.md"
+    }
+   ],
+   "published_result": "no result",
+   "published_result_files": [
+    {
+     "pin": "stage15_rev5",
+     "path": "experiments/stage_15_proposal/rev5_handoff/STAGE15_EXTERNAL_REVIEW_HANDOFF.md"
+    }
+   ],
+   "independent_procedure": "Check blocker statuses and authorization fields in the record; manifests of rev2-rev5.",
+   "independent_checks": [
+    "C02",
+    "C05",
+    "C16"
+   ],
+   "confounds": [],
+   "negative_controls": [
+    "Self-test A8 (claim-registry inconsistency)"
+   ],
+   "reproduction_requirements": "n/a (no experiment)",
+   "external_replication_requirements": "n/a",
+   "limitations": "Power figures in rev4 are not recomputed by this kit.",
+   "evidence_gaps": "rev4 power simulations not independently re-run here",
+   "verification_level_claimable_by_kit": "L1",
+   "evidence_commit_pins": [
+    "stage15_rev3_and_rev2",
+    "stage15_rev4",
+    "stage15_rev5"
+   ]
+  },
+  {
+   "id": "HDA1-CONF",
+   "statement": "Frozen HDA-1: AI_SG beat HUMAN at MULT=6 on 60 fresh drand seeds (confirmatory).",
+   "hypothesis": "HDA-1 preregistered comparison (artifacts/hda/HDA1_PREREGISTRATION.json).",
+   "experiment": "HDA-1 frozen confirmatory run",
+   "raw_evidence": [
+    {
+     "pin": "hda1_stream_v2",
+     "path": "CAIN42_HDA1_RSI_MISSION_2026-12-11/HDA1_FORENSIC_AUDIT_AND_FRESH20.json"
+    }
+   ],
+   "protocol_files": [
+    {
+     "pin": "hda1_stream_v2",
+     "path": "artifacts/hda/HDA1_PREREGISTRATION.json"
+    }
+   ],
+   "published_result": "AI_SG beat HUMAN (README section 1.1)",
+   "published_result_files": [
+    {
+     "pin": "hda1_stream_v2",
+     "path": "CAIN42_HDA1_RSI_MISSION_2026-12-11/HDA1_FINAL_CONFIRMATORY_REPORT.md"
+    }
+   ],
+   "independent_procedure": "Frozen-source hash check only; raw confirmatory rows live in another repository (cain-42-rsi-mission-2026-12-12) not included in this package.",
+   "independent_checks": [
+    "C06"
+   ],
+   "confounds": [
+    "Benchmark (KSR-81R Micro-IR) authored by the same organisation"
+   ],
+   "negative_controls": [
+    "Self-test A3"
+   ],
+   "reproduction_requirements": "Raw HDA-1 rows from cain-42-rsi-mission-2026-12-12; engine execution for fresh runs.",
+   "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
+   "limitations": "Integrity only in this package.",
+   "evidence_gaps": "raw HDA-1 confirmatory rows not in the audited package",
+   "verification_level_claimable_by_kit": "L1",
+   "evidence_commit_pins": [
+    "hda1_stream_v2"
+   ]
+  },
+  {
+   "id": "SV2-SOLVE",
+   "statement": "Stream V2 FULL_M3 beats HUMAN_M3 by +0.150 solve rate (95% CI [+0.1307, +0.1693]) on 30 untouched seeds, at 0.6728x the human design's ops.",
+   "hypothesis": "Stream V2 confirmatory comparisons vs human and ablation arms.",
+   "experiment": "CAIN_ADAPTIVE_DISCOVERY_STREAM_V2 confirmatory (11 arms x 30 seeds)",
+   "raw_evidence": [
+    {
+     "pin": "hda1_stream_v2",
+     "path": "CAIN42_HDA1_RSI_MISSION_2026-12-11/CAIN_COMPUTE_MATCHED_COMPARISONS.json"
+    }
+   ],
+   "protocol_files": [
+    {
+     "pin": "hda1_stream_v2",
+     "path": "CAIN42_HDA1_RSI_MISSION_2026-12-11/CAIN_ADAPTIVE_DISCOVERY_STREAM_V2/README.md"
+    }
+   ],
+   "published_result": "+0.1500 [0.1307, 0.1693]; 0.6728x ops",
+   "published_result_files": [
+    {
+     "pin": "hda1_stream_v2",
+     "path": "README.md"
+    }
+   ],
+   "independent_procedure": "Pair arms by seed from 330 raw rows; paired mean, SD, t-CI for all 18 comparisons; ratio of mean full-ledger ops.",
+   "independent_checks": [
+    "C07",
+    "C11"
+   ],
+   "confounds": [
+    "Benchmark authored by the same organisation",
+    "Stream V2 design iterated on development seeds by its authors",
+    "No preregistration timestamp for Stream V2 found in this package"
+   ],
+   "negative_controls": [
+    "Self-test A7"
+   ],
+   "reproduction_requirements": "Fresh runs need the Stream V2 code (public in this repo) and the KSR-81R engine (public in cain/): an outsider can rerun, but this kit does not execute CAIN code.",
+   "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
+   "limitations": "Rows are produced by CAIN code; L2 means the arithmetic from rows is reproduced, not the rows themselves.",
+   "evidence_gaps": "Stream V2 preregistration/freeze evidence",
+   "verification_level_claimable_by_kit": "L2",
+   "evidence_commit_pins": [
+    "hda1_stream_v2"
+   ]
+  },
+  {
+   "id": "HDA-SO1",
+   "statement": "RSI-SO-1 preregistered second-order RSI investigation: published verdict SECOND_ORDER_RSI_PARTIALLY_SUPPORTED.",
+   "hypothesis": "H_SO_PRIMARY: SECOND_ORDER_RSI beats FIRST_ORDER_STATIC_META by >= 0.04 final solve rate with 95% t-CI lower bound > 0, ops ratio <= 1.15, zero false positives.",
+   "experiment": "RSI-SO-1 (8 arms x 20 beacon seeds)",
+   "raw_evidence": [
+    {
+     "pin": "hda1_stream_v2",
+     "path": "CAIN42_HDA1_RSI_MISSION_2026-12-11/CAIN_SECOND_ORDER_RSI_RESULTS.json"
+    }
+   ],
+   "protocol_files": [
+    {
+     "pin": "hda1_stream_v2",
+     "path": "CAIN42_HDA1_RSI_MISSION_2026-12-11/CAIN_SECOND_ORDER_RSI_PREREGISTRATION.json"
+    }
+   ],
+   "published_result": "+0.0200 (95% CI [-0.0248, +0.0648]); verdict PARTIALLY_SUPPORTED",
+   "published_result_files": [
+    {
+     "pin": "hda1_stream_v2",
+     "path": "README.md"
+    }
+   ],
+   "independent_procedure": "Pair by prereg seed; paired t-CI; evaluate every preregistered SUPPORTED condition independently.",
+   "independent_checks": [
+    "C06",
+    "C07",
+    "C11",
+    "C16"
+   ],
+   "confounds": [
+    "Meta-lever space human-defined",
+    "Benchmark authored by the same organisation"
+   ],
+   "negative_controls": [
+    "Self-test A4 (changed threshold)"
+   ],
+   "reproduction_requirements": "Fresh runs need the public second_order_rsi.py and KSR-81R engine (CAIN code; not executed by this kit).",
+   "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
+   "limitations": "Kit finding: the SUPPORTED rule is not met and 'PARTIAL' is undefined by the prereg.",
+   "evidence_gaps": "none for L2",
+   "verification_level_claimable_by_kit": "L2",
+   "evidence_commit_pins": [
+    "hda1_stream_v2"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "note": "Empty. No candidate has been identified publicly or contacted. Entries require: id, verified_affiliation_source, status (UNCONTACTED | CONTACTED | ACCEPTED | DECLINED | NO RESPONSE), contact_authorized_by, contact_authorized_date, consent_to_be_named. A reviewer counts as engaged only if status is ACCEPTED and review_file points to a published review whose SHA-256 is recorded.",
+ "allowed_status": ["UNCONTACTED", "CONTACTED", "ACCEPTED", "DECLINED", "NO RESPONSE"],
+ "candidates": []
+}

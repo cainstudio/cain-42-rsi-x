@@ -1,0 +1,182 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "verifier": "verify16.py",
+ "head": "a7e0d06bb61d084885254bbccca819eb39bc2f16",
+ "remote_checks": true,
+ "passed": 43,
+ "total": 43,
+ "checks": [
+  {
+   "check": "inventory is exactly the expected file set",
+   "pass": true
+  },
+  {
+   "check": "manifest covers every other file",
+   "pass": true
+  },
+  {
+   "check": "manifest SHA-256 values match",
+   "pass": true
+  },
+  {
+   "check": "review marking on every document, script and record",
+   "pass": true
+  },
+  {
+   "check": "exact five-part public status string in every document",
+   "pass": true
+  },
+  {
+   "check": "all five status words in every document",
+   "pass": true
+  },
+  {
+   "check": "no positive status claim",
+   "pass": true
+  },
+  {
+   "check": "no claim that external review or replication has happened",
+   "pass": true
+  },
+  {
+   "check": "invitation: exact branch and full commit, brief and Q1-Q14",
+   "pass": true
+  },
+  {
+   "check": "invitation: names X4, X6, X11-X16 and the X8 second-order limit",
+   "pass": true
+  },
+  {
+   "check": "invitation: asks for reasoning, evidence, alternative analyses and explicit rejection",
+   "pass": true
+  },
+  {
+   "check": "invitation: no reviewer invented (recruitment log empty)",
+   "pass": true
+  },
+  {
+   "check": "disclosure form: conflicts, prior involvement, funding, expertise; blank signature",
+   "pass": true
+  },
+  {
+   "check": "response template preserves dissent (authors cannot close disagreements)",
+   "pass": true
+  },
+  {
+   "check": "operator: D1-D9 each present once",
+   "pass": true
+  },
+  {
+   "check": "operator: every decision has alternatives' consequences, missing evidence, invalidity conditions, and rationale/identity/date/signature fields",
+   "pass": true
+  },
+  {
+   "check": "operator: every decision, rationale, identity, date and signature field is empty (no defaults, no prefill)",
+   "pass": true
+  },
+  {
+   "check": "operator: states no operator identified, no default selected, decisions before preregistration",
+   "pass": true
+  },
+  {
+   "check": "operator: numbers agree with the rev5 docket",
+   "pass": true
+  },
+  {
+   "check": "traceability matrix (JSON and Markdown) regenerates byte-identically from its builder",
+   "pass": true
+  },
+  {
+   "check": "traceability statuses equal the verified rev4 record",
+   "pass": true
+  },
+  {
+   "check": "traceability gates equal the rev5 roadmap (G1: X2 X3 X7 X10 X15 X16; G2: X4 X5 X6 X9 X11-X14; G3: X1; G∞: X8)",
+   "pass": true
+  },
+  {
+   "check": "traceability: only X7 solvable by code alone; X8 NOT TESTABLE; every row has evidence, role, inputs, acceptance test, consequence",
+   "pass": true
+  },
+  {
+   "check": "traceability evidence paths resolve",
+   "pass": true
+  },
+  {
+   "check": "architecture: L1-L4 each define comparison, unit, controls, leakage, threshold, compute, failure, independent verification",
+   "pass": true
+  },
+  {
+   "check": "architecture: L5 NOT TESTABLE and no compute to be spent on it; everything PROPOSED; nothing implemented",
+   "pass": true
+  },
+  {
+   "check": "architecture: designed to show absence (TOST failure criteria at every level)",
+   "pass": true
+  },
+  {
+   "check": "baseline: every fact verified; rev5 rerun 39/40 with only the stale main pin failing (preserved)",
+   "pass": true
+  },
+  {
+   "check": "public-surface records: before 2/12, docs 12/12, negative control fails exactly the 3 tampered checks, failed run kept",
+   "pass": true
+  },
+  {
+   "check": "e96baed is an ancestor and only experiments/stage_16_review(_history) changed since (rev5, rev4, rev3, rev2, v1, Stage 14 untouched)",
+   "pass": true
+  },
+  {
+   "check": "rev5_handoff manifest still verifies",
+   "pass": true
+  },
+  {
+   "check": "rev4 manifest still verifies",
+   "pass": true
+  },
+  {
+   "check": "rev3 manifest still verifies",
+   "pass": true
+  },
+  {
+   "check": "rev2 manifest still verifies",
+   "pass": true
+  },
+  {
+   "check": "Stage 14 evidence manifest still verifies",
+   "pass": true
+  },
+  {
+   "check": "Stage 14 tree identical to 171aca5; rev3 tree identical to 111107e",
+   "pass": true
+  },
+  {
+   "check": "no credentials or private keys added",
+   "pass": true
+  },
+  {
+   "check": "remote: Stage 16 branch head equals the checked-out commit",
+   "pass": true
+  },
+  {
+   "check": "remote: rev5 (e96baed), rev4 (884c80c), rev3 (111107e), Stage 14 (171aca5) branches unchanged",
+   "pass": true
+  },
+  {
+   "check": "remote: main descends from 7a138be and has changed no experiments/ path since (checked by content, not a pinned hash)",
+   "pass": true
+  },
+  {
+   "check": "remote: docs branch head is b662298 and changes only README, EVIDENCE_INDEX, investors/, verification/SHA256SUMS.txt",
+   "pass": true
+  },
+  {
+   "check": "remote: public-surface check passes on the published docs branch",
+   "pass": true
+  },
+  {
+   "check": "working tree clean",
+   "pass": true
+  }
+ ]
+}

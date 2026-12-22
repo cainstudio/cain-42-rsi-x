@@ -1,0 +1,5 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "note": "Empty. No message has been sent to anyone. Entries require: candidate_id, date, channel, sender (a person, never CAIN-42), authorized_by, message_sha256, outcome.",
+ "entries": []
+}

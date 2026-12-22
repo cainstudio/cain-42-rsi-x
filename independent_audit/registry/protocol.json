@@ -1,0 +1,22 @@
+{
+ "note": "Protocol constants used by the independent recomputations. Each one names where the evidence itself states it; check C13 re-reads that location and fails if this file disagrees. Changing a number here therefore does not silently change an analysis.",
+ "thresholds": {
+  "stage14_real_gain_delta": {"value": 0.02, "pin": "stage14", "path": "experiments/stage_14/STAGE_14_DIAGNOSTIC_REPORT.md", "text": "truth-suite gain greater than δ = 0.02"},
+  "stage14_library_margin": {"value": 0.3, "pin": "stage14", "path": "experiments/stage_14/diagnostics/D14L_VERDICTS.json", "json": ["margin"]},
+  "stage13_gate_alpha_used": {"value": 0.025, "pin": "stage14", "path": "experiments/stage_14/data/replay_rep0.jsonl", "jsonl_all_gates_field": "alpha_used"},
+  "stage13_p1_mesi": {"value": 0.4, "pin": "stage13", "path": "experiments/stage_13/evidence/main_1fe732d/RESULTS.json", "json": ["P1_primary", "mesi"]},
+  "stage13_r1_min_rate": {"value": 0.5, "pin": "stage13", "path": "experiments/stage_13/evidence/main_1fe732d/RESULTS.json", "json": ["R1_repeatability", "thresholds", "min_rate"]},
+  "stage13_r1_min_cp95_lower": {"value": 0.3, "pin": "stage13", "path": "experiments/stage_13/evidence/main_1fe732d/RESULTS.json", "json": ["R1_repeatability", "thresholds", "min_cp95_lower"]},
+  "hda_so_sesoi": {"value": 0.04, "pin": "hda1_stream_v2", "path": "CAIN42_HDA1_RSI_MISSION_2026-12-11/CAIN_SECOND_ORDER_RSI_PREREGISTRATION.json", "json": ["hypotheses", "H_SO_PRIMARY", "sesoi"]},
+  "hda_so_max_full_ops_ratio": {"value": 1.15, "pin": "hda1_stream_v2", "path": "CAIN42_HDA1_RSI_MISSION_2026-12-11/CAIN_SECOND_ORDER_RSI_PREREGISTRATION.json", "json": ["hypotheses", "H_SO_PRIMARY", "max_full_ops_ratio"]}
+ },
+ "expected_counts": {
+  "stage14_replay_lineages": 48, "stage14_replay_generations_per_lineage": 8,
+  "stage14_cf_variants": 3, "stage14_cf_replicates": 32, "stage14_cf_generations": 8, "stage14_cf_compute_runs_per_lineage": 13184,
+  "stage13_phase_b_arms": 6, "stage13_replicates": 32, "stage13_generations": 8,
+  "stage13_ledger_generations": 1792, "stage13_ledger_lineages": 224,
+  "sv2_confirmatory_seeds": 30, "sv2_arms": 11,
+  "so_seeds": 20, "so_arms": 8
+ },
+ "public_status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED"
+}

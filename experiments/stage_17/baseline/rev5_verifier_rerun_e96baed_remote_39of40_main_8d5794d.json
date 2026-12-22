@@ -1,0 +1,171 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "verifier": "verify15_rev5.py",
+ "head": "e96baed1957b8867a09781d3c510ecd1bcb1f74b",
+ "remote_checks": true,
+ "passed": 39,
+ "total": 40,
+ "checks": [
+  {
+   "check": "handoff inventory is exactly the expected file set",
+   "pass": true
+  },
+  {
+   "check": "manifest covers every handoff file and every rev4_audit_history file (incl. the two added in 884c80c)",
+   "pass": true
+  },
+  {
+   "check": "manifest SHA-256 values match",
+   "pass": true
+  },
+  {
+   "check": "every handoff document and the verifier carry the review marking",
+   "pass": true
+  },
+  {
+   "check": "all five public status lines in every document",
+   "pass": true
+  },
+  {
+   "check": "all five status words in every document",
+   "pass": true
+  },
+  {
+   "check": "no positive status claim",
+   "pass": true
+  },
+  {
+   "check": "handoff covers every required topic",
+   "pass": true
+  },
+  {
+   "check": "handoff names X4, X6, X11, X12, X13, X14, X15, X16 as the most consequential concerns, and X1-X3 as unresolved",
+   "pass": true
+  },
+  {
+   "check": "handoff states the design may need substantial revision",
+   "pass": true
+  },
+  {
+   "check": "handoff states no independent human has reviewed anything",
+   "pass": true
+  },
+  {
+   "check": "questions Q1-Q14 all present",
+   "pass": true
+  },
+  {
+   "check": "questions require written reasoning and evidence, and allow rejecting the design",
+   "pass": true
+  },
+  {
+   "check": "questions: review record is empty",
+   "pass": true
+  },
+  {
+   "check": "docket has decisions D1-D9 (X4, X11, X12, X13, X14, X15, X16, pilot, confirmatory)",
+   "pass": true
+  },
+  {
+   "check": "docket: 9 signature, 9 decision and 9 rationale fields, all empty (nothing chosen or signed on the operator's behalf)",
+   "pass": true
+  },
+  {
+   "check": "docket: every option table gives statistical, scientific and compute consequences, risks and required evidence",
+   "pass": true
+  },
+  {
+   "check": "docket: states no operator identified and decision log empty",
+   "pass": true
+  },
+  {
+   "check": "roadmap classifies every blocker X1-X16 exactly once",
+   "pass": true
+  },
+  {
+   "check": "roadmap gates valid; X8 is G∞ and NOT TESTABLE; X1-X3 not before review; G0 empty",
+   "pass": true
+  },
+  {
+   "check": "handoff blocker register equals the verified rev4 record (all 16 IDs and statuses)",
+   "pass": true
+  },
+  {
+   "check": "key numbers in the handoff, docket, roadmap and questions match the verified rev4 outputs",
+   "pass": true
+  },
+  {
+   "check": "docket complete-case figures match the output",
+   "pass": true
+  },
+  {
+   "check": "all backticked file references resolve",
+   "pass": true
+  },
+  {
+   "check": "Phase 1: rev4 head 884c80c verified 40/40 from an anonymous GitHub clone with remote checks",
+   "pass": true
+  },
+  {
+   "check": "884c80c is an ancestor of HEAD and only rev5_handoff* paths changed since (rev4, rev4 history, rev3, rev2, v1, Stage 14 untouched)",
+   "pass": true
+  },
+  {
+   "check": "rev3 and its audit history unchanged since 111107e",
+   "pass": true
+  },
+  {
+   "check": "Stage 14 tree identical to 171aca5",
+   "pass": true
+  },
+  {
+   "check": "rev4 manifest still verifies",
+   "pass": true
+  },
+  {
+   "check": "rev3 manifest still verifies",
+   "pass": true
+  },
+  {
+   "check": "rev2 manifest still verifies",
+   "pass": true
+  },
+  {
+   "check": "Stage 14 evidence manifest still verifies",
+   "pass": true
+  },
+  {
+   "check": "rev4 record still says nothing authorized, nothing run, no reviewers",
+   "pass": true
+  },
+  {
+   "check": "no credentials or private keys added since 884c80c",
+   "pass": true
+  },
+  {
+   "check": "remote: handoff branch head equals the checked-out commit",
+   "pass": true
+  },
+  {
+   "check": "remote: rev4 branch unchanged (884c80c)",
+   "pass": true
+  },
+  {
+   "check": "remote: rev3 branch unchanged (111107e)",
+   "pass": true
+  },
+  {
+   "check": "remote: Stage 14 branch unchanged (171aca5)",
+   "pass": true
+  },
+  {
+   "check": "remote: main unchanged (7a138be)",
+   "pass": false,
+   "detail": "8d5794d04188cc906ccc46b09b8f0f6463a95ac9"
+  },
+  {
+   "check": "working tree clean",
+   "pass": true
+  }
+ ]
+}

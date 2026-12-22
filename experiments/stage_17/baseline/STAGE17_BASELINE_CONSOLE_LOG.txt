@@ -1,0 +1,60 @@
+== remote heads
+171aca5dc2006e7901f456578753026236a63076	refs/heads/campaign-governed-rsi-stage14-2026-12-21
+884c80cf8c3eda6ea85860d928e393a90295d89d	refs/heads/campaign-governed-rsi-stage15-rev4-review-2026-12-22
+e96baed1957b8867a09781d3c510ecd1bcb1f74b	refs/heads/campaign-governed-rsi-stage15-rev5-handoff-2026-12-22
+111107e78ef323bd7726e0e29b871917e8608242	refs/heads/campaign-governed-rsi-stage15-review-2026-12-21
+a7e0d06bb61d084885254bbccca819eb39bc2f16	refs/heads/campaign-governed-rsi-stage16-review-2026-12-22
+b66229850da9fdf0effa657ac15b6d062f6588ca	refs/heads/docs-stage15-rev5-public-status-2026-12-22
+8d5794d04188cc906ccc46b09b8f0f6463a95ac9	refs/heads/main
+== config:0 HOME:0 pycache:0
+origin/main 8d5794d04188cc906ccc46b09b8f0f6463a95ac9 parent b66229850da9fdf0effa657ac15b6d062f6588ca
+origin/docs-stage15-rev5-public-status-2026-12-22 b66229850da9fdf0effa657ac15b6d062f6588ca parent 8e4c908240ddc9f1b4d8894a62066d2b300d369b
+origin/campaign-governed-rsi-stage16-review-2026-12-22 a7e0d06bb61d084885254bbccca819eb39bc2f16 parent 192ec3f806efdc68472250f74a784a1877484268
+origin/campaign-governed-rsi-stage15-rev5-handoff-2026-12-22 e96baed1957b8867a09781d3c510ecd1bcb1f74b parent 1dfcb213a49fab7a2387813c179189fd37473e8a
+origin/campaign-governed-rsi-stage15-rev4-review-2026-12-22 884c80cf8c3eda6ea85860d928e393a90295d89d parent ff62df43ab6d23971deddff86e9b737d641e2f74
+origin/campaign-governed-rsi-stage15-review-2026-12-21 111107e78ef323bd7726e0e29b871917e8608242 parent 56f836ea956be1f97b1f4b07dfb5fe8ed7475837
+origin/campaign-governed-rsi-stage14-2026-12-21 171aca5dc2006e7901f456578753026236a63076 parent 84866c6276ad1a1e9e2b196aa0c52aaad1e59aa9
+main first-parent chain:
+  8d5794d04188cc906ccc46b09b8f0f6463a95ac9 b66229850da9fdf0effa657ac15b6d062f6588ca Investor portal: Stage 16 review-preparation status (documents only; nothing run, froz
+  b66229850da9fdf0effa657ac15b6d062f6588ca 8e4c908240ddc9f1b4d8894a62066d2b300d369b Docs only: state Stage 15 rev5 handoff status exactly on README, investor portal and e
+  8e4c908240ddc9f1b4d8894a62066d2b300d369b 7a138bed36880f92a1f70f0ff16bd1a6be408a74 README and investor portal: Stage 15 rev4 review and rev5 external-review handoff stat
+  7a138bed36880f92a1f70f0ff16bd1a6be408a74 c706809c287c6fcfbdce33d6197ab6498e2eb262 Evidence index: Stage 15 rev3 review proposal (NOT FROZEN, NOT AUTHORIZED; second-orde
+b66229850da9fdf0effa657ac15b6d062f6588ca ancestor of origin/main: yes
+7a138bed36880f92a1f70f0ff16bd1a6be408a74 ancestor of origin/main: yes
+a7e0d06 ancestor of origin/main: NO
+e96baed ancestor of a7e0d06: yes
+884c80c ancestor of e96baed: yes
+111107e ancestor of 884c80c: yes
+171aca5 ancestor of 111107e: yes
+rev2 location: experiments/stage_15_proposal/rev2 experiments/stage_15_proposal/rev3 experiments/stage_15_proposal/rev3_audit_history 
+== main diff since 7a138be (paths):
+EVIDENCE_INDEX.md
+README.md
+investors/CLAIMS_AND_LIMITS.md
+investors/EVIDENCE_CATALOG.md
+investors/KEY_FINDINGS.md
+investors/README.md
+investors/VERIFY.md
+verification/SHA256SUMS.txt
+== docs branch diff vs its parent 8e4c908:
+ EVIDENCE_INDEX.md           | 2 ++
+ README.md                   | 4 ++++
+ investors/KEY_FINDINGS.md   | 3 ++-
+ investors/README.md         | 6 +++++-
+ verification/SHA256SUMS.txt | 4 ++--
+ 5 files changed, 15 insertions(+), 4 deletions(-)
+== manifests
+rev4 OK
+rev3 OK
+rev2 OK
+stage14 OK
+rev5 OK
+stage16 OK
+== verify16 --remote
+rc=0
+a7e0d06bb61d084885254bbccca819eb39bc2f16 43 / 43
+== verify15_rev5 --remote at e96baed
+rc=1
+e96baed1957b8867a09781d3c510ecd1bcb1f74b 39 / 40
+FAIL remote: main unchanged (7a138be) 8d5794d04188cc906ccc46b09b8f0f6463a95ac9
+status:0 pycache:0

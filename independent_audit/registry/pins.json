@@ -1,0 +1,121 @@
+{
+ "note": "Trust root of the audit. Each pin is a full commit id; the kit re-hashes every object it reads, so a pinned commit fully determines the content audited. An auditor should confirm these ids against GitHub (`--network`) and against the commit ids printed in the project's published reports.",
+ "repositories": {
+  "cain-42-rsi-x": {
+   "url": "https://github.com/cainstudio/cain-42-rsi-x.git"
+  },
+  "cain42-hda1-stream-v2-rsi-evidence": {
+   "url": "https://github.com/cainstudio/cain42-hda1-stream-v2-rsi-evidence.git"
+  }
+ },
+ "pins": {
+  "stage12": {
+   "repo": "cain-42-rsi-x",
+   "branch": "campaign-governed-rsi-stage12-2026-12-21",
+   "commit": "9efed0e8d12cb24c92a90a7b8de5823f2b3c34a2",
+   "parent": "0a040439c83626a3061c72cbcb846dd2a54b13b9",
+   "subject_prefix": "Stage 12: preregistered confirmatory results (frozen at 0a04",
+   "mutable_branch": false
+  },
+  "stage13": {
+   "repo": "cain-42-rsi-x",
+   "branch": "campaign-governed-rsi-stage13-2026-12-21",
+   "commit": "3f626d52df8ff55cc6447eaf8cef4287922f60a2",
+   "parent": "4f87520a75b07bfcab59f5c409c0f193d0a3acfa",
+   "subject_prefix": "Stage 13: confirmatory results (frozen at 1fe732d, resumed a",
+   "mutable_branch": false
+  },
+  "stage14": {
+   "repo": "cain-42-rsi-x",
+   "branch": "campaign-governed-rsi-stage14-2026-12-21",
+   "commit": "171aca5dc2006e7901f456578753026236a63076",
+   "parent": "84866c6276ad1a1e9e2b196aa0c52aaad1e59aa9",
+   "subject_prefix": "Stage 14 publication repair: full manifest of every final fi",
+   "mutable_branch": false
+  },
+  "stage15_rev3_and_rev2": {
+   "repo": "cain-42-rsi-x",
+   "branch": "campaign-governed-rsi-stage15-review-2026-12-21",
+   "commit": "111107e78ef323bd7726e0e29b871917e8608242",
+   "parent": "56f836ea956be1f97b1f4b07dfb5fe8ed7475837",
+   "subject_prefix": "Stage 15 rev3: record anonymous fresh-clone verifier run 2 (",
+   "mutable_branch": false
+  },
+  "stage15_rev4": {
+   "repo": "cain-42-rsi-x",
+   "branch": "campaign-governed-rsi-stage15-rev4-review-2026-12-22",
+   "commit": "884c80cf8c3eda6ea85860d928e393a90295d89d",
+   "parent": "ff62df43ab6d23971deddff86e9b737d641e2f74",
+   "subject_prefix": "Stage 15 rev4: record post-publication anonymous GitHub clon",
+   "mutable_branch": false
+  },
+  "stage15_rev5": {
+   "repo": "cain-42-rsi-x",
+   "branch": "campaign-governed-rsi-stage15-rev5-handoff-2026-12-22",
+   "commit": "e96baed1957b8867a09781d3c510ecd1bcb1f74b",
+   "parent": "1dfcb213a49fab7a2387813c179189fd37473e8a",
+   "subject_prefix": "Stage 15 rev5 handoff: record verifier runs (local 35/35, an",
+   "mutable_branch": false
+  },
+  "stage16": {
+   "repo": "cain-42-rsi-x",
+   "branch": "campaign-governed-rsi-stage16-review-2026-12-22",
+   "commit": "a7e0d06bb61d084885254bbccca819eb39bc2f16",
+   "parent": "192ec3f806efdc68472250f74a784a1877484268",
+   "subject_prefix": "Stage 16: record verifier runs (local 38/38, anonymous clone",
+   "mutable_branch": false
+  },
+  "main": {
+   "repo": "cain-42-rsi-x",
+   "branch": "main",
+   "commit": "8d5794d04188cc906ccc46b09b8f0f6463a95ac9",
+   "parent": "b66229850da9fdf0effa657ac15b6d062f6588ca",
+   "subject_prefix": "Investor portal: Stage 16 review-preparation status (documen",
+   "mutable_branch": true
+  },
+  "hda1_stream_v2": {
+   "repo": "cain42-hda1-stream-v2-rsi-evidence",
+   "branch": "main",
+   "commit": "192fc506d4a0fec1683c39421deb9b3e8ba7d16a",
+   "parent": "1262e885d5fcec0af8ebe2d6e2263317d85beb9c",
+   "subject_prefix": "Add a portable offline verifier (VERIFY.py) and verification",
+   "mutable_branch": true
+  },
+  "stage13_freeze": {
+   "repo": "cain-42-rsi-x",
+   "branch": "campaign-governed-rsi-stage13-2026-12-21",
+   "commit": "1fe732d367f16fef580a3ffcb7c70f16a2521e5d",
+   "parent": "9efed0e8d12cb24c92a90a7b8de5823f2b3c34a2",
+   "subject_prefix": "Stage 13: FREEZE preregistration, runner, scrambled placebo, in",
+   "mutable_branch": false,
+   "note": "historical freeze commit (not a branch head); audited directly",
+   "historical": true
+  }
+ },
+ "ancestry": [
+  [
+   "stage13_freeze",
+   "stage13"
+  ],
+  [
+   "stage14",
+   "stage15_rev3_and_rev2"
+  ],
+  [
+   "stage15_rev3_and_rev2",
+   "stage15_rev4"
+  ],
+  [
+   "stage15_rev4",
+   "stage15_rev5"
+  ],
+  [
+   "stage15_rev5",
+   "stage16"
+  ],
+  [
+   "stage13",
+   "stage14"
+  ]
+ ]
+}

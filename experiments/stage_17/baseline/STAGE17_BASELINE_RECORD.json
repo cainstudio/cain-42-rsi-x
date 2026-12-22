@@ -1,0 +1,83 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED",
+ "verified_from": "fresh anonymous GitHub clone, 2026-12-22 (console log: STAGE17_BASELINE_CONSOLE_LOG.txt)",
+ "heads": {
+  "main": [
+   "8d5794d04188cc906ccc46b09b8f0f6463a95ac9",
+   "b66229850da9fdf0effa657ac15b6d062f6588ca"
+  ],
+  "docs-stage15-rev5-public-status-2026-12-22": [
+   "b66229850da9fdf0effa657ac15b6d062f6588ca",
+   "8e4c908240ddc9f1b4d8894a62066d2b300d369b"
+  ],
+  "campaign-governed-rsi-stage16-review-2026-12-22": [
+   "a7e0d06bb61d084885254bbccca819eb39bc2f16",
+   "192ec3f806efdc68472250f74a784a1877484268"
+  ],
+  "campaign-governed-rsi-stage15-rev5-handoff-2026-12-22": [
+   "e96baed1957b8867a09781d3c510ecd1bcb1f74b",
+   "1dfcb213a49fab7a2387813c179189fd37473e8a"
+  ],
+  "campaign-governed-rsi-stage15-rev4-review-2026-12-22": [
+   "884c80cf8c3eda6ea85860d928e393a90295d89d",
+   "ff62df43ab6d23971deddff86e9b737d641e2f74"
+  ],
+  "campaign-governed-rsi-stage15-review-2026-12-21 (rev3; contains rev2)": [
+   "111107e78ef323bd7726e0e29b871917e8608242",
+   "56f836ea956be1f97b1f4b07dfb5fe8ed7475837"
+  ],
+  "campaign-governed-rsi-stage14-2026-12-21": [
+   "171aca5dc2006e7901f456578753026236a63076",
+   "84866c6276ad1a1e9e2b196aa0c52aaad1e59aa9"
+  ]
+ },
+ "ancestry": {
+  "171aca5 < 111107e < 884c80c < e96baed < a7e0d06": "VERIFIED",
+  "b662298 and 7a138be ancestors of main": "VERIFIED",
+  "a7e0d06 not in main": "VERIFIED (expected)",
+  "main first-parent chain": "8d5794d -> b662298 -> 8e4c908 -> 7a138be"
+ },
+ "stage16_report_reported_vs_verified": [
+  {
+   "reported": "verify16 local 38/38 and anonymous clone 38/38 (192ec3f)",
+   "verified": "VERIFIED: run2/run3 files present; rerun from anonymous GitHub clone at a7e0d06 with --remote 43/43"
+  },
+  {
+   "reported": "first run FAIL 34/38 preserved",
+   "verified": "VERIFIED: run1_local_aa1bd0d_FAIL_34of38.json present; aa1bd0d is the parent of 192ec3f ('wip stage16')"
+  },
+  {
+   "reported": "negative controls 35/38 and 34/38",
+   "verified": "VERIFIED: run4/run5 files present with those scores"
+  },
+  {
+   "reported": "rev5 verifier --remote now 39/40 (main moved to 8e4c908)",
+   "verified": "VERIFIED, and main has since moved further to 8d5794d; still 39/40, same single failing check"
+  },
+  {
+   "reported": "docs-only branch b662298, parent 8e4c908; not merged into main",
+   "verified": "Superseded: merged afterwards by fast-forward on the owner's explicit request; main now 8d5794d"
+  },
+  {
+   "reported": "D1-D9 unsigned and unanswered (section 2); 'makes D1-D7, then D8' (section 5)",
+   "verified": "VERIFIED D1-D9 empty in both documents; section 5 omits D9 (see STAGE17_D1_D9_RECONCILIATION.md)"
+  },
+  {
+   "reported": "X1-X7 and X9-X16 OPEN, X8 NOT TESTABLE",
+   "verified": "VERIFIED against the rev4 record"
+  },
+  {
+   "reported": "manifests of rev2-rev5 and Stage 14 verify",
+   "verified": "VERIFIED (all six manifests rechecked)"
+  },
+  {
+   "reported": "no experiment, pilot, calibration, oracle call, sealed-domain access, grant or freeze",
+   "verified": "Consistent with the repository (no new data or grant files in the Stage 16 diff); absence cannot be proven from the repository alone"
+  }
+ ],
+ "preserved_failures": [
+  "baseline/rev5_verifier_rerun_e96baed_remote_39of40_main_8d5794d.json",
+  "baseline/verify16_rerun_a7e0d06_remote_43of43.json (pass)"
+ ]
+}

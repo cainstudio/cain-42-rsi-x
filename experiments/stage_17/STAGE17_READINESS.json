@@ -1,0 +1,320 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED",
+ "source": [
+  "experiments/stage_16_review/BLOCKER_TRACEABILITY_MATRIX.json @ a7e0d06",
+  "experiments/stage_15_proposal/rev4/STAGE15_REV4_RECORD.json @ 884c80c"
+ ],
+ "rule": "No blocker moves to CLOSED because a document was created or a test passed. Gates unchanged from the rev5 roadmap; a change needs explicit approval by an independent reviewer and the operator.",
+ "no_blocker_prevents_review": true,
+ "blockers": [
+  {
+   "id": "X1",
+   "blocker": "Sealed evaluation domains do not exist",
+   "status": "OPEN",
+   "status_in_rev4_record": "OPEN",
+   "evidence": "experiments/stage_15_proposal/rev4/STAGE15_SEALED_DOMAIN_CUSTODY.md §4 (31/31 with a synthetic domain only) and §6 (what would close X1; no real domain generated)",
+   "required_action": "Recruit an independent domain author; operator generates sealed sets A and B on an operator-controlled host",
+   "action_type": "human and technical",
+   "responsible": "independent domain author + operator (custodian)",
+   "gate": "G3",
+   "prevents": [
+    "confirmatory execution"
+   ],
+   "prevents_review": false,
+   "legitimate_closing_evidence": "sets A and B exist on the operator host; salted commitments published; custody ledger signatures verify; canary and copy leak scans of the development tree clean; no development process can read the files (OS-UID test)",
+   "outside_current_budget": false,
+   "if_unresolved": "no transfer claim (R2T, R5) possible; Parts II-T and III cannot run"
+  },
+  {
+   "id": "X2",
+   "blocker": "No independent human operator",
+   "status": "OPEN",
+   "status_in_rev4_record": "OPEN",
+   "evidence": "experiments/stage_15_proposal/rev5_handoff/STAGE15_INDEPENDENT_OPERATOR_DECISION_DOCKET.md (decision log: none identified)",
+   "required_action": "Project owner recruits an independent operator (operator protocol §1-§3)",
+   "action_type": "human",
+   "responsible": "project owner (recruits); the operator",
+   "gate": "G1",
+   "prevents": [
+    "pilot authorization",
+    "preregistration",
+    "confirmatory execution"
+   ],
+   "prevents_review": false,
+   "legitimate_closing_evidence": "operator's conflict statement and public key published; a test statement signed by that key verifies; independence accepted in writing",
+   "outside_current_budget": false,
+   "if_unresolved": "no decision D1–D9 can be made; nothing can be authorized"
+  },
+  {
+   "id": "X3",
+   "blocker": "No external scientific review",
+   "status": "OPEN",
+   "status_in_rev4_record": "OPEN",
+   "evidence": "experiments/stage_15_proposal/rev5_handoff/STAGE15_EXTERNAL_REVIEW_QUESTIONS.md (review record: no external review has taken place)",
+   "required_action": "Project owner recruits and contacts an external reviewer with explicit authorization (recruitment procedure P1-P7)",
+   "action_type": "human",
+   "responsible": "project owner (recruits); external reviewer",
+   "gate": "G1",
+   "prevents": [
+    "pilot authorization",
+    "preregistration",
+    "confirmatory execution"
+   ],
+   "prevents_review": false,
+   "legitimate_closing_evidence": "a written review answering Q1–Q14 from a reviewer whose disclosure the operator accepted, published unedited with the authors' response and the dissent register",
+   "outside_current_budget": false,
+   "if_unresolved": "operator decisions would be made without independent criticism; the design stays an internal product"
+  },
+  {
+   "id": "X4",
+   "blocker": "Meaning of SUPPORTED not decided",
+   "status": "OPEN",
+   "status_in_rev4_record": "OPEN",
+   "evidence": "experiments/stage_15_proposal/rev4/STAGE15_DECISION_RULE_COMPARISON.md",
+   "required_action": "Operator decides D1 after reviewer advice (C2, Q4)",
+   "action_type": "human",
+   "responsible": "operator (decides), reviewer (Q4 advises)",
+   "gate": "G2",
+   "prevents": [
+    "preregistration",
+    "confirmatory execution"
+   ],
+   "prevents_review": false,
+   "legitimate_closing_evidence": "signed D1 record; preregistration text and public wording match the chosen rule",
+   "outside_current_budget": false,
+   "if_unresolved": "the meaning of any SUPPORTED verdict is undefined; preregistration cannot be frozen"
+  },
+  {
+   "id": "X5",
+   "blocker": "Variance proxies from Stage 14",
+   "status": "OPEN",
+   "status_in_rev4_record": "OPEN",
+   "evidence": "experiments/stage_15_proposal/rev4/STAGE15_INDEPENDENT_STATISTICAL_AUDIT.md §1 (SDs re-derived from Stage 14 only)",
+   "required_action": "Operator authorizes a pilot to measure variances; analysts re-derive power",
+   "action_type": "human and technical",
+   "responsible": "operator (authorizes pilot); analysts",
+   "gate": "G2",
+   "prevents": [
+    "preregistration",
+    "confirmatory execution"
+   ],
+   "prevents_review": false,
+   "legitimate_closing_evidence": "pilot SDs estimated from ≥ 40 replicates; n recomputed by the frozen rule, upward only; recomputation published",
+   "outside_current_budget": false,
+   "if_unresolved": "sample sizes rest on proxy variances; actual power unknown"
+  },
+  {
+   "id": "X6",
+   "blocker": "Gate false-retain rate not demonstrated",
+   "status": "OPEN",
+   "status_in_rev4_record": "OPEN",
+   "evidence": "experiments/stage_15_proposal/rev4/STAGE15_GATE_CALIBRATION_PROTOCOL.md; gate_calibration15_rev4_output.json",
+   "required_action": "Operator authorizes the clustered gate calibration run; reviewer assesses C3",
+   "action_type": "human and technical",
+   "responsible": "operator (authorizes); analysts",
+   "gate": "G2",
+   "prevents": [
+    "preregistration",
+    "confirmatory execution"
+   ],
+   "prevents_review": false,
+   "legitimate_closing_evidence": "calibration under the protocol: the clustered-null acceptance bound shows false-retain rate ≤ 5% at the prespecified confidence; record published",
+   "outside_current_budget": false,
+   "if_unresolved": "every retain-based endpoint in Parts I–III is uninterpretable"
+  },
+  {
+   "id": "X7",
+   "blocker": "New code not implemented",
+   "status": "OPEN",
+   "status_in_rev4_record": "OPEN",
+   "evidence": "experiments/stage_15_proposal/rev4/test_x7_contracts15.py output: fail-safe 12/12, implemented 0/12",
+   "required_action": "Separate authorization to write the 12 contracts' implementation; independent code review",
+   "action_type": "human and technical",
+   "responsible": "implementers, under separate authorization to write code",
+   "gate": "G1",
+   "prevents": [
+    "pilot authorization",
+    "preregistration",
+    "confirmatory execution"
+   ],
+   "prevents_review": false,
+   "legitimate_closing_evidence": "all 12 contract tests pass with real implementations; synthetic-fixture validation; A/A identity on fixtures",
+   "outside_current_budget": false,
+   "if_unresolved": "pilot cannot run"
+  },
+  {
+   "id": "X8",
+   "blocker": "H8 two hop; R6; any second-order claim",
+   "status": "NOT TESTABLE",
+   "status_in_rev4_record": "NOT TESTABLE",
+   "evidence": "experiments/stage_15_proposal/rev4/STAGE15_INDEPENDENT_STATISTICAL_AUDIT.md §8 (H8 power 0.321; 361 donors for 0.8)",
+   "required_action": "Owner and operator decide whether a budget large enough for H8 exists; reviewer assesses C7",
+   "action_type": "human",
+   "responsible": "operator + project owner (budget); reviewer (Q11: validity)",
+   "gate": "G∞",
+   "prevents": [
+    "any second-order claim (does not block the pilot)"
+   ],
+   "prevents_review": false,
+   "legitimate_closing_evidence": "a design that the reviewer judges a valid two-hop test, powered ≥ 0.8, authorized and funded",
+   "outside_current_budget": true,
+   "if_unresolved": "no second-order (R6) claim possible from Stage 15 under any outcome"
+  },
+  {
+   "id": "X9",
+   "blocker": "Seed twins in only 2 of 8 Part I cells",
+   "status": "OPEN",
+   "status_in_rev4_record": "OPEN",
+   "evidence": "experiments/stage_15_proposal/rev4/STAGE15_BLOCKER_REGISTER.md (seed twins in 2 of 8 cells)",
+   "required_action": "Operator decides seed-twin coverage (reviewer Q8, C1)",
+   "action_type": "human",
+   "responsible": "operator (decides), reviewer (Q8)",
+   "gate": "G2",
+   "prevents": [
+    "preregistration",
+    "confirmatory execution"
+   ],
+   "prevents_review": false,
+   "legitimate_closing_evidence": "signed decision either accepting 2-cell twins with stated limitation or authorizing twins in all cells",
+   "outside_current_budget": false,
+   "if_unresolved": "A/A noise estimated in only two cells"
+  },
+  {
+   "id": "X10",
+   "blocker": "Budget tier not authorized",
+   "status": "OPEN",
+   "status_in_rev4_record": "OPEN",
+   "evidence": "experiments/stage_15_proposal/rev4/STAGE15_PILOT_PROTOCOL.md; experiments/stage_15_proposal/rev3/05_RESOURCE_BUDGET.md",
+   "required_action": "Project owner and operator authorize a budget tier",
+   "action_type": "human",
+   "responsible": "project owner + operator",
+   "gate": "G1",
+   "prevents": [
+    "pilot authorization",
+    "preregistration",
+    "confirmatory execution"
+   ],
+   "prevents_review": false,
+   "legitimate_closing_evidence": "signed budget authorization for the pilot (10.31 M) and, separately, a confirmatory tier",
+   "outside_current_budget": false,
+   "if_unresolved": "nothing can run"
+  },
+  {
+   "id": "X11",
+   "blocker": "tau = 0.147 convention-dependent",
+   "status": "OPEN",
+   "status_in_rev4_record": "OPEN",
+   "evidence": "experiments/stage_15_proposal/rev4/STAGE15_THRESHOLD_CREDIT_SIGNATURE_ANALYSES.md §1",
+   "required_action": "Operator decides D2 (reviewer Q3)",
+   "action_type": "human",
+   "responsible": "operator (decides), reviewer (Q3)",
+   "gate": "G2",
+   "prevents": [
+    "preregistration",
+    "confirmatory execution"
+   ],
+   "prevents_review": false,
+   "legitimate_closing_evidence": "signed D2 record dated before any Stage 15 donor state is measured",
+   "outside_current_budget": false,
+   "if_unresolved": "Part III testability depends on an arbitrary convention"
+  },
+  {
+   "id": "X12",
+   "blocker": "Credit from multi-step mutations",
+   "status": "OPEN",
+   "status_in_rev4_record": "OPEN",
+   "evidence": "experiments/stage_15_proposal/rev4/STAGE15_THRESHOLD_CREDIT_SIGNATURE_ANALYSES.md §2",
+   "required_action": "Operator decides D3 (reviewer Q3/Q10)",
+   "action_type": "human",
+   "responsible": "operator (decides), reviewer (Q3/Q10)",
+   "gate": "G2",
+   "prevents": [
+    "preregistration",
+    "confirmatory execution"
+   ],
+   "prevents_review": false,
+   "legitimate_closing_evidence": "signed D3 record; if causal credit, implemented and validated under X7 rules",
+   "outside_current_budget": false,
+   "if_unresolved": "learning may be under-counted, biasing toward 'nothing learned'"
+  },
+  {
+   "id": "X13",
+   "blocker": "Library-overlap signature too coarse",
+   "status": "OPEN",
+   "status_in_rev4_record": "OPEN",
+   "evidence": "experiments/stage_15_proposal/rev4/STAGE15_THRESHOLD_CREDIT_SIGNATURE_ANALYSES.md §3; signature15_rev4_output.json",
+   "required_action": "Operator decides D4 (reviewer Q9)",
+   "action_type": "human",
+   "responsible": "operator (decides), reviewer (Q9)",
+   "gate": "G2",
+   "prevents": [
+    "preregistration",
+    "confirmatory execution"
+   ],
+   "prevents_review": false,
+   "legitimate_closing_evidence": "signed D4 record; chosen signature's false-match and false-separation rates on the 762 Stage 13 primitives published",
+   "outside_current_budget": false,
+   "if_unresolved": "U-vs-V (H4a) comparison confounded"
+  },
+  {
+   "id": "X14",
+   "blocker": "Multiplicity scope does not match the allocation (new)",
+   "status": "OPEN",
+   "status_in_rev4_record": "OPEN",
+   "evidence": "experiments/stage_15_proposal/rev4/STAGE15_INDEPENDENT_STATISTICAL_AUDIT.md §4",
+   "required_action": "Operator decides D5 (reviewer Q6, C4)",
+   "action_type": "human",
+   "responsible": "operator (decides), reviewer (Q6)",
+   "gate": "G2",
+   "prevents": [
+    "preregistration",
+    "confirmatory execution"
+   ],
+   "prevents_review": false,
+   "legitimate_closing_evidence": "signed D5 record; SAP text and every public claim state the error-control scope actually delivered",
+   "outside_current_budget": false,
+   "if_unresolved": "programme-wide error control is overstated"
+  },
+  {
+   "id": "X15",
+   "blocker": "Worst-case missing-data rule removes power (new)",
+   "status": "OPEN",
+   "status_in_rev4_record": "OPEN",
+   "evidence": "experiments/stage_15_proposal/rev4/STAGE15_INDEPENDENT_STATISTICAL_AUDIT.md §5",
+   "required_action": "Operator decides D6 (reviewer Q7, C5)",
+   "action_type": "human",
+   "responsible": "operator (decides), reviewer (Q7)",
+   "gate": "G1",
+   "prevents": [
+    "pilot authorization",
+    "preregistration",
+    "confirmatory execution"
+   ],
+   "prevents_review": false,
+   "legitimate_closing_evidence": "signed D6 record before the pilot; pilot integrity criteria reference it",
+   "outside_current_budget": false,
+   "if_unresolved": "small attrition can decide verdicts"
+  },
+  {
+   "id": "X16",
+   "blocker": "H2b and H5 underpowered (new)",
+   "status": "OPEN",
+   "status_in_rev4_record": "OPEN",
+   "evidence": "experiments/stage_15_proposal/rev4/STAGE15_INDEPENDENT_STATISTICAL_AUDIT.md §2",
+   "required_action": "Operator decides D7 (sample sizes) and owner the budget",
+   "action_type": "human",
+   "responsible": "operator (decides), project owner (budget)",
+   "gate": "G1",
+   "prevents": [
+    "pilot authorization",
+    "preregistration",
+    "confirmatory execution"
+   ],
+   "prevents_review": false,
+   "legitimate_closing_evidence": "signed D7 record; recomputed power ≥ 0.8 for every remaining confirmatory hypothesis, or hypotheses demoted in the prereg",
+   "outside_current_budget": false,
+   "if_unresolved": "R4 and R2T likely inconclusive even if true"
+  }
+ ]
+}
