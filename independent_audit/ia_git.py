@@ -8,6 +8,14 @@ from parsed parent lines. A git binary that returned altered content would there
 import hashlib, os, subprocess, zlib
 
 
+def clean_env():
+    """Environment for every git call: inherited GIT_* variables (GIT_DIR, GIT_OBJECT_DIRECTORY, alternates, namespaces,
+    replace-ref bases, config injection) are removed; no system or user config; no prompts; replace objects ignored (Stage 18)."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_TERMINAL_PROMPT="0", GIT_NO_REPLACE_OBJECTS="1", GIT_OPTIONAL_LOCKS="0")
+    return env
+
+
 class EvidenceError(Exception):
     """Raised when evidence is missing or fails an integrity check."""
 
@@ -27,7 +35,7 @@ class GitStore:
 
     def _proc(self):
         if self._p is None:
-            env = dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_TERMINAL_PROMPT="0")
+            env = clean_env()
             self._p = subprocess.Popen(["git", "-C", self.repo, "cat-file", "--batch"], stdin=subprocess.PIPE,
                                        stdout=subprocess.PIPE, env=env)
         return self._p

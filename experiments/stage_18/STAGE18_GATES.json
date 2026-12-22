@@ -1,0 +1,132 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED",
+ "gates": [
+  {
+   "id": "G01",
+   "gate": "Timestamped baseline saved before any change",
+   "needs_outside_party": false,
+   "status": "PASSED",
+   "evidence": "baseline/STAGE18_BASELINE_RECORD.json"
+  },
+  {
+   "id": "G02",
+   "gate": "Single workflow-approval manifest, no embedded constants, all scenarios as expected under three validators",
+   "needs_outside_party": false,
+   "status": "PASSED",
+   "evidence": "workflow_approval/WORKFLOW_SCENARIO_RESULTS.json; verify18 constant search"
+  },
+  {
+   "id": "G03",
+   "gate": "F1: RSI-SO-1 disposition follows the preregistered rule (rule unchanged)",
+   "needs_outside_party": false,
+   "status": "PASSED",
+   "evidence": "remediation/F1_*"
+  },
+  {
+   "id": "G04",
+   "gate": "F2: frozen-seed replay regenerates all published rows from two fresh clones",
+   "needs_outside_party": false,
+   "status": "PASSED",
+   "evidence": "hda_reproduction/replay_run_A/B.json (not independent)"
+  },
+  {
+   "id": "G05",
+   "gate": "F2: HDA repository reproduction instructions corrected in that repository",
+   "needs_outside_party": true,
+   "status": "BLOCKED",
+   "evidence": "needs the HDA repository owner's written authorization; patch prepared"
+  },
+  {
+   "id": "G06",
+   "gate": "F3: terminology register complete with proposed corrections",
+   "needs_outside_party": false,
+   "status": "PASSED",
+   "evidence": "remediation/F3_TERMINOLOGY_AUDIT.json"
+  },
+  {
+   "id": "G07",
+   "gate": "F3: public wording corrected on main, HDA and mission READMEs",
+   "needs_outside_party": true,
+   "status": "BLOCKED",
+   "evidence": "needs the owner's explicit authorization for each repository"
+  },
+  {
+   "id": "G08",
+   "gate": "F4: supplemental Stage 13 manifest record verified; original preserved",
+   "needs_outside_party": false,
+   "status": "PASSED",
+   "evidence": "registry/corrections; kit C03"
+  },
+  {
+   "id": "G09",
+   "gate": "F5: L1->L2 only where raw-data recalculation succeeded (kit C21)",
+   "needs_outside_party": false,
+   "status": "PASSED",
+   "evidence": "registry/claims.json; kit C21"
+  },
+  {
+   "id": "G10",
+   "gate": "Auditor hardening suite passes; historical 15/15 negative controls kept",
+   "needs_outside_party": false,
+   "status": "PASSED",
+   "evidence": "hostile/HOSTILE_RESULTS.json"
+  },
+  {
+   "id": "G11",
+   "gate": "Outsider benchmark: 3 fresh anonymous runs from GitHub with identical results",
+   "needs_outside_party": false,
+   "status": "PENDING",
+   "evidence": "benchmark/BENCHMARK_3_RUNS.json (run after publication)"
+  },
+  {
+   "id": "G12",
+   "gate": "Independent reproduction protocol published",
+   "needs_outside_party": false,
+   "status": "PASSED",
+   "evidence": "reproduction_protocol/INDEPENDENT_REPRODUCTION_PROTOCOL.md"
+  },
+  {
+   "id": "G13",
+   "gate": "Review package published; candidate register, contact log and responses empty",
+   "needs_outside_party": false,
+   "status": "PASSED",
+   "evidence": "review/"
+  },
+  {
+   "id": "G14",
+   "gate": "An organisationally independent reviewer is recruited",
+   "needs_outside_party": true,
+   "status": "BLOCKED",
+   "evidence": "NO INDEPENDENT REVIEWER RECRUITED. Contacting anyone needs explicit authorization"
+  },
+  {
+   "id": "G15",
+   "gate": "Any claim independently reproduced (L3)",
+   "needs_outside_party": true,
+   "status": "OPEN",
+   "evidence": "needs an independent party; none exists"
+  },
+  {
+   "id": "G16",
+   "gate": "Any claim independently replicated (L4)",
+   "needs_outside_party": true,
+   "status": "OPEN",
+   "evidence": "NO INDEPENDENT EXTERNAL REPLICATION COMPLETED."
+  },
+  {
+   "id": "G17",
+   "gate": "Public status unchanged; no claim above L2; no AGI/RSI/Level E/second-order upgrade",
+   "needs_outside_party": false,
+   "status": "PASSED",
+   "evidence": "registry; verify18 status checks"
+  }
+ ],
+ "counts": {
+  "PASSED": 11,
+  "PENDING": 1,
+  "OPEN": 2,
+  "BLOCKED": 3
+ },
+ "stage_advancement": "NOT ADVANCED: gates needing outside parties or authorization are not passed"
+}

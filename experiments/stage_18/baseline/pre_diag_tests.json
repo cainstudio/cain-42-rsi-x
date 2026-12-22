@@ -1,0 +1,215 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "scenarios": [
+  {
+   "scenario": "S1 nothing changed",
+   "original_rev5_remote_checks_pass": true,
+   "corrected_result": "PASS",
+   "classification": [
+    "MAIN_UNCHANGED"
+   ],
+   "expected": {
+    "original": true,
+    "corrected": "PASS",
+    "classification": [
+     "MAIN_UNCHANGED"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "scenario": "S2 legitimate docs-only update on main (the real 8e4c908/b662298/8d5794d case)",
+   "original_rev5_remote_checks_pass": false,
+   "corrected_result": "PASS",
+   "classification": [
+    "MAIN_DOCS_ONLY_UPDATE"
+   ],
+   "expected": {
+    "original": false,
+    "corrected": "PASS",
+    "classification": [
+     "MAIN_DOCS_ONLY_UPDATE"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "scenario": "S3 evidence file changed on main",
+   "original_rev5_remote_checks_pass": false,
+   "corrected_result": "FAIL",
+   "classification": [
+    "UNEXPECTED_MAIN_CHANGE"
+   ],
+   "expected": {
+    "original": false,
+    "corrected": "FAIL",
+    "classification": [
+     "UNEXPECTED_MAIN_CHANGE"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "scenario": "S4 new non-documentation file added on main",
+   "original_rev5_remote_checks_pass": false,
+   "corrected_result": "FAIL",
+   "classification": [
+    "UNEXPECTED_MAIN_CHANGE"
+   ],
+   "expected": {
+    "original": false,
+    "corrected": "FAIL",
+    "classification": [
+     "UNEXPECTED_MAIN_CHANGE"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "scenario": "S5 main history rewritten (same content, base no longer an ancestor)",
+   "original_rev5_remote_checks_pass": false,
+   "corrected_result": "FAIL",
+   "classification": [
+    "HISTORY_REWRITTEN"
+   ],
+   "expected": {
+    "original": false,
+    "corrected": "FAIL",
+    "classification": [
+     "HISTORY_REWRITTEN"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "scenario": "S6 protected review branch (rev4) moved",
+   "original_rev5_remote_checks_pass": false,
+   "corrected_result": "FAIL",
+   "classification": [
+    "PROTECTED_BRANCH_CHANGED"
+   ],
+   "expected": {
+    "original": false,
+    "corrected": "FAIL",
+    "classification": [
+     "PROTECTED_BRANCH_CHANGED"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "scenario": "S7 docs-only change that upgrades the public status",
+   "original_rev5_remote_checks_pass": false,
+   "corrected_result": "FAIL",
+   "classification": [
+    "STATUS_CHANGED"
+   ],
+   "expected": {
+    "original": false,
+    "corrected": "FAIL",
+    "classification": [
+     "STATUS_CHANGED"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "scenario": "S8 allow-listed status file deleted",
+   "original_rev5_remote_checks_pass": false,
+   "corrected_result": "FAIL",
+   "classification": [
+    "STATUS_CHANGED"
+   ],
+   "expected": {
+    "original": false,
+    "corrected": "FAIL",
+    "classification": [
+     "STATUS_CHANGED"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "scenario": "S9 rev5 branch reset to another commit",
+   "original_rev5_remote_checks_pass": false,
+   "corrected_result": "FAIL",
+   "classification": [
+    "PROTECTED_BRANCH_CHANGED"
+   ],
+   "expected": {
+    "original": false,
+    "corrected": "FAIL",
+    "classification": [
+     "PROTECTED_BRANCH_CHANGED"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "scenario": "S10 docs update that also edits evidence",
+   "original_rev5_remote_checks_pass": false,
+   "corrected_result": "FAIL",
+   "classification": [
+    "UNEXPECTED_MAIN_CHANGE"
+   ],
+   "expected": {
+    "original": false,
+    "corrected": "FAIL",
+    "classification": [
+     "UNEXPECTED_MAIN_CHANGE"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "scenario": "S11 audit workflow added to main with exactly its pinned content",
+   "original_rev5_remote_checks_pass": false,
+   "corrected_result": "PASS",
+   "classification": [
+    "MAIN_DOCS_ONLY_UPDATE"
+   ],
+   "expected": {
+    "original": false,
+    "corrected": "PASS",
+    "classification": [
+     "MAIN_DOCS_ONLY_UPDATE"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "scenario": "S12 audit workflow on main with altered content",
+   "original_rev5_remote_checks_pass": false,
+   "corrected_result": "FAIL",
+   "classification": [
+    "UNEXPECTED_MAIN_CHANGE"
+   ],
+   "expected": {
+    "original": false,
+    "corrected": "FAIL",
+    "classification": [
+     "UNEXPECTED_MAIN_CHANGE"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "scenario": "S13 a different workflow file added to main",
+   "original_rev5_remote_checks_pass": false,
+   "corrected_result": "FAIL",
+   "classification": [
+    "UNEXPECTED_MAIN_CHANGE"
+   ],
+   "expected": {
+    "original": false,
+    "corrected": "FAIL",
+    "classification": [
+     "UNEXPECTED_MAIN_CHANGE"
+    ]
+   },
+   "as_expected": true
+  }
+ ],
+ "passed": 13,
+ "total": 13
+}

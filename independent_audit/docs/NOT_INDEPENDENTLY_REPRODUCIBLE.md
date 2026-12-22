@@ -7,16 +7,17 @@
 | Claim | What blocks L2 | What would unblock it |
 |---|---|---|
 | S14-A5 (paired arms did not share randomness) | needs re-execution of the CAIN engine with altered RNG tags | an auditor running the public Stage 14 code themselves, or an independent reimplementation |
-| S12-SO (Stage 12) | not implemented in this kit | recompute Stage 12 statistics from its lineage records |
-| RSIX-LINEAGE, RSIX-SOLVER, RSIX-SO, RSIX-COMPOUND, RSIX-TRANSFER, RSIX-INVENTION | not implemented; the main-branch result files are summaries, and their mapping to raw per-task scores is not documented | a documented schema linking summaries to raw scores, then recomputation |
-| S15-PROP | no Stage 15 result exists; rev4 power simulations are not re-run here | not applicable (no experiment) |
-| HDA1-CONF | raw HDA-1 confirmatory rows are in `cain-42-rsi-mission-2026-12-12`, outside the pinned package | add that repository to the pins and recompute |
+| RSIX-LINEAGE | a lineage is a structural record (6 inheritance entries); there is no statistic to recalculate | not applicable beyond integrity |
+| RSIX-TRANSFER | transfer scores are published as means only (no per-seed values) | publication of per-seed transfer scores |
+| RSIX-INVENTION | "invented" vs "adopted" counts are provenance assertions that need the CAIN engine to re-derive | an independent re-run of the invention engine |
+| S15-PROP | no Stage 15 result exists | not applicable (no experiment) |
+
+Raised to L2 in Stage 18 by check C21: HDA1-CONF (600 raw rows from `cain-42-rsi-mission-2026-12-12`), S12-SO (H11 from 260 calibration rows; H3-H9 from per-lineage values), RSIX-SOLVER, RSIX-SO, RSIX-COMPOUND (per-seed / per-episode values). Their limitations are recorded in `registry/claims.json`.
 
 ## Steps no claim has passed (all claims)
 
-- **L3, methodology independently implemented.** None of the search engines, gates, credit rules or task generators is reimplemented. An outsider can read and run the public CAIN code, but that is running CAIN, not independent implementation.
-- **L4, fresh reproduction.** Needs oracle compute and, under project governance, authorization. Not attempted.
-- **L5, independent external replication.** Needs an independent group. None exists for any claim.
+- **L3, independently reproduced.** No independent party has re-run any experiment. The Stage 18 frozen-seed replay of RSI-SO-1 (160/160 rows identical) was run by the authoring AI system on CAIN's own code, so it is not L3.
+- **L4, independently replicated.** Needs an independent group with its own experiment. None exists for any claim.
 
 ## Limits inside the L2 claims
 

@@ -1,0 +1,41 @@
+{
+ "tool": "F1_rso1_rule_check.py",
+ "imports": "Python standard library only",
+ "hda_commit": "192fc506d4a0fec1683c39421deb9b3e8ba7d16a",
+ "prereg_sha256": "638b84a8bbd7a9a96cd55e123220950435496299d602b1cf2078d3b910d75744",
+ "prereg_sha256_cited_by_results": "638b84a8bbd7a9a96cd55e123220950435496299d602b1cf2078d3b910d75744",
+ "preregistered_rule_verbatim": "SECOND_ORDER_RSI_SUPPORTED iff mean(final_all_solve_rate diff) >= 0.04 AND 95% t-CI lower bound > 0 AND full_ops_ratio <= 1.15 AND zero false positives AND cold_start_p_final_solve mean diff > 0 (CI lower bound > 0). Otherwise honestly report PARTIAL or SECOND_ORDER_RSI_NOT_SUPPORTED.",
+ "recomputed": {
+  "final_solve": {
+   "n": 20,
+   "mean": 0.01999995,
+   "ci95_t": [
+    -0.02481611193041736,
+    0.06481601193041736
+   ]
+  },
+  "cold_start_p_final_solve": {
+   "n": 20,
+   "mean": 0.07777775,
+   "ci95_t": [
+    0.02156738961788262,
+    0.1339881103821174
+   ]
+  },
+  "full_ops_ratio": 1.0856476928523662,
+  "false_positives_treatment": 0
+ },
+ "conditions": {
+  "1 mean(final_all_solve_rate diff) >= 0.04": false,
+  "2 95% t-CI lower bound > 0": false,
+  "3 full_ops_ratio <= 1.15": true,
+  "4 zero false positives": true,
+  "5 cold_start_p_final_solve mean diff > 0 and CI lower bound > 0": true
+ },
+ "conditions_met": 3,
+ "SUPPORTED_reached": false,
+ "published_verdict": "SECOND_ORDER_RSI_PARTIALLY_SUPPORTED",
+ "what_the_rule_permits_when_not_supported": "'Otherwise honestly report PARTIAL or SECOND_ORDER_RSI_NOT_SUPPORTED': two labels, no criterion between them",
+ "stage18_disposition": "NOT SUPPORTED",
+ "disposition_reason": "The preregistered SUPPORTED outcome is not reached (primary effect below SESOI, CI includes 0). The rule names no criterion for PARTIAL, so choosing it was not governed by the preregistration. The conservative reading is NOT SUPPORTED, which matches the programme status SECOND-ORDER RSI: NOT SUPPORTED. The published artifact is not altered."
+}

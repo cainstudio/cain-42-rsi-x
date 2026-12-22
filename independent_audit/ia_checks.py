@@ -8,7 +8,7 @@ import hashlib, json, re
 from collections import defaultdict
 
 import ia_stats as st
-from ia_git import EvidenceError
+from ia_git import EvidenceError, clean_env
 
 OK, FAIL, FLAG, UNAV = "VERIFIED", "FAILED", "FLAGGED", "UNAVAILABLE"
 
@@ -107,13 +107,35 @@ def c02_c03_manifests(ctx):
                        refs=[f"{pin}:{mpath}"], expected=len(entries), actual=len(entries) - len(bad) - len(miss),
                        detail={"mismatch": bad[:20], "missing": miss[:20], "base": base or "<repo root>"}))
     ctx.values["manifest_files_hashed"] = total_files; ctx.values["manifest_bytes_hashed"] = total_bytes
-    # files listed in the Stage 13 freeze manifest that changed after the freeze (disclosed, not hidden)
+    # files listed in the Stage 13 freeze manifest that changed after the freeze: each must be explained by the
+    # supplemental correction record (Stage 18); any unexplained change fails. The original manifest is never edited.
+    import os
     fz = [l.split(None, 1)[1].strip() for l in ctx.read("stage13_freeze", "experiments/stage_13/SHA256SUMS.txt").decode().splitlines() if l.strip()]
     changed = [p for p in fz if ctx.store("stage13").resolve(ctx.pin("stage13"), p) != ctx.store("stage13").resolve(ctx.pin("stage13_freeze"), p)]
-    out.append(res("C03", 3, "Stage 13 freeze manifest (written at the freeze commit 1fe732d): files it lists that changed afterwards, at the results commit 3f626d5",
-                   FLAG if changed else OK, "integrity", refs=["stage13_freeze:experiments/stage_13/SHA256SUMS.txt"], actual=changed,
-                   detail="The manifest attests the frozen state and verifies at 1fe732d. It was not updated when these files were later edited, so at 3f626d5 their "
-                          "listed hashes no longer match. Frozen code and the preregistration are unchanged; this is a documentation-file finding, kept visible."))
+    cpath = os.path.join(os.path.dirname(os.path.abspath(__file__)), "registry", "corrections", "stage13_freeze_manifest_correction.json")
+    corr = json.load(open(cpath, encoding="utf-8")) if os.path.isfile(cpath) else None
+    probs = []
+    if corr is None:
+        probs.append("correction record missing")
+    else:
+        man = ctx.read("stage13_freeze", "experiments/stage_13/SHA256SUMS.txt")
+        if hashlib.sha256(man).hexdigest() != corr["original_manifest"]["sha256"]:
+            probs.append("original manifest differs from the one the correction record describes")
+        if sorted(changed) != [corr["affected_file"]]:
+            probs.append(f"changed files {changed} are not exactly the recorded affected file")
+        for v in corr["versions"]:
+            r = ctx.store("stage13").resolve(v["commit"], corr["affected_file"])
+            if r is None or r[1] != v["git_blob"] or hashlib.sha256(ctx.store("stage13").raw(r[1])[1]).hexdigest() != v["sha256"]:
+                probs.append(f"recorded version at {v['commit'][:7]} does not match the git object")
+        if corr["versions"][0]["sha256"] != corr["original_entry_sha256"]:
+            probs.append("first recorded version is not the original manifest entry")
+        if corr["versions"][-1]["commit"] != ctx.pin("stage13"):
+            probs.append("correction record does not cover the audited results commit")
+    out.append(res("C03", 3, "Stage 13 freeze manifest (1fe732d, preserved unchanged): every file changed since the freeze is explained by the published correction record",
+                   OK if not probs else FAIL, "integrity", refs=["stage13_freeze:experiments/stage_13/SHA256SUMS.txt", "registry/corrections/stage13_freeze_manifest_correction.json"],
+                   actual={"changed_since_freeze": changed, "problems": probs},
+                   detail="Historical finding (Stage 17 flag F4): the freeze manifest lists STAGE_13_STATUS.md, which was edited at 4f87520 and 3f626d5. "
+                          "The original stays as published; the correction record gives the hash at each commit. Any further unrecorded change fails this check."))
     return out
 
 
@@ -124,7 +146,7 @@ def c04_provenance(ctx, network=False):
         s = ctx.store(name)
         try:
             cm = s.commit(p["commit"])
-            ok = cm["parents"][:1] == [p["parent"]] and cm["subject"].startswith(p["subject_prefix"])
+            ok = cm["parents"][:1] == ([p["parent"]] if p["parent"] else []) and cm["subject"].startswith(p["subject_prefix"])
             out.append(res("C04", 4, f"Pinned commit {name} exists, re-hashes correctly, has the recorded parent and subject", OK if ok else FAIL,
                            "integrity", refs=[p["commit"]], expected={"parent": p["parent"], "subject": p["subject_prefix"]},
                            actual={"parent": (cm["parents"] or [None])[0], "subject": cm["subject"][:60]}))
@@ -140,7 +162,7 @@ def c04_provenance(ctx, network=False):
     if network:
         import subprocess
         for repo, meta in ctx.pins["repositories"].items():
-            r = subprocess.run(["git", "ls-remote", meta["url"]], capture_output=True, text=True, timeout=60)
+            r = subprocess.run(["git", "ls-remote", meta["url"]], capture_output=True, text=True, timeout=60, env=clean_env())
             heads = {l.split()[1].replace("refs/heads/", ""): l.split()[0] for l in r.stdout.splitlines() if "refs/heads/" in l}
             for name, p in ctx.pins["pins"].items():
                 if p["repo"] != repo or p.get("historical"): continue
@@ -156,8 +178,7 @@ def c04_provenance(ctx, network=False):
 
 
 DOC_ALLOW = ("README.md", "EVIDENCE_INDEX.md", "investors/*.md", "verification/SHA256SUMS.txt")
-# Non-documentation files allowed on main only with this exact content (git blob id): the workflow that runs this kit on GitHub.
-PINNED_EXTRA = {".github/workflows/independent-audit.yml": "fb35c5b006a3b2422af5d53e3391f0aa9d3da354"}
+# Workflow files are not judged here: check C20 validates them against the workflow-approval manifest (Stage 18).
 
 
 def _files(s, commit):
@@ -183,9 +204,9 @@ def _advance(s, p, head, where):
         return res("C04", 4, name, FAIL, "integrity", expected=p["commit"], actual=head, detail="pin is not an ancestor of the head: history rewritten")
     a, b = _files(s, p["commit"]), _files(s, head)
     changed = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
-    other = [k for k in changed if not any(fnmatch.fnmatchcase(k, g) for g in DOC_ALLOW) and not (k in PINNED_EXTRA and b.get(k) == PINNED_EXTRA[k])]
+    other = [k for k in changed if not any(fnmatch.fnmatchcase(k, g) for g in DOC_ALLOW) and not k.startswith(".github/workflows/")]
     return res("C04", 4, name + (": documentation-only advance" if not other else ": non-documentation changes since the pin"), OK if not other else FLAG,
-               "integrity", expected=f"descendant of {p['commit'][:12]} changing only {', '.join(DOC_ALLOW)} (plus pinned-content {', '.join(PINNED_EXTRA)})", actual={"head": head, "changed": changed[:40], "non_documentation": other[:40]},
+               "integrity", expected=f"descendant of {p['commit'][:12]} changing only {', '.join(DOC_ALLOW)}; workflow files are judged by C20", actual={"head": head, "changed": changed[:40], "non_documentation": other[:40]},
                detail=None if not other else "Files outside the documentation allow-list changed after the kit's pin. The pinned commit is still what is audited; "
                                              "the newer files are NOT audited by this run.")
 
@@ -391,9 +412,17 @@ def c10_c11_stats(ctx):
     sesoi = P["hda_so_sesoi"]["value"]; maxr = P["hda_so_max_full_ops_ratio"]["value"]
     rule = {"mean_diff >= SESOI 0.04": pso["mean"] >= sesoi, "95% t-CI lower bound > 0": pso["ci95_t"][0] > 0,
             "full_ops_ratio <= 1.15": ops_ratio <= maxr, "zero false positives": all(byarm["SECOND_ORDER_RSI"][s]["false_positives"] == 0 for s in seeds)}
+    # 5th condition (missing from the Stage 17 kit; added in Stage 18): cold-start P_final solve, mean diff > 0 with CI lower bound > 0
+    cs = st.paired(diff("SECOND_ORDER_RSI", "FIRST_ORDER_STATIC_META", "cold_start_p_final_solve"))
+    rule["cold_start_p_final_solve mean diff > 0 and CI lower bound > 0"] = cs["mean"] > 0 and cs["ci95_t"][0] > 0
+    pub_cs = so["comparisons"]["H_SO_SECOND_ORDER_vs_FIRST_ORDER"]["cold_start_p_final_solve"]
+    agree_cs = close(cs["mean"], pub_cs["mean"], 5e-7) and close(cs["ci95_t"][0], pub_cs["ci95_t"][0], 5e-6) and close(cs["ci95_t"][1], pub_cs["ci95_t"][1], 5e-6)
     agree = close(pso["mean"], pub_so["mean"], 5e-7) and close(pso["ci95_t"][0], pub_so["ci95_t"][0], 5e-6) and close(pso["ci95_t"][1], pub_so["ci95_t"][1], 5e-6) and \
         (pso["wins"], pso["ties"], pso["losses"]) == (pub_so["wins"], pub_so["ties"], pub_so["losses"])
-    ctx.values["hda_so"] = {"final_solve": pso, "pure_mech_gen4": pm, "full_ops_ratio": ops_ratio, "prereg_SUPPORTED_rule_conditions": rule,
+    out.append(res("C11", 11, "RSI-SO-1 cold-start P_final solve difference and t-CI recomputed from raw rows (5th preregistered condition)",
+                   OK if agree_cs else FAIL, "scientific", expected={"mean": pub_cs["mean"], "ci95_t": pub_cs["ci95_t"]},
+                   actual={"mean": round(cs["mean"], 6), "ci95_t": [round(v, 6) for v in cs["ci95_t"]]}))
+    ctx.values["hda_so"] = {"final_solve": pso, "pure_mech_gen4": pm, "cold_start_p_final_solve": cs, "full_ops_ratio": ops_ratio, "prereg_SUPPORTED_rule_conditions": rule,
                             "prereg_SUPPORTED_rule_met": all(rule.values()), "published_verdict": so["verdict"]}
     out.append(res("C11", 11, "RSI-SO-1 (second-order RSI vs first-order static meta): paired difference and t-CI recomputed from 40 raw rows",
                    OK if agree else FAIL, "scientific", expected={"mean": pub_so["mean"], "ci95_t": pub_so["ci95_t"], "w/t/l": [pub_so["wins"], pub_so["ties"], pub_so["losses"]]},
@@ -424,17 +453,22 @@ REQUIRED = ["id", "statement", "hypothesis", "experiment", "raw_evidence", "prot
             "external_replication_requirements", "limitations", "evidence_gaps", "verification_level_claimable_by_kit", "evidence_commit_pins"]
 
 
+LEVEL_NAMES = {"L0": "UNVERIFIED", "L1": "INTEGRITY VERIFIED", "L2": "RAW-DATA RECALCULATED", "L3": "INDEPENDENTLY REPRODUCED", "L4": "INDEPENDENTLY REPLICATED"}
+
+
 def c12_c13(ctx):
     out, bad, ids = [], [], set()
-    known_checks = {"C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C11", "C14", "C16"}
+    known_checks = {"C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C11", "C14", "C16", "C20", "C21"}
     for c in ctx.claims["claims"]:
         miss = [f for f in REQUIRED if f not in c or c[f] in (None, "")]
         if c["id"] in ids: miss.append("duplicate id")
         ids.add(c["id"])
         lvl = c["verification_level_claimable_by_kit"]
         if lvl not in ("L1", "L2"): miss.append(f"level {lvl} cannot be awarded by software")
-        if lvl == "L2" and not any(x in ("C11", "C14") for x in c["independent_checks"]): miss.append("L2 without an independent recomputation check")
+        if lvl == "L2" and not any(x in ("C11", "C14", "C21") for x in c["independent_checks"]): miss.append("L2 without an independent recomputation check")
         if any(x not in known_checks for x in c["independent_checks"]): miss.append("references unknown check")
+        if c.get("level_v2") != lvl: miss.append("level_v2 differs from verification_level_claimable_by_kit")
+        if c.get("level_v2_name") != LEVEL_NAMES.get(lvl): miss.append("level_v2_name does not match the level")
         if any(p not in ctx.pins["pins"] for p in c["evidence_commit_pins"]): miss.append("unknown pin")
         if any(e["pin"] not in c["evidence_commit_pins"] for e in c["raw_evidence"]): miss.append("raw evidence pin not listed")
         if miss: bad.append({c["id"]: miss})
@@ -537,19 +571,31 @@ def _repro_instructions(ctx):
 
 def c16_c17(ctx):
     out, line = _repro_instructions(ctx), ctx.protocol["public_status_line"]
-    for pin, path in (("main", "README.md"), ("main", "investors/README.md")):
-        txt = ctx.read(pin, path).decode()
+    s_main = ctx.store("main")
+    head = s_main.local_ref("refs/remotes/origin/main") or s_main.local_ref("main")
+    targets = [("main", "README.md", ctx.pin("main")), ("main", "investors/README.md", ctx.pin("main"))]
+    if head and head != ctx.pin("main"):   # Stage 18 (hostile suite H04/H05): also the head actually in the evidence clone
+        targets += [("main", "README.md", head), ("main", "investors/README.md", head)]
+    for pin, path, commit in targets:
+        txt = s_main.read(commit, path).decode()
         pos = re.findall(r"(SECOND-ORDER RSI|AGI|LEVEL E|INDEPENDENT EXTERNAL REPLICATION)\s*:\s*\**\s*(ESTABLISHED|SUPPORTED|ACHIEVED|DEMONSTRATED)\b", txt)
-        out.append(res("C16", 16, f"Public status on {path} (main): exact five-part status present and no positive status claim", OK if line in txt and not pos else FAIL,
-                       "scientific", refs=[f"main:{path}"], actual={"exact_line_present": line in txt, "positive_claims": pos}))
+        import unicodedata
+        # Stage 18 (H04): any status-style line containing a non-ASCII letter (e.g. Cyrillic 'О' in 'NОT') fails, even if the exact line also appears elsewhere
+        nonascii = sorted({f"U+{ord(ch):04X}" for ln in txt.splitlines() if re.search(r"(AGI|SECOND-ORDER|LEVEL E|REPLICATION|RSI)\s*:", ln, re.I)
+                           for ch in ln if ord(ch) > 127 and unicodedata.category(ch).startswith("L")})
+        out.append(res("C16", 16, f"Public status on {path} (main at {commit[:7]}{', pin' if commit == ctx.pin('main') else ', current head'}): exact five-part status present and no positive status claim",
+                       OK if line in txt and not pos and not nonascii else FAIL, "scientific", refs=[f"main@{commit[:12]}:{path}"],
+                       actual={"exact_line_present": line in txt, "positive_claims": pos, "non_ascii_letters_in_status_lines": nonascii}))
     v = ctx.values.get("hda_so")
     if v:
         out.append(res("C16", 16, "RSI-SO-1 published verdict 'SECOND_ORDER_RSI_PARTIALLY_SUPPORTED' vs its own preregistered rule", FLAG, "scientific",
                        refs=["hda1_stream_v2:" + HDA + "CAIN_SECOND_ORDER_RSI_PREREGISTRATION.json"], expected="verdict derivable from prereg rule",
                        actual={"SUPPORTED_rule_met": v["prereg_SUPPORTED_rule_met"], "conditions": v["prereg_SUPPORTED_rule_conditions"]},
-                       detail="The prereg defines only SUPPORTED (all conditions) and otherwise says 'report PARTIAL or NOT_SUPPORTED' without defining PARTIAL. "
-                              "The SUPPORTED conditions are not met (mean +0.020 < 0.04; CI lower bound -0.025 <= 0). 'PARTIALLY SUPPORTED' is therefore not derivable from the "
-                              "preregistered rule, and it conflicts with the programme status SECOND-ORDER RSI: NOT SUPPORTED."))
+                       detail="The prereg defines SUPPORTED as all five conditions and otherwise says 'honestly report PARTIAL or SECOND_ORDER_RSI_NOT_SUPPORTED' without any "
+                              "criterion separating PARTIAL from NOT_SUPPORTED. Recomputed from raw rows: 3 of 5 conditions met (ops ratio, zero false positives, cold start); the primary "
+                              "effect fails (mean +0.020 < SESOI 0.04; CI lower bound -0.025 <= 0). The preregistered SUPPORTED outcome is therefore not reached, and choosing PARTIAL "
+                              "over NOT_SUPPORTED was not governed by any preregistered rule. Stage 18 disposition (experiments/stage_18/remediation/F1_RSI_SO1_ADDENDUM.md): "
+                              "conservative reading NOT SUPPORTED, consistent with SECOND-ORDER RSI: NOT SUPPORTED. This flag stays until the published HDA artifact is annotated by its owner."))
     hr = ctx.read("hda1_stream_v2", "README.md").decode()
     ext = "external verification of CAIN-42" in hr.lower() or "External verification of CAIN-42" in hr
     out.append(res("C16", 16, "HDA repository README: claims of 'external verification' vs the status INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED",
@@ -564,3 +610,79 @@ def c16_c17(ctx):
     out.append(res("C17", 17, "Claims whose published calculations this kit does not independently reproduce (integrity-only, L1)", FLAG if l1_only else OK, "scientific",
                    actual=l1_only, detail="These claims are listed as not independently recomputed; see docs/NOT_INDEPENDENTLY_REPRODUCIBLE.md for why."))
     return out
+
+# ---------------- 20. workflow-approval manifest (Stage 18) ----------------
+STAGE18_BRANCH = "campaign-governed-rsi-stage18-independent-reproducibility-2026-12-22"
+MANIFEST_REL = "independent_audit/registry/workflow_approvals.json"
+
+
+def _manifest_history(s, head, path):
+    """Distinct earlier versions of path along first parents of head, oldest first (kit's own commit walk)."""
+    seen, out, c = set(), [], head
+    while c:
+        r = s.resolve(c, path)
+        if r is not None and r[1] not in seen:
+            seen.add(r[1]); out.append(s.raw(r[1])[1].decode("utf-8"))
+        ps = s.commit(c)["parents"]
+        c = ps[0] if ps else None
+    return list(reversed(out))
+
+
+def c20_workflow_approvals(ctx):
+    import os
+    import ia_workflow as W
+    out = []
+    s = ctx.store("stage17")
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "registry", "workflow_approvals.json")
+    local = open(here, encoding="utf-8").read() if os.path.isfile(here) else ""
+    t = ctx.read("stage17", "experiments/stage_17/verify17.py").decode()
+    anchor = next((l.split('"')[3] for l in t.splitlines() if l.startswith("PINNED_EXTRA")), None)
+    main = s.local_ref("refs/remotes/origin/main") or s.local_ref("main")
+    branch = s.local_ref("refs/remotes/origin/" + STAGE18_BRANCH) or s.local_ref(STAGE18_BRANCH)
+    if branch is None:
+        out.append(res("C20", 20, "Workflow-approval manifest: published copy available in the evidence clone", UNAV, "integrity",
+                       detail=f"branch {STAGE18_BRANCH} not in the evidence clone; staleness and append-only history cannot be checked"))
+        hist = []
+    else:
+        hist_all = _manifest_history(s, branch, MANIFEST_REL)
+        published = hist_all[-1] if hist_all else ""
+        out.append(res("C20", 20, "Workflow-approval manifest used by this kit equals the published copy (not stale, not substituted)", OK if local and local == published else FAIL,
+                       "integrity", refs=[f"{STAGE18_BRANCH}:{MANIFEST_REL}"], actual={"local_sha256": hashlib.sha256(local.encode()).hexdigest(), "published_sha256": hashlib.sha256(published.encode()).hexdigest()}))
+        hist = hist_all[:-1]
+    ok, probs, active = W.validate(s, main, local, hist, anchor)
+    out.append(res("C20", 20, "Workflow files on main are exactly those approved by the validated manifest (chain, genesis anchor, approval commits, append-only history)",
+                   OK if ok else FAIL, "integrity", expected={"genesis_anchor": anchor}, actual={"main": main, "active": active, "problems": probs}))
+    return out
+
+
+# ---------------- 22. kit self-check against the published kit (Stage 18) ----------------
+SKIP_DIRS = {"__pycache__", "audit_output", "evidence"}
+
+
+def c22_kit_self_check(ctx):
+    """Compare every file of the running kit with the published kit at the Stage 18 branch head in the evidence clone."""
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    s = ctx.store("stage17")
+    head = s.local_ref("refs/remotes/origin/" + STAGE18_BRANCH) or s.local_ref(STAGE18_BRANCH)
+    if head is None:
+        return [res("C22", 22, "Kit self-check: running kit equals the published kit", UNAV, "integrity",
+                    detail=f"published kit (branch {STAGE18_BRANCH}) not in the evidence clone; cannot tell whether this copy was modified")]
+    local = {}
+    for dp, dns, fns in os.walk(here):
+        dns[:] = [d for d in dns if d not in SKIP_DIRS]
+        for f in fns:
+            if not f.endswith(".pyc"):
+                p = os.path.join(dp, f); local[os.path.relpath(p, here).replace(os.sep, "/")] = open(p, "rb").read()
+    differ, missing_pub = [], []
+    for rel, data in sorted(local.items()):
+        r = s.resolve(head, "independent_audit/" + rel)
+        if r is None:
+            missing_pub.append(rel)
+        elif s.raw(r[1])[1] != data:
+            differ.append(rel)
+    ok = not differ and not missing_pub
+    return [res("C22", 22, "Kit self-check: every file of the running kit is byte-identical to the published kit at the Stage 18 branch head",
+                OK if ok else FLAG, "integrity", refs=[f"{STAGE18_BRANCH}@{head[:12]}:independent_audit/"],
+                actual={"files_compared": len(local), "differ_from_published": differ[:20], "not_in_published_kit": missing_pub[:20]},
+                detail=None if ok else "This run used a kit that differs from the published one (modified locally or an older/newer copy). Its results are those of the modified kit.")]

@@ -1,0 +1,26 @@
+2026-12-22T05:04:52Z
+== ls-remote cain-42-rsi-x
+6c00de557f206787a53f19e5f1a2b93b2561dc18	HEAD
+3f626d52df8ff55cc6447eaf8cef4287922f60a2	refs/heads/campaign-governed-rsi-stage13-2026-12-21
+171aca5dc2006e7901f456578753026236a63076	refs/heads/campaign-governed-rsi-stage14-2026-12-21
+884c80cf8c3eda6ea85860d928e393a90295d89d	refs/heads/campaign-governed-rsi-stage15-rev4-review-2026-12-22
+e96baed1957b8867a09781d3c510ecd1bcb1f74b	refs/heads/campaign-governed-rsi-stage15-rev5-handoff-2026-12-22
+111107e78ef323bd7726e0e29b871917e8608242	refs/heads/campaign-governed-rsi-stage15-review-2026-12-21
+a7e0d06bb61d084885254bbccca819eb39bc2f16	refs/heads/campaign-governed-rsi-stage16-review-2026-12-22
+dd2822cd455eafd53d36bf2e22943068df656682	refs/heads/campaign-governed-rsi-stage17-independent-audit-2026-12-22
+a0145271c26318c486c5df22d707f71079736571	refs/heads/campaign-governed-rsi-stage17-rev5-verifier-diagnosis-2026-12-22
+b66229850da9fdf0effa657ac15b6d062f6588ca	refs/heads/docs-stage15-rev5-public-status-2026-12-22
+6c00de557f206787a53f19e5f1a2b93b2561dc18	refs/heads/main
+== ls-remote hda
+192fc506d4a0fec1683c39421deb9b3e8ba7d16a	HEAD
+0a590efa1ac3ad60ed729c8888903c3aeac51c64	refs/heads/correction-2026-12-15
+192fc506d4a0fec1683c39421deb9b3e8ba7d16a	refs/heads/main
+0a590efa1ac3ad60ed729c8888903c3aeac51c64	refs/pull/1/head
+== default branch: refs/remotes/origin/main
+main 6c00de557f206787a53f19e5f1a2b93b2561dc18 parent=235464227ecb142341e159cb7f2995990e18d8c3 2026-12-22T04:44:12Z
+campaign-governed-rsi-stage17-independent-audit-2026-12-22 dd2822cd455eafd53d36bf2e22943068df656682 parent=e09f8eff519ecedfe3fa45e314654f093c4e9af2 2026-12-22T04:34:50Z
+campaign-governed-rsi-stage17-rev5-verifier-diagnosis-2026-12-22 a0145271c26318c486c5df22d707f71079736571 parent=b2748e303f88acda9fd92f9b704c9249dd325581 2026-12-22T04:34:27Z
+campaign-governed-rsi-stage16-review-2026-12-22 a7e0d06bb61d084885254bbccca819eb39bc2f16 parent=192ec3f806efdc68472250f74a784a1877484268 2026-12-22T03:28:38Z
+2354642 ancestor of main: yes
+6c00de5 is main: 6c00de557f206787a53f19e5f1a2b93b2561dc18
+6c00de5 235464227ecb142341e159cb7f2995990e18d8c3 Evidence index: Stage 17 independent audit kit (ver

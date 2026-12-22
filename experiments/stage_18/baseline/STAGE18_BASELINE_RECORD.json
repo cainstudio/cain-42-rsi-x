@@ -1,0 +1,60 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "recorded_at": "2026-12-22T05:04:52Z",
+ "purpose": "State of every branch, repository and verifier before any Stage 18 change",
+ "remote": {
+  "cain-42-rsi-x": {
+   "main": "6c00de557f206787a53f19e5f1a2b93b2561dc18",
+   "stage17": "dd2822cd455eafd53d36bf2e22943068df656682",
+   "stage17_diagnosis": "a0145271c26318c486c5df22d707f71079736571",
+   "stage16": "a7e0d06bb61d084885254bbccca819eb39bc2f16",
+   "stage15_rev5": "e96baed1957b8867a09781d3c510ecd1bcb1f74b",
+   "stage15_rev4": "884c80cf8c3eda6ea85860d928e393a90295d89d",
+   "stage15_rev3": "111107e78ef323bd7726e0e29b871917e8608242",
+   "stage14": "171aca5dc2006e7901f456578753026236a63076",
+   "stage13": "3f626d52df8ff55cc6447eaf8cef4287922f60a2"
+  },
+  "cain42-hda1-stream-v2-rsi-evidence": {
+   "main": "192fc506d4a0fec1683c39421deb9b3e8ba7d16a"
+  },
+  "cain-42-rsi-mission-2026-12-12": {
+   "main": "a36493c69026baf0ebfb0b6d757682c315625097",
+   "tag cain42-rsi-2026-12-12": "ad6bbeb24a651274e612211507a2cb0e024d1dc7"
+  }
+ },
+ "verifiers_before_changes": {
+  "verify17 --remote": "44/44",
+  "negative_controls17": "all rejected",
+  "rev5 verifier --remote": "39/40 (only 'remote: main unchanged (7a138be)': stale pin, known since Stage 16)",
+  "verify16 --remote": "43/43",
+  "diagnosis tests": "13/13",
+  "diagnosis real-state check": "PASS (MAIN_DOCS_ONLY_UPDATE)",
+  "main offline_verifier": "65 checks, 0 errors",
+  "audit kit --all --fetch --network": "78 VERIFIED / 0 FAILED / 5 FLAGGED / 0 UNAVAILABLE; 15/15 negative controls; 26.1 s"
+ },
+ "open_flags_entering_stage18": [
+  "F1 RSI-SO-1 'PARTIALLY_SUPPORTED' not derivable from its prereg",
+  "F2 HDA reproduce.sh unusable by outsiders",
+  "F3 HDA README 'external verification' unverifiable",
+  "F4 Stage 13 freeze manifest stale entry for STAGE_13_STATUS.md",
+  "F5 ten claims integrity-only (L1)"
+ ],
+ "environment": {
+  "os": "Ubuntu 26.04.1 (Linux 7.0)",
+  "python": "3.14.4",
+  "git": "2.53.0",
+  "cpu": "Intel Xeon (Skylake), 6 vCPU",
+  "ram_gb": 15.8
+ },
+ "files": {
+  "baseline_console_2026-12-22T0504Z.txt": "79e5b61a6aabbcde2b381eb8fc14524e9a1aebf4ef1dc93ca50ad8620ccd8c0f",
+  "pre_diag_real.json": "5488841b26d54e675d71c27f6e608c86671a351aa0804ed9bb9c6f7b5f222a2c",
+  "pre_diag_tests.json": "228b95881df5d2f67de5a8ec58d97360afddd1fe50776ba4c1b946c59fb7a6d7",
+  "pre_kit_audit_report.json": "769c9a13c069ed50d56b3f966b2417d70cd922de99a8ac2bf48d7a28cefc429a",
+  "pre_nc17.json": "6c9a0a058a8c5d2427542d717c424296529a07959311ad2df69da6b99f1a5209",
+  "pre_offline.json": "3dc8f1befdf0e2c9f4ab612e627a882dee076a022eaad8852832e1959177d219",
+  "pre_rev5.json": "043c9d494fa4bd4f225260f17c450f5af494d81571df200edd81cf1958c1ab72",
+  "pre_v16.json": "a64e382cde4549a4f5a8e620fac71f40bb1b950e8bb78f977ef66af98a7a58b4",
+  "pre_verify17.json": "46f544cd101624b6975b345455718cff3aaaf9f693a69cab0864c25e73afab52"
+ }
+}

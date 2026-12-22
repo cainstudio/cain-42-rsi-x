@@ -1,13 +1,10 @@
 {
- "note": "Public repositories of the cainstudio GitHub account, listed anonymously via the GitHub API on 2026-12-22. Only the two repositories in registry/pins.json are audited by this kit. Every repository below is NOT AUDITED: no integrity, provenance or recomputation check has been run on it, and no claim made in it is covered by this kit's results. 'mentions_rsi_or_agi' marks names/descriptions that mention RSI, AGI, recursive or self-improvement claims.",
+ "note": "Public repositories of the cainstudio GitHub account, listed anonymously via the GitHub API on 2026-12-22. Only the three repositories in registry/pins.json (the third added in Stage 18) are audited by this kit. Every repository below is NOT AUDITED: no integrity, provenance or recomputation check has been run on it, and no claim made in it is covered by this kit's results. 'mentions_rsi_or_agi' marks names/descriptions that mention RSI, AGI, recursive or self-improvement claims.",
  "listed_at": "2026-12-22",
  "total_public_repositories": 1030,
- "audited": [
-  "cain-42-rsi-x",
-  "cain42-hda1-stream-v2-rsi-evidence"
- ],
- "not_audited_count": 1028,
- "mentions_rsi_or_agi_count": 565,
+ "audited": 3,
+ "not_audited_count": 1027,
+ "mentions_rsi_or_agi_count": 564,
  "not_audited": [
   {
    "name": ".github",
@@ -2731,12 +2728,6 @@
    "name": "cain-42-rsi-milestones-e500-plus",
    "pushed_at": "2026-12-16T03:34:04Z",
    "description": "CAIN-42 AGI–RSI evidence — sealed milestone studies from E500 onward.",
-   "mentions_rsi_or_agi": true
-  },
-  {
-   "name": "cain-42-rsi-mission-2026-12-12",
-   "pushed_at": "2026-12-18T12:02:27Z",
-   "description": "CAIN-42 RSI evidence: V2 beats the human-designed mechanism (+0.1389/+0.1478, 0.70x ops, 0 FP); verified primitive invention; second-order R",
    "mentions_rsi_or_agi": true
   },
   {
@@ -6176,6 +6167,18 @@
    "pushed_at": "2026-12-07T16:55:54Z",
    "description": "",
    "mentions_rsi_or_agi": false
+  }
+ ],
+ "audited_repositories": [
+  {
+   "name": "cain-42-rsi-x"
+  },
+  {
+   "name": "cain42-hda1-stream-v2-rsi-evidence"
+  },
+  {
+   "name": "cain-42-rsi-mission-2026-12-12",
+   "added": "Stage 18 (HDA-1 raw rows only)"
   }
  ]
 }

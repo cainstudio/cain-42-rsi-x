@@ -1,0 +1,106 @@
+--- a/src/cain_hda2_rsi/phase11_build_deliverables.py
++++ b/src/cain_hda2_rsi/phase11_build_deliverables.py
+@@ -19,7 +19,7 @@
+ import time
+ from typing import Any
+ 
+-REPO = pathlib.Path("/root/cain-studio-platform")
++REPO = pathlib.Path(__file__).resolve().parents[2]
+ OUT_DIR = REPO / "CAIN42_HDA1_RSI_MISSION_2026-12-11"
+ REPRO_DIR = OUT_DIR / "CAIN_REPRODUCTION_PACKAGE"
+ REPRO_DIR.mkdir(parents=True, exist_ok=True)
+--- a/src/cain_hda2_rsi/phase11_publish_all.py
++++ b/src/cain_hda2_rsi/phase11_publish_all.py
+@@ -27,7 +27,7 @@
+ import urllib.request
+ from typing import Any
+ 
+-REPO = pathlib.Path("/root/cain-studio-platform")
++REPO = pathlib.Path(__file__).resolve().parents[2]
+ MISSION_DIR = REPO / "CAIN42_HDA1_RSI_MISSION_2026-12-11"
+ STATUS_LINE = "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED"
+ GH_REPO_NAME = "cain42-hda1-stream-v2-rsi-evidence"
+--- a/src/cain_hda2_rsi/phase1_2_forensics.py
++++ b/src/cain_hda2_rsi/phase1_2_forensics.py
+@@ -22,7 +22,7 @@
+ import time
+ from typing import Any
+ 
+-REPO = pathlib.Path("/root/cain-studio-platform")
++REPO = pathlib.Path(__file__).resolve().parents[2]
+ sys.path.insert(0, str(REPO))
+ 
+ from cain.ksr81r import diagnosis as DIAG, domains as D, engine as E, meta as META, micro_ir as IR
+--- a/src/cain_hda2_rsi/phase3_frontier.py
++++ b/src/cain_hda2_rsi/phase3_frontier.py
+@@ -32,7 +32,7 @@
+ import time
+ from typing import Any
+ 
+-REPO = pathlib.Path("/root/cain-studio-platform")
++REPO = pathlib.Path(__file__).resolve().parents[2]
+ sys.path.insert(0, str(REPO))
+ 
+ from cain.ksr81r import domains as D, engine as E, meta as META, micro_ir as IR
+--- a/src/cain_hda2_rsi/phase4_inventor_eval.py
++++ b/src/cain_hda2_rsi/phase4_inventor_eval.py
+@@ -22,7 +22,7 @@
+ import time
+ from typing import Any
+ 
+-REPO = pathlib.Path("/root/cain-studio-platform")
++REPO = pathlib.Path(__file__).resolve().parents[2]
+ sys.path.insert(0, str(REPO))
+ 
+ from cain.ksr81r import domains as D, engine as E, micro_ir as IR
+--- a/src/cain_hda2_rsi/phase5_stream_v2_eval.py
++++ b/src/cain_hda2_rsi/phase5_stream_v2_eval.py
+@@ -39,7 +39,7 @@
+ import time
+ from typing import Any
+ 
+-REPO = pathlib.Path("/root/cain-studio-platform")
++REPO = pathlib.Path(__file__).resolve().parents[2]
+ sys.path.insert(0, str(REPO))
+ 
+ from cain.ksr81r import domains as D, engine as E, meta as META
+--- a/src/cain_hda2_rsi/primitive_inventor.py
++++ b/src/cain_hda2_rsi/primitive_inventor.py
+@@ -36,7 +36,7 @@
+ import time
+ from typing import Any
+ 
+-REPO = pathlib.Path("/root/cain-studio-platform")
++REPO = pathlib.Path(__file__).resolve().parents[2]
+ sys.path.insert(0, str(REPO))
+ 
+ from cain.ksr81r import diagnosis as DIAG, domains as D, micro_ir as IR
+--- a/src/cain_hda2_rsi/second_order_rsi.py
++++ b/src/cain_hda2_rsi/second_order_rsi.py
+@@ -37,7 +37,7 @@
+ import urllib.request
+ from typing import Any
+ 
+-REPO = pathlib.Path("/root/cain-studio-platform")
++REPO = pathlib.Path(__file__).resolve().parents[2]
+ sys.path.insert(0, str(REPO))
+ 
+ from cain.ksr81r import domains as D, engine as E, meta as META, micro_ir as IR
+--- a/src/cain_hda2_rsi/stream_v2.py
++++ b/src/cain_hda2_rsi/stream_v2.py
+@@ -30,7 +30,7 @@
+ from typing import Any
+ import pathlib
+ 
+-REPO = pathlib.Path("/root/cain-studio-platform")
++REPO = pathlib.Path(__file__).resolve().parents[2]
+ sys.path.insert(0, str(REPO))
+ 
+ from cain.ksr81r import diagnosis as DIAG, domains as D, engine as E, meta as META, micro_ir as IR
+--- /dev/null
++++ b/cain/hda2_rsi/__init__.py
+@@ -0,0 +1,4 @@
++"""Stage 18 portability shim (not part of the published package): the published code imports cain.hda2_rsi,
++but the modules are published under src/cain_hda2_rsi. This makes the import resolve there."""
++import pathlib
++__path__.append(str(pathlib.Path(__file__).resolve().parents[2] / "src" / "cain_hda2_rsi"))

@@ -1,0 +1,186 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "verifier": "verify17.py",
+ "head": "dd2822cd455eafd53d36bf2e22943068df656682",
+ "remote_checks": true,
+ "passed": 44,
+ "total": 44,
+ "checks": [
+  {
+   "check": "manifest: all 49 listed files present with matching SHA-256",
+   "pass": true
+  },
+  {
+   "check": "manifest covers every committed Stage 17 and audit-kit file",
+   "pass": true
+  },
+  {
+   "check": "readiness report and D1-D9 dashboard regenerate byte-identically from the Stage 16 / rev4 records",
+   "pass": true
+  },
+  {
+   "check": "claim registry document regenerates byte-identically from registry/claims.json",
+   "pass": true
+  },
+  {
+   "check": "dashboard lists exactly D1-D9 in order",
+   "pass": true
+  },
+  {
+   "check": "dashboard states are from EMPTY/PENDING/DECIDED/INVALIDATED",
+   "pass": true
+  },
+  {
+   "check": "no operator identity or key recorded (none exists)",
+   "pass": true
+  },
+  {
+   "check": "every decision EMPTY and NOT AUTHORIZED, with no decision text or signature (no qualified operator exists to sign)",
+   "pass": true
+  },
+  {
+   "check": "OPERATOR_ONBOARDING_AND_DECISION_PROCEDURE.md still defines D1-D9 (reconciliation premise)",
+   "pass": true
+  },
+  {
+   "check": "STAGE15_INDEPENDENT_OPERATOR_DECISION_DOCKET.md still defines D1-D9 (reconciliation premise)",
+   "pass": true
+  },
+  {
+   "check": "candidate register: every entry complete; ACCEPTED only with a published review file whose hash matches (currently empty)",
+   "pass": true
+  },
+  {
+   "check": "contact log: every entry authorized by a person and sent by a person (currently empty)",
+   "pass": true
+  },
+  {
+   "check": "no reviewer recorded as engaged: register and contact log are empty (Stage 17 contacted nobody)",
+   "pass": true
+  },
+  {
+   "check": "X1-X16 all present",
+   "pass": true
+  },
+  {
+   "check": "no blocker CLOSED; statuses equal the rev4 record (X8 NOT TESTABLE, all others OPEN)",
+   "pass": true
+  },
+  {
+   "check": "gates unchanged from the Stage 16 matrix",
+   "pass": true
+  },
+  {
+   "check": "all 8 Stage 17 documents carry the exact five-part status line",
+   "pass": true
+  },
+  {
+   "check": "all Stage 17 documents carry the REVIEW PROPOSAL marking",
+   "pass": true
+  },
+  {
+   "check": "all audit-kit documents carry the exact status line",
+   "pass": true
+  },
+  {
+   "check": "no positive AGI / Level E / second-order / external-replication status anywhere in Stage 17 or kit documents",
+   "pass": true
+  },
+  {
+   "check": "report does not claim 40/40 for rev5 except to deny it",
+   "pass": true
+  },
+  {
+   "check": "claim registry awards at most L2 (software cannot award L3-L5)",
+   "pass": true
+  },
+  {
+   "check": "audit kit imports only the Python standard library and its own modules",
+   "pass": true
+  },
+  {
+   "check": "since Stage 16 head a7e0d06: only additions, and only under experiments/stage_17/, independent_audit/ and INDEPENDENT_AUDIT.md",
+   "pass": true
+  },
+  {
+   "check": "HEAD descends from the Stage 16 head a7e0d06",
+   "pass": true
+  },
+  {
+   "check": "failed run preserved: rev5_verifier_rerun_e96baed_remote_39of40_main_8d5794d.json",
+   "pass": true
+  },
+  {
+   "check": "failed run preserved: rev5_verifier_rerun_e96baed_remote_39of40_FAIL_stale_main_pin.json",
+   "pass": true
+  },
+  {
+   "check": "failed run preserved: run1_local_aa1bd0d_FAIL_34of38.json",
+   "pass": true
+  },
+  {
+   "check": "failed run preserved: run5_FAIL_C00_caught_nonliteral_subprocess_in_new_fetch.json",
+   "pass": true
+  },
+  {
+   "check": "preserved rev5 rerun still records 39/40 with the stale-main failure",
+   "pass": true
+  },
+  {
+   "check": "no credentials or private keys added",
+   "pass": true
+  },
+  {
+   "check": "remote: Stage 17 branch head equals the checked-out commit",
+   "pass": true
+  },
+  {
+   "check": "remote: campaign-governed-rsi-stage16-review-2026-12-22 equals pinned a7e0d06",
+   "pass": true
+  },
+  {
+   "check": "remote: campaign-governed-rsi-stage15-rev5-handoff-2026-12-22 equals pinned e96baed",
+   "pass": true
+  },
+  {
+   "check": "remote: campaign-governed-rsi-stage15-rev4-review-2026-12-22 equals pinned 884c80c",
+   "pass": true
+  },
+  {
+   "check": "remote: campaign-governed-rsi-stage15-review-2026-12-21 equals pinned 111107e",
+   "pass": true
+  },
+  {
+   "check": "remote: campaign-governed-rsi-stage14-2026-12-21 equals pinned 171aca5",
+   "pass": true
+  },
+  {
+   "check": "remote: campaign-governed-rsi-stage17-rev5-verifier-diagnosis-2026-12-22 equals pinned a014527",
+   "pass": true
+  },
+  {
+   "check": "remote: main head present locally",
+   "pass": true
+  },
+  {
+   "check": "remote: main descends from 8d5794d (history not rewritten)",
+   "pass": true
+  },
+  {
+   "check": "remote: main changed only documentation paths (plus the audit workflow at its pinned content) since Stage 17 began",
+   "pass": true
+  },
+  {
+   "check": "remote: main:README.md carries the exact status line and no positive status claim",
+   "pass": true
+  },
+  {
+   "check": "remote: main:investors/README.md carries the exact status line and no positive status claim",
+   "pass": true
+  },
+  {
+   "check": "working tree clean",
+   "pass": true
+  }
+ ]
+}

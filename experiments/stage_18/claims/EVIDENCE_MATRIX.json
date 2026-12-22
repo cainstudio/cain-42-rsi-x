@@ -1,0 +1,430 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED",
+ "scale": {
+  "L0": "UNVERIFIED",
+  "L1": "INTEGRITY VERIFIED",
+  "L2": "RAW-DATA RECALCULATED",
+  "L3": "INDEPENDENTLY REPRODUCED",
+  "L4": "INDEPENDENTLY REPLICATED"
+ },
+ "counts": {
+  "L0": 0,
+  "L1": 5,
+  "L2": 12,
+  "L3": 0,
+  "L4": 0
+ },
+ "claims": [
+  {
+   "id": "S14-C1",
+   "statement": "After a lineage's first retain, the per-generation probability of a truth-verified retain falls from 0.472 to 0.0034 (1 of 295 generations).",
+   "level": "L2",
+   "level_name": "RAW-DATA RECALCULATED",
+   "stage18": "unchanged",
+   "basis": "",
+   "published_result": "f1 0.787->0.136; f2 0.914->0.525; f3 0.656->0.048; TR 0.472->0.0034; precision 45/46 vs 6/9",
+   "raw_evidence": [
+    "stage14:experiments/stage_14/data/replay_rep0.jsonl",
+    "stage14:experiments/stage_14/data/replay_reps1_7.jsonl"
+   ],
+   "kit_checks": [
+    "C08",
+    "C11",
+    "C14"
+   ],
+   "confounds": [
+    "Exploratory re-analysis of already-seen data",
+    "After-phase factors rest on very few events (f3: 1 of 21)",
+    "Truth suite is a finite sample"
+   ],
+   "limitations": "Exploratory; describes Stage 13 lineages only.",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  },
+  {
+   "id": "S14-LIB",
+   "statement": "Validated, scrambled and empty libraries were indistinguishable in confirmed retains (L1-L3 UNRESOLVED).",
+   "level": "L2",
+   "level_name": "RAW-DATA RECALCULATED",
+   "stage18": "unchanged",
+   "basis": "",
+   "published_result": "D1 0.0625, D2 0.1875, D3 0.125; all UNRESOLVED",
+   "raw_evidence": [
+    "stage14:experiments/stage_14/data/cf14/cf14_rows.jsonl"
+   ],
+   "kit_checks": [
+    "C08",
+    "C09",
+    "C11"
+   ],
+   "confounds": [
+    "Paired arms did not share proposal randomness (Stage 14 A5)",
+    "n = 32 per variant"
+   ],
+   "limitations": "Exploratory; underpowered for equivalence.",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  },
+  {
+   "id": "S14-A5",
+   "statement": "Stage 13's paired conditions did not share proposal randomness.",
+   "level": "L1",
+   "level_name": "INTEGRITY VERIFIED",
+   "stage18": "L1 -> L1",
+   "basis": "retained: Needs re-execution of the CAIN search engine with altered RNG tags; no raw data allows recalculation.",
+   "published_result": "C_EMPTY byte-identical to E only under E's RNG tag",
+   "raw_evidence": [
+    "stage14:experiments/stage_14/diagnostics/D14L_CF_ANALYSIS.json"
+   ],
+   "kit_checks": [
+    "C02"
+   ],
+   "confounds": [],
+   "limitations": "Integrity only.",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  },
+  {
+   "id": "S13-G1",
+   "statement": "The Stage 13 retention gate failed null calibration: 17 of 200 null generations falsely retained (8.5%, 95% CP [0.050, 0.133]).",
+   "level": "L2",
+   "level_name": "RAW-DATA RECALCULATED",
+   "stage18": "unchanged",
+   "basis": "",
+   "published_result": "G1 NOT SUPPORTED; 17/200",
+   "raw_evidence": [
+    "stage13:experiments/stage_13/evidence/main_1fe732d/RESULTS.json"
+   ],
+   "kit_checks": [
+    "C06",
+    "C11"
+   ],
+   "confounds": [
+    "Null rows may cluster by program (greedy/ucb1)"
+   ],
+   "limitations": "Raw rows are embedded in RESULTS.json (produced by CAIN), not separate run logs.",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  },
+  {
+   "id": "S13-P1R1",
+   "statement": "Stage 13: inheritance did not raise successful cycles (P1 mean diff 0.0) and improvement was not repeatable (R1 7/32).",
+   "level": "L2",
+   "level_name": "RAW-DATA RECALCULATED",
+   "stage18": "unchanged",
+   "basis": "",
+   "published_result": "P1 NOT SUPPORTED (0.0, lb -0.219); R1 NOT SUPPORTED (0.219, CP [0.093, 0.400])",
+   "raw_evidence": [
+    "stage13:experiments/stage_13/evidence/main_1fe732d/RESULTS.json",
+    "stage13:experiments/stage_13/evidence/main_1fe732d/auth_ledger.jsonl"
+   ],
+   "kit_checks": [
+    "C08",
+    "C11",
+    "C14"
+   ],
+   "confounds": [
+    "Arms did not share proposal randomness (S14-A5)",
+    "'successful' is CAIN's per-cycle classification"
+   ],
+   "limitations": "Per-cycle success labels are CAIN outputs; the kit recounts them but cannot re-derive them.",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  },
+  {
+   "id": "S13-GOV",
+   "statement": "Stage 13 ran under a signed grant and a hash-chained ledger; every checkpoint is committed in the ledger.",
+   "level": "L2",
+   "level_name": "RAW-DATA RECALCULATED",
+   "stage18": "unchanged",
+   "basis": "",
+   "published_result": "1795 events; 1792 generations; 2,998,272 oracle runs",
+   "raw_evidence": [
+    "stage13:experiments/stage_13/evidence/main_1fe732d/auth_ledger.jsonl",
+    "stage13:experiments/stage_13/evidence/main_1fe732d/grant_used.json",
+    "stage13:experiments/stage_13/evidence/main_1fe732d/authority_pubkey.hex"
+   ],
+   "kit_checks": [
+    "C14"
+   ],
+   "confounds": [
+    "The signing key is CAIN's; a valid signature proves key possession, not independence"
+   ],
+   "limitations": "Checkpoint hashes are compared, not recomputed (CAIN's checkpoint canonicalisation is not reimplemented).",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  },
+  {
+   "id": "S12-SO",
+   "statement": "Stage 12: repeatable second-order RSI not established (mixed/partial evidence).",
+   "level": "L2",
+   "level_name": "RAW-DATA RECALCULATED",
+   "stage18": "L1 -> L2",
+   "basis": "raw-data recalculation succeeded (C21)",
+   "published_result": "NOT ESTABLISHED",
+   "raw_evidence": [
+    "stage12:experiments/stage_12/STAGE_12_STATUS.md",
+    "stage12:experiments/stage_12/evidence/main_0a04043/RESULTS.json",
+    "stage12:experiments/stage_12/prereg/PREREGISTRATION.json"
+   ],
+   "kit_checks": [
+    "C02",
+    "C21"
+   ],
+   "confounds": [],
+   "limitations": "Not recomputed by this kit. Stage 18: Exact published p-values (CAIN's own bootstrap stream) are not reproduced; Holm decisions rely on them. Per-lineage cycle counts are CAIN's own classifications.",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  },
+  {
+   "id": "RSIX-LINEAGE",
+   "statement": "G0-G10 generation lineage exists (main evidence index: REPRODUCED LOCALLY / PUBLISHED)",
+   "level": "L1",
+   "level_name": "INTEGRITY VERIFIED",
+   "stage18": "L1 -> L1",
+   "basis": "retained: A lineage is a structural record (6 inheritance entries, G0-G5); there is no statistic to recalculate. Integrity only.",
+   "published_result": "published",
+   "raw_evidence": [
+    "main:TIMELINE.md",
+    "main:experiments/inheritance/inheritance.json"
+   ],
+   "kit_checks": [
+    "C01",
+    "C02"
+   ],
+   "confounds": [
+    "synthetic harness built by the same organisation"
+   ],
+   "limitations": "Integrity only.",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  },
+  {
+   "id": "RSIX-SOLVER",
+   "statement": "Solver improved over G0 in synthetic sealed suite (PARTIAL)",
+   "level": "L2",
+   "level_name": "RAW-DATA RECALCULATED",
+   "stage18": "L1 -> L2",
+   "basis": "raw-data recalculation succeeded (C21)",
+   "published_result": "PARTIAL",
+   "raw_evidence": [
+    "main:results/statistics/generational_comparison_g0_g10.json",
+    "main:results/statistics/g5_vs_g0.json"
+   ],
+   "kit_checks": [
+    "C01",
+    "C02",
+    "C21"
+   ],
+   "confounds": [
+    "synthetic harness built by the same organisation"
+   ],
+   "limitations": "Integrity only. Stage 18: F6: published p = 0.0 is unattainable with 5 seeds (exact minimum 1/32). Gain occurs entirely at G1 (G2-G9 per-seed identical to G1). CI method undocumented; kit's t-interval includes 0.",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  },
+  {
+   "id": "RSIX-SO",
+   "statement": "Second-order RSI in campaign 2 (INCONCLUSIVE / NOT SUPPORTED)",
+   "level": "L2",
+   "level_name": "RAW-DATA RECALCULATED",
+   "stage18": "L1 -> L2",
+   "basis": "raw-data recalculation succeeded (C21)",
+   "published_result": "INCONCLUSIVE / NOT SUPPORTED",
+   "raw_evidence": [
+    "main:experiments/campaign2/second_order_campaign2.json",
+    "main:experiments/campaign2/preregistration_campaign2.json"
+   ],
+   "kit_checks": [
+    "C01",
+    "C02",
+    "C21"
+   ],
+   "confounds": [
+    "synthetic harness built by the same organisation"
+   ],
+   "limitations": "Integrity only. Stage 18: Preregistration first committed together with the results (4d443f3); pre-results freezing cannot be shown from git.",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  },
+  {
+   "id": "RSIX-COMPOUND",
+   "statement": "Sustained compounding (NOT ESTABLISHED)",
+   "level": "L2",
+   "level_name": "RAW-DATA RECALCULATED",
+   "stage18": "L1 -> L2",
+   "basis": "raw-data recalculation succeeded (C21)",
+   "published_result": "NOT ESTABLISHED",
+   "raw_evidence": [
+    "main:experiments/campaign2/compounding_g0_g10.json"
+   ],
+   "kit_checks": [
+    "C01",
+    "C02",
+    "C21"
+   ],
+   "confounds": [
+    "synthetic harness built by the same organisation"
+   ],
+   "limitations": "Integrity only. Stage 18: Only 2 of 10 steps change anything.",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  },
+  {
+   "id": "RSIX-TRANSFER",
+   "statement": "Cross-domain transfer SCHED/ROUTE (listed evidence)",
+   "level": "L1",
+   "level_name": "INTEGRITY VERIFIED",
+   "stage18": "L1 -> L1",
+   "basis": "retained: Transfer scores are published as means only (no per-seed values), so no recalculation is possible.",
+   "published_result": "listed",
+   "raw_evidence": [
+    "main:experiments/campaign2/cross_domain_transfer.json"
+   ],
+   "kit_checks": [
+    "C01",
+    "C02"
+   ],
+   "confounds": [
+    "synthetic harness built by the same organisation"
+   ],
+   "limitations": "Integrity only.",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  },
+  {
+   "id": "RSIX-INVENTION",
+   "statement": "Autonomous invention, scoped (PARTIAL)",
+   "level": "L1",
+   "level_name": "INTEGRITY VERIFIED",
+   "stage18": "L1 -> L1",
+   "basis": "retained: Counts of invented/adopted items are provenance assertions; re-deriving 'invented' needs the CAIN engine.",
+   "published_result": "PARTIAL",
+   "raw_evidence": [
+    "main:inventions/INVENTION_PROVENANCE.json"
+   ],
+   "kit_checks": [
+    "C01",
+    "C02"
+   ],
+   "confounds": [
+    "synthetic harness built by the same organisation"
+   ],
+   "limitations": "Integrity only.",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  },
+  {
+   "id": "S15-PROP",
+   "statement": "Stage 15 is a review proposal with no results; X1-X7, X9-X16 OPEN; X8 NOT TESTABLE; nothing authorized.",
+   "level": "L1",
+   "level_name": "INTEGRITY VERIFIED",
+   "stage18": "L1 -> L1",
+   "basis": "retained: No experiment and no result exist; nothing to recalculate (X8 NOT TESTABLE).",
+   "published_result": "no result",
+   "raw_evidence": [
+    "stage15_rev4:experiments/stage_15_proposal/rev4/STAGE15_REV4_RECORD.json"
+   ],
+   "kit_checks": [
+    "C02",
+    "C05",
+    "C16"
+   ],
+   "confounds": [],
+   "limitations": "Power figures in rev4 are not recomputed by this kit.",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  },
+  {
+   "id": "HDA1-CONF",
+   "statement": "Frozen HDA-1: AI_SG beat HUMAN at MULT=6 on 60 fresh drand seeds (confirmatory).",
+   "level": "L2",
+   "level_name": "RAW-DATA RECALCULATED",
+   "stage18": "L1 -> L2",
+   "basis": "raw-data recalculation succeeded (C21)",
+   "published_result": "AI_SG beat HUMAN (README section 1.1)",
+   "raw_evidence": [
+    "hda1_stream_v2:CAIN42_HDA1_RSI_MISSION_2026-12-11/HDA1_FORENSIC_AUDIT_AND_FRESH20.json",
+    "mission:artifacts_hda/HDA1_RAW_RESULTS.json",
+    "mission:artifacts_hda/HDA1_PREREGISTRATION.json"
+   ],
+   "kit_checks": [
+    "C06",
+    "C21"
+   ],
+   "confounds": [
+    "Benchmark (KSR-81R Micro-IR) authored by the same organisation"
+   ],
+   "limitations": "Integrity only in this package. Stage 18: Prereg says 'full-ledger compute ratio' but published ops_ratio uses eval_ops_total; with full_ops the ratio is ~1.87, still <= 3.0. Benchmark and arms designed by the same organisation.",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  },
+  {
+   "id": "SV2-SOLVE",
+   "statement": "Stream V2 FULL_M3 beats HUMAN_M3 by +0.150 solve rate (95% CI [+0.1307, +0.1693]) on 30 untouched seeds, at 0.6728x the human design's ops.",
+   "level": "L2",
+   "level_name": "RAW-DATA RECALCULATED",
+   "stage18": "unchanged",
+   "basis": "",
+   "published_result": "+0.1500 [0.1307, 0.1693]; 0.6728x ops",
+   "raw_evidence": [
+    "hda1_stream_v2:CAIN42_HDA1_RSI_MISSION_2026-12-11/CAIN_COMPUTE_MATCHED_COMPARISONS.json"
+   ],
+   "kit_checks": [
+    "C07",
+    "C11"
+   ],
+   "confounds": [
+    "Benchmark authored by the same organisation",
+    "Stream V2 design iterated on development seeds by its authors",
+    "No preregistration timestamp for Stream V2 found in this package"
+   ],
+   "limitations": "Rows are produced by CAIN code; L2 means the arithmetic from rows is reproduced, not the rows themselves.",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  },
+  {
+   "id": "HDA-SO1",
+   "statement": "RSI-SO-1 preregistered second-order RSI investigation: published verdict SECOND_ORDER_RSI_PARTIALLY_SUPPORTED.",
+   "level": "L2",
+   "level_name": "RAW-DATA RECALCULATED",
+   "stage18": "unchanged",
+   "basis": "",
+   "published_result": "+0.0200 (95% CI [-0.0248, +0.0648]); verdict PARTIALLY_SUPPORTED",
+   "raw_evidence": [
+    "hda1_stream_v2:CAIN42_HDA1_RSI_MISSION_2026-12-11/CAIN_SECOND_ORDER_RSI_RESULTS.json"
+   ],
+   "kit_checks": [
+    "C06",
+    "C07",
+    "C11",
+    "C16"
+   ],
+   "confounds": [
+    "Meta-lever space human-defined",
+    "Benchmark authored by the same organisation"
+   ],
+   "limitations": "Kit finding: the SUPPORTED rule is not met and 'PARTIAL' is undefined by the prereg.",
+   "L3_independently_reproduced": "no",
+   "L4_independently_replicated": "no",
+   "what_would_raise_it": "L3: an independent party re-runs the experiment from the published code and frozen inputs and obtains the published rows; L4: an independent party designs and runs its own experiment testing the same claim."
+  }
+ ]
+}

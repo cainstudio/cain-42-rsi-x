@@ -1,0 +1,44 @@
+{
+ "schema": "cain42.manifest_correction.v1",
+ "label": "SUPPLEMENTAL CORRECTION RECORD (Stage 18). This is not the original frozen artifact and does not replace it.",
+ "original_manifest": {
+  "path": "experiments/stage_13/SHA256SUMS.txt",
+  "commit": "1fe732d367f16fef580a3ffcb7c70f16a2521e5d",
+  "sha256": "603ed9e067e27a0e9b1d830c75a521f2b74b330a511e78c75c2d19916069b6fa",
+  "entries": 16,
+  "status": "PRESERVED UNCHANGED. Verifies in full at its own commit; one entry is stale at later commits."
+ },
+ "affected_file": "experiments/stage_13/STAGE_13_STATUS.md",
+ "original_entry_sha256": "e8e7e3c9235c6e813ad0aef94878b4700660c10e8b07346bf1b40f873a753099",
+ "versions": [
+  {
+   "commit": "1fe732d367f16fef580a3ffcb7c70f16a2521e5d",
+   "committed_at": "2026-12-21T18:04:13Z",
+   "subject": "Stage 13: FREEZE preregistration, runner, scrambled placebo, independent verifier (before the confirmatory run)",
+   "sha256": "e8e7e3c9235c6e813ad0aef94878b4700660c10e8b07346bf1b40f873a753099",
+   "git_blob": "5c7420c8b967744739a4b5092c7542da9b3d8c9f",
+   "reason": "freeze commit: the version the manifest attests"
+  },
+  {
+   "commit": "4f87520a75b07bfcab59f5c409c0f193d0a3acfa",
+   "committed_at": "2026-12-21T18:46:09Z",
+   "subject": "Stage 13 recovery: disclose interruption of the confirmatory run (D1) and publish the resume procedure BEFORE resuming",
+   "sha256": "8fc78d3404fd29701bb28b3522b01821295b8a94644ca4412f5704b3a428f43b",
+   "git_blob": "358e04b4615a684f033b234398085d35875f117d",
+   "reason": "recovery commit: added a disclosure that the confirmatory run was interrupted and how it was resumed (10 lines added)"
+  },
+  {
+   "commit": "3f626d52df8ff55cc6447eaf8cef4287922f60a2",
+   "committed_at": "2026-12-21T19:30:25Z",
+   "subject": "Stage 13: confirmatory results (frozen at 1fe732d, resumed at 4f87520): second-order RSI NOT established; verifier PASS 18/18",
+   "sha256": "8c0b6f4ca736caccdc7f4c8affb92b61d61331140494216b16bd8b53ad8828e4",
+   "git_blob": "f87a5d37d1185cf8e44679becbb5874fe4b01812",
+   "reason": "results commit: added the confirmatory results summary (25 lines added, 2 changed)"
+  }
+ ],
+ "finding": "The freeze manifest was written at the freeze commit and was not updated when the status document it lists was edited at the recovery and results commits. All other 15 listed files (frozen code, preregistration, verifier) are byte-identical at the results commit.",
+ "correct_reading": "For STAGE_13_STATUS.md use the sha256 listed under the commit you are auditing. For every other entry the original manifest is correct at all three commits.",
+ "created": "2026-12-22",
+ "created_by": "authoring AI system (Stage 18 remediation, project-controlled; not an independent attestation)",
+ "verification": "independent_audit check C03 recomputes every hash in this record from git objects and fails if any file listed in the original manifest changed without a matching entry here."
+}

@@ -16,7 +16,8 @@ import argparse, copy, json, os, platform, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import ia_checks as K  # noqa: E402
-from ia_git import GitStore, EvidenceError  # noqa: E402
+import ia_recalc as R  # noqa: E402
+from ia_git import GitStore, EvidenceError, clean_env  # noqa: E402
 
 STATUS = "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED"
 CATS = {1: "Evidence package completeness", 2: "SHA-256 file integrity", 3: "Manifest integrity", 4: "Git commit provenance",
@@ -24,7 +25,7 @@ CATS = {1: "Evidence package completeness", 2: "SHA-256 file integrity", 3: "Man
         9: "Exclusion and missing-data accounting", 10: "Independent statistical calculations", 11: "Published-number agreement",
         12: "Hypothesis-to-evidence traceability", 13: "Claim-to-protocol consistency", 14: "Lineage, ledger and signature consistency",
         15: "Negative-control execution", 16: "Contradiction detection", 17: "Unsupported-claim detection",
-        18: "Machine-readable report generation", 19: "Human-readable report generation"}
+        18: "Machine-readable report generation", 19: "Human-readable report generation", 20: "Workflow-approval manifest", 21: "Raw-data recalculation (Stage 18)", 22: "Kit self-check against the published kit (Stage 18)"}
 
 
 def load(name):
@@ -69,7 +70,7 @@ def kit_independence(kit_dir=HERE):
 def run_checks(ctx, network=False, which=None):
     groups = [("completeness", K.c01_completeness), ("manifests", K.c02_c03_manifests), ("provenance", lambda c: K.c04_provenance(c, network)),
               ("history", K.c05_history), ("config", K.c06_config), ("raw", K.c07_c08_c09), ("stats", K.c10_c11_stats),
-              ("trace", K.c12_c13), ("lineage", K.c14_lineage), ("contradictions", K.c16_c17)]
+              ("trace", K.c12_c13), ("lineage", K.c14_lineage), ("contradictions", K.c16_c17), ("workflow", K.c20_workflow_approvals), ("recalc", R.c21_recalc), ("selfcheck", K.c22_kit_self_check)]
     out = []
     for name, fn in groups:
         if which and name not in which:
@@ -186,13 +187,14 @@ def env_info(evidence):
     try:
         mem = [l for l in open("/proc/meminfo") if l.startswith("MemTotal")][0].split()[1] + " kB"
     except OSError: pass
-    cpu = platform.processor()
+    cpu = platform.machine()   # not platform.processor(): on Linux it spawns "uname -p" (a non-git subprocess; hostile suite H01)
     try:
         cpu = [l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")][0]
     except (OSError, IndexError): pass
     import subprocess
-    gv = subprocess.run(["git", "--version"], capture_output=True, text=True).stdout.strip()
-    return {"python": sys.version.split()[0], "implementation": platform.python_implementation(), "os": platform.platform(), "cpu": cpu,
+    gv = subprocess.run(["git", "--version"], capture_output=True, text=True, env=clean_env()).stdout.strip()
+    return {"python": sys.version.split()[0], "implementation": platform.python_implementation(), "os": "-".join((os.uname().sysname, os.uname().release, os.uname().machine)),   # not platform.platform(): it spawns "uname -p" (H01)
+            "cpu": cpu,
             "cpu_count": os.cpu_count(), "memory": mem, "git": gv, "third_party_packages": "none (standard library only)",
             "evidence_dir_bytes_on_disk": size}
 
@@ -216,12 +218,14 @@ def write_reports(out_dir, results, att, ctx, claims, runtime, env, network):
         rel = [r for r in results if any(x == r["id"] for x in c["independent_checks"])]
         evpaths = {e["path"] for e in c["raw_evidence"]}
         claims_out.append({"id": c["id"], "statement": c["statement"], "level_awarded": c["verification_level_claimable_by_kit"] if not any(r["status"] == K.FAIL for r in rel) else "NONE (a supporting check failed)",
-                           "L3": "not achieved", "L4": "not achieved", "L5": "not achieved", "evidence_gaps": c["evidence_gaps"], "limitations": c["limitations"]})
+                           "level_name": K.LEVEL_NAMES.get(c["verification_level_claimable_by_kit"]) if not any(r["status"] == K.FAIL for r in rel) else "NONE",
+                           "L3 INDEPENDENTLY REPRODUCED": "not achieved", "L4 INDEPENDENTLY REPLICATED": "not achieved",
+                           "evidence_gaps": c["evidence_gaps"], "limitations": c["limitations"]})
     rep = {"tool": "CAIN-42 independent audit kit", "status_line": STATUS, "overall": overall, "runtime_seconds": runtime, "network_checks": network,
            "environment": env, "objects_read": sum(s.objects_read for s in ctx.stores.values()), "objects_sha1_verified": sum(s.objects_verified for s in ctx.stores.values()),
            "pins": {k: v["commit"] for k, v in ctx.pins["pins"].items()}, "category_summary": cat_summary, "checks": results,
            "negative_controls": att, "claims": claims_out, "independent_values": ctx.values,
-           "what_this_does_not_establish": ["scientific validity of any RSI claim", "L3, L4 or L5 for any claim", "independence of the auditor running it",
+           "what_this_does_not_establish": ["scientific validity of any RSI claim", "L3 (independent reproduction) or L4 (independent replication) for any claim", "independence of the auditor running it",
                                             "anything about repositories outside the pinned scope (registry/not_audited_repositories.json)"]}
     json.dump(rep, open(os.path.join(out_dir, "audit_report.json"), "w"), indent=1, ensure_ascii=False, default=str)
     L = [f"# CAIN-42 independent forensic audit report", "", f"**{STATUS}**", "",
@@ -239,15 +243,15 @@ def write_reports(out_dir, results, att, ctx, claims, runtime, env, network):
     for r in results:
         if r["category"] == 11:
             L.append(f"- {'✔' if r['status'] == K.OK else '✘'} {r['name']}")
-    L += ["", "## Claims (verification level this software can award: L1 integrity, L2 recomputation; L3-L5 require people and fresh experiments)", "",
+    L += ["", "## Claims (scale L0 unverified, L1 integrity verified, L2 raw-data recalculated, L3 independently reproduced, L4 independently replicated; software can award at most L2)", "",
           "| Claim | Level | Evidence gaps |", "|---|---|---|"]
     for c in claims_out:
         L.append(f"| {c['id']} | {c['level_awarded']} | {c['evidence_gaps']} |")
     L += ["", "## Negative controls (deliberate attacks)", "", "| Attack | Rejected | By |", "|---|---|---|"]
     for a in att:
         L.append(f"| {a['attack']} | {'yes' if a['rejected'] else '**NO**'} | {'; '.join(x.split(':')[0] for x in a['rejected_by'][:6])} |")
-    L += ["", "## Not tested by this run", "", "- Fresh experimental reproduction (L4) and independent replication (L5): require compute, people and authorization; not attempted.",
-          "- Methodology reimplementation (L3): the search engines are not reimplemented; see docs/NOT_INDEPENDENTLY_REPRODUCIBLE.md.",
+    L += ["", "## Not tested by this run", "", "- Independent reproduction (L3) and independent replication (L4): require an independent party, compute and authorization; none exists and none was attempted.",
+          "- Re-execution of the CAIN search engines: not done by this kit (it never runs evidence code); see docs/NOT_INDEPENDENTLY_REPRODUCIBLE.md.",
           "- Repositories outside the pinned scope: listed in registry/not_audited_repositories.json.", "", f"**{STATUS}**", ""]
     open(os.path.join(out_dir, "AUDIT_REPORT.md"), "w").write("\n".join(L))
     return overall, len(att_missed)
@@ -256,7 +260,7 @@ def write_reports(out_dir, results, att, ctx, claims, runtime, env, network):
 def fetch(evidence, pins):
     """Anonymous download: no credentials, no prompts, no user or system git configuration."""
     import subprocess
-    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull}
+    env = clean_env()
     os.makedirs(evidence, exist_ok=True)
     t = time.time()
     for repo, meta in pins["repositories"].items():

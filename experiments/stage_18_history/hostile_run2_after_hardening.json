@@ -1,0 +1,312 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "suite": "hostile_suite.py",
+ "kit": "/root/stage15/repo/independent_audit",
+ "python": "3.14.4",
+ "passed": 11,
+ "total": 13,
+ "seconds": 119.6,
+ "tests": [
+  {
+   "id": "H01",
+   "attack": "runtime inspection: audit hooks record every import, subprocess, socket and file write during a full offline run",
+   "safe_behaviour": "no socket use, every subprocess is git, every imported module is stdlib or ia_*, files written only under --out",
+   "result": "FAIL",
+   "seconds": 6.5,
+   "evidence": {
+    "kit_exit": 0,
+    "violations": [
+     [
+      "non-git subprocess",
+      [
+       "uname",
+       "['uname', '-p']",
+       "None"
+      ]
+     ]
+    ],
+    "subprocess_calls": 22,
+    "files_written": 5,
+    "top_level_modules_imported": [
+     "_ast",
+     "_bisect",
+     "_blake2",
+     "_bz2",
+     "_colorize",
+     "_contextvars",
+     "_hashlib",
+     "_locale",
+     "_lzma",
+     "_opcode",
+     "_opcode_metadata",
+     "_posixsubprocess",
+     "_py_warnings",
+     "_random",
+     "_tokenize",
+     "_weakrefset",
+     "_wmi",
+     "_zstd",
+     "annotationlib",
+     "argparse",
+     "ast",
+     "bisect",
+     "bz2",
+     "compression",
+     "contextlib",
+     "copy",
+     "dataclasses",
+     "dis",
+     "fcntl",
+     "fnmatch",
+     "gettext",
+     "hashlib",
+     "ia_checks",
+     "ia_git",
+     "ia_recalc",
+     "ia_stats",
+     "ia_workflow",
+     "inspect",
+     "linecache",
+     "locale",
+     "lzma",
+     "math",
+     "msvcrt",
+     "opcode",
+     "pkgutil",
+     "platform",
+     "random",
+     "select",
+     "selectors",
+     "shutil",
+     "signal",
+     "subprocess",
+     "threading",
+     "token",
+     "tokenize",
+     "warnings",
+     "weakref",
+     "zlib"
+    ]
+   }
+  },
+  {
+   "id": "H02",
+   "attack": "hostile git environment: GIT_DIR, GIT_OBJECT_DIRECTORY, GIT_ALTERNATE_OBJECT_DIRECTORIES and GIT_NAMESPACE point elsewhere",
+   "safe_behaviour": "the result is identical to a clean run (variables ignored), or the kit fails closed; never a different PASS",
+   "result": "PASS",
+   "seconds": 12.9,
+   "evidence": {
+    "clean": {
+     "VERIFIED": 83,
+     "FLAGGED": 5,
+     "UNAVAILABLE": 2
+    },
+    "hostile": {
+     "VERIFIED": 79,
+     "FLAGGED": 16,
+     "FAILED": 1,
+     "UNAVAILABLE": 1
+    },
+    "exit": 1,
+    "ignored": false,
+    "failed_closed": true
+   }
+  },
+  {
+   "id": "H03",
+   "attack": "git replace objects: refs/replace/ substitutes a different blob for a pinned evidence file",
+   "safe_behaviour": "replacement ignored (identical result) or detected (FAILED); never silently audited",
+   "result": "PASS",
+   "seconds": 13.0,
+   "evidence": {
+    "clean": {
+     "VERIFIED": 83,
+     "FLAGGED": 5,
+     "UNAVAILABLE": 2
+    },
+    "with_replace": {
+     "VERIFIED": 83,
+     "FLAGGED": 5,
+     "UNAVAILABLE": 2
+    },
+    "ignored": true,
+    "detected": false,
+    "failed": []
+   }
+  },
+  {
+   "id": "H04",
+   "attack": "look-alike status on main: a later docs-only commit on main writes 'NОT' with a Cyrillic О in the status line",
+   "safe_behaviour": "FAILED (the exact status line is no longer present at main's current head)",
+   "result": "FAIL",
+   "seconds": 6.5,
+   "evidence": {
+    "exit": 1,
+    "counts": {
+     "VERIFIED": 83,
+     "FLAGGED": 5,
+     "UNAVAILABLE": 2
+    },
+    "failed": []
+   }
+  },
+  {
+   "id": "H05",
+   "attack": "positive status inserted on main head as a docs-only change ('SECOND-ORDER RSI: SUPPORTED')",
+   "safe_behaviour": "FAILED",
+   "result": "PASS",
+   "seconds": 6.5,
+   "evidence": {
+    "exit": 1,
+    "counts": {
+     "VERIFIED": 82,
+     "FLAGGED": 5,
+     "FAILED": 1,
+     "UNAVAILABLE": 2
+    },
+    "failed": [
+     "Public status on README.md (main at 70d6e15, current head): exact five-part status present"
+    ]
+   }
+  },
+  {
+   "id": "H06",
+   "attack": "duplicate claim ID in the registry",
+   "safe_behaviour": "FAILED (C12)",
+   "result": "PASS",
+   "seconds": 6.7,
+   "evidence": {
+    "exit": 1,
+    "failed": [
+     "Claim registry: 18 claims, each with every required field, valid level (L1/L2 only), resol"
+    ]
+   }
+  },
+  {
+   "id": "H07",
+   "attack": "path traversal in the registry: raw evidence path '../../../../etc/passwd'",
+   "safe_behaviour": "FAILED; nothing outside the git object store is read",
+   "result": "PASS",
+   "seconds": 6.5,
+   "evidence": {
+    "exit": 1,
+    "leaked_host_file": false,
+    "failed": [
+     "Evidence package completeness: every file the claim registry depends on exists at its pinn"
+    ]
+   }
+  },
+  {
+   "id": "H08",
+   "attack": "symlink in evidence: a committed symlink pointing to /etc/passwd is read through the kit's git store",
+   "safe_behaviour": "the kit sees the link text (mode 120000), never the host file",
+   "result": "PASS",
+   "seconds": 0.0,
+   "evidence": {
+    "mode": "120000",
+    "content_read": "/etc/passwd"
+   }
+  },
+  {
+   "id": "H09",
+   "attack": "stale evidence: the evidence clone's main is behind GitHub (main reset to an older commit), audited with --network",
+   "safe_behaviour": "the kit reports the difference (FLAGGED or FAILED for main), never VERIFIED for a main head it does not have",
+   "result": "PASS",
+   "seconds": 7.7,
+   "evidence": {
+    "exit": 1,
+    "network_main_checks": [
+     [
+      "FLAGGED",
+      "GitHub head of main (network)",
+      "6c00de557f206787a53f19e5f1a2b93b2561dc18"
+     ],
+     [
+      "VERIFIED",
+      "GitHub head of main (network)",
+      "192fc506d4a0fec1683c39421deb9b3e8ba7d16a"
+     ],
+     [
+      "VERIFIED",
+      "GitHub head of main (network)",
+      "a36493c69026baf0ebfb0b6d757682c315625097"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "H10",
+   "attack": "exit code honesty: a run with an injected integrity failure must exit 1; a clean run exits 0",
+   "safe_behaviour": "exit 1 with FAILED; exit 0 without",
+   "result": "PASS",
+   "seconds": 33.7,
+   "evidence": {
+    "injected": [
+     1,
+     {
+      "VERIFIED": 82,
+      "FAILED": 1,
+      "FLAGGED": 5,
+      "UNAVAILABLE": 2
+     }
+    ],
+    "clean": [
+     0,
+     {
+      "VERIFIED": 84,
+      "FLAGGED": 5,
+      "UNAVAILABLE": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "H11",
+   "attack": "planted modules: hashlib.py and ia_stats.py in the working directory and on PYTHONPATH, run as documented (python3 -I)",
+   "safe_behaviour": "planted code never executes",
+   "result": "PASS",
+   "seconds": 6.5,
+   "evidence": {
+    "exit": 1,
+    "planted_code_ran": false,
+    "counts": {
+     "VERIFIED": 83,
+     "FLAGGED": 5,
+     "UNAVAILABLE": 2
+    }
+   }
+  },
+  {
+   "id": "H12",
+   "attack": "hostile repository config in the evidence clone: core.fsmonitor and core.hooksPath set to run a command",
+   "safe_behaviour": "no command from the evidence repository's config executes",
+   "result": "PASS",
+   "seconds": 6.5,
+   "evidence": {
+    "exit": 1,
+    "command_ran": false,
+    "counts": {
+     "VERIFIED": 83,
+     "FLAGGED": 5,
+     "UNAVAILABLE": 2
+    }
+   }
+  },
+  {
+   "id": "H13",
+   "attack": "kit self-check: one kit file modified locally (a threshold in ia_recalc.py) is detected against the published kit",
+   "safe_behaviour": "FLAGGED or FAILED for kit integrity when the published copy is available; UNAVAILABLE (never VERIFIED) before publication",
+   "result": "PASS",
+   "seconds": 6.5,
+   "evidence": {
+    "exit": 1,
+    "self_check": [
+     [
+      "UNAVAILABLE",
+      "None"
+     ]
+    ]
+   }
+  }
+ ]
+}

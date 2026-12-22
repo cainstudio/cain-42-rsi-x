@@ -1,0 +1,50 @@
+{
+ "what": "HDA repository's own offline verifier (VERIFY.py), run unmodified from two fresh anonymous clones in different directories, network blocked (proxies to closed port), empty HOME, python3 -I -B",
+ "hda_commit": "192fc506d4a0fec1683c39421deb9b3e8ba7d16a",
+ "command": "python3 -I -B VERIFY.py (cwd = clone root)",
+ "independence": "NOT independent: VERIFY.py is CAIN-42's own code; it checks hashes and timestamps, not science",
+ "environment": {
+  "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "git": "git version 2.53.0",
+  "cpu": "Intel Xeon (Skylake), 6 vCPU",
+  "ram_gb": 15.8
+ },
+ "runs": [
+  {
+   "clone_location": "scratch/hda_replay/clone1",
+   "exit_code": 0,
+   "seconds": 0.215,
+   "output_sha256": "77ae07224e8ceeab2f30b59ce0401be446acfa5513e9df8cb7e4b0d6030e2b6e",
+   "output": [
+    "PORTABLE VERIFIER — cain42-hda1-stream-v2-rsi-evidence (integrity + recorded statistics; not a re-run)",
+    "[PASS] verifier matches its SHA256SUMS line",
+    "[PASS] src/ copy of the verifier is byte-identical",
+    "[PASS] verify_mission_offline.py MISSION .: rc=0; OVERALL: PASS (17/17)",
+    "[PASS] SHA256SUMS.txt (paths relative to the mission folder): 30 listed, bad=[]",
+    "[PASS] preregistrations and RFC-3161 files match exact hashes: 5 files, bad=[]",
+    "OVERALL: PASS (5/5)",
+    "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · internal study; INDEPENDENT SCIENTIFIC REPLICATION OF RSI: NOT OBTAINED"
+   ],
+   "clone_modified_after_run": false
+  },
+  {
+   "clone_location": "scratch/other_place/deeper/clone2",
+   "exit_code": 0,
+   "seconds": 0.197,
+   "output_sha256": "77ae07224e8ceeab2f30b59ce0401be446acfa5513e9df8cb7e4b0d6030e2b6e",
+   "output": [
+    "PORTABLE VERIFIER — cain42-hda1-stream-v2-rsi-evidence (integrity + recorded statistics; not a re-run)",
+    "[PASS] verifier matches its SHA256SUMS line",
+    "[PASS] src/ copy of the verifier is byte-identical",
+    "[PASS] verify_mission_offline.py MISSION .: rc=0; OVERALL: PASS (17/17)",
+    "[PASS] SHA256SUMS.txt (paths relative to the mission folder): 30 listed, bad=[]",
+    "[PASS] preregistrations and RFC-3161 files match exact hashes: 5 files, bad=[]",
+    "OVERALL: PASS (5/5)",
+    "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · internal study; INDEPENDENT SCIENTIFIC REPLICATION OF RSI: NOT OBTAINED"
+   ],
+   "clone_modified_after_run": false
+  }
+ ],
+ "outputs_identical": true
+}

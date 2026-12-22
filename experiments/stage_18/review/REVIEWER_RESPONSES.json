@@ -1,0 +1,6 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "note": "Empty. A response counts only if the reviewer publishes it themselves (or signs it with a key they published) and the file hash is recorded here.",
+ "required_fields": ["reviewer_id", "received", "published_at", "file", "sha256", "verdict_template_version", "conflicts_declared"],
+ "responses": []
+}

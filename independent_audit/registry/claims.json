@@ -1,6 +1,6 @@
 {
- "note": "Claim registry for the independent audit kit. Verification levels: L1 artifact integrity; L2 published calculation independently reproduced from raw evidence. L3 (method independently implemented), L4 (fresh reproduction) and L5 (independent external replication) cannot be awarded by this software and are recorded as not achieved for every claim.",
- "scope": "Pinned evidence of cain-42-rsi-x (Stages 12-16 and main's RSI-X index) and cain42-hda1-stream-v2-rsi-evidence. All other cainstudio repositories are NOT AUDITED (registry/not_audited_repositories.json).",
+ "note": "Claim registry v2 (Stage 18). Five-step scale: L0 UNVERIFIED; L1 INTEGRITY VERIFIED (bytes match published hashes and pins); L2 RAW-DATA RECALCULATED (published statistics re-derived from published raw data by this kit's own code); L3 INDEPENDENTLY REPRODUCED (an independent party re-ran the experiment and obtained the result); L4 INDEPENDENTLY REPLICATED (an independent party ran a new experiment of their own and obtained a consistent result). Software can award at most L2. L3 and L4 require a named, verifiable, independent party and are not awarded to any claim. A replay of CAIN's own code by its own authors is not L3. Stage 17 field verification_level_claimable_by_kit is kept and equals level_v2.",
+ "scope": "Pinned evidence of cain-42-rsi-x (Stages 12-16 and main's RSI-X index), cain42-hda1-stream-v2-rsi-evidence and (Stage 18) cain-42-rsi-mission-2026-12-12 for HDA-1 raw rows. All other cainstudio repositories (1,027) are NOT AUDITED (registry/not_audited_repositories.json).",
  "claims": [
   {
    "id": "S14-C1",
@@ -55,7 +55,10 @@
    "verification_level_claimable_by_kit": "L2",
    "evidence_commit_pins": [
     "stage14"
-   ]
+   ],
+   "level_v2": "L2",
+   "level_v2_name": "RAW-DATA RECALCULATED",
+   "level_v2_ceiling_without_outside_action": "L2"
   },
   {
    "id": "S14-LIB",
@@ -105,7 +108,10 @@
    "verification_level_claimable_by_kit": "L2",
    "evidence_commit_pins": [
     "stage14"
-   ]
+   ],
+   "level_v2": "L2",
+   "level_v2_name": "RAW-DATA RECALCULATED",
+   "level_v2_ceiling_without_outside_action": "L2"
   },
   {
    "id": "S14-A5",
@@ -139,7 +145,15 @@
    "verification_level_claimable_by_kit": "L1",
    "evidence_commit_pins": [
     "stage14"
-   ]
+   ],
+   "stage18_level_change": {
+    "from": "L1",
+    "to": "L1",
+    "basis": "retained: Needs re-execution of the CAIN search engine with altered RNG tags; no raw data allows recalculation."
+   },
+   "level_v2": "L1",
+   "level_v2_name": "INTEGRITY VERIFIED",
+   "level_v2_ceiling_without_outside_action": "L2"
   },
   {
    "id": "S13-G1",
@@ -183,7 +197,10 @@
    "verification_level_claimable_by_kit": "L2",
    "evidence_commit_pins": [
     "stage13"
-   ]
+   ],
+   "level_v2": "L2",
+   "level_v2_name": "RAW-DATA RECALCULATED",
+   "level_v2_ceiling_without_outside_action": "L2"
   },
   {
    "id": "S13-P1R1",
@@ -233,7 +250,10 @@
    "verification_level_claimable_by_kit": "L2",
    "evidence_commit_pins": [
     "stage13"
-   ]
+   ],
+   "level_v2": "L2",
+   "level_v2_name": "RAW-DATA RECALCULATED",
+   "level_v2_ceiling_without_outside_action": "L2"
   },
   {
    "id": "S13-GOV",
@@ -284,7 +304,10 @@
    "verification_level_claimable_by_kit": "L2",
    "evidence_commit_pins": [
     "stage13"
-   ]
+   ],
+   "level_v2": "L2",
+   "level_v2_name": "RAW-DATA RECALCULATED",
+   "level_v2_ceiling_without_outside_action": "L2"
   },
   {
    "id": "S12-SO",
@@ -295,6 +318,14 @@
     {
      "pin": "stage12",
      "path": "experiments/stage_12/STAGE_12_STATUS.md"
+    },
+    {
+     "pin": "stage12",
+     "path": "experiments/stage_12/evidence/main_0a04043/RESULTS.json"
+    },
+    {
+     "pin": "stage12",
+     "path": "experiments/stage_12/prereg/PREREGISTRATION.json"
     }
    ],
    "protocol_files": [],
@@ -305,20 +336,29 @@
      "path": "experiments/stage_12/STAGE_12_STATUS.md"
     }
    ],
-   "independent_procedure": "Integrity only (manifest).",
+   "independent_procedure": "C21: H11 recomputed from 260 raw calibration rows (counts, Clopper-Pearson, thresholds); H3-H9 paired mean differences recomputed from per-lineage values; bootstrap lower-bound signs agree.",
    "independent_checks": [
-    "C02"
+    "C02",
+    "C21"
    ],
    "confounds": [],
    "negative_controls": [],
    "reproduction_requirements": "not implemented",
    "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
-   "limitations": "Not recomputed by this kit.",
+   "limitations": "Not recomputed by this kit. Stage 18: Exact published p-values (CAIN's own bootstrap stream) are not reproduced; Holm decisions rely on them. Per-lineage cycle counts are CAIN's own classifications.",
    "evidence_gaps": "Stage 12 statistics not recomputed",
-   "verification_level_claimable_by_kit": "L1",
+   "verification_level_claimable_by_kit": "L2",
    "evidence_commit_pins": [
     "stage12"
-   ]
+   ],
+   "stage18_level_change": {
+    "from": "L1",
+    "to": "L2",
+    "basis": "raw-data recalculation succeeded (C21)"
+   },
+   "level_v2": "L2",
+   "level_v2_name": "RAW-DATA RECALCULATED",
+   "level_v2_ceiling_without_outside_action": "L2"
   },
   {
    "id": "RSIX-LINEAGE",
@@ -359,7 +399,15 @@
    "verification_level_claimable_by_kit": "L1",
    "evidence_commit_pins": [
     "main"
-   ]
+   ],
+   "stage18_level_change": {
+    "from": "L1",
+    "to": "L1",
+    "basis": "retained: A lineage is a structural record (6 inheritance entries, G0-G5); there is no statistic to recalculate. Integrity only."
+   },
+   "level_v2": "L1",
+   "level_v2_name": "INTEGRITY VERIFIED",
+   "level_v2_ceiling_without_outside_action": "L2"
   },
   {
    "id": "RSIX-SOLVER",
@@ -384,10 +432,11 @@
      "path": "EVIDENCE_INDEX.md"
     }
    ],
-   "independent_procedure": "Integrity only: main's SHA-256 manifest.",
+   "independent_procedure": "C21: G0-G10 means and G5-G0 difference recomputed exactly from per-seed scores.",
    "independent_checks": [
     "C01",
-    "C02"
+    "C02",
+    "C21"
    ],
    "confounds": [
     "synthetic harness built by the same organisation"
@@ -395,12 +444,20 @@
    "negative_controls": [],
    "reproduction_requirements": "not implemented",
    "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
-   "limitations": "Integrity only.",
+   "limitations": "Integrity only. Stage 18: F6: published p = 0.0 is unattainable with 5 seeds (exact minimum 1/32). Gain occurs entirely at G1 (G2-G9 per-seed identical to G1). CI method undocumented; kit's t-interval includes 0.",
    "evidence_gaps": "statistics not recomputed; raw per-task scores not mapped",
-   "verification_level_claimable_by_kit": "L1",
+   "verification_level_claimable_by_kit": "L2",
    "evidence_commit_pins": [
     "main"
-   ]
+   ],
+   "stage18_level_change": {
+    "from": "L1",
+    "to": "L2",
+    "basis": "raw-data recalculation succeeded (C21)"
+   },
+   "level_v2": "L2",
+   "level_v2_name": "RAW-DATA RECALCULATED",
+   "level_v2_ceiling_without_outside_action": "L2"
   },
   {
    "id": "RSIX-SO",
@@ -411,6 +468,10 @@
     {
      "pin": "main",
      "path": "experiments/campaign2/second_order_campaign2.json"
+    },
+    {
+     "pin": "main",
+     "path": "experiments/campaign2/preregistration_campaign2.json"
     }
    ],
    "protocol_files": [],
@@ -421,10 +482,11 @@
      "path": "EVIDENCE_INDEX.md"
     }
    ],
-   "independent_procedure": "Integrity only: main's SHA-256 manifest.",
+   "independent_procedure": "C21: delta recomputed exactly from 30+30 episode yields; decision rule (delta > 0 and bootstrap CI lower bound > 0) re-applied with the kit's own bootstrap: not met.",
    "independent_checks": [
     "C01",
-    "C02"
+    "C02",
+    "C21"
    ],
    "confounds": [
     "synthetic harness built by the same organisation"
@@ -432,12 +494,20 @@
    "negative_controls": [],
    "reproduction_requirements": "not implemented",
    "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
-   "limitations": "Integrity only.",
+   "limitations": "Integrity only. Stage 18: Preregistration first committed together with the results (4d443f3); pre-results freezing cannot be shown from git.",
    "evidence_gaps": "not recomputed",
-   "verification_level_claimable_by_kit": "L1",
+   "verification_level_claimable_by_kit": "L2",
    "evidence_commit_pins": [
     "main"
-   ]
+   ],
+   "stage18_level_change": {
+    "from": "L1",
+    "to": "L2",
+    "basis": "raw-data recalculation succeeded (C21)"
+   },
+   "level_v2": "L2",
+   "level_v2_name": "RAW-DATA RECALCULATED",
+   "level_v2_ceiling_without_outside_action": "L2"
   },
   {
    "id": "RSIX-COMPOUND",
@@ -458,10 +528,11 @@
      "path": "EVIDENCE_INDEX.md"
     }
    ],
-   "independent_procedure": "Integrity only: main's SHA-256 manifest.",
+   "independent_procedure": "C21: generation means, step deltas, regression count, G10-G0 and G10-G5 recomputed from per-seed scores.",
    "independent_checks": [
     "C01",
-    "C02"
+    "C02",
+    "C21"
    ],
    "confounds": [
     "synthetic harness built by the same organisation"
@@ -469,12 +540,20 @@
    "negative_controls": [],
    "reproduction_requirements": "not implemented",
    "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
-   "limitations": "Integrity only.",
+   "limitations": "Integrity only. Stage 18: Only 2 of 10 steps change anything.",
    "evidence_gaps": "not recomputed",
-   "verification_level_claimable_by_kit": "L1",
+   "verification_level_claimable_by_kit": "L2",
    "evidence_commit_pins": [
     "main"
-   ]
+   ],
+   "stage18_level_change": {
+    "from": "L1",
+    "to": "L2",
+    "basis": "raw-data recalculation succeeded (C21)"
+   },
+   "level_v2": "L2",
+   "level_v2_name": "RAW-DATA RECALCULATED",
+   "level_v2_ceiling_without_outside_action": "L2"
   },
   {
    "id": "RSIX-TRANSFER",
@@ -511,7 +590,15 @@
    "verification_level_claimable_by_kit": "L1",
    "evidence_commit_pins": [
     "main"
-   ]
+   ],
+   "stage18_level_change": {
+    "from": "L1",
+    "to": "L1",
+    "basis": "retained: Transfer scores are published as means only (no per-seed values), so no recalculation is possible."
+   },
+   "level_v2": "L1",
+   "level_v2_name": "INTEGRITY VERIFIED",
+   "level_v2_ceiling_without_outside_action": "L2"
   },
   {
    "id": "RSIX-INVENTION",
@@ -548,7 +635,15 @@
    "verification_level_claimable_by_kit": "L1",
    "evidence_commit_pins": [
     "main"
-   ]
+   ],
+   "stage18_level_change": {
+    "from": "L1",
+    "to": "L1",
+    "basis": "retained: Counts of invented/adopted items are provenance assertions; re-deriving 'invented' needs the CAIN engine."
+   },
+   "level_v2": "L1",
+   "level_v2_name": "INTEGRITY VERIFIED",
+   "level_v2_ceiling_without_outside_action": "L2"
   },
   {
    "id": "S15-PROP",
@@ -593,7 +688,15 @@
     "stage15_rev3_and_rev2",
     "stage15_rev4",
     "stage15_rev5"
-   ]
+   ],
+   "stage18_level_change": {
+    "from": "L1",
+    "to": "L1",
+    "basis": "retained: No experiment and no result exist; nothing to recalculate (X8 NOT TESTABLE)."
+   },
+   "level_v2": "L1",
+   "level_v2_name": "INTEGRITY VERIFIED",
+   "level_v2_ceiling_without_outside_action": "L2"
   },
   {
    "id": "HDA1-CONF",
@@ -604,6 +707,14 @@
     {
      "pin": "hda1_stream_v2",
      "path": "CAIN42_HDA1_RSI_MISSION_2026-12-11/HDA1_FORENSIC_AUDIT_AND_FRESH20.json"
+    },
+    {
+     "pin": "mission",
+     "path": "artifacts_hda/HDA1_RAW_RESULTS.json"
+    },
+    {
+     "pin": "mission",
+     "path": "artifacts_hda/HDA1_PREREGISTRATION.json"
     }
    ],
    "protocol_files": [
@@ -619,9 +730,10 @@
      "path": "CAIN42_HDA1_RSI_MISSION_2026-12-11/HDA1_FINAL_CONFIRMATORY_REPORT.md"
     }
    ],
-   "independent_procedure": "Frozen-source hash check only; raw confirmatory rows live in another repository (cain-42-rsi-mission-2026-12-12) not included in this package.",
+   "independent_procedure": "C21: 600 raw rows in the public mission repository (pinned a36493c, unchanged since tag ad6bbeb); seeds re-derived from drand randomness; both salts' mean, t-CI, ops ratio and false positives recomputed; two-salt rule re-applied.",
    "independent_checks": [
-    "C06"
+    "C06",
+    "C21"
    ],
    "confounds": [
     "Benchmark (KSR-81R Micro-IR) authored by the same organisation"
@@ -631,12 +743,21 @@
    ],
    "reproduction_requirements": "Raw HDA-1 rows from cain-42-rsi-mission-2026-12-12; engine execution for fresh runs.",
    "external_replication_requirements": "No independent external replication exists (status: INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED).",
-   "limitations": "Integrity only in this package.",
+   "limitations": "Integrity only in this package. Stage 18: Prereg says 'full-ledger compute ratio' but published ops_ratio uses eval_ops_total; with full_ops the ratio is ~1.87, still <= 3.0. Benchmark and arms designed by the same organisation.",
    "evidence_gaps": "raw HDA-1 confirmatory rows not in the audited package",
-   "verification_level_claimable_by_kit": "L1",
+   "verification_level_claimable_by_kit": "L2",
    "evidence_commit_pins": [
-    "hda1_stream_v2"
-   ]
+    "hda1_stream_v2",
+    "mission"
+   ],
+   "stage18_level_change": {
+    "from": "L1",
+    "to": "L2",
+    "basis": "raw-data recalculation succeeded (C21)"
+   },
+   "level_v2": "L2",
+   "level_v2_name": "RAW-DATA RECALCULATED",
+   "level_v2_ceiling_without_outside_action": "L2"
   },
   {
    "id": "SV2-SOLVE",
@@ -682,7 +803,10 @@
    "verification_level_claimable_by_kit": "L2",
    "evidence_commit_pins": [
     "hda1_stream_v2"
-   ]
+   ],
+   "level_v2": "L2",
+   "level_v2_name": "RAW-DATA RECALCULATED",
+   "level_v2_ceiling_without_outside_action": "L2"
   },
   {
    "id": "HDA-SO1",
@@ -729,7 +853,11 @@
    "verification_level_claimable_by_kit": "L2",
    "evidence_commit_pins": [
     "hda1_stream_v2"
-   ]
+   ],
+   "level_v2": "L2",
+   "level_v2_name": "RAW-DATA RECALCULATED",
+   "level_v2_ceiling_without_outside_action": "L2"
   }
- ]
+ ],
+ "schema": "cain42.claim_registry.v2"
 }

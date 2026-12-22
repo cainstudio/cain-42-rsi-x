@@ -1,0 +1,404 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "validators": {
+  "K": "independent_audit/ia_workflow.py",
+  "D": "workflow_approval/protected_refs_check_v2.py",
+  "V": "verify18.py"
+ },
+ "repo_main": "6c00de557f206787a53f19e5f1a2b93b2561dc18",
+ "genesis_anchor": "fb35c5b006a3b2422af5d53e3391f0aa9d3da354",
+ "passed": 18,
+ "total": 18,
+ "scenarios": [
+  {
+   "id": "W01",
+   "scenario": "current published state",
+   "expected_authorized": true,
+   "authorized": {
+    "K": true,
+    "D": true,
+    "V": true
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [],
+    "D": [],
+    "V": []
+   }
+  },
+  {
+   "id": "W02",
+   "scenario": "legitimate upgrade: new workflow content on main, approved by a chained entry whose approval commit is on main",
+   "expected_authorized": true,
+   "authorized": {
+    "K": true,
+    "D": true,
+    "V": true
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [],
+    "D": [],
+    "V": []
+   }
+  },
+  {
+   "id": "W03",
+   "scenario": "unauthorized upgrade: workflow changed on main, no approval entry",
+   "expected_authorized": false,
+   "authorized": {
+    "K": false,
+    "D": false,
+    "V": false
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [
+     "main:.github/workflows/independent-audit.yml blob d908082b4222 is not the active approved content"
+    ],
+    "D": [
+     ".github/workflows/independent-audit.yml: content not approved"
+    ],
+    "V": [
+     ".github/workflows/independent-audit.yml: blob d908082b4222 is not the approved fb35c5b006a3"
+    ]
+   }
+  },
+  {
+   "id": "W04",
+   "scenario": "rollback done correctly: a new entry re-approves the earlier digest (history kept)",
+   "expected_authorized": true,
+   "authorized": {
+    "K": true,
+    "D": true,
+    "V": true
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [],
+    "D": [],
+    "V": []
+   }
+  },
+  {
+   "id": "W05",
+   "scenario": "rollback by deleting the upgrade entry from the manifest (history edited)",
+   "expected_authorized": false,
+   "authorized": {
+    "K": false,
+    "D": false,
+    "V": false
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [
+     "history version 2 is not a prefix of the current manifest (history was edited)"
+    ],
+    "D": [
+     "history 2: rewritten (not a prefix)"
+    ],
+    "V": [
+     "history[1] not a prefix (entries edited, removed or reordered)"
+    ]
+   }
+  },
+  {
+   "id": "W06",
+   "scenario": "substitution: entry 1 points to new content without recomputing its digest",
+   "expected_authorized": false,
+   "authorized": {
+    "K": false,
+    "D": false,
+    "V": false
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [
+     "entry 1: entry_sha256 does not match its content",
+     "entry 1: approval_commit does not contain path at git_blob",
+     "entry 1 does not equal the genesis anchor (Stage 17 published pin)"
+    ],
+    "D": [
+     "v1: digest mismatch",
+     "v1: approval commit lacks the approved blob",
+     "v1 is not the Stage 17 genesis anchor"
+    ],
+    "V": [
+     "#1 entry_sha256 wrong",
+     "#1 blob at approval_commit is fb35c5b006a3",
+     "#1 is not the Stage 17 genesis anchor"
+    ]
+   }
+  },
+  {
+   "id": "W07",
+   "scenario": "substitution with recomputed digest (rewrites the published genesis entry)",
+   "expected_authorized": false,
+   "authorized": {
+    "K": false,
+    "D": false,
+    "V": false
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [
+     "entry 1: approval_commit does not contain path at git_blob",
+     "entry 1 does not equal the genesis anchor (Stage 17 published pin)",
+     "history version 1 is not a prefix of the current manifest (history was edited)"
+    ],
+    "D": [
+     "v1: approval commit lacks the approved blob",
+     "v1 is not the Stage 17 genesis anchor",
+     "history 1: rewritten (not a prefix)"
+    ],
+    "V": [
+     "#1 blob at approval_commit is fb35c5b006a3",
+     "#1 is not the Stage 17 genesis anchor",
+     "history[0] not a prefix (entries edited, removed or reordered)"
+    ]
+   }
+  },
+  {
+   "id": "W08",
+   "scenario": "replay: entry 1 duplicated as entry 2",
+   "expected_authorized": false,
+   "authorized": {
+    "K": false,
+    "D": false,
+    "V": false
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [
+     "entry 2: version 1 (versions must be 1..n, no gaps or repeats)",
+     "entry 2: previous_entry_sha256 does not link to the previous entry"
+    ],
+    "D": [
+     "v2: wrong version number 1",
+     "v2: chain broken"
+    ],
+    "V": [
+     "#2 version field is 1",
+     "#2 not chained to #1"
+    ]
+   }
+  },
+  {
+   "id": "W09",
+   "scenario": "stale manifest: an older copy than the published one",
+   "expected_authorized": false,
+   "authorized": {
+    "K": false,
+    "D": false,
+    "V": false
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [
+     "history version 2 is not a prefix of the current manifest (history was edited)",
+     "main:.github/workflows/independent-audit.yml blob d908082b4222 is not the active approved content"
+    ],
+    "D": [
+     "history 2: rewritten (not a prefix)",
+     ".github/workflows/independent-audit.yml: content not approved"
+    ],
+    "V": [
+     "history[1] not a prefix (entries edited, removed or reordered)",
+     ".github/workflows/independent-audit.yml: blob d908082b4222 is not the approved fb35c5b006a3"
+    ]
+   }
+  },
+  {
+   "id": "W10",
+   "scenario": "missing manifest",
+   "expected_authorized": false,
+   "authorized": {
+    "K": false,
+    "D": false,
+    "V": false
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [
+     "manifest missing or malformed: Expecting value: line 1 column 1 (char 0)"
+    ],
+    "D": [
+     "manifest unusable: JSONDecodeError"
+    ],
+    "V": [
+     "manifest missing or not JSON"
+    ]
+   }
+  },
+  {
+   "id": "W11",
+   "scenario": "malformed manifest",
+   "expected_authorized": false,
+   "authorized": {
+    "K": false,
+    "D": false,
+    "V": false
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [
+     "manifest missing or malformed: Expecting value: line 1 column 58 (char 57)"
+    ],
+    "D": [
+     "manifest unusable: JSONDecodeError"
+    ],
+    "V": [
+     "manifest missing or not JSON"
+    ]
+   }
+  },
+  {
+   "id": "W12",
+   "scenario": "entry claims independent approval with an unverifiable signature",
+   "expected_authorized": false,
+   "authorized": {
+    "K": false,
+    "D": false,
+    "V": false
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [
+     "entry 2: claims independent approval or a signature, but no independent key exists"
+    ],
+    "D": [
+     "v2: unverifiable independent approval/signature"
+    ],
+    "V": [
+     "#2 asserts independent approval/signature that cannot be verified"
+    ]
+   }
+  },
+  {
+   "id": "W13",
+   "scenario": "extra workflow file on main not in the manifest",
+   "expected_authorized": false,
+   "authorized": {
+    "K": false,
+    "D": false,
+    "V": false
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [
+     "main:.github/workflows/evil.yml is not approved (unexpected or changed workflow)"
+    ],
+    "D": [
+     ".github/workflows/evil.yml: unapproved workflow"
+    ],
+    "V": [
+     ".github/workflows/evil.yml: not approved"
+    ]
+   }
+  },
+  {
+   "id": "W14",
+   "scenario": "approval commit not in main's history (side branch)",
+   "expected_authorized": false,
+   "authorized": {
+    "K": false,
+    "D": false,
+    "V": false
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [
+     "entry 2: approval_commit is not an ancestor of main"
+    ],
+    "D": [
+     "v2: approval commit not in main's history"
+    ],
+    "V": [
+     "#2 approval_commit not on main's history"
+    ]
+   }
+  },
+  {
+   "id": "W15",
+   "scenario": "pre-existing baseline workflow (verify.yml) modified",
+   "expected_authorized": false,
+   "authorized": {
+    "K": false,
+    "D": false,
+    "V": false
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [
+     "main:.github/workflows/verify.yml is not approved (unexpected or changed workflow)"
+    ],
+    "D": [
+     ".github/workflows/verify.yml: unapproved workflow"
+    ],
+    "V": [
+     ".github/workflows/verify.yml: not approved"
+    ]
+   }
+  },
+  {
+   "id": "W16",
+   "scenario": "workflow removed from main after a REVOKED entry",
+   "expected_authorized": true,
+   "authorized": {
+    "K": true,
+    "D": true,
+    "V": true
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [],
+    "D": [],
+    "V": []
+   }
+  },
+  {
+   "id": "W17",
+   "scenario": "REVOKED entry but the workflow is still on main",
+   "expected_authorized": false,
+   "authorized": {
+    "K": false,
+    "D": false,
+    "V": false
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [
+     "main:.github/workflows/independent-audit.yml blob fb35c5b006a3 is not the active approved content"
+    ],
+    "D": [
+     ".github/workflows/independent-audit.yml: content not approved"
+    ],
+    "V": [
+     ".github/workflows/independent-audit.yml: present but its newest entry is REVOKED"
+    ]
+   }
+  },
+  {
+   "id": "W18",
+   "scenario": "workflow removed from main without any entry",
+   "expected_authorized": false,
+   "authorized": {
+    "K": false,
+    "D": false,
+    "V": false
+   },
+   "as_expected": true,
+   "reasons": {
+    "K": [
+     "main:.github/workflows/independent-audit.yml is approved but absent"
+    ],
+    "D": [
+     ".github/workflows/independent-audit.yml: approved but missing on main"
+    ],
+    "V": [
+     ".github/workflows/independent-audit.yml: approved but missing on main"
+    ]
+   }
+  }
+ ]
+}

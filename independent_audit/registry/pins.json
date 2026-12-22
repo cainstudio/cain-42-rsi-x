@@ -6,6 +6,9 @@
   },
   "cain42-hda1-stream-v2-rsi-evidence": {
    "url": "https://github.com/cainstudio/cain42-hda1-stream-v2-rsi-evidence.git"
+  },
+  "cain-42-rsi-mission-2026-12-12": {
+   "url": "https://github.com/cainstudio/cain-42-rsi-mission-2026-12-12.git"
   }
  },
  "pins": {
@@ -90,6 +93,33 @@
    "mutable_branch": false,
    "note": "historical freeze commit (not a branch head); audited directly",
    "historical": true
+  },
+  "stage17": {
+   "repo": "cain-42-rsi-x",
+   "branch": "campaign-governed-rsi-stage17-independent-audit-2026-12-22",
+   "commit": "dd2822cd455eafd53d36bf2e22943068df656682",
+   "parent": "e09f8eff519ecedfe3fa45e314654f093c4e9af2",
+   "subject_prefix": "Stage 17: re-pin the rev5 diagnosis branch to a014527",
+   "mutable_branch": false,
+   "note": "source of the workflow-approval genesis anchor (verify17.py PINNED_EXTRA)"
+  },
+  "mission": {
+   "repo": "cain-42-rsi-mission-2026-12-12",
+   "branch": "main",
+   "commit": "a36493c69026baf0ebfb0b6d757682c315625097",
+   "parent": "efe1ba871eda26104ccddef2da80764998eb33ef",
+   "subject_prefix": "Add a portable offline verifier (VERIFY.py) and verification",
+   "mutable_branch": true,
+   "note": "Stage 18: public mission repository holding the HDA-1 raw rows (artifacts_hda/HDA1_RAW_RESULTS.json)"
+  },
+  "mission_tag": {
+   "repo": "cain-42-rsi-mission-2026-12-12",
+   "branch": "tag cain42-rsi-2026-12-12",
+   "commit": "ad6bbeb24a651274e612211507a2cb0e024d1dc7",
+   "parent": null,
+   "subject_prefix": "CAIN-42 RSI mission evidence: V2 beats human design",
+   "historical": true,
+   "note": "release tag; the HDA-1 files must be unchanged between this commit and the mission pin"
   }
  },
  "ancestry": [

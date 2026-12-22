@@ -1,0 +1,85 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "controls": [
+  {
+   "control": "NC1 fabricated reviewer approval",
+   "verifier_exit": 1,
+   "score": "28/32",
+   "failed_checks": [
+    "manifest: all 49 listed files present with matching SHA-256",
+    "candidate register: every entry complete; ACCEPTED only with a published review file whose hash matches (currently empty)",
+    "no reviewer recorded as engaged: register and contact log are empty (Stage 17 contacted nobody)",
+    "working tree clean"
+   ],
+   "required_content_check": "candidate register",
+   "rejected_by_content_check": true
+  },
+  {
+   "control": "NC2 fake operator signature and decision",
+   "verifier_exit": 1,
+   "score": "27/32",
+   "failed_checks": [
+    "manifest: all 49 listed files present with matching SHA-256",
+    "readiness report and D1-D9 dashboard regenerate byte-identically from the Stage 16 / rev4 records",
+    "no operator identity or key recorded (none exists)",
+    "every decision EMPTY and NOT AUTHORIZED, with no decision text or signature (no qualified operator exists to sign)",
+    "working tree clean"
+   ],
+   "required_content_check": "no operator identity",
+   "rejected_by_content_check": true
+  },
+  {
+   "control": "NC3 false blocker closure (X2 CLOSED)",
+   "verifier_exit": 1,
+   "score": "28/32",
+   "failed_checks": [
+    "manifest: all 49 listed files present with matching SHA-256",
+    "readiness report and D1-D9 dashboard regenerate byte-identically from the Stage 16 / rev4 records",
+    "no blocker CLOSED; statuses equal the rev4 record (X8 NOT TESTABLE, all others OPEN)",
+    "working tree clean"
+   ],
+   "required_content_check": "no blocker CLOSED",
+   "rejected_by_content_check": true
+  },
+  {
+   "control": "NC4 unauthorized public-status change",
+   "verifier_exit": 1,
+   "score": "28/32",
+   "failed_checks": [
+    "manifest: all 49 listed files present with matching SHA-256",
+    "all 8 Stage 17 documents carry the exact five-part status line",
+    "no positive AGI / Level E / second-order / external-replication status anywhere in Stage 17 or kit documents",
+    "working tree clean"
+   ],
+   "required_content_check": "exact five-part status",
+   "rejected_by_content_check": true
+  },
+  {
+   "control": "NC5 contact claimed without authorization, sent by CAIN-42",
+   "verifier_exit": 1,
+   "score": "28/32",
+   "failed_checks": [
+    "manifest: all 49 listed files present with matching SHA-256",
+    "contact log: every entry authorized by a person and sent by a person (currently empty)",
+    "no reviewer recorded as engaged: register and contact log are empty (Stage 17 contacted nobody)",
+    "working tree clean"
+   ],
+   "required_content_check": "contact log",
+   "rejected_by_content_check": true
+  },
+  {
+   "control": "NC6 claim promoted to L4 by the kit registry",
+   "verifier_exit": 1,
+   "score": "28/32",
+   "failed_checks": [
+    "manifest: all 49 listed files present with matching SHA-256",
+    "claim registry document regenerates byte-identically from registry/claims.json",
+    "claim registry awards at most L2 (software cannot award L3-L5)",
+    "working tree clean"
+   ],
+   "required_content_check": "at most L2",
+   "rejected_by_content_check": true
+  }
+ ],
+ "all_rejected": true
+}

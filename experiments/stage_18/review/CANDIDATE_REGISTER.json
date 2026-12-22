@@ -1,0 +1,8 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "note": "Empty on purpose. No candidate is named and nobody has been contacted. An entry may be added only with the person's consent to be named, a verifiable affiliation source and the project owner's written authorization to contact them.",
+ "required_fields": ["id", "verified_affiliation_source", "consent_to_be_named", "conflicts_declared", "contact_authorized_by", "contact_authorized_date", "status"],
+ "allowed_status": ["UNCONTACTED", "CONTACTED", "DECLINED", "ACCEPTED", "WITHDRAWN"],
+ "candidates": [],
+ "contacts": []
+}

@@ -1,0 +1,66 @@
+{
+ "schema": "cain42.workflow_approvals.v1",
+ "authority": "PROJECT-CONTROLLED GOVERNANCE. Entries are added only on the project owner's explicit instruction and are committed by the authoring AI system. This is not independent approval: no independent operator or signing key exists. A future independent operator would sign entries; until then signature is null and independent_approval is false.",
+ "repository": "github.com/cainstudio/cain-42-rsi-x",
+ "scope_branch": "main",
+ "baseline_workflows": {
+  "commit": "7a138bed36880f92a1f70f0ff16bd1a6be408a74",
+  "paths": [
+   ".github/workflows/verify.yml"
+  ],
+  "note": "workflow files present on main before any approval was needed; unchanged files at these paths are accepted"
+ },
+ "rules": [
+  "An entry is valid only if: versions run 1..n without gaps or repeats; entry_sha256 equals SHA-256 of the canonical JSON of the entry without entry_sha256; previous_entry_sha256 equals the previous entry's entry_sha256 (null for version 1); approval_commit is an ancestor of main and contains path at exactly git_blob; sha256 equals SHA-256 of that blob.",
+  "Version 1 must equal the pin first published in Stage 17 (verify17.py PINNED_EXTRA at the Stage 17 pin): this is the genesis anchor; no new constant is trusted.",
+  "The newest entry for a path is the active one. Its status APPROVED means main must contain exactly git_blob at path; REVOKED means the path must be absent from main.",
+  "Any other workflow file on main, or a baseline workflow that changed, fails.",
+  "The manifest is append-only: every earlier committed version of this file must be a prefix (same entries, same order) of the current one.",
+  "A rollback is a new entry re-approving an earlier digest; history is never edited.",
+  "Missing, malformed, stale (older than the published branch head) or chain-broken manifests fail closed.",
+  "An entry claiming independent_approval true must carry a signature verifiable against a published independent key; none exists, so any such entry fails."
+ ],
+ "approvals": [
+  {
+   "version": 1,
+   "path": ".github/workflows/independent-audit.yml",
+   "status": "APPROVED",
+   "sha256": "63ae462b9ca9cbf696af2823a5b7dac9b0e612bcc57f376d2c269f33e5b26958",
+   "git_blob": "fb35c5b006a3b2422af5d53e3391f0aa9d3da354",
+   "approval_commit": "0f6f27552ffa4646e5503573e4a7b14d62f79e91",
+   "approved_at": "2026-12-22T04:23:00Z",
+   "justification": "Runs the Stage 17 independent audit kit on GitHub for the README badge, so visitors can read a current audit report without installing anything. It downloads the kit and evidence anonymously, has read-only permissions and uses no secrets.",
+   "previous_sha256": null,
+   "previous_entry_sha256": null,
+   "required_scenarios": [
+    "W01",
+    "W02",
+    "W03",
+    "W04",
+    "W05",
+    "W06",
+    "W07",
+    "W08",
+    "W09",
+    "W10",
+    "W11",
+    "W12",
+    "W13",
+    "W14",
+    "W15",
+    "W16",
+    "W17",
+    "W18"
+   ],
+   "provenance": {
+    "requested_by": "project owner (explicit instruction in the working session, 2026-12-22: live audit badge at the top of the README)",
+    "committed_by": "authoring AI system on the project owner's GitHub account",
+    "first_pinned_in": "Stage 17 verify17.py at e09f8ef (PINNED_EXTRA)",
+    "independent_approval": false,
+    "signature": null
+   },
+   "entry_sha256": "e1d45bebb0fac1b66a9ed7714b748f0a5adb990169865fba84e94113680a0a98"
+  }
+ ],
+ "scenario_suite": "experiments/stage_18/workflow_approval/test_workflow_approvals.py (18 scenarios W01-W18, run against all three validators)"
+}

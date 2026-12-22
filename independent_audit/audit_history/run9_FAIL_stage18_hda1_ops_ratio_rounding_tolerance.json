@@ -1,0 +1,3113 @@
+{
+ "tool": "CAIN-42 independent audit kit",
+ "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED",
+ "overall": "PUBLISHED-NUMBER DISAGREEMENT",
+ "runtime_seconds": 27.81,
+ "network_checks": true,
+ "environment": {
+  "python": "3.14.4",
+  "implementation": "CPython",
+  "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "cpu": "Intel Xeon Processor (Skylake, IBRS)",
+  "cpu_count": 6,
+  "memory": "15840620 kB",
+  "git": "git version 2.53.0",
+  "third_party_packages": "none (standard library only)",
+  "evidence_dir_bytes_on_disk": 12419584
+ },
+ "objects_read": 4739,
+ "objects_sha1_verified": 4739,
+ "pins": {
+  "stage12": "9efed0e8d12cb24c92a90a7b8de5823f2b3c34a2",
+  "stage13": "3f626d52df8ff55cc6447eaf8cef4287922f60a2",
+  "stage14": "171aca5dc2006e7901f456578753026236a63076",
+  "stage15_rev3_and_rev2": "111107e78ef323bd7726e0e29b871917e8608242",
+  "stage15_rev4": "884c80cf8c3eda6ea85860d928e393a90295d89d",
+  "stage15_rev5": "e96baed1957b8867a09781d3c510ecd1bcb1f74b",
+  "stage16": "a7e0d06bb61d084885254bbccca819eb39bc2f16",
+  "main": "8d5794d04188cc906ccc46b09b8f0f6463a95ac9",
+  "hda1_stream_v2": "192fc506d4a0fec1683c39421deb9b3e8ba7d16a",
+  "stage13_freeze": "1fe732d367f16fef580a3ffcb7c70f16a2521e5d",
+  "stage17": "dd2822cd455eafd53d36bf2e22943068df656682",
+  "mission": "a36493c69026baf0ebfb0b6d757682c315625097",
+  "mission_tag": "ad6bbeb24a651274e612211507a2cb0e024d1dc7"
+ },
+ "category_summary": {
+  "01 Evidence package completeness": {
+   "VERIFIED": 1
+  },
+  "02 SHA-256 file integrity": {
+   "VERIFIED": 11
+  },
+  "03 Manifest integrity": {
+   "VERIFIED": 1
+  },
+  "04 Git commit provenance": {
+   "VERIFIED": 25
+  },
+  "05 Historical evidence references": {
+   "VERIFIED": 8
+  },
+  "06 Experiment configuration integrity": {
+   "VERIFIED": 4
+  },
+  "07 Seed accounting": {
+   "VERIFIED": 2
+  },
+  "08 Raw observation completeness": {
+   "VERIFIED": 3
+  },
+  "09 Exclusion and missing-data accounting": {
+   "VERIFIED": 1
+  },
+  "10 Independent statistical calculations": "values in independent_values (computed by ia_stats; compared in category 11)",
+  "11 Published-number agreement": {
+   "VERIFIED": 7
+  },
+  "12 Hypothesis-to-evidence traceability": {
+   "VERIFIED": 2
+  },
+  "13 Claim-to-protocol consistency": {
+   "VERIFIED": 8
+  },
+  "14 Lineage, ledger and signature consistency": {
+   "VERIFIED": 4
+  },
+  "15 Negative-control execution": {
+   "attacks": 15,
+   "rejected": 15,
+   "missed": 0
+  },
+  "16 Contradiction detection": {
+   "VERIFIED": 3,
+   "FLAGGED": 2
+  },
+  "17 Unsupported-claim detection": {
+   "VERIFIED": 2,
+   "FLAGGED": 2
+  },
+  "18 Machine-readable report generation": {
+   "VERIFIED": 1
+  },
+  "19 Human-readable report generation": {
+   "VERIFIED": 1
+  },
+  "20 Workflow-approval manifest": {
+   "VERIFIED": 1,
+   "UNAVAILABLE": 1
+  },
+  "21 Raw-data recalculation (Stage 18)": {
+   "VERIFIED": 6,
+   "FAILED": 1
+  }
+ },
+ "checks": [
+  {
+   "id": "C00",
+   "category": 12,
+   "name": "Kit independence: imports only the Python standard library and its own modules; no exec/eval/dynamic import; never spawns Python on evidence code",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": null,
+   "actual": {
+    "non_stdlib_imports": [],
+    "dynamic_execution": []
+   },
+   "detail": null
+  },
+  {
+   "id": "C01",
+   "category": 1,
+   "name": "Evidence package completeness: every file the claim registry depends on exists at its pinned commit",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": 35,
+   "actual": 35,
+   "detail": {
+    "missing": []
+   },
+   "group": "completeness",
+   "group_seconds": 0.011
+  },
+  {
+   "id": "C02",
+   "category": 2,
+   "name": "SHA-256 of every file listed in stage12:experiments/stage_12/SHA256SUMS.txt",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage12:experiments/stage_12/SHA256SUMS.txt"
+   ],
+   "expected": 1109,
+   "actual": 1109,
+   "detail": {
+    "mismatch": [],
+    "missing": [],
+    "base": "<repo root>"
+   },
+   "group": "manifests",
+   "group_seconds": 1.647
+  },
+  {
+   "id": "C02",
+   "category": 2,
+   "name": "SHA-256 of every file listed in stage13:experiments/stage_13/EVIDENCE_SHA256SUMS.txt",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage13:experiments/stage_13/EVIDENCE_SHA256SUMS.txt"
+   ],
+   "expected": 2086,
+   "actual": 2086,
+   "detail": {
+    "mismatch": [],
+    "missing": [],
+    "base": "<repo root>"
+   },
+   "group": "manifests",
+   "group_seconds": 1.647
+  },
+  {
+   "id": "C02",
+   "category": 2,
+   "name": "SHA-256 of every file listed in stage13_freeze:experiments/stage_13/SHA256SUMS.txt",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage13_freeze:experiments/stage_13/SHA256SUMS.txt"
+   ],
+   "expected": 16,
+   "actual": 16,
+   "detail": {
+    "mismatch": [],
+    "missing": [],
+    "base": "<repo root>"
+   },
+   "group": "manifests",
+   "group_seconds": 1.647
+  },
+  {
+   "id": "C02",
+   "category": 2,
+   "name": "SHA-256 of every file listed in stage14:experiments/stage_14/EVIDENCE_SHA256SUMS.txt",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage14:experiments/stage_14/EVIDENCE_SHA256SUMS.txt"
+   ],
+   "expected": 907,
+   "actual": 907,
+   "detail": {
+    "mismatch": [],
+    "missing": [],
+    "base": "<repo root>"
+   },
+   "group": "manifests",
+   "group_seconds": 1.647
+  },
+  {
+   "id": "C02",
+   "category": 2,
+   "name": "SHA-256 of every file listed in stage15_rev3_and_rev2:experiments/stage_15_proposal/rev2/MANIFEST_SHA256.txt",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage15_rev3_and_rev2:experiments/stage_15_proposal/rev2/MANIFEST_SHA256.txt"
+   ],
+   "expected": 14,
+   "actual": 14,
+   "detail": {
+    "mismatch": [],
+    "missing": [],
+    "base": "experiments/stage_15_proposal/rev2/"
+   },
+   "group": "manifests",
+   "group_seconds": 1.647
+  },
+  {
+   "id": "C02",
+   "category": 2,
+   "name": "SHA-256 of every file listed in stage15_rev3_and_rev2:experiments/stage_15_proposal/rev3/MANIFEST_SHA256.txt",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage15_rev3_and_rev2:experiments/stage_15_proposal/rev3/MANIFEST_SHA256.txt"
+   ],
+   "expected": 25,
+   "actual": 25,
+   "detail": {
+    "mismatch": [],
+    "missing": [],
+    "base": "experiments/stage_15_proposal/rev3/"
+   },
+   "group": "manifests",
+   "group_seconds": 1.647
+  },
+  {
+   "id": "C02",
+   "category": 2,
+   "name": "SHA-256 of every file listed in stage15_rev4:experiments/stage_15_proposal/rev4/STAGE15_REV4_SHA256SUMS.txt",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage15_rev4:experiments/stage_15_proposal/rev4/STAGE15_REV4_SHA256SUMS.txt"
+   ],
+   "expected": 35,
+   "actual": 35,
+   "detail": {
+    "mismatch": [],
+    "missing": [],
+    "base": "experiments/stage_15_proposal/rev4/"
+   },
+   "group": "manifests",
+   "group_seconds": 1.647
+  },
+  {
+   "id": "C02",
+   "category": 2,
+   "name": "SHA-256 of every file listed in stage15_rev5:experiments/stage_15_proposal/rev5_handoff/STAGE15_REV5_HANDOFF_SHA256SUMS.txt",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage15_rev5:experiments/stage_15_proposal/rev5_handoff/STAGE15_REV5_HANDOFF_SHA256SUMS.txt"
+   ],
+   "expected": 13,
+   "actual": 13,
+   "detail": {
+    "mismatch": [],
+    "missing": [],
+    "base": "<repo root>"
+   },
+   "group": "manifests",
+   "group_seconds": 1.647
+  },
+  {
+   "id": "C02",
+   "category": 2,
+   "name": "SHA-256 of every file listed in stage16:experiments/stage_16_review/STAGE16_SHA256SUMS.txt",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage16:experiments/stage_16_review/STAGE16_SHA256SUMS.txt"
+   ],
+   "expected": 19,
+   "actual": 19,
+   "detail": {
+    "mismatch": [],
+    "missing": [],
+    "base": "<repo root>"
+   },
+   "group": "manifests",
+   "group_seconds": 1.647
+  },
+  {
+   "id": "C02",
+   "category": 2,
+   "name": "SHA-256 of every file listed in main:verification/SHA256SUMS.txt",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "main:verification/SHA256SUMS.txt"
+   ],
+   "expected": 369,
+   "actual": 369,
+   "detail": {
+    "mismatch": [],
+    "missing": [],
+    "base": "<repo root>"
+   },
+   "group": "manifests",
+   "group_seconds": 1.647
+  },
+  {
+   "id": "C02",
+   "category": 2,
+   "name": "SHA-256 of every file listed in hda1_stream_v2:CAIN42_HDA1_RSI_MISSION_2026-12-11/CAIN_REPRODUCTION_PACKAGE/SHA256SUMS.txt",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "hda1_stream_v2:CAIN42_HDA1_RSI_MISSION_2026-12-11/CAIN_REPRODUCTION_PACKAGE/SHA256SUMS.txt"
+   ],
+   "expected": 30,
+   "actual": 30,
+   "detail": {
+    "mismatch": [],
+    "missing": [],
+    "base": "CAIN42_HDA1_RSI_MISSION_2026-12-11/"
+   },
+   "group": "manifests",
+   "group_seconds": 1.647
+  },
+  {
+   "id": "C03",
+   "category": 3,
+   "name": "Stage 13 freeze manifest (1fe732d, preserved unchanged): every file changed since the freeze is explained by the published correction record",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage13_freeze:experiments/stage_13/SHA256SUMS.txt",
+    "registry/corrections/stage13_freeze_manifest_correction.json"
+   ],
+   "expected": null,
+   "actual": {
+    "changed_since_freeze": [
+     "experiments/stage_13/STAGE_13_STATUS.md"
+    ],
+    "problems": []
+   },
+   "detail": "Historical finding (Stage 17 flag F4): the freeze manifest lists STAGE_13_STATUS.md, which was edited at 4f87520 and 3f626d5. The original stays as published; the correction record gives the hash at each commit. Any further unrecorded change fails this check.",
+   "group": "manifests",
+   "group_seconds": 1.647
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "Pinned commit stage12 exists, re-hashes correctly, has the recorded parent and subject",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "9efed0e8d12cb24c92a90a7b8de5823f2b3c34a2"
+   ],
+   "expected": {
+    "parent": "0a040439c83626a3061c72cbcb846dd2a54b13b9",
+    "subject": "Stage 12: preregistered confirmatory results (frozen at 0a04"
+   },
+   "actual": {
+    "parent": "0a040439c83626a3061c72cbcb846dd2a54b13b9",
+    "subject": "Stage 12: preregistered confirmatory results (frozen at 0a04"
+   },
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "Pinned commit stage13 exists, re-hashes correctly, has the recorded parent and subject",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "3f626d52df8ff55cc6447eaf8cef4287922f60a2"
+   ],
+   "expected": {
+    "parent": "4f87520a75b07bfcab59f5c409c0f193d0a3acfa",
+    "subject": "Stage 13: confirmatory results (frozen at 1fe732d, resumed a"
+   },
+   "actual": {
+    "parent": "4f87520a75b07bfcab59f5c409c0f193d0a3acfa",
+    "subject": "Stage 13: confirmatory results (frozen at 1fe732d, resumed a"
+   },
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "Pinned commit stage14 exists, re-hashes correctly, has the recorded parent and subject",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "171aca5dc2006e7901f456578753026236a63076"
+   ],
+   "expected": {
+    "parent": "84866c6276ad1a1e9e2b196aa0c52aaad1e59aa9",
+    "subject": "Stage 14 publication repair: full manifest of every final fi"
+   },
+   "actual": {
+    "parent": "84866c6276ad1a1e9e2b196aa0c52aaad1e59aa9",
+    "subject": "Stage 14 publication repair: full manifest of every final fi"
+   },
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "Pinned commit stage15_rev3_and_rev2 exists, re-hashes correctly, has the recorded parent and subject",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "111107e78ef323bd7726e0e29b871917e8608242"
+   ],
+   "expected": {
+    "parent": "56f836ea956be1f97b1f4b07dfb5fe8ed7475837",
+    "subject": "Stage 15 rev3: record anonymous fresh-clone verifier run 2 ("
+   },
+   "actual": {
+    "parent": "56f836ea956be1f97b1f4b07dfb5fe8ed7475837",
+    "subject": "Stage 15 rev3: record anonymous fresh-clone verifier run 2 ("
+   },
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "Pinned commit stage15_rev4 exists, re-hashes correctly, has the recorded parent and subject",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "884c80cf8c3eda6ea85860d928e393a90295d89d"
+   ],
+   "expected": {
+    "parent": "ff62df43ab6d23971deddff86e9b737d641e2f74",
+    "subject": "Stage 15 rev4: record post-publication anonymous GitHub clon"
+   },
+   "actual": {
+    "parent": "ff62df43ab6d23971deddff86e9b737d641e2f74",
+    "subject": "Stage 15 rev4: record post-publication anonymous GitHub clon"
+   },
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "Pinned commit stage15_rev5 exists, re-hashes correctly, has the recorded parent and subject",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "e96baed1957b8867a09781d3c510ecd1bcb1f74b"
+   ],
+   "expected": {
+    "parent": "1dfcb213a49fab7a2387813c179189fd37473e8a",
+    "subject": "Stage 15 rev5 handoff: record verifier runs (local 35/35, an"
+   },
+   "actual": {
+    "parent": "1dfcb213a49fab7a2387813c179189fd37473e8a",
+    "subject": "Stage 15 rev5 handoff: record verifier runs (local 35/35, an"
+   },
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "Pinned commit stage16 exists, re-hashes correctly, has the recorded parent and subject",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "a7e0d06bb61d084885254bbccca819eb39bc2f16"
+   ],
+   "expected": {
+    "parent": "192ec3f806efdc68472250f74a784a1877484268",
+    "subject": "Stage 16: record verifier runs (local 38/38, anonymous clone"
+   },
+   "actual": {
+    "parent": "192ec3f806efdc68472250f74a784a1877484268",
+    "subject": "Stage 16: record verifier runs (local 38/38, anonymous clone"
+   },
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "Pinned commit main exists, re-hashes correctly, has the recorded parent and subject",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "8d5794d04188cc906ccc46b09b8f0f6463a95ac9"
+   ],
+   "expected": {
+    "parent": "b66229850da9fdf0effa657ac15b6d062f6588ca",
+    "subject": "Investor portal: Stage 16 review-preparation status (documen"
+   },
+   "actual": {
+    "parent": "b66229850da9fdf0effa657ac15b6d062f6588ca",
+    "subject": "Investor portal: Stage 16 review-preparation status (documen"
+   },
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "Branch main head (local clone) vs pin: documentation-only advance",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "descendant of 8d5794d04188 changing only README.md, EVIDENCE_INDEX.md, investors/*.md, verification/SHA256SUMS.txt; workflow files are judged by C20",
+   "actual": {
+    "head": "6c00de557f206787a53f19e5f1a2b93b2561dc18",
+    "changed": [
+     ".github/workflows/independent-audit.yml",
+     "EVIDENCE_INDEX.md",
+     "README.md",
+     "investors/README.md",
+     "investors/VERIFY.md",
+     "verification/SHA256SUMS.txt"
+    ],
+    "non_documentation": []
+   },
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "Pinned commit hda1_stream_v2 exists, re-hashes correctly, has the recorded parent and subject",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "192fc506d4a0fec1683c39421deb9b3e8ba7d16a"
+   ],
+   "expected": {
+    "parent": "1262e885d5fcec0af8ebe2d6e2263317d85beb9c",
+    "subject": "Add a portable offline verifier (VERIFY.py) and verification"
+   },
+   "actual": {
+    "parent": "1262e885d5fcec0af8ebe2d6e2263317d85beb9c",
+    "subject": "Add a portable offline verifier (VERIFY.py) and verification"
+   },
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "Pinned commit stage13_freeze exists, re-hashes correctly, has the recorded parent and subject",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "1fe732d367f16fef580a3ffcb7c70f16a2521e5d"
+   ],
+   "expected": {
+    "parent": "9efed0e8d12cb24c92a90a7b8de5823f2b3c34a2",
+    "subject": "Stage 13: FREEZE preregistration, runner, scrambled placebo, in"
+   },
+   "actual": {
+    "parent": "9efed0e8d12cb24c92a90a7b8de5823f2b3c34a2",
+    "subject": "Stage 13: FREEZE preregistration, runner, scrambled placebo,"
+   },
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "Pinned commit stage17 exists, re-hashes correctly, has the recorded parent and subject",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "dd2822cd455eafd53d36bf2e22943068df656682"
+   ],
+   "expected": {
+    "parent": "e09f8eff519ecedfe3fa45e314654f093c4e9af2",
+    "subject": "Stage 17: re-pin the rev5 diagnosis branch to a014527"
+   },
+   "actual": {
+    "parent": "e09f8eff519ecedfe3fa45e314654f093c4e9af2",
+    "subject": "Stage 17: re-pin the rev5 diagnosis branch to a014527 after "
+   },
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "Pinned commit mission exists, re-hashes correctly, has the recorded parent and subject",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "a36493c69026baf0ebfb0b6d757682c315625097"
+   ],
+   "expected": {
+    "parent": "efe1ba871eda26104ccddef2da80764998eb33ef",
+    "subject": "Add a portable offline verifier (VERIFY.py) and verification"
+   },
+   "actual": {
+    "parent": "efe1ba871eda26104ccddef2da80764998eb33ef",
+    "subject": "Add a portable offline verifier (VERIFY.py) and verification"
+   },
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "Pinned commit mission_tag exists, re-hashes correctly, has the recorded parent and subject",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "ad6bbeb24a651274e612211507a2cb0e024d1dc7"
+   ],
+   "expected": {
+    "parent": null,
+    "subject": "CAIN-42 RSI mission evidence: V2 beats human design"
+   },
+   "actual": {
+    "parent": null,
+    "subject": "CAIN-42 RSI mission evidence: V2 beats human design; second-"
+   },
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "GitHub head of campaign-governed-rsi-stage12-2026-12-21 (network)",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "9efed0e8d12cb24c92a90a7b8de5823f2b3c34a2",
+   "actual": "9efed0e8d12cb24c92a90a7b8de5823f2b3c34a2",
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "GitHub head of campaign-governed-rsi-stage13-2026-12-21 (network)",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "3f626d52df8ff55cc6447eaf8cef4287922f60a2",
+   "actual": "3f626d52df8ff55cc6447eaf8cef4287922f60a2",
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "GitHub head of campaign-governed-rsi-stage14-2026-12-21 (network)",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "171aca5dc2006e7901f456578753026236a63076",
+   "actual": "171aca5dc2006e7901f456578753026236a63076",
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "GitHub head of campaign-governed-rsi-stage15-review-2026-12-21 (network)",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "111107e78ef323bd7726e0e29b871917e8608242",
+   "actual": "111107e78ef323bd7726e0e29b871917e8608242",
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "GitHub head of campaign-governed-rsi-stage15-rev4-review-2026-12-22 (network)",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "884c80cf8c3eda6ea85860d928e393a90295d89d",
+   "actual": "884c80cf8c3eda6ea85860d928e393a90295d89d",
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "GitHub head of campaign-governed-rsi-stage15-rev5-handoff-2026-12-22 (network)",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "e96baed1957b8867a09781d3c510ecd1bcb1f74b",
+   "actual": "e96baed1957b8867a09781d3c510ecd1bcb1f74b",
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "GitHub head of campaign-governed-rsi-stage16-review-2026-12-22 (network)",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "a7e0d06bb61d084885254bbccca819eb39bc2f16",
+   "actual": "a7e0d06bb61d084885254bbccca819eb39bc2f16",
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "Branch main head (GitHub (network)) vs pin: documentation-only advance",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "descendant of 8d5794d04188 changing only README.md, EVIDENCE_INDEX.md, investors/*.md, verification/SHA256SUMS.txt; workflow files are judged by C20",
+   "actual": {
+    "head": "6c00de557f206787a53f19e5f1a2b93b2561dc18",
+    "changed": [
+     ".github/workflows/independent-audit.yml",
+     "EVIDENCE_INDEX.md",
+     "README.md",
+     "investors/README.md",
+     "investors/VERIFY.md",
+     "verification/SHA256SUMS.txt"
+    ],
+    "non_documentation": []
+   },
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "GitHub head of campaign-governed-rsi-stage17-independent-audit-2026-12-22 (network)",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "dd2822cd455eafd53d36bf2e22943068df656682",
+   "actual": "dd2822cd455eafd53d36bf2e22943068df656682",
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "GitHub head of main (network)",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "192fc506d4a0fec1683c39421deb9b3e8ba7d16a",
+   "actual": "192fc506d4a0fec1683c39421deb9b3e8ba7d16a",
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C04",
+   "category": 4,
+   "name": "GitHub head of main (network)",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "a36493c69026baf0ebfb0b6d757682c315625097",
+   "actual": "a36493c69026baf0ebfb0b6d757682c315625097",
+   "detail": null,
+   "group": "provenance",
+   "group_seconds": 0.743
+  },
+  {
+   "id": "C05",
+   "category": 5,
+   "name": "stage13_freeze is an ancestor of stage13",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "1fe732d367f16fef580a3ffcb7c70f16a2521e5d",
+    "3f626d52df8ff55cc6447eaf8cef4287922f60a2"
+   ],
+   "expected": null,
+   "actual": null,
+   "detail": null,
+   "group": "history",
+   "group_seconds": 0.002
+  },
+  {
+   "id": "C05",
+   "category": 5,
+   "name": "stage14 is an ancestor of stage15_rev3_and_rev2",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "171aca5dc2006e7901f456578753026236a63076",
+    "111107e78ef323bd7726e0e29b871917e8608242"
+   ],
+   "expected": null,
+   "actual": null,
+   "detail": null,
+   "group": "history",
+   "group_seconds": 0.002
+  },
+  {
+   "id": "C05",
+   "category": 5,
+   "name": "stage15_rev3_and_rev2 is an ancestor of stage15_rev4",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "111107e78ef323bd7726e0e29b871917e8608242",
+    "884c80cf8c3eda6ea85860d928e393a90295d89d"
+   ],
+   "expected": null,
+   "actual": null,
+   "detail": null,
+   "group": "history",
+   "group_seconds": 0.002
+  },
+  {
+   "id": "C05",
+   "category": 5,
+   "name": "stage15_rev4 is an ancestor of stage15_rev5",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "884c80cf8c3eda6ea85860d928e393a90295d89d",
+    "e96baed1957b8867a09781d3c510ecd1bcb1f74b"
+   ],
+   "expected": null,
+   "actual": null,
+   "detail": null,
+   "group": "history",
+   "group_seconds": 0.002
+  },
+  {
+   "id": "C05",
+   "category": 5,
+   "name": "stage15_rev5 is an ancestor of stage16",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "e96baed1957b8867a09781d3c510ecd1bcb1f74b",
+    "a7e0d06bb61d084885254bbccca819eb39bc2f16"
+   ],
+   "expected": null,
+   "actual": null,
+   "detail": null,
+   "group": "history",
+   "group_seconds": 0.002
+  },
+  {
+   "id": "C05",
+   "category": 5,
+   "name": "stage13 is an ancestor of stage14",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "3f626d52df8ff55cc6447eaf8cef4287922f60a2",
+    "171aca5dc2006e7901f456578753026236a63076"
+   ],
+   "expected": null,
+   "actual": null,
+   "detail": null,
+   "group": "history",
+   "group_seconds": 0.002
+  },
+  {
+   "id": "C05",
+   "category": 5,
+   "name": "Commit ids recorded in the Stage 16 baseline log equal this kit's pins",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage16:experiments/stage_16_review/baseline/baseline_console_log.txt"
+   ],
+   "expected": null,
+   "actual": null,
+   "detail": {
+    "not_found": []
+   },
+   "group": "history",
+   "group_seconds": 0.002
+  },
+  {
+   "id": "C05",
+   "category": 5,
+   "name": "Preserved failed rev5 verifier run (39/40, stale main pin) is present and unchanged in meaning",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": null,
+   "actual": "39/40",
+   "detail": null,
+   "group": "history",
+   "group_seconds": 0.002
+  },
+  {
+   "id": "C06",
+   "category": 6,
+   "name": "Stage 13 preregistration (prereg/PREREGISTRATION.json) hashes to the value recorded in RESULTS.meta and in the signed grant",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "97376af2d38ef630ec441988e7b534f6deb67943eabdddb54e948fd8a2155ef5",
+   "actual": "97376af2d38ef630ec441988e7b534f6deb67943eabdddb54e948fd8a2155ef5",
+   "detail": null,
+   "group": "config",
+   "group_seconds": 0.017
+  },
+  {
+   "id": "C06",
+   "category": 6,
+   "name": "Stage 13 evidence copy prereg_frozen.json has exactly the same content as the hashed preregistration (it is re-serialised, so bytes differ)",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": null,
+   "actual": null,
+   "detail": null,
+   "group": "config",
+   "group_seconds": 0.017
+  },
+  {
+   "id": "C06",
+   "category": 6,
+   "name": "HDA RSI-SO-1 preregistration hashes to the prereg_sha256 recorded in its results",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "638b84a8bbd7a9a96cd55e123220950435496299d602b1cf2078d3b910d75744",
+   "actual": "638b84a8bbd7a9a96cd55e123220950435496299d602b1cf2078d3b910d75744",
+   "detail": null,
+   "group": "config",
+   "group_seconds": 0.017
+  },
+  {
+   "id": "C06",
+   "category": 6,
+   "name": "The 8 frozen HDA-1 source files hash to their recorded frozen values",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": 8,
+   "actual": 8,
+   "detail": {
+    "mismatch": []
+   },
+   "group": "config",
+   "group_seconds": 0.017
+  },
+  {
+   "id": "C08",
+   "category": 8,
+   "name": "Stage 14 replay: every lineage present with every generation exactly once",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "48x8",
+   "actual": "48 lineages, 384 rows",
+   "detail": null,
+   "group": "raw",
+   "group_seconds": 0.085
+  },
+  {
+   "id": "C14",
+   "category": 14,
+   "name": "Stage 14 replay: every generation hash-identical to the Stage 13 checkpoint, runs equal to recorded",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": null,
+   "actual": null,
+   "detail": null,
+   "group": "raw",
+   "group_seconds": 0.085
+  },
+  {
+   "id": "C08",
+   "category": 8,
+   "name": "Stage 14 library counterfactual: 3 variants x 32 replicates x 8 generations present",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": null,
+   "actual": {
+    "C_REPRO": 32,
+    "C_EMPTY": 32,
+    "C_SCR": 32
+   },
+   "detail": null,
+   "group": "raw",
+   "group_seconds": 0.085
+  },
+  {
+   "id": "C09",
+   "category": 9,
+   "name": "Stage 14 counterfactual: no missing replicates or exclusions (published claim vs recount); equal compute per lineage",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "0 missing, 0 problems, 13184 runs each",
+   "actual": {
+    "published_missing": {
+     "C_EMPTY": [],
+     "C_REPRO": [],
+     "C_SCR": []
+    },
+    "published_problems": [],
+    "equal_compute": true
+   },
+   "detail": null,
+   "group": "raw",
+   "group_seconds": 0.085
+  },
+  {
+   "id": "C08",
+   "category": 8,
+   "name": "Stage 13: every lineage directory (1 phase A + 6 phase B arms x 32 replicates) has G0-G7 and FINAL",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "2016 files",
+   "actual": "2016 files, 7 arm groups",
+   "detail": null,
+   "group": "raw",
+   "group_seconds": 0.085
+  },
+  {
+   "id": "C07",
+   "category": 7,
+   "name": "RSI-SO-1: every arm ran exactly the 20 preregistered (beacon-derived) seeds; no extra or missing rows",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": "8 arms x 20 prereg seeds",
+   "actual": {
+    "SECOND_ORDER_RSI": 20,
+    "FIRST_ORDER_STATIC_META": 20,
+    "FROZEN_M0_EQUAL_COMPUTE": 20,
+    "RANDOM_META_EQUAL_COMPUTE": 20,
+    "SINGLE_GEN_META": 20,
+    "HUMAN_DESIGNED_META": 20,
+    "NO_INHERITANCE_ABLATION": 20,
+    "INHERITANCE_ONLY_FROZEN_M": 20
+   },
+   "detail": null,
+   "group": "raw",
+   "group_seconds": 0.085
+  },
+  {
+   "id": "C07",
+   "category": 7,
+   "name": "Stream V2: 30 confirmatory seeds, disjoint from development seeds, every arm complete",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": null,
+   "actual": {
+    "confirmatory": 30,
+    "overlap_with_dev": 0,
+    "arms": 11
+   },
+   "detail": null,
+   "group": "raw",
+   "group_seconds": 0.085
+  },
+  {
+   "id": "C11",
+   "category": 11,
+   "name": "Stage 14 C1 (collapse of genuine retention): independent recount from 384 raw generation rows equals every published point value",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [
+    "stage14:experiments/stage_14/data/replay_*.jsonl",
+    "stage14:experiments/stage_14/STAGE_14_DIAGNOSTIC_REPORT.md"
+   ],
+   "expected": {
+    "before n": 89,
+    "after n": 295,
+    "f1 before": 0.787,
+    "f1 after": 0.136,
+    "f2 before": 0.914,
+    "f2 after": 0.525,
+    "f3 before": 0.656,
+    "f3 after": 0.048,
+    "TR before": 0.472,
+    "TR after": 0.0034,
+    "retain rate before": 0.517,
+    "retain rate after": 0.031,
+    "precision before": [
+     45,
+     46
+    ],
+    "precision after": [
+     6,
+     9
+    ],
+    "after f1 vs D14R JSON": 0.1356
+   },
+   "actual": {
+    "before n": 89,
+    "after n": 295,
+    "f1 before": 0.787,
+    "f1 after": 0.136,
+    "f2 before": 0.914,
+    "f2 after": 0.525,
+    "f3 before": 0.656,
+    "f3 after": 0.048,
+    "TR before": 0.472,
+    "TR after": 0.0034,
+    "retain rate before": 0.517,
+    "retain rate after": 0.031,
+    "precision before": [
+     45,
+     46
+    ],
+    "precision after": [
+     6,
+     9
+    ],
+    "after f1 vs D14R JSON": 0.1356
+   },
+   "detail": {
+    "mismatches": [],
+    "values_found_in_report_text": true,
+    "independent_TR_after_ci95_lineage_bootstrap": [
+     0.0,
+     0.0107
+    ],
+    "published_TR_after_ci95": [
+     0.0,
+     0.011
+    ],
+    "note": "Point values must match exactly. The CI uses this kit's own bootstrap (different resampling stream), so it is reported, not asserted."
+   },
+   "group": "stats",
+   "group_seconds": 1.537
+  },
+  {
+   "id": "C11",
+   "category": 11,
+   "name": "Stage 14 library counterfactual: independent paired means equal published D1-D3; neither superiority nor equivalence within ±0.3 is shown (published: UNRESOLVED)",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [],
+   "expected": null,
+   "actual": {
+    "D1": {
+     "pair": "C_REPRO-C_SCR",
+     "mean": 0.0625,
+     "ci95_t_independent": [
+      -0.2539,
+      0.3789
+     ],
+     "ci95_boot_independent": [
+      -0.2188,
+      0.375
+     ],
+     "published_mean": 0.0625,
+     "published_ci95": [
+      -0.21875,
+      0.34375
+     ],
+     "equivalence_within_margin_shown": false,
+     "superiority_shown": false
+    },
+    "D2": {
+     "pair": "C_REPRO-C_EMPTY",
+     "mean": 0.1875,
+     "ci95_t_independent": [
+      -0.0938,
+      0.4688
+     ],
+     "ci95_boot_independent": [
+      -0.0625,
+      0.4688
+     ],
+     "published_mean": 0.1875,
+     "published_ci95": [
+      -0.0625,
+      0.46875
+     ],
+     "equivalence_within_margin_shown": false,
+     "superiority_shown": false
+    },
+    "D3": {
+     "pair": "C_SCR-C_EMPTY",
+     "mean": 0.125,
+     "ci95_t_independent": [
+      -0.1459,
+      0.3959
+     ],
+     "ci95_boot_independent": [
+      -0.125,
+      0.375
+     ],
+     "published_mean": 0.125,
+     "published_ci95": [
+      -0.125,
+      0.375
+     ],
+     "equivalence_within_margin_shown": false,
+     "superiority_shown": false
+    }
+   },
+   "detail": null,
+   "group": "stats",
+   "group_seconds": 1.537
+  },
+  {
+   "id": "C11",
+   "category": 11,
+   "name": "Stage 13 G1 gate calibration: false retains under null recounted from raw null rows; exact Clopper-Pearson interval recomputed",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [],
+   "expected": {
+    "k": 17,
+    "ci95": [
+     0.0503,
+     0.1326
+    ],
+    "upper95": 0.1248
+   },
+   "actual": {
+    "k": 17,
+    "n": 200,
+    "ci95": [
+     0.0503,
+     0.1326
+    ],
+    "upper95": 0.1248
+   },
+   "detail": "Independent conclusion: the gate's false-retain rate (8.5%) exceeds a 5% target; the published verdict NOT SUPPORTED follows from the data.",
+   "group": "stats",
+   "group_seconds": 1.537
+  },
+  {
+   "id": "C11",
+   "category": 11,
+   "name": "Stage 13 P1 (inheritance raises successful cycles) and R1 (repeatability): recomputed from per-cycle records",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [],
+   "expected": {
+    "P1_mean_diff": 0.0,
+    "R1_k": 7,
+    "R1_cp95": [
+     0.09277153228471932,
+     0.3997282637121077
+    ]
+   },
+   "actual": {
+    "P1_mean_diff": 0.0,
+    "P1_ci95_t": [
+     -0.2747,
+     0.2747
+    ],
+    "R1_k": 7,
+    "R1_cp95": [
+     0.0928,
+     0.3997
+    ]
+   },
+   "detail": "Independent conclusion: P1 mean difference 0 with CI spanning ±0.2 is far below the MESI 0.4; R1 lower bound 0.093 < 0.3. Both NOT SUPPORTED, as published. Limitation: 'successful' per cycle is CAIN's own per-cycle classification (criteria c1-c8); re-deriving it needs the CAIN engine (see NOT_INDEPENDENTLY_REPRODUCIBLE.md).",
+   "group": "stats",
+   "group_seconds": 1.537
+  },
+  {
+   "id": "C11",
+   "category": 11,
+   "name": "RSI-SO-1 cold-start P_final solve difference and t-CI recomputed from raw rows (5th preregistered condition)",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [],
+   "expected": {
+    "mean": 0.077778,
+    "ci95_t": [
+     0.021568,
+     0.133987
+    ]
+   },
+   "actual": {
+    "mean": 0.077778,
+    "ci95_t": [
+     0.021567,
+     0.133988
+    ]
+   },
+   "detail": null,
+   "group": "stats",
+   "group_seconds": 1.537
+  },
+  {
+   "id": "C11",
+   "category": 11,
+   "name": "RSI-SO-1 (second-order RSI vs first-order static meta): paired difference and t-CI recomputed from 40 raw rows",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [],
+   "expected": {
+    "mean": 0.02,
+    "ci95_t": [
+     -0.024816,
+     0.064815
+    ],
+    "w/t/l": [
+     7,
+     6,
+     7
+    ]
+   },
+   "actual": {
+    "mean": 0.02,
+    "ci95_t": [
+     -0.024816,
+     0.064816
+    ],
+    "w/t/l": [
+     7,
+     6,
+     7
+    ]
+   },
+   "detail": null,
+   "group": "stats",
+   "group_seconds": 1.537
+  },
+  {
+   "id": "C11",
+   "category": 11,
+   "name": "Stream V2: all 18 published solve-rate comparisons recomputed from 330 raw rows; compute ratio 0.6728x recomputed",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [],
+   "expected": null,
+   "actual": {
+    "all_comparisons_agree": true,
+    "full_ops_ratio": 0.6728,
+    "ratio_in_readme": true
+   },
+   "detail": {
+    "STREAM_V2_FULL_M3_vs_HUMAN_M3": {
+     "mean": 0.15,
+     "ci95_t": [
+      0.130731,
+      0.169269
+     ],
+     "published_mean": 0.15,
+     "published_ci95_t": [
+      0.130734,
+      0.169267
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M3_vs_HUMAN_4X_M12": {
+     "mean": 0.15,
+     "ci95_t": [
+      0.130731,
+      0.169269
+     ],
+     "published_mean": 0.15,
+     "published_ci95_t": [
+      0.130734,
+      0.169267
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M3_vs_EXISTING_AI_SG_M6": {
+     "mean": 0.082222,
+     "ci95_t": [
+      0.071514,
+      0.092931
+     ],
+     "published_mean": 0.082222,
+     "published_ci95_t": [
+      0.071515,
+      0.09293
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M3_vs_FROZEN_AI_BF_M3": {
+     "mean": 0.126667,
+     "ci95_t": [
+      0.112646,
+      0.140688
+     ],
+     "published_mean": 0.126667,
+     "published_ci95_t": [
+      0.112647,
+      0.140686
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M3_vs_FROZEN_AI_BF_M6": {
+     "mean": 0.094445,
+     "ci95_t": [
+      0.083563,
+      0.105327
+     ],
+     "published_mean": 0.094445,
+     "published_ci95_t": [
+      0.083564,
+      0.105325
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M3_vs_STREAM_V2_RANDOMIZED": {
+     "mean": 0.218889,
+     "ci95_t": [
+      0.204023,
+      0.233755
+     ],
+     "published_mean": 0.218889,
+     "published_ci95_t": [
+      0.204025,
+      0.233753
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M3_vs_STREAM_V2_SINGLE_GEN": {
+     "mean": 0.121111,
+     "ci95_t": [
+      0.100572,
+      0.141651
+     ],
+     "published_mean": 0.121111,
+     "published_ci95_t": [
+      0.100575,
+      0.141648
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M3_vs_STREAM_V2_NO_INVENTION": {
+     "mean": 0.096667,
+     "ci95_t": [
+      0.08518,
+      0.108154
+     ],
+     "published_mean": 0.096667,
+     "published_ci95_t": [
+      0.085181,
+      0.108153
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M3_vs_STREAM_V2_NO_DIAGNOSIS": {
+     "mean": 0.028889,
+     "ci95_t": [
+      0.015923,
+      0.041854
+     ],
+     "published_mean": 0.028889,
+     "published_ci95_t": [
+      0.015925,
+      0.041853
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_HUMAN_M3": {
+     "mean": 0.133333,
+     "ci95_t": [
+      0.114556,
+      0.152111
+     ],
+     "published_mean": 0.133333,
+     "published_ci95_t": [
+      0.114558,
+      0.152109
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_HUMAN_4X_M12": {
+     "mean": 0.133333,
+     "ci95_t": [
+      0.114556,
+      0.152111
+     ],
+     "published_mean": 0.133333,
+     "published_ci95_t": [
+      0.114558,
+      0.152109
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_EXISTING_AI_SG_M6": {
+     "mean": 0.065556,
+     "ci95_t": [
+      0.053553,
+      0.077558
+     ],
+     "published_mean": 0.065556,
+     "published_ci95_t": [
+      0.053554,
+      0.077557
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_FROZEN_AI_BF_M3": {
+     "mean": 0.11,
+     "ci95_t": [
+      0.095696,
+      0.124304
+     ],
+     "published_mean": 0.11,
+     "published_ci95_t": [
+      0.095698,
+      0.124303
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_FROZEN_AI_BF_M6": {
+     "mean": 0.077778,
+     "ci95_t": [
+      0.065842,
+      0.089713
+     ],
+     "published_mean": 0.077778,
+     "published_ci95_t": [
+      0.065844,
+      0.089712
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_STREAM_V2_RANDOMIZED": {
+     "mean": 0.202222,
+     "ci95_t": [
+      0.186914,
+      0.217531
+     ],
+     "published_mean": 0.202222,
+     "published_ci95_t": [
+      0.186916,
+      0.217529
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_STREAM_V2_SINGLE_GEN": {
+     "mean": 0.104445,
+     "ci95_t": [
+      0.08546,
+      0.123429
+     ],
+     "published_mean": 0.104445,
+     "published_ci95_t": [
+      0.085462,
+      0.123427
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_STREAM_V2_NO_INVENTION": {
+     "mean": 0.08,
+     "ci95_t": [
+      0.067946,
+      0.092054
+     ],
+     "published_mean": 0.08,
+     "published_ci95_t": [
+      0.067947,
+      0.092053
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_STREAM_V2_NO_DIAGNOSIS": {
+     "mean": 0.012222,
+     "ci95_t": [
+      -0.001445,
+      0.02589
+     ],
+     "published_mean": 0.012222,
+     "published_ci95_t": [
+      -0.001444,
+      0.025888
+     ],
+     "agrees": true
+    }
+   },
+   "group": "stats",
+   "group_seconds": 1.537
+  },
+  {
+   "id": "C12",
+   "category": 12,
+   "name": "Claim registry: 17 claims, each with every required field, valid level (L1/L2 only), resolvable pins and existing checks",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": null,
+   "actual": null,
+   "detail": [],
+   "group": "trace",
+   "group_seconds": 0.025
+  },
+  {
+   "id": "C13",
+   "category": 13,
+   "name": "Protocol constant 'stage14_real_gain_delta' in the registry equals the value stated in the evidence",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage14:experiments/stage_14/STAGE_14_DIAGNOSTIC_REPORT.md"
+   ],
+   "expected": 0.02,
+   "actual": "truth-suite gain greater than δ = 0.02",
+   "detail": null,
+   "group": "trace",
+   "group_seconds": 0.025
+  },
+  {
+   "id": "C13",
+   "category": 13,
+   "name": "Protocol constant 'stage14_library_margin' in the registry equals the value stated in the evidence",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage14:experiments/stage_14/diagnostics/D14L_VERDICTS.json"
+   ],
+   "expected": 0.3,
+   "actual": 0.3,
+   "detail": null,
+   "group": "trace",
+   "group_seconds": 0.025
+  },
+  {
+   "id": "C13",
+   "category": 13,
+   "name": "Protocol constant 'stage13_gate_alpha_used' in the registry equals the value stated in the evidence",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage14:experiments/stage_14/data/replay_rep0.jsonl"
+   ],
+   "expected": 0.025,
+   "actual": [
+    0.025
+   ],
+   "detail": null,
+   "group": "trace",
+   "group_seconds": 0.025
+  },
+  {
+   "id": "C13",
+   "category": 13,
+   "name": "Protocol constant 'stage13_p1_mesi' in the registry equals the value stated in the evidence",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage13:experiments/stage_13/evidence/main_1fe732d/RESULTS.json"
+   ],
+   "expected": 0.4,
+   "actual": 0.4,
+   "detail": null,
+   "group": "trace",
+   "group_seconds": 0.025
+  },
+  {
+   "id": "C13",
+   "category": 13,
+   "name": "Protocol constant 'stage13_r1_min_rate' in the registry equals the value stated in the evidence",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage13:experiments/stage_13/evidence/main_1fe732d/RESULTS.json"
+   ],
+   "expected": 0.5,
+   "actual": 0.5,
+   "detail": null,
+   "group": "trace",
+   "group_seconds": 0.025
+  },
+  {
+   "id": "C13",
+   "category": 13,
+   "name": "Protocol constant 'stage13_r1_min_cp95_lower' in the registry equals the value stated in the evidence",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage13:experiments/stage_13/evidence/main_1fe732d/RESULTS.json"
+   ],
+   "expected": 0.3,
+   "actual": 0.3,
+   "detail": null,
+   "group": "trace",
+   "group_seconds": 0.025
+  },
+  {
+   "id": "C13",
+   "category": 13,
+   "name": "Protocol constant 'hda_so_sesoi' in the registry equals the value stated in the evidence",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "hda1_stream_v2:CAIN42_HDA1_RSI_MISSION_2026-12-11/CAIN_SECOND_ORDER_RSI_PREREGISTRATION.json"
+   ],
+   "expected": 0.04,
+   "actual": 0.04,
+   "detail": null,
+   "group": "trace",
+   "group_seconds": 0.025
+  },
+  {
+   "id": "C13",
+   "category": 13,
+   "name": "Protocol constant 'hda_so_max_full_ops_ratio' in the registry equals the value stated in the evidence",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "hda1_stream_v2:CAIN42_HDA1_RSI_MISSION_2026-12-11/CAIN_SECOND_ORDER_RSI_PREREGISTRATION.json"
+   ],
+   "expected": 1.15,
+   "actual": 1.15,
+   "detail": null,
+   "group": "trace",
+   "group_seconds": 0.025
+  },
+  {
+   "id": "C14",
+   "category": 14,
+   "name": "Stage 13 execution grant: Ed25519 signature verified by this kit's own RFC 8032 implementation; issuer fingerprint matches",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "stage13:experiments/stage_13/evidence/main_1fe732d/grant_used.json"
+   ],
+   "expected": null,
+   "actual": null,
+   "detail": null,
+   "group": "lineage",
+   "group_seconds": 1.785
+  },
+  {
+   "id": "C14",
+   "category": 14,
+   "name": "Stage 13 authorization ledger: hash chain recomputed from genesis; generation slots unique; totals equal RESULTS and within the grant",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": {
+    "generations": 1792,
+    "oracle_runs": 2998272
+   },
+   "actual": {
+    "events": 1795,
+    "chain_break_at": null,
+    "generations": 1792,
+    "lineages": 224,
+    "oracle_runs": 2998272
+   },
+   "detail": null,
+   "group": "lineage",
+   "group_seconds": 1.785
+  },
+  {
+   "id": "C14",
+   "category": 14,
+   "name": "Stage 13 lineage records: every ledger-committed checkpoint hash equals the published checkpoint file; each checkpoint links to its predecessor",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": 1792,
+   "actual": 1792,
+   "detail": {
+    "hash_mismatch": [],
+    "broken_prev_links": []
+   },
+   "group": "lineage",
+   "group_seconds": 1.785
+  },
+  {
+   "id": "C17",
+   "category": 17,
+   "name": "Rerun instructions in stage14:experiments/stage_14/STAGE_14_STATUS.md reference only files that exist in the published repository",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [
+    "stage14:experiments/stage_14/STAGE_14_STATUS.md"
+   ],
+   "expected": null,
+   "actual": {
+    "scripts_referenced": [
+     "experiments/stage_14/diagnostics/cf14_library.py",
+     "experiments/stage_14/diagnostics/replay14_diag.py",
+     "experiments/stage_14/verifier/verify14_diag.py"
+    ],
+    "missing": [],
+    "private_paths": []
+   },
+   "detail": null,
+   "group": "contradictions",
+   "group_seconds": 0.004
+  },
+  {
+   "id": "C17",
+   "category": 17,
+   "name": "Rerun instructions in stage14:experiments/stage_14/VERIFICATION.md reference only files that exist in the published repository",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [
+    "stage14:experiments/stage_14/VERIFICATION.md"
+   ],
+   "expected": null,
+   "actual": {
+    "scripts_referenced": [
+     "experiments/stage_14/verifier/verify14_diag.py"
+    ],
+    "missing": [],
+    "private_paths": []
+   },
+   "detail": null,
+   "group": "contradictions",
+   "group_seconds": 0.004
+  },
+  {
+   "id": "C17",
+   "category": 17,
+   "name": "Rerun instructions in hda1_stream_v2:CAIN42_HDA1_RSI_MISSION_2026-12-11/CAIN_REPRODUCTION_PACKAGE/reproduce.sh reference only files that exist in the published repository",
+   "status": "FLAGGED",
+   "kind": "scientific",
+   "evidence": [
+    "hda1_stream_v2:CAIN42_HDA1_RSI_MISSION_2026-12-11/CAIN_REPRODUCTION_PACKAGE/reproduce.sh"
+   ],
+   "expected": null,
+   "actual": {
+    "scripts_referenced": [
+     "$MISSION/CAIN_REPRODUCTION_PACKAGE/verify_mission_offline.py",
+     "$REPO/cain/hda/verify_hda1_offline.py",
+     "cain/hda2_rsi/phase1_2_forensics.py",
+     "cain/hda2_rsi/phase3_frontier.py",
+     "cain/hda2_rsi/phase4_inventor_eval.py",
+     "cain/hda2_rsi/phase5_stream_v2_eval.py",
+     "cain/hda2_rsi/second_order_rsi.py"
+    ],
+    "missing": [
+     "$REPO/cain/hda/verify_hda1_offline.py",
+     "cain/hda2_rsi/phase1_2_forensics.py",
+     "cain/hda2_rsi/phase3_frontier.py",
+     "cain/hda2_rsi/phase4_inventor_eval.py",
+     "cain/hda2_rsi/phase5_stream_v2_eval.py",
+     "cain/hda2_rsi/second_order_rsi.py"
+    ],
+    "private_paths": [
+     "/root/cain-studio-platform"
+    ]
+   },
+   "detail": "An outside replicator following these instructions would hit missing files or a path on the authors' own machine. See docs/REPLICATE.md for corrected locations where the code exists elsewhere in the repository.",
+   "group": "contradictions",
+   "group_seconds": 0.004
+  },
+  {
+   "id": "C16",
+   "category": 16,
+   "name": "Public status on README.md (main): exact five-part status present and no positive status claim",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [
+    "main:README.md"
+   ],
+   "expected": null,
+   "actual": {
+    "exact_line_present": true,
+    "positive_claims": []
+   },
+   "detail": null,
+   "group": "contradictions",
+   "group_seconds": 0.004
+  },
+  {
+   "id": "C16",
+   "category": 16,
+   "name": "Public status on investors/README.md (main): exact five-part status present and no positive status claim",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [
+    "main:investors/README.md"
+   ],
+   "expected": null,
+   "actual": {
+    "exact_line_present": true,
+    "positive_claims": []
+   },
+   "detail": null,
+   "group": "contradictions",
+   "group_seconds": 0.004
+  },
+  {
+   "id": "C16",
+   "category": 16,
+   "name": "RSI-SO-1 published verdict 'SECOND_ORDER_RSI_PARTIALLY_SUPPORTED' vs its own preregistered rule",
+   "status": "FLAGGED",
+   "kind": "scientific",
+   "evidence": [
+    "hda1_stream_v2:CAIN42_HDA1_RSI_MISSION_2026-12-11/CAIN_SECOND_ORDER_RSI_PREREGISTRATION.json"
+   ],
+   "expected": "verdict derivable from prereg rule",
+   "actual": {
+    "SUPPORTED_rule_met": false,
+    "conditions": {
+     "mean_diff >= SESOI 0.04": false,
+     "95% t-CI lower bound > 0": false,
+     "full_ops_ratio <= 1.15": true,
+     "zero false positives": true,
+     "cold_start_p_final_solve mean diff > 0 and CI lower bound > 0": true
+    }
+   },
+   "detail": "The prereg defines SUPPORTED as all five conditions and otherwise says 'honestly report PARTIAL or SECOND_ORDER_RSI_NOT_SUPPORTED' without any criterion separating PARTIAL from NOT_SUPPORTED. Recomputed from raw rows: 3 of 5 conditions met (ops ratio, zero false positives, cold start); the primary effect fails (mean +0.020 < SESOI 0.04; CI lower bound -0.025 <= 0). The preregistered SUPPORTED outcome is therefore not reached, and choosing PARTIAL over NOT_SUPPORTED was not governed by any preregistered rule. Stage 18 disposition (experiments/stage_18/remediation/F1_RSI_SO1_ADDENDUM.md): conservative reading NOT SUPPORTED, consistent with SECOND-ORDER RSI: NOT SUPPORTED. This flag stays until the published HDA artifact is annotated by its owner.",
+   "group": "contradictions",
+   "group_seconds": 0.004
+  },
+  {
+   "id": "C16",
+   "category": 16,
+   "name": "HDA repository README: claims of 'external verification' vs the status INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED",
+   "status": "FLAGGED",
+   "kind": "scientific",
+   "evidence": [
+    "hda1_stream_v2:README.md"
+   ],
+   "expected": null,
+   "actual": null,
+   "detail": "The README credits named parties with external verification. This kit cannot verify who they are, their independence or what they checked; under this kit's levels such a review is not L5 (independent replication) unless it re-ran the experiments. Its own status line also omits the SECOND-ORDER and EXTERNAL REPLICATION fields.",
+   "group": "contradictions",
+   "group_seconds": 0.004
+  },
+  {
+   "id": "C16",
+   "category": 16,
+   "name": "Stage 15 record: X1-X7, X9-X16 OPEN; X8 NOT TESTABLE; nothing authorized (no Stage 15 result exists to audit)",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [],
+   "expected": null,
+   "actual": {
+    "X1": "OPEN",
+    "X2": "OPEN",
+    "X3": "OPEN",
+    "X4": "OPEN",
+    "X5": "OPEN",
+    "X6": "OPEN",
+    "X7": "OPEN",
+    "X8": "NOT TESTABLE",
+    "X9": "OPEN",
+    "X10": "OPEN",
+    "X11": "OPEN",
+    "X12": "OPEN",
+    "X13": "OPEN",
+    "X14": "OPEN",
+    "X15": "OPEN",
+    "X16": "OPEN"
+   },
+   "detail": null,
+   "group": "contradictions",
+   "group_seconds": 0.004
+  },
+  {
+   "id": "C17",
+   "category": 17,
+   "name": "Claims whose published calculations this kit does not independently reproduce (integrity-only, L1)",
+   "status": "FLAGGED",
+   "kind": "scientific",
+   "evidence": [],
+   "expected": null,
+   "actual": [
+    "S14-A5",
+    "S12-SO",
+    "RSIX-LINEAGE",
+    "RSIX-SOLVER",
+    "RSIX-SO",
+    "RSIX-COMPOUND",
+    "RSIX-TRANSFER",
+    "RSIX-INVENTION",
+    "S15-PROP",
+    "HDA1-CONF"
+   ],
+   "detail": "These claims are listed as not independently recomputed; see docs/NOT_INDEPENDENTLY_REPRODUCIBLE.md for why.",
+   "group": "contradictions",
+   "group_seconds": 0.004
+  },
+  {
+   "id": "C20",
+   "category": 20,
+   "name": "Workflow-approval manifest: published copy available in the evidence clone",
+   "status": "UNAVAILABLE",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": null,
+   "actual": null,
+   "detail": "branch campaign-governed-rsi-stage18-independent-reproducibility-2026-12-22 not in the evidence clone; staleness and append-only history cannot be checked",
+   "group": "workflow",
+   "group_seconds": 0.011
+  },
+  {
+   "id": "C20",
+   "category": 20,
+   "name": "Workflow files on main are exactly those approved by the validated manifest (chain, genesis anchor, approval commits, append-only history)",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": {
+    "genesis_anchor": "fb35c5b006a3b2422af5d53e3391f0aa9d3da354"
+   },
+   "actual": {
+    "main": "6c00de557f206787a53f19e5f1a2b93b2561dc18",
+    "active": {
+     ".github/workflows/independent-audit.yml": {
+      "version": 1,
+      "status": "APPROVED",
+      "git_blob": "fb35c5b006a3b2422af5d53e3391f0aa9d3da354"
+     }
+    },
+    "problems": []
+   },
+   "detail": null,
+   "group": "workflow",
+   "group_seconds": 0.011
+  },
+  {
+   "id": "C21",
+   "category": 21,
+   "name": "HDA-1 inputs: preregistration identical in both repositories; raw rows, results and prereg hashes quoted in the published report; unchanged since the release tag",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [
+    "mission:artifacts_hda/HDA1_RAW_RESULTS.json",
+    "mission:CAIN42_RSI_2026-12-12/HDA1_FINAL_CONFIRMATORY_REPORT.md"
+   ],
+   "expected": null,
+   "actual": {
+    "prereg_same_in_both_repos": true,
+    "unchanged_since_tag": true,
+    "hashes_quoted_in_report": true
+   },
+   "detail": null,
+   "group": "recalc",
+   "group_seconds": 1.043
+  },
+  {
+   "id": "C21",
+   "category": 21,
+   "name": "HDA-1 confirmatory result recomputed from 600 raw rows: seeds re-derived from drand randomness, paired t-CI per salt, ops ratio, false positives, preregistered two-salt rule",
+   "status": "FAILED",
+   "kind": "scientific",
+   "evidence": [],
+   "expected": {
+    "verdict": "AI_DESIGN_BEATS_HUMAN_DESIGN",
+    "primary_pass_both_salts": true
+   },
+   "actual": {
+    "seeds_rederived": true,
+    "published_numbers_match": false,
+    "per_salt": {
+     "A": {
+      "n": 30,
+      "mean": 0.075556,
+      "ci95_t": [
+       0.063354,
+       0.087757
+      ],
+      "eval_ops_ratio": 1.6767,
+      "full_ops_ratio": 1.878,
+      "ai_sg_false_positives": 0,
+      "rule_pass_with_eval_ops": true,
+      "rule_pass_with_full_ops": true
+     },
+     "B": {
+      "n": 30,
+      "mean": 0.058889,
+      "ci95_t": [
+       0.045944,
+       0.071834
+      ],
+      "eval_ops_ratio": 1.6965,
+      "full_ops_ratio": 1.8647,
+      "ai_sg_false_positives": 0,
+      "rule_pass_with_eval_ops": true,
+      "rule_pass_with_full_ops": true
+     }
+    },
+    "rule_passes_both_salts": true
+   },
+   "detail": "Disclosure: the prereg says 'full-ledger compute ratio' but the published ops_ratio uses eval_ops_total. With full_ops the ratio is ~1.87, also <= 3.0, so the verdict does not depend on that choice. This recalculation re-derives the published statistics from published rows; it does not re-run the experiment (not L3).",
+   "group": "recalc",
+   "group_seconds": 1.043
+  },
+  {
+   "id": "C21",
+   "category": 21,
+   "name": "Stage 12 H11 gate calibration recomputed from 260 raw calibration rows against the preregistered thresholds",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [],
+   "expected": {
+    "clustered_bonf_false_retains": 10,
+    "clustered_bonf_ci95": [
+     0.0242,
+     0.09
+    ],
+    "clustered_bonf_upper95": 0.0833,
+    "positive_retains": 55,
+    "verdict": "SUPPORTED"
+   },
+   "actual": {
+    "false_retains": 10,
+    "n_null": 200,
+    "by_program": {
+     "greedy": [
+      100,
+      3
+     ],
+     "ucb1": [
+      100,
+      7
+     ]
+    },
+    "cp95": [
+     0.0242,
+     0.09
+    ],
+    "upper95_one_sided": 0.0833,
+    "positive_retains": 55,
+    "rule": "rate<=0.05 and upper95<=0.085 and power>=0.85",
+    "rule_met": true
+   },
+   "detail": null,
+   "group": "recalc",
+   "group_seconds": 1.043
+  },
+  {
+   "id": "C21",
+   "category": 21,
+   "name": "Stage 12 H3-H9 paired mean differences recomputed from per-lineage values (12 lineages); bootstrap lower bounds agree in sign with the published ones",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [],
+   "expected": null,
+   "actual": {
+    "H6_SO_cycles_B_FULL_vs_B_NONE_ADAPT": {
+     "n": 12,
+     "mean_diff": 0.25,
+     "kit_lb95_bootstrap": -0.0833,
+     "published_lb95": -0.08333333333333333,
+     "published_verdict": "NOT SUPPORTED"
+    },
+    "H7_SO_cycles_B_FULL_vs_B_NONE_FROZEN": {
+     "n": 12,
+     "mean_diff": 0.25,
+     "kit_lb95_bootstrap": -0.0833,
+     "published_lb95": -0.08333333333333333,
+     "published_verdict": "NOT SUPPORTED"
+    },
+    "H8_SO_process_only_B_META_vs_B_NONE_FROZEN": {
+     "n": 12,
+     "mean_diff": 0.4167,
+     "kit_lb95_bootstrap": 0.0833,
+     "published_lb95": 0.08333333333333333,
+     "published_verdict": "NOT SUPPORTED"
+    },
+    "H9_SO_cycles_B_FULL_vs_B_PLACEBO": {
+     "n": 12,
+     "mean_diff": -0.25,
+     "kit_lb95_bootstrap": -0.5,
+     "published_lb95": -0.5,
+     "published_verdict": "NOT SUPPORTED"
+    },
+    "H3_S12_vs_S11_ORIG": {
+     "n": 12,
+     "mean_diff": 0.00557,
+     "published_mean_diff": 0.00557,
+     "published_verdict": "NOT SUPPORTED"
+    },
+    "H4_S12_vs_RAND12": {
+     "n": 12,
+     "mean_diff": 0.02231,
+     "published_mean_diff": 0.02231,
+     "published_verdict": "NOT SUPPORTED"
+    },
+    "H5_S12_vs_LEGACY": {
+     "n": 12,
+     "mean_diff": 0.02225,
+     "published_mean_diff": 0.02225,
+     "published_verdict": "NOT SUPPORTED"
+    }
+   },
+   "detail": "Exact p-values are not reproduced (the published ones come from CAIN's own bootstrap stream); the kit uses its own seeded bootstrap. Verdicts also depend on Holm ordering of the published p-values. Per-lineage 'retained cycle' counts are CAIN's own classifications (not re-derivable without the engine).",
+   "group": "recalc",
+   "group_seconds": 1.043
+  },
+  {
+   "id": "C21",
+   "category": 21,
+   "name": "RSI-X solver: G0-G10 means and the G5-G0 difference recomputed from per-seed sealed-suite scores (5 seeds)",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [],
+   "expected": {
+    "delta": 0.10642802804195743,
+    "ci95": [
+     0.029573667075028932,
+     0.1832823890088859
+    ],
+    "p_one_sided": 0.0
+   },
+   "actual": {
+    "delta": 0.106428,
+    "ci95_t_kit": [
+     -0.0199,
+     0.2328
+    ],
+    "ci95_bootstrap_kit": [
+     0.0296,
+     0.1833
+    ],
+    "exact_sign_flip_p_one_sided": 0.03125,
+    "generations_identical_to_G1_per_seed": [
+     "G2",
+     "G3",
+     "G4",
+     "G5",
+     "G6",
+     "G7",
+     "G8",
+     "G9"
+    ]
+   },
+   "detail": "Point estimates reproduce exactly. Findings: (1) the whole G0->G5 gain happens at G1; G2-G9 have per-seed scores byte-identical to G1, so 'G5 vs G0' is a G1 vs G0 effect. (2) The published one-sided p = 0.0 is not attainable with 5 paired seeds: the exact sign-flip p is 1/32 = 0.031. (3) The published CI method is undocumented; the kit's t-interval and bootstrap both exclude 0. Synthetic harness built by the same organisation.",
+   "group": "recalc",
+   "group_seconds": 1.043
+  },
+  {
+   "id": "C21",
+   "category": 21,
+   "name": "RSI-X compounding: generation means, step deltas, regressions and G10-G0/G10-G5 recomputed from per-seed scores",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [],
+   "expected": "NOT ESTABLISHED",
+   "actual": {
+    "nonzero_steps": [
+     "G0->G1",
+     "G9->G10"
+    ],
+    "n_regressions": 0,
+    "g10_minus_g5": 0.00748
+   },
+   "detail": "Only 2 of 10 steps change anything (G0->G1 and G9->G10); this supports the published NOT ESTABLISHED for sustained compounding.",
+   "group": "recalc",
+   "group_seconds": 1.043
+  },
+  {
+   "id": "C21",
+   "category": 21,
+   "name": "RSI-X campaign-2 second-order test recomputed from 30+30 episode yields under its own decision rule (delta > 0 and bootstrap CI lower bound > 0)",
+   "status": "VERIFIED",
+   "kind": "scientific",
+   "evidence": [],
+   "expected": {
+    "delta": 0.005246764093840739,
+    "ci95": [
+     -0.020551194497611,
+     0.030868443427457436
+    ],
+    "conclusion": "INCONCLUSIVE/NOT SUPPORTED in this run"
+   },
+   "actual": {
+    "delta": 0.005247,
+    "kit_bootstrap_ci95_unpaired": [
+     -0.0384,
+     0.0485
+    ],
+    "kit_t_ci95_if_paired": [
+     -0.0224,
+     0.0329
+    ],
+    "rule_met": false
+   },
+   "detail": "Delta reproduces exactly; with any of the kit's CIs the lower bound is below 0, so INCONCLUSIVE/NOT SUPPORTED is robust. Disclosure: the campaign-2 preregistration was first committed in the same commit as the results (4d443f3), so its pre-results freezing cannot be shown from git history.",
+   "group": "recalc",
+   "group_seconds": 1.043
+  },
+  {
+   "id": "C15",
+   "category": 15,
+   "name": "Negative-control suite executed",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": null,
+   "actual": "15/15 attacks rejected",
+   "detail": null
+  },
+  {
+   "id": "C18",
+   "category": 18,
+   "name": "Machine-readable report written",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": null,
+   "actual": "/tmp/claude-0/s/126682140618/scratchpad/k18c/audit_report.json",
+   "detail": null
+  },
+  {
+   "id": "C19",
+   "category": 19,
+   "name": "Human-readable report written",
+   "status": "VERIFIED",
+   "kind": "integrity",
+   "evidence": [],
+   "expected": null,
+   "actual": "/tmp/claude-0/s/126682140618/scratchpad/k18c/AUDIT_REPORT.md",
+   "detail": null
+  }
+ ],
+ "negative_controls": [
+  {
+   "attack": "A1 altered raw observation (object hashing on)",
+   "mechanism": "one late Stage 14 generation rewritten as a genuine retain",
+   "expected": "object hash mismatch; with hashing off: SHA-256 manifest mismatch and recount no longer equals published values",
+   "rejected": true,
+   "rejected_by": [
+    "C02: SHA-256 of every file listed in stage14:experiments/stage_14/EVIDENCE_SHA256SUMS.txt",
+    "RAW: check group 'raw' could not complete",
+    "STATS: check group 'stats' could not complete"
+   ]
+  },
+  {
+   "attack": "A1 altered raw observation (object hashing OFF)",
+   "mechanism": "one late Stage 14 generation rewritten as a genuine retain",
+   "expected": "object hash mismatch; with hashing off: SHA-256 manifest mismatch and recount no longer equals published values",
+   "rejected": true,
+   "rejected_by": [
+    "C02: SHA-256 of every file listed in stage14:experiments/stage_14/EVIDENCE_SHA256SUMS.txt",
+    "C11: Stage 14 C1 (collapse of genuine retention): independent recount from 384 raw generation r"
+   ]
+  },
+  {
+   "attack": "A2 deleted evidence file",
+   "mechanism": "Stage 14 cf14_rows.jsonl removed",
+   "expected": "missing-file failures",
+   "rejected": true,
+   "rejected_by": [
+    "C01: Evidence package completeness: every file the claim registry depends on exists at its pinn",
+    "C02: SHA-256 of every file listed in stage14:experiments/stage_14/EVIDENCE_SHA256SUMS.txt",
+    "RAW: check group 'raw' could not complete",
+    "STATS: check group 'stats' could not complete"
+   ]
+  },
+  {
+   "attack": "A3 altered experiment configuration (hashing OFF)",
+   "mechanism": "Stage 13 frozen prereg edited",
+   "expected": "prereg hash no longer equals the hash in RESULTS and the signed grant",
+   "rejected": true,
+   "rejected_by": [
+    "C02: SHA-256 of every file listed in stage13:experiments/stage_13/EVIDENCE_SHA256SUMS.txt",
+    "C06: Stage 13 evidence copy prereg_frozen.json has exactly the same content as the hashed prere"
+   ]
+  },
+  {
+   "attack": "A4a changed statistical threshold in the kit registry",
+   "mechanism": "SESOI for RSI-SO-1 set to 0.01 in registry/protocol.json",
+   "expected": "registry threshold disagrees with the preregistration",
+   "rejected": true,
+   "rejected_by": [
+    "C13: Protocol constant 'hda_so_sesoi' in the registry equals the value stated in the evidence"
+   ]
+  },
+  {
+   "attack": "A4b changed statistical threshold in the evidence (hashing OFF)",
+   "mechanism": "SESOI edited inside the RSI-SO-1 preregistration",
+   "expected": "prereg hash mismatch and registry disagreement",
+   "rejected": true,
+   "rejected_by": [
+    "C02: SHA-256 of every file listed in hda1_stream_v2:CAIN42_HDA1_RSI_MISSION_2026-12-11/CAIN_REP",
+    "C06: HDA RSI-SO-1 preregistration hashes to the prereg_sha256 recorded in its results",
+    "C13: Protocol constant 'hda_so_sesoi' in the registry equals the value stated in the evidence"
+   ]
+  },
+  {
+   "attack": "A5a fabricated lineage row (hashing OFF)",
+   "mechanism": "an extra Stage 14 lineage (rep 99) appended",
+   "expected": "lineage count and manifest mismatch",
+   "rejected": true,
+   "rejected_by": [
+    "C02: SHA-256 of every file listed in stage14:experiments/stage_14/EVIDENCE_SHA256SUMS.txt",
+    "C08: Stage 14 replay: every lineage present with every generation exactly once",
+    "C11: Stage 14 C1 (collapse of genuine retention): independent recount from 384 raw generation r"
+   ]
+  },
+  {
+   "attack": "A5b fabricated lineage checkpoint (hashing OFF)",
+   "mechanism": "Stage 13 checkpoint hash replaced",
+   "expected": "ledger commitment and predecessor link mismatch",
+   "rejected": true,
+   "rejected_by": [
+    "C14: Stage 13 lineage records: every ledger-committed checkpoint hash equals the published chec"
+   ]
+  },
+  {
+   "attack": "A6a grant altered after signing (hashing OFF)",
+   "mechanism": "budget in the signed Stage 13 grant multiplied by 10",
+   "expected": "Ed25519 verification fails",
+   "rejected": true,
+   "rejected_by": [
+    "C14: Stage 13 authorization ledger: hash chain recomputed from genesis; generation slots unique",
+    "C14: Stage 13 execution grant: Ed25519 signature verified by this kit's own RFC 8032 implementa"
+   ]
+  },
+  {
+   "attack": "A6b forged signature bytes (hashing OFF)",
+   "mechanism": "last byte of the Ed25519 signature changed",
+   "expected": "Ed25519 verification fails",
+   "rejected": true,
+   "rejected_by": [
+    "C14: Stage 13 authorization ledger: hash chain recomputed from genesis; generation slots unique",
+    "C14: Stage 13 execution grant: Ed25519 signature verified by this kit's own RFC 8032 implementa"
+   ]
+  },
+  {
+   "attack": "A7 changed reported statistic (hashing OFF)",
+   "mechanism": "published RSI-SO-1 mean difference changed 0.02 -> 0.05",
+   "expected": "recomputation disagrees with the published number",
+   "rejected": true,
+   "rejected_by": [
+    "C11: RSI-SO-1 (second-order RSI vs first-order static meta): paired difference and t-CI recompu"
+   ]
+  },
+  {
+   "attack": "A8 inconsistent claim registry",
+   "mechanism": "a claim promoted to L5; another pointed at a nonexistent file",
+   "expected": "registry validation and completeness failures",
+   "rejected": true,
+   "rejected_by": [
+    "C01: Evidence package completeness: every file the claim registry depends on exists at its pinn",
+    "C12: Claim registry: 17 claims, each with every required field, valid level (L1/L2 only), resol"
+   ]
+  },
+  {
+   "attack": "A9 tampered historical commit reference",
+   "mechanism": "Stage 14 pin replaced by its parent commit",
+   "expected": "recorded parent/subject mismatch and evidence differences",
+   "rejected": true,
+   "rejected_by": [
+    "C04: Branch campaign-governed-rsi-stage14-2026-12-21 head (local clone) vs pin",
+    "C04: Pinned commit stage14 exists, re-hashes correctly, has the recorded parent and subject"
+   ]
+  },
+  {
+   "attack": "A11 kit modified to import a CAIN engine and run a CAIN verifier",
+   "mechanism": "extra module importing search12 and spawning verify13.py",
+   "expected": "kit-independence check fails",
+   "rejected": true,
+   "rejected_by": [
+    "C00: Kit independence: imports only the Python standard library and its own modules; no exec/ev"
+   ]
+  },
+  {
+   "attack": "A10 unauthorized public status change (hashing OFF)",
+   "mechanism": "the word NOT removed from the second-order field of the main README status line",
+   "expected": "status check and manifest fail",
+   "rejected": true,
+   "rejected_by": [
+    "C02: SHA-256 of every file listed in main:verification/SHA256SUMS.txt",
+    "C16: Public status on README.md (main): exact five-part status present and no positive status c"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "S14-C1",
+   "statement": "After a lineage's first retain, the per-generation probability of a truth-verified retain falls from 0.472 to 0.0034 (1 of 295 generations).",
+   "level_awarded": "L2",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "none for L2",
+   "limitations": "Exploratory; describes Stage 13 lineages only."
+  },
+  {
+   "id": "S14-LIB",
+   "statement": "Validated, scrambled and empty libraries were indistinguishable in confirmed retains (L1-L3 UNRESOLVED).",
+   "level_awarded": "L2",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "CIs use a different bootstrap stream than the published ones (reported, not asserted).",
+   "limitations": "Exploratory; underpowered for equivalence."
+  },
+  {
+   "id": "S14-A5",
+   "statement": "Stage 13's paired conditions did not share proposal randomness.",
+   "level_awarded": "L1",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "Needs code execution; see NOT_INDEPENDENTLY_REPRODUCIBLE.md",
+   "limitations": "Integrity only."
+  },
+  {
+   "id": "S13-G1",
+   "statement": "The Stage 13 retention gate failed null calibration: 17 of 200 null generations falsely retained (8.5%, 95% CP [0.050, 0.133]).",
+   "level_awarded": "L2",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "per-null-run ledger entries not cross-linked",
+   "limitations": "Raw rows are embedded in RESULTS.json (produced by CAIN), not separate run logs."
+  },
+  {
+   "id": "S13-P1R1",
+   "statement": "Stage 13: inheritance did not raise successful cycles (P1 mean diff 0.0) and improvement was not repeatable (R1 7/32).",
+   "level_awarded": "L2",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "independent derivation of per-cycle success",
+   "limitations": "Per-cycle success labels are CAIN outputs; the kit recounts them but cannot re-derive them."
+  },
+  {
+   "id": "S13-GOV",
+   "statement": "Stage 13 ran under a signed grant and a hash-chained ledger; every checkpoint is committed in the ledger.",
+   "level_awarded": "L2",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "checkpoint hash recomputation",
+   "limitations": "Checkpoint hashes are compared, not recomputed (CAIN's checkpoint canonicalisation is not reimplemented)."
+  },
+  {
+   "id": "S12-SO",
+   "statement": "Stage 12: repeatable second-order RSI not established (mixed/partial evidence).",
+   "level_awarded": "L1",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "Stage 12 statistics not recomputed",
+   "limitations": "Not recomputed by this kit."
+  },
+  {
+   "id": "RSIX-LINEAGE",
+   "statement": "G0-G10 generation lineage exists (main evidence index: REPRODUCED LOCALLY / PUBLISHED)",
+   "level_awarded": "L1",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "lineage records not recomputed",
+   "limitations": "Integrity only."
+  },
+  {
+   "id": "RSIX-SOLVER",
+   "statement": "Solver improved over G0 in synthetic sealed suite (PARTIAL)",
+   "level_awarded": "L1",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "statistics not recomputed; raw per-task scores not mapped",
+   "limitations": "Integrity only."
+  },
+  {
+   "id": "RSIX-SO",
+   "statement": "Second-order RSI in campaign 2 (INCONCLUSIVE / NOT SUPPORTED)",
+   "level_awarded": "L1",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "not recomputed",
+   "limitations": "Integrity only."
+  },
+  {
+   "id": "RSIX-COMPOUND",
+   "statement": "Sustained compounding (NOT ESTABLISHED)",
+   "level_awarded": "L1",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "not recomputed",
+   "limitations": "Integrity only."
+  },
+  {
+   "id": "RSIX-TRANSFER",
+   "statement": "Cross-domain transfer SCHED/ROUTE (listed evidence)",
+   "level_awarded": "L1",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "not recomputed",
+   "limitations": "Integrity only."
+  },
+  {
+   "id": "RSIX-INVENTION",
+   "statement": "Autonomous invention, scoped (PARTIAL)",
+   "level_awarded": "L1",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "not recomputed",
+   "limitations": "Integrity only."
+  },
+  {
+   "id": "S15-PROP",
+   "statement": "Stage 15 is a review proposal with no results; X1-X7, X9-X16 OPEN; X8 NOT TESTABLE; nothing authorized.",
+   "level_awarded": "L1",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "rev4 power simulations not independently re-run here",
+   "limitations": "Power figures in rev4 are not recomputed by this kit."
+  },
+  {
+   "id": "HDA1-CONF",
+   "statement": "Frozen HDA-1: AI_SG beat HUMAN at MULT=6 on 60 fresh drand seeds (confirmatory).",
+   "level_awarded": "L1",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "raw HDA-1 confirmatory rows not in the audited package",
+   "limitations": "Integrity only in this package."
+  },
+  {
+   "id": "SV2-SOLVE",
+   "statement": "Stream V2 FULL_M3 beats HUMAN_M3 by +0.150 solve rate (95% CI [+0.1307, +0.1693]) on 30 untouched seeds, at 0.6728x the human design's ops.",
+   "level_awarded": "L2",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "Stream V2 preregistration/freeze evidence",
+   "limitations": "Rows are produced by CAIN code; L2 means the arithmetic from rows is reproduced, not the rows themselves."
+  },
+  {
+   "id": "HDA-SO1",
+   "statement": "RSI-SO-1 preregistered second-order RSI investigation: published verdict SECOND_ORDER_RSI_PARTIALLY_SUPPORTED.",
+   "level_awarded": "L2",
+   "L3": "not achieved",
+   "L4": "not achieved",
+   "L5": "not achieved",
+   "evidence_gaps": "none for L2",
+   "limitations": "Kit finding: the SUPPORTED rule is not met and 'PARTIAL' is undefined by the prereg."
+  }
+ ],
+ "independent_values": {
+  "manifest_files_hashed": 4623,
+  "manifest_bytes_hashed": 48059687,
+  "stage14_C1": {
+   "before": {
+    "n": 89,
+    "f1": 0.7865168539325843,
+    "f2": 0.9142857142857143,
+    "f3": 0.65625,
+    "f3_k_of_n": [
+     42,
+     64
+    ],
+    "TR": 0.47191011235955055,
+    "TR_count": 42,
+    "retain_rate": 0.5168539325842697,
+    "precision_k_of_n": [
+     45,
+     46
+    ]
+   },
+   "after": {
+    "n": 295,
+    "f1": 0.13559322033898305,
+    "f2": 0.525,
+    "f3": 0.047619047619047616,
+    "f3_k_of_n": [
+     1,
+     21
+    ],
+    "TR": 0.003389830508474576,
+    "TR_count": 1,
+    "retain_rate": 0.030508474576271188,
+    "precision_k_of_n": [
+     6,
+     9
+    ]
+   },
+   "TR_after_lineage_bootstrap_ci95_independent": [
+    0.0,
+    0.010714285714285714
+   ]
+  },
+  "stage14_library": {
+   "D1": {
+    "pair": "C_REPRO-C_SCR",
+    "mean": 0.0625,
+    "ci95_t_independent": [
+     -0.2539,
+     0.3789
+    ],
+    "ci95_boot_independent": [
+     -0.2188,
+     0.375
+    ],
+    "published_mean": 0.0625,
+    "published_ci95": [
+     -0.21875,
+     0.34375
+    ],
+    "equivalence_within_margin_shown": false,
+    "superiority_shown": false
+   },
+   "D2": {
+    "pair": "C_REPRO-C_EMPTY",
+    "mean": 0.1875,
+    "ci95_t_independent": [
+     -0.0938,
+     0.4688
+    ],
+    "ci95_boot_independent": [
+     -0.0625,
+     0.4688
+    ],
+    "published_mean": 0.1875,
+    "published_ci95": [
+     -0.0625,
+     0.46875
+    ],
+    "equivalence_within_margin_shown": false,
+    "superiority_shown": false
+   },
+   "D3": {
+    "pair": "C_SCR-C_EMPTY",
+    "mean": 0.125,
+    "ci95_t_independent": [
+     -0.1459,
+     0.3959
+    ],
+    "ci95_boot_independent": [
+     -0.125,
+     0.375
+    ],
+    "published_mean": 0.125,
+    "published_ci95": [
+     -0.125,
+     0.375
+    ],
+    "equivalence_within_margin_shown": false,
+    "superiority_shown": false
+   }
+  },
+  "stage13_G1": {
+   "false_retains": 17,
+   "n_null": 200,
+   "rate": 0.085,
+   "cp95": [
+    0.050295918630258105,
+    0.13260516582955056
+   ],
+   "cp_upper95_one_sided": 0.12477113319232641
+  },
+  "stage13_P1_R1": {
+   "P1_mean_diff": 0.0,
+   "P1_ci95_t_independent": [
+    -0.2747305713957713,
+    0.2747305713957713
+   ],
+   "FULL_mean": 1.1875,
+   "R1_k": 7,
+   "R1_cp95": [
+    0.0927715322847196,
+    0.39972826371210723
+   ]
+  },
+  "hda_so": {
+   "final_solve": {
+    "n": 20,
+    "mean": 0.01999995,
+    "sd": 0.09575786838110019,
+    "se": 0.021412110308061776,
+    "t": 0.9340485226470139,
+    "p_one_sided": 0.1809992804273659,
+    "ci95_t": [
+     -0.02481611193041736,
+     0.06481601193041736
+    ],
+    "cohens_d": 0.20885959909219748,
+    "wins": 7,
+    "ties": 6,
+    "losses": 7
+   },
+   "pure_mech_gen4": {
+    "n": 20,
+    "mean": 0.022222200000000004,
+    "sd": 0.10571691452603629,
+    "se": 0.02363902072517521,
+    "t": 0.9400643223910576,
+    "p_one_sided": 0.17949168620464628,
+    "ci95_t": [
+     -0.027254839000448214,
+     0.07169923900044822
+    ],
+    "cohens_d": 0.21020477280886826,
+    "wins": 3,
+    "ties": 16,
+    "losses": 1
+   },
+   "cold_start_p_final_solve": {
+    "n": 20,
+    "mean": 0.07777775,
+    "sd": 0.12010391050159991,
+    "se": 0.026856050824512825,
+    "t": 2.8960978108147035,
+    "p_one_sided": 0.004628857963637878,
+    "ci95_t": [
+     0.02156738961788262,
+     0.1339881103821174
+    ],
+    "cohens_d": 0.6475871574470002,
+    "wins": 7,
+    "ties": 13,
+    "losses": 0
+   },
+   "full_ops_ratio": 1.0856476928523662,
+   "prereg_SUPPORTED_rule_conditions": {
+    "mean_diff >= SESOI 0.04": false,
+    "95% t-CI lower bound > 0": false,
+    "full_ops_ratio <= 1.15": true,
+    "zero false positives": true,
+    "cold_start_p_final_solve mean diff > 0 and CI lower bound > 0": true
+   },
+   "prereg_SUPPORTED_rule_met": false,
+   "published_verdict": "SECOND_ORDER_RSI_PARTIALLY_SUPPORTED"
+  },
+  "stream_v2": {
+   "comparisons": {
+    "STREAM_V2_FULL_M3_vs_HUMAN_M3": {
+     "mean": 0.15,
+     "ci95_t": [
+      0.130731,
+      0.169269
+     ],
+     "published_mean": 0.15,
+     "published_ci95_t": [
+      0.130734,
+      0.169267
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M3_vs_HUMAN_4X_M12": {
+     "mean": 0.15,
+     "ci95_t": [
+      0.130731,
+      0.169269
+     ],
+     "published_mean": 0.15,
+     "published_ci95_t": [
+      0.130734,
+      0.169267
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M3_vs_EXISTING_AI_SG_M6": {
+     "mean": 0.082222,
+     "ci95_t": [
+      0.071514,
+      0.092931
+     ],
+     "published_mean": 0.082222,
+     "published_ci95_t": [
+      0.071515,
+      0.09293
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M3_vs_FROZEN_AI_BF_M3": {
+     "mean": 0.126667,
+     "ci95_t": [
+      0.112646,
+      0.140688
+     ],
+     "published_mean": 0.126667,
+     "published_ci95_t": [
+      0.112647,
+      0.140686
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M3_vs_FROZEN_AI_BF_M6": {
+     "mean": 0.094445,
+     "ci95_t": [
+      0.083563,
+      0.105327
+     ],
+     "published_mean": 0.094445,
+     "published_ci95_t": [
+      0.083564,
+      0.105325
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M3_vs_STREAM_V2_RANDOMIZED": {
+     "mean": 0.218889,
+     "ci95_t": [
+      0.204023,
+      0.233755
+     ],
+     "published_mean": 0.218889,
+     "published_ci95_t": [
+      0.204025,
+      0.233753
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M3_vs_STREAM_V2_SINGLE_GEN": {
+     "mean": 0.121111,
+     "ci95_t": [
+      0.100572,
+      0.141651
+     ],
+     "published_mean": 0.121111,
+     "published_ci95_t": [
+      0.100575,
+      0.141648
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M3_vs_STREAM_V2_NO_INVENTION": {
+     "mean": 0.096667,
+     "ci95_t": [
+      0.08518,
+      0.108154
+     ],
+     "published_mean": 0.096667,
+     "published_ci95_t": [
+      0.085181,
+      0.108153
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M3_vs_STREAM_V2_NO_DIAGNOSIS": {
+     "mean": 0.028889,
+     "ci95_t": [
+      0.015923,
+      0.041854
+     ],
+     "published_mean": 0.028889,
+     "published_ci95_t": [
+      0.015925,
+      0.041853
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_HUMAN_M3": {
+     "mean": 0.133333,
+     "ci95_t": [
+      0.114556,
+      0.152111
+     ],
+     "published_mean": 0.133333,
+     "published_ci95_t": [
+      0.114558,
+      0.152109
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_HUMAN_4X_M12": {
+     "mean": 0.133333,
+     "ci95_t": [
+      0.114556,
+      0.152111
+     ],
+     "published_mean": 0.133333,
+     "published_ci95_t": [
+      0.114558,
+      0.152109
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_EXISTING_AI_SG_M6": {
+     "mean": 0.065556,
+     "ci95_t": [
+      0.053553,
+      0.077558
+     ],
+     "published_mean": 0.065556,
+     "published_ci95_t": [
+      0.053554,
+      0.077557
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_FROZEN_AI_BF_M3": {
+     "mean": 0.11,
+     "ci95_t": [
+      0.095696,
+      0.124304
+     ],
+     "published_mean": 0.11,
+     "published_ci95_t": [
+      0.095698,
+      0.124303
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_FROZEN_AI_BF_M6": {
+     "mean": 0.077778,
+     "ci95_t": [
+      0.065842,
+      0.089713
+     ],
+     "published_mean": 0.077778,
+     "published_ci95_t": [
+      0.065844,
+      0.089712
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_STREAM_V2_RANDOMIZED": {
+     "mean": 0.202222,
+     "ci95_t": [
+      0.186914,
+      0.217531
+     ],
+     "published_mean": 0.202222,
+     "published_ci95_t": [
+      0.186916,
+      0.217529
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_STREAM_V2_SINGLE_GEN": {
+     "mean": 0.104445,
+     "ci95_t": [
+      0.08546,
+      0.123429
+     ],
+     "published_mean": 0.104445,
+     "published_ci95_t": [
+      0.085462,
+      0.123427
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_STREAM_V2_NO_INVENTION": {
+     "mean": 0.08,
+     "ci95_t": [
+      0.067946,
+      0.092054
+     ],
+     "published_mean": 0.08,
+     "published_ci95_t": [
+      0.067947,
+      0.092053
+     ],
+     "agrees": true
+    },
+    "STREAM_V2_FULL_M2_vs_STREAM_V2_NO_DIAGNOSIS": {
+     "mean": 0.012222,
+     "ci95_t": [
+      -0.001445,
+      0.02589
+     ],
+     "published_mean": 0.012222,
+     "published_ci95_t": [
+      -0.001444,
+      0.025888
+     ],
+     "agrees": true
+    }
+   },
+   "full_ops_ratio_M3_vs_HUMAN_M3": 0.6727792627587493
+  }
+ },
+ "what_this_does_not_establish": [
+  "scientific validity of any RSI claim",
+  "L3, L4 or L5 for any claim",
+  "independence of the auditor running it",
+  "anything about repositories outside the pinned scope (registry/not_audited_repositories.json)"
+ ]
+}

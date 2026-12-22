@@ -1,0 +1,2074 @@
+{
+ "schema": "cain42.stage18.terminology_audit.v1",
+ "terms": [
+  "independent",
+  "external",
+  "reproduced/reproducible",
+  "replicated/replication",
+  "verified",
+  "validated"
+ ],
+ "scope": "main README.md, EVIDENCE_INDEX.md, investors/*.md at 6c00de5; README.md of the HDA repository (192fc50) and the mission repository (a36493c)",
+ "method": "every line containing a term was extracted with grep and classified; lines without a negation were each read by hand; overrides listed with reasons",
+ "classes": {
+  "ACCURATE": "supported as worded",
+  "NEEDS_QUALIFIER": "true in a narrower sense than a reader would assume",
+  "UNVERIFIABLE": "cannot be checked from public evidence",
+  "INACCURATE": "contradicted by the same document or by evidence"
+ },
+ "disclosure": "This audit, the audit kit and every Stage 18 tool were written by the same AI system that wrote the documents being audited. That is a conflict of interest; an independent reader should repeat it.",
+ "summary": {
+  "NEEDS_QUALIFIER": 8,
+  "ACCURATE": 147,
+  "UNVERIFIABLE": 2,
+  "INACCURATE": 1
+ },
+ "total": 158,
+ "rows": [
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 5,
+   "terms": [
+    "independent"
+   ],
+   "text": "[![independent audit](https://github.com/cainstudio/cain-42-rsi-x/actions/workflows/independent-audit.yml/badge.svg?branch=main)](https://github.com/cainstudio/cain-42-rsi-x/actions/workflows/independent-audit.yml?query=branch%3Amain)",
+   "classification": "NEEDS_QUALIFIER",
+   "reason": "'independent audit' badge: the kit is independent of CAIN's implementation code, but it was written by the same AI system for the same project; it is not organisationally independent.",
+   "proposed_correction": "Label the badge 'audit kit (code-independent; written by the project)' or add that sentence beside it."
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 9,
+   "terms": [
+    "independent",
+    "independently"
+   ],
+   "text": "- This run is started by the project's own repository: convenient, not independent. To verify independently, run the two commands below yourself (about 30 seconds), or fork the repository and run the `independent-audit` workflow in your own account.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 12,
+   "terms": [
+    "independent"
+   ],
+   "text": "git clone --depth 1 -b campaign-governed-rsi-stage17-independent-audit-2026-12-22 https://github.com/cainstudio/cain-42-rsi-x.git cain42-audit",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 13,
+   "terms": [
+    "independent_audit"
+   ],
+   "text": "sh cain42-audit/independent_audit/run_audit.sh",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 16,
+   "terms": [
+    "independent_audit"
+   ],
+   "text": "- **Needs** Python 3.10+ and git. On Windows, run `python cain42-audit/independent_audit/independent_audit.py --all --fetch`. No account, token or installs.",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 23,
+   "terms": [
+    "verified"
+   ],
+   "text": "- **Latest result** (the authors' own run; rerun it to check it): **68 checks verified · 0 failed · 5 flagged · 15/15 forgeries caught** (78 verified when run with `--network`, as the badge run is, which adds 10 comparisons with GitHub's branch heads). Flags include:",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 25,
+   "terms": [
+    "reproduce"
+   ],
+   "text": "  - the HDA repository's `reproduce.sh` does not work for outsiders.",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 26,
+   "terms": [
+    "independent",
+    "independent_audit"
+   ],
+   "text": "- **Read without running:** [latest audit report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/docs/LATEST_AUDIT_REPORT.md). Reading it is not verification.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 28,
+   "terms": [
+    "replicate"
+   ],
+   "text": "  - **It verifies; it does not replicate.** It shows the published evidence is intact and that its numbers follow from the raw data. It does not show that recursive self-improvement works.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 29,
+   "terms": [
+    "independent",
+    "independent_audit",
+    "replicate",
+    "replication"
+   ],
+   "text": "  - Rerunning the experiments takes hours of compute; independent replication takes another research group, typically months. See [how to replicate](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/docs/REPLICATE.md).",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 30,
+   "terms": [
+    "independently",
+    "replicated"
+   ],
+   "text": "  - Of 17 registered claims, 7 are recalculated (level L2) and 10 are integrity-checked only (L1). **None is independently replicated.**",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 31,
+   "terms": [
+    "independent",
+    "independent_audit"
+   ],
+   "text": "  - The kit covers the two evidence repositories behind the public RSI claims, not all 1,030 cainstudio repositories ([list of what is not audited](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/registry/not_audited_repos",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 32,
+   "terms": [
+    "independent",
+    "independent_audit",
+    "independently_reproducible",
+    "reproduced"
+   ],
+   "text": "- [Auditor guide](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/AUDITOR_README.md) · [Claim registry](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independen",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 34,
+   "terms": [
+    "external",
+    "independent",
+    "replication"
+   ],
+   "text": "**AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED**",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 57,
+   "terms": [
+    "reproduce"
+   ],
+   "text": "- [Reproduce / verify](#reproduce--verify)",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 63,
+   "terms": [
+    "independently"
+   ],
+   "text": "FIRME AI's mission is to build governance infrastructure for recursive AI improvement — making AI improvement controllable, auditable, authorized, and independently verifiable.",
+   "classification": "ACCURATE",
+   "reason": "mission statement (goal), not a claim of achievement",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 69,
+   "terms": [
+    "reproducibility"
+   ],
+   "text": "4. Generational inheritance and reproducibility.",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 70,
+   "terms": [
+    "independent"
+   ],
+   "text": "5. Independent verification and bounded autonomy.",
+   "classification": "ACCURATE",
+   "reason": "roadmap goal",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 72,
+   "terms": [
+    "external",
+    "independent",
+    "replication",
+    "validated"
+   ],
+   "text": "**Current status:** experimental/prototype evidence only. No demonstrated autonomous closed RSI, no validated second-order/generational RSI, no universal enforcement, no independent external replication.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 84,
+   "terms": [
+    "external",
+    "independent",
+    "replications"
+   ],
+   "text": "| Independent external replications | **0** |",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 88,
+   "terms": [
+    "external",
+    "independent",
+    "replication"
+   ],
+   "text": "**AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED**",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 90,
+   "terms": [
+    "external",
+    "independent"
+   ],
+   "text": "**Stage 15 status (2026-12-22).** Stage 15 rev5 is an **external-review handoff, not an approved experiment**, published at [`e96baed`](https://github.com/cainstudio/cain-42-rsi-x/tree/e96baed1957b8867a09781d3c510ecd1bcb1f74b). **No independent scientist has reviewed it yet.** All nine independent-o",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 96,
+   "terms": [
+    "externally",
+    "replicated",
+    "verified"
+   ],
+   "text": "| [`campaign-governed-rsi-stage10-14-2026-12-21`](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage10-14-2026-12-21) | Privilege-separated governance broker (governed run under a fresh unprivileged UID), offline verifier, and evidence: adversarial 22/22, real SIGKILL crash",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 97,
+   "terms": [
+    "independent"
+   ],
+   "text": "| [`campaign-governed-rsi-stage11-2026-12-21`](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage11-2026-12-21) | Finding E0, plus the **first preregistered Stage 11 experiment** ([report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage11-2026-1",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 98,
+   "terms": [
+    "validated"
+   ],
+   "text": "| [`campaign-governed-rsi-stage12-2026-12-21`](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage12-2026-12-21) | Stage 12 preregistered second-order experiment ([status](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage12-2026-12-21/experiments/s",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 99,
+   "terms": [
+    "independent"
+   ],
+   "text": "| [`campaign-governed-rsi-stage13-2026-12-21`](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage13-2026-12-21) | **Stage 13: decisive preregistered test of second-order RSI** ([status](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage13-2026-12-2",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 100,
+   "terms": [
+    "validated"
+   ],
+   "text": "| [`campaign-governed-rsi-stage14-2026-12-21`](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage14-2026-12-21) | **Stage 14: why recursive improvement collapses (diagnostic)** ([report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage14-2026-12-",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 101,
+   "terms": [
+    "external",
+    "external_review_package",
+    "independent",
+    "replicates",
+    "reproducibility",
+    "reproduction",
+    "validated"
+   ],
+   "text": "| [`campaign-governed-rsi-stage15-review-2026-12-21`](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage15-review-2026-12-21) | **Stage 15 preregistration review (rev3): a proposal, not an experiment** ([status](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-gove",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 102,
+   "terms": [
+    "external",
+    "external_review_handoff",
+    "external_review_questions",
+    "independent",
+    "independent_operator_decision_docket",
+    "independent_statistical_audit",
+    "reproduced",
+    "reproducibility"
+   ],
+   "text": "| [`campaign-governed-rsi-stage15-rev5-handoff-2026-12-22`](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage15-rev5-handoff-2026-12-22) (built on [`campaign-governed-rsi-stage15-rev4-review-2026-12-22`](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rs",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 104,
+   "terms": [
+    "reproducible"
+   ],
+   "text": "**Finding E0 (reproducible: `experiments/stage_11/E0_legacy_degeneracy.py`).** On the original RSI-X domains, every legacy",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 108,
+   "terms": [
+    "verified"
+   ],
+   "text": "re-measurement with common random numbers; until then, treat them as unverified. Stage 11 replaces that evaluator and gates",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 148,
+   "terms": [
+    "independent"
+   ],
+   "text": "| 37–42 | Independent verification and final demonstration | FUTURE |",
+   "classification": "ACCURATE",
+   "reason": "roadmap item marked FUTURE",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 154,
+   "terms": [
+    "verified"
+   ],
+   "text": "| Stage | Title | Verdict | Key result (verified) | Evidence |",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 157,
+   "terms": [
+    "reproduced"
+   ],
+   "text": "| 2 | Enforceable governance control plane | **PARTIAL** | 12-op lifecycle inventory; reproduced ledger 6/6, 4F.12 10/10, 4F.13 7/7. 4F.14 same-privilege env/key/ledger redirect bypass confirmed. | [report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage2-2026-12-20/expe",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 164,
+   "terms": [
+    "verified"
+   ],
+   "text": "| 9 | G0 accounting fix + verified bounded run | **PARTIAL** | Root cause: G0 used unguarded direct `jdump()`. Fixed by routing G0 through guarded commit. Verified run (max_operations=4): prereg(-1), G0(0), G1(1), G2(2) recorded; G3 blocked fail-closed. | [report](https://github.com/cainstudio/cain-",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 177,
+   "terms": [
+    "replication",
+    "reproduced"
+   ],
+   "text": "| 10.13 | Recovery repair + fault-tolerant generational execution | **PASS (scoped)** | Both 10.12 root causes reproduced before/after and fixed. 3/3 real `run_all()` runs: SIGKILL at post-G0/pre-G1, fresh process recovers G0 without re-execution or budget recharge (8/8 ops), distinct Ed25519-signed",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 184,
+   "terms": [
+    "independent",
+    "reproducible"
+   ],
+   "text": "**Intended:** trusted authorization, operation-level binding, single-use auth, replay resistance, expiry/revocation, trusted ledger, fail-closed mutations, before/after state verification, evaluator/holdout protection, promotion/rollback protection, provenance, recovery safety, adversarial testing, ",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 188,
+   "terms": [
+    "external",
+    "independent"
+   ],
+   "text": "**Limitations:** not every lifecycle operation protected; default unguarded compatibility mode remains; same-privilege env/key/ledger redirection risk remains (4F.14); no external key custody/OS isolation/independent approval; universal runtime enforcement NOT ESTABLISHED.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 196,
+   "terms": [
+    "reproduce"
+   ],
+   "text": "## Reproduce / verify",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 217,
+   "terms": [
+    "external",
+    "independent",
+    "replication"
+   ],
+   "text": "CAIN-42 demonstrates real research engineering and bounded prototype governance controls. It does **not** demonstrate AGI, full RSI, bounded RSI, second-order RSI, generational recursion, universal governance enforcement, or independent external replication. Hashes/verifiers establish artifact integ",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "README.md",
+   "line": 219,
+   "terms": [
+    "external",
+    "independent",
+    "replications"
+   ],
+   "text": "AGI: NOT ESTABLISHED. FULL RSI: NOT ESTABLISHED. BOUNDED RSI: NOT ESTABLISHED. SECOND-ORDER RSI: NOT ESTABLISHED. GENERATIONAL RECURSION: NOT ESTABLISHED. UNIVERSAL GOVERNANCE ENFORCEMENT: NOT ESTABLISHED. INDEPENDENT EXTERNAL REPLICATIONS: 0.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 6,
+   "terms": [
+    "independent",
+    "replication",
+    "verified"
+   ],
+   "text": "- **Locally verified**: passed included verifier/tamper checks in the original local run (not independent replication).",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 8,
+   "terms": [
+    "independently",
+    "reproduced"
+   ],
+   "text": "- **Independently reproduced**: none documented (count = 0).",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 15,
+   "terms": [
+    "reproduced"
+   ],
+   "text": "| G0–G10 generation lineage exists | REPRODUCED LOCALLY / PUBLISHED | [generations/](generations/), [TIMELINE.md](TIMELINE.md), [inheritance](experiments/inheritance/inheritance.json) |",
+   "classification": "NEEDS_QUALIFIER",
+   "reason": "'REPRODUCED LOCALLY' means the authors re-ran their own code on their own machine; under the Stage 18 scale this is not L3 (independent reproduction).",
+   "proposed_correction": "'RE-RUN BY THE AUTHORS (not independent)'"
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 20,
+   "terms": [
+    "replicates",
+    "validated"
+   ],
+   "text": "| Functional inheritance of a validated library (Stage 14 counterfactual) | NOT ESTABLISHED | [Stage 14 report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage14-2026-12-21/experiments/stage_14/STAGE_14_DIAGNOSTIC_REPORT.md) section C2: validated vs scrambled vs empty, 3",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 21,
+   "terms": [
+    "external",
+    "independent"
+   ],
+   "text": "| Stage 15 preregistration (rev3, 2026-12-22) | REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED; no experiment run | [status](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-review-2026-12-21/experiments/stage_15_proposal/rev3/00_STATUS.md), [proposal rev3](https://githu",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 23,
+   "terms": [
+    "external",
+    "external_review_handoff",
+    "external_review_questions",
+    "independent",
+    "independent_operator_decision_docket",
+    "independent_statistical_audit"
+   ],
+   "text": "| Stage 15 rev4 review and rev5 external-review handoff (2026-12-22) | REVIEW-ONLY — NOT FROZEN — NOT AUTHORIZED; not reviewed by any independent scientist; D1–D9 unsigned; X1–X7, X9–X16 OPEN; X8 NOT TESTABLE; no pilot, calibration, experiment, oracle call, sealed-domain access, grant or freeze | [h",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 25,
+   "terms": [
+    "independent",
+    "independent_audit",
+    "independently_reproducible",
+    "replicate",
+    "replication",
+    "reproducible",
+    "verified"
+   ],
+   "text": "| Independent audit of the published RSI evidence (Stage 17 audit kit, 2026-12-22) | INTEGRITY AND RECOMPUTATION CHECKS PASS: 68 verified, 0 failed, 5 flagged; 15/15 forgery attacks caught; about 30 s. **Verification, not replication**: 7 of 17 claims recalculated from raw data (L2), 10 integrity-on",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 26,
+   "terms": [
+    "independent"
+   ],
+   "text": "| Stage 17 governance package (2026-12-22) | REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED; nobody contacted; candidate register and contact log empty; D1–D9 EMPTY; X1–X7, X9–X16 OPEN; X8 NOT TESTABLE; gates unchanged; no experiment run | [report](https://github.com/cainstudio/cain-42-rsi-x/blob/cam",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 27,
+   "terms": [
+    "validated"
+   ],
+   "text": "| Autonomous invention (scoped) | PARTIAL | [invention engine](improver/invention_engine/invent.py), [provenance JSON](inventions/INVENTION_PROVENANCE.json), [provenance MD](inventions/INVENTION_PROVENANCE.md), [candidates](inventions/candidates/), [validated](inventions/validated/) |",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 30,
+   "terms": [
+    "validated"
+   ],
+   "text": "| PS1 objective-repair (gate tradeoff; separate from campaign) | EXPLORATORY / NOT VALIDATED | [PS1 results](experiments/ps1_objective_repair/ps1_results.json), [PS1 report](reports/PS1_OBJECTIVE_REPAIR_REPORT.md) |",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 31,
+   "terms": [
+    "reproducibility",
+    "verified"
+   ],
+   "text": "| Offline verification passes locally | LOCALLY VERIFIED | [verifier](verification/offline_verifier.py), [SHA256SUMS](verification/SHA256SUMS.txt), [REPRODUCIBILITY](REPRODUCIBILITY.md) |",
+   "classification": "ACCURATE",
+   "reason": "integrity check run by the authors, labelled LOCALLY",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 32,
+   "terms": [
+    "verified"
+   ],
+   "text": "| Tamper detection passes locally | LOCALLY VERIFIED | [tamper test](verification/tamper_tests/tamper_test.py) |",
+   "classification": "ACCURATE",
+   "reason": "as above",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 33,
+   "terms": [
+    "external",
+    "independent",
+    "replication"
+   ],
+   "text": "| Independent external replication | NOT ESTABLISHED (0) | [CURRENT_STATUS.md](CURRENT_STATUS.md), [status.json](status.json) |",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 67,
+   "terms": [
+    "external",
+    "external_review_package",
+    "independent_operator"
+   ],
+   "text": "| Stage 15 preregistration review, rev3 (not frozen, not authorized, not run) | [proposal](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-review-2026-12-21/experiments/stage_15_proposal/rev3/02_STAGE_15_PREREG_PROPOSAL_rev3.md), [hypothesis-to-test matrix](https://git",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 81,
+   "terms": [
+    "external",
+    "independent",
+    "independent_audit",
+    "replicate",
+    "replication",
+    "reproduce"
+   ],
+   "text": "| Audit-kit flagged findings (Stage 17): RSI-SO-1 'partially supported' label not derivable from its preregistered rule; HDA `reproduce.sh` unusable by outsiders; HDA README 'external verification' unverifiable; stale Stage 13 freeze-manifest entry; 10 claims integrity-only | [latest audit report](h",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 93,
+   "terms": [
+    "reproducibility"
+   ],
+   "text": "| Reproducibility | [REPRODUCIBILITY.md](REPRODUCIBILITY.md) |",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 110,
+   "terms": [
+    "independent"
+   ],
+   "text": "| Independent audit workflow (README badge; runs the Stage 17 kit on GitHub after every change to main and daily; started by the project's own repository, so a convenience, not independent) | [.github/workflows/independent-audit.yml](.github/workflows/independent-audit.yml), [runs](https://github.co",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 111,
+   "terms": [
+    "independent",
+    "independent_audit"
+   ],
+   "text": "| Stage 17 audit kit (one command: `sh independent_audit/run_audit.sh`) and Stage 17 verifier | [kit](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit), [negative controls](https://github.com/cainstudio/cain-42-rsi-x/blob/c",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 112,
+   "terms": [
+    "independent"
+   ],
+   "text": "| Stage 15 rev3 verifier and internal audit (documents and calculations only; not independent verification) | [verify15_rev3.py](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-review-2026-12-21/experiments/stage_15_proposal/rev3/verify15_rev3.py) (fresh anonymous clon",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "EVIDENCE_INDEX.md",
+   "line": 113,
+   "terms": [
+    "independent"
+   ],
+   "text": "| Stage 15 rev4 and rev5 verifiers (documents and calculations only; not independent verification) | [verify15_rev5.py](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-rev5-handoff-2026-12-22/experiments/stage_15_proposal/rev5_handoff/verify15_rev5.py), [verify15_rev4.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 5,
+   "terms": [
+    "independent"
+   ],
+   "text": "[![independent audit](https://github.com/cainstudio/cain-42-rsi-x/actions/workflows/independent-audit.yml/badge.svg?branch=main)](https://github.com/cainstudio/cain-42-rsi-x/actions/workflows/independent-audit.yml?query=branch%3Amain)",
+   "classification": "NEEDS_QUALIFIER",
+   "reason": "same badge",
+   "proposed_correction": "same"
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 9,
+   "terms": [
+    "independent",
+    "independently"
+   ],
+   "text": "- This run is started by the project's own repository: convenient, not independent. To verify independently, run the two commands below yourself (about 30 seconds), or fork the repository and run the `independent-audit` workflow in your own account.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 12,
+   "terms": [
+    "independent"
+   ],
+   "text": "git clone --depth 1 -b campaign-governed-rsi-stage17-independent-audit-2026-12-22 https://github.com/cainstudio/cain-42-rsi-x.git cain42-audit",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 13,
+   "terms": [
+    "independent_audit"
+   ],
+   "text": "sh cain42-audit/independent_audit/run_audit.sh",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 16,
+   "terms": [
+    "independent_audit"
+   ],
+   "text": "- **Needs** Python 3.10+ and git. On Windows, run `python cain42-audit/independent_audit/independent_audit.py --all --fetch`. No account, token or installs.",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 23,
+   "terms": [
+    "verified"
+   ],
+   "text": "- **Latest result** (the authors' own run; rerun it to check it): **68 checks verified · 0 failed · 5 flagged · 15/15 forgeries caught** (78 verified when run with `--network`, as the badge run is, which adds 10 comparisons with GitHub's branch heads). Flags include:",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 25,
+   "terms": [
+    "reproduce"
+   ],
+   "text": "  - the HDA repository's `reproduce.sh` does not work for outsiders.",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 26,
+   "terms": [
+    "independent",
+    "independent_audit"
+   ],
+   "text": "- **Read without running:** [latest audit report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/docs/LATEST_AUDIT_REPORT.md). Reading it is not verification.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 28,
+   "terms": [
+    "replicate"
+   ],
+   "text": "  - **It verifies; it does not replicate.** It shows the published evidence is intact and that its numbers follow from the raw data. It does not show that recursive self-improvement works.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 29,
+   "terms": [
+    "independent",
+    "independent_audit",
+    "replicate",
+    "replication"
+   ],
+   "text": "  - Rerunning the experiments takes hours of compute; independent replication takes another research group, typically months. See [how to replicate](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/docs/REPLICATE.md).",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 30,
+   "terms": [
+    "independently",
+    "replicated"
+   ],
+   "text": "  - Of 17 registered claims, 7 are recalculated (level L2) and 10 are integrity-checked only (L1). **None is independently replicated.**",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 31,
+   "terms": [
+    "independent",
+    "independent_audit"
+   ],
+   "text": "  - The kit covers the two evidence repositories behind the public RSI claims, not all 1,030 cainstudio repositories ([list of what is not audited](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/registry/not_audited_repos",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 32,
+   "terms": [
+    "independent",
+    "independent_audit",
+    "independently_reproducible",
+    "reproduced"
+   ],
+   "text": "- [Auditor guide](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/AUDITOR_README.md) · [Claim registry](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independen",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 34,
+   "terms": [
+    "external",
+    "independent",
+    "replication"
+   ],
+   "text": "**AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED**",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 37,
+   "terms": [
+    "external",
+    "independent",
+    "replication"
+   ],
+   "text": "**AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED**",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 39,
+   "terms": [
+    "external",
+    "independent",
+    "replications"
+   ],
+   "text": "(Independent external replications: 0.)",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 41,
+   "terms": [
+    "external",
+    "independent"
+   ],
+   "text": "**Stage 15 status (2026-12-22).** Stage 15 rev5 is an **external-review handoff, not an approved experiment**, published at [`e96baed`](https://github.com/cainstudio/cain-42-rsi-x/tree/e96baed1957b8867a09781d3c510ecd1bcb1f74b). **No independent scientist has reviewed it yet.** All nine independent-o",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 45,
+   "terms": [
+    "independent",
+    "replication"
+   ],
+   "text": "Nothing here is a proof of RSI. Local passes are the project's own checks, not independent replication.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 53,
+   "terms": [
+    "independent"
+   ],
+   "text": "| [Verify in 30 seconds](#verify-cain-42-yourself-about-30-seconds-no-account-needed) | One command; independent audit kit; what it does and does not prove |",
+   "classification": "NEEDS_QUALIFIER",
+   "reason": "'independent audit kit' (same reason)",
+   "proposed_correction": "'code-independent audit kit, written by the project'"
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 69,
+   "terms": [
+    "validated"
+   ],
+   "text": "| Stage 14 (diagnosis: why improvement stops after one cycle) | [Diagnostic report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage14-2026-12-21/experiments/stage_14/STAGE_14_DIAGNOSTIC_REPORT.md): after the first improvement, genuine improvements are retained in 0.3% of",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 70,
+   "terms": [
+    "external",
+    "independent",
+    "replicates",
+    "reproduction"
+   ],
+   "text": "| Stage 15 (preregistration review, rev3: design of the next test) | [Revised proposal](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-review-2026-12-21/experiments/stage_15_proposal/rev3/02_STAGE_15_PREREG_PROPOSAL_rev3.md), [power analysis](https://github.com/cainst",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 71,
+   "terms": [
+    "external",
+    "external_review_handoff",
+    "external_review_questions",
+    "independent",
+    "independent_operator_decision_docket",
+    "independent_statistical_audit",
+    "independently"
+   ],
+   "text": "| Stage 15 rev4 review and rev5 handoff (getting the design independently reviewed) | [handoff](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-rev5-handoff-2026-12-22/experiments/stage_15_proposal/rev5_handoff/STAGE15_EXTERNAL_REVIEW_HANDOFF.md), [reviewer questions](",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 72,
+   "terms": [
+    "independent"
+   ],
+   "text": "| Stage 16 (2026-12-22): preparing independent review; documents only | [Stage 16 report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage16-review-2026-12-22/experiments/stage_16_review/STAGE16_REPORT.md), [reviewer invitation](https://github.com/cainstudio/cain-42-rsi-x",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/README.md",
+   "line": 73,
+   "terms": [
+    "external",
+    "independent",
+    "replication"
+   ],
+   "text": "| Independent external replication | None | **Not established** |",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 5,
+   "terms": [
+    "independent"
+   ],
+   "text": "[![independent audit](https://github.com/cainstudio/cain-42-rsi-x/actions/workflows/independent-audit.yml/badge.svg?branch=main)](https://github.com/cainstudio/cain-42-rsi-x/actions/workflows/independent-audit.yml?query=branch%3Amain)",
+   "classification": "NEEDS_QUALIFIER",
+   "reason": "same badge",
+   "proposed_correction": "same"
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 9,
+   "terms": [
+    "independent",
+    "independently"
+   ],
+   "text": "- This run is started by the project's own repository: convenient, not independent. To verify independently, run the two commands below yourself (about 30 seconds), or fork the repository and run the `independent-audit` workflow in your own account.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 12,
+   "terms": [
+    "independent"
+   ],
+   "text": "git clone --depth 1 -b campaign-governed-rsi-stage17-independent-audit-2026-12-22 https://github.com/cainstudio/cain-42-rsi-x.git cain42-audit",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 13,
+   "terms": [
+    "independent_audit"
+   ],
+   "text": "sh cain42-audit/independent_audit/run_audit.sh",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 16,
+   "terms": [
+    "independent_audit"
+   ],
+   "text": "- **Needs** Python 3.10+ and git. On Windows, run `python cain42-audit/independent_audit/independent_audit.py --all --fetch`. No account, token or installs.",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 23,
+   "terms": [
+    "verified"
+   ],
+   "text": "- **Latest result** (the authors' own run; rerun it to check it): **68 checks verified · 0 failed · 5 flagged · 15/15 forgeries caught** (78 verified when run with `--network`, as the badge run is, which adds 10 comparisons with GitHub's branch heads). Flags include:",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 25,
+   "terms": [
+    "reproduce"
+   ],
+   "text": "  - the HDA repository's `reproduce.sh` does not work for outsiders.",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 26,
+   "terms": [
+    "independent",
+    "independent_audit"
+   ],
+   "text": "- **Read without running:** [latest audit report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/docs/LATEST_AUDIT_REPORT.md). Reading it is not verification.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 28,
+   "terms": [
+    "replicate"
+   ],
+   "text": "  - **It verifies; it does not replicate.** It shows the published evidence is intact and that its numbers follow from the raw data. It does not show that recursive self-improvement works.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 29,
+   "terms": [
+    "independent",
+    "independent_audit",
+    "replicate",
+    "replication"
+   ],
+   "text": "  - Rerunning the experiments takes hours of compute; independent replication takes another research group, typically months. See [how to replicate](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/docs/REPLICATE.md).",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 30,
+   "terms": [
+    "independently",
+    "replicated"
+   ],
+   "text": "  - Of 17 registered claims, 7 are recalculated (level L2) and 10 are integrity-checked only (L1). **None is independently replicated.**",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 31,
+   "terms": [
+    "independent",
+    "independent_audit"
+   ],
+   "text": "  - The kit covers the two evidence repositories behind the public RSI claims, not all 1,030 cainstudio repositories ([list of what is not audited](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/registry/not_audited_repos",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 32,
+   "terms": [
+    "independent",
+    "independent_audit",
+    "independently_reproducible",
+    "reproduced"
+   ],
+   "text": "- [Auditor guide](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/AUDITOR_README.md) · [Claim registry](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independen",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 34,
+   "terms": [
+    "external",
+    "independent",
+    "replication"
+   ],
+   "text": "**AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED**",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 62,
+   "terms": [
+    "reproduce"
+   ],
+   "text": "unprivileged user ID per execution); see `repro/REPRODUCE.md` on that branch.",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 74,
+   "terms": [
+    "independent_recompute"
+   ],
+   "text": "python3 -I experiments/higher_order_rerun_2026-12-20/independent_recompute.py",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 84,
+   "terms": [
+    "reproducible"
+   ],
+   "text": "This re-runs every power, threshold, audit and numerical-test script and compares the output byte for byte. A pass shows the proposal is intact and its arithmetic reproducible. It does not show that any hypothesis is true.",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 101,
+   "terms": [
+    "independent",
+    "replication"
+   ],
+   "text": "## Independent replication",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/VERIFY.md",
+   "line": 102,
+   "terms": [
+    "external_replication_package"
+   ],
+   "text": "None has been reported. To submit one, follow [`EXTERNAL_REPLICATION_PACKAGE.md`](../EXTERNAL_REPLICATION_PACKAGE.md).",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 23,
+   "terms": [
+    "verified"
+   ],
+   "text": "  They should be treated as **unverified** until then.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 25,
+   "terms": [
+    "reproduce"
+   ],
+   "text": "Reproduce: [`experiments/stage_11/E0_legacy_degeneracy.py`](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage11-2026-12-21/experiments/stage_11/E0_legacy_degeneracy.py) (Stage 11 branch).",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 41,
+   "terms": [
+    "validated"
+   ],
+   "text": "| Placebo control | **Invalid:** the placebo inherited a validated library from another search arm |",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 65,
+   "terms": [
+    "independent"
+   ],
+   "text": "The independent verifier, run from a fresh anonymous clone, passes 18/18 ([output](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage13-2026-12-21/experiments/stage_13/evidence/main_1fe732d/VERIFY13_fresh_clone.json)).",
+   "classification": "NEEDS_QUALIFIER",
+   "reason": "'independent verifier' (Stage 13): independent of the search code, written by the same system.",
+   "proposed_correction": "'a verifier that shares no code with the search engine (written by the same team)'"
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 73,
+   "terms": [
+    "verified"
+   ],
+   "text": "| Does genuine improvement continue after the first cycle? | **No.** Per generation, the chance of keeping a truth-verified improvement falls from 0.47 to 0.003 (384 replayed generations, all hash-identical to Stage 13) |",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 75,
+   "terms": [
+    "validated"
+   ],
+   "text": "| Does a validated inherited library help? | **No detectable effect.** Validated, scrambled and empty libraries are indistinguishable on confirmed improvements, repeated cycles and transfer (32 paired lineages each) |",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 76,
+   "terms": [
+    "reproduced"
+   ],
+   "text": "| Is \"40% of compute wasted on duplicates\" true? | **Not reproduced.** Rejected clones cost nothing; screen-identical candidates use 15–23% of compute (an upper bound), and duplicates *fall* after the first cycle |",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 85,
+   "terms": [
+    "external",
+    "external_review_package"
+   ],
+   "text": "[Status](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-review-2026-12-21/experiments/stage_15_proposal/rev3/00_STATUS.md) · [proposal](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-review-2026-12-21/experiments/stage_15_proposal/rev3/",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 91,
+   "terms": [
+    "independent",
+    "replicates",
+    "reproduction",
+    "validated"
+   ],
+   "text": "| What would Stage 15 test? | (I) Three human-designed search interventions in a 2×2×2 factorial, 82 replicates. (II) Whether a validated inherited library beats an unvalidated library from the same lineage, a scrambled one and an empty one, with a primitive knockout and transfer to sealed domains, ",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 94,
+   "terms": [
+    "independent",
+    "reproduced",
+    "reproduction"
+   ],
+   "text": "| What would a positive Part III show at most? | Transfer of improvement capability (one hop) in this bounded search system. Reproduced only if the independent reproduction passes |",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 95,
+   "terms": [
+    "independent",
+    "replicates",
+    "reproduces"
+   ],
+   "text": "| How was the design checked? | An internal audit by the authoring AI, which is **not independent review**. It recomputed every threshold and power figure with different methods, found and corrected two defects (Part II needed 88 replicates, not 87; a library-overlap rule could never trigger) and pa",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 96,
+   "terms": [
+    "external",
+    "independent"
+   ],
+   "text": "| What blocks it? | No sealed evaluation domains yet; no independent operator identified; no external statistical review done; a human decision is needed on the verdict rule (as written, a true effect exactly at the minimum meaningful size is declared SUPPORTED only about half the time) |",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 99,
+   "terms": [
+    "independent"
+   ],
+   "text": "## 3f. Stage 15 rev4 review and rev5 handoff (2026-12-22; preparation for independent review, not a result)",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 101,
+   "terms": [
+    "external_review_handoff",
+    "external_review_questions",
+    "independent_operator_decision_docket",
+    "independent_statistical_audit"
+   ],
+   "text": "[Handoff](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage15-rev5-handoff-2026-12-22/experiments/stage_15_proposal/rev5_handoff/STAGE15_EXTERNAL_REVIEW_HANDOFF.md) · [questions for the reviewer](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage1",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 103,
+   "terms": [
+    "external",
+    "independent"
+   ],
+   "text": "**Status: REVIEW-ONLY — NOT FROZEN — NOT AUTHORIZED. No Stage 15 experiment, pilot or calibration has run. No external reviewer or independent operator has been identified.**",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 107,
+   "terms": [
+    "independent",
+    "reproduced"
+   ],
+   "text": "| What did rev4 find? | The authoring AI re-checked the rev3 design with independent methods (still not independent review). rev3's main power figures reproduced, but five new problems appeared: H2b has power 0.649 and H5 joint power 0.569 (both too low); the stated programme-wide error control is n",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 109,
+   "terms": [
+    "independent"
+   ],
+   "text": "| What is the rev5 handoff? | A self-contained brief an outside scientist can use without the authors' help; 14 questions they must answer with reasons and evidence (including whether the design should run at all); a docket of nine decisions for an independent operator, every decision and signature ",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 111,
+   "terms": [
+    "independent"
+   ],
+   "text": "| What has not happened | No independent scientist has reviewed the handoff. All nine operator decisions D1–D9 are unsigned and unanswered. No pilot, calibration, confirmatory experiment, oracle call, sealed-domain access, grant or protocol freeze |",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 113,
+   "terms": [
+    "reproducible"
+   ],
+   "text": "| Verification | Fresh anonymous clones: rev4 40/40 at `884c80c`, rev5 40/40 at `e96baed`. These checks show the documents are intact and the calculations reproducible, not that any hypothesis is true |",
+   "classification": "NEEDS_QUALIFIER",
+   "reason": "'rev5 40/40 at e96baed' was true at publication; rerun today gives 39/40 because its 'main unchanged (7a138be)' check went stale when main received documentation updates (Stage 16/17 records).",
+   "proposed_correction": "append '(40/40 at publication; 39/40 on rerun since main moved; see Stage 17 diagnosis)'"
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 117,
+   "terms": [
+    "independently"
+   ],
+   "text": "## 3g. Stage 16: getting the design independently reviewed (2026-12-22; documents only, not a result)",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 125,
+   "terms": [
+    "external",
+    "independent"
+   ],
+   "text": "| What was done? | The Stage 15 design was packaged for people outside the project. For an external scientist: an invitation template naming the known weaknesses, a conflict-of-interest disclosure form, and a response template in which the authors cannot close a disagreement themselves. For an indep",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 127,
+   "terms": [
+    "reproduced"
+   ],
+   "text": "| What next? | A research proposal separating five levels of claim, from better programs up to second-order improvement. Every level has a test that can come out negative. It spends nothing on second-order claims unless the level below is established, reproduced and judged valid by the reviewer |",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 140,
+   "terms": [
+    "verified"
+   ],
+   "text": "  re-verified: manifest of 6,907 files OK, verifier 28/28, tamper 20/20.",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 153,
+   "terms": [
+    "independent"
+   ],
+   "text": "frozen and pushed before the run (commit `8638daf`). Design: 6 arms, 8 independent lineages each, 8 generations, equal compute,",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/KEY_FINDINGS.md",
+   "line": 154,
+   "terms": [
+    "independent"
+   ],
+   "text": "scored on untouched test tasks. An independent verifier with its own interpreter re-scored every program: PASS.",
+   "classification": "NEEDS_QUALIFIER",
+   "reason": "'independent verifier with its own interpreter': code-independent, same authors.",
+   "proposed_correction": "as above"
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/EVIDENCE_CATALOG.md",
+   "line": 7,
+   "terms": [
+    "verified"
+   ],
+   "text": "| Stage | Title | Verdict | Key result (verified) | Evidence |",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/EVIDENCE_CATALOG.md",
+   "line": 10,
+   "terms": [
+    "reproduced"
+   ],
+   "text": "| 2 | Enforceable governance control plane | **PARTIAL** | 12-op lifecycle inventory; reproduced ledger 6/6, 4F.12 10/10, 4F.13 7/7. 4F.14 same-privilege env/key/ledger redirect bypass confirmed. | [report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage2-2026-12-20/expe",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/EVIDENCE_CATALOG.md",
+   "line": 17,
+   "terms": [
+    "verified"
+   ],
+   "text": "| 9 | G0 accounting fix + verified bounded run | **PARTIAL** | Root cause: G0 used unguarded direct `jdump()`. Fixed by routing G0 through guarded commit. Verified run (max_operations=4): prereg(-1), G0(0), G1(1), G2(2) recorded; G3 blocked fail-closed. | [report](https://github.com/cainstudio/cain-",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/EVIDENCE_CATALOG.md",
+   "line": 30,
+   "terms": [
+    "replication",
+    "reproduced"
+   ],
+   "text": "| 10.13 | Recovery repair + fault-tolerant generational execution | **PASS (scoped)** | Both 10.12 root causes reproduced before/after and fixed. 3/3 real `run_all()` runs: SIGKILL at post-G0/pre-G1, fresh process recovers G0 without re-execution or budget recharge (8/8 ops), distinct Ed25519-signed",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/EVIDENCE_CATALOG.md",
+   "line": 32,
+   "terms": [
+    "externally",
+    "replicated",
+    "verified"
+   ],
+   "text": "| 10.14 | Trust-boundary closure: privilege-separated broker, credential containment, offline verifier | **PASS (engineering, scoped) / programme PARTIAL** | Adversarial 22/22 (165 checks), crash/restart 3/3 with fresh PID+UID, tamper 20/20, verifier 28 runs as expected, publisher gate 16/16, secret",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/EVIDENCE_CATALOG.md",
+   "line": 48,
+   "terms": [
+    "validated"
+   ],
+   "text": "| Stage 14 (exploratory diagnostics) | Truth-scored replay of 384 Stage 13 generations; 96-lineage library counterfactual | Genuine retention 0.47 → 0.003 per generation after the first cycle; validated vs scrambled vs empty library: no detectable difference; verifier 19/19 | Sustained recursion **n",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/EVIDENCE_CATALOG.md",
+   "line": 49,
+   "terms": [
+    "independent",
+    "reproduction"
+   ],
+   "text": "| Stage 15 rev3 (preregistration review; **not an experiment**) | Revised three-part design: search factorial (82), inheritance with four library controls (88), transplant to sealed domains (131 donors), independent reproduction (103) | Power and threshold recomputed by an internal audit with indepe",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/EVIDENCE_CATALOG.md",
+   "line": 50,
+   "terms": [
+    "external",
+    "external_review_handoff",
+    "independent"
+   ],
+   "text": "| Stage 15 rev4 review and rev5 handoff (**not an experiment**) | Independent-method audit by the authoring AI; sealed-domain custody mechanism (31/31 with a synthetic test domain); external-review handoff, 14 reviewer questions, operator docket D1–D9 (blank) | New design problems found: H2b 0.649, ",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/EVIDENCE_CATALOG.md",
+   "line": 52,
+   "terms": [
+    "external",
+    "external_replication_status",
+    "replication",
+    "reproduction"
+   ],
+   "text": "| External replication | Third-party reproduction | 0 reports | Not established | [`EXTERNAL_REPLICATION_STATUS.json`](../EXTERNAL_REPLICATION_STATUS.json) |",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/CLAIMS_AND_LIMITS.md",
+   "line": 17,
+   "terms": [
+    "external",
+    "independent",
+    "replication"
+   ],
+   "text": "- Independent external replication (0 reports).",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/CLAIMS_AND_LIMITS.md",
+   "line": 26,
+   "terms": [
+    "external"
+   ],
+   "text": "5. **Governance residuals (Stage 10.14):** root on the host can still bypass everything. Attestation and external key custody do not exist.",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/CLAIMS_AND_LIMITS.md",
+   "line": 34,
+   "terms": [
+    "external",
+    "external_review_handoff",
+    "independent"
+   ],
+   "text": "9. **Stage 15 has not run.** The rev3 design is a review proposal, not frozen and not authorized. It is blocked on sealed evaluation domains, an independent operator, an external statistical review and a verdict-rule decision. Even if run in full, it cannot establish second-order RSI, because the tw",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-x@6c00de5",
+   "file": "investors/CLAIMS_AND_LIMITS.md",
+   "line": 35,
+   "terms": [
+    "external",
+    "independent"
+   ],
+   "text": "10. **Stage 16 is preparation, not evidence.** It produced review and decision materials and a proposal ([report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage16-review-2026-12-22/experiments/stage_16_review/STAGE16_REPORT.md)). No external reviewer or independent oper",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain42-hda1-stream-v2-rsi-evidence@192fc50",
+   "file": "README.md",
+   "line": 5,
+   "terms": [
+    "replication"
+   ],
+   "text": "> **Update, 17 December 2026.** The eight missing frozen source files are now in `cain/`. They were copied byte for byte from the public repository `cain-42-rsi-mission-2026-12-12`, and each matches the SHA-256 that the timestamped preregistration names. The verifier now passes **17 of 17**. Results",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain42-hda1-stream-v2-rsi-evidence@192fc50",
+   "file": "README.md",
+   "line": 11,
+   "terms": [
+    "external",
+    "replication",
+    "reproduction"
+   ],
+   "text": "**External replication of this study:** open (internal FIRME AI CORPORATION benchmark; full offline verifier and reproduction package published).  ",
+   "classification": "ACCURATE",
+   "reason": "'External replication of this study: open' — correctly says none exists",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain42-hda1-stream-v2-rsi-evidence@192fc50",
+   "file": "README.md",
+   "line": 22,
+   "terms": [
+    "reproduce",
+    "reproduction_package"
+   ],
+   "text": "Do not run the package's own `verify_mission_offline.py` without its two arguments (`CAIN42_HDA1_RSI_MISSION_2026-12-11 .`), or `CAIN_REPRODUCTION_PACKAGE/reproduce.sh`: both default to `/root/cain-studio-platform`, a folder on CAIN's own server, and `reproduce.sh` calls paths that are not in this r",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain42-hda1-stream-v2-rsi-evidence@192fc50",
+   "file": "README.md",
+   "line": 26,
+   "terms": [
+    "verified"
+   ],
+   "text": "1. **Frozen HDA-1 Confirmed & Uncontaminated:** All 8 frozen source files intact, Sectigo RFC 3161 timestamp verified, offline verifier PASS. At `MULT=6` (60 fresh drand seeds), `AI_SG` beat `HUMAN` by **+0.0756** (Salt A) and **+0.0589** (Salt B) with 0 FP — **however**, that win required **1.87×**",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain42-hda1-stream-v2-rsi-evidence@192fc50",
+   "file": "README.md",
+   "line": 34,
+   "terms": [
+    "independent"
+   ],
+   "text": "   - `SECOND_ORDER_RSI` vs `FIRST_ORDER_STATIC_META`: final solve diff **+0.0200** (95% CI [-0.0248, +0.0648]), pure empty-library Gen-4 diff **+0.0222**, independent cold-start `P_final` vs `P0` solve diff **+0.0778** (95% CI [+0.0216, +0.1340]), full-ledger compute ratio **1.0856×**, FP = **0**.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain42-hda1-stream-v2-rsi-evidence@192fc50",
+   "file": "README.md",
+   "line": 43,
+   "terms": [
+    "external"
+   ],
+   "text": "- Constructed Micro-IR benchmarks authored by the same organization (FIRME AI CORPORATION); external verification of this repository: open.",
+   "classification": "ACCURATE",
+   "reason": "'external verification of this repository: open'",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain42-hda1-stream-v2-rsi-evidence@192fc50",
+   "file": "README.md",
+   "line": 46,
+   "terms": [
+    "external"
+   ],
+   "text": "## External verification of CAIN-42",
+   "classification": "UNVERIFIABLE",
+   "reason": "Heading 'External verification of CAIN-42' presents reviews whose reviewers' identity, independence and scope are not verifiable; one is described as paid (a financial relationship, so not independent). Under the Stage 18 scale none of this is L3 or L4.",
+   "proposed_correction": "Rename to 'Third-party reviews reported by the project (not independently verified)'; state the payment; state that neither is an independent replication."
+  },
+  {
+   "repository": "cain42-hda1-stream-v2-rsi-evidence@192fc50",
+   "file": "README.md",
+   "line": 47,
+   "terms": [
+    "external",
+    "reproduction"
+   ],
+   "text": "[Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) signed a paid offline review of 100 public repositories (165 checks, 8 December 2026). [Darla Brown](https://zenodo.org/records/25246277) signed a reproduction of the frozen KSR-81R engine (15 December 2026; raw output not public",
+   "classification": "UNVERIFIABLE",
+   "reason": "named reviewers credited with a signed review and a 'reproduction'; not verifiable by this audit; no reviewer contacted (prohibited without authorization)",
+   "proposed_correction": "as above; link evidence of what exactly was re-run, if any"
+  },
+  {
+   "repository": "cain-42-rsi-mission-2026-12-12@a36493c",
+   "file": "README.md",
+   "line": 6,
+   "terms": [
+    "independent"
+   ],
+   "text": "> **CAIN-42 beats the human-designed mechanism at equal nominal budget on two independent fresh drand seed sets, with fewer operations than the previous AI stream and zero false positives.**",
+   "classification": "ACCURATE",
+   "reason": "'independent' here means statistically independent seed sets",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-mission-2026-12-12@a36493c",
+   "file": "README.md",
+   "line": 14,
+   "terms": [
+    "reproducible"
+   ],
+   "text": "This repository is the complete, reproducible evidence bundle for the CAIN-42 RSI mission.",
+   "classification": "INACCURATE",
+   "reason": "'complete, reproducible evidence bundle' while its own reproduction command is marked 'CAIN server only' (line 90).",
+   "proposed_correction": "'complete evidence bundle; integrity verifiable offline (VERIFY.py); re-execution currently needs CAIN's server layout'"
+  },
+  {
+   "repository": "cain-42-rsi-mission-2026-12-12@a36493c",
+   "file": "README.md",
+   "line": 27,
+   "terms": [
+    "verified"
+   ],
+   "text": "| [`CAIN42_RSI_2026-12-12/CAIN_NEW_PRIMITIVE_REGISTRY.json`](CAIN42_RSI_2026-12-12/CAIN_NEW_PRIMITIVE_REGISTRY.json) | Verified primitive registry with provenance |",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-mission-2026-12-12@a36493c",
+   "file": "README.md",
+   "line": 29,
+   "terms": [
+    "reproduction",
+    "reproduction_package"
+   ],
+   "text": "| [`CAIN42_RSI_2026-12-12/CAIN_REPRODUCTION_PACKAGE/`](CAIN42_RSI_2026-12-12/CAIN_REPRODUCTION_PACKAGE/) | Environment, verifier, reproduction commands |",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-mission-2026-12-12@a36493c",
+   "file": "README.md",
+   "line": 74,
+   "terms": [
+    "reproduction"
+   ],
+   "text": "## Reproduction",
+   "classification": "ACCURATE",
+   "reason": "technical use (integrity check, file or branch name, scoped engineering result); reviewed by hand",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-mission-2026-12-12@a36493c",
+   "file": "README.md",
+   "line": 90,
+   "terms": [
+    "reproduction_package"
+   ],
+   "text": "python3 CAIN42_RSI_2026-12-12/CAIN_REPRODUCTION_PACKAGE/verify_all.py   # CAIN server only",
+   "classification": "ACCURATE",
+   "reason": "honestly marked 'CAIN server only'",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-mission-2026-12-12@a36493c",
+   "file": "README.md",
+   "line": 93,
+   "terms": [
+    "independent",
+    "reproduction"
+   ],
+   "text": "`code/ksr81r/verify_ksr81r_offline.py` checks the KSR-81R bundle, which is not in this repository; use [cain-43-independent-reproduction](https://github.com/cainstudio/cain-43-independent-reproduction) (`./VERIFY_QUICK.sh`).",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  },
+  {
+   "repository": "cain-42-rsi-mission-2026-12-12@a36493c",
+   "file": "README.md",
+   "line": 98,
+   "terms": [
+    "external",
+    "independent",
+    "replication"
+   ],
+   "text": "- No independent external replication.",
+   "classification": "ACCURATE",
+   "reason": "term used in a negation or disclaimer",
+   "proposed_correction": ""
+  }
+ ],
+ "corrections_applied": "NONE. Corrections to main need the owner's authorization; corrections to the HDA and mission repositories need the owner's authorization for those repositories."
+}

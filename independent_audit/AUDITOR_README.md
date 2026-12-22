@@ -15,7 +15,7 @@ Its independence is architectural: no CAIN code is imported or executed, and CAI
 ## Run it: one command, about 30 seconds
 
 ```bash
-git clone --depth 1 -b campaign-governed-rsi-stage17-independent-audit-2026-12-22 https://github.com/cainstudio/cain-42-rsi-x.git cain42-audit
+git clone --depth 1 -b campaign-governed-rsi-stage18-independent-reproducibility-2026-12-22 https://github.com/cainstudio/cain-42-rsi-x.git cain42-audit
 sh cain42-audit/independent_audit/run_audit.sh
 ```
 
@@ -63,19 +63,27 @@ Outcome words in the reports:
 
 - **It means:** the pinned evidence is byte-for-byte what was published; its records are internally consistent; and the listed published statistics follow arithmetically from the raw rows.
 - **It does not mean** that any RSI mechanism works, that the experiments were well designed, that the raw rows were generated honestly, or that anything was replicated.
-- **Verification levels.** The kit can award at most L2 ("published calculation independently reproduced"). L3, L4 and L5 need people, fresh experiments and independent groups. **No claim has L3, L4 or L5.**
-- **Scope.** The kit covers only 2 of the cainstudio account's 1,030 public repositories. The rest are listed by name in `registry/not_audited_repositories.json` and are **not audited**.
+- **Verification levels (v2, Stage 18).** L0 unverified · L1 integrity verified · L2 raw-data recalculated · L3 independently reproduced · L4 independently replicated. The kit can award at most L2. **No claim has L3 or L4.**
+- **Scope.** The kit covers only 3 of the cainstudio account's 1,030 public repositories (the third, the mission repository, only for HDA-1 raw rows). The rest are listed by name in `registry/not_audited_repositories.json` and are **not audited**.
 
-## Current findings (from the run recorded in `docs/BENCHMARK.md`)
+## Current findings (Stage 18 kit)
 
-- **0 integrity failures** in the pinned scope.
-- **Every recomputed published number agrees** with the raw rows.
-- **5 flagged findings:**
-  1. Stage 13's freeze-time manifest still lists `STAGE_13_STATUS.md`, which was edited twice after the freeze. The listed hash is stale. Frozen code and the preregistration are unchanged.
-  2. The HDA repository's `reproduce.sh` does not work for outsiders: it uses a private default path, calls a missing verifier and names the wrong script directory (corrected locations in `docs/REPLICATE.md`).
-  3. RSI-SO-1's published verdict, "SECOND_ORDER_RSI_PARTIALLY_SUPPORTED", does not follow from its own preregistered rule. The SUPPORTED conditions fail (mean +0.020 < 0.04; CI lower bound −0.025), and "PARTIAL" is undefined. It also conflicts with the programme status SECOND-ORDER RSI: NOT SUPPORTED.
-  4. The HDA repository README credits named parties with "external verification". The kit cannot verify this, and it is not replication under the L5 definition.
-  5. Ten registered claims are integrity-only (L1): their published calculations are not recomputed (`docs/NOT_INDEPENDENTLY_REPRODUCIBLE.md`).
+- **0 integrity failures** in the pinned scope; every recomputed published number agrees with the raw rows.
+- **Stage 18 changes:**
+  - workflow approval is read from one manifest (C20);
+  - the Stage 13 manifest correction record is verified (C03);
+  - all five RSI-SO-1 conditions are evaluated (C11);
+  - raw-data recalculation (C21) raised five claims to L2;
+  - the running kit is compared with the published kit (C22);
+  - git calls get a sanitized environment;
+  - the status line is also checked at main's current head, including look-alike letters.
+- **Flagged findings:**
+  1. RSI-SO-1's published label "SECOND_ORDER_RSI_PARTIALLY_SUPPORTED" is not derivable from its preregistered rule. 3 of 5 conditions are met; the primary effect fails. Stage 18 disposition: NOT SUPPORTED (`experiments/stage_18/remediation/F1_RSI_SO1_ADDENDUM.md`).
+  2. The HDA repository's `reproduce.sh` does not work for outsiders. A frozen-seed replay that does work is in `experiments/stage_18/hda_reproduction/`; it reproduced 160/160 rows but is not independent.
+  3. The HDA README credits named parties with "external verification". This is unverifiable, and it is not L3 or L4.
+  4. Five claims remain integrity-only (L1), with the reason for each (`docs/NOT_INDEPENDENTLY_REPRODUCIBLE.md`).
+  5. NEW (F6): RSI-X `g5_vs_g0.json` reports p = 0.0 with 5 seeds. The smallest exact p is 1/32.
+- The Stage 17 flag on the Stage 13 freeze manifest is now VERIFIED through a supplemental correction record; the original manifest is unchanged.
 
 ## How to challenge it
 
