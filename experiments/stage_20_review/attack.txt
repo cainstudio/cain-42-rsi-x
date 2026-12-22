@@ -1,0 +1,14 @@
+compute_ok | normal                 -> True
+compute_ok | one run over           -> False
+compute_ok | zero runs              -> False
+compute_ok | NaN runs               -> False
+compute_ok | null runs              -> raises TypeError
+compute_ok | half budget unused     -> True
+compute_ok | zero node operations   -> True
+compute_ok | training over T        -> False
+compute_ok | no training records    -> False
+attempts | honest single run -> True
+attempts | retry, failed ledger not kept -> False
+attempts | same with an EMPTY failed ledger -> True
+attempts | log deleted, run repeated -> True
+attempts | extra run in another folder -> True

@@ -1,0 +1,153 @@
+{
+ "sd_rep": 0.002,
+ "sd_fam": 0.003,
+ "sd_cell": 0.008,
+ "n": 1000,
+ "table": [
+  {
+   "R": 10,
+   "single_contrast_detect_and_SUPPORTED": {
+    "1": [
+     0.858,
+     0.533
+    ],
+    "1.5": [
+     0.998,
+     0.984
+    ],
+    "2": [
+     1.0,
+     1.0
+    ],
+    "3": [
+     1.0,
+     1.0
+    ]
+   },
+   "quarters_all_true": {
+    "1": 0.009,
+    "1.5": 0.9,
+    "2": 1.0,
+    "3": 1.0
+   },
+   "quarters_plateau_last_zero": 0.0,
+   "quarters_jump_then_plateau": 0.0
+  },
+  {
+   "R": 12,
+   "single_contrast_detect_and_SUPPORTED": {
+    "1": [
+     0.939,
+     0.513
+    ],
+    "1.5": [
+     0.999,
+     0.989
+    ],
+    "2": [
+     1.0,
+     1.0
+    ],
+    "3": [
+     1.0,
+     1.0
+    ]
+   },
+   "quarters_all_true": {
+    "1": 0.015,
+    "1.5": 0.897,
+    "2": 0.999,
+    "3": 1.0
+   },
+   "quarters_plateau_last_zero": 0.0,
+   "quarters_jump_then_plateau": 0.0
+  },
+  {
+   "R": 16,
+   "single_contrast_detect_and_SUPPORTED": {
+    "1": [
+     0.967,
+     0.526
+    ],
+    "1.5": [
+     1.0,
+     0.993
+    ],
+    "2": [
+     1.0,
+     1.0
+    ],
+    "3": [
+     1.0,
+     1.0
+    ]
+   },
+   "quarters_all_true": {
+    "1": 0.011,
+    "1.5": 0.933,
+    "2": 0.999,
+    "3": 1.0
+   },
+   "quarters_plateau_last_zero": 0.0,
+   "quarters_jump_then_plateau": 0.0
+  },
+  {
+   "R": 20,
+   "single_contrast_detect_and_SUPPORTED": {
+    "1": [
+     0.989,
+     0.507
+    ],
+    "1.5": [
+     1.0,
+     0.997
+    ],
+    "2": [
+     1.0,
+     1.0
+    ],
+    "3": [
+     1.0,
+     1.0
+    ]
+   },
+   "quarters_all_true": {
+    "1": 0.007,
+    "1.5": 0.95,
+    "2": 1.0,
+    "3": 1.0
+   },
+   "quarters_plateau_last_zero": 0.0,
+   "quarters_jump_then_plateau": 0.0
+  },
+  {
+   "R": 24,
+   "single_contrast_detect_and_SUPPORTED": {
+    "1": [
+     0.998,
+     0.515
+    ],
+    "1.5": [
+     1.0,
+     0.999
+    ],
+    "2": [
+     1.0,
+     1.0
+    ],
+    "3": [
+     1.0,
+     1.0
+    ]
+   },
+   "quarters_all_true": {
+    "1": 0.018,
+    "1.5": 0.952,
+    "2": 0.999,
+    "3": 1.0
+   },
+   "quarters_plateau_last_zero": 0.0,
+   "quarters_jump_then_plateau": 0.0
+  }
+ ]
+}

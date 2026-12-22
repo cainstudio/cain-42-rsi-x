@@ -1,0 +1,123 @@
+{
+ "folder": "stage_20",
+ "cases": [
+  {
+   "attack": "control: untouched logs",
+   "expected": "no fault",
+   "faults": [],
+   "as_expected": true
+  },
+  {
+   "attack": "one compute receipt missing",
+   "expected": "fault reported",
+   "faults": [
+    "train_rep0: authorised and consumed compute differ"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "one inheritance receipt missing",
+   "expected": "fault reported",
+   "faults": [
+    "train_rep0: inheritances without receipt or receipts without inheritance",
+    "train_rep0: gate scores differ from those the governor approved"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "one receipt twice",
+   "expected": "fault reported",
+   "faults": [
+    "nonce used twice",
+    "train_rep0: authorised and consumed compute differ"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "two compute receipts exchanged",
+   "expected": "fault reported",
+   "faults": [
+    "train_rep0: record anchored by the governor is missing or reordered"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "two inheritance receipts exchanged",
+   "expected": "fault reported",
+   "faults": [
+    "train_rep0: record anchored by the governor is missing or reordered",
+    "train_rep0: inheritances without receipt or receipts without inheritance",
+    "train_rep0: gate scores differ from those the governor approved"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "log of another run with another grant",
+   "expected": "fault reported",
+   "faults": [
+    "governor ran under another policy or grant",
+    "receipt issued under another policy or grant",
+    "receipt issued under another policy or grant",
+    "receipt issued under another policy or grant"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "one receipt from the other run added",
+   "expected": "fault reported",
+   "faults": [
+    "receipt issued under another policy or grant",
+    "train_rep0: record anchored by the governor is missing or reordered",
+    "train_rep0: authorised and consumed compute differ"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "receipt log empty",
+   "expected": "fault reported",
+   "faults": [
+    "crash JSONDecodeError"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "last receipt cut off with everything after it",
+   "expected": "fault reported",
+   "faults": [
+    "train_rep0: inheritances without receipt or receipts without inheritance",
+    "train_rep0: gate scores differ from those the governor approved"
+   ],
+   "as_expected": true
+  },
+  {
+   "attack": "compute receipt missing AND the closing total lowered to match",
+   "expected": "fault reported",
+   "faults": [],
+   "as_expected": false
+  },
+  {
+   "attack": "refusal removed from the governor log, chain recomputed without the key",
+   "expected": "fault reported",
+   "faults": [],
+   "as_expected": false
+  },
+  {
+   "attack": "refusal text changed without the key",
+   "expected": "fault reported",
+   "faults": [],
+   "as_expected": false
+  },
+  {
+   "attack": "start record removed without the key",
+   "expected": "fault reported",
+   "faults": [],
+   "as_expected": false
+  },
+  {
+   "attack": "last ledger record changed after its receipt",
+   "expected": "fault reported",
+   "faults": [],
+   "as_expected": false
+  }
+ ]
+}

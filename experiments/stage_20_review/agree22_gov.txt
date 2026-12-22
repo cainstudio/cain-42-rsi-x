@@ -1,0 +1,4 @@
+A/A 99% interval [0.0006941554577677591, 0.003978025988065577]
+campaigns 23 disagreements 0
+coverage (both outcomes seen?) {"('causal', False)": 1, "('compounding', False)": 1, "('generalization', False)": 1, "('improver_improvement', False)": 1, "('inheritance', False)": 1, "('repeated_cycle', False)": 1, "('second_order', False)": 1, "('transfer', False)": 1}
+kept in /root/stage20-recheck/tmp6hc5qcus

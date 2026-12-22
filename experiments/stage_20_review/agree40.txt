@@ -1,0 +1,8 @@
+22 VERDICT causal False SUPPORTED
+22 VERDICT inheritance False SUPPORTED
+22 VERDICT generalization False SUPPORTED
+22 VERDICT transfer False SUPPORTED
+22 VERDICT repeated_cycle False SUPPORTED
+campaigns 40 disagreements 5
+coverage (both outcomes seen?) {"('causal', False)": 8, "('causal', True)": 32, "('compounding', False)": 30, "('compounding', True)": 10, "('generalization', False)": 10, "('generalization', True)": 30, "('improver_improvement', False)": 25, "('improver_improvement', True)": 15, "('inheritance', False)": 4, "('inheritance', True)": 36, "('repeated_cycle', False)": 27, "('repeated_cycle', True)": 13, "('second_order', False)": 28, "('second_order', True)": 12, "('transfer', False)": 9, "('transfer', True)": 31}
+kept in /root/stage20-recheck/tmpgr8alzf_

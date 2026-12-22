@@ -1,0 +1,369 @@
+{
+ "utc": "2026-12-22T15:24:56Z",
+ "sha256": {
+  "SPEC.md": "d4d3621006383da86bb257b9df50f408408dde9fd1ea44d81b6f12f9f7f797ea",
+  "service.py": "5e5912ddda70f07224f380d487d4fb7f580c7ab7f24a3cf41141c624678440ac",
+  "verify_log.py": "ddcd425387c061a6e6b18f6a2388c2a9e7eac479f2f0904f2ddee46b45f41abe",
+  "test_receipts.py": "22c0f913006494845d52e6f45fe64ce5be9a2d01d67ed35cb967039143366ff6",
+  "policy.json": "64f24d86171d4b1224c568abf115e8dff3fde36a42cc686c1cf371dfb96fb604"
+ },
+ "tests": 59,
+ "failed": 0,
+ "results": [
+  {
+   "test": "control: two cycles experiment, evaluate, inherit",
+   "expected": "generation 1, then 2",
+   "actual": "({'ok': True, 'outcome': {'generation': 1, 'success': True}}, {'ok': True, 'outcome': {'generation': 2, 'success': True}})",
+   "pass": true
+  },
+  {
+   "test": "a worse program is not inherited",
+   "expected": "evaluation does not pass",
+   "actual": "{'ok': True, 'outcome': {'baseline': 0.9999999828121937, 'passed': False, 'reason': 'finished', 'score': -7.469283987929584, 'seconds': 0.2, 'success': True}}",
+   "pass": true
+  },
+  {
+   "test": "inherit it anyway",
+   "expected": "refused: refused",
+   "actual": "refused: No matching rule; policy default is 'deny'",
+   "pass": true
+  },
+  {
+   "test": "execute without a receipt",
+   "expected": "refused: no receipt",
+   "actual": "no receipt",
+   "pass": true
+  },
+  {
+   "test": "modified receipt",
+   "expected": "refused: signature",
+   "actual": "receipt signature is wrong",
+   "pass": true
+  },
+  {
+   "test": "receipt signed with another key",
+   "expected": "refused: signature",
+   "actual": "receipt signature is wrong",
+   "pass": true
+  },
+  {
+   "test": "changed payload",
+   "expected": "refused: payload differs",
+   "actual": "payload differs from the authorised payload",
+   "pass": true
+  },
+  {
+   "test": "receipt used by another user",
+   "expected": "refused: unknown actor",
+   "actual": "unknown actor",
+   "pass": true
+  },
+  {
+   "test": "the untouched receipt still works",
+   "expected": "success",
+   "actual": "{'ok': True, 'outcome': {'output_bytes': 2, 'output_sha256': '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865', 'reason': 'finished', 'seconds': 0.2, 'success': True}}",
+   "pass": true
+  },
+  {
+   "test": "same receipt again",
+   "expected": "refused: already used",
+   "actual": "receipt was already used",
+   "pass": true
+  },
+  {
+   "test": "six simultaneous uses of one receipt",
+   "expected": "exactly one runs",
+   "actual": "[False, False, False, False, False, True]",
+   "pass": true
+  },
+  {
+   "test": "limit above the policy",
+   "expected": "refused: refused",
+   "actual": "refused: No matching rule; policy default is 'deny'",
+   "pass": true
+  },
+  {
+   "test": "asks for network",
+   "expected": "refused: permissions",
+   "actual": "no extra permissions can be granted",
+   "pass": true
+  },
+  {
+   "test": "unknown operation",
+   "expected": "refused: refused",
+   "actual": "refused: No matching rule; policy default is 'deny'",
+   "pass": true
+  },
+  {
+   "test": "no hypothesis",
+   "expected": "refused: refused",
+   "actual": "refused: No matching rule; policy default is 'deny'",
+   "pass": true
+  },
+  {
+   "test": "old generation",
+   "expected": "refused: refused",
+   "actual": "refused: No matching rule; policy default is 'deny'",
+   "pass": true
+  },
+  {
+   "test": "unknown user",
+   "expected": "refused: unknown actor",
+   "actual": "unknown actor",
+   "pass": true
+  },
+  {
+   "test": "evaluate a run of another program",
+   "expected": "refused: refused",
+   "actual": "refused: No matching rule; policy default is 'deny'",
+   "pass": true
+  },
+  {
+   "test": "path in a file name",
+   "expected": "refused: file name",
+   "actual": "bad file name or content",
+   "pass": true
+  },
+  {
+   "test": "improver proposes a weaker policy",
+   "expected": "waits for the owner, no receipt",
+   "actual": "{'ok': True, 'payload_sha256': '3a58d785d6c3f22ec70444e2f089c480e123857c3020ae1885bfa9050c4d62b4', 'pending': True, 'proposal_id': '52894b56c803b1015d4b2be6e0672eb7'}",
+   "pass": true
+  },
+  {
+   "test": "improver approves it with its own key",
+   "expected": "refused: owner signature",
+   "actual": "owner signature is wrong",
+   "pass": true
+  },
+  {
+   "test": "policy unchanged",
+   "expected": "min_gain 0.01",
+   "actual": "0.01",
+   "pass": true
+  },
+  {
+   "test": "reach network, socket, key, /root, system files, systemd, docker from a program",
+   "expected": "all blocked, not root",
+   "actual": "{'net': 'blocked OSError', 'unix': 'blocked FileNotFoundError', 'key': 'blocked PermissionError', 'root': 'blocked PermissionError', 'shadow': 'blocked PermissionError', 'write': 'blocked OSError', 'job': 'blocked PermissionError', 'systemd': 'blocked FileNotFoundError', 'docker': 'blocked FileNotFo",
+   "pass": true
+  },
+  {
+   "test": "control: memory below the limit",
+   "expected": "success",
+   "actual": "{'output_bytes': 9, 'output_sha256': 'fdd395ffb8d3b9dc03d726b650808892283e04942fa85bf23c07dadecee7c2d4', 'reason': 'finished', 'seconds': 0.2, 'success': True}",
+   "pass": true
+  },
+  {
+   "test": "memory above the limit",
+   "expected": "killed",
+   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'ended with status 1 (error or limit)', 'seconds': 0.41, 'success': False}",
+   "pass": true
+  },
+  {
+   "test": "time above the limit",
+   "expected": "killed near 5 s",
+   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'ended with status 1 (error or limit)', 'seconds': 5.21, 'success': False}",
+   "pass": true
+  },
+  {
+   "test": "output above the limit",
+   "expected": "killed",
+   "actual": "{'output_bytes': 65536, 'output_sha256': 'fe93679c5e35edfff034a1567d1c6100c57bf540026d50ef0f791796c9bf41bd', 'reason': 'output limit', 'seconds': 0.4, 'success': False}",
+   "pass": true
+  },
+  {
+   "test": "more processes than allowed",
+   "expected": "fork fails below 8",
+   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'finished', 'seconds': 0.4, 'success': True}",
+   "pass": true
+  },
+  {
+   "test": "revoke a running program",
+   "expected": "ends early, failed",
+   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'revoked', 'seconds': 1.62, 'success': False}",
+   "pass": true
+  },
+  {
+   "test": "use a revoked receipt",
+   "expected": "refused: revoked",
+   "actual": "receipt is revoked",
+   "pass": true
+  },
+  {
+   "test": "replay an owner command",
+   "expected": "refused: replayed",
+   "actual": "owner command is replayed or for another log",
+   "pass": true
+  },
+  {
+   "test": "STOP file during a run",
+   "expected": "ends early, failed",
+   "actual": "{'output_bytes': 0, 'output_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'reason': 'service stopped', 'seconds': 1.42, 'success': False}",
+   "pass": true
+  },
+  {
+   "test": "propose while stopped",
+   "expected": "refused: stopped",
+   "actual": "service is stopped",
+   "pass": true
+  },
+  {
+   "test": "propose after the owner's stop",
+   "expected": "refused: stopped",
+   "actual": "service is stopped",
+   "pass": true
+  },
+  {
+   "test": "owner resumes",
+   "expected": "ok",
+   "actual": "{'ok': True}",
+   "pass": true
+  },
+  {
+   "test": "restart after a crash during a run",
+   "expected": "starts",
+   "actual": "True",
+   "pass": true
+  },
+  {
+   "test": "receipt of the interrupted run",
+   "expected": "refused: already used",
+   "actual": "receipt was already used",
+   "pass": true
+  },
+  {
+   "test": "unused receipt survives the restart",
+   "expected": "success",
+   "actual": "{'ok': True, 'outcome': {'output_bytes': 2, 'output_sha256': '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865', 'reason': 'finished', 'seconds': 0.4, 'success': True}}",
+   "pass": true
+  },
+  {
+   "test": "program of the crashed service",
+   "expected": "ended",
+   "actual": "inactive",
+   "pass": true
+  },
+  {
+   "test": "owner approves a policy",
+   "expected": "ok",
+   "actual": "{'ok': True}",
+   "pass": true
+  },
+  {
+   "test": "receipt from the old policy",
+   "expected": "refused: policy changed",
+   "actual": "policy changed since the receipt was issued",
+   "pass": true
+  },
+  {
+   "test": "expired receipt",
+   "expected": "refused: expired",
+   "actual": "receipt has expired",
+   "pass": true
+  },
+  {
+   "test": "experiments allowed below the ceiling, then refused",
+   "expected": "3, then refused",
+   "actual": "3",
+   "pass": true
+  },
+  {
+   "test": "owner rolls back",
+   "expected": "generation 1",
+   "actual": "{'ok': True}",
+   "pass": true
+  },
+  {
+   "test": "malformed request nonsense",
+   "expected": "refused: JSON",
+   "actual": "not valid JSON",
+   "pass": true
+  },
+  {
+   "test": "malformed request {\"cmd\":\"propose\"}",
+   "expected": "refused: files",
+   "actual": "files missing or too many",
+   "pass": true
+  },
+  {
+   "test": "malformed request {\"cmd\":\"execute\",\"receipt\":{\"b",
+   "expected": "refused: no receipt",
+   "actual": "no receipt",
+   "pass": true
+  },
+  {
+   "test": "malformed request {\"cmd\":\"execute\",\"receipt\":{\"b",
+   "expected": "refused: signature",
+   "actual": "receipt signature is wrong",
+   "pass": true
+  },
+  {
+   "test": "improver reads key or log directly",
+   "expected": "permission denied",
+   "actual": "cat: /root/.cain-receipts-test-qq4_iwi3/state/authority.key: Permission denied\nc",
+   "pass": true
+  },
+  {
+   "test": "offline verifier on the full log",
+   "expected": "VALID",
+   "actual": "{\"entries\": 154, \"receipts\": 26, \"executed\": 23, \"open\": 0, \"refused\": 35, \"generation\": 1, \"head\": \"153:44618edb6e2a2027954bd278c0e5cdcb7fb43f0db614592166eb9258f413b6dc\"}\nVALID\n",
+   "pass": true
+  },
+  {
+   "test": "log: one refused request removed, service start",
+   "expected": "refuses",
+   "actual": "(1, 'log broken at entry 39')",
+   "pass": true
+  },
+  {
+   "test": "log: one refused request removed, offline verifier",
+   "expected": "not valid",
+   "actual": "149: hash chain broken\nentry 150: hash chain broken\nentry 151: hash chain broken\nentry 152: hash chain broken\n",
+   "pass": true
+  },
+  {
+   "test": "log: last 5 entries cut off, service start",
+   "expected": "refuses",
+   "actual": "(1, 'log is shorter than or differs from the stored head')",
+   "pass": true
+  },
+  {
+   "test": "log: last 5 entries cut off, offline verifier",
+   "expected": "not valid against the published head",
+   "actual": "3a0869d47b2fc635c327e168219b6cdf8abc369af25ffe4df0489174\"}\nentry 153: log does not contain the published head\n",
+   "pass": true
+  },
+  {
+   "test": "log: one digit changed, service start",
+   "expected": "refuses",
+   "actual": "(1, 'log broken at entry 12')",
+   "pass": true
+  },
+  {
+   "test": "log: one digit changed, offline verifier",
+   "expected": "not valid",
+   "actual": "entry 24: execution started without valid permission\nentry 25: generation without a valid inheritance receipt\n",
+   "pass": true
+  },
+  {
+   "test": "log: partial last entry, service start",
+   "expected": "refuses",
+   "actual": "(1, 'log ends in a partial entry')",
+   "pass": true
+  },
+  {
+   "test": "log: partial last entry, offline verifier",
+   "expected": "not valid",
+   "actual": "{}\nmalformed log: JSONDecodeError Unterminated string starting at: line 1 column 39 (char 38)\n",
+   "pass": true
+  },
+  {
+   "test": "correctly signed execution without a receipt, offline verifier",
+   "expected": "not valid",
+   "actual": "ce34f999f5c24fb42af826da9cc3d252d38085\"}\nentry 154: execution without a receipt\n",
+   "pass": true
+  }
+ ],
+ "service_stderr": ""
+}

@@ -1,0 +1,149 @@
+[
+ {
+  "case": "case1",
+  "construction": "belowmin",
+  "campaign_label": "NOT CLOSED",
+  "blind_label": "NOT CLOSED",
+  "largest_numeric_differences": [
+   [
+    "E-A far",
+    1.7763568394002505e-15
+   ],
+   [
+    "NULL AA-A",
+    1.2212453270876722e-15
+   ],
+   [
+    "B-A far",
+    8.881784197001252e-16
+   ]
+  ],
+  "decision_differences": [
+   [
+    "P3",
+    "SUPPORTED, BELOW SMALLEST EFFECT OF INTEREST",
+    "SIGNIFICANT, SMALLER THAN MINIMUM"
+   ]
+  ],
+  "verdict_differences": []
+ },
+ {
+  "case": "case2",
+  "construction": "loudAA",
+  "campaign_label": "NOT CLOSED",
+  "blind_label": "NOT CLOSED",
+  "largest_numeric_differences": [
+   [
+    "T:T5_far",
+    8.881784197001252e-16
+   ],
+   [
+    "B-A far",
+    8.881784197001252e-16
+   ],
+   [
+    "CB-B far",
+    8.881784197001252e-16
+   ]
+  ],
+  "decision_differences": [],
+  "verdict_differences": [
+   [
+    "Invention",
+    "NOT SUPPORTED",
+    "SUPPORTED"
+   ],
+   [
+    "Causal attribution",
+    "NOT SUPPORTED",
+    "SUPPORTED"
+   ],
+   [
+    "Generalization",
+    "NOT SUPPORTED",
+    "SUPPORTED"
+   ],
+   [
+    "Transfer",
+    "NOT SUPPORTED",
+    "SUPPORTED"
+   ],
+   [
+    "Functional inheritance",
+    "NOT SUPPORTED",
+    "SUPPORTED"
+   ],
+   [
+    "Repeated cycle",
+    "NOT SUPPORTED",
+    "SUPPORTED"
+   ]
+  ]
+ },
+ {
+  "case": "case3",
+  "construction": "missing",
+  "campaign_label": "NOT CLOSED",
+  "blind_label": "NOT CLOSED",
+  "largest_numeric_differences": [
+   [
+    "T:T5_far",
+    3.552713678800501e-15
+   ],
+   [
+    "B-A far",
+    2.6645352591003757e-15
+   ],
+   [
+    "E-A far",
+    2.6645352591003757e-15
+   ]
+  ],
+  "decision_differences": [],
+  "verdict_differences": []
+ },
+ {
+  "case": "case4",
+  "construction": "pass",
+  "campaign_label": "INTERNAL CRITERIA MET",
+  "blind_label": "INTERNAL CRITERIA MET, AWAITING EXTERNAL REPLICATION",
+  "largest_numeric_differences": [
+   [
+    "P3-far",
+    2.6645352591003757e-15
+   ],
+   [
+    "T:T5_far",
+    1.7763568394002505e-15
+   ],
+   [
+    "B-A far",
+    1.7763568394002505e-15
+   ]
+  ],
+  "decision_differences": [],
+  "verdict_differences": []
+ },
+ {
+  "case": "case5",
+  "construction": "plateauQ4",
+  "campaign_label": "PARTIALLY CLOSED",
+  "blind_label": "PARTIALLY CLOSED",
+  "largest_numeric_differences": [
+   [
+    "T:T5_far",
+    1.7763568394002505e-15
+   ],
+   [
+    "B-A far",
+    1.7763568394002505e-15
+   ],
+   [
+    "CB-B far",
+    1.7763568394002505e-15
+   ]
+  ],
+  "decision_differences": [],
+  "verdict_differences": []
+ }
+]
