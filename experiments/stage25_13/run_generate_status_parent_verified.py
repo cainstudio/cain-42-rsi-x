@@ -32,6 +32,18 @@ def main():
     execution_id = args.execution_id or f"exec-parent-{int(time.time())}"
     target_path = Path(args.target)
     if not target_path.is_absolute(): target_path = (Path.cwd()/target_path)
+    # boundary checks
+    cwd = Path.cwd().resolve()
+    try:
+        rp = target_path.resolve()
+    except Exception:
+        rp = target_path
+    if cwd not in rp.parents and rp != cwd:
+        print(json.dumps({'ok':False,'error':'target_outside_cwd','target':str(target_path)}))
+        raise SystemExit(2)
+    if target_path.is_symlink():
+        print(json.dumps({'ok':False,'error':'target_is_symlink','target':str(target_path)}))
+        raise SystemExit(2)
     # expected output manifest (explicit)
     allowed = [str(target_path)] + [str(Path(p) if Path(p).is_absolute() else (Path.cwd()/p)) for p in args.allowed_output]
     # baseline snapshot of allowed outputs

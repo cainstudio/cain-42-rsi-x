@@ -1,0 +1,17 @@
+{
+  "schema": "rsix.stage25_27.filesystem_adversarial_results.v1",
+  "results": [
+    {
+      "case": "symlink_target_escape",
+      "result": "REJECTED",
+      "detail": "parent rejected before launch: target_outside_cwd (symlink resolved outside cwd)",
+      "execution_record_created": false
+    },
+    {
+      "case": "forged_child_hash_mismatch",
+      "result": "REJECTED",
+      "source": "Stage 25.26 evidence (parent_verified=false, no COMPLETED)"
+    }
+  ],
+  "not_run": ["traversal_variants","unexpected_extra_file","directory_replacement","hardlink","TOCTOU_post_hash_mutation","descendant_post_exit_mutation","full_crash_matrix"]
+}
