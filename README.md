@@ -50,6 +50,10 @@ CAIN-42 investigates five connected capabilities:
 
 ## Latest evidence (2026-12-22)
 
+**AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED**
+
+**Stage 15 status (2026-12-22).** Stage 15 rev5 is an **external-review handoff, not an approved experiment**, published at [`e96baed`](https://github.com/cainstudio/cain-42-rsi-x/tree/e96baed1957b8867a09781d3c510ecd1bcb1f74b). **No independent scientist has reviewed it yet.** All nine independent-operator decisions (D1–D9) are **unsigned and unanswered**; no independent operator has been identified. Blockers X1–X7 and X9–X16 are **OPEN**; X8 (the two-hop test, and so any second-order claim) is **NOT TESTABLE** within the current budget. No pilot, calibration, confirmatory experiment, oracle call, sealed-domain access, grant or protocol freeze has occurred. Publication, internal verification and clean-clone verifier passes are not independent scientific validation.
+
 **Investor evidence portal: [investors/README.md](investors/README.md)**. It covers every result, positive and negative, plus how to verify it.
 
 | Branch | What it contains | Status |
