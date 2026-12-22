@@ -1,0 +1,26 @@
+{
+  "schema": "rsix.stage25_5.evidence_manifest.v1",
+  "commit": "189ce1a",
+  "files": [
+    {
+      "path": "experiments/stage25_5/STAGE25_5_BASELINE_AUDIT.md",
+      "sha256": "6c508a715a4b7fa03aae887bdd681ca1f97fc634c760e8650aa6e257538d3085"
+    },
+    {
+      "path": "experiments/stage25_5/STAGE25_5_DIAGNOSTIC_READINESS.md",
+      "sha256": "3b9c1106ff8336d293b12abcd80e65f9b9e364d325bffac07ca13a23456f0534"
+    },
+    {
+      "path": "experiments/stage25_5/STAGE25_5_RACE_TEST_RESULTS.json",
+      "sha256": "ad55f1bf1b7d2e5d37b1ea4271b656c8f60ffce09d68c76afdcf263e23f59b7f"
+    },
+    {
+      "path": "experiments/stage25_5/STAGE25_5_RECEIPT_LIFECYCLE_REPORT.md",
+      "sha256": "2ce1aeaee492371b4a4f5a67ca4dd560e7dc9d1ba02eec3a24ac70c9ad5cf9ed"
+    },
+    {
+      "path": "experiments/stage25_5/test_races.py",
+      "sha256": "2a7d0a20be664848d925ce64daf1cd5a51296b2f99e58c4691e5486b858a79c2"
+    }
+  ]
+}

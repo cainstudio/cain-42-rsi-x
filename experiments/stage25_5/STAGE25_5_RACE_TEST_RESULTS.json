@@ -1,0 +1,21 @@
+{
+  "schema": "rsix.stage25_5.race_results.v1",
+  "results": [
+    {
+      "name": "revoke_vs_consume_race",
+      "ok_count": 0,
+      "revoke_ok": true,
+      "revoke_err": null,
+      "final_status": "REVOKED",
+      "all_ok": true
+    },
+    {
+      "name": "expired_before_consume",
+      "blocked": true,
+      "reason": "receipt_expired",
+      "final_status": "ISSUED",
+      "all_ok": true
+    }
+  ],
+  "all_ok": true
+}
