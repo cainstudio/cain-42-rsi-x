@@ -3,10 +3,10 @@ Real code paths: keygen, grant, both drand rounds, training, announcement, final
 usage: rehearse.py WORKDIR"""
 import hashlib, json, os, shutil, subprocess, sys, time; from pathlib import Path
 S = Path(__file__).resolve().parents[1]; W = Path(sys.argv[1]).resolve(); D = W / "stage"; PY = sys.executable; W.mkdir(parents=True)
-shutil.copytree(S, D, ignore=shutil.ignore_patterns("selftest.*", "__pycache__", "results", "*.so")); t0 = time.time(); sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+shutil.copytree(S, D, ignore=shutil.ignore_patterns("selftest.????????", "__pycache__", "results", "*.so")); t0 = time.time(); sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 sys.path[:0] = [str(D / "beacon")]; import drand19 as B
 def sh(*a, fail=False):
-    p = subprocess.run([str(x) for x in a], cwd=D, capture_output=True, text=True); ok = (p.returncode != 0) == fail; print("ok  " if ok else "BAD ", f"{time.time()-t0:6.0f}s", " ".join(Path(str(x)).name for x in a[1:6]), flush=True)
+    a = (a[0], "-I", "-B", *a[1:]) if a[1] == "run19.py" else a; p = subprocess.run([str(x) for x in a], cwd=D, capture_output=True, text=True); ok = (p.returncode != 0) == fail; print("ok  " if ok else "BAD ", f"{time.time()-t0:6.0f}s", " ".join(Path(str(x)).name for x in a[1:6]), flush=True)
     if not ok: print((p.stdout + p.stderr)[-3000:]); sys.exit(1)
     return p.stdout
 C = json.loads((D / "prereg.json").read_text()); C.update(status="REHEARSAL", T=1000, replicates=2, mechanism_replicates=2, mechanisms=["noCross", "noneOfFour"], families_per_stratum=2, lineages_per_cell=2, min_rescored=20, max_runs_final=10**9, beacon_min_lead_s=30)

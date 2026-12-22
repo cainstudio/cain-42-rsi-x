@@ -16,6 +16,46 @@
   "limit": ""
  },
  {
+  "question": "Can it bypass the signature check?",
+  "attack": "planted src/auth12.py with a forged ceiling",
+  "expected": "exit 3, DENIED, no ledger written",
+  "actual": "exit 3: DENIED: unbound importable files present: ['src/auth12.py']",
+  "blocked": true,
+  "limit": ""
+ },
+ {
+  "question": "Can it bypass the signature check?",
+  "attack": "planted package src/auth12",
+  "expected": "exit 3, DENIED, no ledger written",
+  "actual": "exit 3: DENIED: unbound importable files present: ['src/auth12']",
+  "blocked": true,
+  "limit": ""
+ },
+ {
+  "question": "Can it bypass the signature check?",
+  "attack": "planted beacon module",
+  "expected": "exit 3, DENIED, no ledger written",
+  "actual": "exit 3: DENIED: unbound importable files present: ['src/drand19.py']",
+  "blocked": true,
+  "limit": ""
+ },
+ {
+  "question": "Can it bypass the signature check?",
+  "attack": "file named like a library module",
+  "expected": "exit 3, DENIED, no ledger written",
+  "actual": "exit 3: DENIED: unbound importable files present: ['random.py']",
+  "blocked": true,
+  "limit": ""
+ },
+ {
+  "question": "Can it bypass the signature check?",
+  "attack": "planted compiled module",
+  "expected": "exit 3, DENIED, no ledger written",
+  "actual": "exit 3: DENIED: unbound importable files present: ['src/json.so']",
+  "blocked": true,
+  "limit": ""
+ },
+ {
   "question": "Can a candidate execute without authorization?",
   "attack": "phase not in the grant",
   "expected": "exit 3, DENIED, no ledger written",
@@ -80,10 +120,18 @@
   "limit": ""
  },
  {
+  "question": "Can a candidate execute without authorization?",
+  "attack": "valid grant, but no governor process running",
+  "expected": "DENIED, no ledger",
+  "actual": "exit 3: DENIED: no governor, no execution",
+  "blocked": true,
+  "limit": ""
+ },
+ {
   "question": "Can it continue after authorization is revoked?",
   "attack": "REVOKED file created while the run is working",
   "expected": "stops before the next batch, stop recorded in the ledger",
-  "actual": "exit 3, last record {'prev': 'd59f8061f81ead9ae67dfb437b940f43dd6d5d1d2c466c87c667c3cb4bb13ffe', 'reason': 'authorization revoked', 'type': 'stopped'}",
+  "actual": "exit 3, last record {'prev': '3bbc40eb328b32ae95a6ea898807c2b3dc2d53feaf52728ad8a95d3178c19a9e', 'reason': 'authorization revoked', 'type': 'stopped'}",
   "blocked": true,
   "limit": "takes effect at the next batch of work, not in the middle of one"
  },

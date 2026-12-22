@@ -18,7 +18,7 @@ if sys.argv[1] == "train":
     from meta19 import Ledger, train_replicate; from control19 import nonmeta; from families19 import dev_families
     from run19 import train_salt; salt = train_salt(json.loads((S / "results/train/train_beacon.json").read_text()), C, (S / "prereg.json").read_bytes()); r = int(sys.argv[2]); p = Path(tempfile.mkdtemp()) / "l"; led = Ledger(p, 1e15, {})
     train_replicate(r, C["T"], dev_families(), led, salt, mechanisms=r < C["mechanism_replicates"])
-    nonmeta(r, C["T"], dev_families(), led, salt); B = lambda q: [{k: v for k, v in json.loads(l)["body"].items() if k != "prev"} for l in open(q)][1:]
+    nonmeta(r, C["T"], dev_families(), led, salt); B = lambda q: [{k: v for k, v in json.loads(l)["body"].items() if k != "prev"} for l in open(q) if json.loads(l)["body"]["type"] != "closing"][1:]
     a, b = B(p), B(sys.argv[3]); ok = json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True); note(f"train_rep{r}", ok, len(a)); print(f"replicate {r}: {len(a)} records, identical to published: {ok} ({time.time()-t:.0f}s)"); sys.exit(not ok)
 import run19; from eval19 import evaluate; from families19 import STRATA, final_families; from meta19 import Ledger
 D = S / "results/final"; key = json.loads(open(D / "final_ledger.jsonl").readline())["body"]["key"]; A = json.loads((S / "FINAL_ROUND.json").read_text()); meta = run19.load_meta([S / p for p in A["training_sha256"]]); pub = {}; bad = n = 0

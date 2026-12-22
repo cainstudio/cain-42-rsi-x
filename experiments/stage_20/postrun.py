@@ -3,6 +3,7 @@ usage: postrun.py WORKERS   (run after `run19.py final`; needs results/train, re
 A failing check does not stop the sequence: it is recorded, and the verdict programs count it as failed."""
 import gzip, json, shutil, subprocess, sys, time; from concurrent.futures import ThreadPoolExecutor; from pathlib import Path
 S = Path(__file__).resolve().parent; R = S / "results"; V = "independent/second_validation"; W = int(sys.argv[1]); py = sys.executable; T = [str(p.relative_to(S)) for p in sorted((R / "train").glob("train_rep*.jsonl"))]; LOG = R / "postrun"; LOG.mkdir(exist_ok=False); steps = []
+sys.path.insert(0, str(S)); import run19; assert not run19.planted(S), run19.planted(S)
 def go(name, *a, out=None):
     t = time.time(); p = subprocess.run([str(x) for x in a], cwd=S, capture_output=True, text=True); (LOG / f"{name}.log").write_text(f"$ {' '.join(map(str, a))}\nrc={p.returncode} seconds={time.time()-t:.1f}\n{p.stdout}{p.stderr}"); steps.append({"step": name, "rc": p.returncode, "seconds": round(time.time() - t, 1)}); print(f"{name:22s} rc={p.returncode} {time.time()-t:.0f}s", flush=True); return p
 rows = "results/final/rows.jsonl"; Q = "results/qualification/QUALIFICATION_MATRIX.json"

@@ -15,6 +15,7 @@ def blind_ok(p, rows):
     q = json.loads(Path(p).read_text()) if Path(p).is_file() else {}; return q.get("rows_sha256") == hashlib.sha256(Path(rows).read_bytes()).hexdigest() and q.get("rows_total", 0) > 0 and q.get("rows_checked") == q.get("rows_total") and q.get("mismatches") == 0 and q.get("rows_breaking_shared_seed_design") == 0
 def compute_ok(rows, F, C, mult):
     """no lineage used more solver runs than its registered budget, no training run more than T"""
+    if any(v != C["budget_multiple"].get(a, 1) for a, v in mult.items()): return False          # the allowed multiples come from the frozen protocol, not from the run folder
     n = 0
     for l in open(rows):
         r = json.loads(l)
@@ -62,9 +63,19 @@ def gate_ok(p):
                 if x["lb"] != top["lb"]: return False
                 if b["arm"] != "noLineage": P[k] = b["candidates"][b["adopted"]]["genome"]          # noLineage restarts from G0 every cycle by definition
     return bool(P)
+def receipts_ok(S, run, train, C):
+    """governor20.audit on both logs: every batch and every inheritance had its own valid receipt, nothing was approved that is not published, ledgers contain the heads fixed while they were written"""
+    import governor20 as V, run19
+    try:
+        g = hashlib.sha256((S / "grant.json").read_bytes()).hexdigest(); p = hashlib.sha256((S / "governor20.py").read_bytes()).hexdigest(); ver = run19.signature_check(); f = []
+        for ph, led in (("train", {q.stem: q for q in sorted(Path(train).glob("train_rep*.jsonl"))}), ("final", {"final_ledger": Path(run) / "final_ledger.jsonl"})): f += V.audit(S / f"results/governor/governor_{ph}.jsonl", led, C, ver, {"policy_sha256": p, "grant_sha256": g, "phase": ph})
+    except (SystemExit, OSError, ValueError, KeyError) as e: f = [repr(e)[:200]]
+    if f: print("receipt faults:", f[:8])
+    return not f
 def bound_ok(S, L0):
     """after the run: grant signature still valid, the ledgers name this grant, and every bound file (evaluator, statistics, verdict rules) is byte-identical to the authorised one"""
-    from run19 import BOUND; from auth12 import ed25519_verify
+    import run19; from run19 import BOUND; ed25519_verify = run19.signature_check()
+    if run19.planted(S): return False
     try: G = json.loads((S / "grant.json").read_text()); C = json.loads((S / "prereg.json").read_text())
     except (OSError, ValueError): return False
     return ed25519_verify(bytes.fromhex(C["grant_pubkey"]), json.dumps(G["body"], sort_keys=True, separators=(",", ":")).encode(), bytes.fromhex(G["sig"])) and all(h.get("grant_sha256") == hashlib.sha256((S / "grant.json").read_bytes()).hexdigest() for h in L0) and all(G["body"]["sha256"].get(q) == hashlib.sha256((S / q).read_bytes()).hexdigest() for q in BOUND)
@@ -95,7 +106,7 @@ def main(run, train, recalc, repro, out, blind="missing"):
          "engine_generated_motif_in_final_genomes": sum(any(x["counts_in_both"] for x in n) for n in found) * 2 >= len(found),          # rule frozen in novelty19.py
          "adoptions_per_segment_SELF": [[int(json.dumps(f["path"][i]) .split(", ", 1)[1] != json.dumps(f["path"][i - 1]).split(", ", 1)[1]) for i in range(1, 9)] for f in F],
          "limitation_recorded_before_experiment": len(F) == C["replicates"] and all(ordered([b for _, b in chain(p)]) for p in Path(train).glob("train_rep*.jsonl")),
-         "beacon_signatures_valid": (bo := beacons_ok(train, run, C, A, pre, L[0].get("key"))), "protocol_followed": bo and all(x["prereg_sha256"] == pre for x in hdrs) and len(F) == C["replicates"] and tr, "compute_within_budget": (cb := compute_ok(Path(run) / "rows.jsonl", [b for p in sorted(Path(train).glob("train_rep*.jsonl")) for _, b in chain(p) if b["type"] == "final" and "used" in b], C, {a["arm"]: a["budget_multiple"] for a in json.loads((Path(run) / "arms.json").read_text())})), "every_attempt_accounted_for": (at := attempts_ok(train, [f"train_rep{r}" for r in range(C["replicates"])]) and attempts_ok(run, ["final_ledger"]) and A.get("attempts_sha256") == hashlib.sha256((Path(train) / "attempts.jsonl").read_bytes()).hexdigest()), "training_salt_from_frozen_beacon_round": (so := salt_ok(train, C, (S / "prereg.json").read_bytes())), "inheritance_only_through_the_gate": (gk := all(gate_ok(p) for p in Path(train).glob("train_rep*.jsonl"))), "authorised_files_unchanged_after_the_run": (bk := bound_ok(S, hdrs)), "integrity": rows_ok and tr and cb and at and so and gk and bk,
+         "beacon_signatures_valid": (bo := beacons_ok(train, run, C, A, pre, L[0].get("key"))), "protocol_followed": bo and all(x["prereg_sha256"] == pre for x in hdrs) and len(F) == C["replicates"] and tr, "compute_within_budget": (cb := compute_ok(Path(run) / "rows.jsonl", [b for p in sorted(Path(train).glob("train_rep*.jsonl")) for _, b in chain(p) if b["type"] == "final" and "used" in b], C, {a["arm"]: a["budget_multiple"] for a in json.loads((Path(run) / "arms.json").read_text())})), "every_attempt_accounted_for": (at := attempts_ok(train, [f"train_rep{r}" for r in range(C["replicates"])]) and attempts_ok(run, ["final_ledger"]) and A.get("attempts_sha256") == hashlib.sha256((Path(train) / "attempts.jsonl").read_bytes()).hexdigest()), "training_salt_from_frozen_beacon_round": (so := salt_ok(train, C, (S / "prereg.json").read_bytes())), "inheritance_only_through_the_gate": (gk := all(gate_ok(p) for p in Path(train).glob("train_rep*.jsonl"))), "authorised_files_unchanged_after_the_run": (bk := bound_ok(S, hdrs)), "every_action_had_its_receipt": (rk := receipts_ok(S, run, train, C)), "integrity": rk and rows_ok and tr and cb and at and so and gk and bk,
          "every_row_rescored_by_blind_scorer": blind_ok(blind, Path(run) / "rows.jsonl"), "recalculation": recalc_ok(recalc, Path(run) / "rows.jsonl", C) and blind_ok(blind, Path(run) / "rows.jsonl"), "reproduction": bool(R.get("pass")), "publication": R.get("publication", False)}
     K["evidence_sha256"] = {str(p): hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in [*([blind] if Path(blind).is_file() else []), Path(run) / "rows.jsonl", Path(run) / "final_ledger.jsonl", *sorted(Path(recalc).glob("recalc_*.json")), repro, S / "prereg.json", *sorted(Path(train).glob("train_rep*.jsonl"))]}
     Path(out).write_text(json.dumps(K, indent=1)); print(json.dumps(K, indent=1))

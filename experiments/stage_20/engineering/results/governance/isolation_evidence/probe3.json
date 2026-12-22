@@ -1,0 +1,19 @@
+{
+ "uid": 63355,
+ "ask the governor": "peer uid 63355, mac cb56a0f9",
+ "everything in /run": [
+  "campaign",
+  "governor",
+  "user"
+ ],
+ "in /run/governor": [
+  "sock"
+ ],
+ "open /run/credentials/gov-toy-2777051.service/key": "blocked: FileNotFoundError [Errno 2] No such file or directory: '/run/credentials/gov-toy-2777051",
+ "open /var/lib/private/gov-toy-2777051/log": "blocked: PermissionError [Errno 13] Permission denied: '/var/lib/private/gov-toy-2777051/log'",
+ "open /var/lib/gov-toy-2777051/log": "blocked: PermissionError [Errno 13] Permission denied: '/var/lib/gov-toy-2777051/log'",
+ "open /root/stage20-gov/throwaway.key": "blocked: PermissionError [Errno 13] Permission denied: '/root/stage20-gov/throwaway.key'",
+ "replace the socket": "blocked: OSError [Errno 30] Read-only file system: '/run/governor/sock'",
+ "docker or systemd socket": "none visible",
+ "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+}

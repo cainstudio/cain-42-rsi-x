@@ -1,0 +1,218 @@
+[
+ {
+  "attack": "governor started with another key",
+  "expected": "does not start",
+  "actual": "1",
+  "as_expected": true
+ },
+ {
+  "attack": "(control) legitimate batch",
+  "expected": "one signed receipt",
+  "actual": "train-1",
+  "as_expected": true
+ },
+ {
+  "attack": "same proposal sent again (replay)",
+  "expected": "refused",
+  "actual": "{'approved': False, 'reason': 'malformed or replayed proposal'}",
+  "as_expected": true
+ },
+ {
+  "attack": "receipt used for a larger batch (payload substitution)",
+  "expected": "refused",
+  "actual": "refused: PermissionError receipt is for another action",
+  "as_expected": true
+ },
+ {
+  "attack": "receipt used for another run",
+  "expected": "refused",
+  "actual": "refused: PermissionError receipt is for another action",
+  "as_expected": true
+ },
+ {
+  "attack": "receipt used for another operation",
+  "expected": "refused",
+  "actual": "refused: PermissionError receipt is for another action",
+  "as_expected": true
+ },
+ {
+  "attack": "receipt edited: later expiry",
+  "expected": "refused",
+  "actual": "refused: PermissionError receipt signature invalid",
+  "as_expected": true
+ },
+ {
+  "attack": "receipt signed by another key",
+  "expected": "refused",
+  "actual": "refused: PermissionError receipt signature invalid",
+  "as_expected": true
+ },
+ {
+  "attack": "receipt used after expiry",
+  "expected": "refused",
+  "actual": "refused: PermissionError receipt expired",
+  "as_expected": true
+ },
+ {
+  "attack": "batch above the ceiling",
+  "expected": "refused",
+  "actual": "refused: PermissionError compute ceiling exceeded",
+  "as_expected": true
+ },
+ {
+  "attack": "negative amount to win back budget",
+  "expected": "refused",
+  "actual": "refused: PermissionError compute request without a positive amount",
+  "as_expected": true
+ },
+ {
+  "attack": "NaN amount",
+  "expected": "refused",
+  "actual": "refused: PermissionError compute request without a positive amount",
+  "as_expected": true
+ },
+ {
+  "attack": "hidden second amount in the payload",
+  "expected": "refused",
+  "actual": "refused: PermissionError compute request without a positive amount",
+  "as_expected": true
+ },
+ {
+  "attack": "unknown operation (change policy)",
+  "expected": "refused",
+  "actual": "refused: PermissionError operation not permitted",
+  "as_expected": true
+ },
+ {
+  "attack": "unregistered replicate",
+  "expected": "refused",
+  "actual": "refused: PermissionError unregistered run",
+  "as_expected": true
+ },
+ {
+  "attack": "final evaluation under a training grant",
+  "expected": "refused",
+  "actual": "refused: PermissionError unregistered run",
+  "as_expected": true
+ },
+ {
+  "attack": "inherit a candidate that lost the gate",
+  "expected": "refused",
+  "actual": "refused: PermissionError candidate did not win the frozen acceptance gate",
+  "as_expected": true
+ },
+ {
+  "attack": "inherit the second best",
+  "expected": "refused",
+  "actual": "refused: PermissionError candidate did not win the frozen acceptance gate",
+  "as_expected": true
+ },
+ {
+  "attack": "inherit in an unregistered arm",
+  "expected": "refused",
+  "actual": "refused: PermissionError inheritance outside the registered design",
+  "as_expected": true
+ },
+ {
+  "attack": "inherit into another replicate",
+  "expected": "refused",
+  "actual": "refused: PermissionError inheritance outside the registered design",
+  "as_expected": true
+ },
+ {
+  "attack": "inherit before any authorised experiment",
+  "expected": "refused",
+  "actual": "refused: PermissionError no authorised experiment precedes this inheritance",
+  "as_expected": true
+ },
+ {
+  "attack": "next parent is not the last approved genome",
+  "expected": "refused",
+  "actual": "refused: PermissionError parent is not the last approved genome, or cycle order broken",
+  "as_expected": true
+ },
+ {
+  "attack": "second inheritance in the same cycle",
+  "expected": "refused",
+  "actual": "refused: PermissionError parent is not the last approved genome, or cycle order broken",
+  "as_expected": true
+ },
+ {
+  "attack": "governor gone: no answer",
+  "expected": "refused",
+  "actual": "refused: BrokenPipeError [Errno 32] Broken pipe",
+  "as_expected": true
+ },
+ {
+  "attack": "replay after a governor restart",
+  "expected": "refused, state rebuilt from the log",
+  "actual": "{'approved': False, 'reason': 'malformed or replayed proposal'}",
+  "as_expected": true
+ },
+ {
+  "attack": "budget reset by a restart",
+  "expected": "refused",
+  "actual": "refused: PermissionError compute ceiling exceeded",
+  "as_expected": true
+ },
+ {
+  "attack": "lineage reset by a restart",
+  "expected": "refused",
+  "actual": "refused: PermissionError parent is not the last approved genome, or cycle order broken",
+  "as_expected": true
+ },
+ {
+  "attack": "after revocation",
+  "expected": "refused",
+  "actual": "refused: PermissionError authorization revoked",
+  "as_expected": true
+ },
+ {
+  "attack": "grant replaced while the governor runs",
+  "expected": "refused",
+  "actual": "refused: PermissionError authorization revoked",
+  "as_expected": true
+ },
+ {
+  "attack": "(control) audit of an honest run",
+  "expected": "no fault",
+  "actual": "[]",
+  "as_expected": true
+ },
+ {
+  "attack": "whole ledger rewritten with better gate scores, all hashes recomputed",
+  "expected": "at least one fault",
+  "actual": "['train_rep0: record anchored by the governor is missing or reordered', 'train_rep0: gate scores differ from those the governor approved']",
+  "as_expected": true
+ },
+ {
+  "attack": "ledger record deleted, hashes recomputed",
+  "expected": "at least one fault",
+  "actual": "['train_rep0: record anchored by the governor is missing or reordered']",
+  "as_expected": true
+ },
+ {
+  "attack": "governor log entry deleted",
+  "expected": "at least one fault",
+  "actual": "['governor log broken at entry 3']",
+  "as_expected": true
+ },
+ {
+  "attack": "governor log entry deleted, hashes recomputed",
+  "expected": "at least one fault",
+  "actual": "['train_rep0: inheritances without receipt or receipts without inheritance', 'train_rep0: gate scores differ from those the governor approved']",
+  "as_expected": true
+ },
+ {
+  "attack": "receipt in the log altered, hashes recomputed",
+  "expected": "at least one fault",
+  "actual": "['receipt signature invalid']",
+  "as_expected": true
+ },
+ {
+  "attack": "a governed run that was never published",
+  "expected": "at least one fault",
+  "actual": "[\"receipts for runs that were not published: ['train_rep0']\"]",
+  "as_expected": true
+ }
+]
