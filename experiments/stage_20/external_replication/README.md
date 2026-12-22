@@ -21,7 +21,7 @@ x86-64 Linux, gcc, Python 3.12 or later. No GPU, no network during runs, no lang
 Open an issue in this repository with: who you are and your independence statement, commit used, machine and compiler, your seed and key and when you fixed them, raw rows or a link, your verdict for each criterion in `PREREGISTRATION.md` section H, and every deviation or problem. We will link your report unedited, also if it contradicts ours.
 
 ## Known weak points worth attacking
-* One synthetic problem type with headroom, chosen from 11 by a screen.
+* One synthetic problem type with headroom, chosen from 11 by a screen. Its feedback fades with use while the scored quality does not.
 * The test cannot see rare large losses (`STATISTICS.md`, Limits).
 * The menu of what the engine may change was written by its author.
 * All existing checks were made by sessions of the same AI model for the same owner.

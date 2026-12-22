@@ -7,7 +7,7 @@ def verdicts(R, Q, K):
     d = R["decisions"]; c = R["contrasts"]; ok = lambda n: d.get(n) == OK; small = lambda n: str(d.get(n)).startswith("SUPPORTED,")
     band = ["T:T2_size", "T:T3_budget", "T:T4_reward"]; far = "T:T5_far"; abl = ["ABL " + g for g in ("proposal", "vocab", "alloc", "gate", "rule", "library")]
     aa = c["NULL AA-A"].get("ci99"); ctrl = aa is not None and aa[0] <= 0 <= aa[1]; grade = lambda full, part: "NOT SUPPORTED" if not ctrl else "SUPPORTED" if full else "PARTIALLY SUPPORTED" if part else "NOT SUPPORTED";          # a loud or missing A/A control cancels every positive verdict
-    steps = [f"G{i}-G{i-1}" for i in range(1, 9)]; later = [s for s in steps[1:] if ok(s) or small(s)]
+    steps = [f"G{i}-G{i-1}" for i in range(1, 9)]; later = [s for s in steps[1:] if ok(s)]
     v = {}
     v["statistical_qualification"] = Q["verdict"]
     v["first_order_improvement"] = grade(ctrl and c["P1"].get("mean_b", 0) > 0 and K["first_order_g0_gain_ci99_above_0"], False)            # does G0 improve solvers at all, on held-out families

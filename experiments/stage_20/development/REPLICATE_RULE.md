@@ -13,3 +13,5 @@
 * If R = 24 is not enough, R = 24 is used and a null P3 is inconclusive.
 
 Before any pilot row existed, C − H joined the primary family at the user's demand, so the strictest Holm step is 0.05/4.
+
+Before any pilot arm was scored, C − H2 and C − H3 joined as well (final audit, `engineering/FAILURES.md` D9, D11). The strictest Holm step is therefore 0.05/6; `power.py` reads the family size from `prereg.json`.

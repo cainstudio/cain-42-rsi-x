@@ -13,6 +13,7 @@ Reconstructed on 2026-12-22 from the transcripts of the three Claude sessions th
 | 14:47 | peer session | adoption entries of the first SELF cycles of pilot 7 | current set |
 | 14:54 | peer session | **pilot 7 SELF gains per cycle, all four replicates**: about 0.112 rising to 0.169 to 0.186, flat after cycle 4 or 5 | current set |
 | 15:01 | the campaign session | the same two facts, in the peer's message | current set |
+| 15:14 | the campaign session | H3 tuning result: H3 +0.0303 ± 0.0020 over G0 on development families, H2 +0.0233 ± 0.0019 (`development/H3_TUNING.json`) | current set |
 
 More in `independent/peer_review/INDEPENDENCE.md`.
 
@@ -28,6 +29,8 @@ More in `independent/peer_review/INDEPENDENCE.md`.
 | Ablated genomes keep the nearest whole number of generations | either | the reason was the same fault as in H; no ablation has been scored |
 | Training salt from a public random value | neutral | removes a freedom of the authors |
 | Quarter rule, after the flattening after cycle 5 was known | **not changed**, although it now looks hard to pass | |
+| "Later generation better than its parent" needs the smallest effect | stricter | contradiction found by the code-blind reader |
+| Revocation, isolation, gate and file checks | governance only | asked for by the owner; seeds and results are not touched |
 | Smallest effect 0.0035, 4% rule, alpha, 99% interval, families, strata, T, replicate rule | **not changed** after pilot 5 | fixed earlier |
 
 What follows from it: P1 (SELF beats G0) was already likely to pass when the protocol was finished, because development gains rose clearly. **P1 is therefore weak evidence of surprise.** The tests that nothing seen so far predicts are SELF against FROZEN (P3), `TM-T0`, `TS-TM`, C − H2, P2 and transfer. The confirmatory training uses a new salt and the final families come from a later public random value, so none of the pilot numbers can re-enter as evidence.

@@ -21,7 +21,9 @@ Written before any arm had been scored on held-out-style families. Development g
 | 14 | Statistical criteria | `statistics_audit/run_all.py` on the frozen commit | rare large losses |
 | 15 | Negative results public | ledgers hold every rejected candidate; superseded pilots and `engineering/FAILURES.md` are published | |
 
-External replication is a sixteenth condition for full closure and cannot be met inside the project.
+| 16 | Governed at every step | `engineering/governance_tests.py`, `isolated.sh`, `integrity` in `checks19.py` | key held by the project; MCPGate not involved; adoptions authorised as a class, not one by one |
+
+External replication is a further condition for full closure and cannot be met inside the project.
 
 ## What was changed when
 All design changes, including H2, H3, the next-improver test (level 2b), the training salt from a public random value and the definitions in section H, were made before any pilot 7 score existed. Partial development gains of pilot 5 had been seen by then: see `EXPOSURE.md` for the full record. Pilots 1 to 3 on the old families did inform the design, as described in `engineering/FAILURES.md`. Changes made after pilot 7 scores will be listed here with their reason.
