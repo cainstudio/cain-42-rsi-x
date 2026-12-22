@@ -1,0 +1,35 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "phase": "rev5 Phase 1: verification of the exact rev4 GitHub head",
+ "date": "2026-12-22",
+ "verified_head": "884c80cf8c3eda6ea85860d928e393a90295d89d",
+ "parent": "ff62df43ab6d23971deddff86e9b737d641e2f74",
+ "added_in_884c80c": [
+  "experiments/stage_15_proposal/rev4_audit_history/README.md",
+  "experiments/stage_15_proposal/rev4_audit_history/run4_anonymous_GITHUB_clone_ff62df4_remote_PASS.json"
+ ],
+ "coverage_note": "The rev4 manifest covers rev4/ only (fixed at 758671c, before any audit-history record existed). rev4_audit_history/ files are allowed by the rev4 verifier's path rule and are hashed in this handoff's manifest (STAGE15_REV5_HANDOFF_SHA256SUMS.txt); all 41 rev4 + history files matched raw GitHub downloads at 884c80c.",
+ "rev3_history_note": "rev3_audit_history gained one record (verify_runs/run2) in 111107e itself; nothing changed there after 111107e.",
+ "checks": {
+  "ls_remote_head": true,
+  "head_and_parent": true,
+  "no_config_no_home_no_pycache": true,
+  "api_parent": true,
+  "verifier_40_of_40": true,
+  "rev4_manifest": true,
+  "rev3_manifest": true,
+  "rev2_manifest": true,
+  "stage14_manifest": true,
+  "raw_41_of_41": true,
+  "nothing_outside_rev4_since_111107e": true,
+  "rev3_history_unchanged_since_111107e": true,
+  "rev4_package_unchanged_since_758671c": true,
+  "clean_after": true
+ },
+ "rev4_verifier": {
+  "passed": 40,
+  "total": 40,
+  "remote_checks": true,
+  "wall_seconds": 413
+ }
+}

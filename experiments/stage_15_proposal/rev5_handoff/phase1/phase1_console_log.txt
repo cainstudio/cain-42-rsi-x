@@ -1,0 +1,23 @@
+ls-remote: 884c80cf8c3eda6ea85860d928e393a90295d89d	refs/heads/campaign-governed-rsi-stage15-rev4-review-2026-12-22
+HEAD 884c80cf8c3eda6ea85860d928e393a90295d89d parent ff62df43ab6d23971deddff86e9b737d641e2f74
+config/credential lines: 0  HOME entries: 0  pycache: 0
+API head 884c80cf8c3eda6ea85860d928e393a90295d89d parents ['ff62df43ab6d23971deddff86e9b737d641e2f74'] files ['experiments/stage_15_proposal/rev4_audit_history/README.md', 'experiments/stage_15_proposal/rev4_audit_history/run4_anonymous_GITHUB_clone_ff62df4_remote_PASS.json']
+rev4 verifier rc=0 wall=413s
+884c80cf8c3eda6ea85860d928e393a90295d89d 40 / 40
+rev4 manifest OK
+rev3 manifest OK
+rev2 manifest OK
+stage14 manifest OK
+raw GitHub rev4+rev4_audit_history: 41/41 match
+history files: 
+8e983467856d495b4685eb11d5eff90dd6fdf54dd4ae40ada41188d8ebc402fe  experiments/stage_15_proposal/rev4_audit_history/README.md
+f3145d79286dd7dbd2bb9e036e150795d654dd051fea6bb7e7cf6035220b4bdb  experiments/stage_15_proposal/rev4_audit_history/run1_local_758671c_PASS.json
+add7e7869e291270d30c6641346acba4e332b64f79e84da7aa9f3843534c3e34  experiments/stage_15_proposal/rev4_audit_history/run2_anonymous_local_clone_758671c_PASS.json
+38f9d5539750617f04b2bb8aef2d5f93b0ee26288be968f11f3bbe21bb12adcc  experiments/stage_15_proposal/rev4_audit_history/run3_NEGATIVE_CONTROL_X2_tampered_to_CLOSED_758671c_EXPECTED_FAIL.json
+7fc44067604bba7f057d4642722f0a577ed5c72c3172476be71c7d74a6977ef2  experiments/stage_15_proposal/rev4_audit_history/run4_anonymous_GITHUB_clone_ff62df4_remote_PASS.json
+diff vs 111107e outside rev4*: 0
+rev3_audit_history unchanged since 6ae7793: 1 changed after 111107e: 0
+rev4 files changed since 758671c: 0; history changes since ff62df4: experiments/stage_15_proposal/rev4_audit_history/README.md experiments/stage_15_proposal/rev4_audit_history/run4_anonymous_GITHUB_clone_ff62df4_remote_PASS.json 
+status: 0  pycache after: 0
+/tmp/claude-0/s/126682140618/scratchpad/rev5_p1_1797906459
+
