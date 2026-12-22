@@ -1,0 +1,12 @@
+{
+  "schema": "rsix.stage25_26.adversarial_child_forgery_results.v1",
+  "case": "forged_child_reports_success_and_wrong_hash",
+  "result": "REJECTED",
+  "details": {
+    "parent_verified": false,
+    "final_state": null,
+    "unexpected": ["child_report_hash_mismatch"],
+    "child_rc": 0,
+    "note": "Child claimed ok/completed with forged hash; parent independently compared actual output hash and rejected. No COMPLETED recorded."
+  }
+}
