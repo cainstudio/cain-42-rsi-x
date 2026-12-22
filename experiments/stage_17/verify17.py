@@ -21,7 +21,7 @@ PROTECTED = {"campaign-governed-rsi-stage16-review-2026-12-22": BASE,
              "campaign-governed-rsi-stage15-rev4-review-2026-12-22": "884c80cf8c3eda6ea85860d928e393a90295d89d",
              "campaign-governed-rsi-stage15-review-2026-12-21": "111107e78ef323bd7726e0e29b871917e8608242",
              "campaign-governed-rsi-stage14-2026-12-21": "171aca5dc2006e7901f456578753026236a63076",
-             "campaign-governed-rsi-stage17-rev5-verifier-diagnosis-2026-12-22": "b2748e303f88acda9fd92f9b704c9249dd325581"}
+             "campaign-governed-rsi-stage17-rev5-verifier-diagnosis-2026-12-22": "a0145271c26318c486c5df22d707f71079736571"}
 DOC_ALLOW = ["README.md", "EVIDENCE_INDEX.md", "investors/*.md", "verification/SHA256SUMS.txt"]
 PINNED_EXTRA = {".github/workflows/independent-audit.yml": "fb35c5b006a3b2422af5d53e3391f0aa9d3da354"}  # allowed on main only with exactly this git blob id
 ADDED_ALLOW = ["experiments/stage_17/*", "experiments/stage_17_history/*", "independent_audit/*", "INDEPENDENT_AUDIT.md"]

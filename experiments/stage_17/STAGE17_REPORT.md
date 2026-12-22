@@ -29,7 +29,7 @@ Stage 17 ran **no experiment, pilot, calibration, oracle call, sealed-domain acc
 
 - Ancestry: `171aca5` < `111107e` < `884c80c` < `e96baed` < `a7e0d06`.
 - This branch (`campaign-governed-rsi-stage17-independent-audit-2026-12-22`) is based on `a7e0d06`.
-- The Phase 3 diagnosis branch, `campaign-governed-rsi-stage17-rev5-verifier-diagnosis-2026-12-22` = `b2748e3`, is also based on `a7e0d06`.
+- The Phase 3 diagnosis branch, `campaign-governed-rsi-stage17-rev5-verifier-diagnosis-2026-12-22`, is also based on `a7e0d06`. It was published at `b2748e3`, then moved to `a0145271` by an addendum that allows the README audit-badge workflow on main at its exact content (13/13 scenarios).
 - The Stage 16 report was checked claim by claim against the repository. Every claim was confirmed, with two exceptions:
   - "not merged into main" is superseded by the later authorized merge;
   - §5's "D1–D7, then D8" omits D9 (see 4 below).
