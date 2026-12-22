@@ -1,0 +1,18 @@
+ok   all effects planted gives the top label
+ok   no effect: nothing but first-order
+ok   plateau in last quarter blocks compounding and top label
+ok   no P3 blocks second order and partial
+ok   equal level-2 makers block repeated cycle
+ok   loud A/A blocks everything
+ok   one missing cell: P3 not evaluable
+ok   one missing lineage stops the analysis
+ok   duplicate row blocks positives
+ok   small last quarter (.002) is not SUPPORTED
+ok   missing external evidence fails closed
+     replicate: type I 0.046 at 5%, coverage of 99% CI 0.9885
+ok   calibration replicate
+     family: type I 0.049 at 5%, coverage of 99% CI 0.9900
+ok   calibration family
+     both: type I 0.052 at 5%, coverage of 99% CI 0.9895
+ok   calibration both
+14 / 14
