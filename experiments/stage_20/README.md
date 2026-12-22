@@ -4,4 +4,6 @@
 
 Current public status, unchanged: AGI: NOT ESTABLISHED. RSI: EXPERIMENTAL. LEVEL E: NOT ESTABLISHED. SECOND-ORDER RSI: NOT ESTABLISHED. INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED.
 
+Governance attacks, with the ones that succeeded: `engineering/results/governance/README.md`. Independent checks by two other AI sessions of the same owner: branches `stage20-independent-checks-2026-12-22` and `stage20-review-and-action-receipts-2026-12-22`.
+
 The branch `stage19-full-rsi-closure-2026-12-22` is a separate audit of earlier campaigns by another agent, not this campaign.

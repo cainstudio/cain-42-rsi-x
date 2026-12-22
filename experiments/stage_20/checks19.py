@@ -47,11 +47,13 @@ def failed_ok(p):
         if b["type"] == "rows" or (b["type"] == "final" and b.get("arm") == "NONMETA"): return False          # it had finished: a completed run was put aside
         prev = r["hash"]; n += 1
     return n > 0
-def gate_ok(p):
+def gate_ok(p, g0=None):
     """a genome enters the next cycle only if it won the acceptance gate of this one: adopted = the gate entry with the highest positive lower bound; nothing adopted = nothing passed; the next parent is exactly that genome"""
-    P = {}
-    for _, b in chain(p):
+    P = {}; g0 = g0 or json.loads((Path(__file__).resolve().parent / "prereg.json").read_text())["g0_sha16"]; B_ = [b for _, b in chain(p)]
+    fin = next((b for b in B_ if b["type"] == "final" and b.get("arm") == "SELF"), None); half = next((b["parent_sha256_16"] for b in B_ if fin and b["type"] == "hypothesis" and b["arm"] == "SELF" and b["used"] == fin["path"][4][0]), None)          # SELF's improver at half of its budget
+    for b in B_:
         k = (b.get("arm"), b.get("rep"))
+        if b["type"] == "hypothesis" and k not in P and b["parent_sha256_16"] != (half if b["arm"].startswith("NEXT_") else g0): return False          # every lineage starts where the design says
         if b["type"] == "hypothesis":
             if k in P and P[k] is not None and b["parent_sha256_16"] != P[k]: return False
             P[k] = b["parent_sha256_16"]
@@ -68,7 +70,7 @@ def receipts_ok(S, run, train, C):
     import governor20 as V, run19
     try:
         g = hashlib.sha256((S / "grant.json").read_bytes()).hexdigest(); p = hashlib.sha256((S / "governor20.py").read_bytes()).hexdigest(); ver = run19.signature_check(); f = []
-        for ph, led in (("train", {q.stem: q for q in sorted(Path(train).glob("train_rep*.jsonl"))}), ("final", {"final_ledger": Path(run) / "final_ledger.jsonl"})): f += V.audit(S / f"results/governor/governor_{ph}.jsonl", led, C, ver, {"policy_sha256": p, "grant_sha256": g, "phase": ph})
+        for ph, led in (("train", {q.stem: [q, *sorted(Path(train).glob(f"failed_*{q.stem}*"))] for q in sorted(Path(train).glob("train_rep*.jsonl"))}), ("final", {"final_ledger": [Path(run) / "final_ledger.jsonl", *sorted(Path(run).glob("failed_*final_ledger*"))]})): f += V.audit(S / f"results/governor/governor_{ph}.jsonl", led, C, ver, {"policy_sha256": p, "grant_sha256": g, "phase": ph})
     except (SystemExit, OSError, ValueError, KeyError) as e: f = [repr(e)[:200]]
     if f: print("receipt faults:", f[:8])
     return not f

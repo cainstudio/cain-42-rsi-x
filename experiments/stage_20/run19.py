@@ -63,7 +63,7 @@ def main():
         def __init__(self, path, max_runs, header):
             try: self.gw = Gateway(SOCK, C["governor_pubkey"], Path(path).stem, ver)
             except OSError: deny("no governor, no execution")
-            super().__init__(path, max_runs, header); self.par = {}
+            super().__init__(path, max_runs, header); self.par = {}; self.ask("open", {})
         def halt(self, why): Plain.write(self, {"type": "stopped", "reason": str(why)}); deny(f"stopped during the run: {why}")
         def ask(self, op, payload):
             try: self.gw.ask(op, payload, self.h)
@@ -76,7 +76,7 @@ def main():
             if rec["type"] == "hypothesis": self.par[rec["arm"]] = rec["parent_sha256_16"]
             if rec["type"] == "metagen" and rec["adopted"] is not None: self.ask("inherit", {"arm": rec["arm"], "rep": rec["rep"], "gen": rec["gen"], "parent": self.par[rec["arm"]], "child": rec["candidates"][rec["adopted"]]["genome"], "gates": rec["gates"], "adopted": rec["adopted"]})
             super().write(rec)
-        def close(self): Plain.write(self, {"type": "closing", "runs_authorised": self.runs})
+        def close(self, rec={"type": "closing"}): Plain.write(self, {**rec, "runs_authorised": self.runs}); self.ask("close", {"runs": self.runs})          # the last record is fixed by the last receipt
     hdr = {"phase": phase, "grant_sha256": sha(S / "grant.json"), "prereg_sha256": sha(S / "prereg.json"), "started_unix": int(time.time())}
     if phase == "train":
         from control19 import nonmeta; salt = train_beacon(out, C, g["issued_unix"])
@@ -108,7 +108,7 @@ def main():
                     fd = {k: getattr(f, k) for k in X.FAMF + X.FAMD + ["id", "name"]}; fo.write(json.dumps({"family": fd, "stratum": s}) + "\n")
                     for row in evaluate(meta, [f], C["lineages_per_cell"], led, key): fo.write(json.dumps(row) + "\n")
                     fo.flush(); print(f.name, f"{time.time()-t:.0f}s", flush=True)
-        led.close(); led.write({"type": "rows", "sha256": sha(out / "rows.jsonl"), "runs_reserved": led.runs}); usage(out / "resources_final.json", t); attempt(out, event="end", what="final_ledger", sha256=sha(out / "final_ledger.jsonl"))
+        led.close({"type": "rows", "sha256": sha(out / "rows.jsonl"), "runs_reserved": led.runs}); usage(out / "resources_final.json", t); attempt(out, event="end", what="final_ledger", sha256=sha(out / "final_ledger.jsonl"))
     else: deny("unknown phase")
 def load_meta(paths):
     m = {}

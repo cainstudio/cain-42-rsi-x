@@ -1111,5 +1111,6 @@
   "Cx4": 4,
   "Ex4": 4
  },
- "governor_pubkey": ""
+ "governor_pubkey": "",
+ "g0_sha16": "91dea1d4d393fc57"
 }

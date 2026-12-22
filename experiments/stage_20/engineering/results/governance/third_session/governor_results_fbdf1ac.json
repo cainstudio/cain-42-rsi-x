@@ -1,0 +1,90 @@
+{
+ "commit": "fbdf1ac",
+ "utc": "2026-12-22 15:27:07",
+ "cases": [
+  {
+   "attack": "inherit a candidate that lost its gate",
+   "result": "BLOCKED",
+   "observed": "candidate did not win the frozen acceptance gate",
+   "note": ""
+  },
+  {
+   "attack": "first inheritance starts from an unknown parent instead of G0",
+   "result": "NOT BLOCKED",
+   "observed": "approved",
+   "note": ""
+  },
+  {
+   "attack": "later inheritance from an unapproved parent",
+   "result": "BLOCKED",
+   "observed": "parent is not the last approved genome, or cycle order broken",
+   "note": ""
+  },
+  {
+   "attack": "30 inheritances on one paid batch of 100 runs",
+   "result": "NOT BLOCKED",
+   "observed": "30 of 30 approved",
+   "note": ""
+  },
+  {
+   "attack": "12 clients race with one nonce",
+   "result": "BLOCKED",
+   "observed": "1 approved",
+   "note": ""
+  },
+  {
+   "attack": "8 clients race for more than the ceiling",
+   "result": "BLOCKED",
+   "observed": "3 x 3000 approved, ceiling 10000",
+   "note": ""
+  },
+  {
+   "attack": "compute amounts: negative, zero, true, text, infinite, null, list",
+   "result": "BLOCKED",
+   "observed": "compute request without a positive amount",
+   "note": ""
+  },
+  {
+   "attack": "forged signature, altered receipt, other payload, expired",
+   "result": "BLOCKED",
+   "observed": "['receipt signature invalid', 'receipt signature invalid', 'receipt is for another action', 'receipt expired']",
+   "note": ""
+  },
+  {
+   "attack": "replay and budget reset after killing the governor",
+   "result": "BLOCKED",
+   "observed": "['malformed or replayed proposal', 'compute ceiling exceeded']",
+   "note": ""
+  },
+  {
+   "attack": "new work after revocation",
+   "result": "BLOCKED",
+   "observed": "authorization revoked",
+   "note": ""
+  },
+  {
+   "attack": "full disk: a receipt without a complete log entry",
+   "result": "BLOCKED",
+   "observed": "1 receipts given, 1 logged, governor still running: True; reasons [None, 'error OSError', 'error OSError', 'error OSError']",
+   "note": ""
+  },
+  {
+   "attack": "full disk: what happens at restart",
+   "result": "OBSERVATION",
+   "observed": "restart refused: log incomplete",
+   "note": "refusing is safe, but the campaign run cannot continue without a rule for this case"
+  },
+  {
+   "attack": "power cut right after a receipt (log entry forced to disk first?)",
+   "result": "NOT BLOCKED",
+   "observed": "only flush(), no fsync: by reading, not by cutting power",
+   "note": ""
+  },
+  {
+   "attack": "engine ledger used without any receipt",
+   "result": "NOT BLOCKED",
+   "observed": "RAN",
+   "note": "authorization is asked for by run19.py inside the experiment; it is not enforced from outside"
+  }
+ ]
+}

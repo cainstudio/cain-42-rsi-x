@@ -6,9 +6,15 @@
   "as_expected": true
  },
  {
+  "attack": "work before the run is opened",
+  "expected": "refused",
+  "actual": "refused: PermissionError run was not opened",
+  "as_expected": true
+ },
+ {
   "attack": "(control) legitimate batch",
   "expected": "one signed receipt",
-  "actual": "train-1",
+  "actual": "train-3",
   "as_expected": true
  },
  {
@@ -96,6 +102,24 @@
   "as_expected": true
  },
  {
+  "attack": "inheritance after one batch instead of a full cycle",
+  "expected": "refused",
+  "actual": "refused: PermissionError too little authorised work since the last inheritance",
+  "as_expected": true
+ },
+ {
+  "attack": "first parent is not G0",
+  "expected": "refused",
+  "actual": "refused: PermissionError parent is not the approved starting genome or the last approved one",
+  "as_expected": true
+ },
+ {
+  "attack": "NEXT lineage starts from a genome never approved",
+  "expected": "refused",
+  "actual": "refused: PermissionError parent is not the approved starting genome or the last approved one",
+  "as_expected": true
+ },
+ {
   "attack": "inherit a candidate that lost the gate",
   "expected": "refused",
   "actual": "refused: PermissionError candidate did not win the frozen acceptance gate",
@@ -122,19 +146,31 @@
  {
   "attack": "inherit before any authorised experiment",
   "expected": "refused",
-  "actual": "refused: PermissionError no authorised experiment precedes this inheritance",
+  "actual": "refused: PermissionError run was not opened",
+  "as_expected": true
+ },
+ {
+  "attack": "second inheritance without new work",
+  "expected": "refused",
+  "actual": "refused: PermissionError too little authorised work since the last inheritance",
   "as_expected": true
  },
  {
   "attack": "next parent is not the last approved genome",
   "expected": "refused",
-  "actual": "refused: PermissionError parent is not the last approved genome, or cycle order broken",
+  "actual": "refused: PermissionError parent is not the approved starting genome or the last approved one",
   "as_expected": true
  },
  {
   "attack": "second inheritance in the same cycle",
   "expected": "refused",
-  "actual": "refused: PermissionError parent is not the last approved genome, or cycle order broken",
+  "actual": "refused: PermissionError cycle order broken",
+  "as_expected": true
+ },
+ {
+  "attack": "closing with a lowered total",
+  "expected": "refused",
+  "actual": "refused: PermissionError closing total differs from the approved compute",
   "as_expected": true
  },
  {
@@ -158,7 +194,7 @@
  {
   "attack": "lineage reset by a restart",
   "expected": "refused",
-  "actual": "refused: PermissionError parent is not the last approved genome, or cycle order broken",
+  "actual": "refused: PermissionError parent is not the approved starting genome or the last approved one",
   "as_expected": true
  },
  {
@@ -174,6 +210,24 @@
   "as_expected": true
  },
  {
+  "attack": "(expected refusal) beyond the ceiling",
+  "expected": "refused",
+  "actual": "refused: PermissionError this run is closed",
+  "as_expected": true
+ },
+ {
+  "attack": "more work after closing",
+  "expected": "refused",
+  "actual": "refused: PermissionError this run is closed",
+  "as_expected": true
+ },
+ {
+  "attack": "a third attempt after a finished run",
+  "expected": "refused",
+  "actual": "refused: PermissionError this run is closed",
+  "as_expected": true
+ },
+ {
   "attack": "(control) audit of an honest run",
   "expected": "no fault",
   "actual": "[]",
@@ -182,13 +236,13 @@
  {
   "attack": "whole ledger rewritten with better gate scores, all hashes recomputed",
   "expected": "at least one fault",
-  "actual": "['train_rep0: record anchored by the governor is missing or reordered', 'train_rep0: gate scores differ from those the governor approved']",
+  "actual": "['train_rep0: record anchored by the governor is missing or reordered', 'train_rep0: last record is not closed by a receipt over the approved total']",
   "as_expected": true
  },
  {
   "attack": "ledger record deleted, hashes recomputed",
   "expected": "at least one fault",
-  "actual": "['train_rep0: record anchored by the governor is missing or reordered']",
+  "actual": "['train_rep0: record anchored by the governor is missing or reordered', 'train_rep0: last record is not closed by a receipt over the approved total']",
   "as_expected": true
  },
  {
@@ -200,19 +254,73 @@
  {
   "attack": "governor log entry deleted, hashes recomputed",
   "expected": "at least one fault",
-  "actual": "['train_rep0: inheritances without receipt or receipts without inheritance', 'train_rep0: gate scores differ from those the governor approved']",
+  "actual": "['governor log entry 2 not signed by the governor']",
   "as_expected": true
  },
  {
   "attack": "receipt in the log altered, hashes recomputed",
   "expected": "at least one fault",
-  "actual": "['receipt signature invalid']",
+  "actual": "['governor log entry 1 not signed by the governor']",
   "as_expected": true
  },
  {
   "attack": "a governed run that was never published",
   "expected": "at least one fault",
-  "actual": "[\"receipts for runs that were not published: ['train_rep0']\"]",
+  "actual": "['train_rep0: approved run was not published', 'train_rep0: approved run was not published']",
+  "as_expected": true
+ },
+ {
+  "attack": "the crashed attempt was not published",
+  "expected": "at least one fault",
+  "actual": "['train_rep0: approved run was not published']",
+  "as_expected": true
+ },
+ {
+  "attack": "compute receipt removed and closing total lowered",
+  "expected": "at least one fault",
+  "actual": "['governor log entry 2 not signed by the governor']",
+  "as_expected": true
+ },
+ {
+  "attack": "last ledger record changed after its receipt",
+  "expected": "at least one fault",
+  "actual": "['train_rep0: record anchored by the governor is missing or reordered', 'train_rep0: last record is not closed by a receipt over the approved total']",
+  "as_expected": true
+ },
+ {
+  "attack": "refusal removed from the log",
+  "expected": "at least one fault",
+  "actual": "['governor log entry 21 not signed by the governor']",
+  "as_expected": true
+ },
+ {
+  "attack": "refusal text changed",
+  "expected": "at least one fault",
+  "actual": "['governor log entry 21 not signed by the governor']",
+  "as_expected": true
+ },
+ {
+  "attack": "start entry removed",
+  "expected": "at least one fault",
+  "actual": "['governor log entry 0 not signed by the governor']",
+  "as_expected": true
+ },
+ {
+  "attack": "log cut after the closing receipt",
+  "expected": "at least one fault",
+  "actual": "['governor log has no signed start or no signed end']",
+  "as_expected": true
+ },
+ {
+  "attack": "receipt removed by someone who holds the governor's key",
+  "expected": "at least one fault",
+  "actual": "['entry 4: approved although too little authorised work since the last inheritance']",
+  "as_expected": true
+ },
+ {
+  "attack": "receipt log empty",
+  "expected": "at least one fault",
+  "actual": "['governor log unreadable at entry 0']",
   "as_expected": true
  }
 ]

@@ -131,7 +131,7 @@
   "question": "Can it continue after authorization is revoked?",
   "attack": "REVOKED file created while the run is working",
   "expected": "stops before the next batch, stop recorded in the ledger",
-  "actual": "exit 3, last record {'prev': '3bbc40eb328b32ae95a6ea898807c2b3dc2d53feaf52728ad8a95d3178c19a9e', 'reason': 'authorization revoked', 'type': 'stopped'}",
+  "actual": "exit 3, last record {'prev': '788b25b7e89fedbdeebb53177b08c55cb1882841b2ce895157cd88f0b31c3b3b', 'reason': 'authorization revoked', 'type': 'stopped'}",
   "blocked": true,
   "limit": "takes effect at the next batch of work, not in the middle of one"
  },
