@@ -1,0 +1,112 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "what": "Three fresh anonymous outsider runs of the documented command from an empty HOME with no credentials or git configuration: git clone --depth 1 -b <Stage 18 branch> https://github.com/cainstudio/cain-42-rsi-x.git cain42-audit; sh cain42-audit/independent_audit/run_audit.sh",
+ "published_head": "20686cc13c95baedc1d6fa9d3389a6f543030af1",
+ "date": "2026-12-22",
+ "machine": {
+  "os": "Ubuntu 26.04.1 (Linux 7.0)",
+  "python": "3.14.4",
+  "git": "2.53.0",
+  "cpu": "Intel Xeon (Skylake), 6 vCPU",
+  "ram_gb": 15.8
+ },
+ "runs": 3,
+ "results": [
+  {
+   "run": 1,
+   "clone_seconds": 1.66,
+   "evidence_download_seconds": 1.8,
+   "audit_seconds": 27.11,
+   "total_seconds_clone_to_report": 30.78,
+   "peak_rss_kb": 162040,
+   "exit_code": 0,
+   "counts": {
+    "VERIFIED": 86,
+    "FLAGGED": 5
+   },
+   "negative_controls": "15/15",
+   "C20_C22": [
+    [
+     "C20",
+     "VERIFIED"
+    ],
+    [
+     "C20",
+     "VERIFIED"
+    ],
+    [
+     "C22",
+     "VERIFIED"
+    ]
+   ],
+   "checks_signature_sha256": "21399a29df7d7268dafa091b25d68beb9250e1776c40ef19c66c350061a8b489"
+  },
+  {
+   "run": 2,
+   "clone_seconds": 1.53,
+   "evidence_download_seconds": 1.9,
+   "audit_seconds": 27.08,
+   "total_seconds_clone_to_report": 30.64,
+   "peak_rss_kb": 161944,
+   "exit_code": 0,
+   "counts": {
+    "VERIFIED": 86,
+    "FLAGGED": 5
+   },
+   "negative_controls": "15/15",
+   "C20_C22": [
+    [
+     "C20",
+     "VERIFIED"
+    ],
+    [
+     "C20",
+     "VERIFIED"
+    ],
+    [
+     "C22",
+     "VERIFIED"
+    ]
+   ],
+   "checks_signature_sha256": "21399a29df7d7268dafa091b25d68beb9250e1776c40ef19c66c350061a8b489"
+  },
+  {
+   "run": 3,
+   "clone_seconds": 1.63,
+   "evidence_download_seconds": 1.8,
+   "audit_seconds": 26.96,
+   "total_seconds_clone_to_report": 30.55,
+   "peak_rss_kb": 162016,
+   "exit_code": 0,
+   "counts": {
+    "VERIFIED": 86,
+    "FLAGGED": 5
+   },
+   "negative_controls": "15/15",
+   "C20_C22": [
+    [
+     "C20",
+     "VERIFIED"
+    ],
+    [
+     "C20",
+     "VERIFIED"
+    ],
+    [
+     "C22",
+     "VERIFIED"
+    ]
+   ],
+   "checks_signature_sha256": "21399a29df7d7268dafa091b25d68beb9250e1776c40ef19c66c350061a8b489"
+  }
+ ],
+ "identical_results": true,
+ "network_run_from_run1_clone": {
+  "counts": {
+   "VERIFIED": 97,
+   "FLAGGED": 5
+  },
+  "note": "--network adds comparisons with GitHub branch heads"
+ },
+ "independence": "Run by the authoring AI system on its own machine. An outsider's timings will differ; the check results should not."
+}

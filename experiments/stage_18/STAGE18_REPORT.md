@@ -62,8 +62,10 @@ Weaknesses fixed:
 
 ## F. Outsider experience
 
-Commands are in `reproduction_protocol/INDEPENDENT_REPRODUCTION_PROTOCOL.md`; the benchmark is in `benchmark/`.
-- The kit runs in about 28 s, plus about a 13 MB download.
+Commands are in `reproduction_protocol/INDEPENDENT_REPRODUCTION_PROTOCOL.md`; the benchmark is in `benchmark/BENCHMARK.md`.
+- Three fresh anonymous runs from GitHub gave identical results: 86 verified, 0 failed, 5 flagged, 0 unavailable, 15/15.
+- Each took about 30.6 s from clone to report, with about 160 MB peak memory.
+- With `--network`: 97 verified, 0 failed, 5 flagged, 0 unavailable.
 - The replay takes about 80 s on 4 cores.
 
 ## G. Review and gates

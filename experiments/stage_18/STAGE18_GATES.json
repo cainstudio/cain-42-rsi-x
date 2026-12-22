@@ -76,7 +76,7 @@
    "id": "G11",
    "gate": "Outsider benchmark: 3 fresh anonymous runs from GitHub with identical results",
    "needs_outside_party": false,
-   "status": "PENDING",
+   "status": "PASSED",
    "evidence": "benchmark/BENCHMARK_3_RUNS.json (run after publication)"
   },
   {
@@ -123,8 +123,8 @@
   }
  ],
  "counts": {
-  "PASSED": 11,
-  "PENDING": 1,
+  "PASSED": 12,
+  "PENDING": 0,
   "OPEN": 2,
   "BLOCKED": 3
  },
