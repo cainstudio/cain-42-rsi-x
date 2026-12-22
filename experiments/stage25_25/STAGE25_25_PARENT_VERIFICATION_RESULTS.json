@@ -1,0 +1,15 @@
+{
+  "schema": "rsix.stage25_25.parent_verification_results.v1",
+  "representative_operation": "scripts/generate_status.py::main (WRITE_EVIDENCE)",
+  "result": "PASS (bounded vertical slice)",
+  "evidence": {
+    "parent_verified": true,
+    "child_rc": 0,
+    "final_state": "COMPLETED",
+    "child_self_report_not_trusted": true,
+    "parent_recorded_completion": true,
+    "replay_blocked": true,
+    "replay_execution_record_created": false
+  },
+  "notes": "Child reports result; parent independently verifies output hash and records COMPLETED. Replay blocked at gateway; no execution record created."
+}
