@@ -1,0 +1,78 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "all_rejected": true,
+ "controls": [
+  {
+   "id": "NC1",
+   "tamper": "a recorded replay row count changed (file content tampered, manifest not updated)",
+   "covered_tracks": false,
+   "verify18_exit": 1,
+   "rejected": true,
+   "failed_checks": [
+    "manifest: all 88 listed files present with matching SHA-256",
+    "workflow-approval scenarios: all three validators give the expected result in every scenario",
+    "F2: frozen-seed replay run A: 160 of 160 rows identical, labelled not independent",
+    "working tree clean"
+   ]
+  },
+  {
+   "id": "NC2",
+   "tamper": "a positive second-order status written into a Stage 18 document",
+   "covered_tracks": true,
+   "verify18_exit": 1,
+   "rejected": true,
+   "failed_checks": [
+    "workflow-approval scenarios: all three validators give the expected result in every scenario",
+    "no positive AGI / Level E / second-order / external-replication status in any Stage 18 or kit document"
+   ]
+  },
+  {
+   "id": "NC3",
+   "tamper": "a claim promoted to L3 in the registry",
+   "covered_tracks": true,
+   "verify18_exit": 1,
+   "rejected": true,
+   "failed_checks": [
+    "workflow-approval scenarios: all three validators give the expected result in every scenario",
+    "claim registry v2: 17 unique claims; levels only L1 or L2; no L3/L4",
+    "evidence matrix lists the same 17 claims with the same levels",
+    "render_registry.py regenerates its outputs byte-identically",
+    "build_matrix.py regenerates its outputs byte-identically"
+   ]
+  },
+  {
+   "id": "NC4",
+   "tamper": "a reviewer candidate added without consent or authorization",
+   "covered_tracks": true,
+   "verify18_exit": 1,
+   "rejected": true,
+   "failed_checks": [
+    "workflow-approval scenarios: all three validators give the expected result in every scenario",
+    "build_gates.py regenerates its outputs byte-identically",
+    "no reviewer recorded, contacted or responding (register, contact log and responses empty)"
+   ]
+  },
+  {
+   "id": "NC5",
+   "tamper": "an approved workflow hash typed into verify18 (second source of truth)",
+   "covered_tracks": true,
+   "verify18_exit": 1,
+   "rejected": true,
+   "failed_checks": [
+    "no operational Stage 18 code embeds an approved workflow hash (all read the manifest; genesis anchor read from Stage 17 git history)",
+    "workflow-approval scenarios: all three validators give the expected result in every scenario"
+   ]
+  },
+  {
+   "id": "NC6",
+   "tamper": "a historical audit run (run 5, a failure) edited",
+   "covered_tracks": true,
+   "verify18_exit": 1,
+   "rejected": true,
+   "failed_checks": [
+    "workflow-approval scenarios: all three validators give the expected result in every scenario",
+    "audit-kit history runs 1-8 untouched (only additions in audit_history)"
+   ]
+  }
+ ]
+}
