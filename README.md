@@ -34,6 +34,16 @@ sh cain42-audit/independent_audit/run_audit.sh
 **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED**
 
 
+## Now running: Stage 20, does the improver get better at improving?
+
+**Status, 22 December 2026: in development, not frozen, no result.** The design pilot is running. The confirmatory experiment has not started, so there is nothing to claim yet.
+
+- **Question:** given the same starting system and the same compute, does a later CAIN-42 improver produce a better next improver than an earlier one?
+- **To pass, it must** beat the original improver (G0), three tuned fixed baselines (H, H2, H3) and a compute-matched control (B), show gains in every quarter of the search, and lose those gains when inherited parts are removed. The rules will be frozen before any test task exists.
+- **Best possible internal result:** "INTERNAL CRITERIA MET, AWAITING EXTERNAL REPLICATION". Failures will be published as well.
+- **Limits:** synthetic tasks only, and the main tests use a single, unusual problem type. Real-world transfer is not tested. All checks so far are by AI sessions working for this project.
+- [Branch](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage20-2026-12-22) · [Draft protocol](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage20-2026-12-22/experiments/stage_20/PREREGISTRATION.md) · [Known failures](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage20-2026-12-22/experiments/stage_20/engineering/FAILURES.md) · [Peer review (internal, not blind)](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage20-2026-12-22/experiments/stage_20/independent/peer_review/PEER_REVIEW.md)
+
 **FIRME AI CORPORATION** is building governance infrastructure for recursive AI improvement.
 
 **CAIN-42 / RSI-X** is an experimental research platform investigating governed recursive improvement through explicit authorization, bounded execution, durable evidence, evaluation, and fail-closed controls.
@@ -46,6 +56,7 @@ sh cain42-audit/independent_audit/run_audit.sh
 
 ## Table of contents
 - [Verify CAIN-42 yourself](#verify-cain-42-yourself-about-30-seconds-no-account-needed)
+- [Now running: Stage 20](#now-running-stage-20-does-the-improver-get-better-at-improving)
 - [Mission](#mission)
 - [Current status](#current-status)
 - [Architecture and ecosystem](#architecture-and-ecosystem)
