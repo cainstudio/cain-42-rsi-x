@@ -1,0 +1,16 @@
+{
+  "schema": "rsix.stage25_16.inventory_hash_audit.v1",
+  "inventory_total": 739,
+  "found": 739,
+  "missing_count": 0,
+  "hash_matched": 738,
+  "mismatch_count": 1,
+  "missing": [],
+  "mismatches": [
+    {
+      "path": "verification/SHA256SUMS.txt",
+      "expected": "76f2305a76a64302728ee7ad0e69f4bac6be386fb6c6a3979008080e5bc00f22",
+      "actual": "37c8bcbed6b9922488eddd9bc77ab77ac268132f8bac02369c7e93b267b78b48"
+    }
+  ]
+}
