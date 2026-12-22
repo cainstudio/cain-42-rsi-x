@@ -1,0 +1,22 @@
+{
+  "schema": "rsix.stage25_11.evidence_manifest.v1",
+  "commit": "b906c10",
+  "files": [
+    {
+      "path": "experiments/stage25_11/STAGE25_11_BASELINE_AUDIT.md",
+      "sha256": "b187c6be545f8a073093913ca826221d15c3bae593634f1a035389f2ba061741"
+    },
+    {
+      "path": "experiments/stage25_11/STAGE25_11_FINAL_DECISION.md",
+      "sha256": "317136570eb1103328e02e29120dad22d824458da3397a1dda38e3de2d33a3ab"
+    },
+    {
+      "path": "experiments/stage25_11/STAGE25_11_LAUNCHER_COVERAGE_MATRIX.json",
+      "sha256": "6f3778a7173e24bae57ff42265f018371319d25381c9bccfc12f3bfd2eb3413a"
+    },
+    {
+      "path": "governance/governed_run.py",
+      "sha256": "5f99d932d7979c20ae5bedc0f57580e43fc774dc7eda9530286010e2c322dae7"
+    }
+  ]
+}
