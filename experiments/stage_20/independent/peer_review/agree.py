@@ -1,6 +1,6 @@
 """Random synthetic campaigns -> campaign analysis+closure versus verdict2. usage: agree.py N"""
 import sys,json,random,subprocess,tempfile,os; from pathlib import Path
-S=Path('/root/stage20/repo/experiments/stage_20'); H=Path(__file__).parent; sys.dont_write_bytecode=True; sys.path[:0]=[str(S)]
+S=Path('/root/stage20-recheck/snapA'); H=Path(__file__).parent; sys.dont_write_bytecode=True; sys.path[:0]=[str(S)]
 C=json.load(open(S/'prereg.json')); import analysis19 as A, closure19 as Z; A.BOOT=20
 arms={}
 for q in C['contrasts']:
@@ -12,8 +12,8 @@ for t in range(int(sys.argv[1])):
     lvl=r.choice([0,.003,.006,.009]); eff={a:r.choice([0,0,lvl,-lvl/2]) for a in arms}
     for i,a in enumerate(order): eff[a]=lvl*i+r.gauss(0,.001)
     for a in arms:
-        if a.startswith('C-') or a.startswith('M-') or a in('E','FD','FT','B','H','H2') : eff[a]=eff['C']-r.choice([0,.006,.012,.02])
-    eff['A']=eff['AA']=0; eff['T0']=0; eff['TM']=r.choice([0,.012]); eff['TS']=eff['TM']+r.choice([0,.012]); drop=r.random()<.15; tgt=r.choice(sorted(set(arms)-set(C['shared_arms'])))
+        if a.startswith('C-') or a.startswith('M-') or a in('E','FD','FT','B','H','H2','H3') : eff[a]=eff['C']-r.choice([0,.006,.012,.02])
+    eff['A']=eff['AA']=0; eff['T0']=0; eff['TM']=r.choice([0,.012]); eff['TS']=eff['TM']+r.choice([0,.012]); eff['N0']=0; eff['N4']=r.choice([0,.012,.012]); eff['N8']=eff['N4']+r.choice([0,.012,.012]); good=r.random()<.35; drop=(not good) and r.random()<.15; [eff.update({x:eff['C']-.02 for x in arms if x.startswith(('C-','M-')) or x in('E','FD','FT','B','H','H2','H3')}),eff.update({x:.009*i for i,x in enumerate(order)}),eff.update(TM=.012,TS=.024,N4=.012,N8=.024)] if good else None; good and eff.update({x:eff['C']-.02 for x in arms if x.startswith(('C-','M-')) or x in('E','FD','FT','B','H','H2','H3')}); tgt=r.choice(sorted(set(arms)-set(C['shared_arms'])))
     sr,sf,sc=r.choice([(.001,.002,.004),(.003,.003,.006)]); p=d/'rows.jsonl'
     with open(p,'w') as f:
         for s in C['strata']:

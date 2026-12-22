@@ -4,7 +4,11 @@ from lib19 import h64, GI, OPS
 from meta19 import LB, MECH, gene_groups, drift
 TRUTH_FINAL = 2000
 HUMAN = {"gate_z": 1.0, "K": 48, "screen_n": 12, "feat_u": .2, "feat_B": .2, "feat_n": .2, "feat_sd": 3, "feat_m": 2, "hard_frac": .7}
-H3 = {}          # filled from development/H3_TUNING.json, rule in development/H3_RULE.md
+def h3():
+    """baseline H3, only from its recorded tuning run; refuses if the record is missing or does not belong to the present rule and script"""
+    from pathlib import Path; D = Path(__file__).resolve().parents[1] / "development"; z = json.loads((D / "H3_TUNING.json").read_text()); s = lambda n: hashlib.sha256((D / n).read_bytes()).hexdigest()
+    if z["rule_sha256"] != s("H3_RULE.md") or z["script_sha256"] != s("tune_h3.py") or z["H3_genes"] != z["round2"][z["H3"]]["genes"] or (not z["H3_genes"]) != (z["H3"] == "G0"): raise SystemExit("H3 record does not match its rule, script or result")
+    return X.genome(z["H3_genes"])
 def human2():
     """H with its validation sample trimmed just enough that two generations fit into the lineage budget. H itself costs 12 runs too many per generation, so it gets one generation and leaves half its budget unused"""
     v = 200
@@ -35,7 +39,7 @@ def scramble(g, seed):
     return c
 def arms(meta):
     """meta: {(arm, rep): final record}. returns [(name, rep|None, genome, budget_multiplier, start program json|None)]"""
-    A = [("A", None, X.genome(), 1, None), ("AA", None, X.genome(), 1, None), ("H", None, X.genome(HUMAN), 1, None), ("H2", None, human2(), 1, None), ("H3", None, X.genome(H3), 1, None), ("RANDOM", None, X.genome({"p_fresh": 1.0}), 1, None)] + [(f"D{m}", None, X.genome(), m, None) for m in (2, 4, 8)]
+    A = [("A", None, X.genome(), 1, None), ("AA", None, X.genome(), 1, None), ("H", None, X.genome(HUMAN), 1, None), ("H2", None, human2(), 1, None), ("H3", None, h3(), 1, None), ("RANDOM", None, X.genome({"p_fresh": 1.0}), 1, None)] + [(f"D{m}", None, X.genome(), m, None) for m in (2, 4, 8)]
     for r in sorted({k[1] for k in meta}):
         S, Z, N = meta["SELF", r], meta["FROZEN", r], meta["NONMETA", r]; C = X.genome_from(S["path"][8][1]); E = X.genome_from(Z["path"][8][1])
         A += [(f"S{i}", r, X.genome_from(S["path"][i][1]), 1, None) for i in range(1, 8)] + [("C", r, C, 1, None), ("E", r, E, 1, None), ("E4", r, X.genome_from(Z["path"][4][1]), 1, None), ("B", r, X.genome(), 1, N["solver"]), ("CB", r, C, 1, N["solver"])]

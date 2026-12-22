@@ -66,6 +66,11 @@ def sl(rand="ab" * 32, rnd=5, hdr=None):
     d = Path(tempfile.mkdtemp()); sg = "cd" * 48; b = {"round": 5, "signature": sg, "randomness": hashlib.sha256(bytes.fromhex(sg)).hexdigest()}; C_ = {"train_round": rnd}; s = run19.train_salt(b, {"train_round": 5}, b"pre")
     (d / "train_beacon.json").write_text(json.dumps({**b, **({} if rand is None else {"randomness": rand} if rand != "ab" * 32 else {})})); lg(d / "train_rep0.jsonl", train_salt=hdr or s); return salt_ok(d, C_, b"pre")
 ck("training salt: right round passes; wrong round, altered random value, other salt, unset round fail", sl() and not any((sl(rnd=6), sl(rand="ee" * 32), sl(hdr="S20-TRAIN-lucky"), sl(rnd=0))))
+from checks19 import beacons_ok; fx = json.loads((Path(__file__).resolve().parent / "beacon_fixture.json").read_text()); ph = hashlib.sha256(b"p").hexdigest()
+def bk(edit=None, key=None):
+    d = Path(tempfile.mkdtemp()); z = {**fx, **(edit or {})}; (d / "train_beacon.json").write_text(json.dumps(z)); (d / "beacon.json").write_text(json.dumps(fx)); return beacons_ok(d, d, {"train_round": fx["round"]}, {"round": fx["round"]}, ph, key or hashlib.sha256(bytes.fromhex(fx["randomness"]) + bytes.fromhex(ph)).hexdigest())
+fs = fx["signature"][:-2] + ("00" if fx["signature"][-2:] != "00" else "01")
+ck("beacons: real drand round passes; self-made signature with a matching hash, and a wrong family key, fail", bk() and not bk({"signature": fs, "randomness": hashlib.sha256(bytes.fromhex(fs)).hexdigest()}) and not bk(key="00" * 32))
 def cr(runs=100., used=10, tr=1000., ops=1., rops=5.): (t_ / "rows").write_text(json.dumps({"family": 1}) + "\n" + json.dumps(["C", 0, "f", 0, .1, runs, rops]) + "\n"); return compute_ok(t_ / "rows", [{"used": used, "runs": tr, "ops": ops}], C, {"C": 1})
 ck("compute: within budget passes; lineage overrun, training overrun, impossible or missing accounting fail", cr() and not any((cr(runs=C["lineage_budget"] + 1), cr(used=C["T"] + 1), cr(tr=1e12), cr(ops=0), cr(runs=0), cr(runs=None), cr(rops=0), compute_ok(t_ / "rows", [], C, {"C": 1}))))
 # no criterion may pass on the strength of another one: everything else passes, its own tests fail

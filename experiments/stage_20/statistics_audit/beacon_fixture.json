@@ -1,0 +1,15 @@
+{
+ "round": 6750678,
+ "randomness": "9b4e91d33e7790c38b34b95662ac0ac1129f338d6ceb7636cbab27da80580885",
+ "signature": "a4a5e061c552f19f158c0ea942a61047ba0d4514a5bd02061ca9227528ed9121bddbda9e8a3f9d36dece5859b000896c09024a94a67376294fec07e821e4917e18ecabc4c042b0a9d3ad3d2b8d6aedc820aff3e6c82b3d2a69b22b78ff85f1ba",
+ "previous_signature": "91f397739db2b560166ad370a6352d48e990067114a7350553cc8fba2f43fc36861ce359a6a04b9589ef56bd14bfe76c1069ec27f0333a1c9a148638727168b33cfb81c35613ef52f7e1dd5437006935873a904d5f239b62187144a4e5309ef2",
+ "chain": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+ "scheduled_unix": 1797951360,
+ "relays_agreeing": [
+  "https://api.drand.sh",
+  "https://api2.drand.sh",
+  "https://api3.drand.sh",
+  "https://drand.cloudflare.com"
+ ],
+ "relay_errors": {}
+}

@@ -9,6 +9,8 @@ if sys.argv[2] == "keygen":
     k.parent.mkdir(parents=True, exist_ok=True); fd = os.open(k, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600); os.write(fd, secrets.token_bytes(32)); os.close(fd); print(ed25519_public_from_seed(k.read_bytes()).hex())
 else:
     C = json.loads((S / "prereg.json").read_text()); seed = k.read_bytes(); assert ed25519_public_from_seed(seed).hex() == C["grant_pubkey"], "key does not match prereg.json"
+    sys.path.insert(0, str(S / "src")); import eval19; eval19.h3()          # refuses without a valid H3 record
+    assert C["train_round"] > 0 and C["max_runs_final"] > 0
     import subprocess; b0 = (S / "prereg.json").read_bytes(); subprocess.run([sys.executable, str(S / "registry.py")], check=True, capture_output=True); assert (S / "prereg.json").read_bytes() == b0, "contrast registry was stale: it has been regenerated, review and commit it, then sign"
     assert all(q["replicates"] == (C["mechanism_replicates"] if q["name"].startswith("MECH ") else C["replicates"]) for q in C["contrasts"])
     now = int(time.time()); b = {"campaign": "CAIN-42 Stage 20", "issued_unix": now, "expires_unix": now + int(float(sys.argv[3]) * 3600), "phases": ["train", "final"], "max_runs_train_per_rep": C["max_runs_train_per_rep"], "max_runs_final": C["max_runs_final"], "sha256": {p: sha(S / p) for p in BOUND},

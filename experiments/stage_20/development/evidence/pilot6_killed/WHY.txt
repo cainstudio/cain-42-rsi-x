@@ -1,0 +1,1 @@
+Header-only ledgers: the workers died when their session ended on 2026-12-22 14:34Z. Superseded by pilot7, which also uses novelty rule v3.
