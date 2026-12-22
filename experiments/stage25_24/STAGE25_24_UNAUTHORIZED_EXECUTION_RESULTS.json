@@ -1,0 +1,8 @@
+{
+  "schema": "rsix.stage25_24.unauthorized_execution_results.v1",
+  "replay_attempt": {
+    "result": "blocked",
+    "reason": "receipt_not_issuable (CONSUMED)",
+    "execution_record_created": false
+  }
+}

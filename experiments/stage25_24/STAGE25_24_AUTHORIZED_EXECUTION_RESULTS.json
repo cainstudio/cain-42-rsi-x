@@ -1,0 +1,14 @@
+{
+  "schema": "rsix.stage25_24.authorized_execution_results.v1",
+  "representative_operation": "scripts/generate_status.py::main (WRITE_EVIDENCE)",
+  "environment": "disposable copy /tmp/opencode/s25_24/repo",
+  "method": "governance.launcher -> child run_generate_status_governed.py -> gateway.authorize(consume) -> execution_state CONSUMED/STARTED/COMPLETED -> generate_status.main()",
+  "result": {
+    "returncode": 0,
+    "execution_state": "COMPLETED",
+    "evidence_hash_recorded": true,
+    "receipt_consumed": true,
+    "protected_output_verified": true
+  },
+  "notes": "End-to-end governed path now records durable execution lifecycle automatically."
+}
