@@ -1,5 +1,33 @@
 # CAIN-42 / RSI-X: Investor evidence portal
 
+## Verify CAIN-42 yourself: about 30 seconds, no account needed
+
+```bash
+git clone --depth 1 -b campaign-governed-rsi-stage17-independent-audit-2026-12-22 https://github.com/cainstudio/cain-42-rsi-x.git cain42-audit
+sh cain42-audit/independent_audit/run_audit.sh
+```
+
+- **Needs** Python 3.10+ and git. On Windows, run `python cain42-audit/independent_audit/independent_audit.py --all --fetch`. No account, token or installs.
+- **Measured** 28.9 seconds end to end, straight from GitHub (1.3 s download + 26 s audit, including 15 deliberate forgery attacks), on a 6-vCPU Linux machine.
+- **What it checks**, using its own code (it imports and runs no CAIN-42 code):
+  - integrity: 4,692 git objects re-hashed and 4,623 files checked against 11 published SHA-256 manifests;
+  - commit provenance;
+  - the Ed25519-signed grant and the 1,795-event hash-chained ledger;
+  - every published number of Stage 13, Stage 14, RSI-SO-1 and Stream V2 that it lists, recalculated from the raw data.
+- **Latest result** (the authors' own run; rerun it to check it): **68 checks verified · 0 failed · 5 flagged · 15/15 forgeries caught.** Flags include:
+  - the RSI-SO-1 "partially supported" label does not follow from its own preregistered rule;
+  - the HDA repository's `reproduce.sh` does not work for outsiders.
+- **Read without running:** [latest audit report](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/docs/LATEST_AUDIT_REPORT.md). Reading it is not verification.
+- **What it does not do:**
+  - **It verifies; it does not replicate.** It shows the published evidence is intact and that its numbers follow from the raw data. It does not show that recursive self-improvement works.
+  - Rerunning the experiments takes hours of compute; independent replication takes another research group, typically months. See [how to replicate](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/docs/REPLICATE.md).
+  - Of 17 registered claims, 7 are recalculated (level L2) and 10 are integrity-checked only (L1). **None is independently replicated.**
+  - The kit covers the two evidence repositories behind the public RSI claims, not all 1,030 cainstudio repositories ([list of what is not audited](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/registry/not_audited_repositories.json)).
+- [Auditor guide](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/AUDITOR_README.md) · [Claim registry](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/docs/CLAIM_REGISTRY.md) · [What cannot yet be reproduced](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage17-independent-audit-2026-12-22/independent_audit/docs/NOT_INDEPENDENTLY_REPRODUCIBLE.md)
+
+**AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED**
+
+
 **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED**
 
 (Independent external replications: 0.)
@@ -16,6 +44,7 @@ Nothing here is a proof of RSI. Local passes are the project's own checks, not i
 |---|---|
 | [Evidence catalog](EVIDENCE_CATALOG.md) | Every stage and campaign, its verdict, commit and evidence branch |
 | [Key findings](KEY_FINDINGS.md) | The results that matter most, positive and negative |
+| [Verify in 30 seconds](#verify-cain-42-yourself-about-30-seconds-no-account-needed) | One command; independent audit kit; what it does and does not prove |
 | [Verify it yourself](VERIFY.md) | Commands that anyone can run on a fresh clone, with the expected output |
 | [Claims and limits](CLAIMS_AND_LIMITS.md) | What is and is not claimed, plus known open problems |
 
