@@ -1,0 +1,7 @@
+# Rule for the number of replicates (written 2026-12-22 13:38 UTC, before any pilot contrast was computed)
+
+1. From the pilot rows, estimate the replicate variance of C − E (test P3) on band-strata families: s² = max(0, (MS_r − MS_e)/F), with R_pilot − 1 degrees of freedom.
+2. Take its one-sided 80% upper confidence limit: s²_U = [(MS_r) · (R_pilot − 1)/χ²_0.20 − MS_e]/F, floored at (0.001)².
+3. Choose the smallest R in {10, 12, 16, 20, 24} whose simulated power for P3, at a true effect equal to the smallest effect of interest (0.0035), is at least 0.80 under the strictest Holm step (p < 0.05/3 and the 99% CI above 0).
+4. If R = 24 is not enough, use R = 24 and preregister that a null P3 is **inconclusive**, not evidence of no effect.
+5. The pilot effect sizes play no part in this choice. The calibration gate is rerun at the chosen R.

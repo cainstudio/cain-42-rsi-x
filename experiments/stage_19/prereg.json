@@ -717,5 +717,7 @@
    "problem_class": null,
    "unit": "quality"
   }
- ]
+ ],
+ "min_rescored": 600,
+ "trials_note": "DRAFT"
 }

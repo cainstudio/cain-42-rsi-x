@@ -1,5 +1,5 @@
 """End-to-end tests of loading, cell handling, contrast definitions and verdicts on synthetic campaigns with known truth."""
-import json, random, subprocess, sys, tempfile; from pathlib import Path
+import hashlib, json, random, subprocess, sys, tempfile; from pathlib import Path
 R0 = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(R0)); import analysis19 as A
 A.BOOT = 50; C = A.C; bad = n = 0; T = Path(tempfile.mkdtemp()); K = C["families_per_stratum"]
 def ck(nm, ok):
@@ -19,6 +19,13 @@ L = campaign(1, {"C": .02}); p = write(L); res, dec, _, _ = A.main(p, str(T / "r
 ck("known +0.02 effect: P1 supported, estimate within 0.01", dec["P1"] == "SUPPORTED" and abs(res["P1"]["diff"] - .02) < .01); ck("sample sizes are clusters, not lineages", (res["P1"]["n_rep"], res["P1"]["n_fam"]) == (C["replicates"], 4 * K))
 ck("independent recalculation agrees on the synthetic campaign", subprocess.run([sys.executable, str(R0 / "independent/recalc19.py"), p, str(T / "r.json"), "0"], capture_output=True).returncode == 0)
 q = json.loads((T / "r.json").read_text()); q["contrasts"]["P1"]["p_null"] += .01; (T / "t.json").write_text(json.dumps(q)); ck("independent recalculation detects a tampered p-value", subprocess.run([sys.executable, str(R0 / "independent/recalc19.py"), p, str(T / "t.json"), "0"], capture_output=True).returncode == 1)
+def recalc(q, rows=p): (T / "t.json").write_text(json.dumps(q)); return subprocess.run([sys.executable, str(R0 / "independent/recalc19.py"), rows, str(T / "t.json"), "0"], capture_output=True).returncode
+q = json.loads((T / "r.json").read_text()); q["decisions"]["P3"] = "NOT SUPPORTED" if q["decisions"]["P3"] != "NOT SUPPORTED" else "SUPPORTED"; ck("independent recalculation detects a flipped verdict", recalc(q) == 1)
+q = json.loads((T / "r.json").read_text()); q["contrasts"]["P3"] = {"a": "C", "b": "E", "verdict": "NOT EVALUABLE", "missing": "invented"}; q["decisions"]["P3"] = "NOT EVALUABLE"; ck("a contrast hidden as NOT EVALUABLE is detected", recalc(q) == 1)
+from checks19 import recalc_ok, ordered
+RD = T / "rc"; RD.mkdir(exist_ok=True); good = {"ok": True, "rows_sha256": hashlib.sha256(Path(p).read_bytes()).hexdigest(), "rescored": C["min_rescored"], "rescore_mismatches": 0, "contrasts_compared": 5, "contrast_mismatches": 0, "decisions_compared": 5, "decision_mismatches": 0}
+def rcheck(**k): (RD / "recalc_0.json").write_text(json.dumps({**good, **k})); return recalc_ok(RD, p, C)
+ck("recalculation gate: clean passes; 10 mismatches, no work, wrong rows, ok=False and empty folder all fail", rcheck() and not any((rcheck(contrast_mismatches=10), rcheck(rescore_mismatches=10), rcheck(rescored=0), rcheck(contrasts_compared=0), rcheck(rows_sha256="x"), rcheck(ok=False), recalc_ok(T / "none", p, C))) and not ordered([]))
 _, d2, _, _ = A.main(write(campaign(2, {"C": -.03})), str(T / "n.json")); ck("negative effect: CONTRADICTED", d2["P1"] == "CONTRADICTED")
 def raises(L):
     try: A.main(write(L, "bad"), str(T / "b.json")); return False

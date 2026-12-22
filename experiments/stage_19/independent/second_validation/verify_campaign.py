@@ -48,7 +48,7 @@ HUMAN = ["m", ["add", "m", ["sqrt", ["div", ["log", "t"], ["add", "p", 1.0]]]]]
 def subs(t): return [t]+([x for a in t[1:] for x in subs(a)] if isinstance(t, list) else [])
 def size(t): return 1+sum(map(size, t[1:])) if isinstance(t, list) else 1
 def dist(a, b):          # Selkow top-down tree edit distance
-    la, lb = (x[0] if isinstance(x, list) else x for x in (a, b)); A_, B_ = (x[1:] if isinstance(x, list) else [] for x in (a, b)); d = [[0]*(len(B_)+1) for _ in range(len(A_)+1)]
+    la, lb = (x[0] if isinstance(x, list) else x if isinstance(x, str) else "const" for x in (a, b)); A_, B_ = (x[1:] if isinstance(x, list) else [] for x in (a, b)); d = [[0]*(len(B_)+1) for _ in range(len(A_)+1)]
     for i in range(1, len(A_)+1): d[i][0] = d[i-1][0]+size(A_[i-1])
     for j in range(1, len(B_)+1): d[0][j] = d[0][j-1]+size(B_[j-1])
     for i in range(1, len(A_)+1):

@@ -15,16 +15,22 @@ for nm, b in (("P1", "A"), ("P2", "B"), ("P3", "E")):
     V[nm] = {"pilot_diff": mu, "sd_replicate": math.sqrt(max(0, a - e) / len(F)), "sd_family": math.sqrt(max(0, c - e) / len(reps)), "sd_cell": math.sqrt(e), "per_replicate": [st.mean(x) for x in D]}
     # cell noise shrinks with lineages per cell only in part; keeping it unscaled is conservative when the campaign uses at least as many as the pilot
 # with few pilot replicates the replicate component is poorly known: also use the upper 80% chi-square style limit
-out = {"pilot_replicates": len(reps), "families": len(F), "lineages_per_cell_pilot": m, "lineages_per_cell_campaign": mt, "components": V, "power": []}; r = random.Random("power19")
-for R in (10, 16, 20, 24, 30):
-    for infl in (1.0, 1.5):
-        for mult in (0, 1, 1.5, 2):
-            h = [0, 0, 0]
-            for _ in range(N):
-                T = []
-                for nm in ("P1", "P2", "P3"):
-                    v = V[nm]; a = [r.gauss(0, max(.001, v["sd_replicate"]) * infl) for _ in range(R)]; b = [r.gauss(0, v["sd_family"]) for _ in range(48)]; s = v["sd_cell"]
-                    T.append(crossed_t([[mult * C["sesoi"] + x + y + r.gauss(0, s) for y in b] for x in a]))
-                for i, (p, t) in enumerate(zip(holm([t["p_null"] for t in T]), T)): h[i] += p < .05 and t["ci99"][0] > 0
-            out["power"].append({"R": R, "replicate_sd_inflation": infl, "effect_in_sesoi": mult, "P1": h[0] / N, "P2": h[1] / N, "P3": h[2] / N, "sims": N})
-Path(sys.argv[2]).write_text(json.dumps(out, indent=1)); print(json.dumps(V, indent=1)); [print(x) for x in out["power"]]
+# rule in development/REPLICATE_RULE.md
+def chi2_q(q, k):         # lower quantile by bisection on the regularised gamma series
+    lo, hi = 0.0, 50.0
+    def P(x):
+        h = x / 2; t = h ** (k / 2) * math.exp(-h) / math.gamma(k / 2 + 1); z = t; n = 1
+        while t > 1e-16 * z: t *= h / (k / 2 + n); z += t; n += 1
+        return z
+    for _ in range(80): m_ = (lo + hi) / 2; lo, hi = (m_, hi) if P(m_) < q else (lo, m_)
+    return lo
+D3 = [[M["C", r, f] - M["E", r, f] for f in F] for r in reps]; _, a3, _, e3 = ms(D3); k3 = len(reps) - 1; sU = math.sqrt(max(1e-6, (a3 * k3 / chi2_q(.2, k3) - e3) / len(F))); N = int(sys.argv[3]) if len(sys.argv) > 3 else 2000; r = random.Random("power19"); v = V["P3"]
+out = {"rule": "development/REPLICATE_RULE.md", "pilot_replicates": len(reps), "families": len(F), "lineages_per_cell_pilot": m, "lineages_per_cell_campaign": mt, "components": V, "P3_replicate_sd_point": v["sd_replicate"], "P3_replicate_sd_upper80": sU, "power": []}
+for R in (10, 12, 16, 20, 24):
+    for label, s_ in (("upper80", sU), ("point", max(.001, v["sd_replicate"]))):
+        h = 0
+        for _ in range(N):
+            a = [r.gauss(0, s_) for _ in range(R)]; b = [r.gauss(0, v["sd_family"]) for _ in range(48)]; t = crossed_t([[C["sesoi"] + x + y + r.gauss(0, v["sd_cell"]) for y in b] for x in a]); h += t["p_null"] < .05 / 3 and t["ci99"][0] > 0
+        out["power"].append({"R": R, "sd": label, "power_P3": h / N, "sims": N})
+ok = [x["R"] for x in out["power"] if x["sd"] == "upper80" and x["power_P3"] >= .8]; out["chosen_R"] = min(ok) if ok else 24; out["P3_null_is_inconclusive"] = not ok
+Path(sys.argv[2]).write_text(json.dumps(out, indent=1)); print("P3 replicate SD point, upper80:", v["sd_replicate"], sU); [print(x) for x in out["power"]]; print("chosen R", out["chosen_R"], "null P3 inconclusive:", out["P3_null_is_inconclusive"])
