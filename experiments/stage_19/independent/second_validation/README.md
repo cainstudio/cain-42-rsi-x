@@ -8,6 +8,7 @@ Written by another session of the same AI model, for the same user. This is inte
 | `blind_vs_engine.py` | compares that scorer with the engine as a black box | imports the engine only as the object under test |
 | `validate_stats.py` | derives and stress-tests the crossed-cluster test (needs numpy, scipy) | separately written, NOT blind: stats19.py was read first |
 | `verify_campaign.py` | ledgers, lineage, SELF/FROZEN symmetry, all contrasts, Holm, verdicts, G0 first-order gain, motif provenance, compute | stdlib, no campaign imports; NOT blind |
+| `verify_beacon.py` | held-out key: beacon, timing, derivation (BLS signature not checked) | separately written, NOT blind |
 | `power.py` | replicate count from pilot variance (needs numpy, scipy) | separately written, NOT blind |
 | `selftest.py` | verifier on synthetic data, with 8 tamper cases | synthetic data only |
 

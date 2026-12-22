@@ -22,5 +22,6 @@
 | D2 | Verdict rule allowed "PARTIALLY SUPPORTED" second-order improvement with P3 failed. Found by the peer session before the freeze | P2 (improver search beats plain search) was treated as second-order evidence | P3 is now required |
 | D3 | The invention flag could be earned by near-copies of seeded human code. Found by the peer session before the freeze | no provenance distance | `novelty19.py`. **Disclosure:** the threshold (distance 3 or more) was set after seeing one pilot motif at distance 2; it excludes that motif |
 | E9 | First threaded version of the control arm's halving wrote a list into the record's budget field | variable name reused | caught by the serial-against-threaded comparison before any use; renamed, records now byte-identical |
+| D4 | The novelty rule counted seeded human code padded with no-ops as invention; the preregistration draft named the wrong drand chain. Both found by the peer session before the freeze | edit distance alone; writing error (the code always used the default chain) | behavioural condition added; chain hash written out |
 
 Equal output hashes show that two builds behave the same on the tested inputs. They do not prove the shared behaviour is correct; that rests on the independent scorer, the `core11` fidelity check and review.

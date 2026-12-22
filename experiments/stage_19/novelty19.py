@@ -1,8 +1,11 @@
 """Frozen novelty rule for engine-found motifs. Distance = ordered tree edit distance (insert, delete, relabel cost 1; numeric constants are one label class)
 to the nearest subtree of any program a human or the AI author wrote into the engine: the three start programs and the ten single features.
-class: distance 0 = COPY (never counts); 1-2 = N1 (variant or recombination of seeded parts, does not count as invention); >= 3 = N2 candidate, which becomes N2 only if both library ablations are SUPPORTED."""
+plus the written-out definitions of the slots sd and ts. A motif counts only if BOTH hold: distance >= 3, and the largest |Spearman| rank agreement with any seeded
+expression over simulated decisions (novelty_behaviour.py, fixed seed) is below 0.95. The second condition removes seeded code padded with no-ops. 0.95 is a judgement, fixed before any campaign motif existed.
+class: distance 0 = COPY; otherwise N1 (variant or recombination, does not count as invention) or, if both hold, N2 candidate, which becomes N2 only if both library ablations are SUPPORTED."""
+from novelty_behaviour import nearest
 from functools import lru_cache
-UCB = ["add", "m", ["sqrt", ["div", ["log", "t"], ["add", "p", 1.0]]]]; SEEDS = ["m", UCB, 0.0, "p", "w", "t", "r", "B", "n", "u", "ts", "sd"]; MIN_DIST = 3
+UCB = ["add", "m", ["sqrt", ["div", ["log", "t"], ["add", "p", 1.0]]]]; SEEDS = ["m", UCB, 0.0, "p", "w", "t", "r", "B", "n", "u", "ts", "sd", ["sqrt", ["div", ["mul", "m", ["sub", 1.0, "m"]], ["add", "p", 1.0]]], ["add", "m", ["mul", ["sqrt", ["div", ["mul", "m", ["sub", 1.0, "m"]], ["add", "p", 3.0]]], "u"]]]; MIN_DIST = 3; MAX_RHO = .95
 def tup(t): return ("#", ()) if isinstance(t, (int, float)) else (t, ()) if isinstance(t, str) else (t[0], tuple(tup(x) for x in t[1:]))
 def subtrees(t): return [t] + [s for c in t[1] for s in subtrees(c)]
 def size(t): return 1 + sum(size(c) for c in t[1])
@@ -16,8 +19,12 @@ def fd(A, B):
     return min(fd(A[:-1] + a[1], B) + 1, fd(A, B[:-1] + b[1]) + 1, fd(A[:-1], B[:-1]) + fd(a[1], b[1]) + (a[0] != b[0]))
 REF = {s for x in SEEDS for s in subtrees(tup(x))}
 def distance(t): return min(fd((tup(t),), (r,)) for r in REF)
-def classify(t): d = distance(t); return {"distance_to_seeded_code": d, "class": "COPY" if d == 0 else "N1" if d < MIN_DIST else "N2 candidate", "counts_as_invention": d >= MIN_DIST}
+def classify(t):
+    d = distance(t); b = nearest(t); new = d >= MIN_DIST and b["max_abs_rank_correlation"] < MAX_RHO
+    return {"distance_to_seeded_code": d, **b, "class": "COPY" if d == 0 else "N2 candidate" if new else "N1", "counts_as_invention": new}
 if __name__ == "__main__":
-    T = [(["sqrt", ["div", ["log", "t"], ["add", "p", 1.0]]], 0), (["sqrt", ["div", "m", ["add", "p", 1.0]]], 2), (["add", "m", "sd"], 2), ("m", 0), (["add", "m", ["min", ["max", "sd", .2336], ["max", .1706, "sd"]]], None)]
-    for t, e in T: d = distance(t); print(t, classify(t)); assert e is None or d == e, (t, d, e)
+    P1 = ["add", "p", 1.0]
+    T = [(["sqrt", ["div", ["log", "t"], P1]], False), (["sqrt", ["div", "m", P1]], False), (["add", "m", "sd"], False), ("m", False), (["add", ["mul", "m", 1.0], ["sqrt", ["div", ["log", ["add", "t", 0.0]], P1]]], False),
+         (["sqrt", ["div", ["mul", "m", ["sub", 1.0, "m"]], P1]], False), (["div", "B", "r"], False), (["mul", "m", ["sub", "r", "p"]], None), (["add", "m", ["min", ["max", "sd", .2336], ["max", .1706, "sd"]]], None)]
+    for t, e in T: c = classify(t); print(t, c); assert e is None or c["counts_as_invention"] == e, t
     print("self-test ok")
