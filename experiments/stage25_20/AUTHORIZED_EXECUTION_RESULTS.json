@@ -1,0 +1,10 @@
+{
+  "schema": "rsix.stage25_20.authorized_execution_results.v1",
+  "results": [
+    {"path":"run_campaign2.py","authorized":true,"executed":true,"completed":true,"receipt_consumed":true,"evidence":"Stage 25.19: ran to DONE campaign2 under dual guards; ledger CONSUMED"},
+    {"path":"run_campaign3.py","authorized":true,"executed":true,"completed":true,"receipt_consumed":true,"evidence":"After import+selector fix and new receipt (prior crash consumed first receipt); ran to DONE campaign3 under dual guards"},
+    {"path":"run_rsix.py","authorized":"NOT_RUN","executed":false,"completed":false},
+    {"path":"experiments/campaign4b/run_campaign4b_dev.py","authorized":"NOT_RUN","executed":false,"completed":false},
+    {"path":"experiments/campaign4c/run_campaign4c_dev.py","authorized":"NOT_RUN","executed":false,"completed":false}
+  ]
+}

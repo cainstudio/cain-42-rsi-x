@@ -1,0 +1,20 @@
+{
+  "schema":"rsix.stage25_20.final_verdict.v1",
+  "baseline":"dcd5d43",
+  "gates":{
+    "A_campaign3_import_repair":"PASS",
+    "B_campaign2_authorized_execution_reproduced":"PASS (Stage 25.19)",
+    "C_campaign3_authorized_execution":"PASS (after fix+new receipt)",
+    "D_rsix_authorized_execution":"NOT_RUN",
+    "E_campaign4b_authorized_execution":"NOT_RUN",
+    "F_campaign4c_authorized_execution":"NOT_RUN",
+    "G_five_path_unauthorized_blocking":"PASS",
+    "H_five_path_replay_prevention":"PARTIAL (campaign2 consumed; campaign3 crash-consumed first receipt then new receipt consumed; not full matrix)",
+    "I_common_enforcement_architecture":"PARTIAL",
+    "J_crash_recovery":"PARTIAL (fail-closed on consumed-receipt retry observed)",
+    "K_resource_isolation":"PARTIAL",
+    "L_fresh_clone_reproducibility":"NOT_RUN for this head",
+    "M_final_commit_github_actions":"PASS for dcd5d43 head",
+    "N_evidence_integrity":"PASS (manifests/hashes preserved; frozen prereg unchanged)"
+  }
+}

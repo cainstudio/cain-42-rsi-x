@@ -1,0 +1,26 @@
+{
+  "schema": "rsix.stage25_20.evidence_manifest.v1",
+  "commit": "dcd5d43",
+  "files": [
+    {
+      "path": "experiments/stage25_20/AUTHORIZED_EXECUTION_RESULTS.json",
+      "sha256": "d8093a1c3877c2fc71b689a407b8c5531c87df75183274003f9535f6e8f35bc9"
+    },
+    {
+      "path": "experiments/stage25_20/CAMPAIGN3_IMPORT_ROOT_CAUSE.md",
+      "sha256": "fecd94ba409f67e5ffe7f5022b5c174dfbccd269e591c3e3d742055025b25bec"
+    },
+    {
+      "path": "experiments/stage25_20/STAGE25_20_BASELINE_REPORT.md",
+      "sha256": "7e6a425f630ef9e9f893db94e69d9141ec596f3e4449d46ad165115745bb47af"
+    },
+    {
+      "path": "experiments/stage25_20/STAGE25_20_FINAL_VERDICT.json",
+      "sha256": "45921916fc2a8c1d89a5336e7995039d4677d893d3854ac435bcacf41ab9fa0d"
+    },
+    {
+      "path": "experiments/stage25_20/UNAUTHORIZED_EXECUTION_RESULTS.json",
+      "sha256": "431fb5bcc2bf1857a94923444124205dca359c704a30cc8999362c2057045514"
+    }
+  ]
+}

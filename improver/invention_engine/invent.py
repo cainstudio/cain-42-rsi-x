@@ -189,3 +189,141 @@ def invent_mechanisms(rng: random.Random, n: int, salt: str = "") -> List[Dict[s
         if ok:
             out.append(rec)
     return out
+
+# ---------------- v2: program mutation / crossover (AST-level) ----------------
+
+def _mutate_numeric_constants(code: str, rng: random.Random) -> str:
+    """Mutate numeric constants in a program AST; returns new source or original on failure."""
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return code
+    class Mut(ast.NodeTransformer):
+        def visit_Constant(self, node):
+            if isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+                if rng.random() < 0.35:
+                    if isinstance(node.value, int):
+                        delta = rng.choice([-1, 1, 2])
+                        return ast.copy_location(ast.Constant(value=max(0, node.value + delta)), node)
+                    else:
+                        factor = rng.uniform(0.7, 1.3)
+                        delta = rng.uniform(-0.15, 0.15)
+                        nv = node.value * factor + delta
+                        # clamp to sane range
+                        nv = max(-5.0, min(5.0, nv))
+                        return ast.copy_location(ast.Constant(value=round(nv, 4)), node)
+            return node
+    try:
+        mutated = Mut().visit(tree)
+        ast.fix_missing_locations(mutated)
+        # ast.unparse available in py3.9+
+        return ast.unparse(mutated)
+    except Exception:
+        return code
+
+
+def _crossover_programs(code_a: str, code_b: str, rng: random.Random) -> str:
+    """Simple structural crossover: swap a function-body statement block when possible."""
+    try:
+        ta, tb = ast.parse(code_a), ast.parse(code_b)
+        fa = [n for n in ta.body if isinstance(n, ast.FunctionDef) and n.name == "choose_arm"]
+        fb = [n for n in tb.body if isinstance(n, ast.FunctionDef) and n.name == "choose_arm"]
+        if not fa or not fb:
+            return code_a
+        ba, bb = list(fa[0].body), list(fb[0].body)
+        if len(ba) < 3 or len(bb) < 3:
+            return code_a
+        # swap a middle slice
+        i = rng.randrange(1, len(ba)-1)
+        j = rng.randrange(1, len(bb)-1)
+        new_body = ba[:i] + bb[j:j+1] + ba[i+1:]
+        fa[0].body = new_body
+        ast.fix_missing_locations(ta)
+        return ast.unparse(ta)
+    except Exception:
+        return code_a
+
+
+def mutate_program(parent: Dict[str, Any], rng: random.Random, salt: str = "") -> Dict[str, Any] | None:
+    """Mutate an existing validated program mechanism to produce a new candidate."""
+    code = parent.get("code")
+    if not code:
+        return None
+    new_code = _mutate_numeric_constants(code, rng)
+    if new_code.strip() == code.strip():
+        # force a small change
+        new_code = _mutate_numeric_constants(code, rng)
+    ok, reason = validate_program(new_code)
+    if not ok:
+        return None
+    cid = "inv_mut_" + hashlib.sha256((new_code + salt + str(rng.random())).encode()).hexdigest()[:10]
+    return {
+        "id": cid, "kind": "program", "origin": "invention_mutation", "template": parent.get("template", "mutated"),
+        "params": {"mutated_from": parent.get("id")}, "code": new_code, "validated": ok, "validation": reason,
+        "provenance": {
+            "generator": "invention_engine.v2_mutation",
+            "parent_id": parent.get("id"),
+            "salt": salt,
+            "human_authored": ["grammar_templates", "validator", "evaluator", "mutation_operator"],
+            "machine_authored": ["ast_constant_mutation", "selection_of_parent"],
+        },
+    }
+
+
+def crossover_programs(parent_a: Dict[str, Any], parent_b: Dict[str, Any], rng: random.Random, salt: str = "") -> Dict[str, Any] | None:
+    ca, cb = parent_a.get("code"), parent_b.get("code")
+    if not ca or not cb:
+        return None
+    new_code = _crossover_programs(ca, cb, rng)
+    ok, reason = validate_program(new_code)
+    if not ok:
+        # try reverse
+        new_code = _crossover_programs(cb, ca, rng)
+        ok, reason = validate_program(new_code)
+    if not ok:
+        return None
+    cid = "inv_xo_" + hashlib.sha256((new_code + salt + str(rng.random())).encode()).hexdigest()[:10]
+    return {
+        "id": cid, "kind": "program", "origin": "invention_crossover", "template": "crossover",
+        "params": {"parents": [parent_a.get("id"), parent_b.get("id")]}, "code": new_code, "validated": ok, "validation": reason,
+        "provenance": {
+            "generator": "invention_engine.v2_crossover",
+            "parents": [parent_a.get("id"), parent_b.get("id")],
+            "salt": salt,
+            "human_authored": ["grammar_templates", "validator", "evaluator", "crossover_operator"],
+            "machine_authored": ["ast_statement_crossover", "parent_selection"],
+        },
+    }
+
+
+def invent_mechanisms_v2(rng: random.Random, n: int, salt: str = "", archive: List[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+    """v2: mix template invention with mutation/crossover from an elite archive."""
+    archive = [a for a in (archive or []) if a and a.get("kind") == "program" and a.get("code")]
+    out: List[Dict[str, Any]] = []
+    # reserve slots: half template, rest mutation/crossover when archive available
+    n_template = max(1, n - max(1, n // 2)) if archive else n
+    n_mut = n - n_template
+    out.extend(invent_mechanisms(rng, n_template, salt=salt))
+    attempts = 0
+    while len(out) < n and attempts < n * 6:
+        attempts += 1
+        if not archive:
+            break
+        parent = rng.choice(archive)
+        if rng.random() < 0.35 and len(archive) > 1:
+            other = rng.choice(archive)
+            cand = crossover_programs(parent, other, rng, salt=salt)
+        else:
+            cand = mutate_program(parent, rng, salt=salt)
+        if cand and cand.get("validated"):
+            out.append(cand)
+    # fill remainder from templates if mutation failed
+    if len(out) < n:
+        out.extend(invent_mechanisms(rng, n - len(out), salt=salt + "_fill"))
+    # dedupe by code hash
+    seen = set(); uniq = []
+    for c in out:
+        h = hashlib.sha256((c.get("code") or c.get("id"," ")).encode()).hexdigest()
+        if h in seen: continue
+        seen.add(h); uniq.append(c)
+    return uniq[:n]
