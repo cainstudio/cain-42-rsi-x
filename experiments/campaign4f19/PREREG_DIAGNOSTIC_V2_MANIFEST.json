@@ -1,0 +1,6 @@
+{
+  "schema": "rsix.prereg_manifest.v1",
+  "file": "experiments/campaign4f19/PREREG_DIAGNOSTIC_V2.json",
+  "sha256": "f9f7dbe4416e61e83c65a55112d5749cfb3368aaba0cae7e959dc4b91449e961",
+  "independent_verify_match": true
+}

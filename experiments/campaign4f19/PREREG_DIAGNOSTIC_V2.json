@@ -1,0 +1,54 @@
+{
+  "schema": "rsix.prereg.diagnostic_v2.v0",
+  "title": "Stage 23.1.1 Diagnostic Replication: Guided vs Random Policy Discovery on Fresh Task Distribution",
+  "status": "FROZEN_BEFORE_NEW_EVAL",
+  "created_utc": "2026-12-22",
+  "starting_commit": "70a57b5",
+  "baseline_commit_evidence": "038d3dd",
+  "hypothesis": {
+    "primary": "On a fresh, previously-uninspected task distribution under matched episode-eval budget, GuidedPolicyDiscovery does not show a practically meaningful disadvantage versus RandomSearchPolicyDiscovery (confirm delta guided-random >= -0.02).",
+    "direction": "guided_minus_random confirm delta",
+    "diagnostic_rationale": "4F.18 showed guided underperformed random (delta -0.05894). Cause not confirmed (possible selection/screening noise, coverage, small N). This diagnostic tests whether the deficit persists on a fresh distribution; it does NOT claim guided is superior.",
+    "defensibility_note": "Diagnostic (not superiority) hypothesis. A superiority claim is not justified by existing evidence."
+  },
+  "baseline": {"name": "RandomSearchPolicyDiscovery", "code_ref": "improver/policy_search/search.py", "config": "existing default"},
+  "candidate": {"name": "GuidedPolicyDiscovery", "code_ref": "improver/policy_search/search.py", "config": "existing default (no tuning on exposed 4F.18 holdout)"},
+  "primary_outcome": {"metric": "confirm_delta_guided_minus_random_mean", "direction": "higher_is_better", "sesoi": -0.02, "sesoi_justification": "0.02 is minimum practically meaningful policy-yield delta used in prior pilot context; deficit beyond -0.02 indicates practically meaningful disadvantage."},
+  "evaluation": {
+    "freshness": "NEW salt and NEW seeds; different generated task distribution from 4F.18 (which used SALT RSIX-C4-DEV-2026-12-20, seeds [7,8], transfer [11,22,33]).",
+    "salt": "RSIX-C4-DIAG-V2-2026-12-23",
+    "discovery_seeds": [101, 103],
+    "holdout_seeds": [211, 223, 227],
+    "n_trials": 10,
+    "n_candidates": 8,
+    "episodes_per_candidate": 2,
+    "confirm_episodes": 2,
+    "contamination_controls": ["No reuse of 4F.18 holdout tasks/seeds", "Prereg hash frozen before running evaluation", "No threshold changes after results", "Raw per-trial results preserved"]
+  },
+  "statistics": {
+    "bootstrap_rng": "Python random.Random (Mersenne Twister) as in stdlib",
+    "bootstrap_seed": 0,
+    "bootstrap_samples": 4000,
+    "resampling_unit": "trial-level paired delta",
+    "confidence_interval": "percentile 95% (alpha=0.05, lo=index alpha/2*n, hi=index (1-alpha/2)*n-1 on sorted samples)",
+    "hypothesis_test": "one-sided p = fraction of bootstrap means <= sesoi for disadvantage test; report also p(<=0)",
+    "multiplicity_correction": "single primary outcome; no multiplicity correction required (if secondary outcomes reported, label exploratory)",
+    "rounding": "report raw floats; comparisons at full precision"
+  },
+  "budgets": {
+    "max_wall_clock_seconds": 900,
+    "max_trials": 10,
+    "max_episode_evals_per_method_per_trial": 18,
+    "equal_budget_required": true,
+    "enforcement_note": "Receipt declares limits; OS-level hard enforcement NOT guaranteed in this environment (declared-only unless separately enforced)."
+  },
+  "decision_rules": {
+    "SUPPORTED": "confirm delta mean >= -0.02 AND 95% CI lower bound >= -0.05 (no practically meaningful disadvantage)",
+    "NOT_SUPPORTED": "confirm delta mean < -0.02 AND 95% CI upper bound < 0.0 (guided practically worse)",
+    "INCONCLUSIVE": "neither SUPPORTED nor NOT_SUPPORTED",
+    "INVALID": "protocol violation, contamination, budget breach, missing raw data, or unauthorized execution"
+  },
+  "stopping_rules": {"fixed_trials": 10, "no_early_stop_for_outcome": true},
+  "exclusion_rules": ["exclude only trials with missing/corrupt raw record; report all exclusions; zero exclusions expected"],
+  "provenance": {"repo": "cainstudio/cain-42-rsi-x", "branch": "stage19-full-rsi-closure-2026-12-22", "starting_commit": "70a57b5"}
+}
