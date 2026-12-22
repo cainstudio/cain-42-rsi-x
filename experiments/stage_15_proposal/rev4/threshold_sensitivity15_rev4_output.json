@@ -1,0 +1,204 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "tau_proposed": 0.147,
+ "tau_status": "PROPOSED",
+ "tau_by_convention": {
+  "even_12|alpha0.05|power0.5|N192": 0.1115,
+  "even_12|alpha0.05|power0.8|N192": 0.1479,
+  "even_12|alpha0.05|power0.9|N192": 0.1661,
+  "even_12|alpha0.01|power0.5|N192": 0.1381,
+  "even_12|alpha0.01|power0.8|N192": 0.1726,
+  "even_12|alpha0.01|power0.9|N192": 0.1902,
+  "concentrated_2|alpha0.05|power0.5|N192": 0.0455,
+  "concentrated_2|alpha0.05|power0.8|N192": 0.0604,
+  "concentrated_2|alpha0.05|power0.9|N192": 0.0678,
+  "concentrated_2|alpha0.01|power0.5|N192": 0.0564,
+  "concentrated_2|alpha0.01|power0.8|N192": 0.0705,
+  "concentrated_2|alpha0.01|power0.9|N192": 0.0777,
+  "stratified_5_modes|alpha0.05|power0.5|N192": 0.1578,
+  "stratified_5_modes|alpha0.05|power0.8|N192": 0.2023,
+  "stratified_5_modes|alpha0.05|power0.9|N192": 0.2239,
+  "stratified_5_modes|alpha0.01|power0.5|N192": 0.1914,
+  "stratified_5_modes|alpha0.01|power0.8|N192": 0.2324,
+  "stratified_5_modes|alpha0.01|power0.9|N192": 0.2528,
+  "even_12|alpha0.05|power0.8|N96": 0.2092,
+  "even_12|alpha0.05|power0.8|N144": 0.1708,
+  "even_12|alpha0.05|power0.8|N288": 0.1208,
+  "even_12|alpha0.05|power0.8|N384": 0.1046
+ },
+ "tau_range_all_conventions": [
+  0.0455,
+  0.2528
+ ],
+ "tau_range_alpha0.05_N192_noncentrated": [
+  0.1115,
+  0.2239
+ ],
+ "rev3_tau_reproduced_by_ncx2": 0.1479,
+ "stage13_shrunk_D": {
+  "n": 32,
+  "values": [
+   0.2537,
+   0.2069,
+   0.2848,
+   0.203,
+   0.3102,
+   0.2382,
+   0.2335,
+   0.3114,
+   0.2062,
+   0.3,
+   0.354,
+   0.219,
+   0.2721,
+   0.3059,
+   0.3007,
+   0.2555,
+   0.1878,
+   0.2528,
+   0.2706,
+   0.3107,
+   0.3108,
+   0.2269,
+   0.2397,
+   0.3467,
+   0.314,
+   0.3364,
+   0.3158,
+   0.1773,
+   0.281,
+   0.3508,
+   0.2841,
+   0.3383
+  ],
+  "median": 0.28255,
+  "min": 0.1773,
+  "max": 0.354
+ },
+ "stage13_shrunk_D_half_learning": {
+  "values": [
+   0.1859,
+   0.1436,
+   0.1836,
+   0.1388,
+   0.2112,
+   0.1679,
+   0.1514,
+   0.2171,
+   0.1419,
+   0.222,
+   0.2689,
+   0.1269,
+   0.1633,
+   0.2071,
+   0.2136,
+   0.1644,
+   0.1297,
+   0.1572,
+   0.1882,
+   0.228,
+   0.201,
+   0.1494,
+   0.1528,
+   0.2472,
+   0.2141,
+   0.2357,
+   0.2042,
+   0.1187,
+   0.1955,
+   0.2386,
+   0.1924,
+   0.236
+  ],
+  "median": 0.1903,
+  "min": 0.1187,
+  "max": 0.2689
+ },
+ "eligibility_by_tau": {
+  "as_measured": {
+   "0.1": {
+    "share_ge_tau": 1.0,
+    "p_rule_passes_bootstrap_n131": 1.0
+   },
+   "0.112": {
+    "share_ge_tau": 1.0,
+    "p_rule_passes_bootstrap_n131": 1.0
+   },
+   "0.125": {
+    "share_ge_tau": 1.0,
+    "p_rule_passes_bootstrap_n131": 1.0
+   },
+   "0.147": {
+    "share_ge_tau": 1.0,
+    "p_rule_passes_bootstrap_n131": 1.0
+   },
+   "0.175": {
+    "share_ge_tau": 1.0,
+    "p_rule_passes_bootstrap_n131": 1.0
+   },
+   "0.2": {
+    "share_ge_tau": 0.938,
+    "p_rule_passes_bootstrap_n131": 1.0
+   },
+   "0.202": {
+    "share_ge_tau": 0.938,
+    "p_rule_passes_bootstrap_n131": 1.0
+   },
+   "0.225": {
+    "share_ge_tau": 0.812,
+    "p_rule_passes_bootstrap_n131": 1.0
+   },
+   "0.25": {
+    "share_ge_tau": 0.688,
+    "p_rule_passes_bootstrap_n131": 0.965
+   }
+  },
+  "half_learning": {
+   "0.1": {
+    "share_ge_tau": 1.0,
+    "p_rule_passes_bootstrap_n131": 1.0
+   },
+   "0.112": {
+    "share_ge_tau": 1.0,
+    "p_rule_passes_bootstrap_n131": 1.0
+   },
+   "0.125": {
+    "share_ge_tau": 0.969,
+    "p_rule_passes_bootstrap_n131": 1.0
+   },
+   "0.147": {
+    "share_ge_tau": 0.812,
+    "p_rule_passes_bootstrap_n131": 1.0
+   },
+   "0.175": {
+    "share_ge_tau": 0.594,
+    "p_rule_passes_bootstrap_n131": 0.531
+   },
+   "0.2": {
+    "share_ge_tau": 0.438,
+    "p_rule_passes_bootstrap_n131": 0.0
+   },
+   "0.202": {
+    "share_ge_tau": 0.406,
+    "p_rule_passes_bootstrap_n131": 0.0
+   },
+   "0.225": {
+    "share_ge_tau": 0.188,
+    "p_rule_passes_bootstrap_n131": 0.0
+   },
+   "0.25": {
+    "share_ge_tau": 0.031,
+    "p_rule_passes_bootstrap_n131": 0.0
+   }
+  }
+ },
+ "k_min": {
+  "131": 78,
+  "125": 74,
+  "118": 71,
+  "105": 64,
+  "82": 51
+ },
+ "consequence_if_rule_fails": "Part III (H6a-c, H7, H8) is NOT TESTABLE. No Part III verdict is issued, the D distribution and all recipient outcomes are reported descriptively, and the result may not be re-analysed with a lower tau or a subset of donors.",
+ "caveat": "Stage 13 donors learned with single-step proposals only. Stage 15 donors (A1B1C1, zero multi-step credit under the X12 default) may learn from fewer credit events; the half_learning rows are a crude bound, not a forecast."
+}

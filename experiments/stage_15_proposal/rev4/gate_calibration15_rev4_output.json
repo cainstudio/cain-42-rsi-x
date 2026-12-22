@@ -1,0 +1,187 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "sims_per_cell": 3000,
+ "acceptance_rule_operating_characteristics": {
+  "L40_m10_N400|rho=0.0": {
+   "p=0.02": {
+    "P_accept_naive_CP": 0.937,
+    "P_accept_deff_CP": 0.934
+   },
+   "p=0.03": {
+    "P_accept_naive_CP": 0.577,
+    "P_accept_deff_CP": 0.569
+   },
+   "p=0.05": {
+    "P_accept_naive_CP": 0.039,
+    "P_accept_deff_CP": 0.038
+   }
+  },
+  "L40_m10_N400|rho=0.05": {
+   "p=0.02": {
+    "P_accept_naive_CP": 0.905,
+    "P_accept_deff_CP": 0.829
+   },
+   "p=0.03": {
+    "P_accept_naive_CP": 0.57,
+    "P_accept_deff_CP": 0.495
+   },
+   "p=0.05": {
+    "P_accept_naive_CP": 0.068,
+    "P_accept_deff_CP": 0.06
+   }
+  },
+  "L40_m10_N400|rho=0.15": {
+   "p=0.02": {
+    "P_accept_naive_CP": 0.852,
+    "P_accept_deff_CP": 0.621
+   },
+   "p=0.03": {
+    "P_accept_naive_CP": 0.589,
+    "P_accept_deff_CP": 0.38
+   },
+   "p=0.05": {
+    "P_accept_naive_CP": 0.124,
+    "P_accept_deff_CP": 0.073
+   }
+  },
+  "L80_m5_N400|rho=0.0": {
+   "p=0.02": {
+    "P_accept_naive_CP": 0.938,
+    "P_accept_deff_CP": 0.929
+   },
+   "p=0.03": {
+    "P_accept_naive_CP": 0.571,
+    "P_accept_deff_CP": 0.556
+   },
+   "p=0.05": {
+    "P_accept_naive_CP": 0.035,
+    "P_accept_deff_CP": 0.032
+   }
+  },
+  "L80_m5_N400|rho=0.05": {
+   "p=0.02": {
+    "P_accept_naive_CP": 0.918,
+    "P_accept_deff_CP": 0.863
+   },
+   "p=0.03": {
+    "P_accept_naive_CP": 0.568,
+    "P_accept_deff_CP": 0.493
+   },
+   "p=0.05": {
+    "P_accept_naive_CP": 0.045,
+    "P_accept_deff_CP": 0.036
+   }
+  },
+  "L80_m5_N400|rho=0.15": {
+   "p=0.02": {
+    "P_accept_naive_CP": 0.893,
+    "P_accept_deff_CP": 0.747
+   },
+   "p=0.03": {
+    "P_accept_naive_CP": 0.568,
+    "P_accept_deff_CP": 0.399
+   },
+   "p=0.05": {
+    "P_accept_naive_CP": 0.083,
+    "P_accept_deff_CP": 0.054
+   }
+  },
+  "L100_m8_N800|rho=0.0": {
+   "p=0.02": {
+    "P_accept_naive_CP": 0.999,
+    "P_accept_deff_CP": 0.999
+   },
+   "p=0.03": {
+    "P_accept_naive_CP": 0.868,
+    "P_accept_deff_CP": 0.859
+   },
+   "p=0.05": {
+    "P_accept_naive_CP": 0.038,
+    "P_accept_deff_CP": 0.037
+   }
+  },
+  "L100_m8_N800|rho=0.05": {
+   "p=0.02": {
+    "P_accept_naive_CP": 0.993,
+    "P_accept_deff_CP": 0.982
+   },
+   "p=0.03": {
+    "P_accept_naive_CP": 0.841,
+    "P_accept_deff_CP": 0.742
+   },
+   "p=0.05": {
+    "P_accept_naive_CP": 0.058,
+    "P_accept_deff_CP": 0.039
+   }
+  },
+  "L100_m8_N800|rho=0.15": {
+   "p=0.02": {
+    "P_accept_naive_CP": 0.983,
+    "P_accept_deff_CP": 0.902
+   },
+   "p=0.03": {
+    "P_accept_naive_CP": 0.795,
+    "P_accept_deff_CP": 0.583
+   },
+   "p=0.05": {
+    "P_accept_naive_CP": 0.124,
+    "P_accept_deff_CP": 0.057
+   }
+  },
+  "L400_m1_N400|rho=0.0": {
+   "p=0.02": {
+    "P_accept_naive_CP": 0.944,
+    "P_accept_deff_CP": 0.944
+   },
+   "p=0.03": {
+    "P_accept_naive_CP": 0.579,
+    "P_accept_deff_CP": 0.579
+   },
+   "p=0.05": {
+    "P_accept_naive_CP": 0.037,
+    "P_accept_deff_CP": 0.037
+   }
+  },
+  "L400_m1_N400|rho=0.05": {
+   "p=0.02": {
+    "P_accept_naive_CP": 0.939,
+    "P_accept_deff_CP": 0.939
+   },
+   "p=0.03": {
+    "P_accept_naive_CP": 0.591,
+    "P_accept_deff_CP": 0.591
+   },
+   "p=0.05": {
+    "P_accept_naive_CP": 0.034,
+    "P_accept_deff_CP": 0.034
+   }
+  },
+  "L400_m1_N400|rho=0.15": {
+   "p=0.02": {
+    "P_accept_naive_CP": 0.935,
+    "P_accept_deff_CP": 0.935
+   },
+   "p=0.03": {
+    "P_accept_naive_CP": 0.566,
+    "P_accept_deff_CP": 0.566
+   },
+   "p=0.05": {
+    "P_accept_naive_CP": 0.032,
+    "P_accept_deff_CP": 0.032
+   }
+  }
+ },
+ "worst_P_accept_at_p0.05_with_clustering": {
+  "naive": 0.124,
+  "deff": 0.073
+ },
+ "false_reject_arm_cp_halfwidth_95": {
+  "q=0.2|n=100": 0.0826,
+  "q=0.2|n=200": 0.0577,
+  "q=0.2|n=400": 0.0404,
+  "q=0.5|n=100": 0.1017,
+  "q=0.5|n=200": 0.0713,
+  "q=0.5|n=400": 0.0501
+ },
+ "finding": "With independent generations (rho = 0) both rules are valid. With intra-lineage correlation, the naive Clopper-Pearson rule accepts a gate whose true null-retain rate is 0.05 with probability up to 0.124 (should be <= 0.05). The design-effect-adjusted rule reduces this but does not remove it (up to 0.073), because the intra-lineage correlation has to be estimated. Only one null generation per independent lineage (m = 1) is valid in every simulated case. Proposed (for the operator's decision): at least 400 null generations from at least 400 independent lineage contexts; if lineages must be reused, m <= 5 with the design-effect-adjusted bound, and the residual excess disclosed."
+}

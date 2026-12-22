@@ -1,0 +1,133 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "scope": "mechanism test with a TEST-ONLY synthetic domain; no Stage 15 sealed domain exists",
+ "n_tests": 31,
+ "n_pass": 31,
+ "n_not_run": 0,
+ "tests": [
+  {
+   "test": "seal publishes a 64-hex commitment",
+   "result": "PASS"
+  },
+  {
+   "test": "sealing the same domain twice is refused",
+   "result": "PASS"
+  },
+  {
+   "test": "evaluation without a signature is refused",
+   "result": "PASS"
+  },
+  {
+   "test": "authorization signed by a non-operator key is refused",
+   "result": "PASS"
+  },
+  {
+   "test": "expired authorization is refused",
+   "result": "PASS"
+  },
+  {
+   "test": "authorization for another domain is refused",
+   "result": "PASS"
+  },
+  {
+   "test": "an unseal authorization cannot be used to evaluate",
+   "result": "PASS"
+  },
+  {
+   "test": "evaluating a program other than the authorized one is refused",
+   "result": "PASS"
+  },
+  {
+   "test": "valid evaluation returns only n, mean, sd",
+   "result": "PASS"
+  },
+  {
+   "test": "evaluation result contains no sealed content",
+   "result": "PASS"
+  },
+  {
+   "test": "query budget is enforced",
+   "result": "PASS"
+  },
+  {
+   "test": "a reused request id is refused (replay)",
+   "result": "PASS"
+  },
+  {
+   "test": "evaluating an unknown domain is refused",
+   "result": "PASS"
+  },
+  {
+   "test": "unseal without operator authorization is refused",
+   "result": "PASS"
+  },
+  {
+   "test": "leak scan on clean development artifacts raises no flag",
+   "result": "PASS"
+  },
+  {
+   "test": "leak scan detects a planted canary",
+   "result": "PASS"
+  },
+  {
+   "test": "leak scan detects a copied sealed line",
+   "result": "PASS"
+  },
+  {
+   "test": "leak scan detects an exact copy of a sealed file",
+   "result": "PASS"
+  },
+  {
+   "test": "custody ledger verifies (chain and signatures)",
+   "result": "PASS"
+  },
+  {
+   "test": "ledger records refusals as well as grants",
+   "result": "PASS"
+  },
+  {
+   "test": "editing a ledger entry is detected",
+   "result": "PASS"
+  },
+  {
+   "test": "deleting a ledger entry is detected",
+   "result": "PASS"
+  },
+  {
+   "test": "reordering ledger entries is detected",
+   "result": "PASS"
+  },
+  {
+   "test": "ledger verification fails under another public key",
+   "result": "PASS"
+  },
+  {
+   "test": "unprivileged development UID cannot read a sealed file",
+   "result": "PASS"
+  },
+  {
+   "test": "unprivileged development UID cannot list the sealed store",
+   "result": "PASS"
+  },
+  {
+   "test": "unprivileged development UID cannot append to the custody ledger",
+   "result": "PASS"
+  },
+  {
+   "test": "positive control: development UID can read the public commitment",
+   "result": "PASS"
+  },
+  {
+   "test": "after authorized unsealing, anyone can verify the published commitment",
+   "result": "PASS"
+  },
+  {
+   "test": "a modified unsealed file fails the commitment check",
+   "result": "PASS"
+  },
+  {
+   "test": "ledger still verifies after all operations",
+   "result": "PASS"
+  }
+ ]
+}

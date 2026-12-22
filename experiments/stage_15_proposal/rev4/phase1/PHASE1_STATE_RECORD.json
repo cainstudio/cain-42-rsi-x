@@ -1,0 +1,37 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "phase": "Phase 1: re-establish repository state from GitHub (fresh anonymous clone, no credentials, empty HOME)",
+ "date": "2026-12-22",
+ "remote_heads": {
+  "main": "7a138bed36880f92a1f70f0ff16bd1a6be408a74",
+  "campaign-governed-rsi-stage14-2026-12-21": "171aca5dc2006e7901f456578753026236a63076",
+  "campaign-governed-rsi-stage15-review-2026-12-21": "111107e78ef323bd7726e0e29b871917e8608242"
+ },
+ "main_note": "main moved 30f131b -> 353ef78 -> c706809 -> 7a138be on 2026-12-22 through user-requested README, investor-portal and evidence-index updates (documentation only; offline verifier 65/65 from an anonymous clone). Not part of rev4; rev4 does not touch main.",
+ "review_branch_ancestry": [
+  "111107e",
+  "56f836e",
+  "6ae7793",
+  "11ea7d6",
+  "8a0a6f8",
+  "33cfe2d",
+  "171aca5"
+ ],
+ "checks": {
+  "stage14_ancestor": true,
+  "verifier": true,
+  "rev3": true,
+  "rev2": true,
+  "s14": true,
+  "raw": true,
+  "heads": true
+ },
+ "rev3_verifier": {
+  "head": "111107e78ef323bd7726e0e29b871917e8608242",
+  "passed": 27,
+  "total": 27,
+  "wall_seconds": 454
+ },
+ "working_tree_clean_in_clone": true,
+ "result": "No discrepancy found; rev4 work started from 111107e."
+}

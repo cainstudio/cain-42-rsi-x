@@ -1,0 +1,26 @@
+== remote branches
+  origin/HEAD -> origin/main
+  origin/campaign-governed-rsi-stage14-2026-12-21
+  origin/campaign-governed-rsi-stage15-review-2026-12-21
+  origin/main
+== heads
+main 7a138bed36880f92a1f70f0ff16bd1a6be408a74
+campaign-governed-rsi-stage14-2026-12-21 171aca5dc2006e7901f456578753026236a63076
+campaign-governed-rsi-stage15-review-2026-12-21 111107e78ef323bd7726e0e29b871917e8608242
+== review ancestry
+111107e 56f836e Stage 15 rev3: record anonymous fresh-clone verifier run 2 (27/27 at 56f836e; raw GitHub 25/25
+56f836e 6ae7793 Stage 15 rev3: record local verifier run 1 (27/27 at 6ae7793) in audit history (REVIEW PROPOSA
+6ae7793 11ea7d6 Stage 15 rev3: corrections before freeze, independent-method audit, numerical validation, dedi
+11ea7d6 8a0a6f8 Stage 15 rev3: pre-commit donor-change measure D and tau rule before measuring any learned sta
+8a0a6f8 33cfe2d Stage 15 rev2: pre-publication self-audit, corrections, verifier and manifest (REVIEW PROPOSAL
+33cfe2d 171aca5 Stage 15 rev2: critical review of v1 proposal and preregistration hardening (UNFROZEN, UNAUTHO
+171aca5 is ancestor of review head
+rev3 verifier rc=0 wall=454s
+111107e78ef323bd7726e0e29b871917e8608242 27 / 27
+rev3 manifest OK
+rev2 manifest OK
+stage14 manifest OK
+raw GitHub rev3: 25/25 match
+0
+/tmp/claude-0/s/126682140618/scratchpad/rev4_phase1_1797902700
+

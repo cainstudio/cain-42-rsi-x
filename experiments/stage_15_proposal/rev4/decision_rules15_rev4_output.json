@@ -1,0 +1,373 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "rules": "(one comparison, true effect theta, estimate m, standard error se, two-sided level alpha):\n  A   SUPPORTED if t > t(1-alpha/2) in the preregistered direction. NO EFFECT if TOST at +/-SESOI passes.\n      Otherwise INCONCLUSIVE. Magnitude is reported, but SUPPORTED makes no claim that it reaches the SESOI.\n  B   (rev3 rule) SUPPORTED if significant AND m >= SESOI. TRIVIAL if significant AND m < SESOI. NO EFFECT by TOST.\n      Otherwise INCONCLUSIVE.\n  C   Confidence-interval zones. L, U = two-sided (1-alpha) CI; Le, Ue = (1-2alpha) CI used for equivalence.\n        MEANINGFUL         L >= SESOI (minimum-effect test: the effect is shown to be at least the SESOI)\n        POSITIVE-UNSIZED   L > 0, L < SESOI, U > SESOI (positive; meaningful size neither shown nor excluded)\n        NEGLIGIBLE         Le > -SESOI and Ue < SESOI (shown smaller than the SESOI in both directions)\n        TRIVIAL-POSITIVE   L > 0 and U <= SESOI (positive but shown below the SESOI)\n        INCONCLUSIVE       otherwise\n      C-strict: SUPPORTED = MEANINGFUL.  C-lenient: SUPPORTED = MEANINGFUL or POSITIVE-UNSIZED.\nConjunctive claims (R2, R5): SUPPORTED iff every component is SUPPORTED under the same rule.",
+ "sims_per_cell": 20000,
+ "scenarios": {
+  "H2a_n82": {
+   "n": 82,
+   "paired_sd": 0.0254,
+   "sesoi": 0.01,
+   "alpha_two_sided": 0.008333,
+   "components": 1,
+   "theta_0.0x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.0039,
+     "B": 0.0003,
+     "C-strict": 0.0,
+     "C-lenient": 0.0039
+    },
+    "verdict_distribution": {
+     "A:INCONCLUSIVE": 0.2617,
+     "A:NO EFFECT": 0.7344,
+     "A:SUPPORTED": 0.0039,
+     "B:INCONCLUSIVE": 0.2617,
+     "B:NO EFFECT": 0.7344,
+     "B:SUPPORTED": 0.0003,
+     "B:TRIVIAL": 0.0036,
+     "C:INCONCLUSIVE": 0.2617,
+     "C:NEGLIGIBLE": 0.7344,
+     "C:POSITIVE-UNSIZED": 0.0039
+    }
+   },
+   "theta_0.5x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.1877,
+     "B": 0.0368,
+     "C-strict": 0.0,
+     "C-lenient": 0.1877
+    },
+    "verdict_distribution": {
+     "A:INCONCLUSIVE": 0.5544,
+     "A:NO EFFECT": 0.2579,
+     "A:SUPPORTED": 0.1877,
+     "B:INCONCLUSIVE": 0.5544,
+     "B:NO EFFECT": 0.2579,
+     "B:SUPPORTED": 0.0368,
+     "B:TRIVIAL": 0.1509,
+     "C:INCONCLUSIVE": 0.5544,
+     "C:NEGLIGIBLE": 0.2579,
+     "C:POSITIVE-UNSIZED": 0.1877
+    }
+   },
+   "theta_1.0x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.8045,
+     "B": 0.5029,
+     "C-strict": 0.0053,
+     "C-lenient": 0.8045
+    },
+    "verdict_distribution": {
+     "A:INCONCLUSIVE": 0.1868,
+     "A:NO EFFECT": 0.0087,
+     "A:SUPPORTED": 0.8045,
+     "B:INCONCLUSIVE": 0.1868,
+     "B:NO EFFECT": 0.0087,
+     "B:SUPPORTED": 0.5029,
+     "B:TRIVIAL": 0.3016,
+     "C:INCONCLUSIVE": 0.1868,
+     "C:MEANINGFUL": 0.0053,
+     "C:NEGLIGIBLE": 0.0087,
+     "C:POSITIVE-UNSIZED": 0.7992
+    }
+   },
+   "theta_1.25x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.9578,
+     "B": 0.8116,
+     "C-strict": 0.0382,
+     "C-lenient": 0.9578
+    },
+    "verdict_distribution": {
+     "A:INCONCLUSIVE": 0.0413,
+     "A:NO EFFECT": 0.0008,
+     "A:SUPPORTED": 0.9578,
+     "B:INCONCLUSIVE": 0.0413,
+     "B:NO EFFECT": 0.0008,
+     "B:SUPPORTED": 0.8116,
+     "B:TRIVIAL": 0.1462,
+     "C:INCONCLUSIVE": 0.0413,
+     "C:MEANINGFUL": 0.0382,
+     "C:NEGLIGIBLE": 0.0008,
+     "C:POSITIVE-UNSIZED": 0.9196
+    }
+   },
+   "theta_1.5x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.9949,
+     "B": 0.9617,
+     "C-strict": 0.1835,
+     "C-lenient": 0.9949
+    },
+    "verdict_distribution": {
+     "A:INCONCLUSIVE": 0.0051,
+     "A:SUPPORTED": 0.9949,
+     "B:INCONCLUSIVE": 0.0051,
+     "B:SUPPORTED": 0.9617,
+     "B:TRIVIAL": 0.0331,
+     "C:INCONCLUSIVE": 0.0051,
+     "C:MEANINGFUL": 0.1835,
+     "C:POSITIVE-UNSIZED": 0.8114
+    }
+   },
+   "false_positive_P_SUPPORTED_at_zero": {
+    "A": 0.0039,
+    "B": 0.0003,
+    "C-strict": 0.0,
+    "C-lenient": 0.0039
+   },
+   "P_SUPPORTED_at_half_SESOI_trivial_effect": {
+    "A": 0.1877,
+    "B": 0.0368,
+    "C-strict": 0.0,
+    "C-lenient": 0.1877
+   },
+   "false_negative_1_minus_P_SUPPORTED_at_SESOI": {
+    "A": 0.1955,
+    "B": 0.4971,
+    "C-strict": 0.9947,
+    "C-lenient": 0.1955
+   }
+  },
+  "H3_main_effect_n82": {
+   "n": 82,
+   "paired_sd": 0.0127,
+   "sesoi": 0.01,
+   "alpha_two_sided": 0.005556,
+   "components": 1,
+   "theta_0.0x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.0029,
+     "B": 0.0,
+     "C-strict": 0.0,
+     "C-lenient": 0.0001
+    },
+    "verdict_distribution": {
+     "A:NO EFFECT": 0.9971,
+     "A:SUPPORTED": 0.0029,
+     "B:NO EFFECT": 0.9971,
+     "B:TRIVIAL": 0.0029,
+     "C:NEGLIGIBLE": 0.9971,
+     "C:POSITIVE-UNSIZED": 0.0001,
+     "C:TRIVIAL-POSITIVE": 0.0029
+    }
+   },
+   "theta_0.5x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.7604,
+     "B": 0.0,
+     "C-strict": 0.0,
+     "C-lenient": 0.236
+    },
+    "verdict_distribution": {
+     "A:NO EFFECT": 0.2396,
+     "A:SUPPORTED": 0.7604,
+     "B:NO EFFECT": 0.2396,
+     "B:TRIVIAL": 0.7604,
+     "C:NEGLIGIBLE": 0.2396,
+     "C:POSITIVE-UNSIZED": 0.236,
+     "C:TRIVIAL-POSITIVE": 0.5244
+    }
+   },
+   "theta_1.0x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 1.0,
+     "B": 0.501,
+     "C-strict": 0.0037,
+     "C-lenient": 0.997
+    },
+    "verdict_distribution": {
+     "A:SUPPORTED": 1.0,
+     "B:SUPPORTED": 0.501,
+     "B:TRIVIAL": 0.499,
+     "C:MEANINGFUL": 0.0037,
+     "C:POSITIVE-UNSIZED": 0.9933,
+     "C:TRIVIAL-POSITIVE": 0.003
+    }
+   },
+   "theta_1.25x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 1.0,
+     "B": 0.9617,
+     "C-strict": 0.1512,
+     "C-lenient": 1.0
+    },
+    "verdict_distribution": {
+     "A:SUPPORTED": 1.0,
+     "B:SUPPORTED": 0.9617,
+     "B:TRIVIAL": 0.0382,
+     "C:MEANINGFUL": 0.1512,
+     "C:POSITIVE-UNSIZED": 0.8488
+    }
+   },
+   "theta_1.5x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 1.0,
+     "B": 0.9998,
+     "C-strict": 0.7603,
+     "C-lenient": 1.0
+    },
+    "verdict_distribution": {
+     "A:SUPPORTED": 1.0,
+     "B:SUPPORTED": 0.9998,
+     "B:TRIVIAL": 0.0002,
+     "C:MEANINGFUL": 0.7603,
+     "C:POSITIVE-UNSIZED": 0.2397
+    }
+   },
+   "false_positive_P_SUPPORTED_at_zero": {
+    "A": 0.0029,
+    "B": 0.0,
+    "C-strict": 0.0,
+    "C-lenient": 0.0001
+   },
+   "P_SUPPORTED_at_half_SESOI_trivial_effect": {
+    "A": 0.7604,
+    "B": 0.0,
+    "C-strict": 0.0,
+    "C-lenient": 0.236
+   },
+   "false_negative_1_minus_P_SUPPORTED_at_SESOI": {
+    "A": 0.0,
+    "B": 0.499,
+    "C-strict": 0.9963,
+    "C-lenient": 0.003
+   }
+  },
+  "R2_H4abc_n88": {
+   "n": 88,
+   "paired_sd": 0.0238,
+   "sesoi": 0.01,
+   "alpha_two_sided": 0.016667,
+   "components": 3,
+   "theta_0.0x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.0003,
+     "B": 0.0,
+     "C-strict": 0.0,
+     "C-lenient": 0.0003
+    }
+   },
+   "theta_0.5x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.1115,
+     "B": 0.0021,
+     "C-strict": 0.0,
+     "C-lenient": 0.1115
+    }
+   },
+   "theta_1.0x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.8424,
+     "B": 0.251,
+     "C-strict": 0.0004,
+     "C-lenient": 0.8424
+    }
+   },
+   "theta_1.25x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.9819,
+     "B": 0.6764,
+     "C-strict": 0.0091,
+     "C-lenient": 0.9819
+    }
+   },
+   "theta_1.5x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.9992,
+     "B": 0.9408,
+     "C-strict": 0.1171,
+     "C-lenient": 0.9992
+    }
+   },
+   "false_positive_P_SUPPORTED_at_zero": {
+    "A": 0.0003,
+    "B": 0.0,
+    "C-strict": 0.0,
+    "C-lenient": 0.0003
+   },
+   "P_SUPPORTED_at_half_SESOI_trivial_effect": {
+    "A": 0.1115,
+    "B": 0.0021,
+    "C-strict": 0.0,
+    "C-lenient": 0.1115
+   },
+   "false_negative_1_minus_P_SUPPORTED_at_SESOI": {
+    "A": 0.1576,
+    "B": 0.749,
+    "C-strict": 0.9996,
+    "C-lenient": 0.1576
+   }
+  },
+  "R5_H6abc_n131": {
+   "n": 131,
+   "paired_sd": 0.878,
+   "sesoi": 0.3,
+   "alpha_two_sided": 0.016667,
+   "components": 3,
+   "theta_0.0x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.0002,
+     "B": 0.0,
+     "C-strict": 0.0,
+     "C-lenient": 0.0002
+    }
+   },
+   "theta_0.5x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.1147,
+     "B": 0.0014,
+     "C-strict": 0.0,
+     "C-lenient": 0.1147
+    }
+   },
+   "theta_1.0x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.8393,
+     "B": 0.2528,
+     "C-strict": 0.0003,
+     "C-lenient": 0.8393
+    }
+   },
+   "theta_1.25x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.9809,
+     "B": 0.6674,
+     "C-strict": 0.01,
+     "C-lenient": 0.9809
+    }
+   },
+   "theta_1.5x_SESOI": {
+    "P_SUPPORTED": {
+     "A": 0.9991,
+     "B": 0.9385,
+     "C-strict": 0.1127,
+     "C-lenient": 0.9991
+    }
+   },
+   "false_positive_P_SUPPORTED_at_zero": {
+    "A": 0.0002,
+    "B": 0.0,
+    "C-strict": 0.0,
+    "C-lenient": 0.0002
+   },
+   "P_SUPPORTED_at_half_SESOI_trivial_effect": {
+    "A": 0.1147,
+    "B": 0.0014,
+    "C-strict": 0.0,
+    "C-lenient": 0.1147
+   },
+   "false_negative_1_minus_P_SUPPORTED_at_SESOI": {
+    "A": 0.1607,
+    "B": 0.7472,
+    "C-strict": 0.9997,
+    "C-lenient": 0.1607
+   }
+  }
+ },
+ "reading_guide": {
+  "A": "Highest power; at a true effect of half the SESOI it still says SUPPORTED often, so SUPPORTED means 'a positive effect exists', not 'a meaningful effect exists'.",
+  "B": "rev3 rule. Caps P(SUPPORTED) near 0.5 per comparison at a true effect equal to the SESOI, for any n; protects against declaring trivial effects meaningful.",
+  "C-strict": "SUPPORTED only when the CI excludes everything below the SESOI. Near alpha at a true effect equal to the SESOI; needs a true effect well above the SESOI or a much larger n.",
+  "C-lenient": "Equals A minus the cases where the CI shows the effect is below the SESOI. Close to A in power, with an explicit 'trivial' outcome."
+ }
+}

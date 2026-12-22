@@ -1,0 +1,70 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "n_components": 12,
+ "fail_safe_pass": 12,
+ "contracts_implemented_and_passing": 0,
+ "contracts_not_implemented": 12,
+ "components": [
+  {
+   "component": "factor_a_proposals",
+   "fail_safe_stop": "PASS",
+   "contract": "NOT IMPLEMENTED"
+  },
+  {
+   "component": "factor_b_dedup",
+   "fail_safe_stop": "PASS",
+   "contract": "NOT IMPLEMENTED"
+  },
+  {
+   "component": "factor_c_gate",
+   "fail_safe_stop": "PASS",
+   "contract": "NOT IMPLEMENTED"
+  },
+  {
+   "component": "fill_rule",
+   "fail_safe_stop": "PASS",
+   "contract": "NOT IMPLEMENTED"
+  },
+  {
+   "component": "build_libraries",
+   "fail_safe_stop": "PASS",
+   "contract": "NOT IMPLEMENTED"
+  },
+  {
+   "component": "overlap_near_duplicate",
+   "fail_safe_stop": "PASS",
+   "contract": "NOT IMPLEMENTED"
+  },
+  {
+   "component": "transplant",
+   "fail_safe_stop": "PASS",
+   "contract": "NOT IMPLEMENTED"
+  },
+  {
+   "component": "derange_theta",
+   "fail_safe_stop": "PASS",
+   "contract": "NOT IMPLEMENTED"
+  },
+  {
+   "component": "yoked_replay",
+   "fail_safe_stop": "PASS",
+   "contract": "NOT IMPLEMENTED"
+  },
+  {
+   "component": "theta_alpha",
+   "fail_safe_stop": "PASS",
+   "contract": "NOT IMPLEMENTED"
+  },
+  {
+   "component": "sealed_evaluation_adapter",
+   "fail_safe_stop": "PASS",
+   "contract": "NOT IMPLEMENTED"
+  },
+  {
+   "component": "analyse_part",
+   "fail_safe_stop": "PASS",
+   "contract": "NOT IMPLEMENTED"
+  }
+ ],
+ "status": "X7 OPEN: contracts and tests exist; no component is implemented."
+}

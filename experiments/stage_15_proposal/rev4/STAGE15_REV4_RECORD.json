@@ -1,0 +1,339 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "schema": "cain42.stage15.rev4.record.v1",
+ "base_commit": "111107e78ef323bd7726e0e29b871917e8608242",
+ "status_lines": {
+  "AGI": "NOT ESTABLISHED",
+  "RSI": "EXPERIMENTAL",
+  "LEVEL E": "NOT ESTABLISHED",
+  "SECOND-ORDER RSI": "NOT SUPPORTED",
+  "INDEPENDENT EXTERNAL REPLICATION": "NOT ESTABLISHED"
+ },
+ "authorization": {
+  "freeze": "NOT AUTHORIZED",
+  "grant": "NOT AUTHORIZED",
+  "pilot": "NOT AUTHORIZED",
+  "confirmatory": "NOT AUTHORIZED",
+  "experiments_run_in_rev4": 0,
+  "oracle_runs_in_rev4": 0
+ },
+ "readiness": {
+  "pilot_ready_for_authorization": false,
+  "confirmatory_ready_for_preregistration": false
+ },
+ "human_review": {
+  "external_reviewers": 0,
+  "independent_operators": 0,
+  "domain_authors": 0
+ },
+ "blockers": [
+  {
+   "id": "X1",
+   "title": "Sealed evaluation domains do not exist",
+   "type": "BLOCKER",
+   "status": "OPEN",
+   "evidence": [
+    "custody15.py",
+    "test_custody15_output.json",
+    "STAGE15_SEALED_DOMAIN_CUSTODY.md"
+   ],
+   "closes_when": "Independent domain author generates >= 4 domains on an operator-controlled custodian host; commitments published; operator signs",
+   "who": "operator, domain author",
+   "key_numbers": {
+    "custody_tests_pass": 31,
+    "custody_tests_total": 31,
+    "custody_tests_not_run": 0,
+    "sealed_domains_existing": 0
+   }
+  },
+  {
+   "id": "X2",
+   "title": "No independent human operator",
+   "type": "BLOCKER",
+   "status": "OPEN",
+   "evidence": [
+    "STAGE15_OPERATOR_REQUIREMENTS.md"
+   ],
+   "closes_when": "A qualifying person accepts in writing, publishes key and conflict statement, signs first record",
+   "who": "project owner",
+   "key_numbers": {
+    "operators_identified": 0,
+    "signed_records": 0
+   }
+  },
+  {
+   "id": "X3",
+   "title": "No external scientific review",
+   "type": "BLOCKER",
+   "status": "OPEN",
+   "evidence": [
+    "STAGE15_EXTERNAL_REVIEW_PACKAGE.md"
+   ],
+   "closes_when": "Qualified non-author completes the package; log published unedited",
+   "who": "project owner, reviewer",
+   "key_numbers": {
+    "external_reviews_completed": 0,
+    "review_log_entries": 0
+   }
+  },
+  {
+   "id": "X4",
+   "title": "Meaning of SUPPORTED not decided",
+   "type": "BLOCKER",
+   "status": "OPEN",
+   "evidence": [
+    "decision_rules15_rev4_output.json",
+    "STAGE15_DECISION_RULE_COMPARISON.md"
+   ],
+   "closes_when": "Operator records a rule before preregistration",
+   "who": "operator",
+   "key_numbers": {
+    "R5_P_SUPPORTED_at_SESOI": {
+     "A": 0.8393,
+     "B": 0.2528,
+     "C-strict": 0.0003,
+     "C-lenient": 0.8393
+    }
+   }
+  },
+  {
+   "id": "X5",
+   "title": "Variance proxies from Stage 14",
+   "type": "MAJOR",
+   "status": "OPEN",
+   "evidence": [
+    "stat_audit15_rev4_output.json",
+    "STAGE15_PILOT_PROTOCOL.md"
+   ],
+   "closes_when": "Authorized pilot (>= 40 replicates); n recomputed upward only",
+   "who": "operator",
+   "key_numbers": {
+    "inputs_match_rev3": true,
+    "p_n_exceeds_cap_m20": 0.289,
+    "p_n_exceeds_cap_m40": 0.102
+   }
+  },
+  {
+   "id": "X6",
+   "title": "Gate false-retain rate not demonstrated",
+   "type": "BLOCKER",
+   "status": "OPEN",
+   "evidence": [
+    "gate_calibration15_rev4_output.json",
+    "STAGE15_GATE_CALIBRATION_PROTOCOL.md"
+   ],
+   "closes_when": "Calibration run under the protocol passes; false-reject reported",
+   "who": "operator, development team",
+   "key_numbers": {
+    "naive_rule_worst_P_accept_at_true_0.05": 0.124,
+    "deff_rule_worst_P_accept_at_true_0.05": 0.073
+   }
+  },
+  {
+   "id": "X7",
+   "title": "New code not implemented",
+   "type": "BLOCKER",
+   "status": "OPEN",
+   "evidence": [
+    "x7_contracts15.py",
+    "test_x7_contracts15_output.json"
+   ],
+   "closes_when": "Each component implemented and passing its contract and validation tests",
+   "who": "development team",
+   "key_numbers": {
+    "components": 12,
+    "fail_safe_pass": 12,
+    "implemented": 0
+   }
+  },
+  {
+   "id": "X8",
+   "title": "H8 two hop; R6; any second-order claim",
+   "type": "Scope limit",
+   "status": "NOT TESTABLE",
+   "evidence": [
+    "stat_audit15_rev4_output.json"
+   ],
+   "closes_when": "Budget increase and human-approved redesign",
+   "who": "project owner",
+   "key_numbers": {
+    "H8_power_n131": 0.321,
+    "H8_n_for_0.8": 361
+   }
+  },
+  {
+   "id": "X9",
+   "title": "Seed twins in only 2 of 8 Part I cells",
+   "type": "MINOR",
+   "status": "OPEN",
+   "evidence": [
+    "../rev3/13_UNRESOLVED_BLOCKERS.md"
+   ],
+   "closes_when": "Reviewer answer",
+   "who": "reviewer, owner"
+  },
+  {
+   "id": "X10",
+   "title": "Budget tier not authorized",
+   "type": "Decision",
+   "status": "OPEN",
+   "evidence": [
+    "../rev3/05_RESOURCE_BUDGET.md",
+    "STAGE15_PILOT_PROTOCOL.md"
+   ],
+   "closes_when": "Human authorizes a tier",
+   "who": "project owner",
+   "key_numbers": {
+    "part_I_M_runs": 21.45,
+    "full_programme_M_runs": 56.8,
+    "pilot_M_runs": 10.31
+   }
+  },
+  {
+   "id": "X11",
+   "title": "tau = 0.147 convention-dependent",
+   "type": "MAJOR",
+   "status": "OPEN",
+   "evidence": [
+    "threshold_sensitivity15_rev4_output.json",
+    "STAGE15_THRESHOLD_CREDIT_SIGNATURE_ANALYSES.md"
+   ],
+   "closes_when": "Operator confirms convention before any Stage 15 donor state is measured",
+   "who": "operator, reviewer",
+   "key_numbers": {
+    "tau": 0.147,
+    "tau_status": "PROPOSED",
+    "range_noncentrated_alpha0.05_N192": [
+     0.1115,
+     0.2239
+    ],
+    "half_learning_p_pass_at_0.147": 1.0,
+    "half_learning_p_pass_at_0.202": 0.0
+   }
+  },
+  {
+   "id": "X12",
+   "title": "Credit from multi-step mutations",
+   "type": "MINOR",
+   "status": "OPEN",
+   "evidence": [
+    "STAGE15_THRESHOLD_CREDIT_SIGNATURE_ANALYSES.md"
+   ],
+   "closes_when": "Independent approval before implementation",
+   "who": "operator",
+   "key_numbers": {
+    "recommendation_PROPOSED": "zero credit"
+   }
+  },
+  {
+   "id": "X13",
+   "title": "Library-overlap signature too coarse",
+   "type": "MODERATE",
+   "status": "OPEN",
+   "evidence": [
+    "signature15_rev4_output.json",
+    "STAGE15_THRESHOLD_CREDIT_SIGNATURE_ANALYSES.md"
+   ],
+   "closes_when": "Operator approves a signature; reviewer comments",
+   "who": "operator, reviewer",
+   "key_numbers": {
+    "n_primitives": 762,
+    "old_false_match_share": 0.3289,
+    "old_false_separation_share": 0.2041,
+    "hi_false_match_share": 0.1813,
+    "hi_false_separation_share": 0.0309
+   }
+  },
+  {
+   "id": "X14",
+   "title": "Multiplicity scope does not match the allocation (new)",
+   "type": "MAJOR",
+   "status": "OPEN",
+   "evidence": [
+    "stat_audit15_rev4_output.json"
+   ],
+   "closes_when": "Operator chooses a scope option",
+   "who": "operator, reviewer",
+   "key_numbers": {
+    "global_null_any_false_claim": 0.0412,
+    "least_favourable_directional_bound": 0.0667
+   }
+  },
+  {
+   "id": "X15",
+   "title": "Worst-case missing-data rule removes power (new)",
+   "type": "MAJOR",
+   "status": "OPEN",
+   "evidence": [
+    "stat_audit15_rev4_output.json"
+   ],
+   "closes_when": "Operator chooses keep or tipping-point analysis",
+   "who": "operator, reviewer",
+   "key_numbers": {
+    "H2a_power_missing_0.0": 0.8,
+    "H2a_power_missing_0.0125": 0.65,
+    "H2a_power_missing_0.025": 0.471,
+    "H2a_power_missing_0.05": 0.195
+   }
+  },
+  {
+   "id": "X16",
+   "title": "H2b and H5 underpowered (new)",
+   "type": "MAJOR",
+   "status": "OPEN",
+   "evidence": [
+    "stat_audit15_rev4_output.json"
+   ],
+   "closes_when": "Raise n or demote to secondary before freeze",
+   "who": "operator",
+   "key_numbers": {
+    "H2b_power_n82": 0.649,
+    "H2b_n_for_0.8": 107,
+    "R4_bounds": [
+     0.525,
+     0.652
+    ],
+    "H5_joint_n88": 0.569
+   }
+  }
+ ],
+ "blockers_closed_in_rev4": [],
+ "decisions": {
+  "made": [],
+  "pending_operator": [
+   "X4 verdict rule",
+   "X11 tau convention",
+   "X12 credit rule",
+   "X13 signature",
+   "X14 multiplicity scope",
+   "X15 missing-data rule",
+   "X16 sample sizes or demotion"
+  ]
+ },
+ "verification": {
+  "phase1": {
+   "rev3_verifier_anonymous_clone": "27/27",
+   "checks": {
+    "stage14_ancestor": true,
+    "verifier": true,
+    "rev3": true,
+    "rev2": true,
+    "s14": true,
+    "raw": true,
+    "heads": true
+   }
+  },
+  "numerics_rev4": "70/70",
+  "custody_tests": "31/31",
+  "x7_fail_safe": "12/12",
+  "rev3_power_agreement": {
+   "H2a_n82_power": true,
+   "H6abc_joint": true,
+   "H7": true,
+   "H8": true,
+   "H8_n": true,
+   "R2_joint_n88": true
+  },
+  "post_publication": "recorded separately in rev4_audit_history/ after the push"
+ }
+}

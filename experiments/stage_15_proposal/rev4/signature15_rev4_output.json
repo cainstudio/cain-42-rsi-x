@@ -1,0 +1,179 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "stage13_library_primitives": {
+  "label": "Stage 13 library primitives (all unique)",
+  "n_items": 762,
+  "n_pairs_examined": 289941,
+  "distinct_12pos_signatures": 274,
+  "pairs_with_identical_12pos_signature": 6540,
+  "old_rule_d_le_1_of_12": {
+   "predicted_dup_and_functional_dup": 6569,
+   "predicted_dup_but_functionally_different": 3219,
+   "functional_dup_but_separated": 1685,
+   "both_different": 278468,
+   "false_match_share_of_predicted_dups": 0.3289,
+   "false_separation_share_of_functional_dups": 0.2041,
+   "false_match_rate_per_functionally_different_pair": 0.011428
+  },
+  "hi_res_rule": {
+   "predicted_dup_and_functional_dup": 7999,
+   "predicted_dup_but_functionally_different": 1771,
+   "functional_dup_but_separated": 255,
+   "both_different": 279916,
+   "false_match_share_of_predicted_dups": 0.1813,
+   "false_separation_share_of_functional_dups": 0.0309,
+   "false_match_rate_per_functionally_different_pair": 0.006287
+  },
+  "functional_similarity_of_old_rule_matches": {
+   "n": 9788,
+   "min": 0.493,
+   "median": 0.999
+  },
+  "per_position_entropy_bits_max_3.32": [
+   2.34,
+   2.527,
+   2.308,
+   2.571,
+   2.04,
+   2.453,
+   2.452,
+   2.017,
+   2.491,
+   2.593,
+   2.623,
+   2.581
+  ]
+ },
+ "random_uniform": {
+  "label": "random expressions, uniform operators",
+  "n_items": 400,
+  "n_pairs_examined": 40000,
+  "distinct_12pos_signatures": 166,
+  "pairs_with_identical_12pos_signature": 1372,
+  "old_rule_d_le_1_of_12": {
+   "predicted_dup_and_functional_dup": 1478,
+   "predicted_dup_but_functionally_different": 184,
+   "functional_dup_but_separated": 65,
+   "both_different": 38273,
+   "false_match_share_of_predicted_dups": 0.1107,
+   "false_separation_share_of_functional_dups": 0.0421,
+   "false_match_rate_per_functionally_different_pair": 0.004785
+  },
+  "hi_res_rule": {
+   "predicted_dup_and_functional_dup": 1535,
+   "predicted_dup_but_functionally_different": 207,
+   "functional_dup_but_separated": 8,
+   "both_different": 38250,
+   "false_match_share_of_predicted_dups": 0.1188,
+   "false_separation_share_of_functional_dups": 0.0052,
+   "false_match_rate_per_functionally_different_pair": 0.005383
+  },
+  "functional_similarity_of_old_rule_matches": {
+   "n": 1662,
+   "min": 0.497,
+   "median": 1.0
+  },
+  "per_position_entropy_bits_max_3.32": [
+   2.482,
+   2.595,
+   2.465,
+   2.631,
+   2.269,
+   2.496,
+   2.586,
+   2.48,
+   2.394,
+   2.535,
+   2.834,
+   2.761
+  ]
+ },
+ "random_max_heavy": {
+  "label": "random expressions, 'max' binop dominant",
+  "n_items": 400,
+  "n_pairs_examined": 40000,
+  "distinct_12pos_signatures": 102,
+  "pairs_with_identical_12pos_signature": 2214,
+  "old_rule_d_le_1_of_12": {
+   "predicted_dup_and_functional_dup": 2156,
+   "predicted_dup_but_functionally_different": 359,
+   "functional_dup_but_separated": 241,
+   "both_different": 37244,
+   "false_match_share_of_predicted_dups": 0.1427,
+   "false_separation_share_of_functional_dups": 0.1005,
+   "false_match_rate_per_functionally_different_pair": 0.009547
+  },
+  "hi_res_rule": {
+   "predicted_dup_and_functional_dup": 2395,
+   "predicted_dup_but_functionally_different": 459,
+   "functional_dup_but_separated": 2,
+   "both_different": 37144,
+   "false_match_share_of_predicted_dups": 0.1608,
+   "false_separation_share_of_functional_dups": 0.0008,
+   "false_match_rate_per_functionally_different_pair": 0.012206
+  },
+  "functional_similarity_of_old_rule_matches": {
+   "n": 2515,
+   "min": 0.477,
+   "median": 1.0
+  },
+  "per_position_entropy_bits_max_3.32": [
+   2.181,
+   2.378,
+   2.016,
+   2.353,
+   1.921,
+   2.347,
+   2.235,
+   2.169,
+   2.083,
+   2.317,
+   2.676,
+   2.392
+  ]
+ },
+ "random_m_feature_heavy": {
+  "label": "random expressions, feature 'm' dominant",
+  "n_items": 400,
+  "n_pairs_examined": 40000,
+  "distinct_12pos_signatures": 68,
+  "pairs_with_identical_12pos_signature": 13602,
+  "old_rule_d_le_1_of_12": {
+   "predicted_dup_and_functional_dup": 13607,
+   "predicted_dup_but_functionally_different": 367,
+   "functional_dup_but_separated": 723,
+   "both_different": 25303,
+   "false_match_share_of_predicted_dups": 0.0263,
+   "false_separation_share_of_functional_dups": 0.0505,
+   "false_match_rate_per_functionally_different_pair": 0.014297
+  },
+  "hi_res_rule": {
+   "predicted_dup_and_functional_dup": 14330,
+   "predicted_dup_but_functionally_different": 2,
+   "functional_dup_but_separated": 0,
+   "both_different": 25668,
+   "false_match_share_of_predicted_dups": 0.0001,
+   "false_separation_share_of_functional_dups": 0.0,
+   "false_match_rate_per_functionally_different_pair": 7.8e-05
+  },
+  "functional_similarity_of_old_rule_matches": {
+   "n": 13974,
+   "min": 0.454,
+   "median": 1.0
+  },
+  "per_position_entropy_bits_max_3.32": [
+   1.592,
+   1.643,
+   1.592,
+   1.675,
+   1.672,
+   1.668,
+   1.496,
+   1.533,
+   1.524,
+   1.583,
+   1.727,
+   1.631
+  ]
+ }
+}

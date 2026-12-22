@@ -1,0 +1,545 @@
+{
+ "marking": "REVIEW PROPOSAL — NOT FROZEN — NOT AUTHORIZED",
+ "method": "",
+ "inputs_rederived": {
+  "n_rows": 96,
+  "paired_sd_cumulative_confirmed_gain": {
+   "C_EMPTY-C_REPRO": 0.0241,
+   "C_EMPTY-C_SCR": 0.0254,
+   "C_REPRO-C_SCR": 0.0238
+  },
+  "paired_sd_confirmed_retains_gain_gt_0": {
+   "C_EMPTY-C_REPRO": 0.7803,
+   "C_EMPTY-C_SCR": 0.7513,
+   "C_REPRO-C_SCR": 0.8776
+  },
+  "paired_sd_confirmed_retains_gain_gt_0.02": {
+   "C_EMPTY-C_REPRO": 0.568,
+   "C_EMPTY-C_SCR": 0.568,
+   "C_REPRO-C_SCR": 0.508
+  },
+  "SD_I_used": 0.0254,
+  "SD_II_used": 0.0238,
+  "SD_R_used": 0.8776,
+  "matches_rev3_inputs": true,
+  "observation": "rev3's retain SD (0.878) counts a retain as confirmed when its confirm-suite gain is > 0. Stage 15 counts it as truth-confirmed only when the gain is > 0.02, which on the same Stage 14 rows gives a paired SD of at most 0.568. The 0.878 proxy is therefore conservative for the SD, but counts under the 0.02 rule are sparser (more zeros), so the normal approximation is less accurate."
+ },
+ "single_test_power": {
+  "H2a_gain_g4_to_g12": {
+   "n": 82,
+   "paired_sd": 0.0254,
+   "sesoi": 0.01,
+   "alpha_two_sided": 0.008333,
+   "note": "Part I simple contrast A1B1C1 vs A0B0C0",
+   "sd_x1.0": {
+    "power_normal": 0.805,
+    "power_exact_sim": 0.803
+   },
+   "sd_x1.25": {
+    "power_normal": 0.559,
+    "power_exact_sim": 0.56
+   },
+   "sd_x1.5": {
+    "power_normal": 0.372,
+    "power_exact_sim": 0.377
+   },
+   "n_for_power_0.8": {
+    "sd_x1.0": 82,
+    "sd_x1.25": 126
+   }
+  },
+  "H2b_second_or_later_retains": {
+   "n": 82,
+   "paired_sd": 0.8776,
+   "sesoi": 0.3,
+   "alpha_two_sided": 0.008333,
+   "note": "retain-count SD proxy 0.878 (Part III proxy; no Part I retain SD exists)",
+   "sd_x1.0": {
+    "power_normal": 0.652,
+    "power_exact_sim": 0.649
+   },
+   "sd_x1.25": {
+    "power_normal": 0.41,
+    "power_exact_sim": 0.418
+   },
+   "sd_x1.5": {
+    "power_normal": 0.261,
+    "power_exact_sim": 0.269
+   },
+   "n_for_power_0.8": {
+    "sd_x1.0": 107,
+    "sd_x1.25": 165
+   }
+  },
+  "H3_main_effect_worst_Holm_step": {
+   "n": 82,
+   "paired_sd": 0.0127,
+   "sesoi": 0.01,
+   "alpha_two_sided": 0.005556,
+   "note": "main-effect contrast: cell SD SD_I/sqrt2, contrast of 4 vs 4 cells -> SD_I/2",
+   "sd_x1.0": {
+    "power_normal": 1.0,
+    "power_exact_sim": 1.0
+   },
+   "sd_x1.25": {
+    "power_normal": 0.998,
+    "power_exact_sim": 0.997
+   },
+   "sd_x1.5": {
+    "power_normal": 0.972,
+    "power_exact_sim": 0.97
+   },
+   "n_for_power_0.8": {
+    "sd_x1.0": 25,
+    "sd_x1.25": 37
+   }
+  },
+  "H4_single_component": {
+   "n": 88,
+   "paired_sd": 0.0238,
+   "sesoi": 0.01,
+   "alpha_two_sided": 0.016667,
+   "note": "one of H4a-c",
+   "sd_x1.0": {
+    "power_normal": 0.933,
+    "power_exact_sim": 0.93
+   },
+   "sd_x1.25": {
+    "power_normal": 0.762,
+    "power_exact_sim": 0.762
+   },
+   "sd_x1.5": {
+    "power_normal": 0.574,
+    "power_exact_sim": 0.578
+   },
+   "n_for_power_0.8": {
+    "sd_x1.0": 62,
+    "sd_x1.25": 96
+   }
+  },
+  "H5_single_component": {
+   "n": 88,
+   "paired_sd": 0.8776,
+   "sesoi": 0.3,
+   "alpha_two_sided": 0.016667,
+   "note": "retains on sealed set A; SD proxy 0.878",
+   "sd_x1.0": {
+    "power_normal": 0.778,
+    "power_exact_sim": 0.777
+   },
+   "sd_x1.25": {
+    "power_normal": 0.549,
+    "power_exact_sim": 0.551
+   },
+   "sd_x1.5": {
+    "power_normal": 0.381,
+    "power_exact_sim": 0.384
+   },
+   "n_for_power_0.8": {
+    "sd_x1.0": 93,
+    "sd_x1.25": 143
+   }
+  },
+  "H6_single_component": {
+   "n": 131,
+   "paired_sd": 0.8776,
+   "sesoi": 0.3,
+   "alpha_two_sided": 0.016667,
+   "note": "one of H6a-c",
+   "sd_x1.0": {
+    "power_normal": 0.932,
+    "power_exact_sim": 0.929
+   },
+   "sd_x1.25": {
+    "power_normal": 0.759,
+    "power_exact_sim": 0.76
+   },
+   "sd_x1.5": {
+    "power_normal": 0.573,
+    "power_exact_sim": 0.572
+   },
+   "n_for_power_0.8": {
+    "sd_x1.0": 93,
+    "sd_x1.25": 143
+   }
+  },
+  "H7_dose_slope": {
+   "n": 131,
+   "paired_sd": 0.8391,
+   "sesoi": 0.3,
+   "alpha_two_sided": 0.016667,
+   "note": "per-donor OLS slope over alpha in {0,.25,.5,1}",
+   "sd_x1.0": {
+    "power_normal": 0.952,
+    "power_exact_sim": 0.949
+   },
+   "sd_x1.25": {
+    "power_normal": 0.802,
+    "power_exact_sim": 0.801
+   },
+   "sd_x1.5": {
+    "power_normal": 0.619,
+    "power_exact_sim": 0.619
+   },
+   "n_for_power_0.8": {
+    "sd_x1.0": 85,
+    "sd_x1.25": 131
+   }
+  },
+  "H8_two_hop": {
+   "n": 131,
+   "paired_sd": 0.8776,
+   "sesoi": 0.15,
+   "alpha_two_sided": 0.016667,
+   "note": "estimation only in rev3; hop-2 SD assumed equal to hop-1",
+   "sd_x1.0": {
+    "power_normal": 0.32,
+    "power_exact_sim": 0.321
+   },
+   "sd_x1.25": {
+    "power_normal": 0.195,
+    "power_exact_sim": 0.196
+   },
+   "sd_x1.5": {
+    "power_normal": 0.131,
+    "power_exact_sim": 0.137
+   },
+   "n_for_power_0.8": {
+    "sd_x1.0": 361,
+    "sd_x1.25": 563
+   }
+  },
+  "H9_single_component": {
+   "n": 103,
+   "paired_sd": 0.8776,
+   "sesoi": 0.3,
+   "alpha_two_sided": 0.05,
+   "note": "reproduction",
+   "sd_x1.0": {
+    "power_normal": 0.931,
+    "power_exact_sim": 0.931
+   },
+   "sd_x1.25": {
+    "power_normal": 0.786,
+    "power_exact_sim": 0.785
+   },
+   "sd_x1.5": {
+    "power_normal": 0.629,
+    "power_exact_sim": 0.628
+   },
+   "n_for_power_0.8": {
+    "sd_x1.0": 69,
+    "sd_x1.25": 107
+   }
+  }
+ },
+ "single_test_power_note": "power_exact_sim uses 40000 simulations (Monte Carlo SE <= 0.0025).",
+ "joint_power": {
+  "sd_x1.0": {
+   "R2_H4abc_n88": 0.841,
+   "H5_three_controls_n88": 0.569,
+   "R5_H6abc_n131": 0.835,
+   "H9_H6abc_reproduction_n103": 0.839,
+   "R4_H2a_and_H2b_n82_bounds": [
+    0.525,
+    0.652
+   ],
+   "R5_reproduced_R5_and_H9": 0.701
+  },
+  "sd_x1.25": {
+   "R2_H4abc_n88": 0.547,
+   "H5_three_controls_n88": 0.295,
+   "R5_H6abc_n131": 0.546,
+   "H9_H6abc_reproduction_n103": 0.591,
+   "R4_H2a_and_H2b_n82_bounds": [
+    0.229,
+    0.41
+   ],
+   "R5_reproduced_R5_and_H9": 0.322
+  }
+ },
+ "joint_power_note": "12000 simulations per cell. H4d (knockout) and the H6d precondition are not included: H4d has no variance estimate, and H6d is a testability gate, not a significance test.",
+ "equivalence_power_true_zero": {
+  "H2a": {
+   "sd_x1.0": 0.736,
+   "sd_x1.25": 0.318
+  },
+  "H2b": {
+   "sd_x1.0": 0.48,
+   "sd_x1.25": 0.075
+  },
+  "H3_main_effect": {
+   "sd_x1.0": 1.0,
+   "sd_x1.25": 0.998
+  },
+  "H4_component": {
+   "sd_x1.0": 0.923,
+   "sd_x1.25": 0.679
+  },
+  "H6_component": {
+   "sd_x1.0": 0.919,
+   "sd_x1.25": 0.667
+  }
+ },
+ "equivalence_note": "TOST with each one-sided test at the test's two-sided alpha (the rev3 convention: alpha_fam/2 for H2).",
+ "multiplicity": {
+  "claim_families": [
+   {
+    "family": "H1",
+    "alpha": 0.01667
+   },
+   {
+    "family": "H2a+H2b (Bonferroni pair)",
+    "alpha": 0.01667
+   },
+   {
+    "family": "H3a-c (Holm)",
+    "alpha": 0.01667
+   },
+   {
+    "family": "R2 = H4a-c IUT",
+    "alpha": 0.01667
+   },
+   {
+    "family": "H4d",
+    "alpha": 0.01667
+   },
+   {
+    "family": "H5 (IUT)",
+    "alpha": 0.01667
+   },
+   {
+    "family": "R5 = H6a-c IUT",
+    "alpha": 0.01667
+   },
+   {
+    "family": "H7",
+    "alpha": 0.01667
+   }
+  ],
+  "union_bound_two_sided": 0.1333,
+  "least_favourable_directional_bound": 0.0667,
+  "mc_directional_any_false_claim_global_null_independent": 0.0412,
+  "finding": "Each claim family is tested at alpha_fam = 0.0167, but Part I alone contains three such families (H1, the H2 pair, H3a-c) and Parts II-III contain five more (R2, H4d, H5, R5, H7). The SAP sentence 'Across families: Bonferroni with alpha_fam = 0.05/3 for I, II and III. Any public claim must survive it' therefore controls the error rate per claim family, not across the programme. Under the global null the probability of at least one false directional claim is about 0.041 with independent statistics, below 0.05 only because the intersection-union claims almost never pass when all their components are null. Under a least-favourable configuration (every IUT with all but one component truly positive) the directional bound is 0.0667, above 0.05. This is not an error in any single test; it is a mismatch between the stated scope of control and the actual allocation. New blocker X14.",
+  "options": [
+   "Declare per-family control explicitly and report the programme-wide bound next to every claim.",
+   "Or allocate alpha within each part (e.g. Part I: H1 0.005, H2 pair 0.005, H3 Holm 0.0067).",
+   "Or a fixed-sequence gatekeeping order within each part (e.g. H1 -> R4 -> H3), which keeps alpha_fam per part."
+  ]
+ },
+ "missing_data": {
+  "missing_0.0": {
+   "H2a_n82": {
+    "worst_case": 0.8,
+    "complete_case": 0.8,
+    "both_required": 0.8
+   },
+   "H6_component_n131": {
+    "worst_case": 0.932,
+    "complete_case": 0.932,
+    "both_required": 0.932
+   }
+  },
+  "missing_0.0125": {
+   "H2a_n82": {
+    "worst_case": 0.65,
+    "complete_case": 0.781,
+    "both_required": 0.65
+   },
+   "H6_component_n131": {
+    "worst_case": 0.773,
+    "complete_case": 0.926,
+    "both_required": 0.773
+   }
+  },
+  "missing_0.025": {
+   "H2a_n82": {
+    "worst_case": 0.471,
+    "complete_case": 0.768,
+    "both_required": 0.471
+   },
+   "H6_component_n131": {
+    "worst_case": 0.645,
+    "complete_case": 0.92,
+    "both_required": 0.645
+   }
+  },
+  "missing_0.05": {
+   "H2a_n82": {
+    "worst_case": 0.195,
+    "complete_case": 0.748,
+    "both_required": 0.195
+   },
+   "H6_component_n131": {
+    "worst_case": 0.16,
+    "complete_case": 0.897,
+    "both_required": 0.16
+   }
+  }
+ },
+ "missing_data_finding": "Missingness is applied MCAR, independently to the treatment and control cell. Worst-case-for-hypothesis imputation (missing treatment = observed treatment minimum, missing control = observed control maximum) plus the requirement that complete-case analysis also passes. See the table for how fast power falls as missingness rises toward the 5%% INCONCLUSIVE limit. If power at 2.5%% missing is far below 0.8, the rule turns ordinary attrition into a near-certain non-SUPPORTED verdict, and a pre-specified tipping-point (delta-adjusted) analysis is a better conservative alternative. New blocker X15 (a human decision, not a correction made here).",
+ "sample_size_escalation": {
+  "true_sd_x1.0": [
+   {
+    "m_pilot": 10,
+    "median_n": 125,
+    "p90_n": 220,
+    "mean_power_at_true_sd": 0.924,
+    "type1_two_sided_final": 0.0085,
+    "nominal_alpha": 0.00833,
+    "p_n_exceeds_cap": 0.479,
+    "budget_cap_n": 128
+   },
+   {
+    "m_pilot": 20,
+    "median_n": 108,
+    "p90_n": 160,
+    "mean_power_at_true_sd": 0.906,
+    "type1_two_sided_final": 0.01,
+    "nominal_alpha": 0.00833,
+    "p_n_exceeds_cap": 0.289,
+    "budget_cap_n": 128
+   },
+   {
+    "m_pilot": 40,
+    "median_n": 99,
+    "p90_n": 129,
+    "mean_power_at_true_sd": 0.884,
+    "type1_two_sided_final": 0.0053,
+    "nominal_alpha": 0.00833,
+    "p_n_exceeds_cap": 0.102,
+    "budget_cap_n": 128
+   }
+  ],
+  "true_sd_x1.25": [
+   {
+    "m_pilot": 10,
+    "median_n": 194,
+    "p90_n": 335,
+    "mean_power_at_true_sd": 0.898,
+    "type1_two_sided_final": 0.0053,
+    "nominal_alpha": 0.00833,
+    "p_n_exceeds_cap": 0.796,
+    "budget_cap_n": 128
+   },
+   {
+    "m_pilot": 20,
+    "median_n": 167,
+    "p90_n": 246,
+    "mean_power_at_true_sd": 0.884,
+    "type1_two_sided_final": 0.0065,
+    "nominal_alpha": 0.00833,
+    "p_n_exceeds_cap": 0.787,
+    "budget_cap_n": 128
+   },
+   {
+    "m_pilot": 40,
+    "median_n": 153,
+    "p90_n": 201,
+    "mean_power_at_true_sd": 0.868,
+    "type1_two_sided_final": 0.0095,
+    "nominal_alpha": 0.00833,
+    "p_n_exceeds_cap": 0.774,
+    "budget_cap_n": 128
+   }
+  ],
+  "prohibited_unblinded_reuse_type1": {
+   "alpha_nominal_two_sided": 0.05,
+   "type1": 0.0522,
+   "note": "interim at n=41 of 82; n doubled when 0.5 < t < critical; naive pooled test"
+  },
+  "prohibited_optional_stopping_type1": {
+   "alpha_nominal_two_sided": 0.05,
+   "type1": 0.0863,
+   "note": "unadjusted look at n=41 and at n=82, claim if either is significant"
+  }
+ },
+ "sample_size_escalation_finding": "With an external pilot on disjoint seeds, whose outcome data never enter the confirmatory analysis, and an n that depends only on the pilot SD and only increases, the final test's type I error stays at the nominal level (the simulated type1_two_sided_final column), and the estimand (same endpoints, cells, G and SESOI) is unchanged. Conditions that must be written into the prereg: (1) the pilot releases only a variance estimate computed from A/A twin differences and within-cell spread, never a treatment contrast; (2) n may only increase; (3) the budget-cap decision (drop a part if n exceeds the authorised budget) depends only on that variance estimate. Outcome-dependent stopping is what breaks error control: an unadjusted second look inflates the type I error (prohibited_optional_stopping_type1). The specific unblinded 'promising zone' increase simulated here inflates it only slightly (prohibited_unblinded_reuse_type1), but such rules are prohibited because their inflation depends on the rule's details. Separately, the upper-80%% bound rule with a small pilot raises n far above the plan even when the true SD equals the proxy, and often past the 1.25x-SD budget cap (p_n_exceeds_cap). A pilot of at least 40 replicates is needed for the rule to be usable.",
+ "donor_eligibility_and_attrition": {
+  "k_min_for_cp_lower_ge_0.5": {
+   "131": 78,
+   "125": 74,
+   "118": 71,
+   "105": 64
+  },
+  "p_rule_passes_n131_by_true_share": {
+   "0.6": 0.58,
+   "0.65": 0.918,
+   "0.7": 0.996,
+   "0.75": 1.0,
+   "0.8": 1.0,
+   "0.9": 1.0
+  },
+  "itt_power_if_only_share_pi_of_donors_transmit": {
+   "1.0": {
+    "H6_single": 0.932,
+    "R5_joint": 0.84
+   },
+   "0.8": {
+    "H6_single": 0.759,
+    "R5_joint": 0.556
+   },
+   "0.65": {
+    "H6_single": 0.547,
+    "R5_joint": 0.294
+   },
+   "0.5": {
+    "H6_single": 0.32,
+    "R5_joint": 0.113
+   }
+  },
+  "attrition_power": {
+   "131": {
+    "H6_single": 0.932,
+    "H7": 0.952
+   },
+   "125": {
+    "H6_single": 0.918,
+    "H7": 0.942
+   },
+   "118": {
+    "H6_single": 0.901,
+    "H7": 0.927
+   }
+  },
+  "finding": "The CP rule needs a large true share of changed donors: with 131 donors it passes with probability 0.92 if 65% changed and 1.00 if 70% changed. Under intention to treat, unchanged donors dilute the effect; if only 65% of donors transmit, R5 joint power falls to 0.29. A NOT TESTABLE outcome is therefore a realistic result, not an edge case."
+ },
+ "H8": {
+  "power_n131_exact_sim": 0.321,
+  "n_for_0.8": 361,
+  "classification": "INSUFFICIENTLY TESTABLE UNDER CURRENT BUDGET (unchanged)",
+  "H7_scope": "H7 being well powered says only that a dose-response in one hop is detectable. It says nothing about a second hop, so it cannot support second-order RSI."
+ },
+ "comparison_with_rev3": {
+  "H2a_n82_power": {
+   "rev3": 0.805,
+   "rev4": 0.803,
+   "agree": true
+  },
+  "H6abc_joint": {
+   "rev3": 0.83,
+   "rev4": 0.835,
+   "agree": true
+  },
+  "H7": {
+   "rev3": 0.951,
+   "rev4": 0.949,
+   "agree": true
+  },
+  "H8": {
+   "rev3": 0.323,
+   "rev4": 0.321,
+   "agree": true
+  },
+  "H8_n": {
+   "rev3": 362,
+   "rev4": 361,
+   "agree": true
+  },
+  "R2_joint_n88": {
+   "rev3": 0.84,
+   "rev4": 0.841,
+   "agree": true
+  }
+ }
+}
