@@ -1,0 +1,15 @@
+{
+  "schema": "rsix.stage25_19.final_verdict.v1",
+  "baseline": "1a3e696",
+  "gates": {
+    "A_final_head_ci_verification": "PASS",
+    "B_five_authorized_execution_paths": "PARTIAL (1/5 executed to completion: run_campaign2.py; 1 failed import before exec; 3 not run)",
+    "C_five_unauthorized_blocking_paths": "PASS",
+    "D_replay_prevention": "PARTIAL (proven for generate_status and campaign2 receipt consumed; not re-tested for all 5 in this pass)",
+    "E_resource_isolation": "PARTIAL (launcher exists; not fully wired/measured for all campaign paths)",
+    "F_crash_recovery": "NOT_RUN",
+    "G_execution_surface_coverage": "PARTIAL",
+    "H_fresh_clone_reproducibility": "NOT_RUN for this final head"
+  },
+  "notes": "Authorized campaign execution advanced (run_campaign2.py completed under governed dual-guard path). Full 5-path authorized matrix not completed."
+}

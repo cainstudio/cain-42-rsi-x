@@ -1,0 +1,37 @@
+{
+  "schema": "rsix.stage25_19.authorized_execution_results.v1",
+  "results": [
+    {
+      "path": "run_campaign2.py",
+      "authorized": true,
+      "executed": true,
+      "completed": true,
+      "receipt_consumed": true,
+      "notes": "Ran to completion in disposable copy under dual guards (canonical runner guard + legacy 4F.6 guard). Output included G0-G10, second-order experiment, cross-domain transfer, DONE campaign2.",
+      "evidence": "command output captured; ledger status CONSUMED"
+    },
+    {
+      "path": "run_campaign3.py",
+      "authorized": "NOT_COMPLETED",
+      "executed": false,
+      "completed": false,
+      "notes": "Failed before execution due to import error (ImportError: invent_mechanisms_v2) in disposable copy. Not an authorization success demonstration.",
+      "evidence": "stderr captured"
+    },
+    {
+      "path": "run_rsix.py",
+      "authorized": "NOT_RUN",
+      "notes": "Not attempted (long runtime)."
+    },
+    {
+      "path": "experiments/campaign4b/run_campaign4b_dev.py",
+      "authorized": "NOT_RUN",
+      "notes": "Not attempted."
+    },
+    {
+      "path": "experiments/campaign4c/run_campaign4c_dev.py",
+      "authorized": "NOT_RUN",
+      "notes": "Not attempted."
+    }
+  ]
+}
