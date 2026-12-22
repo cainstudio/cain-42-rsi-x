@@ -10,6 +10,18 @@ def jload(p):
     return json.loads((ROOT/p).read_text())
 
 def main():
+
+    # operation-level guard
+    try:
+        import sys as _sys, pathlib as _pathlib
+        _repo=_pathlib.Path(__file__).resolve().parents[1]
+        if str(_repo) not in _sys.path: _sys.path.insert(0,str(_repo))
+        from governance.auth_context import require_auth_context
+        require_auth_context(operation='WRITE_EVIDENCE')
+    except PermissionError:
+        raise
+    except Exception as _e:
+        raise PermissionError(f"AUTHORIZATION_REQUIRED_NO_CONTEXT:{getattr(_e,'reason',_e)}")
     g = jload('results/statistics/generational_comparison_g0_g10.json')
     so = jload('experiments/campaign2/second_order_campaign2.json')
     tr = jload('experiments/transfer/transfer_results.json')

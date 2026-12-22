@@ -60,6 +60,18 @@ def require_runner_authorization(
             generation=generation,
             consume=True,
         )
+        try:
+            from .auth_context import AuthContext, set_auth_context
+            set_auth_context(AuthContext(
+                receipt_id=str(result.get('receipt_id','')),
+                operation=operation,
+                target=target,
+                payload_hash=str(result.get('payload_hash','')),
+                actor=actor or '',
+                generation=generation or '',
+            ))
+        except Exception:
+            _deny('authorization_context_set_failed', runner_id=runner_id)
         return result
     except AuthorizationError as exc:
         _deny(exc.reason, **exc.details)

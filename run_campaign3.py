@@ -110,6 +110,13 @@ def load_elite_archive(outdir: Path, max_items=12):
     return out[-max_items:]
 
 def run_generation(gen, parent_mech, parent_policy, outdir: Path):
+
+    # operation-level guard
+    try:
+        from governance.auth_context import require_auth_context
+        require_auth_context(operation='RUN_EXPERIMENT')
+    except Exception as _e:
+        raise PermissionError(f"AUTHORIZATION_REQUIRED_NO_CONTEXT:{getattr(_e,'reason',_e)}")
     gdir=outdir/"generations"/f"G{gen}"; gdir.mkdir(parents=True,exist_ok=True)
     rng=random.Random(hashlib.sha256(f"c3gen{gen}|{SALT}".encode()).hexdigest())
     dev=make_task_suite(f"{SALT}_g{gen}","dev",4, parent_policy.get('eval_budget',16))

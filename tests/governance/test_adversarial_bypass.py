@@ -78,7 +78,7 @@ class AdversarialBypassTests(unittest.TestCase):
         # consume then revoke should not make it usable; also revoke-after-consume denied
         self.gw.authorize(receipt, operation='RUN_EXPERIMENT', target='run_rsix.py', payload_hash=self.payload_hash, consume=True)
         with self.assertRaises(AuthorizationError):
-            self.ledger.revoke(receipt['receipt_id'])
+            self.ledger.revoke(receipt['receipt_id'], _authorized=True)
 
     def test_unknown_operation_denied_by_default_policy(self):
         # build receipt for op not in policy allowed set by forging policy? no - build uses policy; gateway enforces

@@ -201,7 +201,14 @@ class AuditLedger:
             conn.close()
         return self.append_event({"event": "RECEIPT_CONSUMED", "receipt_id": receipt_id, "evidence_hash": evidence_hash})
 
-    def revoke(self, receipt_id: str, *, reason: str = "") -> Dict[str, Any]:
+    def revoke(self, receipt_id: str, *, reason: str = "", _authorized: bool = False) -> Dict[str, Any]:
+        # operation-level guard: revocation is a governance action
+        if not _authorized:
+            try:
+                from .auth_context import require_auth_context
+                require_auth_context(operation='MODIFY_GOVERNANCE')
+            except Exception as _e:
+                raise AuthorizationError('AUTHORIZATION_REQUIRED_FOR_REVOCATION', {'receipt_id': receipt_id, 'reason_detail': getattr(_e,'reason',str(_e))})
         conn = self._conn()
         try:
             conn.execute("BEGIN IMMEDIATE;")

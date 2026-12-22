@@ -60,6 +60,12 @@ def paired_bootstrap_ci(diffs, n=4000, alpha=0.05, seed=0):
     return (m, lo, hi, p)
 
 def write_csv(path: Path, rows, fieldnames=None):
+    # operation-level guard: require verified in-process authorization context
+    try:
+        from governance.auth_context import require_auth_context
+        require_auth_context(operation='RUN_EXPERIMENT')
+    except Exception as _e:
+        raise PermissionError(f"AUTHORIZATION_REQUIRED_NO_CONTEXT:{getattr(_e,'reason',_e)}")
     path.parent.mkdir(parents=True, exist_ok=True)
     if not rows:
         path.write_text("")
@@ -79,6 +85,13 @@ def baseline_policy():
     return p
 
 def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path, seeds, discovery_seeds):
+
+    # operation-level guard
+    try:
+        from governance.auth_context import require_auth_context
+        require_auth_context(operation='RUN_EXPERIMENT')
+    except Exception as _e:
+        raise PermissionError(f"AUTHORIZATION_REQUIRED_NO_CONTEXT:{getattr(_e,'reason',_e)}")
     """Run one generation: discover better mechanism, then (for gen>=2) self-modify policy."""
     gdir = outdir / "generations" / f"G{gen}"
     gdir.mkdir(parents=True, exist_ok=True)
@@ -212,6 +225,13 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
             "history": history, "invented": invented, "policy_search": policy_search_meta}
 
 def run_all(outdir: Path):
+
+    # operation-level guard
+    try:
+        from governance.auth_context import require_auth_context
+        require_auth_context(operation='RUN_EXPERIMENT')
+    except Exception as _e:
+        raise PermissionError(f"AUTHORIZATION_REQUIRED_NO_CONTEXT:{getattr(_e,'reason',_e)}")
     # CAIN-42 fail-closed execution boundary (Campaign 4F.9 operation-level)
     import importlib.util as _iu, sys as _sys
     from pathlib import Path as _P

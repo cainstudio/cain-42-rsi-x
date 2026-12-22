@@ -151,7 +151,7 @@ class GovernanceLifecycleTests(unittest.TestCase):
     def test_revoked_receipt_denied(self):
         receipt = self._issue()
         # revoke in ledger and revocation list
-        self.ledger.revoke(receipt["receipt_id"], reason="test")
+        self.ledger.revoke(receipt["receipt_id"], reason="test", _authorized=True)
         rev = self.tmp / "revocations.json"
         rev.write_text(json.dumps({"revoked_receipt_ids": [receipt["receipt_id"]]}))
         with self.assertRaises(AuthorizationError) as ctx:

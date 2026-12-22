@@ -1,0 +1,48 @@
+{
+  "schema": "rsix.4f17.seven_op_smoke.v1",
+  "results": [
+    {
+      "operation": "run_rsix.write_csv",
+      "result": "BLOCKED_BEFORE_MUTATION",
+      "error_type": "PermissionError",
+      "reason": "AUTHORIZATION_REQUIRED_NO_CONTEXT:AUTHORIZATION_REQUIRED_NO_CONTEXT",
+      "file_existed_after": false
+    },
+    {
+      "operation": "run_rsix.run_generation",
+      "result": "BLOCKED_BEFORE_MUTATION",
+      "error_type": "PermissionError",
+      "reason": "AUTHORIZATION_REQUIRED_NO_CONTEXT:AUTHORIZATION_REQUIRED_NO_CONTEXT"
+    },
+    {
+      "operation": "run_rsix.run_all",
+      "result": "BLOCKED_BEFORE_MUTATION",
+      "error_type": "PermissionError",
+      "reason": "AUTHORIZATION_REQUIRED_NO_CONTEXT:AUTHORIZATION_REQUIRED_NO_CONTEXT"
+    },
+    {
+      "operation": "run_campaign2.run_generation",
+      "result": "BLOCKED_BEFORE_MUTATION",
+      "error_type": "PermissionError",
+      "reason": "AUTHORIZATION_REQUIRED_NO_CONTEXT:AUTHORIZATION_REQUIRED_NO_CONTEXT"
+    },
+    {
+      "operation": "run_campaign3.run_generation",
+      "result": "BLOCKED_BEFORE_MUTATION",
+      "error_type": "SystemExit(import-time legacy fail-closed guard)",
+      "reason": "legacy 4F.6 import-time guard blocks module import without auth"
+    },
+    {
+      "operation": "scripts/generate_status.main",
+      "result": "BLOCKED_BEFORE_MUTATION",
+      "error_type": "AuthorizationError",
+      "reason": "AUTHORIZATION_REQUIRED_NO_CONTEXT"
+    },
+    {
+      "operation": "governance/ledger.revoke",
+      "result": "BLOCKED_BEFORE_MUTATION",
+      "error_type": "AuthorizationError",
+      "reason": "AUTHORIZATION_REQUIRED_FOR_REVOCATION"
+    }
+  ]
+}
