@@ -1,6 +1,6 @@
 {
  "schema": "rsix.stage25_36.adversarial_matrix.v1",
- "source_sha256": "05c0d53e8678260c7756ab6dcd7fbe396e7ae18a55e0ac71897d25369ab87588",
+ "source_sha256": "ba8e01e2ce621d371c19b50cdff61526e6e39147aabf405ebc2d76b6d91e5da9",
  "python": "3.14.4",
  "kernel": "7.0.0-44-generic",
  "status_rule": "PASS: all checks as expected. PARTIAL: same, but with a disclosed gap in coverage.",
@@ -940,7 +940,7 @@
      "failed_checks": [
       "custodian marks the session incomplete"
      ],
-     "error": "RuntimeError:   ~~~~^^^^^^^^^^^^^^^\n  File \"/tmp/rsix-eval-4u3wy81h/code/independent_eval/analyst.py\", line 49, in main\n    summary.append({\"blind\": b, \"n\": len(v), \"mean_quality\": statistics.fmean(v),\n                                                             ~~~~~~~~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/statistics.py\", line 201, in fmean\n    total = fsum(data)\nTypeError: must be real number, not NoneType\n"
+     "error": "RuntimeError:   ~~~~^^^^^^^^^^^^^^^\n  File \"/tmp/rsix-eval-8iui1kj1/code/independent_eval/analyst.py\", line 49, in main\n    summary.append({\"blind\": b, \"n\": len(v), \"mean_quality\": statistics.fmean(v),\n                                                             ~~~~~~~~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/statistics.py\", line 201, in fmean\n    total = fsum(data)\nTypeError: must be real number, not NoneType\n"
     }
    ],
    "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A11",
@@ -1004,7 +1004,7 @@
      "failed_checks": [
       "statuses"
      ],
-     "error": "RuntimeError: ^^^^^\n                                                         grant=load_json(Path(grant_file), 0)),\n                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/rsix-eval-0sx05w5n/code/independent_eval/common.py\", line 220, in call\n    raise Denied(r.get(\"error\", \"unknown\"), **r.get(\"details\", {}))\nindependent_eval.common.Denied: session_not_closed\n"
+     "error": "RuntimeError: ^^^^^\n                                                         grant=load_json(Path(grant_file), 0)),\n                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/rsix-eval-w79pq5tl/code/independent_eval/common.py\", line 220, in call\n    raise Denied(r.get(\"error\", \"unknown\"), **r.get(\"details\", {}))\nindependent_eval.common.Denied: session_not_closed\n"
     }
    ],
    "evidence_artifact": "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#A12",
@@ -2219,6 +2219,7 @@
      ],
      "attack_then_detected_by_test": true,
      "failed_checks": [
+      "one observation repeated within a run",
       "observations of one task replayed for another"
      ],
      "error": null

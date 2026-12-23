@@ -1075,7 +1075,7 @@
     "experiments/stage25_35/GOVERNANCE_SCOPE_AUDIT.md": "2457a7e15aeb33410214317f00b692f680f65ba1c73248b4c12d810893bde9d3",
     "experiments/stage25_35/HOLDOUT_ARCHITECTURE_COMPARISON.md": "013d8bd7ebeb50c9662742dd2386b8815adea5ea473338c2d2f279f8293ea75f",
     "experiments/stage25_35/HOLDOUT_THREAT_MODEL.md": "0135dcae264cb17bd882e741c85c8ac8a1babadec360d6fc88e9761358b59392",
-    "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json": "e543dd1a2d23d919dc89c6c591e837b8f6bfe2f358737eb7626c433a3f37d60f",
+    "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json": "fa21a78de8e8210060979558faa394e7b9aa13215d0a88d4c10eb72cfa1903cc",
     "experiments/stage25_36/EVALUATOR_RETIREMENT_NOTICE.md": "08912192de697870007382b6fcd1aa68a85e38b1a88a4e84c0fd888a7333722f",
     "experiments/stage25_36/EVALUATOR_VALIDITY_SPEC.md": "adb272269639880cc03a73a0296cb47846e6fba877a15be5f3b9e900c1a654c3",
     "experiments/stage25_36/EXTERNAL_REVIEW_RECRUITMENT_PACKAGE.md": "16976bb13384412a7e342c93cf05fe81ee2a0457bdc7e3ae44d92b9652dcf376",
@@ -1110,7 +1110,7 @@
     "tests/governance/test_adversarial_bypass.py": "0738216c52e012d1cf1013695c3f5026742075752b135af7149c52a2f417849c",
     "tests/governance/test_governance_lifecycle.py": "f0e18c87864ec8d36ae3a9e5d9dac0a693550abdd7c3aeb9ba68b27e62effd21",
     "tests/governance/test_remediation.py": "762b47bff92a28c47ff9fd7a4eb982df72a49343dd714d1c8fd95dc80e73cdd9",
-    "tests/independent_eval/scenarios.py": "91169ab4b3adcfd492634cd89b00b3db3b1b50f571ee4204588eba7242074070",
+    "tests/independent_eval/scenarios.py": "c08a60157aae5cf440c562efc43b3699e33c59ebcd09e72818396c44c432b07f",
     "tests/independent_eval/test_unprivileged.py": "e287ce715e3383dbbe333e8c5880b65717d133b9be5f550165d889148e110447",
     "verification/governance_verifier_v2.py": "fe617c7b8ab1bbe3a6bd160cdaf77f2380086c7efbd6ba81c72cfa2f362fe173"
   }

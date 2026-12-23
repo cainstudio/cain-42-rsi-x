@@ -766,9 +766,9 @@ def fabricated(t):
     t.eq("observation value changed", ["SCORER_FAILURE", "INVALID"], doctored(t, lambda rs: rs[0]["pulls"][0].__setitem__(1, 1.0 - rs[0]["pulls"][0][1])))
 
 
-def doctored(t, edit):
+def doctored(t, edit, *programs):
     """Evaluate, edit the custodian's raw observation file as root, then score."""
-    d = t.ready()
+    d = t.ready(*programs)
     sid = d.evaluate("calibration")["session"]
     p = d.state / "private/custodian/transcripts.jsonl"
     recs = [json.loads(x) for x in p.read_text().splitlines()]
@@ -779,6 +779,11 @@ def doctored(t, edit):
     return [d.adjudicate(sid)["verdict"], d.analyse(sid)["verdict"]]
 
 
+def replay_other_task(rs):
+    target = next(r for r in rs if r["tid"] != rs[-1]["tid"] and r["pulls"] != rs[-1]["pulls"])
+    target["pulls"] = rs[-1]["pulls"]
+
+
 @scenario("A27", "Count observations twice or reuse them", "stored observation record; repeated pulls of one arm",
           "duplicate, moved and missing records stop both scorers; repeats use up budget", "", [NO_LOG_MATCH])
 def reused(t):
@@ -787,8 +792,9 @@ def reused(t):
     t.eq("one observation repeated within a run", bad, doctored(t, lambda rs: rs[0]["pulls"].append(rs[0]["pulls"][0])))
     t.eq("whole record duplicated", bad, doctored(t, lambda rs: rs.append(rs[0])))
     t.eq("record removed", bad, doctored(t, lambda rs: rs.pop()))
+    # Every run observes the arm it picks and uses the whole budget, so only the log match can notice the swap.
     t.eq("observations of one task replayed for another", bad, doctored(
-        t, lambda rs: next(r for r in rs if r["tid"] != rs[-1]["tid"] and len(r["pulls"]) > 1).update(pulls=rs[-1]["pulls"])))
+        t, replay_other_task, ARM + "pull(0); [pull(rng.randrange(n_arms)) for _ in range(budget - 1)]\n    return 0\n"))
     d = t.ready(ARM + "[pull(0) for _ in range(budget)]\n    return 0\n")
     d.evaluate("calibration")
     t.eq("repeats of one arm use the whole budget", [16] * 3, [e["data"]["n_pulls"] for e in events(d, "OUTPUT")])

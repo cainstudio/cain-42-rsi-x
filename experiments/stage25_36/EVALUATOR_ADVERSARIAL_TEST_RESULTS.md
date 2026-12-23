@@ -64,3 +64,4 @@ Every expected and actual value is in `ADVERSARIAL_TEST_MATRIX.json`. Python 3.1
 
 - The custodian crashed when asked to score a session in which no run had been committed (A11). Fixed.
 - A26 and A27 first failed because the test treated a scorer's refusal as an error. The test was corrected; the refusal is the intended result.
+- The A27 control was unreliable in commit `d9f1ce6`. That commit reported 27 of 27, but on 2026-12-23 A27 failed in 6 of 12 repeat runs, and two runs of the whole suite gave 26 of 27. The defence held every time. With it removed, another rule sometimes caught the same attack, depending on random draws. The attack now uses a candidate that always observes the arm it picks, so only the removed defence can catch it. The scorers were not changed.

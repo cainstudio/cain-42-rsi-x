@@ -32,12 +32,13 @@ No scientific claim was raised. AGI: NOT ESTABLISHED. RSI: EXPERIMENTAL. RSI-X c
 | Stage manifest | `python3 experiments/stage25_36/build_manifest.py --check` | Match |
 | Offline verifier, tamper tests | `python3 verification/offline_verifier.py --root .`; `python3 verification/tamper_tests/tamper_test.py --root .` | 65 of 65; 3 of 3 |
 
-All were run in the working copy and in a fresh local clone, and the evaluator and governance suites also under Python 3.11 in a container. **CI on the final commit: NOT RUN.**
+All were run in the working copy and in a fresh local clone, and the evaluator and governance suites also under Python 3.11 in a container. The corrected A27 test was run under Python 3.14 only. **CI on the final commit: NOT RUN.**
 
 ## Failures and weaknesses found on the way
 
 - Three of the first 15 governance controls had no effect, because a second defence hid the removal. Tests that reach each defence directly were added.
 - The new evaluator rule crashed the custodian when no run had been committed. Fixed.
+- **Found 2026-12-23, after commit `d9f1ce6`:** the A27 control passed or failed by chance (6 failures in 12 runs). That commit's 27 of 27 was one lucky run. The defence always held. The test was corrected, and the full suite then gave 27 of 27 twice. Details are in `EVALUATOR_ADVERSARIAL_TEST_RESULTS.md`.
 - An earlier statement that Stage 25.35 was pushed without an exposed token was wrong. See the incident report.
 - `SESOI_REVIEW_PROTOCOL.md` is public and shows which thresholds need fewer samples. Reviewers must not see it before answering.
 
