@@ -11,7 +11,7 @@ A clean result means: the pinned evidence is intact, its provenance and internal
 listed published numbers follow arithmetically from the raw rows. It does NOT mean any RSI claim is scientifically
 valid, and it is not replication (see docs/AUDITOR_README.md).
 """
-import argparse, copy, json, os, platform, sys, time
+import argparse, copy, hashlib, json, os, platform, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -64,6 +64,60 @@ def kit_independence(kit_dir=HERE):
                     calls.append(f"{f}:{n.lineno} subprocess runs {str(prog)[:60]}")
     return K.res("C00", 12, "Kit independence: imports only the Python standard library and its own modules; no exec/eval/dynamic import; never spawns Python on evidence code",
                  K.OK if not bad and not calls else K.FAIL, "integrity", actual={"non_stdlib_imports": bad, "dynamic_execution": calls})
+
+
+KIT_SUMS = "KIT_SHA256SUMS.txt"
+KIT_OUTPUTS = {"evidence", "audit_output", "__pycache__", ".git"}
+
+
+def kit_files(kit_dir):
+    out = {}
+    for root, dirs, files in os.walk(kit_dir):
+        dirs[:] = [d for d in dirs if d not in KIT_OUTPUTS and not os.path.isfile(os.path.join(root, d, "audit_report.json"))]
+        for f in files:
+            rel = os.path.relpath(os.path.join(root, f), kit_dir).replace(os.sep, "/")
+            if rel != KIT_SUMS:
+                out[rel] = hashlib.sha256(open(os.path.join(root, f), "rb").read()).hexdigest()
+    return out
+
+
+def kit_integrity(kit_dir=HERE, expect_commit=None, use_git=True):
+    """The kit's own code, registry and documents: against its hash list, against git, and against a commit the auditor supplies."""
+    problems = []
+    try:
+        want = {l[66:].rstrip("\n"): l[:64] for l in open(os.path.join(kit_dir, KIT_SUMS), encoding="utf-8") if l.strip()}
+    except OSError:
+        want, problems = {}, [f"{KIT_SUMS} is missing"]
+    have = kit_files(kit_dir)
+    problems += [f"changed: {f}" for f in sorted(want) if f in have and have[f] != want[f]]
+    problems += [f"missing: {f}" for f in sorted(want) if f not in have] + [f"not in the list: {f}" for f in sorted(have) if f not in want]
+    out = [K.res("C20", 3, "Kit self-check: every kit file (code, claim registry, pins, documents) matches the kit's own SHA-256 list", K.FAIL if problems else K.OK,
+                 "integrity", expected=len(want), actual=len(have), detail={"problems": problems})]
+    if not use_git:
+        return out
+    head = subprocess.run(["git", "-C", kit_dir, "rev-parse", "HEAD"], capture_output=True, text=True)
+    commit = head.stdout.strip() if head.returncode == 0 else None
+    if commit:
+        st = subprocess.run(["git", "-C", kit_dir, "status", "--porcelain", "--untracked-files=no", "--", "."], capture_output=True, text=True)
+        dirty = st.stdout.splitlines() if st.returncode == 0 else [f"git status failed: {st.stderr.strip()}"]
+        out.append(K.res("C21", 4, "Kit self-check: kit files are identical to the checked-out commit", K.FAIL if dirty else K.OK, "integrity", actual=commit, detail={"changed": dirty}))
+    else:
+        out.append(K.res("C21", 4, "Kit self-check: no git checkout, so the kit version is unknown", K.UNAV, "integrity"))
+    if expect_commit:
+        out.append(K.res("C22", 4, "Kit version is the commit the auditor expected", K.OK if commit == expect_commit else K.FAIL, "integrity", expected=expect_commit, actual=commit))
+    else:
+        out.append(K.res("C22", 4, "Kit version UNANCHORED: pass --expect-commit with a commit id taken from outside this repository", K.UNAV, "integrity", actual=commit))
+    return out
+
+
+def store_integrity(evidence, pins):
+    """Re-hash every object in the downloaded repositories, including objects no other check reads."""
+    out = []
+    for repo in pins["repositories"]:
+        r = subprocess.run(["git", "-C", os.path.join(evidence, repo), "fsck", "--full", "--no-dangling", "--no-progress"], capture_output=True, text=True)
+        out.append(K.res("C23", 2, f"Every git object of the downloaded evidence is intact: {repo}", K.FAIL if r.returncode else K.OK, "integrity",
+                         detail=(r.stdout + r.stderr).strip()[:600] or None))
+    return out
 
 
 def run_checks(ctx, network=False, which=None):
@@ -168,6 +222,23 @@ def attacks(evidence, pins, protocol, claims):
                   "expected": "kit-independence check fails", "rejected": r["status"] == K.FAIL, "rejected_by": [f"C00: {r['name'][:90]}"] if r["status"] == K.FAIL else []})
     finally:
         shutil.rmtree(td)
+    # A12 kit files edited after release
+    for label, target, old, new in (("kit source", "ia_stats.py", b"", b"\n# edited\n"), ("claim statement", "registry/claims.json", b"statement", b"Statement"),
+                                    ("trailing space", "AUDITOR_README.md", b"", b" ")):
+        td = tempfile.mkdtemp()
+        try:
+            dst = os.path.join(td, "kit")
+            shutil.copytree(HERE, dst, ignore=shutil.ignore_patterns(*KIT_OUTPUTS))
+            control = kit_integrity(dst, use_git=False)[0]["status"]
+            f = os.path.join(dst, target); b = open(f, "rb").read()
+            open(f, "wb").write(b.replace(old, new, 1) if old else b + new)
+            r = kit_integrity(dst, use_git=False)[0]
+            # if the undamaged copy already fails, this control would prove nothing
+            caught = control == K.OK and r["status"] == K.FAIL
+            A.append({"attack": f"A12 kit file edited: {label}", "mechanism": f"{target} changed in a copy of the kit", "expected": "kit self-check fails",
+                      "rejected": caught, "rejected_by": [f"C20: {r['name'][:90]}"] if caught else []})
+        finally:
+            shutil.rmtree(td)
     # A10 unauthorized status change
     c = ctx_with(False); oid = blob(c, "main", "README.md"); raw = c.store("main").raw(oid)[1]
     c.store("main").overrides[oid] = raw.replace(b"SECOND-ORDER RSI: NOT SUPPORTED", b"SECOND-ORDER RSI: SUPPORTED"); c.store("main")._cache.pop(oid, None)
@@ -190,7 +261,6 @@ def env_info(evidence):
     try:
         cpu = [l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")][0]
     except (OSError, IndexError): pass
-    import subprocess
     gv = subprocess.run(["git", "--version"], capture_output=True, text=True).stdout.strip()
     return {"python": sys.version.split()[0], "implementation": platform.python_implementation(), "os": platform.platform(), "cpu": cpu,
             "cpu_count": os.cpu_count(), "memory": mem, "git": gv, "third_party_packages": "none (standard library only)",
@@ -255,12 +325,12 @@ def write_reports(out_dir, results, att, ctx, claims, runtime, env, network):
 
 def fetch(evidence, pins):
     """Anonymous download: no credentials, no prompts, no user or system git configuration."""
-    import subprocess
     env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull}
     os.makedirs(evidence, exist_ok=True)
-    t = time.time()
+    t = time.time(); log = {}
     for repo, meta in pins["repositories"].items():
         d = os.path.join(evidence, repo)
+        log[repo] = "already present, updated from " + meta["url"] if os.path.isdir(os.path.join(d, ".git")) else "WAS ABSENT, downloaded from " + meta["url"]
         if os.path.isdir(os.path.join(d, ".git")):
             r = subprocess.run(["git", "-C", d, "-c", "credential.helper=", "fetch", "-q", "--all"], env=env, capture_output=True, text=True)
         else:
@@ -268,6 +338,9 @@ def fetch(evidence, pins):
         if r.returncode:
             sys.exit(f"download failed for {meta['url']}: {r.stderr.strip()}")
     print(f"evidence downloaded anonymously to {evidence} in {time.time() - t:.1f} s (download time is not part of the audit runtime)")
+    for repo, what in log.items():
+        print(f"  {repo}: {what}")
+    return log
 
 
 def main():
@@ -277,20 +350,25 @@ def main():
     ap.add_argument("--out", default=os.path.join(os.getcwd(), "audit_output"))
     ap.add_argument("--fetch", action="store_true", help="first download (or update) the public evidence anonymously into --evidence (needs git and internet)")
     ap.add_argument("--network", action="store_true", help="also compare pins with GitHub branch heads (git ls-remote)")
+    ap.add_argument("--expect-commit", help="full commit id of this kit, taken from outside this repository")
     ap.add_argument("--no-negative-controls", action="store_true", help="skip the attack suite (it is reported as not run)")
     a = ap.parse_args()
     if not a.all:
         ap.print_help(); return 2
     pins, protocol, claims = load("pins.json"), load("protocol.json"), load("claims.json")
-    if a.fetch:
-        fetch(a.evidence, pins)
+    fetched = fetch(a.evidence, pins) if a.fetch else "no download: evidence already on disk was used"
     t0 = time.time()
     try:
         ctx = K.Ctx(open_stores(a.evidence, pins), pins, protocol, claims)
     except EvidenceError as e:
         print(f"cannot open evidence: {e}\nRun fetch_evidence.sh first, or pass --evidence DIR.", file=sys.stderr); return 2
-    results = [kit_independence()] + run_checks(ctx, network=a.network)
-    att = [] if a.no_negative_controls else attacks(a.evidence, pins, protocol, claims)
+    ctx.values["evidence_download"] = fetched
+    results = [kit_independence()] + kit_integrity(expect_commit=a.expect_commit) + store_integrity(a.evidence, pins) + run_checks(ctx, network=a.network)
+    try:
+        att = [] if a.no_negative_controls else attacks(a.evidence, pins, protocol, claims)
+    except (EvidenceError, OSError, ValueError, KeyError) as e:  # damaged evidence must give a failed report, not a crash
+        att = []
+        results.append(K.res("C15b", 15, "Negative-control suite could not run on this evidence", K.FAIL, "integrity", detail=f"{type(e).__name__}: {e}"))
     results.append(K.res("C15", 15, "Negative-control suite executed" if att else "Negative-control suite NOT RUN (--no-negative-controls)",
                          K.OK if att and all(x["rejected"] for x in att) else K.FAIL, "integrity", actual=f"{sum(x['rejected'] for x in att)}/{len(att)} attacks rejected"))
     runtime = time.time() - t0
