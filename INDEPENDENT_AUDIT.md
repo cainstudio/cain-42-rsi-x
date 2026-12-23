@@ -3,7 +3,7 @@
 AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED
 
 ```bash
-git clone --depth 1 -b campaign-governed-rsi-stage17-independent-audit-2026-12-22 https://github.com/cainstudio/cain-42-rsi-x.git cain42-audit
+git clone --depth 1 -b stage17-kit-integrity-2026-12-23 https://github.com/cainstudio/cain-42-rsi-x.git cain42-audit
 sh cain42-audit/independent_audit/run_audit.sh
 ```
 

@@ -15,7 +15,7 @@ Its independence is architectural: no CAIN code is imported or executed, and CAI
 ## Run it: one command, about 30 seconds
 
 ```bash
-git clone --depth 1 -b campaign-governed-rsi-stage17-independent-audit-2026-12-22 https://github.com/cainstudio/cain-42-rsi-x.git cain42-audit
+git clone --depth 1 -b stage17-kit-integrity-2026-12-23 https://github.com/cainstudio/cain-42-rsi-x.git cain42-audit
 sh cain42-audit/independent_audit/run_audit.sh
 ```
 
@@ -23,7 +23,7 @@ sh cain42-audit/independent_audit/run_audit.sh
 - **Anchor the kit:** set `KIT_COMMIT` to a full commit id you got from outside this repository. The run fails if the kit is another version. Without it the report says UNANCHORED, because nobody can detect a kit that was edited and committed again from inside that kit.
 - `AUDIT_OFFLINE=1` forbids downloads, so missing evidence is an error. By default, missing evidence is downloaded again, and the report records that under `evidence_download`.
 - Add `--network` to compare the pinned commits with GitHub's current branch heads.
-- Measured: 27.8 s from a cold start, of which 1.5 s was the anonymous 11 MB evidence download and 26.2 s the audit, including 15 tampering attacks.
+- Measured: 27.8 s from a cold start, of which 1.5 s was the anonymous 11 MB evidence download and 26.2 s the audit, including 15 tampering attacks (version of 22 December; the version of 23 December has 18 and also re-hashes every downloaded object).
 - For replication beyond verification, see `docs/REPLICATE.md`.
 - **No install at all:** the badge at the top of the main README links to the same audit, run on GitHub's machines after every change to main and once a day; the full report is shown on the run page. That run is triggered by the project's own repository, so it is a convenience, not an independent result. For independence, run the two commands yourself, or fork the repository and run the `independent-audit` workflow in your own account (Actions tab → Run workflow).
 
@@ -51,7 +51,7 @@ Outputs:
 | 10–11 | Statistics and agreement | Stage 14 collapse table, Stage 14 library counterfactual, Stage 13 G1/P1/R1, RSI-SO-1, all 18 Stream V2 comparisons, recomputed from raw rows and compared with the published numbers |
 | 12–13 | Traceability, protocol | claim-registry validation; every protocol threshold the kit uses is re-read from the evidence |
 | 14 | Lineage, ledger, signatures | Stage 13 Ed25519 grant (own RFC 8032 code), hash-chained ledger, 1,792 checkpoint commitments and predecessor links |
-| 15 | Negative controls | 15 deliberate attacks, run as part of `--all` (`docs/NEGATIVE_CONTROLS.md`) |
+| 15 | Negative controls | 18 deliberate attacks, run as part of `--all` (`docs/NEGATIVE_CONTROLS.md`) |
 | 16–17 | Contradictions, unsupported claims | public status lines; verdicts not derivable from their own preregistration; rerun instructions that point at missing files; claims not recomputed |
 | 18–19 | Reports | JSON and Markdown |
 

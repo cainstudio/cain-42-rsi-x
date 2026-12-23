@@ -23,7 +23,7 @@ PROTECTED = {"campaign-governed-rsi-stage16-review-2026-12-22": BASE,
              "campaign-governed-rsi-stage14-2026-12-21": "171aca5dc2006e7901f456578753026236a63076",
              "campaign-governed-rsi-stage17-rev5-verifier-diagnosis-2026-12-22": "a0145271c26318c486c5df22d707f71079736571"}
 DOC_ALLOW = ["README.md", "EVIDENCE_INDEX.md", "investors/*.md", "verification/SHA256SUMS.txt"]
-PINNED_EXTRA = {".github/workflows/independent-audit.yml": "fb35c5b006a3b2422af5d53e3391f0aa9d3da354"}  # allowed on main only with exactly this git blob id
+PINNED_EXTRA = {".github/workflows/independent-audit.yml": "8378a1dac4680611b5d7c4d5c6205bc9b20ef691"}  # allowed on main only with exactly this git blob id; until 2026-12-23: fb35c5b006a3b2422af5d53e3391f0aa9d3da354
 ADDED_ALLOW = ["experiments/stage_17/*", "experiments/stage_17_history/*", "independent_audit/*", "INDEPENDENT_AUDIT.md"]
 MANIFEST = "experiments/stage_17/STAGE17_SHA256SUMS.txt"
 checks = []

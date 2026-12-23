@@ -5,7 +5,9 @@
 Every `--all` run executes these attacks on in-memory copies of the evidence (the files on disk are never modified) and fails the run (check C15) if any attack is not rejected.
 Most attacks run with git-object hashing **switched off**. Object hashing alone would catch every byte change, so switching it off shows that the content-level checks (manifests, recomputation, signatures, ledgers, registry validation) also catch the attack. This is the situation of an auditor working from a plain file download.
 
-Result in the benchmark run: **15 of 15 attacks rejected**.
+Result: **18 of 18 attacks rejected** (23 December 2026). The benchmark run of 22 December had 15 attacks and rejected all 15.
+
+An outside audit on 22 December found that edits to the kit's own files were not noticed. The three A12 attacks and checks C20 to C23 were added for that.
 
 | Attack | Mechanism | Expected | Rejected by |
 |---|---|---|---|
@@ -24,7 +26,10 @@ Result in the benchmark run: **15 of 15 attacks rejected**.
 | A9 tampered historical commit reference | Stage 14 pin replaced by its parent commit | recorded parent/subject mismatch and evidence differences | C04 |
 | A11 kit modified to import a CAIN engine and run a CAIN verifier | extra module importing search12 and spawning verify13.py | kit-independence check fails | C00 |
 | A10 unauthorized public status change (hashing OFF) | the word NOT removed from the second-order field of the main README status line | status check and manifest fail | C02; C16 |
+| A12 kit file edited: kit source | a line added to `ia_stats.py` in a copy of the kit | kit self-check fails | C20 |
+| A12 kit file edited: claim statement | `registry/claims.json` changed in a copy | kit self-check fails | C20 |
+| A12 kit file edited: trailing space | one space added to `AUDITOR_README.md` in a copy | kit self-check fails | C20 |
 
-**Not covered.** An attacker who controls the evidence *and* this kit's registry (pins) can substitute a consistent forgery. The defence is to compare the pins with GitHub (`--network`) and with the commit ids in the project's published reports, and to read the kit source. The kit cannot detect raw rows that were fabricated before publication but are internally consistent; only fresh reproduction (L4) or independent replication (L5) can.
+**Not covered.** Someone who edits the kit and also rebuilds its hash list and commits the result is caught only if you pass `--expect-commit` (or `KIT_COMMIT`) with a commit id from outside this repository. An attacker who controls the evidence *and* this kit's registry (pins) can substitute a consistent forgery. The defence is to compare the pins with GitHub (`--network`) and with the commit ids in the project's published reports, and to read the kit source. The kit cannot detect raw rows that were fabricated before publication but are internally consistent; only fresh reproduction (L4) or independent replication (L5) can.
 
 **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED**
