@@ -1,12 +1,12 @@
 # CAIN-42 independent forensic audit report
 
-> **This is the authors' own run of the kit** (2026-12-22, machine in `BENCHMARK.md`), published so that it can be read without installing anything. Reading it is not verification. Run the kit yourself (`../run_audit.sh`, about 30 s) to check it.
+> **This is the authors' own run of the kit** (2026-12-23, on a busy machine), published so that it can be read without installing anything. Reading it is not verification. Run the kit yourself (`../run_audit.sh`, about 30 s) to check it.
 
 **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED**
 
 **Overall:** INTEGRITY AND RECOMPUTATION CHECKS PASSED, WITH FLAGGED SCIENTIFIC FINDINGS  
-**Runtime:** 26.0 s (whole `--all` run, including the negative controls)  
-**Evidence:** 10 pinned commits; 4692 git objects re-hashed; 4623 files SHA-256-checked against their manifests  
+**Runtime:** 37.1 s (whole `--all` run, including the negative controls)  
+**Evidence:** 10 pinned commits; 4717 git objects re-hashed; 4623 files SHA-256-checked against their manifests  
 **Machine:** Intel Xeon Processor (Skylake, IBRS) (6 CPUs), 15840620 kB, Linux-7.0.0-44-generic-x86_64-with-glibc2.43, Python 3.14.4, git version 2.53.0
 
 > A clean integrity result is not scientific validation and not replication. It shows the pinned evidence is intact and that the listed published numbers follow from the raw rows.
@@ -16,9 +16,9 @@
 | # | Category | Result |
 |---|---|---|
 | 01 | Evidence package completeness | {'VERIFIED': 1} |
-| 02 | SHA-256 file integrity | {'VERIFIED': 11} |
-| 03 | Manifest integrity | {'FLAGGED': 1} |
-| 04 | Git commit provenance | {'VERIFIED': 10} |
+| 02 | SHA-256 file integrity | {'VERIFIED': 13} |
+| 03 | Manifest integrity | {'VERIFIED': 1, 'FLAGGED': 1} |
+| 04 | Git commit provenance | {'VERIFIED': 13} |
 | 05 | Historical evidence references | {'VERIFIED': 8} |
 | 06 | Experiment configuration integrity | {'VERIFIED': 4} |
 | 07 | Seed accounting | {'VERIFIED': 2} |
@@ -29,7 +29,7 @@
 | 12 | Hypothesis-to-evidence traceability | {'VERIFIED': 2} |
 | 13 | Claim-to-protocol consistency | {'VERIFIED': 8} |
 | 14 | Lineage, ledger and signature consistency | {'VERIFIED': 4} |
-| 15 | Negative-control execution | {'attacks': 15, 'rejected': 15, 'missed': 0} |
+| 15 | Negative-control execution | {'attacks': 18, 'rejected': 18, 'missed': 0} |
 | 16 | Contradiction detection | {'VERIFIED': 3, 'FLAGGED': 2} |
 | 17 | Unsupported-claim detection | {'VERIFIED': 2, 'FLAGGED': 2} |
 | 18 | Machine-readable report generation | {'VERIFIED': 1} |
@@ -100,6 +100,9 @@ None.
 | A8 inconsistent claim registry | yes | C01; C12 |
 | A9 tampered historical commit reference | yes | C04; C04 |
 | A11 kit modified to import a CAIN engine and run a CAIN verifier | yes | C00 |
+| A12 kit file edited: kit source | yes | C20 |
+| A12 kit file edited: claim statement | yes | C20 |
+| A12 kit file edited: trailing space | yes | C20 |
 | A10 unauthorized public status change (hashing OFF) | yes | C02; C16 |
 
 ## Not tested by this run
