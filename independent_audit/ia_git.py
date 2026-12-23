@@ -32,21 +32,40 @@ class GitStore:
                                        stdout=subprocess.PIPE, env=env)
         return self._p
 
+    def _abandon(self):
+        p, self._p = self._p, None
+        if p:
+            p.kill(); p.wait(); p.stdout.close()
+            try:
+                p.stdin.close()
+            except OSError:
+                pass
+
     def close(self):
         if self._p:
-            self._p.stdin.close(); self._p.wait(); self._p = None
+            try:
+                self._p.stdin.close()
+            except OSError:
+                pass
+            self._p.wait(); self._p = None
 
     def raw(self, oid):
         """Return (type, body) for an object id, verified by re-hashing."""
         if oid in self._cache:
             return self._cache[oid]
-        p = self._proc()
-        p.stdin.write((oid + "\n").encode()); p.stdin.flush()
-        header = p.stdout.readline().decode().split()
-        if len(header) < 3 or header[1] == "missing":
-            raise EvidenceError(f"object missing: {oid}")
-        typ, size = header[1], int(header[2])
-        body = p.stdout.read(size); p.stdout.read(1)
+        try:
+            p = self._proc()
+            p.stdin.write((oid + "\n").encode()); p.stdin.flush()
+            header = p.stdout.readline().decode("utf-8", "replace").split()
+            if len(header) < 3 or header[1] == "missing":
+                raise EvidenceError(f"object missing or unreadable: {oid}")
+            typ, size = header[1], int(header[2])
+            body = p.stdout.read(size)
+            if len(body) != size or p.stdout.read(1) != b"\n":
+                raise EvidenceError(f"object truncated: {oid}")
+        except (OSError, ValueError, EvidenceError) as e:
+            self._abandon()  # git stops at a corrupt object; the next read starts a new process
+            raise e if isinstance(e, EvidenceError) else EvidenceError(f"object unreadable: {oid} ({type(e).__name__})") from e
         self.objects_read += 1
         body = self.overrides.get(oid, body)
         if self.verify_objects:

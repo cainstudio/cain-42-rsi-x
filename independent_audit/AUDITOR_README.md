@@ -2,7 +2,7 @@
 
 **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT EXTERNAL REPLICATION: NOT ESTABLISHED**
 
-This kit lets someone who does not trust CAIN-42 check its published RSI evidence on their own computer. It needs no CAIN account, server, API, engine or permission. It is ordinary Python you can read in an afternoon (about 1,200 lines, standard library only).
+This kit lets someone who does not trust CAIN-42 check its published RSI evidence on their own computer. It needs no CAIN account, server, API, engine or permission. It is ordinary Python you can read in an afternoon (about 1,350 lines, standard library only).
 
 **Who wrote it.** The same AI development system that produced the CAIN-42 evidence wrote this kit. So treat the kit itself as something to audit, not to trust:
 - read the source;
@@ -20,6 +20,8 @@ sh cain42-audit/independent_audit/run_audit.sh
 ```
 
 - On Windows, or without `sh`, run `python3 cain42-audit/independent_audit/independent_audit.py --all --fetch` instead.
+- **Anchor the kit:** set `KIT_COMMIT` to a full commit id you got from outside this repository. The run fails if the kit is another version. Without it the report says UNANCHORED, because nobody can detect a kit that was edited and committed again from inside that kit.
+- `AUDIT_OFFLINE=1` forbids downloads, so missing evidence is an error. By default, missing evidence is downloaded again, and the report records that under `evidence_download`.
 - Add `--network` to compare the pinned commits with GitHub's current branch heads.
 - Measured: 27.8 s from a cold start, of which 1.5 s was the anonymous 11 MB evidence download and 26.2 s the audit, including 15 tampering attacks.
 - For replication beyond verification, see `docs/REPLICATE.md`.
