@@ -1,64 +1,55 @@
 #!/usr/bin/env python3
-"""Tamper-detection test for RSI-X evidence package.
+"""Forge the evidence in copies and check that the offline verifier refuses each one.
 
-It copies the package to /tmp, tampers with a result, and asserts the offline verifier fails.
-Also checks that checksum mismatch is detected.
+"sealed" forgeries also regenerate SHA256SUMS.txt, so checksums alone do not catch them. usage: tamper_test.py [--root DIR]
 """
 from __future__ import annotations
-import argparse, json, os, shutil, subprocess, sys, tempfile
+import argparse, concurrent.futures, hashlib, json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
-def run(cmd, cwd):
-    r = subprocess.run(cmd, cwd=cwd, text=True, capture_output=True)
-    return r.returncode, r.stdout + r.stderr
+def edit(work, name, fn):
+    p = work / name; o = json.loads(p.read_text()); fn(o); p.write_text(json.dumps(o, indent=2, ensure_ascii=False) + "\n")
+
+def reseal(work):
+    m = work / "verification/SHA256SUMS.txt"; names = [l.split(None, 1)[1].strip() for l in m.read_text().splitlines() if l.strip()]
+    m.write_text("".join(f"{hashlib.sha256((work / n).read_bytes()).hexdigest()}  {n}\n" for n in names if (work / n).exists()))
+
+def g10_parent(w): edit(w, "generations/G10/lineage.json", lambda o: o.update(parent_generation=7))
+def inflate(w):
+    for n in ("generational_comparison.json", "generational_comparison_g0_g10.json"):
+        def up(rows):
+            for r in rows[1:]:
+                r["per_seed"] = [x + .2 for x in r["per_seed"]]
+                for k in ("mean_quality", "ci95_lo", "ci95_hi"): r[k] += .2
+        edit(w, "results/statistics/" + n, up)
+    def g5(o):
+        o["g5_mean"] += .2; o["delta"] += .2
+    edit(w, "results/statistics/g5_vs_g0.json", g5); edit(w, "reports/summary.json", lambda o: o.update(g5_mean=o["g5_mean"] + .2))
+def second(w): edit(w, "results/statistics/second_order.json", lambda o: [o.update({k: abs(v) + .5}) for k, v in list(o.items()) if k in ("delta", "delta_mean", "ci95_lo")])
+def rename_policy(w):                       # consistent across parent and child, so only running the code again shows it
+    for p in (w / "generations").rglob("*.json"): p.write_text(p.read_text().replace("pol_704f87a5", "pol_00000000"))
+def drop(w): sorted((w / "inventions/candidates").glob("*.json"))[0].unlink()
+
+FORGERIES = [("summary edited", lambda w: edit(w, "reports/summary.json", lambda o: o.update(g5_mean=.9)), False, False),
+             ("invention file deleted", drop, False, False), ("invention file deleted, sealed", drop, True, False),
+             ("G10 parent 9 -> 7, sealed", g10_parent, True, False), ("G3 mechanism changed, sealed", lambda w: edit(w, "generations/G3/lineage.json", lambda o: o.update(inherited_mechanism="X")), True, False),
+             ("all statistics +0.2, sealed", inflate, True, True), ("second-order result raised, sealed", second, True, True),
+             ("policy renamed in all generations, sealed", rename_policy, True, True)]
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=".")
-    args = ap.parse_args()
-    root = Path(args.root).resolve()
-    with tempfile.TemporaryDirectory() as td:
-        work = Path(td)/"RSI-X"
-        shutil.copytree(root, work, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
-        # baseline should pass
-        rc, out = run([sys.executable, "verification/offline_verifier.py", "--root", str(work)], cwd=work)
-        baseline = json.loads(out) if out.strip().startswith('{') else {"ok": rc==0, "raw": out[-500:]}
-        if not baseline.get("ok"):
-            print(json.dumps({"ok":False,"stage":"baseline","detail":baseline}, indent=2))
-            return 1
+    ap = argparse.ArgumentParser(); ap.add_argument("--root", default="."); root = Path(ap.parse_args().root).resolve()
+    def run(job):
+        name, forge, sealed, rerun = job
+        with tempfile.TemporaryDirectory() as td:
+            w = Path(td) / "w"; shutil.copytree(root, w, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".git"))
+            if forge: forge(w)
+            if sealed: reseal(w)
+            r = subprocess.run([sys.executable, "-B", str(w / "verification/offline_verifier.py"), "--root", str(w)] + ([] if rerun else ["--no-rerun"]), capture_output=True, text=True)
+            return name, r.returncode, (json.loads(r.stdout)["errors"] or [""])[0][:150] if r.stdout.startswith("{") else r.stderr[-150:]
+    with concurrent.futures.ThreadPoolExecutor(3) as ex: got = list(ex.map(run, [("unchanged copy", None, False, False)] + FORGERIES))
+    res = [dict(forgery=n, refused=rc != 0, reason=why) for n, rc, why in got[1:]]
+    ok = got[0][1] == 0 and all(r["refused"] for r in res)
+    print(json.dumps(dict(ok=ok, unchanged_copy_accepted=got[0][1] == 0, refused=sum(r["refused"] for r in res), forgeries=len(res), results=res), indent=2))
+    return not ok
 
-        # tamper 1: change a number in summary without updating checksum
-        summary = json.loads((work/"reports/summary.json").read_text())
-        summary["g5_mean"] = summary["g5_mean"] + 0.12345
-        (work/"reports/summary.json").write_text(json.dumps(summary, indent=2))
-        rc1, out1 = run([sys.executable, "verification/offline_verifier.py", "--root", str(work)], cwd=work)
-        t1 = json.loads(out1) if out1.strip().startswith('{') else {"ok": rc1==0}
-        detected1 = (rc1 != 0) and (not t1.get("ok"))
-
-        # tamper 2: change lineage
-        shutil.copytree(root, work2:=Path(td)/"RSI-X2", ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-        lin = json.loads((work2/"generations/G3/lineage.json").read_text())
-        lin["inherited_mechanism"] = "TAMPERED"
-        (work2/"generations/G3/lineage.json").write_text(json.dumps(lin, indent=2))
-        # update checksum for that file to simulate subtle tamper? no - leave checksum stale to detect
-        rc2, out2 = run([sys.executable, "verification/offline_verifier.py", "--root", str(work2)], cwd=work2)
-        t2 = json.loads(out2) if out2.strip().startswith('{') else {"ok": rc2==0}
-        detected2 = (rc2 != 0) and (not t2.get("ok"))
-
-        # tamper 3: delete invention file
-        shutil.copytree(root, work3:=Path(td)/"RSI-X3", ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-        cands = list((work3/"inventions/candidates").glob("*.json"))
-        if cands: cands[0].unlink()
-        rc3, out3 = run([sys.executable, "verification/offline_verifier.py", "--root", str(work3)], cwd=work3)
-        t3 = json.loads(out3) if out3.strip().startswith('{') else {"ok": rc3==0}
-        detected3 = (rc3 != 0) and (not t3.get("ok"))
-
-        ok = detected1 and detected2 and detected3
-        print(json.dumps({"ok": ok, "baseline_ok": baseline.get("ok"),
-                          "tamper_summary_detected": detected1,
-                          "tamper_lineage_detected": detected2,
-                          "tamper_missing_invention_detected": detected3}, indent=2))
-        return 0 if ok else 1
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+if __name__ == "__main__": raise SystemExit(main())

@@ -1,5 +1,7 @@
 # Remaining blockers — NOT READY
 
+> Written before the second audit and kept as a record. The current answer to that audit is [THIRD_SCAN_README.md](THIRD_SCAN_README.md).
+
 - **Publication:** No authenticated GitHub identity or write scope was available (`gh api` exit 4; `gh auth status` exit 1). The audit branch and its commit therefore remain local; no PR, release, tag push or external submission occurred. An authorized repository maintainer must review the exact branch and evidence manifest, then publish the intended branch and PR without updating frozen candidates.
 - **Scan comparability:** Obtain the original authenticated GB-4 artifact and reviewed commit/sample/manifest identifiers (including held-out firewall data, historical RSE-3 Grid2D input and the affected Superorganism version). Current public replay cannot authenticate a previous dataset or turn unreproduced divergence into a resolved finding.
 - **Standalone RSI-X engine:** There is no canonical public minimum-engine release. The owner must approve a reproducible publishable subset and record its exact source, dependencies, build inputs, archive pins and supported scope. Do not publish the frozen candidate merely because it exists locally.

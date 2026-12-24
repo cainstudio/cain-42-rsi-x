@@ -1,5 +1,7 @@
 # Prior adverse findings and current dispositions
 
+> Written before the second audit and kept as a record. The current answer to that audit is [THIRD_SCAN_README.md](THIRD_SCAN_README.md).
+
 The original authenticated GB-4 signed attestation and its exact custody trail were not available. The retained Stage 25.54 ledger is a CAIN crosswalk, not the auditor's signature. Its 61 IDs and prior statuses are indexed unchanged in `second_scan_evidence/historical-finding-status.tsv`. Unless explicitly narrowed below, each indexed finding retains its inherited disposition; an unrelated public passing test does not close it. The sealed Stage 25.65 record is cross-checked by digest but not redistributed in this public-source packet.
 
 | Finding | Current disposition | Checkable evidence and limit |

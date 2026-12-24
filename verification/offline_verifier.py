@@ -8,7 +8,13 @@ Checks:
 - summary numbers match recomputed values from raw artifacts
 - invention provenance counts match files
 - preregistration exists
+- parent, policy and mechanism of all eleven generations agree (verify_release.check_generation)
+- published statistics follow from the per-seed values
+- both campaigns, run again, write the same files (reexecute.py; skip with --no-rerun)
 Exits nonzero on failure.
+
+SHA256SUMS.txt is in the same folder as the files it lists, so anyone who changes a file can also change the list. By
+itself it only catches accidents. Use --manifest-sha256 with a digest you got elsewhere to tie the files to a release.
 """
 from __future__ import annotations
 import argparse, hashlib, json, sys
@@ -39,6 +45,8 @@ def sha256(p: Path): return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
+    ap.add_argument("--no-rerun", action="store_true", help="read files only; reports CONSISTENT, not REPRODUCED")
+    ap.add_argument("--manifest-sha256", help="digest of verification/SHA256SUMS.txt from a source you trust")
     args = ap.parse_args()
     root = Path(args.root).resolve()
     errors = []; checks = []
@@ -68,13 +76,23 @@ def main():
         if got != expected: mismatch.append(f"mismatch:{name}:expected={expected}:got={got}")
     ok("checksums_match", len(mismatch)==0, "; ".join(mismatch[:10]))
 
-    # lineage
-    lineage = [json.loads((root/f"generations/G{g}/lineage.json").read_text()) for g in range(6)]
-    for g in range(1,6):
-        ok(f"lineage_g{g}_inherits_mech", lineage[g]["inherited_mechanism"] == lineage[g-1]["adopted_mechanism"],
-           f"g{g} inherits {lineage[g]['inherited_mechanism']} but g{g-1} adopted {lineage[g-1]['adopted_mechanism']}")
-        ok(f"lineage_g{g}_inherits_policy", lineage[g]["inherited_policy"] == lineage[g-1]["adopted_policy"],
-           f"g{g} inherits {lineage[g]['inherited_policy']} but g{g-1} adopted {lineage[g-1]['adopted_policy']}")
+    # lineage: G0..G10, every parent link and adopted snapshot
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
+    import verify_release as VR
+    before = None
+    for g in range(VR.GENERATION_COUNT):
+        try:
+            L = [VR.load_json(root/f"generations/G{g}/{n}.json") for n in VR.SNAPSHOTS]
+            VR.check_generation(g, *L, before); before = (L[0], L[2]); ok(f"lineage_g{g}", True)
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            ok(f"lineage_g{g}", False, str(e)); break
+
+    # published statistics follow from the per-seed values
+    near = lambda x, y: isinstance(x, (int, float)) and abs(x - y) < 1e-9
+    avg = lambda xs: sum(xs) / len(xs)
+    for name in ("generational_comparison.json", "generational_comparison_g0_g10.json"):
+        rows = json.loads((root/"results/statistics"/name).read_text())
+        ok(f"stats_recomputed:{name}", all(near(r["mean_quality"], avg(r["per_seed"])) and r["ci95_lo"] <= r["mean_quality"] <= r["ci95_hi"] for r in rows))
 
     # summary matches stats
     summary = json.loads((root/"reports/summary.json").read_text())
@@ -108,7 +126,16 @@ def main():
     tr = json.loads((root/"experiments/transfer/transfer_results.json").read_text())
     ok("transfer_has_6_gens", len(tr.get("g_scores",[])) == 6)
 
-    print(json.dumps({"ok": len(errors)==0, "n_checks": len(checks), "n_errors": len(errors), "errors": errors}, indent=2))
+    if args.manifest_sha256:
+        ok("manifest_is_the_pinned_one", sha256(root/"verification/SHA256SUMS.txt") == args.manifest_sha256.lower())
+    level = "CONSISTENT ONLY: the campaigns were not run again"
+    if not args.no_rerun:
+        import reexecute
+        again = reexecute.reexecute(root)
+        ok("campaigns_reproduced", again["ok"], "; ".join(again["errors"][:10]))
+        level = "REPRODUCED: both campaigns run again, every file they write is identical" if again["ok"] else "NOT REPRODUCED"
+    pin = "PINNED by the digest you gave" if args.manifest_sha256 else "NOT CHECKED: no digest from outside this folder was given"
+    print(json.dumps({"ok": len(errors)==0, "level": level, "authenticity": pin, "n_checks": len(checks), "n_errors": len(errors), "errors": errors}, indent=2))
     return 0 if not errors else 1
 
 if __name__ == "__main__":

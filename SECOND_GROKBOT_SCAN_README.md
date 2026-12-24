@@ -1,5 +1,7 @@
 # CAIN-42 RSI-X second-scan evidence
 
+> Written before the second audit and kept as a record. The current answer to that audit is [THIRD_SCAN_README.md](THIRD_SCAN_README.md).
+
 **Recommendation: NOT READY.** The current public research checkout is reproducible in the narrow scopes below. This branch adds code and regression tests, but has not been published; neither the prior attestation's provenance nor production enforcement is established. This report is not an external attestation.
 
 - Canonical: <https://github.com/cainstudio/cain-42-rsi-x>. Observed `main`: `ed055ab317eed715204a4d91eb30a934d668e0c8`. Audit preparation branch: `audit/second-grokbot-scan` (local only at preparation time). Verify the actual branch with `git rev-parse HEAD`; the packet does not contain its own commit hash.
