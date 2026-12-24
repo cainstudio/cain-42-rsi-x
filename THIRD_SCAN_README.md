@@ -40,9 +40,13 @@ bash quick_verify.sh
 
 Needs Python 3.12 or newer. Checked on 3.12, 3.13 and 3.14.
 
-**One thing we found while doing this.** The published G0 to G5 results came from an earlier version of the code, before one search operator and two templates were added for G6 to G10. `verification/reexecute.py` recreates that version. Today's code run on G0 to G5 gives a second-order difference of +0.0425 (95% interval +0.004 to +0.081) instead of the published +0.0098 (-0.031 to +0.050). We do not claim the higher figure: it was not preregistered, comes from 10 episodes on synthetic tasks, and the preregistered test that followed, with 30 episodes, found +0.005 (-0.021 to +0.031): **not supported**.
+**One thing we found while doing this.** The published G0 to G5 results came from an earlier version of the code, before one search operator and two templates were added for G6 to G10. `verification/reexecute.py` recreates that version. Today's code run on G0 to G5 gives a second-order difference of +0.0425 (95% interval +0.004 to +0.081) instead of the published +0.0098 (-0.031 to +0.050). We do not claim either figure.
+
+**The second-order results have deeper problems, which CAIN found on 23 December 2026.** A policy's name changes its score, because the name seeds the random numbers. The later 30-episode test (+0.005, -0.021 to +0.031) chose between four identical policies, and one "preregistration" was committed after its result. **None of the three results supports second-order RSI.** Details: [correction](experiments/second_order_correction_2026-12-23/README.md). Reproducing these numbers shows where they came from, not that they mean anything.
 
 **What the verifier cannot show.** Someone who changes the code and its results together passes. Compare the commit with one you got elsewhere. The hash list has not been signed by anyone outside CAIN.
+
+**Known failing workflow.** On the audit-kit branch `stage17-kit-integrity-2026-12-23`, the old `verify-evidence` workflow fails, as it did on the December 22 version. That branch was cut from an older research branch, and its copies of `status.json` and `verification/SHA256SUMS.txt` are out of date (4 listed files differ). They are left as they were. The kit has its own checksum list and does not use them for its own integrity check. Use `main` for the current files.
 
 ## What this does not claim
 

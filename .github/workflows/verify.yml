@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
       - name: Generate status.json from evidence
         run: python3 scripts/generate_status.py
       - name: Check generated status.json matches committed status.json

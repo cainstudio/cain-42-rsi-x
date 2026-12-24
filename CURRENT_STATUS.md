@@ -16,7 +16,7 @@ RSI-X is a small, local, synthetic-harness research system that tries to improve
 - Offline verifier and tamper tests pass locally. ([verification/offline_verifier.py](verification/offline_verifier.py), [verification/tamper_tests/tamper_test.py](verification/tamper_tests/tamper_test.py))
 
 ## What is NOT established
-- No statistically supported second-order RSI: 30-episode confirmatory delta +0.00525, 95% CI [-0.02055, 0.03087], p=0.332 (inconclusive). ([experiments/campaign2/second_order_campaign2.json](experiments/campaign2/second_order_campaign2.json))
+- No statistically supported second-order RSI: 30-episode confirmatory delta +0.00525, 95% CI [-0.02055, 0.03087], p=0.332 (inconclusive). Scores also change when a policy is only renamed: see the [correction](experiments/second_order_correction_2026-12-23/README.md). ([experiments/campaign2/second_order_campaign2.json](experiments/campaign2/second_order_campaign2.json))
 - No sustained compounding: G1 jump then plateau; small late G10 gain; no repeated multi-generation compounding. ([experiments/campaign2/compounding_g0_g10.json](experiments/campaign2/compounding_g0_g10.json))
 - No real-world/cross-domain transfer proof: transfer is within synthetic task families only. ([experiments/campaign2/cross_domain_transfer.json](experiments/campaign2/cross_domain_transfer.json))
 - No independent external replication (0). Local PASS is not independent replication.

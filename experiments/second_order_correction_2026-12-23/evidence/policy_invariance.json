@@ -1,0 +1,17 @@
+{
+ "base_10": 0.20309843362342597,
+ "base_30": 0.2021709831537165,
+ "exact_copy_delta": 0.0,
+ "operator_order_reversed_delta": -0.007949066471093308,
+ "json_sorted_keys_delta": 0.00506759070839119,
+ "json_round_trip_delta": 0.0,
+ "unused_field_added_delta": 0.0,
+ "rename_30_episodes": {
+  "copies": 29,
+  "mean": 0.00849486858263287,
+  "sd": 0.009307950759945113,
+  "min": -0.017045203926080443,
+  "max": 0.02422563112789028,
+  "share_abs_ge_0_005247": 0.7241379310344828
+ }
+}
