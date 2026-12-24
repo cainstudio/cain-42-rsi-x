@@ -1,0 +1,11 @@
+{
+ "rows_sha256": "24a91d692b37b6ddc526690185d27c72eab097d784b31341422b4e96a071398c",
+ "rows_total": 152,
+ "rows_checked": 152,
+ "distinct_scorings": 93,
+ "mismatches": 0,
+ "max_abs_difference": 0.0,
+ "rows_breaking_shared_seed_design": 0,
+ "examples": [],
+ "seconds": 46.3
+}

@@ -1,0 +1,9 @@
+{
+  "block": 1,
+  "family": "T1_near-0",
+  "raw_sha256": "911d5f9ba033216dd1d91cb8eb4c39d6f37146bb90a85b07f46678e497b8e879",
+  "input_sha256": "24a91d692b37b6ddc526690185d27c72eab097d784b31341422b4e96a071398c",
+  "archive_manifest_sha256": "823ec1309e1a3109d468171bbbca98e109a67e11de770c82181d2e70776fdfd7",
+  "exhaustive_scope": "this first family only, not the full experiment",
+  "eligible_rows": 152
+}

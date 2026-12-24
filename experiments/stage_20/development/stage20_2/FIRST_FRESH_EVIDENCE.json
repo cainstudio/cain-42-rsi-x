@@ -1,0 +1,47 @@
+{
+  "scope": "Original frozen eight-block development study; partial evidence, not statistical qualification or governed adoption",
+  "execution_commit": "cabc41e876af137780cec3c6682bb2fa04da9933",
+  "freeze_sha256": "5fc5af2065bb9083b790f6ac8ea4b2a359ae019953a1696d7d515fef676bea4e",
+  "previous_manifest_sha256": "699ff4bbdad1b5bf25570f9a5aac268192745637532e1360ed92c0f6d0297e8c",
+  "session_checkpoint": "stage20-first-fresh.dIDUlf",
+  "published_bundle": "experiments/stage_20/development/stage20_2/first_fresh_evidence",
+  "archive_sha256": "e692ad8251290079e84af2f51afa3e8f333d138e6987ab9675c9ee2773d8fd78",
+  "evidence_manifest_sha256": "823ec1309e1a3109d468171bbbca98e109a67e11de770c82181d2e70776fdfd7",
+  "milestone_manifest_sha256": "4cbba5fc2b49b43108c9b50e1c80f4450963f88b87aa543196f39d367be4670e",
+  "counts_at_capture": {
+    "searches": 28,
+    "required_searches": 96,
+    "complete_blocks": 0,
+    "required_blocks": 8,
+    "verified_construction_chains": 2,
+    "structurally_verified_families": 25,
+    "structurally_verified_rows": 3800,
+    "required_rows": 97280
+  },
+  "new_terminal_artifact_sha256": {
+    "0": {
+      "G2-RANDOM": "3e914916119b785cabfee9b13a0d83fb61ef2157b7f038324b5c6b97687319b5",
+      "G3-SELF": "8a334d9eb99dfd721a4ad492d460dc66ac8b75d9ea5b58ab9f74c0d546464752",
+      "G3-FROZEN": "7007eab520e63a24a64ff87d915f92bb4920f655e178fb0f1b3561033b16543e"
+    },
+    "1": {
+      "G3-FROZEN": "9e9c4089cf46fe960cee04a1c2886978153345edffc77867a36e90a66c97596d",
+      "G3-TUNED": "e8e4daff8ede4aceb6665a291698407933d886348f40ee04380d8db46ca3150f",
+      "G3-RANDOM": "6cbeacc51dea601e3e8f864734d17c1551f5413293d55b554d67a8c457755125"
+    },
+    "2": {
+      "G2-FROZEN": "b288cf46ee8e80af72509a21853c34032d1fa12ac9cc51999bf83460bd40d95b"
+    }
+  },
+  "first_family_independent_scoring": {
+    "block": 1,
+    "family": "T1_near-0",
+    "rows_checked": 152,
+    "distinct_scorings": 93,
+    "mismatches": 0,
+    "maximum_absolute_difference": 0.0,
+    "shared_seed_violations": 0,
+    "receipt_sha256": "9a3117f3830a0e3f4198ae004d242db7a2c6359ed42c1b0896b228ed251a8b91"
+  },
+  "preserved_verification_failure": "First capture rejected genuine capped reward definitions: task IDs hash pre-ABI recipe values (integer 1), whereas raw rows contain the corresponding ABI double (1.0). The extraction verifies the independently reconstructed recipe ID and exact ABI field types without changing the registered study or raw records."
+}

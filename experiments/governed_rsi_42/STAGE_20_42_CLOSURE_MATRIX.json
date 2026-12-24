@@ -16,14 +16,14 @@
       "required_evidence": ["Raw searches and evaluations, preserved failed runs, freeze and historical receipt"],
       "required_independent_checks": ["Extract the evidence, replay lineage and rescore held-out tasks and historical programs"],
       "dependencies": [],
-      "actual_implementation": ["Independent execution-prefix, exact incumbent checkpoint replay, anchored G2 handoff and held-out task identity checks"],
-      "tests": ["13 reference tests passed from separate extraction; required-G3 mode rejected the G2-only anchor"],
-      "execution_evidence": ["21 of 96 searches and zero of eight blocks completed at capture", "Block 0 G2 SELF completed without edits; block 1 G2 SELF and all three controls completed", "Block 1 G3 SELF terminal at 32 cycles and 13,174 candidate lineages", "Exhaustive historical scorer exited successfully"],
-      "independent_verification": ["One exact BASE to G2 SELF to G3 SELF construction lineage verified from extraction; G3 consumed the pinned G2 with dynamic SELF", "Separate extraction reconciled 77,440 historical scores with zero mismatches; the 886-row blind sample remains separate"],
-      "blocking_defects": ["Remaining registered searches and G3 controls in progress", "No final fresh scores, qualified statistical design or governed adoption evidence"],
+      "actual_implementation": ["Independent execution-prefix, exact incumbent checkpoint replay, anchored G2 handoff and held-out task identity checks", "Held-out verifier separately reconstructs pre-ABI recipe identity and exact serialized ABI fields"],
+      "tests": ["14 reference tests passed from separate extraction", "All 80 held-out and 24 training task identities and ABI definitions matched the frozen generator"],
+      "execution_evidence": ["28 of 96 searches and zero of eight complete blocks at capture; block 1 completed all 12 searches", "Block 1 produced 25 complete held-out families, or 3,800 rows", "First fresh evidence index: experiments/stage_20/development/stage20_2/FIRST_FRESH_EVIDENCE.json"],
+      "independent_verification": ["Two exact BASE to G2 SELF to G3 SELF construction lineages verified; block 1 G3 SELF used the pinned G2 with dynamic SELF", "All 3,800 captured rows structurally verified; one whole family (152 rows) independently rescored with zero mismatches", "Separate extraction reconciled 77,440 historical scores with zero mismatches; the 886-row blind sample remains separate"],
+      "blocking_defects": ["Remaining registered searches and evaluation families are incomplete", "No exhaustive fresh scoring receipt, qualified statistical design or governed adoption evidence"],
       "status": "IN_PROGRESS",
       "commit": "cabc41e876af137780cec3c6682bb2fa04da9933",
-      "evidence_manifest_sha256": "699ff4bbdad1b5bf25570f9a5aac268192745637532e1360ed92c0f6d0297e8c"
+      "evidence_manifest_sha256": "823ec1309e1a3109d468171bbbca98e109a67e11de770c82181d2e70776fdfd7"
     },
     {
       "stage": 21, "objective": "Reproducible evaluation", "preregistered_requirements": null,
@@ -86,7 +86,7 @@
       "implementation_requirements": ["Consume exact prior artifacts on consecutive generations"],
       "verification_requirements": ["Reject absent, duplicated, reordered or substituted transitions"],
       "required_evidence": ["Serialized lineage and per-generation raw records"], "required_independent_checks": ["Replay handoffs and evaluation bindings"],
-      "dependencies": [28], "blocking_defects": ["One development chain is verified; canonical stage requirements and governed inheritance still unestablished"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+      "dependencies": [28], "blocking_defects": ["Two development chains are verified; canonical stage requirements and governed inheritance still unestablished"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
     },
     {
       "stage": 30, "objective": "Causal attribution", "preregistered_requirements": null,
