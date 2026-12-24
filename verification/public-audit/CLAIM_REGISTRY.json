@@ -1,0 +1,50 @@
+[
+  {
+    "claim": "software_loop_closed",
+    "status": "IMPLEMENTED_LOCALLY_VERIFIED"
+  },
+  {
+    "claim": "sandbox_prevalidation",
+    "status": "IMPLEMENTED_LOCALLY_VERIFIED"
+  },
+  {
+    "claim": "worker_process_isolation",
+    "status": "IMPLEMENTED_LOCALLY_VERIFIED"
+  },
+  {
+    "claim": "bwrap_os_isolation_when_available",
+    "status": "IMPLEMENTED_LOCALLY_OBSERVED"
+  },
+  {
+    "claim": "semantic_tamper_detection_regen_sums",
+    "status": "TESTED_LOCALLY"
+  },
+  {
+    "claim": "external_cryptographic_anchor",
+    "status": "NOT_ESTABLISHED"
+  },
+  {
+    "claim": "github_publication",
+    "status": "NOT_PERFORMED"
+  },
+  {
+    "claim": "independent_external_audit",
+    "status": "NOT_ESTABLISHED"
+  },
+  {
+    "claim": "scientific_rsi",
+    "status": "NOT_ESTABLISHED"
+  },
+  {
+    "claim": "agi",
+    "status": "NOT_ESTABLISHED"
+  },
+  {
+    "claim": "level_e",
+    "status": "NOT_ESTABLISHED"
+  },
+  {
+    "claim": "independent_external_scientific_replications",
+    "status": "0"
+  }
+]

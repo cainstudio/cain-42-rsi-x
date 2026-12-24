@@ -36,7 +36,35 @@ def _cid(rng: random.Random) -> str:
 
 def clamp(v, lo, hi): return max(lo, min(hi, v))
 
+ALLOWED_OPERATOR_KEYS = {"mutate_param","crossover","strategy_switch","novelty","local_refine","compose_hybrid"}
+
+
+def normalize_policy(policy: Dict[str,Any]) -> Dict[str,Any]:
+    """Fail-closed policy normalization: clamp bounds, drop unknown operator keys, ensure types."""
+    p = copy.deepcopy(DEFAULT_POLICY)
+    p.update(copy.deepcopy(policy or {}))
+    p["discovery_budget"] = int(clamp(int(p.get("discovery_budget", 24)), *POLICY_BOUNDS["discovery_budget"]))
+    p["eval_budget"] = int(clamp(int(p.get("eval_budget", 16)), *POLICY_BOUNDS["eval_budget"]))
+    p["invention_quota"] = int(clamp(int(p.get("invention_quota", 2)), *POLICY_BOUNDS["invention_quota"]))
+    p["invention_quota"] = min(p["invention_quota"], p["discovery_budget"])
+    p["accept_margin"] = round(clamp(float(p.get("accept_margin", 0.0)), *POLICY_BOUNDS["accept_margin"]), 6)
+    p["selection_ucb_c"] = round(clamp(float(p.get("selection_ucb_c", 0.5)), *POLICY_BOUNDS["selection_ucb_c"]), 6)
+    ow = p.get("operator_weights") or {}
+    clean = {}
+    for k in ALLOWED_OPERATOR_KEYS:
+        v = ow.get(k, DEFAULT_POLICY["operator_weights"].get(k, 0.5))
+        clean[k] = round(clamp(float(v), 0.05, 3.0), 6)
+    p["operator_weights"] = clean
+    # preserve optional flags but force boolean type when present
+    if "inherit_selector_stats" in p:
+        p["inherit_selector_stats"] = bool(p["inherit_selector_stats"])
+    if "selector_inheritance_decay" in p:
+        p["selector_inheritance_decay"] = round(clamp(float(p["selector_inheritance_decay"]), 0.0, 1.0), 6)
+    return p
+
+
 def propose_policy_mutation(parent: Dict[str,Any], rng: random.Random, n: int = 6) -> List[Dict[str,Any]]:
+    parent = normalize_policy(parent)
     out = []
     for _ in range(n):
         p = copy.deepcopy(parent)
@@ -49,7 +77,6 @@ def propose_policy_mutation(parent: Dict[str,Any], rng: random.Random, n: int = 
             if knob == "operator_weights":
                 op = rng.choice(list(p["operator_weights"].keys()))
                 p["operator_weights"][op] = clamp(p["operator_weights"][op] + rng.uniform(-0.5,0.8), 0.05, 3.0)
-                # occasionally boost invention by favoring novelty
                 if rng.random() < 0.3:
                     p["operator_weights"]["novelty"] = clamp(p["operator_weights"]["novelty"] + rng.uniform(0,0.5), 0.05, 3.0)
             elif knob in ("discovery_budget","invention_quota","eval_budget"):
@@ -59,8 +86,10 @@ def propose_policy_mutation(parent: Dict[str,Any], rng: random.Random, n: int = 
             else:
                 lo,hi = POLICY_BOUNDS[knob]
                 p[knob] = round(clamp(p[knob] + rng.uniform(-(hi-lo)*0.2,(hi-lo)*0.2), lo, hi), 4)
-        # keep invariant: invention_quota <= discovery_budget
-        p["invention_quota"] = min(p["invention_quota"], p["discovery_budget"])
+        p = normalize_policy(p)
+        p["id"] = p.get("id") or _cid(rng)
+        p["parent"] = parent.get("id")
+        p["origin"] = "self_modification"
         out.append(p)
     return out
 

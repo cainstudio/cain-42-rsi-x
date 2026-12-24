@@ -1,0 +1,33 @@
+{
+  "id": "inv_00ba619223",
+  "kind": "program",
+  "origin": "invention_engine",
+  "template": "epsilon_decay",
+  "params": {
+    "warmup": 1,
+    "ucb_c": 0.298,
+    "prior": 0.612,
+    "eps0": 0.461,
+    "decay": 0.365,
+    "tau": 0.741,
+    "drop_frac_inv": 2
+  },
+  "code": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.461 / (1.0 + 0.365 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.612))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n",
+  "validated": true,
+  "validation": "ok",
+  "provenance": {
+    "generator": "invention_engine.v1",
+    "grammar_template": "epsilon_decay",
+    "salt": "c3g15",
+    "human_authored": [
+      "grammar_templates",
+      "validator",
+      "evaluator"
+    ],
+    "machine_authored": [
+      "template_selection",
+      "parameter_sampling",
+      "code_instantiation"
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "base_meta_dev_yield": 0.16142452392694803,
+    "best_meta_dev_yield": 0.23081984903131358,
+    "base_meta_hold_yield": 0.2408988887674012,
+    "cand_meta_hold_yield": 0.30593337515346924,
+    "adopted": true,
+    "n_dev_episodes": 3,
+    "n_hold_episodes": 3
+  },
+  "candidates": [
+    {
+      "policy_id": "pol_ded2aa24",
+      "yield": 0.21953740825277487,
+      "delta": 0.05811288432582684,
+      "accepted": true,
+      "knobs": {
+        "invention_quota": 3,
+        "accept_margin": 0.0049,
+        "selection_ucb_c": 0.1196,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 1.1115155102096086,
+          "novelty": 0.4,
+          "local_refine": 0.6
+        }
+      }
+    },
+    {
+      "policy_id": "pol_25114803",
+      "yield": 0.14475072877760434,
+      "delta": -0.07478667947517054,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 3,
+        "accept_margin": 0.0049,
+        "selection_ucb_c": 0.4929,
+        "operator_weights": {
+          "mutate_param": 1.4090918308182911,
+          "crossover": 0.5,
+          "strategy_switch": 1.1115155102096086,
+          "novelty": 0.4,
+          "local_refine": 0.6
+        }
+      }
+    },
+    {
+      "policy_id": "pol_9d0cecd2",
+      "yield": 0.23081984903131358,
+      "delta": 0.01128244077853871,
+      "accepted": true,
+      "knobs": {
+        "invention_quota": 3,
+        "accept_margin": 0.0049,
+        "selection_ucb_c": 0.4929,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 1.1115155102096086,
+          "novelty": 0.4,
+          "local_refine": 0.6
+        }
+      }
+    },
+    {
+      "policy_id": "pol_1db980b4",
+      "yield": 0.17601729020960089,
+      "delta": -0.0548025588217127,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 3,
+        "accept_margin": 0.0049,
+        "selection_ucb_c": 0.4929,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 1.1115155102096086,
+          "novelty": 0.4,
+          "local_refine": 0.6
+        }
+      }
+    },
+    {
+      "policy_id": "pol_cf3e831d",
+      "yield": 0.19470613207466347,
+      "delta": -0.03611371695665011,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 3,
+        "accept_margin": 0.0049,
+        "selection_ucb_c": 0.4929,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 1.1115155102096086,
+          "novelty": 0.4,
+          "local_refine": 0.6
+        }
+      }
+    },
+    {
+      "policy_id": "pol_4feaf267",
+      "yield": 0.1848584081602529,
+      "delta": -0.04596144087106069,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 3,
+        "accept_margin": 0.0049,
+        "selection_ucb_c": 0.4929,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 1.1115155102096086,
+          "novelty": 0.4,
+          "local_refine": 0.6
+        }
+      }
+    },
+    {
+      "policy_id": "pol_058f62a3",
+      "yield": 0.1846839423072609,
+      "delta": -0.04613590672405268,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 3,
+        "accept_margin": 0.0049,
+        "selection_ucb_c": 0.5282,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 0.8957022931518628,
+          "novelty": 0.581892522313395,
+          "local_refine": 0.6
+        }
+      }
+    },
+    {
+      "policy_id": "pol_05af75e2",
+      "yield": 0.13450902359529496,
+      "delta": -0.09631082543601863,
+      "accepted": false,
+      "knobs": {
+        "invention_quota": 3,
+        "accept_margin": 0.0049,
+        "selection_ucb_c": 0.2214,
+        "operator_weights": {
+          "mutate_param": 1.0,
+          "crossover": 0.5,
+          "strategy_switch": 1.1115155102096086,
+          "novelty": 0.4,
+          "local_refine": 0.6
+        }
+      }
+    }
+  ]
+}

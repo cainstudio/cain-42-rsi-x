@@ -1,0 +1,13 @@
+{
+  "schema":"rsix.campaign4b.prereg.draft.v1",
+  "status":"DRAFT_NOT_FROZEN",
+  "date_utc":"2026-12-20",
+  "objective":"Reliability-first policy discovery: reduce winner's curse and false promotions; require fresh-holdout baseline beat under matched compute.",
+  "primary_endpoint":"paired delta (selected_candidate_fresh_holdout_yield - frozen_baseline_yield) across independent discovery trials",
+  "minimum_meaningful_delta":0.02,
+  "power_reference":{"sd":0.06782811659345003,"n_for_80pct_power_delta_0_02":72,"source":"C3 confirmatory diffs"},
+  "comparators":["frozen_baseline","c4_guided","c4_random","conservative_lcb","reliability_first_4b"],
+  "budget_fairness":"identical total eval calls/candidate opportunities/task exposure/stopping rules; all costs counted",
+  "decision_rule":"PROMOTE only if fresh-holdout delta>0 and 95% CI lower bound>0 vs baseline AND beats matched random procedure AND no unacceptable regressions AND reproducible across independent trials; else INCONCLUSIVE/REJECT/INSUFFICIENT_EVIDENCE",
+  "confirmatory":"NOT AUTHORIZED until dev gate passes and prereg frozen+hashed"
+}

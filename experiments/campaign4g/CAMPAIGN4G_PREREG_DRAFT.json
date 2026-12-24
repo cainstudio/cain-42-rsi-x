@@ -1,0 +1,18 @@
+{
+  "schema":"rsix.campaign4g.prereg.draft.v1",
+  "status":"DRAFT_DEV_ONLY_NOT_FROZEN",
+  "date":"2026-12-20",
+  "question":"Does a reliability-aware discovery/selection procedure beat matched random search and frozen baseline on fresh holdout and protected transfer under equal compute?",
+  "primary_endpoint":"paired fresh-holdout delta vs frozen baseline (mean, 95% CI, preregistered test direction)",
+  "minimum_meaningful_effect":0.02,
+  "comparators":["frozen_baseline","random_search_matched","reliability_first_existing","c4g_candidate"],
+  "budget_fairness":{"equal_candidate_space":true,"equal_total_compute":true,"equal_eval_opportunities":true,"equal_seeds":true,"equal_stopping_rules":true},
+  "design":{"n_paired_trials_planning_estimate":80,"sd_reference":0.0715,"power_target":0.8,"alpha":0.05,"one_or_two_sided":"to_be_preregistered_before_freeze"},
+  "partitions":{"development":"iteration/tuning only","selection_validation":"fresh dev holdout, limited exposure","transfer_gate":"SCHED/ROUTE one-time frozen gate; no iterative tuning; retire if exposed"},
+  "decision_rules":{
+    "dev_pass":"CI lower bound > MDE and beats random matched control; no unacceptable regressions; transfer gate passes",
+    "dev_fail_or_inconclusive":"NO PROMOTION; publish failures; redesign",
+    "confirmatory":"only after dev pass + frozen confirmatory prereg + separate explicit authorization"
+  },
+  "integrity":["no confirmatory execution without authorization","no threshold changes after seeing outcomes","preserve all failures","full candidate lifecycle logs"]
+}

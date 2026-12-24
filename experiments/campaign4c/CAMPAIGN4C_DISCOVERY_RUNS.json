@@ -1,0 +1,124 @@
+{
+  "schema": "rsix.campaign4c.discovery_runs.v1",
+  "generated_at": "2026-12-20",
+  "n_trials": 5,
+  "runs": [
+    {
+      "trial": 0,
+      "baseline_hold_mean": 0.18457698383369367,
+      "methods": [
+        "random",
+        "conservative_lcb",
+        "reliability_first",
+        "failure_conditioned"
+      ]
+    },
+    {
+      "trial": 1,
+      "baseline_hold_mean": 0.15209299764669446,
+      "methods": [
+        "random",
+        "conservative_lcb",
+        "reliability_first",
+        "failure_conditioned"
+      ]
+    },
+    {
+      "trial": 2,
+      "baseline_hold_mean": 0.08852909596943559,
+      "methods": [
+        "random",
+        "conservative_lcb",
+        "reliability_first",
+        "failure_conditioned"
+      ]
+    },
+    {
+      "trial": 3,
+      "baseline_hold_mean": 0.17562187905875462,
+      "methods": [
+        "random",
+        "conservative_lcb",
+        "reliability_first",
+        "failure_conditioned"
+      ]
+    },
+    {
+      "trial": 4,
+      "baseline_hold_mean": 0.09426575001996473,
+      "methods": [
+        "random",
+        "conservative_lcb",
+        "reliability_first",
+        "failure_conditioned"
+      ]
+    }
+  ],
+  "config": {
+    "schema": "rsix.campaign4c.dev.v1",
+    "status": "DEVELOPMENT_ONLY_UNDERPOWERED",
+    "n_trials": 5,
+    "seeds": [
+      7,
+      8
+    ],
+    "budget_per_method_per_trial": 18,
+    "random": {
+      "hold_mean": 0.19587260953138694,
+      "delta_vs_baseline_mean": 0.056855268225678324,
+      "ci95_lo": 0.03324400850130802,
+      "ci95_hi": 0.08201063485534386,
+      "p_one_sided_vs_baseline": 0.0,
+      "win_rate_vs_baseline": 1.0,
+      "mean_winners_curse_gap": 0.046528055357265174
+    },
+    "conservative_lcb": {
+      "hold_mean": 0.1754307975174801,
+      "delta_vs_baseline_mean": 0.0364134562117715,
+      "ci95_lo": -0.00097838818768603,
+      "ci95_hi": 0.07747318907382636,
+      "p_one_sided_vs_baseline": 0.02525,
+      "win_rate_vs_baseline": 0.8,
+      "mean_winners_curse_gap": 0.039948678565792414
+    },
+    "reliability_first": {
+      "hold_mean": 0.16090244713595933,
+      "delta_vs_baseline_mean": 0.02188510583025071,
+      "ci95_lo": -0.003184335853273229,
+      "ci95_hi": 0.05014766678724264,
+      "p_one_sided_vs_baseline": 0.0365,
+      "win_rate_vs_baseline": 0.8,
+      "mean_winners_curse_gap": 0.05075492862176363
+    },
+    "failure_conditioned": {
+      "hold_mean": 0.16724156756929542,
+      "delta_vs_baseline_mean": 0.028224226263586817,
+      "ci95_lo": 0.014965787709673517,
+      "ci95_hi": 0.04175112467285469,
+      "p_one_sided_vs_baseline": 0.0,
+      "win_rate_vs_baseline": 1.0,
+      "mean_winners_curse_gap": 0.09386498888233288
+    },
+    "conservative_lcb_minus_random": {
+      "mean": -0.020441812013906824,
+      "ci95_lo": -0.056589170928057354,
+      "ci95_hi": 0.015705546900243707,
+      "p_one_sided": 0.8705,
+      "win_rate": 0.6
+    },
+    "reliability_first_minus_random": {
+      "mean": -0.03497016239542761,
+      "ci95_lo": -0.06889163739147289,
+      "ci95_hi": -0.011000197133281254,
+      "p_one_sided": 0.99975,
+      "win_rate": 0.2
+    },
+    "failure_conditioned_minus_random": {
+      "mean": -0.028631041962091507,
+      "ci95_lo": -0.052925663135199294,
+      "ci95_hi": -0.004942438671755578,
+      "p_one_sided": 0.99,
+      "win_rate": 0.4
+    }
+  }
+}

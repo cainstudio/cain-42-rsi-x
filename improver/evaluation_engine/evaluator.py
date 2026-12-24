@@ -5,7 +5,8 @@ A mechanism is a dict describing a search strategy; the solver uses it to pick a
 Score = mean normalized quality over tasks. All randomness is seeded.
 """
 from __future__ import annotations
-import hashlib, math, random
+import hashlib, json, math, random
+from pathlib import Path
 from dataclasses import dataclass, asdict
 from typing import Dict, List, Any, Tuple
 
@@ -81,9 +82,31 @@ class Oracle:
         self.cache.setdefault(arm, []).append(obs)
         return obs
 
+def _validate_mechanism(mechanism: Dict[str, Any]) -> None:
+    if not isinstance(mechanism, dict):
+        raise TypeError("mechanism_must_be_dict")
+    kind = mechanism.get("kind", "param")
+    if kind not in ("param", "program"):
+        raise ValueError(f"bad_kind:{kind}")
+    if kind == "program":
+        code = mechanism.get("code")
+        if not isinstance(code, str) or not code.strip():
+            raise ValueError("program_missing_code")
+        if len(code) > 20000:
+            raise ValueError("program_too_large")
+    strat = mechanism.get("strategy", "epsilon_greedy")
+    if strat not in ("epsilon_greedy", "ucb", "thompson", "successive_halving"):
+        # param mechanisms may carry unknown strategy; force safe default at runtime
+        mechanism["strategy"] = "epsilon_greedy"
+
+
 def solve_task(task: Task, mechanism: Dict[str, Any], seed: int) -> Dict[str, Any]:
     """Run a mechanism on one task. Mechanism is a param dict; may also carry synthesized code string."""
-    rng = _rng("eval", task.uid, seed, mechanism.get("id",""))
+    try:
+        _validate_mechanism(mechanism)
+    except Exception:
+        mechanism = {"id": "invalid", "kind": "param", "strategy": "epsilon_greedy", "epsilon": 0.3, "ucb_c": 1.0, "prior": 0.5, "warmup": 1}
+    rng = _rng("eval", task.uid, seed, mechanism.get("id", ""))
     oracle = Oracle(task, rng)
     n, B = task.n, task.budget
     # dispatch: synthesized program takes precedence
@@ -91,6 +114,8 @@ def solve_task(task: Task, mechanism: Dict[str, Any], seed: int) -> Dict[str, An
         choice = _run_program_mechanism(mechanism["code"], task, oracle, rng)
     else:
         choice = _run_param_mechanism(mechanism, task, oracle, rng)
+    if not isinstance(choice, int) or not (0 <= choice < n):
+        choice = 0
     q = task.qualities[choice] if (choice is not None and 0 <= choice < n) else 0.0
     best = max(task.qualities)
     regret = best - q
@@ -147,23 +172,158 @@ def _run_param_mechanism(m: Dict[str, Any], task: Task, oracle: Oracle, rng: ran
     return best
 
 def _run_program_mechanism(code: str, task: Task, oracle: Oracle, rng: random.Random) -> int:
-    """Execute a synthesized mechanism program in a restricted namespace."""
-    ns = {"math": math, "range": range, "len": len, "max": max, "min": min, "sum": sum, "sorted": sorted, "list": list, "enumerate": enumerate}
-    loc: Dict[str, Any] = {}
+    """Execute a synthesized mechanism program in a hardened sandbox.
+
+    Fail closed: any validation/compile/runtime/timeout/invalid-return error
+    yields a deterministic safe fallback (arm 0), never ambient builtins.
+    """
     try:
-        exec(compile(code, "<invented_mechanism>", "exec"), ns, loc)  # noqa: S102 - sandboxed by AST check before call
-        fn = loc.get("choose_arm")
-        if not callable(fn):
-            return rng.randrange(task.n)
-        return int(fn(n_arms=task.n, budget=task.budget, pull=oracle.pull, rng=rng))
+        from improver.invention_engine.sandbox import compile_program, run_choose_arm
+        fn = compile_program(code)
+        choice = run_choose_arm(
+            fn,
+            n_arms=task.n,
+            budget=task.budget,
+            pull=oracle.pull,
+            rng_seed=rng.randrange(2**31),
+            timeout_s=2.0,
+        )
+        choice = int(choice)
+        if 0 <= choice < task.n:
+            return choice
+        return 0
+    except BaseException:
+        # Fail closed (includes timeout). Do not leak exceptions or allow escape.
+        return 0
+
+def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int, timeout_s: float = 2.0) -> List[Dict[str, Any]]:
+    """Execute program mechanism in a separate OS process (fail closed).
+
+    Isolation layers (defense in depth):
+    - pre-validation (AST/sandbox) before spawn
+    - separate process with stripped env
+    - rlimits inside worker (CPU/mem/fsize/nofile/nproc/core)
+    - optional bwrap container (no network, ro-bind repo+system libs, tmpfs, pid namespace)
+    - wall-clock timeout from parent
+    - structured JSON I/O only
+    """
+    import os, shutil, subprocess, sys
+    root = Path(__file__).resolve().parents[2]
+    worker = root / "improver" / "invention_engine" / "worker.py"
+    payload = {
+        "code": mechanism.get("code", ""),
+        "mechanism_id": mechanism.get("id", ""),
+        "seed": int(seed),
+        "timeout_s": float(timeout_s),
+        "tasks": [
+            {"uid": t.uid, "domain": t.domain, "n": t.n, "qualities": t.qualities, "noise": t.noise, "budget": t.budget}
+            for t in tasks
+        ],
+    }
+    clean_env = {
+        "PATH": "/usr/bin:/bin",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "LANG": "C.UTF-8",
+    }
+    inner_cmd = [sys.executable, "-I", str(worker), "--timeout-s", str(timeout_s), "--cpu-seconds", "10", "--mem-mb", "256", "--fsize-mb", "16"]
+    bwrap = shutil.which("bwrap")
+    if bwrap:
+        # OS isolation: no network, read-only binds, tmpfs, pid ns, die-with-parent.
+        # Bind only what is required to run Python and read the repo.
+        cmd = [
+            bwrap,
+            "--die-with-parent",
+            "--new-session",
+            "--unshare-net",
+            "--unshare-pid",
+            "--ro-bind", "/usr", "/usr",
+            "--ro-bind", "/lib", "/lib",
+            "--ro-bind", "/lib64", "/lib64",
+            "--ro-bind", str(root), str(root),
+            "--proc", "/proc",
+            "--dev", "/dev",
+            "--tmpfs", "/tmp",
+            "--chdir", str(root),
+        ]
+        # Some systems have /bin /sbin as symlinks into /usr; bind if real dirs exist.
+        for p in ["/bin", "/sbin", "/etc/alternatives", "/etc/ld.so.cache", "/etc/ld.so.conf", "/etc/ld.so.conf.d"]:
+            if os.path.exists(p):
+                cmd.extend(["--ro-bind", p, p])
+        cmd.extend(["--"])
+        cmd.extend(inner_cmd)
+    else:
+        # Fallback: process isolation + rlimits only. Reported as weaker boundary.
+        cmd = inner_cmd
+    try:
+        proc = subprocess.run(
+            cmd,
+            input=json.dumps(payload),
+            text=True,
+            capture_output=True,
+            env=clean_env,
+            cwd=str(root),
+            timeout=max(5.0, float(timeout_s) * max(1, len(tasks)) + 5.0),
+        )
+    except Exception as e:
+        return [_program_failure_row(t, mechanism, seed, f"worker_launch:{type(e).__name__}") for t in tasks]
+    if proc.returncode != 0:
+        err = ((proc.stdout or "") + (proc.stderr or "")).strip()[:200]
+        return [_program_failure_row(t, mechanism, seed, f"worker_exit:{proc.returncode}:{err}") for t in tasks]
+    try:
+        resp = json.loads(proc.stdout)
     except Exception:
-        return rng.randrange(task.n)
+        return [_program_failure_row(t, mechanism, seed, "worker_bad_json") for t in tasks]
+    if not isinstance(resp, dict) or not resp.get("ok") or not isinstance(resp.get("rows"), list):
+        err = resp.get("error") if isinstance(resp, dict) else "bad_response"
+        return [_program_failure_row(t, mechanism, seed, f"worker_rejected:{err}") for t in tasks]
+    rows = resp["rows"]
+    if len(rows) != len(tasks):
+        return [_program_failure_row(t, mechanism, seed, "worker_row_count_mismatch") for t in tasks]
+    out = []
+    for t, r in zip(tasks, rows):
+        if not isinstance(r, dict) or r.get("uid") != t.uid:
+            out.append(_program_failure_row(t, mechanism, seed, "worker_row_mismatch"))
+            continue
+        choice = r.get("choice")
+        if not isinstance(choice, int) or not (0 <= choice < t.n):
+            out.append(_program_failure_row(t, mechanism, seed, "worker_bad_choice"))
+            continue
+        out.append(r)
+    return out
+
+
+def _program_failure_row(task: Task, mechanism: Dict[str, Any], seed: int, reason: str) -> Dict[str, Any]:
+    # Fail closed: deterministic fallback score, marked as failure.
+    q = task.qualities[0] if task.qualities else 0.0
+    best = max(task.qualities) if task.qualities else 0.0
+    return {"uid": task.uid, "domain": task.domain, "choice": 0, "quality": q,
+            "best": best, "regret": best - q, "used": 0, "budget": task.budget,
+            "normalized": q / best if best > 0 else 0.0,
+            "error": reason, "mechanism_id": mechanism.get("id")}
+
 
 def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List[int]) -> Dict[str, Any]:
     rows = []
-    for t in tasks:
-        for s in seeds:
-            rows.append(solve_task(t, mechanism, s))
+    if mechanism.get("kind") == "program" and mechanism.get("code"):
+        # Defense in depth: static validation before spawning worker
+        try:
+            from improver.invention_engine.sandbox import validate_program
+            ok, reason = validate_program(mechanism.get("code", ""))
+        except Exception as e:
+            ok, reason = False, f"validator_error:{type(e).__name__}"
+        if not ok:
+            for t in tasks:
+                for s in seeds:
+                    rows.append(_program_failure_row(t, mechanism, s, f"prevalidate:{reason}"))
+        else:
+            for s in seeds:
+                rows.extend(_run_program_worker(mechanism, tasks, s, timeout_s=2.0))
+    else:
+        for t in tasks:
+            for s in seeds:
+                rows.append(solve_task(t, mechanism, s))
     mean_q = sum(r["quality"] for r in rows) / len(rows)
     mean_norm = sum(r["normalized"] for r in rows) / len(rows)
     mean_regret = sum(r["regret"] for r in rows) / len(rows)
@@ -171,20 +331,27 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
     for d in DOMAINS:
         dr = [r for r in rows if r["domain"] == d]
         by_domain[d] = sum(r["quality"] for r in dr) / len(dr) if dr else 0.0
+    failures = [r for r in rows if r.get("error")]
     return {"mechanism_id": mechanism.get("id"), "mean_quality": mean_q, "mean_normalized": mean_norm,
             "mean_regret": mean_regret, "by_domain": by_domain, "n_evals": len(rows),
-            "oracle_calls": sum(r["used"] for r in rows)}
+            "oracle_calls": sum(r["used"] for r in rows),
+            "n_failures": len(failures), "failure_reasons": sorted(set(r.get("error") for r in failures))[:10]}
 
-def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, seeds: List[int] = None) -> Dict[str, Any]:
+def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, seeds: List[int] = None, use_all_seeds: bool = False) -> Dict[str, Any]:
     """Evaluate an improver policy by how good a mechanism it discovers on a dev suite.
-    This is the metric for second-order improvement."""
+    This is the metric for second-order improvement.
+
+    use_all_seeds=False (default) preserves legacy behavior (seeds[:1]) for
+    reproducibility of prior campaigns. Campaign 3+ should pass use_all_seeds=True
+    to reduce selection noise (a diagnosed bottleneck in campaign 2).
+    """
     from improver.candidate_generation.generator import generate_candidates
     from improver.adaptive_selection.selector import AdaptiveSelector
     from improver.invention_engine.invent import invent_mechanisms
     if seeds is None:
         seeds = [0, 1]
     dev_tasks = make_task_suite(salt, "dev", dev_per_domain, budget=policy.get("eval_budget", 16))
-    sel_seeds = seeds[:1]
+    sel_seeds = list(seeds) if use_all_seeds else seeds[:1]
     # start from baseline mechanism
     incumbent = {"id": "baseline", "strategy": "epsilon_greedy", "epsilon": 0.3, "ucb_c": 1.0, "prior": 0.5, "warmup": 1, "kind": "param"}
     inc_score = evaluate_mechanism(incumbent, dev_tasks, sel_seeds)["mean_quality"]

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "errors": [],
+  "n_confirmatory_episodes": 20,
+  "n_variance_episodes": 20,
+  "n_random_policies": 5,
+  "artifact_sha256": {
+    "experiments/campaign3/preregistration_campaign3.json": "e7b34aeb20aa1032f556cd1ce15937743eda5490092482283cc98967472f7adc",
+    "experiments/campaign3/variance_comparison.json": "58dc47b3d567e08a079aadaad45a70bd1e21b5afdc57986af17fda730b595d67",
+    "experiments/campaign3/second_order_campaign3.json": "6d087f960dbbe13daf0643f9f0d51041e4b0ba53dc003c331a37d065ab34cf4c",
+    "experiments/campaign3/random_policy_null.json": "45f481c7097671ef69682aee17b4f4c20c40ddecef6b29a6b2be80628d575221",
+    "reports/CAMPAIGN3_REPORT.md": "773ca5d0b613443d30dcd91f2d06076d078e8fc30e62babcdbc2cd2d18f62296"
+  },
+  "verified_at": "2026-12-20",
+  "verifier": "scripts/verify_campaign3.py (consistency verifier; checks diffs, means, decision rule, null-control ranks, artifact hashes)",
+  "command": "python3 scripts/verify_campaign3.py"
+}

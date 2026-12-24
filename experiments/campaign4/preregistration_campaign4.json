@@ -1,0 +1,131 @@
+{
+  "schema": "rsix.campaign4.prereg.v1",
+  "title": "Campaign 4 — Evolve the Improver That Evolves the Improver",
+  "date_utc": "2026-12-20",
+  "status": "PREREGISTERED_BEFORE_CONFIRMATORY",
+  "authors_context": "CAIN-42 / RSI-X local campaign (agent-executed, human-auditable artifacts)",
+  "purpose": "Test whether a structured policy-discovery procedure (hypothesis-driven, uncertainty-aware, information-efficient, diversity-preserving) can reliably discover better policy improvers than matched random search over the same policy space under identical compute.",
+  "background": {
+    "campaign3_confirmatory": {
+      "selected_policy": "G9",
+      "delta_mean": 0.021264498115106414,
+      "ci95_lo": -0.00906604179790533,
+      "ci95_hi": 0.0501856084275343,
+      "p_one_sided": 0.08525,
+      "conclusion": "INCONCLUSIVE/NOT SUPPORTED in this run"
+    },
+    "campaign3_random_null": {
+      "n_random": 5,
+      "selected_beats_all_random": false,
+      "best_random_delta": 0.02275973978994001,
+      "conclusion": "SELECTED_WITHIN_RANDOM_RANGE"
+    },
+    "diagnosed_failure_modes": [
+      "Winner's curse: 5-episode selection overestimates noisy policy yield; selected G9 regressed on 20-episode confirmatory.",
+      "Selection used raw mean with no uncertainty; no LCB/robust criterion.",
+      "Search was unguided random local mutation (8 candidates) with no adaptive allocation or learning.",
+      "Post-hoc random comparison was underpowered (n=5 random policies) and not a matched procedure-level comparison.",
+      "No explicit diversity preservation; no transfer/generalization objective across task families."
+    ]
+  },
+  "research_question": "Does the structured PolicyDiscoveryEngine (PDE) produce selected policies with higher independent confirmatory mechanism-discovery yield than matched RandomPolicySearch (RPS) over the same policy space, at equal total evaluation budget?",
+  "hypotheses": {
+    "H1_primary": "PDE-selected policies have positive mean paired delta vs RPS-selected policies on untouched confirmatory meta-episodes (CI lower bound > 0 at preregistered confidence).",
+    "H0_null": "PDE is not better than RPS under matched budget (delta <= 0 or CI includes 0).",
+    "H2_secondary_transfer": "PDE-selected policies show non-negative transfer delta vs RPS on a held-out transfer task family (SCHED/ROUTE) at matched budget.",
+    "H3_selection_reliability": "PDE selection scores correlate better with confirmatory scores than RPS (lower selection-regret / winner's curse)."
+  },
+  "minimum_effect_size": {
+    "target_delta": 0.02,
+    "justification": "Campaign 3 observed delta +0.021 but CI crossed 0 and was within random range; a meaningful claim requires delta >= 0.02 with CI > 0 (beats random-range ambiguity).",
+    "power_note": "Campaign 3 per-episode SD ~0.068 (confirmatory diffs). For paired delta SD=0.068, alpha=0.05 one-sided, power=0.80, n~72 episodes needed for delta=0.02. Dev pilot uses smaller n for go/no-go only; confirmatory will use preregistered n with sequential check (see stopping_rules)."
+  },
+  "policy_space_frozen": {
+    "params": {
+      "discovery_budget": {"type":"int","min":8,"max":60,"fairness":"FIXED_EQUAL_FOR_COMPARISON"},
+      "eval_budget": {"type":"int","min":8,"max":24,"fairness":"FIXED_EQUAL_FOR_COMPARISON"},
+      "invention_quota": {"type":"int","min":0,"max":12},
+      "accept_margin": {"type":"float","min":0.0,"max":0.05},
+      "selection_ucb_c": {"type":"float","min":0.0,"max":2.0},
+      "operator_weights": {"type":"dict","keys":["mutate_param","crossover","strategy_switch","novelty","local_refine","compose_hybrid"],"min":0.05,"max":3.0}
+    },
+    "fairness": "discovery_budget and eval_budget are FIXED equal for all candidates in all procedures (same as Campaign 3 fairness rule). Only the other knobs may vary."
+  },
+  "procedures": {
+    "PDE": {
+      "name": "PolicyDiscoveryEngine",
+      "mechanisms": [
+        "paired evaluation on shared meta-episodes (common random numbers)",
+        "successive halving / racing allocation across candidate pool",
+        "uncertainty-aware selection using mean minus k*stderr (LCB) with preregistered k",
+        "diversity preservation (keep top by score and top by novelty in knob space)",
+        "evidence-driven proposals from phase-A operator/domain signals",
+        "cross-family generalization check on dev-transfer mini-split (SCHED/ROUTE) for finalist tie-break only"
+      ]
+    },
+    "RPS": {
+      "name": "RandomPolicySearch",
+      "mechanisms": [
+        "uniform random policy mutations over same policy space",
+        "same total candidate-evaluation budget as PDE",
+        "same paired evaluation episodes when scored",
+        "best-by-mean selection (simple baseline, predeclared)"
+      ]
+    }
+  },
+  "budget_fairness": {
+    "rule": "Total policy-evaluation calls (evaluate_policy invocations) must be identical between PDE and RPS per discovery trial. Candidate counts may differ only if total eval calls match; primary fairness metric is eval-call count.",
+    "discovery_budget_per_policy_eval": 24,
+    "eval_budget_per_policy_eval": 16,
+    "use_all_seeds": true,
+    "seeds": [7,8],
+    "dev_per_domain": 3
+  },
+  "data_partitions": {
+    "development_salts": ["C4_DEV_*"],
+    "confirmatory_salts": ["C4_CONF_*"],
+    "transfer_family": ["SCHED","ROUTE"],
+    "rule": "Development salts may be used for pilot/debug only. Confirmatory salts are fixed in this prereg and never used during development. No tuning on confirmatory outcomes."
+  },
+  "endpoints": {
+    "primary": "Paired delta in confirmatory mechanism-discovery yield (selected_policy_yield - baseline_selected_policy_yield) across independent discovery trials, matched budget.",
+    "secondary": [
+      "Selection regret (selection score - confirmatory score)",
+      "Transfer-family yield delta (SCHED/ROUTE)",
+      "Win rate across independent trials",
+      "Per-trial selected-vs-random-procedure delta CI"
+    ],
+    "safety": [
+      "No sealed-task regression beyond noise floor on original suite",
+      "No verifier/tamper regressions"
+    ]
+  },
+  "statistics": {
+    "confidence_interval": "95% bootstrap CI (paired)",
+    "test": "one-sided paired bootstrap p for H1; report two-sided as secondary",
+    "multiplicity": "primary single endpoint; secondaries reported as exploratory with Holm note if promoted",
+    "promotion_threshold": "primary delta > 0 and 95% CI lower bound > 0 AND beats matched RPS in >= preregistered majority of independent trials AND no unacceptable regressions"
+  },
+  "stopping_rules": {
+    "dev_pilot": "Run small pilot (<=20% confirmatory budget). If PDE shows no positive signal (mean delta <= 0) vs RPS, REDESIGN; do not spend confirmatory budget.",
+    "confirmatory": "Fixed n per prereg; no optional stopping for significance. If implemented, sequential look uses O'Brien-Fleming spending (must be specified before run)."
+  },
+  "exclusion_criteria": [
+    "Only technical failures (crash, corrupted artifact, budget mismatch) qualify for exclusion; must be logged with cause.",
+    "No exclusion based on outcome direction."
+  ],
+  "confirmatory_n": {
+    "planned_independent_trials": 20,
+    "planned_confirmatory_episodes_per_trial": 20,
+    "justification": "Pilot-calibrated; total 400 paired episode-evals gives ~80% power for delta=0.02 at SD=0.068 by normal approx; bootstrap CI is primary.",
+    "dev_pilot_n": 5,
+    "dev_pilot_episodes": 10
+  },
+  "integrity_rules": [
+    "Freeze code+prereg hash before confirmatory.",
+    "No tuning on confirmatory salts/results.",
+    "Preserve Campaign 1-3 artifacts unchanged.",
+    "Report failures and negative results.",
+    "Do not claim AGI/full RSI/recursive compounding without preregistered evidence."
+  ]
+}

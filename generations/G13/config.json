@@ -1,0 +1,51 @@
+{
+  "generation": 13,
+  "policy": {
+    "id": "pol_4a1adabb",
+    "discovery_budget": 24,
+    "eval_budget": 16,
+    "invention_quota": 3,
+    "accept_margin": 0.0049,
+    "selection_ucb_c": 0.4929,
+    "operator_weights": {
+      "mutate_param": 1.0,
+      "crossover": 0.5,
+      "strategy_switch": 1.1115155102096086,
+      "novelty": 0.4,
+      "local_refine": 0.6
+    },
+    "parent": "pol_51e03124",
+    "origin": "self_modification"
+  },
+  "mechanism": {
+    "id": "inv_mut_4d5cc87d00",
+    "kind": "program",
+    "origin": "invention_mutation",
+    "template": "epsilon_decay",
+    "params": {
+      "mutated_from": "inv_ebc9546d87"
+    },
+    "code": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [0.0] * n_arms\n    t = 1\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.225 / (1.2263 + 0.5305 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.6545)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -0, pulls[i]))",
+    "validated": true,
+    "validation": "ok",
+    "provenance": {
+      "generator": "invention_engine.v2_mutation",
+      "parent_id": "inv_ebc9546d87",
+      "salt": "c3g13",
+      "human_authored": [
+        "grammar_templates",
+        "validator",
+        "evaluator",
+        "mutation_operator"
+      ],
+      "machine_authored": [
+        "ast_constant_mutation",
+        "selection_of_parent"
+      ]
+    }
+  },
+  "parent_mechanism_id": "inv_83d3543847",
+  "parent_policy_id": "pol_51e03124",
+  "salt": "RSIX-C3-2026-12-20",
+  "campaign": "c3"
+}

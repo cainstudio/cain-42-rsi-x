@@ -1,0 +1,230 @@
+[
+  {
+    "trial": 0,
+    "guided_selected_full_yield": 0.16315737327088045,
+    "random_selected_full_yield": 0.3083630566077428,
+    "guided_confirm_mean": 0.2328267633813931,
+    "random_confirm_mean": 0.14357269903750994,
+    "base_confirm_mean": 0.20799689016722542,
+    "delta_guided_minus_random": 0.08925406434388317,
+    "delta_guided_minus_base": 0.024829873214167686,
+    "delta_random_minus_base": -0.06442419112971548,
+    "guided_total_episode_evals": 10,
+    "random_total_episode_evals": 10,
+    "guided_selected_id": "gpol_0f67d814",
+    "random_selected_id": "policy_g0",
+    "guided_knob_credit_top": [
+      [
+        "op:mutate_param",
+        0.09385439771573967
+      ],
+      [
+        "accept_margin",
+        0.00843020125043814
+      ],
+      [
+        "discovery_budget",
+        0.0
+      ],
+      [
+        "invention_quota",
+        0.0
+      ],
+      [
+        "op:crossover",
+        0.0
+      ]
+    ],
+    "budget_matched": true
+  },
+  {
+    "trial": 1,
+    "guided_selected_full_yield": 0.19101986221658188,
+    "random_selected_full_yield": 0.14047555710527526,
+    "guided_confirm_mean": 0.082254540332181,
+    "random_confirm_mean": 0.10190212289678109,
+    "base_confirm_mean": 0.14798533209125023,
+    "delta_guided_minus_random": -0.019647582564600086,
+    "delta_guided_minus_base": -0.06573079175906922,
+    "delta_random_minus_base": -0.046083209194469135,
+    "guided_total_episode_evals": 10,
+    "random_total_episode_evals": 10,
+    "guided_selected_id": "gpol_46af9812",
+    "random_selected_id": "policy_g0",
+    "guided_knob_credit_top": [
+      [
+        "discovery_budget",
+        0.0
+      ],
+      [
+        "op:crossover",
+        0.0
+      ],
+      [
+        "op:strategy_switch",
+        0.0
+      ],
+      [
+        "op:novelty",
+        0.0
+      ],
+      [
+        "op:compose_hybrid",
+        -0.0049124078798517545
+      ]
+    ],
+    "budget_matched": true
+  },
+  {
+    "trial": 2,
+    "guided_selected_full_yield": 0.1768905202815039,
+    "random_selected_full_yield": 0.21330588727440905,
+    "guided_confirm_mean": 0.23884047074805503,
+    "random_confirm_mean": 0.18742822398601136,
+    "base_confirm_mean": 0.12674725356604696,
+    "delta_guided_minus_random": 0.05141224676204367,
+    "delta_guided_minus_base": 0.11209321718200807,
+    "delta_random_minus_base": 0.0606809704199644,
+    "guided_total_episode_evals": 10,
+    "random_total_episode_evals": 10,
+    "guided_selected_id": "gpol_308e9c2a",
+    "random_selected_id": "randpol_bcd43a27",
+    "guided_knob_credit_top": [
+      [
+        "discovery_budget",
+        0.0
+      ],
+      [
+        "accept_margin",
+        0.0
+      ],
+      [
+        "selection_ucb_c",
+        0.0
+      ],
+      [
+        "op:crossover",
+        0.0
+      ],
+      [
+        "op:strategy_switch",
+        0.0
+      ]
+    ],
+    "budget_matched": true
+  },
+  {
+    "trial": 3,
+    "guided_selected_full_yield": 0.17776619349148304,
+    "random_selected_full_yield": 0.190575624515054,
+    "guided_confirm_mean": 0.15888429749440378,
+    "random_confirm_mean": 0.1289036308677098,
+    "base_confirm_mean": 0.22701174101812893,
+    "delta_guided_minus_random": 0.029980666626693964,
+    "delta_guided_minus_base": -0.06812744352372516,
+    "delta_random_minus_base": -0.09810811015041912,
+    "guided_total_episode_evals": 10,
+    "random_total_episode_evals": 10,
+    "guided_selected_id": "policy_g0",
+    "random_selected_id": "randpol_b20f3ac9",
+    "guided_knob_credit_top": [
+      [
+        "op:novelty",
+        0.043166283316782406
+      ],
+      [
+        "discovery_budget",
+        0.0
+      ],
+      [
+        "op:mutate_param",
+        0.0
+      ],
+      [
+        "op:crossover",
+        0.0
+      ],
+      [
+        "op:strategy_switch",
+        0.0
+      ]
+    ],
+    "budget_matched": true
+  },
+  {
+    "trial": 4,
+    "guided_selected_full_yield": 0.3064117830281426,
+    "random_selected_full_yield": 0.21219053388394563,
+    "guided_confirm_mean": 0.06455169104375043,
+    "random_confirm_mean": 0.06565466902169659,
+    "base_confirm_mean": 0.18937742822255169,
+    "delta_guided_minus_random": -0.0011029779779461596,
+    "delta_guided_minus_base": -0.12482573717880126,
+    "delta_random_minus_base": -0.1237227592008551,
+    "guided_total_episode_evals": 10,
+    "random_total_episode_evals": 10,
+    "guided_selected_id": "policy_g0",
+    "random_selected_id": "randpol_29e6a517",
+    "guided_knob_credit_top": [
+      [
+        "op:strategy_switch",
+        0.03243518318584848
+      ],
+      [
+        "discovery_budget",
+        0.0
+      ],
+      [
+        "op:mutate_param",
+        0.0
+      ],
+      [
+        "op:crossover",
+        0.0
+      ],
+      [
+        "op:novelty",
+        0.0
+      ]
+    ],
+    "budget_matched": true
+  },
+  {
+    "trial": 5,
+    "guided_selected_full_yield": 0.17839151382744958,
+    "random_selected_full_yield": 0.15249870719051012,
+    "guided_confirm_mean": 0.24329356969086158,
+    "random_confirm_mean": 0.10867287439059109,
+    "base_confirm_mean": 0.19430836865853962,
+    "delta_guided_minus_random": 0.1346206953002705,
+    "delta_guided_minus_base": 0.04898520103232196,
+    "delta_random_minus_base": -0.08563549426794853,
+    "guided_total_episode_evals": 10,
+    "random_total_episode_evals": 10,
+    "guided_selected_id": "gpol_497b0c6e",
+    "random_selected_id": "randpol_bc0b6e9c",
+    "guided_knob_credit_top": [
+      [
+        "op:strategy_switch",
+        0.10418497120395287
+      ],
+      [
+        "discovery_budget",
+        0.0
+      ],
+      [
+        "op:mutate_param",
+        0.0
+      ],
+      [
+        "op:crossover",
+        0.0
+      ],
+      [
+        "op:novelty",
+        0.0
+      ]
+    ],
+    "budget_matched": true
+  }
+]

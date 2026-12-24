@@ -70,6 +70,50 @@ def write_csv(path: Path, rows, fieldnames=None):
         w.writeheader()
         for r in rows: w.writerow({k: r.get(k) for k in fieldnames})
 
+
+def _sha256_bytes(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def _sha256_obj(obj) -> str:
+    return _sha256_bytes(json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode())
+
+
+def _file_sha256(path: Path) -> str:
+    return _sha256_bytes(path.read_bytes())
+
+
+def _suite_spec(tasks):
+    return [{"uid": t.uid, "domain": t.domain, "n": t.n, "budget": t.budget, "noise": t.noise,
+             "qualities_sha256": _sha256_obj(t.qualities)} for t in tasks]
+
+
+def _assert_adoption_integrity(*, adopted_mech, incumbent, best, mechanism_adopted, policy_after, parent_policy, policy_adopted, best_policy):
+    # mechanism must be either incumbent or the evaluated best candidate
+    if mechanism_adopted:
+        if adopted_mech.get("id") != best.get("id"):
+            raise RuntimeError("integrity: adopted mechanism is not best candidate")
+    else:
+        if adopted_mech.get("id") != incumbent.get("id"):
+            raise RuntimeError("integrity: non-adopted mechanism must equal incumbent")
+    # policy must be either parent or best meta candidate
+    if policy_adopted:
+        if policy_after.get("id") != best_policy.get("id"):
+            raise RuntimeError("integrity: adopted policy is not best policy candidate")
+        if policy_after.get("discovery_budget") != parent_policy.get("discovery_budget"):
+            raise RuntimeError("integrity: adopted policy changed discovery_budget (unequal compute)")
+        if policy_after.get("eval_budget") != parent_policy.get("eval_budget"):
+            raise RuntimeError("integrity: adopted policy changed eval_budget (unequal compute)")
+    else:
+        if policy_after.get("id") != parent_policy.get("id"):
+            raise RuntimeError("integrity: non-adopted policy must equal parent policy")
+    # program mechanisms must be sandbox-valid before adoption
+    if adopted_mech.get("kind") == "program":
+        from improver.invention_engine.sandbox import validate_program
+        ok, reason = validate_program(adopted_mech.get("code", ""))
+        if not ok:
+            raise RuntimeError(f"integrity: adopted program failed sandbox validation: {reason}")
+
 BASELINE_MECHANISM = {"id":"baseline_g0","kind":"param","strategy":"epsilon_greedy","epsilon":0.3,"ucb_c":1.0,"prior":0.5,"warmup":1,"origin":"baseline"}
 
 def baseline_policy():
@@ -88,6 +132,16 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
 
     # --- phase A: mechanism discovery using parent policy ---
     selector = AdaptiveSelector(parent_policy)
+    # Optional cross-generation selector inheritance (tighten the loop when enabled).
+    # Default OFF to preserve legacy reproducibility of prior preregistered runs.
+    if gen > 0 and bool(parent_policy.get("inherit_selector_stats", False)):
+        prior_path = outdir / "generations" / f"G{gen-1}" / "selector_stats.json"
+        if prior_path.exists():
+            try:
+                prior = jload(prior_path)
+                selector.merge_inherited(prior.get("raw") or prior, decay=float(parent_policy.get("selector_inheritance_decay", 0.5)))
+            except Exception:
+                pass
     incumbent = copy.deepcopy(parent_mech)
     inc_dev = evaluate_mechanism(incumbent, dev, discovery_seeds)["mean_quality"]
     budget = int(parent_policy["discovery_budget"])
@@ -128,6 +182,7 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
     # --- phase B: second-order self-modification (gen >= 2) ---
     policy_before = copy.deepcopy(parent_policy)
     policy_after = copy.deepcopy(parent_policy)
+    best_policy = copy.deepcopy(parent_policy)
     policy_search = []
     policy_adopted = False
     if gen >= 2:
@@ -162,6 +217,10 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         policy_search_meta = {"note": "self-modification active from G2 onward; G0/G1 use parent policy"}
 
     adopted_mech = best if mechanism_adopted else incumbent
+    _assert_adoption_integrity(
+        adopted_mech=adopted_mech, incumbent=incumbent, best=best, mechanism_adopted=mechanism_adopted,
+        policy_after=policy_after, parent_policy=parent_policy, policy_adopted=policy_adopted, best_policy=best_policy,
+    )
     # full evaluation on sealed suite for record
     sealed = make_task_suite(f"{salt}_sealed", "sealed", per_domain=5, budget=policy_after.get("eval_budget",16))
     sealed_score = evaluate_mechanism(adopted_mech, sealed, seeds)
@@ -183,6 +242,13 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         "sealed_quality_by_domain": sealed_score["by_domain"],
         "parent_sealed_quality_mean": parent_sealed["mean_quality"],
         "delta_vs_parent_sealed": sealed_score["mean_quality"] - parent_sealed["mean_quality"],
+        "suite_hashes": {
+            "dev_sha256": _sha256_obj(_suite_spec(dev)),
+            "hold_sha256": _sha256_obj(_suite_spec(hold)),
+            "sealed_sha256": _sha256_obj(_suite_spec(sealed)),
+        },
+        "adopted_mechanism_code_sha256": (hashlib.sha256(adopted_mech["code"].encode()).hexdigest() if adopted_mech.get("kind") == "program" and adopted_mech.get("code") else None),
+        "integrity_checked": True,
     }
     jdump(gdir/"config.json", {"generation": gen, "policy": policy_after, "mechanism": adopted_mech,
                                "parent_mechanism_id": parent_mech.get("id"), "parent_policy_id": parent_policy.get("id"),
@@ -193,7 +259,9 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
     jdump(gdir/"candidates.json", history)
     jdump(gdir/"policy_search.json", {"meta": policy_search_meta, "candidates": policy_search})
     jdump(gdir/"evaluation.json", {"sealed": sealed_score, "parent_sealed": parent_sealed, "manifest": manifest})
-    jdump(gdir/"selector_stats.json", selector.stats())
+    selector_payload = selector.stats()
+    selector_payload["raw"] = selector.to_dict()
+    jdump(gdir/"selector_stats.json", selector_payload)
     # save invented source code for provenance
     inv_dir = gdir/"invented"
     inv_dir.mkdir(exist_ok=True)
@@ -476,15 +544,39 @@ def run_all(outdir: Path):
 
     # ---- report ----
     gen_table = comparison
+    prereg_path = outdir/"experiments/preregistrations/preregistration.json"
+    prereg_hash = sha256_file(prereg_path) if prereg_path.exists() else None
+    code_hashes = {}
+    for rel in [
+        "run_rsix.py",
+        "improver/evaluation_engine/evaluator.py",
+        "improver/candidate_generation/generator.py",
+        "improver/invention_engine/invent.py",
+        "improver/invention_engine/sandbox.py",
+        "improver/adaptive_selection/selector.py",
+        "improver/self_modification/self_modify.py",
+        "verification/offline_verifier.py",
+    ]:
+        fp = outdir/rel
+        if fp.exists():
+            code_hashes[rel] = sha256_file(fp)
     jdump(outdir/"reports/summary.json", {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "salt":salt,"seeds":seeds,
+        "preregistration_sha256": prereg_hash,
         "g0_mean":gen_table[0]["mean_quality"],"g5_mean":gen_table[-1]["mean_quality"],
         "g5_vs_g0":g5_vs_g0,
         "second_order":second_order,
         "transfer_g5_minus_g0": transfer[-1]["transfer_mean_quality"]-transfer[0]["transfer_mean_quality"],
         "n_inventions":len(all_inventions),
         "n_regressions":len(regressions),
+        "loop_integrity": {
+            "prereg_bound": prereg_hash is not None,
+            "code_hashes": code_hashes,
+            "sandbox": "hardened_ast_allowlist_no_ambient_builtins_timeout",
+            "adoption_integrity_asserted": True,
+            "selector_inheritance_mode": "policy_controlled_default_off",
+        },
         "claims":{"AGI":"NOT ESTABLISHED","FULL_RSI":"NOT ESTABLISHED","scoped_recursive_improvement":"EVIDENCE_REPORTED_SEE_LIMITATIONS"}
     })
 

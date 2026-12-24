@@ -1,0 +1,56 @@
+{
+  "schema": "rsix.c4d_fresh.dev_prereg.v1",
+  "status": "FROZEN_DEV_ONLY_NO_EXECUTION_AUTHORIZED",
+  "frozen_at_utc": "2026-12-20T00:00:00Z",
+  "title": "C4D-FRESH development preregistration (dev-only)",
+  "hypotheses": {
+    "H1": "Reliability-first/conservative-LCB selection yields higher paired fresh-evaluation improvement over frozen baseline than matched random search under equal compute.",
+    "H0": "No improvement over matched random/frozen baseline exceeding MDE."
+  },
+  "candidate_space": "c4.policy_space.v1 (frozen bounds/operator keys; discovery_budget=24 eval_budget=16)",
+  "comparators": [
+    "A_frozen_baseline",
+    "B_matched_random_search",
+    "C_rps_existing",
+    "D_conservative_lcb_c4d_fresh"
+  ],
+  "primary_endpoint": "paired fresh-evaluation delta vs frozen baseline (mean)",
+  "mde": 0.02,
+  "sample_size": {
+    "target_paired_episodes": 80,
+    "planning_reference": "73-80 for MDE 0.02, SD~0.068-0.072, alpha 0.05 one-sided power 0.8",
+    "note": "Recalculate from observed dev SD before confirmatory freeze; dev run requires explicit authorization"
+  },
+  "stats": {
+    "primary_test_direction": "one_sided_positive_preregistered_for_dev_gate",
+    "report_both": "report one-sided and two-sided p plus 95% CI",
+    "ci": "paired bootstrap 95%",
+    "multiplicity": "primary=delta vs baseline; secondary comparisons reported with multiplicity note"
+  },
+  "budgets": {
+    "equal_candidate_access": true,
+    "equal_total_compute": true,
+    "equal_eval_opportunities": true,
+    "matched_seeds": true
+  },
+  "transfer_isolation": {
+    "families": [
+      "SCHED",
+      "ROUTE"
+    ],
+    "policy": "one-time frozen transfer gate; no iterative tuning; log any access; if exposed retire and replace",
+    "status": "PROTECTED_NOT_EXECUTED"
+  },
+  "exclusion_rules": [
+    "incomplete trial logs",
+    "budget mismatch",
+    "seed mismatch",
+    "transfer exposure during tuning"
+  ],
+  "stopping_rules": [
+    "fixed N per prereg; no optional stopping on observed outcome"
+  ],
+  "promotion_gate": "Dev pass only if prereg lower CI bound > MDE AND beats matched random AND transfer non-regression passes AND compute fairness verified. Dev pass => CONFIRMATORY_READY_PENDING_SEPARATE_AUTHORIZATION only.",
+  "execution": "NO EXECUTION WITHOUT SEPARATE EXPLICIT AUTHORIZATION",
+  "prereg_sha256": "aa2a4f27cd6731bb330c665a307ea257a4795e9695802b479f1b23f2b09f2697"
+}

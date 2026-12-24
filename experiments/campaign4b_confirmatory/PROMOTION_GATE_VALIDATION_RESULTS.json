@@ -1,0 +1,56 @@
+{
+  "schema": "rsix.campaign4b_confirmatory.gate_validation.v1",
+  "status": "SYNTHETIC_DIAGNOSTIC_ONLY",
+  "note": "Ground truth is by construction on synthetic cases. NOT a real false-promotion rate on actual policy candidates.",
+  "gate": {
+    "z": 1.0,
+    "max_degradation": 0.05,
+    "min_improvement": 0.0,
+    "min_evidence_n": 4
+  },
+  "summary": {
+    "true_improver": {
+      "n": 30,
+      "promoted": 29,
+      "rejected": 1,
+      "promotion_rate": 0.9666666666666667
+    },
+    "non_improver": {
+      "n": 30,
+      "promoted": 7,
+      "rejected": 23,
+      "promotion_rate": 0.23333333333333334
+    },
+    "screen_only_regresses": {
+      "n": 30,
+      "promoted": 0,
+      "rejected": 30,
+      "promotion_rate": 0.0
+    },
+    "lucky_high_variance": {
+      "n": 30,
+      "promoted": 7,
+      "rejected": 23,
+      "promotion_rate": 0.23333333333333334
+    },
+    "insufficient_evidence": {
+      "n": 10,
+      "promoted": 0,
+      "rejected": 10,
+      "promotion_rate": 0.0
+    }
+  },
+  "interpretation": {
+    "true_improver_promotion_rate": 0.9666666666666667,
+    "non_improver_promotion_rate": 0.23333333333333334,
+    "screen_only_regresses_promotion_rate": 0.0,
+    "lucky_high_variance_promotion_rate": 0.23333333333333334,
+    "insufficient_evidence_promotion_rate": 0.0
+  },
+  "limitations": [
+    "Synthetic only; real candidate distributions differ",
+    "Does not validate frozen 4B PDE gate implementation directly",
+    "No adversarial optimization against gate",
+    "Small synthetic sample"
+  ]
+}

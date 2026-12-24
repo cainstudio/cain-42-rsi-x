@@ -82,12 +82,18 @@ def compose_hybrid(inc: Dict[str,Any], other: Dict[str,Any], rng: random.Random)
     return m
 
 def generate_candidates(incumbent: Dict[str,Any], rng: random.Random, n: int, policy: Dict[str,Any], adaptive=None) -> List[Dict[str,Any]]:
-    weights = dict(policy.get("operator_weights", {op:1.0 for op in OPERATORS}))
+    if not isinstance(incumbent, dict):
+        incumbent = {"id":"baseline","kind":"param","strategy":"epsilon_greedy","epsilon":0.3,"ucb_c":1.0,"prior":0.5,"warmup":1}
+    weights = dict((policy or {}).get("operator_weights", {op:1.0 for op in OPERATORS}))
+    # allow only known operators (tighten loop)
+    weights = {k: float(v) for k, v in weights.items() if k in OPERATORS}
+    if not weights:
+        weights = {op: 1.0 for op in OPERATORS}
     ops = list(weights.keys())
     # include a small archive for crossover
-    archive = [incumbent]
+    archive = [copy.deepcopy(incumbent)]
     out = []
-    for _ in range(n):
+    for _ in range(max(0, int(n))):
         # adaptive selection: blend static weights with observed operator rewards (UCB-style)
         ws = []
         for o in ops:

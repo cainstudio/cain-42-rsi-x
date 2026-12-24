@@ -1,0 +1,7 @@
+{
+  "schema": "rsix.campaign4c.tasks.v1",
+  "dev": "REPAIR/MATH/CAUSAL synthetic dev suite",
+  "holdout_dev": "same family fresh salts",
+  "confirmatory_untouched": "NOT USED / TBD",
+  "transfer": "SCHED/ROUTE reserved"
+}

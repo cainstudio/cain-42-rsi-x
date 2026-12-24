@@ -1,0 +1,53 @@
+{
+  "schema": "rsix.campaign4b.diagnostic.v1",
+  "source_campaign3": {
+    "selection_scores_5ep_mean": {
+      "G0": 0.1541054239768137,
+      "G5": 0.13207864737280406,
+      "G6": 0.1327460939767064,
+      "G7": 0.13162867160015515,
+      "G8": 0.22491305636385936,
+      "G9": 0.23219465594405345,
+      "G10": 0.19234572001444922
+    },
+    "selected_policy": "G9",
+    "selected_selection_score": 0.23219465594405345,
+    "selected_confirmatory_mean_yield": 0.18422540906753523,
+    "g0_confirmatory_mean_yield": 0.16296091095242884,
+    "selection_gap_selected_minus_g0": 0.07808923196723974,
+    "confirmatory_gap_selected_minus_g0": 0.021264498115106414,
+    "winner_curse_shrinkage": 0.056824733852133325,
+    "confirmatory_ci95": [
+      -0.00906604179790533,
+      0.0501856084275343
+    ],
+    "confirmatory_p_one_sided": 0.08525
+  },
+  "random_null": {
+    "n_random": 5,
+    "random_deltas_vs_g0": [
+      -0.015999140778491835,
+      -0.009177828545422146,
+      0.003032355048186977,
+      0.02275973978994001,
+      -0.044361308042380435
+    ],
+    "random_mean_delta": -0.008749236505633485,
+    "random_sd_delta": 0.022147622576595565,
+    "best_random_delta": 0.02275973978994001,
+    "selected_delta": 0.021264498115106414,
+    "selected_beats_all_random": false,
+    "selected_rank_among_random_plus_selected": 2
+  },
+  "measurement": {
+    "sd_ratio_all_seeds_over_1seed": 0.918735856705286,
+    "ci_width_ratio": 0.9298369152691345,
+    "conclusion": "REDUCED_NOISE"
+  },
+  "diagnosis": [
+    "Selection used 5 episodes (noisy) then confirmatory used 20; selected policy regressed toward G0 (winner's curse shrinkage observed).",
+    "Selected policy (G9) is inside random-policy range (best random delta > selected delta).",
+    "Procedure-level superiority over random search NOT established.",
+    "Measurement correction (all_seeds) reduces noise modestly but does not solve selection reliability."
+  ]
+}

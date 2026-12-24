@@ -1,0 +1,66 @@
+{
+  "schema": "rsix.campaign4.prereg.v1",
+  "title": "Campaign 4 (DEV PILOT DRAFT): Procedure-level comparison of guided vs random policy discovery",
+  "date_drafted": "2026-12-20",
+  "status": "DRAFT_DEV_PILOT_NOT_CONFIRMATORY",
+  "agi_status": "NOT ESTABLISHED",
+  "rsi_status": "EXPERIMENTAL",
+  "full_rsi_status": "NOT ESTABLISHED",
+  "based_on": {
+    "campaign3_audit": "experiments/campaign3/verification.json (PASS), random-policy null shows selected G9 (+0.021264) within random range (best random +0.022760), conclusion INCONCLUSIVE",
+    "measurement_fix_preserved": "evaluate_policy use_all_seeds default False preserves legacy; campaign4 uses use_all_seeds=True"
+  },
+  "research_question": "Does a guided policy-discovery PROCEDURE (adaptive knob credit + diversity + cheap-to-full screening) produce better selected policies than a matched random policy-discovery PROCEDURE over the same policy space, under identical budgets?",
+  "why_procedural": "Campaign 3 compared one selected candidate against a few random policies (selection-biased). Campaign 4 compares full discovery procedures with matched best-of-N selection on both sides.",
+  "policy_space": "Same as self_modify.POLICY_BOUNDS + operator_weights; discovery_budget/eval_budget held equal to baseline for solver fairness inside evaluate_policy.",
+  "procedures": {
+    "guided": "guided_policy_search: adaptive hill-climb with knob/operator credit, diversity guard, 1-episode screen then full-episode finalist evaluation",
+    "random": "random_policy_search: uniform random policy proposals, same screen/finalist/full protocol and same budget"
+  },
+  "budget_match": {
+    "n_candidates": 8,
+    "screen_episodes": 1,
+    "finalist_k": 2,
+    "full_episodes": 2,
+    "base_full_episodes": 2,
+    "total_episode_evals_per_trial": 13,
+    "dev_per_domain": 3,
+    "seeds": [7, 8],
+    "use_all_seeds": true,
+    "discovery_budget_per_policy_eval": 24,
+    "eval_budget_per_policy_eval": 16
+  },
+  "dev_pilot": {
+    "n_paired_trials": 8,
+    "pairing": "same trial RNG seed drives both procedures' candidate generation/evaluation salts for paired comparison",
+    "confirmatory_episodes_per_selected_policy": 5,
+    "confirmatory_seeds": [7, 8],
+    "confirmatory_dev_per_domain": 3,
+    "confirmatory_use_all_seeds": true
+  },
+  "primary_endpoint_dev": "Paired difference in confirmatory mean yield (guided_selected - random_selected) across independent trials",
+  "secondary_endpoints": [
+    "win_rate guided vs random",
+    "mean selected full-yield (screen+full) by procedure",
+    "base_full_yield delta",
+    "transfer yield on SCHED/ROUTE holdout tasks (dev only, not promotion)"
+  ],
+  "decision_rules_dev": {
+    "promote_to_confirmatory_design": "mean paired delta > 0 AND bootstrap 95% CI lower bound > -0.01 (development signal, not proof) AND no implementation/budget mismatch",
+    "do_not_promote": "delta <= 0 or severe variance / budget mismatch / failure to reproduce",
+    "confirmatory_gate": "Requires separate frozen prereg, justified power from this pilot variance, >=20 independent trials or power-justified N, untouched confirmatory salts/seeds"
+  },
+  "power_note": "Campaign 3 observed delta SD ~0.07 on 20-episode paired differences. A meaningful effect size is preregistered as +0.02 mean yield. For 80% power at alpha=0.05 one-sided, rough N ~ ( (1.645+0.84)*0.07/0.02 )^2 ~= 76 paired trials - TOO EXPENSIVE for this runtime. Dev pilot uses N=8 as feasibility only; NOT powered for confirmatory claim.",
+  "confounds_and_limits": [
+    "Human-authored guided heuristics (not autonomous invention of search strategy)",
+    "Small N dev pilot underpowered",
+    "Same synthetic task family as prior campaigns (transfer is limited synthetic check)",
+    "No external replication",
+    "No LSD source integration",
+    "No claim of AGI/full RSI/bounded recursive RSI"
+  ],
+  "provenance": {
+    "code": ["improver/policy_discovery/discover.py", "run_campaign4_dev.py"],
+    "results": "reports/campaign4_dev/"
+  }
+}
