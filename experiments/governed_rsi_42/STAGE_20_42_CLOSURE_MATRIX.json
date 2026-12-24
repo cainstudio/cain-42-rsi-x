@@ -18,12 +18,12 @@
       "dependencies": [],
       "actual_implementation": ["Independent execution-prefix, exact incumbent checkpoint replay, anchored G2 handoff and held-out task identity checks"],
       "tests": ["13 reference tests passed from separate extraction; required-G3 mode rejected the G2-only anchor"],
-      "execution_evidence": ["18 of 96 searches and zero of eight blocks completed at capture", "Block 0 G2 SELF completed without edits; block 1 G2 SELF and all three controls completed", "Block 1 G3 SELF started; three independently verified cycles, no terminal at capture", "Exhaustive historical scorer exited successfully"],
-      "independent_verification": ["Block 1 G3 input is bound to the exact pinned G2 artifact and genome with dynamic SELF; G2 file bytes match the prior seal", "Separate extraction reconciled 77,440 historical scores with zero mismatches; the 886-row blind sample remains separate"],
-      "blocking_defects": ["Block 1 G3 SELF has no verified terminal at capture; no complete recursive chain", "No final fresh scores, qualified statistical design or governed adoption evidence"],
+      "execution_evidence": ["21 of 96 searches and zero of eight blocks completed at capture", "Block 0 G2 SELF completed without edits; block 1 G2 SELF and all three controls completed", "Block 1 G3 SELF terminal at 32 cycles and 13,174 candidate lineages", "Exhaustive historical scorer exited successfully"],
+      "independent_verification": ["One exact BASE to G2 SELF to G3 SELF construction lineage verified from extraction; G3 consumed the pinned G2 with dynamic SELF", "Separate extraction reconciled 77,440 historical scores with zero mismatches; the 886-row blind sample remains separate"],
+      "blocking_defects": ["Remaining registered searches and G3 controls in progress", "No final fresh scores, qualified statistical design or governed adoption evidence"],
       "status": "IN_PROGRESS",
       "commit": "cabc41e876af137780cec3c6682bb2fa04da9933",
-      "evidence_manifest_sha256": "791f6962b0e6fe22cde2f87532ce323ce679fcc8611c1da326c1414a979f3e26"
+      "evidence_manifest_sha256": "699ff4bbdad1b5bf25570f9a5aac268192745637532e1360ed92c0f6d0297e8c"
     },
     {
       "stage": 21, "objective": "Reproducible evaluation", "preregistered_requirements": null,
@@ -86,7 +86,7 @@
       "implementation_requirements": ["Consume exact prior artifacts on consecutive generations"],
       "verification_requirements": ["Reject absent, duplicated, reordered or substituted transitions"],
       "required_evidence": ["Serialized lineage and per-generation raw records"], "required_independent_checks": ["Replay handoffs and evaluation bindings"],
-      "dependencies": [28], "blocking_defects": ["The first G3 input handoff is verified; no complete G2/G3 chain at the bound checkpoint"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+      "dependencies": [28], "blocking_defects": ["One development chain is verified; canonical stage requirements and governed inheritance still unestablished"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
     },
     {
       "stage": 30, "objective": "Causal attribution", "preregistered_requirements": null,

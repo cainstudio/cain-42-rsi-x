@@ -1,0 +1,33 @@
+{
+  "scope": "Block 1 frozen development lineage only; neither independent evaluation nor governed adoption",
+  "execution_commit": "cabc41e876af137780cec3c6682bb2fa04da9933",
+  "replicate": 1,
+  "base_artifact_sha256": "47aeceb025ea34537435802890692f4374474f8abc0781bd62f41ca3a3df5256",
+  "pinned_g2_anchor_manifest_sha256": "37702c81551c7b01784070a1ba3ca26529723b98c7608e50a5e509f402a4060e",
+  "g3_input_artifact_sha256": "54407aefd0f573166100c1f2468c68962e68392c2646cc63e36128afb231af1c",
+  "g3_input_file_sha256": "cea25cfa076dac92abd62f129143a7a76bd2fe072e403fd83129a3f546a14a9c",
+  "g3_input_genome_sha256": "181797b5fa0d8b03754b539482a67d7f81ac491ae25530433c805450ee88d078",
+  "g3_output_artifact_sha256": "55ecc5ff902f70ccad402033385b5c2461c38a9ef5602a15b2745e80496d5ae2",
+  "g3_output_file_sha256": "570c85c8a26596f1f0d78b6ad3a13adc3d7a92fee2a2ae9313cd2fc76d53bd21",
+  "g3_output_genome_sha256": "fd114d6a258571a012fdac3ef5afa289ddf244d5cb456f63f552675cae06826d",
+  "g3_controller_mode": "current incumbent",
+  "g3_cycles": 32,
+  "g3_candidate_lineages": 13174,
+  "g3_internal_adoptions": 4,
+  "g3_solver_runs": 38560830,
+  "g3_ledger_sha256": "2616a897e47b872229767299ceea27693b427827f679a04cae438a9eed25a58a",
+  "g3_observations_sha256": "0b3d52dfa3f07a6302bb5c1616eb441658bae21f48f54d96567f4b682c5d7ffa",
+  "control_artifacts": {
+    "FROZEN": "06b33f2e09a857eb50ef814474387ae7de04ca9e3f8f3ec0537edbbc55980a53",
+    "TUNED": "b2af13720a327a507f15f15159bd4f45d4f17cbc10022ead80e3ac96a400de39",
+    "RANDOM": "2e203789a71e231b421dee4cf1678c3365adcd0225b184a6703d958f0280aa7d"
+  },
+  "terminal_checkpoint": "stage20-5-g3-terminal.LwTEpq/evidence.tar.gz",
+  "terminal_checkpoint_sha256": "ecbdbb442619f34c769ca1cfe821b781af287cd6c3b669067448ef8c8519524e",
+  "terminal_manifest_sha256": "699ff4bbdad1b5bf25570f9a5aac268192745637532e1360ed92c0f6d0297e8c",
+  "pinned_verification_sha256": "8b2f5675fa519cf789c1e606070aca5f3e08a736ce0765be0ec80cda659b116b",
+  "historical_manifest_sha256": "22ccc616db1db1714efd491a40e96e83a0d8a968b48609a5b0e7db13102fa678",
+  "independently_reproduced_lineage_from_extraction": true,
+  "fresh_evaluation_rows_at_capture": 0,
+  "governed_adoption_verified": false
+}
