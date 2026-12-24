@@ -1,0 +1,138 @@
+{
+ "means": {
+  "chain": 0.784375,
+  "fixed": 0.646875
+ },
+ "contrast": {
+  "n": 20,
+  "mean_diff": 0.1374998,
+  "ci95": [
+   0.10801036595336921,
+   0.1669892340466308
+  ],
+  "mde80": 0.041619702887113225,
+  "status": "CONFIRMED"
+ },
+ "runs": [
+  {
+   "seed": "ksr52-s0",
+   "chain": 0.770833,
+   "fixed": 0.697917,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s1",
+   "chain": 0.822917,
+   "fixed": 0.697917,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s2",
+   "chain": 0.760417,
+   "fixed": 0.604167,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s3",
+   "chain": 0.75,
+   "fixed": 0.572917,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s4",
+   "chain": 0.760417,
+   "fixed": 0.666667,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s5",
+   "chain": 0.802083,
+   "fixed": 0.697917,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s6",
+   "chain": 0.90625,
+   "fixed": 0.635417,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s7",
+   "chain": 0.760417,
+   "fixed": 0.666667,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s8",
+   "chain": 0.822917,
+   "fixed": 0.635417,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s9",
+   "chain": 0.8125,
+   "fixed": 0.666667,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s10",
+   "chain": 0.84375,
+   "fixed": 0.614583,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s11",
+   "chain": 0.864583,
+   "fixed": 0.71875,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s12",
+   "chain": 0.708333,
+   "fixed": 0.666667,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s13",
+   "chain": 0.822917,
+   "fixed": 0.760417,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s14",
+   "chain": 0.8125,
+   "fixed": 0.59375,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s15",
+   "chain": 0.708333,
+   "fixed": 0.541667,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s16",
+   "chain": 0.739583,
+   "fixed": 0.583333,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s17",
+   "chain": 0.645833,
+   "fixed": 0.583333,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s18",
+   "chain": 0.729167,
+   "fixed": 0.666667,
+   "macros": 8
+  },
+  {
+   "seed": "ksr52-s19",
+   "chain": 0.84375,
+   "fixed": 0.666667,
+   "macros": 8
+  }
+ ]
+}

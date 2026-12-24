@@ -2,21 +2,25 @@
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
+umask 077
+logs=$(mktemp -d "${TMPDIR:-/tmp}/cain-quick-verify.XXXXXXXX") || exit 1
 start_ns=$(date +%s%N)
 pass=0; fail=0; notrun=0
 results=()
 run_check(){
   local name="$1"; shift
   local t0=$(date +%s%N)
-  if "$@" >/tmp/cain_quick_${name}.out 2>&1; then
+  if "$@" >"$logs/${name}.out" 2>&1; then
     local t1=$(date +%s%N); local ms=$(( (t1-t0)/1000000 ))
     results+=("PASS  ${name} (${ms}ms)"); pass=$((pass+1))
   else
     local rc=$?; local t1=$(date +%s%N); local ms=$(( (t1-t0)/1000000 ))
-    results+=("FAIL  ${name} rc=${rc} (${ms}ms) see /tmp/cain_quick_${name}.out"); fail=$((fail+1))
+    results+=("FAIL  ${name} rc=${rc} (${ms}ms) see $logs/${name}.out"); fail=$((fail+1))
   fi
 }
-run_check "offline_verifier" python3 verification/offline_verifier.py --root .
+run_check "pinned_release" python3 -B verification/verify_release.py --root . \
+  --manifest-sha256 ac38875528894dc46880aa0753ca4dac760bc8b5610cd76e298219bd713a26f0
+run_check "offline_verifier" python3 -B verification/offline_verifier.py --root .
 run_check "tamper_test" python3 verification/tamper_tests/tamper_test.py --root .
 run_check "independent_recompute_protocol" python3 experiments/higher_order_protocol_2026-12-20/independent_eval.py
 end_ns=$(date +%s%N); total_ms=$(( (end_ns-start_ns)/1000000 ))
@@ -24,6 +28,7 @@ echo "CAIN-42 RSI-X QUICK VERIFY"
 echo "repo=$ROOT"
 echo "commit=$(git rev-parse HEAD 2>/dev/null || echo unknown)"
 echo "python=$(python3 --version 2>&1)"
+echo "logs=$logs"
 echo "elapsed_ms=${total_ms}"
 for r in "${results[@]}"; do echo "$r"; done
 echo "summary: PASS=${pass} FAIL=${fail} NOT_RUN=${notrun}"

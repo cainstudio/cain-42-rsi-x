@@ -1,0 +1,10 @@
+test_invalid_numeric_artifacts_refuse (test_verify_release.VerifyReleaseTests.test_invalid_numeric_artifacts_refuse) ... ok
+test_manifest_has_one_well_formed_record_per_path (test_verify_release.VerifyReleaseTests.test_manifest_has_one_well_formed_record_per_path) ... ok
+test_policy_snapshots_must_match_parent_content (test_verify_release.VerifyReleaseTests.test_policy_snapshots_must_match_parent_content) ... ok
+test_public_snapshot_and_pin (test_verify_release.VerifyReleaseTests.test_public_snapshot_and_pin) ... ok
+test_research_policy_budget_schema (test_verify_release.VerifyReleaseTests.test_research_policy_budget_schema) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.088s
+
+OK

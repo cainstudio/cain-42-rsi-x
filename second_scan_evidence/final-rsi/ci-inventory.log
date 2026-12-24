@@ -1,0 +1,12 @@
+ok status.json
+ok reports/summary.json
+ok reports/campaign2_summary.json
+ok inventions/INVENTION_PROVENANCE.json
+ok results/statistics/generational_comparison_g0_g10.json
+ok experiments/campaign2/second_order_campaign2.json
+ok experiments/campaign2/cross_domain_transfer.json
+ok experiments/campaign2/compounding_g0_g10.json
+ok experiments/ps1_objective_repair/ps1_results.json
+ok experiments/preregistrations/preregistration.json
+ok experiments/campaign2/preregistration_campaign2.json
+all required files present

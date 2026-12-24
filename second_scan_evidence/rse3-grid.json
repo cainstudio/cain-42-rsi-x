@@ -1,0 +1,41 @@
+{
+  "commit": "2985542a12c2ba4db7b94338df5a2a8884082d55",
+  "manifest_sha256": "da86fab220425e7cb2e55381cc598911a957dcc14ae507558fbeb02590f03513",
+  "grid_rows": 880,
+  "status_totals": {
+    "GD_G0_FIRSTFIT": {
+      "-1": [
+        53,
+        53
+      ],
+      "0": [
+        68,
+        68
+      ],
+      "1": [
+        319,
+        319
+      ]
+    },
+    "GD_G3_CVMETA": {
+      "-1": [
+        50,
+        50
+      ],
+      "0": [
+        68,
+        68
+      ],
+      "1": [
+        322,
+        322
+      ]
+    }
+  },
+  "totals_order": [
+    "recorded",
+    "recomputed"
+  ],
+  "mismatches": [],
+  "ok": true
+}

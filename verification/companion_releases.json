@@ -1,0 +1,9 @@
+[
+  ["cain42-budget-guard-core", "v0.1.0", "304295c881035b8fec8c46c0de664bb11b1e78b1", "cain42_budget_guard_core", "budgetguard", "03a30a5c3ecae8799956772a6e6e9efe4c789c9c2945c4a205a2291ff884a9c4"],
+  ["cain42-action-gate-core", "v0.2.0", "23d9797ae130a39337d1c6ad97cdbbfde55f9f40", "cain42_action_gate_core", "actiongate", "c30b64f0e16ef3a2acdc530d4d3fa5a2c0709ee8dac9a41f47d4c5356dd3b299"],
+  ["cain42-gate", "v0.1.0", "1a344abb70644a7dda555c1620584c78000dd4fe", "cain42_gate", "caingate", "4c235d38e58d3d1a4982ab20c9bc287f0be18eeb015f08abca9cd94855a2008a"],
+  ["cain42-prompt-firewall-core", "v0.1.0", "da743292c8de702adeaa44a586240ea3b6a3257c", "cain42_prompt_firewall_core", "promptfirewall", "dd5db831215201a615215af0b03be8a846e0f046302151ba1e15cbd9406e8900"],
+  ["cain42-keystone", "v0.1.0", "daee56f1b3bafb67701a1e9f3f449aec538187f3", "cain42_keystone_core", "keystone", "dcb262000baeed8ef43ea4282ff30db52c41f524756e24ba160101bb53897a3a"],
+  ["cain42-evidence-core", "v0.2.0", "25d35cf1638cd3815ee0f1c0bfc677b22e7af22d", "cain42_evidence_core", "cainevidence", "0d27421b04db5929a885f04fee801c11cf00ebfe656f8acc19383cd68728112a"],
+  ["cain42-mcpgate-core", "v0.2.0", "05470f8398c96728fd24812ebcd08f8cc4844fc0", "cain42_mcpgate_core", "mcpgate", "0fe7d59076bc27bd86c8506b65e41ebd6ea9d1c90b6d39902e0bb39619834493"]
+]

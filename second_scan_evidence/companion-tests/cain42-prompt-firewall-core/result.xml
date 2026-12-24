@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.030" timestamp="2026-12-24T00:44:58.335574+00:00" hostname="<LOCAL_HOST>"><testcase classname="tests.test_fw" name="test_firewall" time="0.001" /></testsuite></testsuites>

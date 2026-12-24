@@ -1,0 +1,18 @@
+..................F...............                                       [100%]
+=================================== FAILURES ===================================
+_______________________________ test_cli_version _______________________________
+
+    def test_cli_version():
+        p = run("--version")
+        assert p.returncode == 0
+>       assert p.stdout.strip() == "mcpgate 0.2.0rc1"
+E       AssertionError: assert 'mcpgate 0.2.0' == 'mcpgate 0.2.0rc1'
+E         
+E         - mcpgate 0.2.0rc1
+E         ?              ---
+E         + mcpgate 0.2.0
+
+tests/test_cli.py:76: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_cli_version - AssertionError: assert 'mcpgate ...
+1 failed, 33 passed in 1.38s

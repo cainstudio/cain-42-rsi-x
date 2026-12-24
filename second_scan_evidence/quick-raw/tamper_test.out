@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "baseline_ok": true,
+  "tamper_summary_detected": true,
+  "tamper_lineage_detected": true,
+  "tamper_missing_invention_detected": true
+}

@@ -1,0 +1,12 @@
+CAIN-42 RSI-X QUICK VERIFY
+repo=<LOCAL_WORKSPACE>/second-scan-rsi-x
+commit=ed055ab317eed715204a4d91eb30a934d668e0c8
+python=Python 3.14.4
+logs=<LOCAL_WORKSPACE>/second-scan-runtime/cain-quick-verify.pKWivlPZ
+elapsed_ms=1710
+PASS  pinned_release (161ms)
+PASS  offline_verifier (122ms)
+PASS  tamper_test (911ms)
+PASS  independent_recompute_protocol (482ms)
+summary: PASS=4 FAIL=0 NOT_RUN=0
+VERDICT=PASS (specific checks only; NOT scientific validation; NOT external replication)

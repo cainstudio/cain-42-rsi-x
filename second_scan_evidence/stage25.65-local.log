@@ -1,0 +1,12 @@
+Stage 25.65: 489 hashes verified
+SHA256SUMS: 456 hashes verified
+stage25.60-evidence/SHA256SUMS: 146 hashes verified
+stage25.62-evidence/SHA256SUMS: 40 hashes verified
+stage25.62-verification-v2/SHA256SUMS: 34 hashes verified
+stage25.63-evidence/SHA256SUMS: 56 hashes verified
+stage25.62-evidence/stage25.61-observed.sha256: 10 hashes verified
+stage25.62-evidence/stage25.61-results-observed.sha256: 39 hashes verified
+Source: 67 projections; 18 paths and forward/reverse patch; frozen pins and journal receipt
+JUnit: 306 original and 306 reproduced records, 292 distinct plus five additional; 105 predecessor identities retained
+23 routes, 12 narrative claims, seven owner actions, failure records and scientific pins verified
+292 historical identities and five supplemental fixtures; 12 claims, 23 routes, seven owner actions, eight gates

@@ -1,0 +1,70 @@
+
+cain-42-rsi-x
+ref: refs/heads/main	HEAD
+ed055ab317eed715204a4d91eb30a934d668e0c8	HEAD
+git_exit=0
+[]
+release_exit=0
+
+cain-42-compounding-engine
+ref: refs/heads/main	HEAD
+e40b8137199754c2fb89d8844d3c6d29c50f880c	HEAD
+git_exit=0
+[{"tag":"v1.0.0","url":"https://github.com/cainstudio/cain-42-compounding-engine/releases/tag/v1.0.0","assets":[]}]
+release_exit=0
+
+cain42-budget-guard-core
+ref: refs/heads/main	HEAD
+304295c881035b8fec8c46c0de664bb11b1e78b1	HEAD
+git_exit=0
+[{"tag":"v0.1.0","url":"https://github.com/cainstudio/cain42-budget-guard-core/releases/tag/v0.1.0","assets":[{"name":"cain42_budget_guard_core-0.1.0-py3-none-any.whl","url":"https://github.com/cainstudio/cain42-budget-guard-core/releases/download/v0.1.0/cain42_budget_guard_core-0.1.0-py3-none-any.whl","digest":"sha256:aa84301e1a5317435c6ec3b095b319ae3791465f91af88d1fb49377b0da814e4"},{"name":"cain42_budget_guard_core-0.1.0.tar.gz","url":"https://github.com/cainstudio/cain42-budget-guard-core/releases/download/v0.1.0/cain42_budget_guard_core-0.1.0.tar.gz","digest":"sha256:8d422737991629ce3fb077c7d115e9bc2a566ee5063cac8a7b1f09d07af722b7"},{"name":"SHA256SUMS.txt","url":"https://github.com/cainstudio/cain42-budget-guard-core/releases/download/v0.1.0/SHA256SUMS.txt","digest":"sha256:03a30a5c3ecae8799956772a6e6e9efe4c789c9c2945c4a205a2291ff884a9c4"}]}]
+release_exit=0
+
+cain42-action-gate-core
+ref: refs/heads/main	HEAD
+23d9797ae130a39337d1c6ad97cdbbfde55f9f40	HEAD
+git_exit=0
+[{"tag":"v0.2.0","url":"https://github.com/cainstudio/cain42-action-gate-core/releases/tag/v0.2.0","assets":[{"name":"cain42_action_gate_core-0.2.0-py3-none-any.whl","url":"https://github.com/cainstudio/cain42-action-gate-core/releases/download/v0.2.0/cain42_action_gate_core-0.2.0-py3-none-any.whl","digest":"sha256:83fb5b47934f816d175444c83c83043a51a9114ba1aaeb4f02cb6f4a7edb79fe"},{"name":"cain42_action_gate_core-0.2.0.tar.gz","url":"https://github.com/cainstudio/cain42-action-gate-core/releases/download/v0.2.0/cain42_action_gate_core-0.2.0.tar.gz","digest":"sha256:d765e49333b53125491026ec890f6dacb08b3126043daabcdec3024dc3d47a0f"},{"name":"SHA256SUMS.txt","url":"https://github.com/cainstudio/cain42-action-gate-core/releases/download/v0.2.0/SHA256SUMS.txt","digest":"sha256:c30b64f0e16ef3a2acdc530d4d3fa5a2c0709ee8dac9a41f47d4c5356dd3b299"}]},{"tag":"v0.1.0","url":"https://github.com/cainstudio/cain42-action-gate-core/releases/tag/v0.1.0","assets":[{"name":"cain42_action_gate_core-0.1.0-py3-none-any.whl","url":"https://github.com/cainstudio/cain42-action-gate-core/releases/download/v0.1.0/cain42_action_gate_core-0.1.0-py3-none-any.whl","digest":"sha256:21dc588bf6142318aed3681528ea71bcc5b4cc5a91e2a6b31efd86a04cccb621"},{"name":"cain42_action_gate_core-0.1.0.tar.gz","url":"https://github.com/cainstudio/cain42-action-gate-core/releases/download/v0.1.0/cain42_action_gate_core-0.1.0.tar.gz","digest":"sha256:23dfe309bd633c9c5049ceffd8f627bb44de68e5983cf20086b487db8495e9f2"},{"name":"SHA256SUMS.txt","url":"https://github.com/cainstudio/cain42-action-gate-core/releases/download/v0.1.0/SHA256SUMS.txt","digest":"sha256:a6c19ca23365de02d0b708605dc849562984db12e5676349594cf9c90f9cf909"}]}]
+release_exit=0
+
+cain42-gate
+ref: refs/heads/main	HEAD
+1a344abb70644a7dda555c1620584c78000dd4fe	HEAD
+git_exit=0
+[{"tag":"v0.1.0","url":"https://github.com/cainstudio/cain42-gate/releases/tag/v0.1.0","assets":[{"name":"cain42_gate-0.1.0-py3-none-any.whl","url":"https://github.com/cainstudio/cain42-gate/releases/download/v0.1.0/cain42_gate-0.1.0-py3-none-any.whl","digest":"sha256:d938cc8e6c5342e326bef02957805a1dc396721c50e13fa2d2dfae77c2883289"},{"name":"cain42_gate-0.1.0.tar.gz","url":"https://github.com/cainstudio/cain42-gate/releases/download/v0.1.0/cain42_gate-0.1.0.tar.gz","digest":"sha256:bb4a8dd3eaf271e8c380110177b0a125b8054583090864ae6e958efd022aaeca"},{"name":"SHA256SUMS.txt","url":"https://github.com/cainstudio/cain42-gate/releases/download/v0.1.0/SHA256SUMS.txt","digest":"sha256:4c235d38e58d3d1a4982ab20c9bc287f0be18eeb015f08abca9cd94855a2008a"}]}]
+release_exit=0
+
+cain42-prompt-firewall-core
+ref: refs/heads/main	HEAD
+da743292c8de702adeaa44a586240ea3b6a3257c	HEAD
+git_exit=0
+[{"tag":"v0.1.0","url":"https://github.com/cainstudio/cain42-prompt-firewall-core/releases/tag/v0.1.0","assets":[{"name":"cain42_prompt_firewall_core-0.1.0-py3-none-any.whl","url":"https://github.com/cainstudio/cain42-prompt-firewall-core/releases/download/v0.1.0/cain42_prompt_firewall_core-0.1.0-py3-none-any.whl","digest":"sha256:f6563e6d91b4d8baa61d23d43ad0d42c2c7e59fb0b604cd960310a8ef26a8186"},{"name":"cain42_prompt_firewall_core-0.1.0.tar.gz","url":"https://github.com/cainstudio/cain42-prompt-firewall-core/releases/download/v0.1.0/cain42_prompt_firewall_core-0.1.0.tar.gz","digest":"sha256:49413646bb0c9bbedcffffcb629614a11908e35d3434325683c2847dbafb578c"},{"name":"SHA256SUMS.txt","url":"https://github.com/cainstudio/cain42-prompt-firewall-core/releases/download/v0.1.0/SHA256SUMS.txt","digest":"sha256:dd5db831215201a615215af0b03be8a846e0f046302151ba1e15cbd9406e8900"}]}]
+release_exit=0
+
+cain42-keystone
+ref: refs/heads/main	HEAD
+daee56f1b3bafb67701a1e9f3f449aec538187f3	HEAD
+git_exit=0
+[{"tag":"v0.1.0","url":"https://github.com/cainstudio/cain42-keystone/releases/tag/v0.1.0","assets":[{"name":"cain42_keystone_core-0.1.0-py3-none-any.whl","url":"https://github.com/cainstudio/cain42-keystone/releases/download/v0.1.0/cain42_keystone_core-0.1.0-py3-none-any.whl","digest":"sha256:d52b9e3f58d7f3636fd1ea123c117f1aaeae2fbdc36a2df0e95de8951b379ac7"},{"name":"cain42_keystone_core-0.1.0.tar.gz","url":"https://github.com/cainstudio/cain42-keystone/releases/download/v0.1.0/cain42_keystone_core-0.1.0.tar.gz","digest":"sha256:876f196bce8f5a575d630403c4cada837978f33358244d79565b02a8c66033fc"},{"name":"SHA256SUMS.txt","url":"https://github.com/cainstudio/cain42-keystone/releases/download/v0.1.0/SHA256SUMS.txt","digest":"sha256:dcb262000baeed8ef43ea4282ff30db52c41f524756e24ba160101bb53897a3a"}]}]
+release_exit=0
+
+cain42-evidence-core
+ref: refs/heads/main	HEAD
+25d35cf1638cd3815ee0f1c0bfc677b22e7af22d	HEAD
+git_exit=0
+[{"tag":"v0.2.0","url":"https://github.com/cainstudio/cain42-evidence-core/releases/tag/v0.2.0","assets":[{"name":"cain42_evidence_core-0.2.0-py3-none-any.whl","url":"https://github.com/cainstudio/cain42-evidence-core/releases/download/v0.2.0/cain42_evidence_core-0.2.0-py3-none-any.whl","digest":"sha256:3f6a6edcd58d40fe0255110fbacd4557a6a9ed436f4380bacebda85e27318c4d"},{"name":"cain42_evidence_core-0.2.0.tar.gz","url":"https://github.com/cainstudio/cain42-evidence-core/releases/download/v0.2.0/cain42_evidence_core-0.2.0.tar.gz","digest":"sha256:4383967a2047d0e331d3c529a211f40a0f23cbd7c1ffe5f6b8a2c87689d9a723"},{"name":"SHA256SUMS.txt","url":"https://github.com/cainstudio/cain42-evidence-core/releases/download/v0.2.0/SHA256SUMS.txt","digest":"sha256:0d27421b04db5929a885f04fee801c11cf00ebfe656f8acc19383cd68728112a"}]},{"tag":"v0.1.0","url":"https://github.com/cainstudio/cain42-evidence-core/releases/tag/v0.1.0","assets":[{"name":"cain42_evidence_core-0.1.0-py3-none-any.whl","url":"https://github.com/cainstudio/cain42-evidence-core/releases/download/v0.1.0/cain42_evidence_core-0.1.0-py3-none-any.whl","digest":"sha256:3d57ba5a7db8b7fec8f9768b60a13d8a338e6c189735b3df97f886fc4c15f364"},{"name":"cain42_evidence_core-0.1.0.tar.gz","url":"https://github.com/cainstudio/cain42-evidence-core/releases/download/v0.1.0/cain42_evidence_core-0.1.0.tar.gz","digest":"sha256:6ebfbb2a3f9507c51150e13ffaf9367bb213e1a98a10c62b4ec97d5b75abc5ed"},{"name":"SHA256SUMS.txt","url":"https://github.com/cainstudio/cain42-evidence-core/releases/download/v0.1.0/SHA256SUMS.txt","digest":"sha256:a8346ac95f8649f9e370672b9a70d54a48c2fe0cbd829db60bef453d130e8d2f"}]}]
+release_exit=0
+
+cain42-superorganism-v7-recursive-evolution
+ref: refs/heads/main	HEAD
+54e996dd95f344f3448f94c522e35de928b97ece	HEAD
+git_exit=0
+[]
+release_exit=0
+
+cain42-mcpgate-core
+ref: refs/heads/main	HEAD
+2b224f61205adc5bb2df675a14cbf7a1176e5b02	HEAD
+git_exit=0
+[{"tag":"v0.2.0","url":"https://github.com/cainstudio/cain42-mcpgate-core/releases/tag/v0.2.0","assets":[{"name":"cain42_mcpgate_core-0.2.0-py3-none-any.whl","url":"https://github.com/cainstudio/cain42-mcpgate-core/releases/download/v0.2.0/cain42_mcpgate_core-0.2.0-py3-none-any.whl","digest":"sha256:39717b27ce6f27ec461ab144044cf326a6e98b241bd60b070cc74b1cbcc214e4"},{"name":"cain42_mcpgate_core-0.2.0.tar.gz","url":"https://github.com/cainstudio/cain42-mcpgate-core/releases/download/v0.2.0/cain42_mcpgate_core-0.2.0.tar.gz","digest":"sha256:bbc0244863e921c8bde10c56bf4dd799b35a0d486839bb60b20597397957d039"},{"name":"SHA256SUMS.txt","url":"https://github.com/cainstudio/cain42-mcpgate-core/releases/download/v0.2.0/SHA256SUMS.txt","digest":"sha256:0fe7d59076bc27bd86c8506b65e41ebd6ea9d1c90b6d39902e0bb39619834493"}]},{"tag":"v0.2.0-rc1","url":"https://github.com/cainstudio/cain42-mcpgate-core/releases/tag/v0.2.0-rc1","assets":[{"name":"cain42_mcpgate_core-0.2.0rc1-py3-none-any.whl","url":"https://github.com/cainstudio/cain42-mcpgate-core/releases/download/v0.2.0-rc1/cain42_mcpgate_core-0.2.0rc1-py3-none-any.whl","digest":"sha256:99bfb4cc2c12f49efc56ae0ca5770e4bc25847d6493e81a23f310ef3f06d1dd9"},{"name":"cain42_mcpgate_core-0.2.0rc1.tar.gz","url":"https://github.com/cainstudio/cain42-mcpgate-core/releases/download/v0.2.0-rc1/cain42_mcpgate_core-0.2.0rc1.tar.gz","digest":"sha256:6ab374d49d1e37c404347199bc70b385582a8df0169db9b634eab3cbbd662535"},{"name":"SHA256SUMS.txt","url":"https://github.com/cainstudio/cain42-mcpgate-core/releases/download/v0.2.0-rc1/SHA256SUMS.txt","digest":"sha256:30335d9b065ffc5f50a38e4979e1145640cf70f7fab3dbeb87d82984fe793ff4"}]},{"tag":"v0.1.0","url":"https://github.com/cainstudio/cain42-mcpgate-core/releases/tag/v0.1.0","assets":[{"name":"cain42_mcpgate_core-0.1.0-py3-none-any.whl","url":"https://github.com/cainstudio/cain42-mcpgate-core/releases/download/v0.1.0/cain42_mcpgate_core-0.1.0-py3-none-any.whl","digest":"sha256:4552173771733513d79080a4d525ae33f2dd0fe3d2970b94ff69ee25a9756638"},{"name":"cain42_mcpgate_core-0.1.0.tar.gz","url":"https://github.com/cainstudio/cain42-mcpgate-core/releases/download/v0.1.0/cain42_mcpgate_core-0.1.0.tar.gz","digest":"sha256:ebcee523b7e69e5cbb3bbba04456c4b7491ba78fa403760688e8516a6bbadcf8"},{"name":"SBOM.spdx.json","url":"https://github.com/cainstudio/cain42-mcpgate-core/releases/download/v0.1.0/SBOM.spdx.json","digest":"sha256:8566536c9bee28daafb40f42e59b88a52a1552b29752c6892bdfc511a7c14e52"},{"name":"SHA256SUMS.txt","url":"https://github.com/cainstudio/cain42-mcpgate-core/releases/download/v0.1.0/SHA256SUMS.txt","digest":"sha256:8da768668cb3b7a7281e7bbc9214b057d7c47593433c9c88e58abf8d0e61b574"}]},{"tag":"v0.1.0-rc2","url":"https://github.com/cainstudio/cain42-mcpgate-core/releases/tag/v0.1.0-rc2","assets":[]},{"tag":"v0.1.0-rc1","url":"https://github.com/cainstudio/cain42-mcpgate-core/releases/tag/v0.1.0-rc1","assets":[]}]
+release_exit=0

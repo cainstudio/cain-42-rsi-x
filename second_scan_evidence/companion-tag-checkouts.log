@@ -1,0 +1,53 @@
+
+cain-42-compounding-engine v1.0.0
+clone_exit=0
+b012b5a0ccdfbd14aa5a17c614a31f80f93c7cf0 3a43409e39e2f63eeafc0189a8a923e57078badd
+
+cain42-budget-guard-core v0.1.0
+clone_exit=0
+304295c881035b8fec8c46c0de664bb11b1e78b1 f32d4e6295df151eb3cd7c4690ecfe34a974cf5c
+pyproject.toml
+tests/test_budget.py
+
+cain42-action-gate-core v0.2.0
+clone_exit=0
+23d9797ae130a39337d1c6ad97cdbbfde55f9f40 9c8418bd2eb8e258e756b4d375d956aab792a263
+pyproject.toml
+tests/test_actiongate.py
+
+cain42-gate v0.1.0
+clone_exit=0
+1a344abb70644a7dda555c1620584c78000dd4fe 49160bdde642fb1ffe51618bd5a7b1d5b9bcba1d
+pyproject.toml
+tests/test_gate.py
+
+cain42-prompt-firewall-core v0.1.0
+clone_exit=0
+da743292c8de702adeaa44a586240ea3b6a3257c 31ff7900c259ca44e07160d359986a66a7144674
+pyproject.toml
+tests/test_fw.py
+
+cain42-keystone v0.1.0
+clone_exit=0
+daee56f1b3bafb67701a1e9f3f449aec538187f3 bc7fe743fd9665ff30fc60946e30757551f02afa
+pyproject.toml
+tests/test_keystone.py
+
+cain42-evidence-core v0.2.0
+clone_exit=0
+25d35cf1638cd3815ee0f1c0bfc677b22e7af22d 6368da4749bc92f6de86b9443a51b1c1d8b4db0e
+pyproject.toml
+tests/test_exporters.py
+tests/test_receipt.py
+
+cain42-mcpgate-core v0.2.0
+clone_exit=0
+05470f8398c96728fd24812ebcd08f8cc4844fc0 5fd116964009ebed4627ec7bd322794c33866082
+pyproject.toml
+tests/test_access_approval.py
+tests/test_action.py
+tests/test_campaign_assets.py
+tests/test_cli.py
+tests/test_engine.py
+tests/test_release_workflow.py
+tests/test_verify.py
