@@ -8,7 +8,7 @@
   - crash-safe recovery in a fresh process;
   - privilege separation between the governed code and the authority;
   - offline verification and tamper detection.
-- The published numbers of the two RSI-X campaigns (200 files) and of RSE-3 come out the same when our code is run again. Grokbot, an AI auditor working at our request, gave both a PASS on 24 December 2026.
+- The published numbers of the two RSI-X campaigns (200 files) and of RSE-3 come out the same when our code is run again. Grokbot, an AI auditor working at our request, gave both a PASS on 24 December 2026. Its fifth audit repeated both PASS verdicts, added one for evidence integrity, and certified reproducibility and evidence integrity. It did not certify the security libraries or the release as a whole. [Result](../FIFTH_SCAN_RESULT.md).
 
 ## Not claimed
 - That CAIN-42 as a whole "passed" an audit. Evidence integrity, security fixes and the overall opinion are QUALIFIED.

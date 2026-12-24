@@ -1,20 +1,25 @@
 # CAIN-42 / RSI-X: Investor evidence portal
 
-## Audit result, 24 December 2026: two PASS, no ADVERSE
+## Audit result, 24 December 2026: three PASS, two certificates
 
-**Grokbot gave two PASS attestations after rerunning both studies on its own system, from fresh anonymous copies of our public repositories.** For RSI-X it first deleted every published output, then regenerated all 200 covered files identically.
+**Grokbot's fifth audit gave CAIN-42 three PASS attestations, a separate PASS for nine of our security libraries, and two formal certificates.** It worked on its own Linux machine, from fresh anonymous copies of our public repositories, deleted our published RSI-X outputs and regenerated all 200 covered files identically.
 
-Grokbot is an AI auditor working at our request, and this was its fourth audit. The second ended ADVERSE. Grokbot reports that it signed all five attestations; we have not received the signature files yet, so we have not checked them.
+| Area | Second | Third | Fourth | **Fifth** |
+|---|---|---|---|---|
+| Rerunning the RSI-X campaigns: 200 of 200 covered files identical | ADVERSE | QUALIFIED | PASS | **PASS** |
+| Evidence integrity: every one of 64 forged copies rejected | ADVERSE | ADVERSE | QUALIFIED | **PASS** |
+| Rerunning the RSE-3 study: every row matches the corrected table | not tested | QUALIFIED | PASS | **PASS** |
+| Security fixes: 9 of 11 repositories PASS on their own | ADVERSE | QUALIFIED | QUALIFIED | **QUALIFIED** |
+| Overall opinion | ADVERSE | ADVERSE | QUALIFIED | **QUALIFIED** |
 
-| Area | Second | Third | **Fourth** |
-|---|---|---|---|
-| Rerunning the RSI-X campaigns: 200 of 200 covered files identical | ADVERSE | QUALIFIED | **PASS** |
-| Rerunning the RSE-3 study: every row matches the corrected table | not tested | QUALIFIED | **PASS** |
-| Evidence integrity | ADVERSE | ADVERSE | **QUALIFIED** |
-| Security fixes in 11 repositories | ADVERSE | QUALIFIED | **QUALIFIED** |
-| Overall opinion | ADVERSE | ADVERSE | **QUALIFIED** |
+| Certificate | Verdict |
+|---|---|
+| Reproducibility | **CERTIFIED** |
+| Evidence and release integrity | **CERTIFIED** |
+| Security of the public libraries | NOT CERTIFIED: 11 open test cases in two libraries |
+| Overall public release | NOT CERTIFIED: needs all three above |
 
-**What this means.** Our published numbers for these two studies come out the same when our code is run again. It does not show recursive self-improvement or AGI, and it is not independent scientific replication. The RSE-3 result itself is negative. [Scope, exact versions, fixes and open points](../FIFTH_SCAN_README.md).
+**What this means.** Our published numbers for these two studies come out the same when our code is run again, and altered copies are detected. It does not show recursive self-improvement or AGI, and Grokbot states that it is not independent scientific replication. The RSE-3 result itself is negative. Grokbot is an external AI auditor working at our request; it reports no payment and no control by us. [Full result, exact versions, signing key and open points](../FIFTH_SCAN_RESULT.md).
 
 ## Verify CAIN-42 yourself: about 30 seconds, no account needed
 
