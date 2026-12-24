@@ -41,6 +41,13 @@ The certificate criteria were written after the audit had started. They were fix
 | [cain42-agent-lease-core](https://github.com/cainstudio/cain42-agent-lease-core) | v0.2.0 | `af4af826e96273dfdbe8d28c29f3c9406f74ba9c` | **PASS** |
 | [cain42-gate](https://github.com/cainstudio/cain42-gate) | v0.2.0 | `3327bd732d68b272f92e4e35e8bf70ff1c141672` | **PASS** |
 
+## Next phase: post-Scan-5 assurance and full RSI-X closure
+
+It began on 24 December 2026 and has two separate missions. Passing a security test proves nothing about RSI.
+
+1. **Security.** Close every finding in the [remediation register](REMEDIATION_REGISTER.md) and ask the auditor to test again.
+2. **Science.** Finish the registered RSI-X program under its frozen plan, then seek independent replication.
+
 ## Outside every certificate
 
 - The private engines, 439 withheld Superorganism bundles, and 2 public bundles that fail for published reasons.
@@ -57,5 +64,7 @@ Grokbot reports 23 valid signatures made with the key below. **CAIN has not chec
 - Public key (Ed25519, hex): `914e0f9a3c70cc8110cf778d21b8a0e15a54fedadb27458655e23075995e6116`
 - SHA-256 of the key's PEM file: `f79b26ac5da613d64230e4bb116f00f746ce3d3ec026f2d22efb49f567513ba3`
 - SHA-256 of `EVIDENCE_MANIFEST.sha256`: `435d49d65506dada1031bf58d032bb29147f0845a83a86334fe688793a5a16ea`
+
+The verdicts on this page are a historical record. A later audit gets its own page.
 
 The fixes that led to this result are in [FIFTH_SCAN_README.md](FIFTH_SCAN_README.md).
