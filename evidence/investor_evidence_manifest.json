@@ -1,10 +1,10 @@
 {
   "manifest_version": "1.0.0",
-  "generated_at": "2026-12-24T20:04:06Z",
+  "generated_at": "2026-12-24T20:06:37Z",
   "source": {
     "repo": "https://github.com/cainstudio/cain-42-rsi-x",
     "branch": "audit/stage20.14-local-hardening",
-    "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a"
+    "commit": "04a30d57973886d5bab195486d5435f0185a331f"
   },
   "status": {
     "software_loop": "IMPLEMENTATION_CLOSED_LOCALLY_HARDENED_VERIFIED",
@@ -23,7 +23,7 @@
       "errors": 0,
       "artifact_path": "verification/public-audit/verification_results.json",
       "artifact_sha256": "503c51d8db18525f1a6d253f4b47c5244c38e2f7ba4b6217710db2e9352a0b9b",
-      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
       "level": "L2"
     },
     "tamper_suite": {
@@ -32,32 +32,32 @@
       "cases_total": 5,
       "artifact_path": "verification/tamper_tests/tamper_test.py",
       "artifact_sha256": "1fb04deb7fc583d45cc372d8ec824d0fc98adcf759e26df1986862995c0d5c8a",
-      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
       "level": "L2"
     },
     "clean_extraction": {
       "result": "PASS",
       "artifact_path": "verification/public-audit/verification_results.json",
       "artifact_sha256": "503c51d8db18525f1a6d253f4b47c5244c38e2f7ba4b6217710db2e9352a0b9b",
-      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
       "level": "L3"
     }
   },
   "evidence": {
     "claim_registry": {
       "artifact_path": "evidence/claim_registry.json",
-      "artifact_sha256": "6a84bef852fadaa062ef277cd02b9a525cac64d033b2f3f1054959ac7e8229cb",
-      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a"
+      "artifact_sha256": "8ebc898752dbd26f93ee5c47108816b76300c2890238540fa94c9d61515449a3",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f"
     },
     "claim_registry_schema": {
       "artifact_path": "evidence/SCHEMA_claim_registry.json",
       "artifact_sha256": "29c431eabce43da78e70c92877259c57f9ab7e54bb986c4eed1bb0de06910941",
-      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a"
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f"
     },
     "audit_package_manifest": {
       "artifact_path": "verification/public-audit/MANIFEST.sha256",
       "artifact_sha256": "acc41b1515971a93ff617e16763ef08feb0440fdbf87d0240ddb738a04177f05",
-      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a"
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f"
     }
   },
   "limitations": [
