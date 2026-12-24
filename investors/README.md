@@ -1,5 +1,19 @@
 # CAIN-42 / RSI-X: Investor evidence portal
 
+## Audit result, 24 December 2026: two PASS, no ADVERSE
+
+Grokbot, an AI auditor working at our request, finished its fourth audit of our public repositories. The second audit ended ADVERSE.
+
+| Area | Second | Third | **Fourth** |
+|---|---|---|---|
+| Rerunning the RSI-X campaigns: 200 of 200 covered files identical | ADVERSE | QUALIFIED | **PASS** |
+| Rerunning the RSE-3 study: every row matches the corrected table | not tested | QUALIFIED | **PASS** |
+| Evidence integrity | ADVERSE | ADVERSE | **QUALIFIED** |
+| Security fixes in 11 repositories | ADVERSE | QUALIFIED | **QUALIFIED** |
+| Overall opinion | ADVERSE | ADVERSE | **QUALIFIED** |
+
+**What this means.** Our published numbers for these two studies come out the same when our code is run again. It does not show recursive self-improvement or AGI, and it is not independent scientific replication. The RSE-3 result itself is negative. [Scope, exact versions, fixes and open points](../FIFTH_SCAN_README.md).
+
 ## Verify CAIN-42 yourself: about 30 seconds, no account needed
 
 [![independent audit](https://github.com/cainstudio/cain-42-rsi-x/actions/workflows/independent-audit.yml/badge.svg?branch=main)](https://github.com/cainstudio/cain-42-rsi-x/actions/workflows/independent-audit.yml?query=branch%3Amain)

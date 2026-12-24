@@ -1,6 +1,6 @@
 # FIRME AI | CAIN-42: Governed Recursive Improvement
 
-> **Audit status, 24 December 2026.** Fourth Grokbot audit: **PASS** for rerunning the two campaigns (200 files) and RSE-3, **QUALIFIED** for evidence integrity, security fixes and the overall opinion. A PASS here means the published numbers can be reproduced from our code. It is not support for RSI. Scope, commits, fixes and open points: [FIFTH_SCAN_README.md](FIFTH_SCAN_README.md).
+> **Audit result, 24 December 2026: two PASS, no ADVERSE.** Fourth Grokbot audit: **PASS** for rerunning the two campaigns (200 files) and RSE-3, **QUALIFIED** for evidence integrity, security fixes and the overall opinion. A PASS here means the published numbers can be reproduced from our code. It is not support for RSI. Scope, commits, fixes and open points: [FIFTH_SCAN_README.md](FIFTH_SCAN_README.md).
 
 ## Verify CAIN-42 yourself: about 30 seconds, no account needed
 
