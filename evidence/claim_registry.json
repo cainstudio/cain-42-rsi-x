@@ -1,6 +1,6 @@
 {
   "registry_version": "1.0.0",
-  "generated_at": "2026-12-24T21:13:39Z",
+  "generated_at": "2026-12-24T22:00:48Z",
   "repo": "https://github.com/cainstudio/cain-42-rsi-x",
   "branch": "audit/stage20.14-local-hardening",
   "default_commit": "04a30d57973886d5bab195486d5435f0185a331f",
@@ -158,30 +158,32 @@
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
       "commit": "04a30d57973886d5bab195486d5435f0185a331f",
       "artifact_path": "verification/public-audit/KNOWN_LIMITATIONS.md",
-      "artifact_sha256": "f84f1243f26397cb674d86f4cb1b96a12a19a2341839ff3884e4c8ce91b0efd2",
+      "artifact_sha256": "5f7af1734e14d7395a5f60fc78b1f3a164b6133494cfaf0ee6371bca63cb3565",
       "verification_level": "L0",
       "verification_command": null,
-      "verification_result": "NOT ESTABLISHED",
+      "verification_result": "NOT ESTABLISHED (Grokbot Scan 10 signature archive hashes published; signatures not verified by CAIN)",
       "verification_timestamp": null,
       "known_limitations": [
-        "No authorized signing identity/attestation configured"
+        "No authorized signing identity/attestation configured in this repo",
+        "Grokbot Scan 10 signatures NOT VERIFIED BY CAIN (archive not received as of 2026-12-24)"
       ]
     },
     {
       "claim_id": "C-009",
-      "claim_text": "Independent external security audit (e.g. Grokbot) completed.",
+      "claim_text": "Independent external security audit of this branch (audit/stage20.14-local-hardening) completed.",
       "claim_category": "audit",
       "claim_status": "NOT_PERFORMED",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
       "commit": "04a30d57973886d5bab195486d5435f0185a331f",
       "artifact_path": "verification/public-audit/KNOWN_LIMITATIONS.md",
-      "artifact_sha256": "f84f1243f26397cb674d86f4cb1b96a12a19a2341839ff3884e4c8ce91b0efd2",
+      "artifact_sha256": "5f7af1734e14d7395a5f60fc78b1f3a164b6133494cfaf0ee6371bca63cb3565",
       "verification_level": "L0",
       "verification_command": null,
-      "verification_result": "NOT PERFORMED",
-      "verification_timestamp": null,
+      "verification_result": "NOT PERFORMED for this branch. Grokbot Scan 10 (2026-12-24) audited cain-42-rsi-x main@e49e58dd (C1/C2 CERTIFIED, C3 NOT CERTIFIED, Overall NOT CERTIFIED) \u2014 see C-014; this branch not covered.",
+      "verification_timestamp": "2026-12-24T22:00:48Z",
       "known_limitations": [
-        "No auditor report"
+        "This branch not covered by Scan 10",
+        "No independent external security audit report for this branch"
       ]
     },
     {
@@ -245,13 +247,34 @@
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
       "commit": "04a30d57973886d5bab195486d5435f0185a331f",
       "artifact_path": "verification/public-audit/CLAIM_REGISTRY.md",
-      "artifact_sha256": "0e88652b7a38a23edff7ebec5087e70b640790b4b8be3afaf6e85b59f986c702",
+      "artifact_sha256": "e21d5087dfb2d5ec59fd48dd9df3c5926c0c04fb66ce9bf9395d405b81b2d723",
       "verification_level": "L0",
       "verification_command": null,
       "verification_result": "0",
       "verification_timestamp": null,
       "known_limitations": [
         "No independent external scientific replications"
+      ]
+    },
+    {
+      "claim_id": "C-014",
+      "claim_text": "External AI audit (Grokbot Scan 10, 2026-12-24) certified C1 reproducibility and C2 evidence/release integrity for audited CAIN-42 commits (cain-42-rsi-x main@e49e58dd679c0f1297c8a4c00f3d167e4bae0f54); scope-limited, not overall certification, not this branch.",
+      "claim_category": "audit",
+      "claim_status": "VERIFIED_LOCAL",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "f2698b8097ef81dc9fcaf2b81dc0e85ee633414a",
+      "artifact_path": "evidence/GROKBOT_SCAN_10_ATTESTATION.md",
+      "artifact_sha256": "a7bdf566824130054d0fc4f5c4469d63da5848ff2232908d68c15be6fcd6e2fc",
+      "verification_level": "L2",
+      "verification_command": "Record from published Grokbot Scan 10 evidence (CERTIFICATION.json / AUDIT_SCAN_10.md); CAIN signature verification NOT performed (archive not received).",
+      "verification_result": "C1 CERTIFIED, C2 CERTIFIED, A1/A2/A3 PASS, A4/A5 QUALIFIED, C3 NOT CERTIFIED, Overall NOT CERTIFIED. Scope: audited commits only (cain-42-rsi-x main@e49e58dd...). This branch NOT covered. Signatures NOT VERIFIED BY CAIN.",
+      "verification_timestamp": "2026-12-24T22:00:48Z",
+      "known_limitations": [
+        "Scope limited to audited commits; does not cover audit/stage20.14-local-hardening",
+        "Overall NOT CERTIFIED; C3 NOT CERTIFIED (125 open firewall cases)",
+        "Signatures NOT VERIFIED BY CAIN (archive not received as of 2026-12-24)",
+        "Not independent external scientific replication",
+        "No 'fully certified' / 'fully verified' / 'security certified' / 'independently replicated'"
       ]
     }
   ]

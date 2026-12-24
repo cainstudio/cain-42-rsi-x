@@ -1,6 +1,6 @@
 {
   "manifest_version": "1.0.0",
-  "generated_at": "2026-12-24T21:13:39Z",
+  "generated_at": "2026-12-24T22:01:20Z",
   "source": {
     "repo": "https://github.com/cainstudio/cain-42-rsi-x",
     "branch": "audit/stage20.14-local-hardening",
@@ -56,7 +56,7 @@
   "evidence": {
     "claim_registry": {
       "artifact_path": "evidence/claim_registry.json",
-      "artifact_sha256": "aa6f853f5353a9a50b3496d0932c05557b3bb7720f6d5bb84c3ddbdfd0e70b1b",
+      "artifact_sha256": "d2b0d4d30f2b2062d2ecd002b1af2529a907a61fddac69fdfd76741a9d79bf73",
       "commit": "04a30d57973886d5bab195486d5435f0185a331f"
     },
     "claim_registry_schema": {
@@ -67,6 +67,11 @@
     "audit_package_manifest": {
       "artifact_path": "verification/public-audit/MANIFEST.sha256",
       "artifact_sha256": "acc41b1515971a93ff617e16763ef08feb0440fdbf87d0240ddb738a04177f05",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f"
+    },
+    "grokbot_scan10_attestation": {
+      "artifact_path": "evidence/GROKBOT_SCAN_10_ATTESTATION.md",
+      "artifact_sha256": "a7bdf566824130054d0fc4f5c4469d63da5848ff2232908d68c15be6fcd6e2fc",
       "commit": "04a30d57973886d5bab195486d5435f0185a331f"
     }
   },
@@ -88,5 +93,18 @@
       "verification_result",
       "claim_level"
     ]
+  },
+  "external_audit": {
+    "grokbot_scan_10": {
+      "date": "2026-12-24",
+      "status": "PERFORMED",
+      "C1_reproducibility": "CERTIFIED",
+      "C2_evidence_and_release_integrity": "CERTIFIED",
+      "C3_security_of_public_libraries": "NOT CERTIFIED",
+      "overall_public_release": "NOT CERTIFIED",
+      "scope": "audited commits only; cain-42-rsi-x main@e49e58dd679c0f1297c8a4c00f3d167e4bae0f54; this branch not covered",
+      "signatures_checked_by_cain": false,
+      "evidence_artifact": "evidence/GROKBOT_SCAN_10_ATTESTATION.md"
+    }
   }
 }
