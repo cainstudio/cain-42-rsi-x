@@ -1,6 +1,6 @@
 {
   "registry_version": "1.0.0",
-  "generated_at": "2026-12-24T20:06:37Z",
+  "generated_at": "2026-12-24T20:40:53Z",
   "repo": "https://github.com/cainstudio/cain-42-rsi-x",
   "branch": "audit/stage20.14-local-hardening",
   "default_commit": "04a30d57973886d5bab195486d5435f0185a331f",
@@ -98,19 +98,21 @@
     },
     {
       "claim_id": "C-005",
-      "claim_text": "Tamper suite detects stale checksum, lineage tamper, missing invention, semantic summary tamper after checksum regen, and unsafe code injection after checksum regen.",
+      "claim_text": "Tamper suite (5 cases) and local adversarial matrix (56 executable cases) pass locally.",
       "claim_category": "verification",
       "claim_status": "VERIFIED_LOCAL",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
       "commit": "04a30d57973886d5bab195486d5435f0185a331f",
-      "artifact_path": "verification/tamper_tests/tamper_test.py",
-      "artifact_sha256": "1fb04deb7fc583d45cc372d8ec824d0fc98adcf759e26df1986862995c0d5c8a",
+      "artifact_path": "verification/security/results/adversarial_matrix.json",
+      "artifact_sha256": "dab70ee55fb7c1b0dae92132e2e5063b4d87e2411386f5ffcbe9ed6329cd2c8a",
       "verification_level": "L2",
-      "verification_command": "python3 verification/tamper_tests/tamper_test.py --root .",
-      "verification_result": "PASS (5/5 detected)",
-      "verification_timestamp": "2026-12-24T20:03:46Z",
+      "verification_command": "python3 verification/security/run_adversarial_matrix.py",
+      "verification_result": "PASS (56/56 cases; local executable matrix, not independent certification)",
+      "verification_timestamp": "2026-12-24T20:40:53Z",
       "known_limitations": [
-        "Only 5 tamper cases; not 40+ matrix"
+        "Local matrix only",
+        "Not independent security certification",
+        "No seccomp/unprivileged worker identity"
       ]
     },
     {

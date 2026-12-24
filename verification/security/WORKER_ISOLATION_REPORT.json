@@ -1,0 +1,11 @@
+{
+  "bwrap_available": true,
+  "worker_identity_unprivileged": false,
+  "seccomp": false,
+  "env_stripped": true,
+  "rlimits": true,
+  "fail_closed": true,
+  "network_isolated_bwrap": true,
+  "filesystem_ro_bind_bwrap": true,
+  "classification": "PARTIAL"
+}

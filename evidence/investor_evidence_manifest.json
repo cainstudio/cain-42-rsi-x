@@ -1,6 +1,6 @@
 {
   "manifest_version": "1.0.0",
-  "generated_at": "2026-12-24T20:06:37Z",
+  "generated_at": "2026-12-24T20:40:53Z",
   "source": {
     "repo": "https://github.com/cainstudio/cain-42-rsi-x",
     "branch": "audit/stage20.14-local-hardening",
@@ -41,12 +41,22 @@
       "artifact_sha256": "503c51d8db18525f1a6d253f4b47c5244c38e2f7ba4b6217710db2e9352a0b9b",
       "commit": "04a30d57973886d5bab195486d5435f0185a331f",
       "level": "L3"
+    },
+    "adversarial_matrix": {
+      "result": "PASS",
+      "cases_passed": 56,
+      "cases_total": 56,
+      "artifact_path": "verification/security/results/adversarial_matrix.json",
+      "artifact_sha256": "dab70ee55fb7c1b0dae92132e2e5063b4d87e2411386f5ffcbe9ed6329cd2c8a",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "level": "L2",
+      "note": "Local executable matrix; not independent certification"
     }
   },
   "evidence": {
     "claim_registry": {
       "artifact_path": "evidence/claim_registry.json",
-      "artifact_sha256": "8ebc898752dbd26f93ee5c47108816b76300c2890238540fa94c9d61515449a3",
+      "artifact_sha256": "685e71328d6c9a8d280966d9ab0a58649bc1b277adbad1dbd7fcc1bfc5cc939d",
       "commit": "04a30d57973886d5bab195486d5435f0185a331f"
     },
     "claim_registry_schema": {

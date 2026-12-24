@@ -28,11 +28,20 @@ def main():
 
     allowed_levels = {"L0","L1","L2","L3","L4","L5"}
     required = ["repo","commit","artifact_path","artifact_sha256","verification_result","verification_level"]
+    import re
+    sha40 = re.compile(r'^[0-9a-f]{40}$')
+    seen_ids = set()
     for c in reg.get('claims',[]):
         cid = c.get('claim_id','<missing>')
+        ok(f"{cid}.unique", cid not in seen_ids, f"duplicate claim_id {cid}")
+        seen_ids.add(cid)
         for f in required:
             ok(f"{cid}.{f}.present", f in c and c[f] not in (None,""), f"missing {f}")
         ok(f"{cid}.level.valid", c.get('verification_level') in allowed_levels, c.get('verification_level'))
+        commit = c.get('commit','')
+        ok(f"{cid}.commit.sha40", bool(sha40.fullmatch(str(commit))), f"commit must be 40-hex sha: {commit}")
+        repo = c.get('repo','')
+        ok(f"{cid}.repo.format", isinstance(repo,str) and repo.startswith('https://github.com/'), repo)
         ap = c.get('artifact_path')
         if ap:
             p = root/ap
