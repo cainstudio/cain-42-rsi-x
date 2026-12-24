@@ -230,7 +230,8 @@ def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int,
     inner_cmd = [sys.executable, "-I", str(worker), "--timeout-s", str(timeout_s), "--cpu-seconds", "10", "--mem-mb", "256", "--fsize-mb", "16"]
     bwrap = shutil.which("bwrap")
     if bwrap:
-        # OS isolation: no network, read-only binds, tmpfs, pid ns, die-with-parent.
+        # OS isolation: no network, read-only binds, tmpfs, pid/user ns, die-with-parent.
+        # Run as nobody (65534) with no-new-privileges posture via user namespace mapping.
         # Bind only what is required to run Python and read the repo.
         cmd = [
             bwrap,
@@ -238,6 +239,10 @@ def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int,
             "--new-session",
             "--unshare-net",
             "--unshare-pid",
+            "--unshare-user",
+            "--uid", "65534",
+            "--gid", "65534",
+            "--disable-userns",
             "--ro-bind", "/usr", "/usr",
             "--ro-bind", "/lib", "/lib",
             "--ro-bind", "/lib64", "/lib64",

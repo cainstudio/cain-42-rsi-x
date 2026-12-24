@@ -1,11 +1,13 @@
 {
   "bwrap_available": true,
-  "worker_identity_unprivileged": false,
+  "worker_identity_unprivileged": true,
   "seccomp": false,
   "env_stripped": true,
   "rlimits": true,
   "fail_closed": true,
   "network_isolated_bwrap": true,
   "filesystem_ro_bind_bwrap": true,
-  "classification": "PARTIAL"
+  "classification": "PARTIAL_IMPROVED",
+  "worker_uid_gid_bwrap": "65534:65534",
+  "disable_userns": true
 }

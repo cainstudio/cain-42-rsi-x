@@ -20,7 +20,7 @@ jobs:
           fetch-depth: 0
       - name: Check pinned manifest and policy snapshots
         run: |
-          python3 -B verification/verify_release.py --manifest-sha256 3f0806cd6c424b877ddad608fd94012263069f734161dfb4331c655dc4e591ff
+          python3 -B verification/verify_release.py --manifest-sha256 2ceb0a3fc8bb45f5028240af2c1937b4dc85914e958d234da52d8b540d27db6b
           python3 -B -m unittest discover -s verification -p 'test_*.py' -v
       - name: Quick verify, forgeries and both campaigns run again
         run: bash quick_verify.sh --commit "$(git rev-parse HEAD)"
