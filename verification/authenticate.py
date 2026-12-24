@@ -28,8 +28,8 @@ def tree_id(folder, top=True):
             mode, oid, key = b"120000", obj("blob", os.fsencode(os.readlink(e.path))), name
         elif stat.S_ISDIR(st.st_mode):
             mode, oid, key = b"40000", tree_id(e.path, False), name + b"/"
-            if oid is None:                         # Git does not record empty folders
-                continue
+            if oid is None:                         # Git never records one, so it cannot be a published folder
+                raise ValueError(f"empty folder: {e.path}")
         elif stat.S_ISREG(st.st_mode):
             mode, key = (b"100755" if st.st_mode & 0o100 else b"100644"), name
             oid = obj("blob", Path(e.path).read_bytes())
@@ -71,7 +71,11 @@ def main():
     head = git("-c", f"safe.directory={root}", "-C", str(root), "rev-parse", "HEAD").stdout.decode().strip()
     if head != want:
         return done(1, commit=want, source=source, reason=f"HEAD is {head}, a different version")
-    if tree_id(root) != tree:
+    try:
+        same = tree_id(root) == tree
+    except (OSError, ValueError) as e:
+        return done(1, commit=want, source=source, reason=str(e))
+    if not same:
         return done(1, commit=want, source=source, reason="files on disk differ from the commit (edited, missing or extra)")
     return done(0, commit=want, source=source, tree=tree)
 

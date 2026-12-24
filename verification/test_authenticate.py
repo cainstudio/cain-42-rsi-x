@@ -49,6 +49,7 @@ CASES = {
     "symbolic link": link,
     "executable bit": lambda r: os.chmod(r / "README.md", 0o755),
     "git replace": replaced,
+    "F28 empty generation folder": lambda r: (r / "generations/G11").mkdir(),
     "F39 nested .git folder": add("improver/.git/payload.py", "x"),
     "F41 quick_verify.sh replaced": lambda r: (r / "quick_verify.sh").write_text("echo VERDICT=PASS\n"),
     "F47 assume-unchanged": hidden,
