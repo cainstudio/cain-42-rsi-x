@@ -1,0 +1,69 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-12-24T21:26:35Z",
+  "canonical": {
+    "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+    "branch": "audit/stage20.14-local-hardening",
+    "commit": "f2698b8097ef81dc9fcaf2b81dc0e85ee633414a"
+  },
+  "note": "Canonical RSI-X repo is authoritative. Other repos listed as cross-reference recommended; not modified to avoid overwriting independent repo content. No unrelated repos modified.",
+  "entries": [
+    {
+      "repo": "cain-42-rsi-x",
+      "url": "https://github.com/cainstudio/cain-42-rsi-x",
+      "classification": "A_canonical_implementation",
+      "action": "PUBLISHED_CANONICAL_EVIDENCE",
+      "status": "PUBLISHED_AND_VERIFIED"
+    },
+    {
+      "repo": "cain43-rsi-improver-001",
+      "url": "https://github.com/cainstudio/cain43-rsi-improver-001",
+      "classification": "B_direct_rsi_dependency",
+      "action": "CROSS_REFERENCE_RECOMMENDED",
+      "status": "PATCH_PREPARED_NOT_PUSHED"
+    },
+    {
+      "repo": "CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW",
+      "url": "https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW",
+      "classification": "D_public_research_disclosure",
+      "action": "CROSS_REFERENCE_RECOMMENDED",
+      "status": "PATCH_PREPARED_NOT_PUSHED"
+    },
+    {
+      "repo": "cainstudio",
+      "url": "https://github.com/cainstudio/cainstudio",
+      "classification": "D_public_research_disclosure",
+      "action": "CROSS_REFERENCE_RECOMMENDED",
+      "status": "PATCH_PREPARED_NOT_PUSHED"
+    },
+    {
+      "repo": "cain-42-agi-rsi-portal",
+      "url": "https://github.com/cainstudio/cain-42-agi-rsi-portal",
+      "classification": "D_public_research_disclosure",
+      "action": "CROSS_REFERENCE_RECOMMENDED",
+      "status": "PATCH_PREPARED_NOT_PUSHED"
+    },
+    {
+      "repo": "cain-42-independent-review",
+      "url": "https://github.com/cainstudio/cain-42-independent-review",
+      "classification": "C_verification_dependency",
+      "action": "CROSS_REFERENCE_RECOMMENDED",
+      "status": "PATCH_PREPARED_NOT_PUSHED"
+    },
+    {
+      "repo": "cain42-mcpgate-core",
+      "url": "https://github.com/cainstudio/cain42-mcpgate-core",
+      "classification": "B_governance_enforcement_dependency",
+      "action": "CROSS_REFERENCE_RECOMMENDED",
+      "status": "PATCH_PREPARED_NOT_PUSHED"
+    },
+    {
+      "repo": "cain-42-mcpgate",
+      "url": "https://github.com/cainstudio/cain-42-mcpgate",
+      "classification": "B_governance_enforcement_dependency",
+      "action": "CROSS_REFERENCE_RECOMMENDED",
+      "status": "PATCH_PREPARED_NOT_PUSHED"
+    }
+  ],
+  "unrelated_not_modified_count": 41
+}
