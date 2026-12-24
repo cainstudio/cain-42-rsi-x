@@ -1,21 +1,30 @@
-# Quick Verify (RSI-X)
+# Quick verify (RSI-X)
 
-Purpose: fast local integrity/recompute checks on a clean checkout.  
-**Not** scientific validation. **Not** external replication. **Not** a claim of RSI proof.
-
-## Command
 ```bash
-./quick_verify.sh
+git clone https://github.com/cainstudio/cain-42-rsi-x && cd cain-42-rsi-x
+bash quick_verify.sh                        # asks GitHub for the current commit
+bash quick_verify.sh --commit <full id>     # or use an id you obtained somewhere else
 ```
 
-## What it runs (actual)
-- `python3 verification/offline_verifier.py --root .` (manifest/structure/integrity checks)
-- `python3 verification/tamper_tests/tamper_test.py --root .` (tamper detection)
-- `python3 experiments/higher_order_protocol_2026-12-20/independent_eval.py` (recompute from raw protocol artifacts)
+Needs Python 3.12 or newer, git and about 30 seconds.
 
-## Output
-Prints per-check PASS/FAIL, elapsed ms, commit, and a final verdict.  
-`VERDICT=PASS` means only these specific checks passed.
+1. **Authenticity, first.** `verification/authenticate.py` compares every file on disk with the commit published on GitHub. If any file was edited, removed or added, or the version is different, it stops there and runs nothing else.
+2. **Pinned list, offline verifier, tamper tests and recomputation**, only if step 1 passed.
 
-## Measured timing (this environment)
-Measured on 2026-12-20 (Linux container, Python 3.14, warm cache, local files): **~1775 ms total** (offline_verifier ~1142 ms, tamper_test ~499 ms, independent_recompute ~134 ms). Your timing will vary by machine/cache.
+| Verdict | Exit | Meaning |
+|---|---|---|
+| PASS | 0 | These are the published files and the checks passed. Not scientific validation, not external replication |
+| FAIL | 1 | The files are not the published ones, or a check failed |
+| INCOMPLETE | 3 | GitHub could not be asked and no commit id was given |
+
+## What it cannot do
+
+- **A forger who hands you this folder can also change these scripts.** No program can vouch for itself. Clone from GitHub yourself, or compare the ids by hand. These two must match, and the third must print nothing:
+
+  ```bash
+  git ls-remote https://github.com/cainstudio/cain-42-rsi-x.git refs/heads/main
+  git rev-parse HEAD
+  git status --porcelain --ignored
+  ```
+- It shows that the files are what the `cainstudio` account published. It does not show that the account published the truth.
+- Versions before this check existed do not have it. Their `quick_verify.sh` can be passed by a forger who also updates the checksums.

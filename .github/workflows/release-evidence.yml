@@ -20,4 +20,4 @@ jobs:
       - name: Check pinned manifest and policy snapshots
         run: |
           python3 -B verification/verify_release.py --manifest-sha256 6abe898f72dadb639bf9b837e88c945ac8ab94ee58f9b62fdf96b1b808da6076
-          python3 -B -m unittest discover -s verification -p test_verify_release.py -v
+          python3 -B -m unittest discover -s verification -p 'test_*.py' -v

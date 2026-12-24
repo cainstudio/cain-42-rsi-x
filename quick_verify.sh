@@ -3,6 +3,12 @@ set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 umask 077
+# First: are these the published files? Nothing else from this folder runs unless they are.
+#   bash quick_verify.sh                      asks GitHub for the current commit
+#   bash quick_verify.sh --commit <full id>   uses an id you obtained elsewhere
+python3 -I -B verification/authenticate.py --root . "$@"; auth=$?
+if [ $auth -eq 3 ]; then echo "VERDICT=INCOMPLETE (authenticity not checked; no other check was run)"; exit 3; fi
+if [ $auth -ne 0 ]; then echo "VERDICT=FAIL (these are not the published files; no other check was run)"; exit 1; fi
 logs=$(mktemp -d "${TMPDIR:-/tmp}/cain-quick-verify.XXXXXXXX") || exit 1
 start_ns=$(date +%s%N)
 pass=0; fail=0; notrun=0
@@ -21,8 +27,8 @@ run_check(){
 run_check "pinned_release" python3 -B verification/verify_release.py --root . \
   --manifest-sha256 6abe898f72dadb639bf9b837e88c945ac8ab94ee58f9b62fdf96b1b808da6076
 run_check "offline_verifier" python3 -B verification/offline_verifier.py --root .
-run_check "tamper_test" python3 verification/tamper_tests/tamper_test.py --root .
-run_check "independent_recompute_protocol" python3 experiments/higher_order_protocol_2026-12-20/independent_eval.py
+run_check "tamper_test" python3 -B verification/tamper_tests/tamper_test.py --root .
+run_check "independent_recompute_protocol" python3 -B experiments/higher_order_protocol_2026-12-20/independent_eval.py
 end_ns=$(date +%s%N); total_ms=$(( (end_ns-start_ns)/1000000 ))
 echo "CAIN-42 RSI-X QUICK VERIFY"
 echo "repo=$ROOT"
