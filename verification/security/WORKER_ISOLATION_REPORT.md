@@ -11,3 +11,7 @@
 - Host/container runtime is root; unprivileged identity is bwrap user-namespace mapping (65534), not a provisioned host OS service account.
 - Fallback when bwrap unavailable is weaker (process+rlimits, no seccomp requirement) — should be explicit policy gate/fail-closed for governed production profile.
 - No independent certification.
+
+## Mandatory isolation gate
+- Evaluator fails closed when bwrap is unavailable for required hardened profile (`OS_ISOLATED_UNPRIVILEGED_SECCOMP`).
+- No silent downgrade to weaker subprocess-only path for governed candidate execution.

@@ -11,5 +11,8 @@
   "fail_closed": true,
   "network_isolated_bwrap": true,
   "filesystem_ro_bind_bwrap": true,
-  "classification": "PARTIAL_IMPROVED"
+  "classification": "PARTIAL_IMPROVED",
+  "mandatory_isolation_gate": true,
+  "silent_downgrade_blocked": true,
+  "default_required_profile": "OS_ISOLATED_UNPRIVILEGED_SECCOMP"
 }

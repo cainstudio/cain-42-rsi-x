@@ -229,6 +229,7 @@ def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int,
     }
     inner_cmd = [sys.executable, "-I", str(worker), "--timeout-s", str(timeout_s), "--cpu-seconds", "10", "--mem-mb", "256", "--fsize-mb", "16"]
     bwrap = shutil.which("bwrap")
+    required_profile = os.environ.get("RSIX_REQUIRED_ISOLATION", "OS_ISOLATED_UNPRIVILEGED_SECCOMP")
     if bwrap:
         # OS isolation: no network, read-only binds, tmpfs, pid/user ns, die-with-parent.
         # Run as nobody (65534) with no-new-privileges posture via user namespace mapping.
@@ -262,10 +263,14 @@ def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int,
                 cmd.extend(["--ro-bind", p, p])
         cmd.extend(["--"])
         cmd.extend(seccomp_cmd)
+        isolation_profile = "OS_ISOLATED_UNPRIVILEGED_SECCOMP"
     else:
-        # Fallback: process isolation + rlimits only. Reported as weaker boundary.
-        # Fail closed for hardened mode by default? Keep backward compat but mark weaker.
+        # Fail closed: no silent downgrade for governed candidate execution.
+        if required_profile in {"OS_ISOLATED", "OS_ISOLATED_UNPRIVILEGED", "OS_ISOLATED_UNPRIVILEGED_SECCOMP"}:
+            return [_program_failure_row(t, mechanism, seed, f"isolation_gate:required={required_profile}:bwrap_unavailable") for t in tasks]
+        # Explicit weaker profile only when policy requests it.
         cmd = inner_cmd
+        isolation_profile = "RESTRICTED_SUBPROCESS"
     try:
         proc = subprocess.run(
             cmd,
