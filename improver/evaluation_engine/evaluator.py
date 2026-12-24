@@ -233,6 +233,10 @@ def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int,
         # OS isolation: no network, read-only binds, tmpfs, pid/user ns, die-with-parent.
         # Run as nobody (65534) with no-new-privileges posture via user namespace mapping.
         # Bind only what is required to run Python and read the repo.
+        seccomp_cmd = list(inner_cmd)
+        # Require seccomp in hardened bwrap path (fail closed if unavailable).
+        if "--require-seccomp" not in seccomp_cmd:
+            seccomp_cmd.append("--require-seccomp")
         cmd = [
             bwrap,
             "--die-with-parent",
@@ -257,9 +261,10 @@ def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int,
             if os.path.exists(p):
                 cmd.extend(["--ro-bind", p, p])
         cmd.extend(["--"])
-        cmd.extend(inner_cmd)
+        cmd.extend(seccomp_cmd)
     else:
         # Fallback: process isolation + rlimits only. Reported as weaker boundary.
+        # Fail closed for hardened mode by default? Keep backward compat but mark weaker.
         cmd = inner_cmd
     try:
         proc = subprocess.run(

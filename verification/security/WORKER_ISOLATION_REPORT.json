@@ -1,13 +1,15 @@
 {
   "bwrap_available": true,
-  "worker_identity_unprivileged": true,
-  "seccomp": false,
+  "worker_identity_unprivileged_bwrap_namespace": true,
+  "worker_uid_gid_bwrap": "65534:65534",
+  "disable_userns": true,
+  "seccomp_integrated": true,
+  "seccomp_mode": "denylist_default_allow_no_new_privs",
+  "seccomp_required_in_bwrap_path": true,
   "env_stripped": true,
   "rlimits": true,
   "fail_closed": true,
   "network_isolated_bwrap": true,
   "filesystem_ro_bind_bwrap": true,
-  "classification": "PARTIAL_IMPROVED",
-  "worker_uid_gid_bwrap": "65534:65534",
-  "disable_userns": true
+  "classification": "PARTIAL_IMPROVED"
 }

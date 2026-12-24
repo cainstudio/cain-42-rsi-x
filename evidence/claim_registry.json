@@ -1,6 +1,6 @@
 {
   "registry_version": "1.0.0",
-  "generated_at": "2026-12-24T20:53:54Z",
+  "generated_at": "2026-12-24T21:03:33Z",
   "repo": "https://github.com/cainstudio/cain-42-rsi-x",
   "branch": "audit/stage20.14-local-hardening",
   "default_commit": "04a30d57973886d5bab195486d5435f0185a331f",
@@ -62,21 +62,22 @@
     },
     {
       "claim_id": "C-003",
-      "claim_text": "Program candidate evaluation uses subprocess worker with env stripping, rlimits, structured JSON I/O, bwrap OS isolation when available, and unprivileged bwrap UID/GID 65534 + --disable-userns (local demonstration).",
+      "claim_text": "Program candidate evaluation uses subprocess worker (bwrap: unshare net/pid/user, uid/gid 65534, disable-userns, ro-binds), env stripping, rlimits, seccomp deny-list + NO_NEW_PRIVS required in bwrap path, JSON-only fail-closed.",
       "claim_category": "security",
       "claim_status": "VERIFIED_LOCAL",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
       "commit": "04a30d57973886d5bab195486d5435f0185a331f",
       "artifact_path": "improver/evaluation_engine/evaluator.py",
-      "artifact_sha256": "8c458df0498a214674451ffa280db3d7bbd4aeaf8f623ab3df625aa77db9d783",
+      "artifact_sha256": "1a5922d010ca8fdc7a5c0ae21df7d0f56921c0c70a76afddd3179b47006fbff7",
       "verification_level": "L2",
       "verification_command": "python3 - <<'PY' ... evaluate_mechanism smoke + adversarial smokes",
-      "verification_result": "Local smoke passed; bwrap net/fs restrictions observed; worker uid/gid 65534 observed under bwrap.",
-      "verification_timestamp": "2026-12-24T20:53:54Z",
+      "verification_result": "Local smoke passed; uid/gid 65534 observed; seccomp deny-list applied (socket blocked EPERM) and benign computation succeeded.",
+      "verification_timestamp": "2026-12-24T21:03:33Z",
       "known_limitations": [
-        "No seccomp profile",
-        "Host/container runtime is root (worker is unprivileged in bwrap namespace only)",
-        "bwrap fallback would be weaker if unavailable"
+        "Seccomp is deny-list (not allow-list)",
+        "Host/container runtime is root (worker unprivileged in bwrap namespace only)",
+        "bwrap fallback weaker if unavailable; policy gate not fully formalized",
+        "No independent certification"
       ]
     },
     {
