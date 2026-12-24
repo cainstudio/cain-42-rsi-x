@@ -19,5 +19,5 @@ jobs:
           persist-credentials: false
       - name: Check pinned manifest and policy snapshots
         run: |
-          python3 -B verification/verify_release.py --manifest-sha256 9a7239387dc2a16c06ddad6695f879dd9f3cd0341ca4dac849d6c4c832ed0ca2
+          python3 -B verification/verify_release.py --manifest-sha256 5278bc8e4ef9285c75843e41dda66768a656497eb271aaf09f5cdaa896b84d66
           python3 -B -m unittest discover -s verification -p test_verify_release.py -v
