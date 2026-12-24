@@ -29,5 +29,6 @@
 
 ## Limitations
 - External cryptographic trust anchor: NOT ESTABLISHED.
-- Independent external security audit: NOT PERFORMED.
+- Grokbot Scan 10 (2026-12-24, external AI auditor): C1 reproducibility CERTIFIED, C2 evidence/release integrity CERTIFIED (scope-limited; audited commits only; this branch not covered). C3/Overall NOT CERTIFIED. Signatures NOT VERIFIED BY CAIN.
+- Independent external security audit of this branch: NOT PERFORMED.
 - Scientific RSI / AGI / Level E: NOT ESTABLISHED. Independent external scientific replications: 0.

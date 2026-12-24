@@ -12,8 +12,8 @@
     "agi": "NOT_ESTABLISHED",
     "level_e": "NOT_ESTABLISHED",
     "independent_external_scientific_replications": 0,
-    "external_cryptographic_anchor": "NOT_ESTABLISHED",
-    "independent_external_security_audit": "NOT_PERFORMED",
+    "external_cryptographic_anchor": "NOT_ESTABLISHED (Scan 10 archive hashes published; signatures NOT VERIFIED BY CAIN)",
+    "independent_external_security_audit": "PERFORMED_SCOPE_LIMITED_GROKBOT_SCAN10 (C1/C2 CERTIFIED for audited commits; C3/Overall NOT CERTIFIED; this branch not covered; signatures not verified by CAIN)",
     "github_publication": "PUBLISHED_BRANCH_COMMIT"
   },
   "verification": {
