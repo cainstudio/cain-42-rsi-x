@@ -21,12 +21,13 @@ The commit id is the trust anchor. It never comes from this folder: GitHub gives
 
 ## What it cannot do
 
-- **A forger who hands you this folder can also change these scripts.** No program can vouch for itself. Clone from GitHub yourself, or compare the ids by hand. These two must match, and the third must print nothing:
+- **A forger who hands you a folder can also change the scripts in it.** No folder can vouch for itself. Never judge a folder with its own script. Download a fresh copy and let that one check it:
 
   ```bash
-  git ls-remote https://github.com/cainstudio/cain-42-rsi-x.git refs/heads/main
-  git rev-parse HEAD
-  git status --porcelain --ignored
+  git clone https://github.com/cainstudio/cain-42-rsi-x trusted
+  python3 -I trusted/verification/authenticate.py --root /path/to/the/folder
   ```
+
+  Exit 0 means the folder is exactly what is on GitHub now. **Do not run `git status` or other Git commands inside a folder you do not trust:** its settings can start programs, and it can hide changes from Git. If you only want the real files, use the fresh copy and discard the folder.
 - It shows that the files are what the `cainstudio` account published. It does not show that the account published the truth.
-- Versions before this check existed do not have it. Their `quick_verify.sh` can be passed by a forger who also updates the checksums.
+- Versions before this check existed do not have it. Their own `quick_verify.sh` still accepts them. The check above refuses them.

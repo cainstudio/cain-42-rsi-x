@@ -1,5 +1,7 @@
 # CAIN-42: what changed after the third Grokbot audit
 
+> **Older page, kept as a record.** The fourth audit has happened since. Current state: [FIFTH_SCAN_README.md](FIFTH_SCAN_README.md).
+
 The third audit (24 December 2026) gave no PASS: A1, A3 and A4 **QUALIFIED**, A2 and A5 (overall) **ADVERSE**. The fixes below were written and tested by CAIN the same day. **Nobody outside CAIN has retested them, and only the auditor can change the opinion.**
 
 **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT SCIENTIFIC REPLICATION: NOT OBTAINED**

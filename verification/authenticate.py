@@ -5,7 +5,7 @@ The commit id comes from outside this folder: asked from GitHub now, or given wi
 elsewhere. The Git tree id is then computed from the files on disk (names, bytes, executable bits, symlinks) and compared
 with that commit. An edited, missing or extra file, a rewritten commit or an older version all fail.
 
-Limit: a forger can also replace this script. Run a copy you trust, or compare the ids by hand (see QUICK_VERIFY.md).
+Limit: a forger can also replace this script. Run the copy from a fresh clone on the folder you want to check (see QUICK_VERIFY.md).
 Exit 0 authentic, 1 not authentic, 3 could not be checked. Standard library and git only.
 """
 import argparse, hashlib, json, os, re, stat, subprocess, sys

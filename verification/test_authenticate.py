@@ -49,6 +49,10 @@ CASES = {
     "symbolic link": link,
     "executable bit": lambda r: os.chmod(r / "README.md", 0o755),
     "git replace": replaced,
+    "F39 nested .git folder": add("improver/.git/payload.py", "x"),
+    "F41 quick_verify.sh replaced": lambda r: (r / "quick_verify.sh").write_text("echo VERDICT=PASS\n"),
+    "F47 assume-unchanged": hidden,
+    "F48 skip-worktree": lambda r: (subprocess.run([*G, "update-index", "--skip-worktree", "README.md"], cwd=r, check=True), add("README.md")(r)),
 }
 
 
@@ -65,6 +69,12 @@ class Forgeries(unittest.TestCase):
         return p.returncode, json.loads(p.stdout)
 
     def test_clean_copy_is_accepted(self): self.assertEqual(self.run_it("--commit", self.c)[0], 0)
+
+    def test_a_hostile_git_setting_does_not_run(self):          # F36
+        mark = Path(self.t.name) / "ran"; hook = Path(self.t.name) / "hook.sh"
+        hook.write_text(f"#!/bin/sh\ntouch {mark}\n"); hook.chmod(0o755)
+        subprocess.run([*G, "config", "core.fsmonitor", str(hook)], cwd=self.r, check=True)
+        add("README.md")(self.r); self.assertEqual(self.run_it("--commit", self.c)[0], 1); self.assertFalse(mark.exists())
 
     def test_short_or_wrong_id_is_refused(self):
         self.assertEqual(self.run_it("--commit", self.c[:12])[0], 1); self.assertEqual(self.run_it("--commit", "0" * 40)[0], 1)
