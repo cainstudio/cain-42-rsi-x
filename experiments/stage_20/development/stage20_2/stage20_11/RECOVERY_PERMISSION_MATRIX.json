@@ -1,0 +1,23 @@
+{
+  "old_registration": "RSIX-STAGE20.2-DEVELOPMENT-v1",
+  "future_registration": null,
+  "proposal": "S20-RECOVERY-PROPOSAL-001",
+  "original_status": {"completed_searches": 39, "registered_searches": 96, "interrupted": 3, "not_started": 54, "complete_blocks": 2, "registered_blocks": 8},
+  "reference": "stage20_10/SCORING_AND_RECOVERY.json#/queue/interrupted_searches",
+  "attempts": [
+    {"block": 2, "stage": "G3", "arm": "TUNED", "classification": "C", "last_verified_cycles": 29, "lineages_used": 11948, "pending_batch": 87, "uncommitted_paired_batches": [], "action": "Preserve and inspect only; no durable result for batch 87."},
+    {"block": 3, "stage": "G2", "arm": "SELF", "classification": "C", "last_verified_cycles": 20, "lineages_used": 9942, "pending_batch": 62, "uncommitted_paired_batches": [60, 61], "action": "Preserve paired records as uncommitted; they do not prove a validated decision, terminal, or missing batch 62."},
+    {"block": 4, "stage": "NEXT", "arm": "NEXT_G0", "classification": "C", "last_verified_cycles": 14, "lineages_used": 11536, "pending_batch": 42, "uncommitted_paired_batches": [], "action": "Preserve and inspect only; no durable result for batch 42."}
+  ],
+  "operations": [
+    {"operation": "Read-only custody, prefix reconciliation, and verification of sealed receipts", "uses": "existing observations only", "original": "ALLOW_READ_ONLY", "new_study": "Reference material only; not a new experimental observation"},
+    {"operation": "Resume inside an interrupted arm, restart from seed, or replay a missing or ambiguous batch", "uses": "new execution or replacement observations", "original": "PROHIBITED", "new_study": "Not authorized; old-attempt recovery is not proposed", "contamination": "Changes the attempt and assigned/realized compute; may duplicate uncertain jobs or give selected arms extra search opportunities."},
+    {"operation": "Promote a prefix, paired uncommitted batch, or job description into a terminal or held-out result", "uses": "existing partial records misclassified as completed observations", "original": "PROHIBITED", "new_study": "Not a valid endpoint", "contamination": "Switches the stopping point and endpoint; omits registered work and makes a selective set look complete."},
+    {"operation": "Selectively finish favorable arms; drop, replace, impute, or pool interrupted blocks; reuse completed blocks as confirmatory controls", "uses": "selected or new observations inconsistent with the original population", "original": "PROHIBITED", "new_study": "No pooling or confirmatory reuse", "contamination": "Changes the seed-block estimand, breaks pairing and matched compute, and creates outcome-dependent selection or completion bias."},
+    {"operation": "Alter registered task definitions, controls, seeds, compute or stopping, scorer, endpoints, thresholds, or exclusions", "uses": "changed design or analysis", "original": "PROHIBITED", "new_study": "Only if specified prospectively under independent review; never counted as original evidence", "contamination": "Changes measurement or comparison conditions after outcomes are known."},
+    {"operation": "Write and review a new dated registration and prospective checkpoint specification", "uses": "no study observations", "original": "NO_CHANGE", "new_study": "REVIEW_ONLY"},
+    {"operation": "Run synthetic checkpoint or governance validation", "uses": "new non-study fixtures", "original": "NO_CHANGE", "new_study": "BLOCKED until separate environment and execution authority are documented"},
+    {"operation": "Collect a separately registered future dataset under the proposed system", "uses": "new observations", "original": "NO_CHANGE; strictly separate", "new_study": "BLOCKED; design, independent review, enforcement, and authorization missing"}
+  ],
+  "clause_refs": ["STAGE20_2_PROTOCOL.md:7", "STAGE20_2_PROTOCOL.md:9,13,15", "STAGE20_2_PROTOCOL.md:19,21,25", "stage20_10/AMENDMENT_PROPOSAL.md:3,5,7"]
+}

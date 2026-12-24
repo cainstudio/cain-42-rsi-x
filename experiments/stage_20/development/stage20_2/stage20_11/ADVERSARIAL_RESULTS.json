@@ -1,0 +1,29 @@
+{
+  "scope": "Internal read-only evidence review; no interrupted search, scorer, production process, or real credential exercised",
+  "completed_checks": [
+    {"check": "Custody and freeze", "result": "Verified 1,105 original file hashes, every frozen source hash, stopped tails, prior package manifest, live versus sealed counts, and no active study process or claim."},
+    {"check": "Clean archive replay", "result": "Both 12,160-row archival witnesses reproduced byte-for-byte; recovery decisions matched the previously sealed witness. The native scorer was not run during Stage 20.11."},
+    {"check": "Pinned regression suites", "result": "44 passed: 28 archived recovery/scoring, 7 adversarial archive boundaries, 9 offline signed lifecycle. Missing-dependency rejection was expected and passed. Synthetic fixture signing is not an approval or production test.", "command": "stage20_10/run_tests.py", "baseline_commit": "cba20d2807f0ac1c020a20348f62a2b042b802aa"},
+    {"check": "Calibration archive", "result": "Historical counts and exact binomial intervals recalculated using the pinned original result files. No new calibration draws."}
+  ],
+  "review_challenges": [
+    {"challenge": "Retroactive authorization or author self-approval", "finding": "C3", "result": "Proposal expressly prohibits old-run approval; no authenticated new authority. Offline role tests cannot supply it."},
+    {"challenge": "Replacement observations, partial completion, or selective continuation", "finding": "M2", "result": "Pinned tails have unresolved jobs and no terminals. Original protocol rejects these treatments; future arm-blind rules are absent."},
+    {"challenge": "Unequal compute or retry counted as ordinary recovery", "finding": "M1", "result": "No policy for ambiguous or lost compute or independent verification of matched charges across arms."},
+    {"challenge": "Seed leakage, task leakage, or contaminated evaluation", "finding": "M3", "result": "No prospective assignment, access separation, or frozen scoring implementation to test."},
+    {"challenge": "Duplicate execution, receipt substitution or replay, and incomplete coverage", "finding": "M4", "result": "Offline fixture defenses reproduced; scope is one bundle or archive, not globally enforced execution or storage."},
+    {"challenge": "Threshold changes, repeated testing, adaptive stopping, or favorable subgroups", "finding": "C2", "result": "Original rules unchanged; no calibrated future decision, power evidence or adaptation plan."},
+    {"challenge": "Hidden original changes or reuse of observed original blocks", "finding": "C1", "result": "Original content matched frozen and inventory pins. Future population, task and treatment choices have not been frozen."},
+    {"challenge": "Candidate-controlled scoring, rules, or endpoints", "finding": "M3", "result": "Original anchored replay imports no candidate code; no future operating separation or version pins."},
+    {"challenge": "Missing negative outcomes or unverifiable lineage", "finding": "M5", "result": "Original stopped tails and adverse results preserved. No new retention, negative-result, or independent witnessing contract."}
+  ],
+  "archived_calibration": {
+    "source": "stage20_2/second_complete_block/evidence.tar.gz:evidence/{NULL_SIMULATION_RESULTS,POSITIVE_CONTROL_RESULTS}.json",
+    "results": [
+      {"endpoint": "original_rule_false_support_same_data_selection", "count": 4881, "trials": 10000, "exact_95_interval": [0.47825762278360734, 0.49794931119986746]},
+      {"endpoint": "guarded_support_at_frozen_effect_positive_control_1", "count": 0, "trials": 10000, "exact_95_interval": [0.0, 0.0003688199146187622]},
+      {"endpoint": "guarded_support_at_frozen_effect_positive_control_2", "count": 0, "trials": 10000, "exact_95_interval": [0.0, 0.0003688199146187622]}
+    ],
+    "limitation": "Monte Carlo intervals quantify simulation proportions under the recorded scenarios, not real-world error or power. Zero observed guarded support is not zero false-positive risk."
+  }
+}

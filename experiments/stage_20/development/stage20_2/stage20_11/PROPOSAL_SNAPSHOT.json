@@ -1,0 +1,33 @@
+{
+  "representation": "Read-only by-reference snapshot: exact Git tree and blob; there is no editable second copy of the proposal",
+  "repository": "cainstudio/cain-42-rsi-x",
+  "branch": "campaign-governed-rsi-stage20-2026-12-22",
+  "commit": "cba20d2807f0ac1c020a20348f62a2b042b802aa",
+  "git_tree": "b26595cb61e42f0c080d85906766fa4aa587dc3f",
+  "creation_commit": "cba20d2807f0ac1c020a20348f62a2b042b802aa",
+  "creation_author_time": "2026-12-24T18:35:10Z",
+  "creation_git_author": "CAIN-42 Audit Agent",
+  "recorded_author": "CAIN-42 Audit Agent; Copilot co-author",
+  "subsequent_modifications_at_review": 0,
+  "proposal": {
+    "path": "experiments/stage_20/development/stage20_2/stage20_10/AMENDMENT_PROPOSAL.md",
+    "git_blob": "9fb27a36e22ff32c41009655fd859cf12a447626",
+    "sha256": "4effb086492dde0ee10d6f74ddccbc3b25448384fa22a068bb7449e15710686f",
+    "bytes": 1775
+  },
+  "dependency_paths_relative_to": "experiments/stage_20/development/stage20_2",
+  "dependencies": {
+    "STAGE20_2_PROTOCOL.md": "80c86c3981f32ca7e92d8d85de00cf2c5e0c61328fc563b5e569f2d96017c4a6",
+    "GOVERNANCE_EVIDENCE_SCOPE.md": "e330c9b4f2ece1427650cafa2d769faa0f4732d57d73c3723871c6599a39edb9",
+    "stage20_9_evidence/queue/EVIDENCE_MANIFEST.sha256": "9828073f5d07edc2cac5a9c43c77151b21c53f72a6dba3f66f4b6233e6345439",
+    "stage20_10/EVIDENCE_MANIFEST.sha256": "0d11729b6d096e71ec9b58dfbf0ee44c61dc984ee7a9cdf41a89c217ecd9e20f",
+    "stage20_10/VERIFY.md": "71803b37727d68e12a120534039e822943e351598dad9e7d2f8a403c42bbb57d",
+    "stage20_10/SCORING_AND_RECOVERY.json": "b54f6dffc4a0948a9d6a6318eaeb98f2662dc489bcb0cb4913052ae53d2ced67",
+    "stage20_10/CLOSURE_MATRIX.json": "189c77aa197403b450721045d231527c5b1defa40d54128c3fbddca9fe6e60f7",
+    "stage20_10/lifecycle.py": "0d08042129052b3c3c14af85328f1490d5157f3062281954337363f52b547b34",
+    "second_complete_block/evidence.tar.gz": "1273e3c7e0b80a0d0b9daf40fd78ebd92deee5d326d87ec22659c2be95b992dd"
+  },
+  "preregistration_clauses": [3, 7, 9, 13, 15, 19, 21, 25],
+  "unmodified_original_inventory_sha256": "82875eadbb04c5484b317419da624cfa5fd4b6edc317e0ae9292a0829ec41dc6",
+  "scope": "Freezes the artifact for review; does not freeze a future experimental design or establish external custody."
+}
