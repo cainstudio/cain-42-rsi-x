@@ -7,7 +7,7 @@ G = ["git", "-c", "user.name=x", "-c", "user.email=x@example.invalid"]
 
 
 def add(name, text="\nforged\n"):
-    def f(r): p = r / name; p.parent.mkdir(parents=True, exist_ok=True); p.open("a").write(text)
+    def f(r): p = r / name; p.parent.mkdir(parents=True, exist_ok=True); p.write_text((p.read_text() if p.exists() else "") + text)
     return f
 
 

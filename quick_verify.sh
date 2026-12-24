@@ -25,7 +25,7 @@ run_check(){
   fi
 }
 run_check "pinned_release" python3 -B verification/verify_release.py --root . \
-  --manifest-sha256 6abe898f72dadb639bf9b837e88c945ac8ab94ee58f9b62fdf96b1b808da6076
+  --manifest-sha256 d995ed38e7668f6fb2bec3de2ad0abcf59712728f417d27e41755ddb120c4549
 run_check "offline_verifier" python3 -B verification/offline_verifier.py --root .
 run_check "tamper_test" python3 -B verification/tamper_tests/tamper_test.py --root .
 run_check "independent_recompute_protocol" python3 -B experiments/higher_order_protocol_2026-12-20/independent_eval.py

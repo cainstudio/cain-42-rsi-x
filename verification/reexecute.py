@@ -4,20 +4,24 @@
 A consistent forgery (changed lineage or statistics, checksums regenerated) passes any test that only reads files.
 It fails here, because the numbers have to come out of the code.
 
-Two code versions produced the published record:
-  G0-G5   four grammar templates, no `compose_hybrid` operator (published 18 December 2026)
-  G6-G10  the code as it is in this repository now
-The first is recreated below by removing exactly those later additions. The code of today, run on G0-G5, gives a different
-second-order figure (+0.0425 instead of the published +0.0098); both come from 10 episodes and neither establishes RSI.
+Two code versions produced the published record, and each is run unmodified:
+  G0-G5   verification/first_campaign_code, whose files match the hashes published on 19 December 2026
+  G6-G10  the code in this repository now, starting from the G5 that the first run just produced
+Every published output is deleted from the working copy first. Today's code run on G0-G5 gives a different second-order
+figure (+0.0425 instead of the published +0.0098); neither supports RSI.
+
+Files that neither campaign writes are not reproduced here. They are counted under "not_regenerated" and listed with the
+reason in verification/NOT_REGENERATED.md.
 
 What this does not show: that the tasks matter outside this synthetic setting, or that nobody changed the code itself.
 For the second, compare the commit or the manifest digest with one you got from somewhere else (verify_release.py).
 Needs Python 3.12 or newer: older versions add floats differently. Standard library only, about 25 seconds.
 """
-import argparse, contextlib, io, json, os, shutil, subprocess, sys, tempfile
+import argparse, collections, contextlib, hashlib, io, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
-ADDED_TEMPLATES = ("ucb_tuned", "greedy_then_ucb")
+FIRST = Path("verification/first_campaign_code")
+FIRST_SUMS = Path("experiments/baseline_snapshot/SHA256SUMS.txt")
 IGNORE = {"README.md"}                      # run_rsix.py writes a stub over the front page
 VOLATILE = {"reports/summary.json": "generated_at"}
 OUTPUTS = ("generations", "results", "inventions", "reports", "experiments")
@@ -28,15 +32,9 @@ def child(part, root):
     os.chdir(root); sys.path.insert(0, root)
     with contextlib.redirect_stdout(io.StringIO()):
         if part == "G0-G5":
-            import improver.invention_engine.invent as V, improver.self_modification.self_modify as S
-            for name in ADDED_TEMPLATES: del V.GRAMMAR[name]
-            del S.DEFAULT_POLICY["operator_weights"]["compose_hybrid"]
-            import copy, run_rsix as R
-            R.baseline_policy = lambda: {**copy.deepcopy(S.DEFAULT_POLICY), "id": "policy_g0"}
-            R.run_all(Path(root))
+            import run_rsix as R; R.run_all(Path(root))
         else:
-            import run_campaign2 as C
-            C.main(Path(root))
+            import run_campaign2 as C; C.main(Path(root))
 
 
 def snapshot(root):
@@ -50,30 +48,47 @@ def norm(name, raw):
     return raw
 
 
-def written_by(part, root, work):
-    """Run in a copy whose old outputs are marked, so a file the run never writes is not counted as reproduced."""
-    copy = Path(work) / part; shutil.copytree(root, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
-    old = {p: p.stat().st_mtime_ns for d in OUTPUTS for p in (copy / d).rglob("*") if p.is_file()}
-    for p in old: os.utime(p, ns=(1, 1))
-    return copy, subprocess.Popen([sys.executable, "-B", str(Path(__file__).resolve()), "--child", part, "--root", str(copy)], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+def first_code(root):
+    """The first campaign's files, refused unless each one has the hash published with that campaign."""
+    want = {n: h for h, n in (l.split(None, 1) for l in (root / FIRST_SUMS).read_text().splitlines() if l.strip())
+            if n == "run_rsix.py" or n.startswith("improver/")}
+    return want, [n for n, h in want.items() if not (root / FIRST / n).is_file()
+                  or hashlib.sha256((root / FIRST / n).read_bytes()).hexdigest() != h]
+
+
+def use_code(copy, source):
+    shutil.rmtree(copy / "improver"); (copy / "run_rsix.py").unlink()
+    shutil.copytree(source / "improver", copy / "improver", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copy2(source / "run_rsix.py", copy / "run_rsix.py")
 
 
 def reexecute(root):
-    root = Path(root).resolve(); report = dict(ok=False, errors=[], reproduced={})
+    root = Path(root).resolve(); report = dict(ok=False, errors=[], reproduced={}, not_regenerated={})
     if sys.version_info < (3, 12):
         report["errors"].append("NOT RUN: Python 3.12 or newer is needed"); return report
-    published = snapshot(root)
+    published = snapshot(root); want, bad = first_code(root)
+    if len(want) != 12 or bad:
+        report["errors"].append(f"first campaign code does not match its published hashes: {bad}"); return report
     with tempfile.TemporaryDirectory() as work:
-        runs = [(part, *written_by(part, root, work)) for part in ("G0-G5", "G6-G10")]
-        for part, copy, proc in runs:
-            err = proc.communicate(timeout=600)[1]
-            if proc.returncode: report["errors"].append(f"{part}: run failed: {err.strip().splitlines()[-1] if err.strip() else proc.returncode}"); continue
-            new = {n: b for n, b in snapshot(copy).items() if (copy / n).stat().st_mtime_ns != 1}
-            bad = sorted(n for n, b in new.items() if n not in published or norm(n, b) != norm(n, published[n]))
-            report["reproduced"][part] = dict(files_written=len(new), identical=len(new) - len(bad))
-            report["errors"] += [f"{part}: {n} differs from what the code produces" for n in bad]
+        copy = Path(work) / "chain"; shutil.copytree(root, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        for d in OUTPUTS:
+            for p in (copy / d).rglob("*"):
+                if p.is_file() or p.is_symlink(): p.unlink()
+        before = {}
+        for part, source in (("G0-G5", root / FIRST), ("G6-G10", root)):
+            use_code(copy, source)
+            run = subprocess.run([sys.executable, "-B", str(Path(__file__).resolve()), "--child", part, "--root", str(copy)],
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, timeout=600)
+            if run.returncode:
+                report["errors"].append(f"{part}: run failed: {(run.stderr.strip().splitlines() or [run.returncode])[-1]}"); return report
+            now = snapshot(copy); new = {n: b for n, b in now.items() if before.get(n) != b}; before = now
+            differ = sorted(n for n, b in new.items() if n not in published or norm(n, b) != norm(n, published[n]))
+            report["reproduced"][part] = dict(files_written=len(new), identical=len(new) - len(differ))
+            report["errors"] += [f"{part}: {n} differs from what the code produces" for n in differ]
             need = [f"generations/G{g}/lineage.json" for g in (range(6) if part == "G0-G5" else range(6, 11))]
             report["errors"] += [f"{part}: run did not produce {n}" for n in need if n not in new]
+        rest = sorted(set(published) - set(before))
+    report["not_regenerated"] = {"files": len(rest), "folders": dict(sorted(collections.Counter("/".join(n.split("/")[:2]) for n in rest).items()))}
     report["ok"] = not report["errors"]
     return report
 
