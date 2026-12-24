@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "snapshot_id", "presentation_status", "claims"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "snapshot_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "presentation_status": {"const": "HISTORICAL_ONLY"},
+    "claims": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["claim_id", "claim_text", "claim_category", "claim_status", "repository_url", "commit_sha", "artifact_path", "artifact_blob_sha", "artifact_sha256", "verification_level", "verification_result", "known_limitations", "disclosure_status"],
+        "properties": {
+          "claim_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9-]+$"},
+          "claim_text": {"type": "string", "minLength": 1},
+          "claim_category": {"enum": ["governance_review", "historical_custody", "scientific_limitation"]},
+          "claim_status": {"enum": ["NOT_APPROVED", "INCOMPLETE", "ADVERSE_RESULT"]},
+          "repository_url": {"const": "https://github.com/cainstudio/cain-42-rsi-x"},
+          "commit_sha": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+          "artifact_path": {"type": "string", "pattern": "^[a-zA-Z0-9_./-]+\\.json$"},
+          "artifact_blob_sha": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+          "artifact_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "verification_level": {"enum": ["L0", "L1", "L2"]},
+          "verification_result": {
+            "type": "object", "additionalProperties": false, "required": ["pointer", "expected"],
+            "properties": {"pointer": {"type": "string", "pattern": "^(/[^/~]+)+$"}, "expected": {}}
+          },
+          "known_limitations": {"type": "string", "minLength": 1},
+          "disclosure_status": {"const": "PUBLIC"}
+        }
+      }
+    }
+  }
+}

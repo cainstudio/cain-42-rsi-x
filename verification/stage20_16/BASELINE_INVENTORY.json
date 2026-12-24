@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/cainstudio/cain-42-rsi-x",
+  "branch": "campaign-governed-rsi-stage20-2026-12-22",
+  "initial_commit": "d93db99d676e638c3cf2faa4f50a5f322fab3701",
+  "prospective_design_commit": "6da50ae2c3a75a84222683d6d57d6bb1bc3bd964",
+  "public_review_parent": "4424ccff351a626d94015f2b65549ab60526c985",
+  "historical_sha256sums_sha256": "e5a94a51458bc6665dc566ba294e4ec25cc7623b234ae7a00144b2ed2cbc40ad",
+  "working_tree": "Unrelated tracked statistics change and untracked Stage 20 development files; not staged or modified by this work.",
+  "environment": {"os": "Linux 7.0.0-44-generic x86_64", "python": "3.14.4", "bubblewrap": "0.11.1", "parent_uid": 0, "seccomp": "libseccomp.so.2"},
+  "legacy_verifier": {
+    "command": "python3 -IB verification/offline_verifier.py --root .",
+    "exit_code": 1,
+    "checks": 65,
+    "errors": 1,
+    "error_check": "checksums_match",
+    "mismatched_paths": ["README.md", "improver/evaluation_engine/evaluator.py", "run_campaign2.py", "run_rsix.py", "status.json"],
+    "clean_extraction_stdout_sha256": "f2ec9c7e86fdbb8e3a7e133649879ee1a66cd0455b9bcd8b97238f1f0eb79e3b"
+  },
+  "legacy_tamper": {
+    "command": "python3 -IB verification/tamper_tests/tamper_test.py --root .",
+    "exit_code": 1,
+    "defined_cases": 3,
+    "executed_cases": 0,
+    "failed_stage": "baseline",
+    "clean_extraction_stdout_sha256": "12a62c9212cb61b21d57f957412b1a36fb7bf6d62e1540ed309e6e6b57b48190"
+  },
+  "locally_observed_baseline_absences": ["improver/invention_engine/sandbox.py", "verification/public-audit/"],
+  "investor_portal": {
+    "repository": "https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW",
+    "commit": "1bc14c0300d52b6d5f002f643a9366aedff9094a",
+    "declared_homepage": "https://cainstudio.online",
+    "present_evidence_sources": ["EVIDENCE.md", "make_evidence.py"],
+    "deployment_verified": false
+  }
+}

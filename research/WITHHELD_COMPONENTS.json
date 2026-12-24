@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "components": [
+    {"id": "stage20-original-raw", "availability": "CONTROLLED_CUSTODY", "exists": true, "inspected": true,
+     "verified_for_custody": true, "public_outputs": "Stage 20.11 review, archive hashes, aggregate calibration and class-C status",
+     "reason": "Not approved as raw public disclosure; contains unpublished original worker and research records.",
+     "verification_limit": "Public verification covers the reviewed projection only; the raw scoring and recovery claims require controlled access."},
+    {"id": "production-integration", "availability": "NOT_VERIFIED", "exists": null, "inspected": false,
+     "verified_for_custody": false, "public_outputs": "Repository integration descriptions only",
+     "reason": "Actual CAIN/MCPGate/ClawX deployment access and approval not established.",
+     "verification_limit": "Cannot certify production authority, service enforcement, rollback or retention."}
+  ]
+}

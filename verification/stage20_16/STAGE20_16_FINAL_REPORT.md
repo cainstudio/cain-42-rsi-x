@@ -1,0 +1,9 @@
+# Stage 20.16 — partially complete with disclosed blockers
+
+[Baseline](BASELINE_INVENTORY.md) | [Machine-readable status](STAGE20_16_FINAL_REPORT.json) | [Audit evidence](../public-audit/README.md)
+
+The existing root evaluation and invention probe now use an isolated worker with no parent fallback. The root generation runner checks that the adopted mechanism bytes and evaluated policy still match its local binding before guarded commit. The historical semantic verifier checks G0–G10 independently of application code. It does not establish authenticated authorization, verified rollback, or consistency of unavailable task-level raw scores. Existing research inputs, manifests, receipts, and prior-study observations were not changed.
+
+The public historical claim registry reads exact Git blobs, rejects mismatches and evidence level inflation, and produces a historical-only feed with explicit stale-source detection. The research catalog covers disclosed public objects without republishing original raw archives. The investor repository and its evidence builder were found; live deployment, feed integration, ClawX retention and external approval were not verified. No authoritative canonical Stage 1–42 registry pins were available in this checkout; [traceability](../stage42/RSIX_TRACEABILITY.json) records only confirmed RSI-X evidence dependencies.
+
+CI is partially implemented. It preserves the failing legacy checksum/tamper gates; the privileged worker check is local only pending a trusted runner. No GitHub ruleset or required checks are asserted. The 40-case request is not complete. Release is blocked by historical manifest drift, incomplete actual enforcement and recovery evidence, unavailable independent signing authority, and lack of an independent audit. A review branch is not a production release.

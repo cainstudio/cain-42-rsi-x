@@ -11,6 +11,8 @@ class AdaptiveSelector:
         self.total = 0
 
     def observe(self, origin: str, reward: float):
+        if type(reward) not in (int, float) or not -1 <= reward <= 1:
+            raise ValueError("invalid bounded selector reward")
         origin = origin or "unknown"
         self.counts[origin] = self.counts.get(origin, 0) + 1
         self.rewards[origin] = self.rewards.get(origin, 0.0) + float(reward)

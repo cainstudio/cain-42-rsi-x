@@ -8,6 +8,7 @@ Honesty: constructed tasks, small scale, no external model calls. Claims scoped.
 """
 from __future__ import annotations
 import argparse, copy, csv, hashlib, json, math, os, platform, random, statistics, sys, time
+from dataclasses import asdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -18,6 +19,7 @@ from improver.candidate_generation.generator import generate_candidates
 from improver.invention_engine.invent import invent_mechanisms, GRAMMAR
 from improver.adaptive_selection.selector import AdaptiveSelector
 from improver.self_modification.self_modify import propose_policy_mutation, DEFAULT_POLICY
+from improver.adoption_binding import evidence, bind_adoption
 
 _GOVERNED_WRITE_OK = False  # when True, jdump allowed in guarded mode (auth already consumed by caller)
 
@@ -200,6 +202,8 @@ def _guarded_commit_generation(gdir: Path, files: dict, *, experiment_id: str, s
 
 def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path, seeds, discovery_seeds):
     """Run one generation: discover better mechanism, then (for gen>=2) self-modify policy."""
+    if _GOV is None and os.environ.get("RSIX_REQUIRE_GUARDED_MUTATION") != "1":
+        raise RuntimeError("guarded generation authorization required")
     gdir = outdir / "generations" / f"G{gen}"
     if not getattr(_GOV, 'remote', False):  # broker mode: outdir is read-only for this process
         gdir.mkdir(parents=True, exist_ok=True)
@@ -242,9 +246,14 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
             _eval_cand(cand)
         produced += n
     # validate on holdout
-    best_hold = evaluate_mechanism(best, hold, seeds)["mean_quality"]
-    parent_hold = evaluate_mechanism(incumbent, hold, seeds)["mean_quality"]
+    best_hold_record = evaluate_mechanism(best, hold, seeds)
+    parent_hold_record = evaluate_mechanism(incumbent, hold, seeds)
+    best_hold = best_hold_record["mean_quality"]
+    parent_hold = parent_hold_record["mean_quality"]
     mechanism_adopted = best_hold > parent_hold
+    hold_suite = [asdict(task) for task in hold]
+    selection = evidence(best if mechanism_adopted else incumbent, parent_policy, hold_suite, seeds,
+                         best_hold_record if mechanism_adopted else parent_hold_record)
 
     # --- phase B: second-order self-modification (gen >= 2) ---
     policy_before = copy.deepcopy(parent_policy)
@@ -283,9 +292,14 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         policy_search_meta = {"note": "self-modification active from G2 onward; G0/G1 use parent policy"}
 
     adopted_mech = best if mechanism_adopted else incumbent
+    if evidence(adopted_mech, parent_policy, hold_suite, seeds,
+                best_hold_record if mechanism_adopted else parent_hold_record) != selection:
+        raise RuntimeError("selected artifact changed after holdout evaluation")
     # full evaluation on sealed suite for record
     sealed = make_task_suite(f"{salt}_sealed", "sealed", per_domain=5, budget=policy_after.get("eval_budget",16))
     sealed_score = evaluate_mechanism(adopted_mech, sealed, seeds)
+    sealed_suite = [asdict(task) for task in sealed]
+    evaluated_binding = evidence(adopted_mech, policy_after, sealed_suite, seeds, sealed_score)
     parent_sealed = evaluate_mechanism(parent_mech, sealed, seeds)
 
     manifest = {
@@ -323,6 +337,11 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         "evaluation.json": json.dumps({"sealed": sealed_score, "parent_sealed": parent_sealed, "manifest": manifest}, indent=2, ensure_ascii=False) + "\n",
         "selector_stats.json": json.dumps(selector.stats(), indent=2, ensure_ascii=False) + "\n",
         "lineage.json": json.dumps(lineage, indent=2, ensure_ascii=False) + "\n",
+        "adoption_binding.json": json.dumps({
+            **bind_adoption(gen, parent_mech, incumbent, adopted_mech, policy_before, policy_after,
+                            sealed_suite, seeds, sealed_score, evaluated_binding),
+            "selection": selection,
+        }, indent=2, allow_nan=False) + "\n",
     }
     for cand in invented:
         files[f"invented/{cand['id']}.py"] = cand["code"]

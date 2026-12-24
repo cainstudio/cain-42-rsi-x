@@ -1,0 +1,47 @@
+name: RSI-X defensive assurance
+
+on:
+  pull_request:
+  push:
+    branches: ['stage20-16-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Syntax and historical semantic checks
+        run: |
+          python3 -m compileall -q improver verification
+          python3 -IB verification/verify_lineage.py --root .
+      - name: Rebuild the public historical evidence snapshot
+        run: |
+          git fetch --no-tags origin refs/heads/stage20-11-recovery-review:refs/remotes/origin/stage20-11-recovery-review
+          observed=$(git rev-parse refs/remotes/origin/stage20-11-recovery-review)
+          python3 -IB verification/evidence_registry/build_snapshot.py --observed-source "$observed" --require-current > "$RUNNER_TEMP/rsix-historical-snapshot.json"
+          cmp "$RUNNER_TEMP/rsix-historical-snapshot.json" verification/evidence_registry/HISTORICAL_SNAPSHOT.json
+          python3 -B -m unittest verification.evidence_registry.test_snapshot
+          python3 -IB research/validate_catalog.py
+      - name: Preserve historical checksum and tamper gates
+        run: |
+          rc=0
+          python3 -IB verification/offline_verifier.py --root . || rc=1
+          python3 -IB verification/tamper_tests/tamper_test.py --root . || rc=1
+          exit "$rc"
+  worker:
+    # Never run PR-controlled Python with host root privileges on a public PR runner.
+    # The required privileged-host boundary test remains local until a trusted fixture
+    # runner with independently managed isolation is provisioned.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Data-only regression subset
+        run: python3 -B -m unittest -v verification.test_defensive_controls.EvidenceTests

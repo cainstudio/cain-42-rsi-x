@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib, math, random
 from dataclasses import dataclass, asdict
 from typing import Dict, List, Any, Tuple
+from improver.invention_engine.sandbox import execute
 
 DOMAINS = ("REPAIR", "MATH", "CAUSAL")  # original synthetic family
 TRANSFER_DOMAINS = ("SCHED", "ROUTE")  # genuinely different task family (different structure)
@@ -87,8 +88,8 @@ def solve_task(task: Task, mechanism: Dict[str, Any], seed: int) -> Dict[str, An
     oracle = Oracle(task, rng)
     n, B = task.n, task.budget
     # dispatch: synthesized program takes precedence
-    if mechanism.get("kind") == "program" and mechanism.get("code"):
-        choice = _run_program_mechanism(mechanism["code"], task, oracle, rng)
+    if mechanism.get("kind") == "program":
+        choice = _run_program_mechanism(mechanism.get("code"), task, oracle, rng)
     else:
         choice = _run_param_mechanism(mechanism, task, oracle, rng)
     q = task.qualities[choice] if (choice is not None and 0 <= choice < n) else 0.0
@@ -147,17 +148,7 @@ def _run_param_mechanism(m: Dict[str, Any], task: Task, oracle: Oracle, rng: ran
     return best
 
 def _run_program_mechanism(code: str, task: Task, oracle: Oracle, rng: random.Random) -> int:
-    """Execute a synthesized mechanism program in a restricted namespace."""
-    ns = {"math": math, "range": range, "len": len, "max": max, "min": min, "sum": sum, "sorted": sorted, "list": list, "enumerate": enumerate}
-    loc: Dict[str, Any] = {}
-    try:
-        exec(compile(code, "<invented_mechanism>", "exec"), ns, loc)  # noqa: S102 - sandboxed by AST check before call
-        fn = loc.get("choose_arm")
-        if not callable(fn):
-            return rng.randrange(task.n)
-        return int(fn(n_arms=task.n, budget=task.budget, pull=oracle.pull, rng=rng))
-    except Exception:
-        return rng.randrange(task.n)
+    return execute(code, task.n, task.budget, oracle.pull, rng)
 
 def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List[int]) -> Dict[str, Any]:
     rows = []

@@ -1,0 +1,27 @@
+{
+  "scope": "defensive engineering and historical evidence, no study execution",
+  "status": "PARTIALLY COMPLETE WITH DISCLOSED BLOCKERS",
+  "historical_study": "INCOMPLETE AND PRESERVED",
+  "worker_security": "PARTIAL",
+  "loop_integrity": "PARTIAL",
+  "adversarial_coverage": "PARTIAL",
+  "legacy_verification": "FAILED_PREEXISTING_BASELINE",
+  "ci_release_governance": "PARTIAL",
+  "production_release_authorized": false,
+  "portal_synchronization": "BLOCKED_PENDING_DEPLOYMENT_AND_APPROVAL",
+  "external_cryptographic_trust_anchor": "NOT ESTABLISHED",
+  "independent_security_audit": "NOT PERFORMED",
+  "repeatable_meta_improvement": "NOT ESTABLISHED",
+  "scientific_rsi": "NOT ESTABLISHED",
+  "governed_adoption": "NOT VERIFIED",
+  "agi": "NOT ESTABLISHED",
+  "level_e": "NOT ESTABLISHED",
+  "independent_scientific_replications": 0,
+  "evidence": {
+    "baseline": "verification/stage20_16/BASELINE_INVENTORY.json",
+    "tests": "verification/public-audit/TEST_RESULTS.json",
+    "registry": "verification/evidence_registry/CLAIM_REGISTRY.json",
+    "dataset_catalog": "research/DATASET_CATALOG.json",
+    "audit_guide": "verification/public-audit/GROKBOT_AUDIT_GUIDE.md"
+  }
+}

@@ -8,8 +8,9 @@ Human-authored: the grammar templates and the validator. Machine-authored: the c
 Provenance is recorded per candidate.
 """
 from __future__ import annotations
-import ast, hashlib, random, math
+import hashlib, random
 from typing import Dict, Any, List, Tuple
+from .sandbox import SandboxRejected, execute
 
 # Grammar: program skeletons with holes. Each produces a pure function:
 #   choose_arm(n_arms, budget, pull, rng) -> int
@@ -110,44 +111,11 @@ def choose_arm(n_arms, budget, pull, rng):
 ''',
 }
 
-FORBIDDEN = {"import", "__", "open(", "exec(", "eval(", "compile(", "os.", "sys.", "subprocess", "socket", "shutil", "pathlib", "builtins"}
-
 def validate_program(code: str) -> Tuple[bool, str]:
-    for bad in FORBIDDEN:
-        if bad in code:
-            return False, f"forbidden_token:{bad}"
     try:
-        tree = ast.parse(code)
-    except SyntaxError as e:
-        return False, f"syntax:{e.msg}"
-    # must define choose_arm
-    fnames = {n.name for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
-    if "choose_arm" not in fnames:
-        return False, "missing_choose_arm"
-    # no imports, no attribute dunders
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.Import, ast.ImportFrom)):
-            return False, "import_not_allowed"
-        if isinstance(node, ast.Attribute) and node.attr.startswith("__"):
-            return False, "dunder_attr"
-        if isinstance(node, ast.Name) and node.id in {"eval","exec","compile","open","__import__"}:
-            return False, f"forbidden_name:{node.id}"
-    # sandbox probe: run on a toy oracle
-    try:
-        ns = {"math": math}
-        loc = {}
-        exec(compile(code, "<probe>", "exec"), ns, loc)  # noqa: S102
-        fn = loc["choose_arm"]
-        budget = {"n": 0}
-        def pull(i): 
-            budget["n"] += 1
-            if budget["n"] > 20: raise RuntimeError("BUDGET_EXCEEDED")
-            return 1.0 if i == 0 else 0.0
-        r = fn(n_arms=3, budget=10, pull=pull, rng=random.Random(0))
-        if not isinstance(r, int) or not (0 <= r < 3):
-            return False, "bad_return"
-    except Exception as e:
-        return False, f"probe_error:{type(e).__name__}"
+        execute(code, 3, 10, lambda i: float(i == 0), random.Random(0))
+    except SandboxRejected as exc:
+        return False, str(exc)
     return True, "ok"
 
 def _sample_params(template: str, rng: random.Random) -> Dict[str, Any]:
@@ -174,6 +142,8 @@ def invent_mechanisms(rng: random.Random, n: int, salt: str = "") -> List[Dict[s
         except Exception:
             continue
         ok, reason = validate_program(code)
+        if reason == "isolation_unavailable":
+            raise SandboxRejected(reason)
         cid = "inv_" + hashlib.sha256((code+salt+str(k)).encode()).hexdigest()[:10]
         rec = {
             "id": cid, "kind": "program", "origin": "invention_engine", "template": name,

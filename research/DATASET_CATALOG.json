@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "repository_url": "https://github.com/cainstudio/cain-42-rsi-x",
+  "source_commit": "4424ccff351a626d94015f2b65549ab60526c985",
+  "datasets": [
+    {
+      "dataset_id": "rsix-legacy-g1-candidate-decisions",
+      "version": 1,
+      "artifact_path": "generations/G1/candidates.json",
+      "blob_sha": "7e57b66d39de26d1e265549f340d7642838a1ab1",
+      "sha256": "33eb84295eb183bcac7eaa0eb04c09b99231e7410fc74cf90ef1e437151f9b2a",
+      "count": 24,
+      "schema": "array of candidate_id:string, origin:string, kind:string, dev_score:number, delta_vs_incumbent:number, accepted:boolean, and optional template:string/code_sha256:string for program candidates",
+      "classification": "historical candidate-level evaluation and selection ledger",
+      "units": "unitless mean task quality and difference in mean quality",
+      "provenance": "Original runner's candidates.json, including every recorded accepted/rejected candidate row; no transformation or filtering.",
+      "missingness": "Optional program fields absent for non-program records. No within-task observations or new exclusion labels are inferred."
+    },
+    {
+      "dataset_id": "rsix-legacy-g1-sealed-summary",
+      "version": 1,
+      "artifact_path": "generations/G1/evaluation.json",
+      "blob_sha": "9af5ee28f0c280cce4366cb23ea10354078762d8",
+      "sha256": "40947e6ac48c7f2c014fb621b7914eab0dd4b38cdf6159052cc113b089e3126e",
+      "count": 2,
+      "schema": "object with sealed, parent_sealed and manifest: the two score aggregates include mechanism_id, unitless means, by-domain means, n_evals and oracle_calls",
+      "classification": "derived historical aggregate",
+      "provenance": "Existing G1 run output; count is aggregate records, not task-level sample size. No new scores or rows.",
+      "missingness": "Raw sealed per-task observations and timestamps were not exposed in this file."
+    }
+  ]
+}

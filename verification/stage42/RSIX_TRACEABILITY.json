@@ -1,0 +1,10 @@
+{
+  "scope": "RSI-X evidence dependency map, not the canonical Stage 1–42 completion registry",
+  "canonical_stage_registry": "NOT VERIFIED",
+  "rows": [
+    {"stage": "20", "status": "INCOMPLETE", "commit": "4424ccff351a626d94015f2b65549ab60526c985", "evidence": "verification/evidence_registry/CLAIM_REGISTRY.json", "blocker": "Three class-C interrupts, 54 searches not started; no replacement observations."},
+    {"stage": "20.11", "status": "INTERNAL REVIEW FAIL", "commit": "4424ccff351a626d94015f2b65549ab60526c985", "evidence": "verification/evidence_registry/CLAIM_REGISTRY.json", "blocker": "No approval or recovery authorization."},
+    {"stage": "20.12", "status": "DRAFT", "commit": "6da50ae2c3a75a84222683d6d57d6bb1bc3bd964", "evidence": "CAIN-RSIX-PROSPECTIVE-001/APPROVAL_MATRIX.json", "blocker": "Adverse calibration, unfrozen study inputs and independent approvals absent; local-only design."},
+    {"stage": "20.16", "status": "PARTIAL", "evidence": "verification/stage20_16/STAGE20_16_FINAL_REPORT.json", "blocker": "No independent audit, signed anchor, approved release or deployed portal feed."}
+  ]
+}

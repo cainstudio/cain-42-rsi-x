@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "rsix-stage20-11-public-review-v1",
+  "claim_registry_sha256": "0408dcb29e867a9ffef20cd6253252c0896d6499fcb846625334438cf1d894dc",
+  "validation": "VERIFIED_PINNED_ARTIFACTS",
+  "source_commit": "4424ccff351a626d94015f2b65549ab60526c985",
+  "observed_source_commit": "4424ccff351a626d94015f2b65549ab60526c985",
+  "source_state": "MATCH",
+  "presentation_status": "HISTORICAL_ONLY",
+  "production_release_authorized": false,
+  "claims": [
+    {
+      "claim_id": "RSIX-STAGE20-RECOVERY-REVIEW",
+      "claim_text": "Stage 20.11 internal recovery-proposal verdict",
+      "claim_category": "governance_review",
+      "claim_status": "NOT_APPROVED",
+      "repository_url": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit_sha": "4424ccff351a626d94015f2b65549ab60526c985",
+      "artifact_path": "experiments/stage_20/development/stage20_2/stage20_11/FINDINGS.json",
+      "artifact_blob_sha": "01643e7cc40651d1cd63b0875aa5c9f9872982d6",
+      "artifact_sha256": "838ad60b512c98cbc184109d234545f2946e3f8f47e20a2c8c3d2d5e4b105786",
+      "verification_level": "L2",
+      "verification_result": {
+        "pointer": "/verdict",
+        "expected": "FAIL"
+      },
+      "known_limitations": "Internal review only. No external approval, authorization, or recovered observation.",
+      "disclosure_status": "PUBLIC",
+      "evidence_url": "https://github.com/cainstudio/cain-42-rsi-x/blob/4424ccff351a626d94015f2b65549ab60526c985/experiments/stage_20/development/stage20_2/stage20_11/FINDINGS.json"
+    },
+    {
+      "claim_id": "RSIX-STAGE20-REGISTERED-STATUS",
+      "claim_text": "Original Stage 20 registered study: incomplete",
+      "claim_category": "historical_custody",
+      "claim_status": "INCOMPLETE",
+      "repository_url": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit_sha": "4424ccff351a626d94015f2b65549ab60526c985",
+      "artifact_path": "experiments/stage_20/development/stage20_2/stage20_11/RECOVERY_PERMISSION_MATRIX.json",
+      "artifact_blob_sha": "03a4b580ce9892849097cbceec5f4c29dd50982f",
+      "artifact_sha256": "718b10e1d53e83f36cbf427ad701be744b126de0e3ed6dd18e026f6f4d59615c",
+      "verification_level": "L2",
+      "verification_result": {
+        "pointer": "/original_status",
+        "expected": {
+          "completed_searches": 39,
+          "registered_searches": 96,
+          "interrupted": 3,
+          "not_started": 54,
+          "complete_blocks": 2,
+          "registered_blocks": 8
+        }
+      },
+      "known_limitations": "Historical coverage only. No scientific qualification or independent external replication.",
+      "disclosure_status": "PUBLIC",
+      "evidence_url": "https://github.com/cainstudio/cain-42-rsi-x/blob/4424ccff351a626d94015f2b65549ab60526c985/experiments/stage_20/development/stage20_2/stage20_11/RECOVERY_PERMISSION_MATRIX.json"
+    },
+    {
+      "claim_id": "RSIX-STAGE20-HISTORICAL-FALSE-SUPPORT",
+      "claim_text": "Historical original-rule false-support calibration",
+      "claim_category": "scientific_limitation",
+      "claim_status": "ADVERSE_RESULT",
+      "repository_url": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit_sha": "4424ccff351a626d94015f2b65549ab60526c985",
+      "artifact_path": "experiments/stage_20/development/stage20_2/stage20_11/ADVERSARIAL_RESULTS.json",
+      "artifact_blob_sha": "34098b9725ca1b9c74d596899cc3b18ab94cc577",
+      "artifact_sha256": "c429004027a5059c755beedbb9066300d87f84dea8e3c8c4f934dd0494f20076",
+      "verification_level": "L2",
+      "verification_result": {
+        "pointer": "/archived_calibration/results/0",
+        "expected": {
+          "endpoint": "original_rule_false_support_same_data_selection",
+          "count": 4881,
+          "trials": 10000,
+          "exact_95_interval": [
+            0.47825762278360734,
+            0.49794931119986746
+          ]
+        }
+      },
+      "known_limitations": "Scenario-specific simulation result, not a population-wide risk estimate or scientific result about the improver.",
+      "disclosure_status": "PUBLIC",
+      "evidence_url": "https://github.com/cainstudio/cain-42-rsi-x/blob/4424ccff351a626d94015f2b65549ab60526c985/experiments/stage_20/development/stage20_2/stage20_11/ADVERSARIAL_RESULTS.json"
+    }
+  ]
+}

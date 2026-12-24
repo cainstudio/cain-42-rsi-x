@@ -1,0 +1,25 @@
+{
+  "scope": "local defensive regression, legacy semantic consistency and public historical feed validation",
+  "commands": [
+    {"command": "python3 -B -m unittest -v verification.test_defensive_controls", "passed": 10, "failed": 0, "skipped": 0},
+    {"command": "python3 -B -m unittest -v verification.evidence_registry.test_snapshot", "passed": 2, "failed": 0, "skipped": 0},
+    {"command": "python3 -IB verification/verify_lineage.py --root .", "generations_verified_for_internal_consistency": 11},
+    {"command": "python3 -IB verification/offline_verifier.py --root .", "baseline_checks": 65, "baseline_errors": 1, "failed_preexisting_gate": "checksums_match"},
+    {"command": "python3 -IB verification/tamper_tests/tamper_test.py --root .", "legacy_cases_defined": 3, "legacy_cases_executed": 0, "failed_preexisting_gate": "baseline"}
+  ],
+  "worker_observed": {
+    "uid": 65534,
+    "gid": 65534,
+    "supplementary_groups": [],
+    "environment_keys": ["LC_ALL", "PWD"],
+    "unexpected_file_descriptors_3_through_23": [],
+    "root_write": "EROFS",
+    "socket_creation": "EPERM",
+    "runtime_read": "PASS",
+    "all_six_grammar_templates": "PASS",
+    "resource_limits_installed": "PASS",
+    "deliberate_host_escape_and_resource_exhaustion_payloads": "NOT PERFORMED"
+  },
+  "semantic_fixtures": ["generation order", "adopted configuration identity", "parent identity", "evaluation identity", "policy inheritance", "candidate truncation", "summary disagreement"],
+  "external_audit": "NOT PERFORMED"
+}
