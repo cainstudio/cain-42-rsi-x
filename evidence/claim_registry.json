@@ -1,0 +1,255 @@
+{
+  "registry_version": "1.0.0",
+  "generated_at": "2026-12-24T20:03:46Z",
+  "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+  "branch": "audit/stage20.14-local-hardening",
+  "default_commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+  "rules": {
+    "required_fields": [
+      "repo",
+      "commit",
+      "artifact_path",
+      "artifact_sha256",
+      "verification_result",
+      "verification_level"
+    ],
+    "no_dashboard_only_numbers": true,
+    "no_level_jumps": true,
+    "levels": {
+      "L0": "documented",
+      "L1": "source inspected",
+      "L2": "local tests run",
+      "L3": "clean checkout reproduced",
+      "L4": "independent technical verification",
+      "L5": "independent scientific replication"
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "C-001",
+      "claim_text": "RSI-X software loop is implemented as a closed propose->validate->evaluate->select->adopt/record flow (local code).",
+      "claim_category": "implementation",
+      "claim_status": "IMPLEMENTED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+      "artifact_path": "run_rsix.py",
+      "artifact_sha256": "9c9ddba0d77334961185a8a74ba0593a069f885bfe0d9e9b16d84bc6c5c325cf",
+      "verification_level": "L1",
+      "verification_command": null,
+      "verification_result": "Source inspected locally; loop code present.",
+      "verification_timestamp": null,
+      "known_limitations": [
+        "Not independent certification",
+        "Scientific RSI not established"
+      ]
+    },
+    {
+      "claim_id": "C-002",
+      "claim_text": "Candidate program evaluation uses hardened AST sandbox (no ambient builtins, allowlisted attrs/nodes, timeout, fail-closed).",
+      "claim_category": "security",
+      "claim_status": "IMPLEMENTED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+      "artifact_path": "improver/invention_engine/sandbox.py",
+      "artifact_sha256": "6db38011559381b24ac40ae877e1750b2d63cfa42425fd33f511ed9479322584",
+      "verification_level": "L1",
+      "verification_command": null,
+      "verification_result": "Source inspected locally.",
+      "verification_timestamp": null,
+      "known_limitations": [
+        "AST sandbox is defense-in-depth, not formal proof"
+      ]
+    },
+    {
+      "claim_id": "C-003",
+      "claim_text": "Program candidate evaluation uses subprocess worker with env stripping, rlimits, structured JSON I/O, and bwrap OS isolation when available.",
+      "claim_category": "security",
+      "claim_status": "VERIFIED_LOCAL",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+      "artifact_path": "improver/evaluation_engine/evaluator.py",
+      "artifact_sha256": "d64f581e699b5497dc5cddaa3c2c6a19b70b519352a9dfa9c73e97e149035f0e",
+      "verification_level": "L2",
+      "verification_command": "python3 - <<'PY' ... evaluate_mechanism smoke + adversarial smokes",
+      "verification_result": "Local smoke passed; bwrap/net/fs restrictions observed.",
+      "verification_timestamp": "2026-12-24T20:03:46Z",
+      "known_limitations": [
+        "No seccomp profile",
+        "No dedicated unprivileged user identity",
+        "bwrap fallback would be weaker if unavailable"
+      ]
+    },
+    {
+      "claim_id": "C-004",
+      "claim_text": "Offline verifier passes on the hardened working copy.",
+      "claim_category": "verification",
+      "claim_status": "VERIFIED_LOCAL",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+      "artifact_path": "verification/offline_verifier.py",
+      "artifact_sha256": "2be20d5ecc86d4fe4b40841a56b0a6b51264c896fcb621e42003b24a197143ad",
+      "verification_level": "L2",
+      "verification_command": "python3 verification/offline_verifier.py --root .",
+      "verification_result": "PASS (116 checks, 0 errors)",
+      "verification_timestamp": "2026-12-24T20:03:46Z",
+      "known_limitations": [
+        "Local verification only; not independent audit"
+      ]
+    },
+    {
+      "claim_id": "C-005",
+      "claim_text": "Tamper suite detects stale checksum, lineage tamper, missing invention, semantic summary tamper after checksum regen, and unsafe code injection after checksum regen.",
+      "claim_category": "verification",
+      "claim_status": "VERIFIED_LOCAL",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+      "artifact_path": "verification/tamper_tests/tamper_test.py",
+      "artifact_sha256": "1fb04deb7fc583d45cc372d8ec824d0fc98adcf759e26df1986862995c0d5c8a",
+      "verification_level": "L2",
+      "verification_command": "python3 verification/tamper_tests/tamper_test.py --root .",
+      "verification_result": "PASS (5/5 detected)",
+      "verification_timestamp": "2026-12-24T20:03:46Z",
+      "known_limitations": [
+        "Only 5 tamper cases; not 40+ matrix"
+      ]
+    },
+    {
+      "claim_id": "C-006",
+      "claim_text": "Clean extraction reproduces verifier and tamper results.",
+      "claim_category": "reproducibility",
+      "claim_status": "VERIFIED_LOCAL",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+      "artifact_path": "verification/public-audit/verification_results.json",
+      "artifact_sha256": "503c51d8db18525f1a6d253f4b47c5244c38e2f7ba4b6217710db2e9352a0b9b",
+      "verification_level": "L3",
+      "verification_command": "copy to /tmp excluding caches; run verifier+tamper",
+      "verification_result": "PASS (clean verifier 116/0, tamper 5/5)",
+      "verification_timestamp": "2026-12-24T20:03:46Z",
+      "known_limitations": [
+        "Clean extraction on same host class; not independent external reproduction"
+      ]
+    },
+    {
+      "claim_id": "C-007",
+      "claim_text": "Hardened package published to GitHub on a new branch (no force push).",
+      "claim_category": "publication",
+      "claim_status": "VERIFIED_LOCAL",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+      "artifact_path": "verification/public-audit/README.md",
+      "artifact_sha256": "d2ccbaad8b12abf36bb4cb21d73a7158d6896224ee6b8c3355b94f94e79fa638",
+      "verification_level": "L2",
+      "verification_command": "git push + git ls-remote verification",
+      "verification_result": "PUBLISHED commit 9cce1fcea5a69f7fc0373af8211607f1f3b2814a on audit/stage20.14-local-hardening",
+      "verification_timestamp": "2026-12-24T20:03:46Z",
+      "known_limitations": [
+        "Publication is not independent audit/certification"
+      ]
+    },
+    {
+      "claim_id": "C-008",
+      "claim_text": "External cryptographic trust anchor (signed tag/attestation/transparency) is established.",
+      "claim_category": "trust",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+      "artifact_path": "verification/public-audit/KNOWN_LIMITATIONS.md",
+      "artifact_sha256": "f84f1243f26397cb674d86f4cb1b96a12a19a2341839ff3884e4c8ce91b0efd2",
+      "verification_level": "L0",
+      "verification_command": null,
+      "verification_result": "NOT ESTABLISHED",
+      "verification_timestamp": null,
+      "known_limitations": [
+        "No authorized signing identity/attestation configured"
+      ]
+    },
+    {
+      "claim_id": "C-009",
+      "claim_text": "Independent external security audit (e.g. Grokbot) completed.",
+      "claim_category": "audit",
+      "claim_status": "NOT_PERFORMED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+      "artifact_path": "verification/public-audit/KNOWN_LIMITATIONS.md",
+      "artifact_sha256": "f84f1243f26397cb674d86f4cb1b96a12a19a2341839ff3884e4c8ce91b0efd2",
+      "verification_level": "L0",
+      "verification_command": null,
+      "verification_result": "NOT PERFORMED",
+      "verification_timestamp": null,
+      "known_limitations": [
+        "No auditor report"
+      ]
+    },
+    {
+      "claim_id": "C-010",
+      "claim_text": "Scientific RSI is established.",
+      "claim_category": "science",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+      "artifact_path": "README.md",
+      "artifact_sha256": "5c521cae9fd8ed1c89d2beeda0421a97e7228db7a6dcff2191270cdc39310dd7",
+      "verification_level": "L0",
+      "verification_command": null,
+      "verification_result": "NOT ESTABLISHED",
+      "verification_timestamp": null,
+      "known_limitations": [
+        "Synthetic/small-scale tasks",
+        "Human-authored grammar/evaluator",
+        "No independent scientific replication"
+      ]
+    },
+    {
+      "claim_id": "C-011",
+      "claim_text": "AGI is established.",
+      "claim_category": "science",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+      "artifact_path": "README.md",
+      "artifact_sha256": "5c521cae9fd8ed1c89d2beeda0421a97e7228db7a6dcff2191270cdc39310dd7",
+      "verification_level": "L0",
+      "verification_command": null,
+      "verification_result": "NOT ESTABLISHED",
+      "verification_timestamp": null,
+      "known_limitations": [
+        "No AGI claim supported"
+      ]
+    },
+    {
+      "claim_id": "C-012",
+      "claim_text": "Level E is established.",
+      "claim_category": "science",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+      "artifact_path": "README.md",
+      "artifact_sha256": "5c521cae9fd8ed1c89d2beeda0421a97e7228db7a6dcff2191270cdc39310dd7",
+      "verification_level": "L0",
+      "verification_command": null,
+      "verification_result": "NOT ESTABLISHED",
+      "verification_timestamp": null,
+      "known_limitations": [
+        "No Level E claim supported"
+      ]
+    },
+    {
+      "claim_id": "C-013",
+      "claim_text": "Independent external scientific replications count.",
+      "claim_category": "science",
+      "claim_status": "DOCUMENTED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a",
+      "artifact_path": "verification/public-audit/CLAIM_REGISTRY.md",
+      "artifact_sha256": "0e88652b7a38a23edff7ebec5087e70b640790b4b8be3afaf6e85b59f986c702",
+      "verification_level": "L0",
+      "verification_command": null,
+      "verification_result": "0",
+      "verification_timestamp": null,
+      "known_limitations": [
+        "No independent external scientific replications"
+      ]
+    }
+  ]
+}

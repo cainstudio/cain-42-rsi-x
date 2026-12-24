@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "verification_results.schema.json",
+  "type": "object",
+  "required": [
+    "offline_verifier",
+    "tamper_tests"
+  ],
+  "properties": {
+    "offline_verifier": {
+      "type": "object"
+    },
+    "tamper_tests": {
+      "type": "object"
+    }
+  }
+}

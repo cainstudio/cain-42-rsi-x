@@ -1,0 +1,41 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-12-24T20:04:55Z",
+  "experiments": [
+    {
+      "id": "EXP-RSIX-G0-G5",
+      "name": "RSI-X G0-G5 sealed generational comparison",
+      "status": "HISTORICAL_PRESERVED",
+      "preregistration": "experiments/preregistrations/preregistration.json",
+      "task_families": [
+        "REPAIR",
+        "MATH",
+        "CAUSAL"
+      ],
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "discovery_seeds": [
+        7,
+        8
+      ],
+      "primary_metric": "sealed_mean_quality",
+      "artifacts": [
+        "results/statistics/generational_comparison.json",
+        "results/statistics/g5_vs_g0.json",
+        "results/statistics/second_order.json",
+        "reports/summary.json"
+      ],
+      "limitations": [
+        "Synthetic constructed tasks",
+        "Small scale",
+        "Human-authored grammar/evaluator",
+        "No independent external scientific replication"
+      ]
+    }
+  ]
+}
