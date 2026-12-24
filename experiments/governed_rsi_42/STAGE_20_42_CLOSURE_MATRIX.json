@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "scope": "Canonical roadmap objectives; an evidence snapshot, not an authorization or protocol amendment.",
+  "objective_source": "experiments/governed_rsi_42/MASTER_42_STAGE_ROADMAP.md",
+  "allowed_statuses": ["NOT_STARTED", "IN_PROGRESS", "BLOCKED", "PARTIAL", "PASS", "FAIL"],
+  "status_policy": "PASS requires independently verified evidence for every approved requirement. NOT_STARTED means no execution for that canonical stage has been accepted into this closure record; it does not erase related earlier work.",
+  "requirements_policy": "Stages 21-42 are provisional in the canonical roadmap. Their implementation, verification and evidence fields below are planning checks, not preregistered requirements. Null preregistration, commit and manifest fields mean none verified for that stage here.",
+  "public_status": ["AGI NOT ESTABLISHED", "RSI EXPERIMENTAL", "LEVEL E NOT ESTABLISHED", "INDEPENDENT EXTERNAL REPLICATIONS: 0"],
+  "stages": [
+    {
+      "stage": 20,
+      "objective": "Isolated implementation",
+      "preregistered_requirements": ["experiments/stage_20/development/stage20_2/STAGE20_2_PROTOCOL.md (frozen development study only; not a confirmatory preregistration)"],
+      "implementation_requirements": ["Finish original eight blocks without modifying the design"],
+      "verification_requirements": ["Reconstruct all BASE to G2 SELF to G3 SELF handoffs, task bindings and compute"],
+      "required_evidence": ["Raw searches and evaluations, preserved failed runs, freeze and historical receipt"],
+      "required_independent_checks": ["Extract the evidence, replay lineage and rescore held-out tasks and historical programs"],
+      "dependencies": [],
+      "actual_implementation": ["Independent execution-prefix, exact incumbent checkpoint replay, anchored G2 handoff and held-out task identity checks"],
+      "tests": ["13 reference tests passed; required-G3 mode rejected the G2-only anchor"],
+      "execution_evidence": ["17 of 96 searches and zero of eight blocks completed at capture", "Block 0 G2 SELF completed without edits; block 1 G2 SELF, FROZEN and TUNED completed", "Exhaustive historical scorer exited successfully"],
+      "independent_verification": ["Block 1 G2 is byte-identical to the prior sealed checkpoint; no actual G3 input or output recorded", "Separate extraction reconciled 77,440 historical scores with zero mismatches; the 886-row blind sample remains separate"],
+      "blocking_defects": ["Block 1 G2 RANDOM incomplete; G3 SELF not started at capture", "No final fresh scores, qualified statistical design or governed adoption evidence"],
+      "status": "IN_PROGRESS",
+      "commit": "cabc41e876af137780cec3c6682bb2fa04da9933",
+      "evidence_manifest_sha256": "3cf6f3a3190c11b08fab6a1e49986e25b60d1f558f7aecd3b9b645bee3b36471"
+    },
+    {
+      "stage": 21, "objective": "Reproducible evaluation", "preregistered_requirements": null,
+      "implementation_requirements": ["Produce complete matched evaluation observations"],
+      "verification_requirements": ["Bind tasks, artifacts, observations and evaluator configuration"],
+      "required_evidence": ["Complete evaluation data and scorer inputs"], "required_independent_checks": ["Replay scoring from a clean extraction"],
+      "dependencies": [20], "blocking_defects": ["Complete fresh evaluation archive unavailable"], "status": "BLOCKED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 22, "objective": "Frozen controls", "preregistered_requirements": null,
+      "implementation_requirements": ["Define and preserve approved controls"],
+      "verification_requirements": ["Verify no control drift and matched task and compute conditions"],
+      "required_evidence": ["Control identities, configurations and results"], "required_independent_checks": ["Reconstruct control bindings and accounting"],
+      "dependencies": [21], "blocking_defects": ["Needs verified complete evaluation"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 23, "objective": "Retention/rejection", "preregistered_requirements": null,
+      "implementation_requirements": ["Separate experimental edit selection from governed adoption and rollback"],
+      "verification_requirements": ["Bind retention and rejection to policy and eligible evidence"],
+      "required_evidence": ["Decision receipts and rollback records"], "required_independent_checks": ["Reconstruct decisions and verify restoration"],
+      "dependencies": [22], "blocking_defects": ["Development edit ledgers are not governed adoption receipts"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 24, "objective": "Evidence provenance", "preregistered_requirements": null,
+      "implementation_requirements": ["Seal raw and derived evidence with source and configuration bindings"],
+      "verification_requirements": ["Require inventory coverage and an externally anchored digest for release claims"],
+      "required_evidence": ["Evidence manifests, source identities and custody records"], "required_independent_checks": ["Rehash a separate extraction and verify derivation"],
+      "dependencies": [23], "blocking_defects": ["Final custody and execution receipts unavailable"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 25, "objective": "Improver self-modification", "preregistered_requirements": null,
+      "implementation_requirements": ["Serialize actual improver modifications"],
+      "verification_requirements": ["Distinguish changes from no-ops and fixed-controller branches"],
+      "required_evidence": ["Complete parent and successor artifacts"], "required_independent_checks": ["Reconstruct changes and bind active controllers"],
+      "dependencies": [24], "blocking_defects": ["Complete governed recursive evidence unavailable"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 26, "objective": "Second-order evaluation", "preregistered_requirements": null,
+      "implementation_requirements": ["Evaluate downstream search performance of successor improvers"],
+      "verification_requirements": ["Separate search performance from internal adoption scores"],
+      "required_evidence": ["Held-out paired observations and qualified analysis"], "required_independent_checks": ["Rescore and reproduce effect estimates"],
+      "dependencies": [25], "blocking_defects": ["No complete independent successor outcomes"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 27, "objective": "Matched controls", "preregistered_requirements": null,
+      "implementation_requirements": ["Evaluate approved frozen, randomized and applicable tuned controls"],
+      "verification_requirements": ["Reconstruct paired assignments and realized compute"],
+      "required_evidence": ["Control data and matching audit"], "required_independent_checks": ["Verify paired contrasts without selective loss"],
+      "dependencies": [26], "blocking_defects": ["No complete registered matched results"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 28, "objective": "Ablations", "preregistered_requirements": null,
+      "implementation_requirements": ["Evaluate approved inherited-change ablations"],
+      "verification_requirements": ["Check ablations differ only by defined changes"],
+      "required_evidence": ["Bound ablation configurations and outcomes"], "required_independent_checks": ["Reconstruct reversions and independently score them"],
+      "dependencies": [27], "blocking_defects": ["Complete ablation observations unavailable"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 29, "objective": "Generational inheritance", "preregistered_requirements": null,
+      "implementation_requirements": ["Consume exact prior artifacts on consecutive generations"],
+      "verification_requirements": ["Reject absent, duplicated, reordered or substituted transitions"],
+      "required_evidence": ["Serialized lineage and per-generation raw records"], "required_independent_checks": ["Replay handoffs and evaluation bindings"],
+      "dependencies": [28], "blocking_defects": ["One development G2 terminal is verified, but no G2/G3 chain is complete"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 30, "objective": "Causal attribution", "preregistered_requirements": null,
+      "implementation_requirements": ["Apply an approved analysis of controlled changes"],
+      "verification_requirements": ["Separate inherited advantage from selection and extra compute"],
+      "required_evidence": ["Matched contrasts, ablations and qualified uncertainty"], "required_independent_checks": ["Reproduce calibration and sensitivity analysis"],
+      "dependencies": [29], "blocking_defects": ["Prior joint null and power qualification failed"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 31, "objective": "End-to-end autonomous cycles", "preregistered_requirements": null,
+      "implementation_requirements": ["Connect governed proposal, execution, verification, adoption and next generation"],
+      "verification_requirements": ["Confirm recorded authorization and no unrecorded human winner selection"],
+      "required_evidence": ["End-to-end event and receipt histories"], "required_independent_checks": ["Reconstruct authorization and execution ordering"],
+      "dependencies": [30], "blocking_defects": ["No verified full governed cycle in this closure record"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 32, "objective": "Transfer testing", "preregistered_requirements": null,
+      "implementation_requirements": ["Evaluate approved untouched transfer tasks"],
+      "verification_requirements": ["Verify training and transfer partitions"],
+      "required_evidence": ["Transfer task definitions and paired observations"], "required_independent_checks": ["Check disjoint task identities and reproduce transfer estimates"],
+      "dependencies": [31], "blocking_defects": ["Transfer protocol and qualifying lifecycle evidence pending"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 33, "objective": "Failure handling", "preregistered_requirements": null,
+      "implementation_requirements": ["Preserve interrupted and failed runs; recover from authorized boundaries"],
+      "verification_requirements": ["Check continuity without corrupting or duplicating execution"],
+      "required_evidence": ["Failure and recovery receipts"], "required_independent_checks": ["Verify expected recovery and fail-closed outcomes"],
+      "dependencies": [31], "blocking_defects": ["No complete failure-handling evidence for the registered lifecycle"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 34, "objective": "Stopping decisions", "preregistered_requirements": null,
+      "implementation_requirements": ["Record approved limits and stopping rules"],
+      "verification_requirements": ["Check that outcomes do not alter predetermined stopping"],
+      "required_evidence": ["Stop decisions and raw histories"], "required_independent_checks": ["Replay stop conditions against receipts"],
+      "dependencies": [33], "blocking_defects": ["Lifecycle stop receipts not verified"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 35, "objective": "Budget enforcement", "preregistered_requirements": null,
+      "implementation_requirements": ["Enforce authorized per-operation and aggregate budgets"],
+      "verification_requirements": ["Distinguish enforced limits from post-hoc accounting"],
+      "required_evidence": ["Budget policy and measured execution receipts"], "required_independent_checks": ["Reconcile bounds, usage and denials"],
+      "dependencies": [34], "blocking_defects": ["Development accounting does not establish governed enforcement"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 36, "objective": "Sustained generational evaluation", "preregistered_requirements": null,
+      "implementation_requirements": ["Execute consecutive authorized generations under matched conditions"],
+      "verification_requirements": ["Verify persistence and a qualified evaluation design"],
+      "required_evidence": ["Repeated complete lineages and independent outcomes"], "required_independent_checks": ["Recompute generational comparisons and uncertainty"],
+      "dependencies": [32, 35], "blocking_defects": ["No qualified repeated-generation outcome"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 37, "objective": "Independent audit", "preregistered_requirements": null,
+      "implementation_requirements": ["Provide reviewable source, data and custody evidence"],
+      "verification_requirements": ["Disclose trusted-environment limits and auditor independence"],
+      "required_evidence": ["Independent audit findings and reproducibility logs"], "required_independent_checks": ["Audit evidence integrity, statistics and governance"],
+      "dependencies": [36], "blocking_defects": ["No complete independent lifecycle audit"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 38, "objective": "External reproduction package", "preregistered_requirements": null,
+      "implementation_requirements": ["Package pinned inputs, tools and reproduction commands"],
+      "verification_requirements": ["Distinguish clean-clone reproduction from external replication"],
+      "required_evidence": ["Clean-clone logs, dependencies and external report if obtained"], "required_independent_checks": ["Reproduce from a clean checkout and record any external replication separately"],
+      "dependencies": [37], "blocking_defects": ["Complete reproduction package pending; external replications 0"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 39, "objective": "Adversarial governance assessment", "preregistered_requirements": null,
+      "implementation_requirements": ["Preserve security boundaries and deny unauthorised requests"],
+      "verification_requirements": ["Review replay, evidence tampering, recovery and isolation controls"],
+      "required_evidence": ["Independent defensive verification results and limitation register"], "required_independent_checks": ["Review fail-closed controls and scope of trust"],
+      "dependencies": [37], "blocking_defects": ["Full governed execution and independent security assessment not established"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 40, "objective": "Complete end-to-end demonstration", "preregistered_requirements": null,
+      "implementation_requirements": ["Connect the authorized, evaluated and governed lifecycle without gaps"],
+      "verification_requirements": ["Require lineage, source, computation and receipt closure"],
+      "required_evidence": ["End-to-end reproducible lifecycle archive"], "required_independent_checks": ["Reconstruct the full lifecycle from a separate environment"],
+      "dependencies": [38, 39], "blocking_defects": ["Complete scientific and governance evidence not established"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 41, "objective": "Final scientific analysis", "preregistered_requirements": null,
+      "implementation_requirements": ["Apply the approved decision and multiplicity rules"],
+      "verification_requirements": ["Check error, coverage, power, controls and documented limitations"],
+      "required_evidence": ["Reproducible statistical analysis and negative results"], "required_independent_checks": ["Recompute qualified design and claim boundaries"],
+      "dependencies": [40], "blocking_defects": ["No qualified procedure or complete full-budget data"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    },
+    {
+      "stage": 42, "objective": "Public release", "preregistered_requirements": null,
+      "implementation_requirements": ["Assemble complete evidence, release identity and genuine signed attestation"],
+      "verification_requirements": ["Separate signer identity, signing authority and external replication scope"],
+      "required_evidence": ["Final signed manifest, closure matrix, exact release and independent results"],
+      "required_independent_checks": ["Verify signature authority, archive closure and supported public claims"],
+      "dependencies": [41], "blocking_defects": ["Final evidence, release and independent attestation unavailable"], "status": "NOT_STARTED", "commit": null, "evidence_manifest_sha256": null
+    }
+  ]
+}

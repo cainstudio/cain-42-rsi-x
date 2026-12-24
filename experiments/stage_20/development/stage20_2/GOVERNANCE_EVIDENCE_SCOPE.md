@@ -1,0 +1,7 @@
+# Development integrity is not governed authorization
+
+The frozen development runner (`study.py`) calls the search engine directly. Its freeze and hash-chained search ledgers bind the experimental inputs and reconstruction records to an expected manifest digest. They do not authenticate an authorization grant, establish enforcement by the separate governor, or attest to independently approved promotion. An internal edit selected by the validation gate is not governed adoption. A chain verified from this package is a development lineage only.
+
+The read-only verifier checks parent and controller bindings, artifact and ledger hashes, registered tasks and seeds, matched evaluation coverage, and compute accounting. Its strict decoder rejects duplicate fields, non-finite numbers and truncated JSON. A digest supplied from trusted custody detects changes to the archive manifest; a digest produced and substituted by the same custodian does not authenticate provenance. A host or signing authority compromise is outside these guarantees.
+
+The existing governor code and historical governance evidence are separate. Their results are not inherited by this run. This milestone does not establish execution-level authorization, replay protection, cross-tenant isolation, recovery, rollback or independent attestation for the complete lifecycle. Those require an approved test environment and authenticated evidence before they can become closure criteria with a passing result. No new execution or confirmatory authorization is granted by this report.

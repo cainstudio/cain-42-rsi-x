@@ -1,0 +1,20 @@
+{
+  "scope": "Index of the completed historical rescore, not the original receipt or fresh development evidence",
+  "execution_commit": "cabc41e876af137780cec3c6682bb2fa04da9933",
+  "predecessor_manifest_sha256": "437239ca0708a71f80a2c14ba5e8c3ea8c7f186ab5918336ff5dc2a413679e9a",
+  "historical_input_sha256": "152ae83a8c4886e8f1a4ed4508e0f9cef75bc0f6c6d3989b29ace13a8fa046f6",
+  "original_receipt_sha256": "5ffa579a168b461b981836669e2e9b48a35fd0bcc80a1c0052d598d641058ebc",
+  "historical_archive": "stage20-3-historical-rescore.tar.gz",
+  "historical_archive_sha256": "0038193646f1f89fcfcdfe43c13ddeee729cf8449f0078c2603581380c9f6b4e",
+  "historical_manifest_sha256": "22ccc616db1db1714efd491a40e96e83a0d8a968b48609a5b0e7db13102fa678",
+  "combined_checkpoint_manifest_sha256": "3cf6f3a3190c11b08fab6a1e49986e25b60d1f558f7aecd3b9b645bee3b36471",
+  "scorer_exit_code": 0,
+  "previously_sealed_blind_sample_rows": 886,
+  "historical_rows_checked": 77440,
+  "distinct_program_scorings": 36006,
+  "score_mismatches": 0,
+  "maximum_absolute_score_difference": 0.0,
+  "shared_seed_violations": 0,
+  "receipt_reconciled_from_separate_extraction": true,
+  "externally_signed_or_attested": false
+}
