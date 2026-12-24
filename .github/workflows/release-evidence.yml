@@ -12,12 +12,15 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Check pinned manifest and policy snapshots
         run: |
-          python3 -B verification/verify_release.py --manifest-sha256 d995ed38e7668f6fb2bec3de2ad0abcf59712728f417d27e41755ddb120c4549
+          python3 -B verification/verify_release.py --manifest-sha256 237aba5c65a0e2574810d64aaee3cd62d2a75baa0ace5587c129ddb7d3dec97c
           python3 -B -m unittest discover -s verification -p 'test_*.py' -v
+      - name: Quick verify, forgeries and both campaigns run again
+        run: bash quick_verify.sh --commit "$(git rev-parse HEAD)"

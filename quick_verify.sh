@@ -5,8 +5,13 @@ cd "$ROOT"
 umask 077
 # First: are these the published files? Nothing else from this folder runs unless they are.
 #   bash quick_verify.sh                      asks GitHub for the current commit
-#   bash quick_verify.sh --commit <full id>   uses an id you obtained elsewhere
-python3 -I -B verification/authenticate.py --root . "$@"; auth=$?
+#   bash quick_verify.sh --commit <full id>   uses an id you obtained elsewhere (--expected-commit is the same)
+#   --expected-manifest-sha256 <hex>          also compares verification/SHA256SUMS.txt with a digest you obtained elsewhere
+pin=237aba5c65a0e2574810d64aaee3cd62d2a75baa0ace5587c129ddb7d3dec97c
+args=(); while [ $# -gt 0 ]; do
+  if [ "$1" = --expected-manifest-sha256 ]; then pin=${2:-missing}; shift; [ $# -gt 0 ] && shift; else args+=("$1"); shift; fi
+done
+python3 -I -B verification/authenticate.py --root . ${args[@]+"${args[@]}"}; auth=$?
 if [ $auth -eq 3 ]; then echo "VERDICT=INCOMPLETE (authenticity not checked; no other check was run)"; exit 3; fi
 if [ $auth -ne 0 ]; then echo "VERDICT=FAIL (these are not the published files; no other check was run)"; exit 1; fi
 logs=$(mktemp -d "${TMPDIR:-/tmp}/cain-quick-verify.XXXXXXXX") || exit 1
@@ -25,7 +30,7 @@ run_check(){
   fi
 }
 run_check "pinned_release" python3 -B verification/verify_release.py --root . \
-  --manifest-sha256 d995ed38e7668f6fb2bec3de2ad0abcf59712728f417d27e41755ddb120c4549
+  --manifest-sha256 "$pin"
 run_check "offline_verifier" python3 -B verification/offline_verifier.py --root .
 run_check "tamper_test" python3 -B verification/tamper_tests/tamper_test.py --root .
 run_check "independent_recompute_protocol" python3 -B experiments/higher_order_protocol_2026-12-20/independent_eval.py

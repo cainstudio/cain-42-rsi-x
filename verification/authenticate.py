@@ -47,7 +47,7 @@ def git(*args, cwd="/"):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--root", default="."); ap.add_argument("--commit", help="full commit id obtained outside this folder")
+    ap.add_argument("--root", default="."); ap.add_argument("--commit", "--expected-commit", help="full commit id obtained outside this folder")
     a = ap.parse_args(); root = Path(a.root).resolve()
 
     def done(code, **k):

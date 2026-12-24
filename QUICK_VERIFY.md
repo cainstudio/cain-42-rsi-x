@@ -11,6 +11,8 @@ Needs Python 3.12 or newer, git and about 30 seconds.
 1. **Authenticity, first.** `verification/authenticate.py` compares every file on disk with the commit published on GitHub. If any file was edited, removed or added, or the version is different, it stops there and runs nothing else.
 2. **Pinned list, offline verifier, tamper tests and recomputation**, only if step 1 passed.
 
+The commit id is the trust anchor. It never comes from this folder: GitHub gives it, or you do. It covers **every** tracked file, so the older lists (`verification/SHA256SUMS.txt`, `EVIDENCE_MANIFEST.sha256`) are only a second check. With `--expected-manifest-sha256 <hex>` you can supply that digest too.
+
 | Verdict | Exit | Meaning |
 |---|---|---|
 | PASS | 0 | These are the published files and the checks passed. Not scientific validation, not external replication |

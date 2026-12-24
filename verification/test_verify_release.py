@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 
@@ -7,7 +8,7 @@ from verify_release import check_generation, load_json, parse_manifest, validate
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST_PIN = "d995ed38e7668f6fb2bec3de2ad0abcf59712728f417d27e41755ddb120c4549"
+MANIFEST_PIN = "237aba5c65a0e2574810d64aaee3cd62d2a75baa0ace5587c129ddb7d3dec97c"
 
 
 class VerifyReleaseTests(unittest.TestCase):
@@ -15,6 +16,13 @@ class VerifyReleaseTests(unittest.TestCase):
         self.assertEqual(verify(ROOT, MANIFEST_PIN)["verified_policy_generations"], 11)
         with self.assertRaisesRegex(ValueError, "reviewer-supplied digest"):
             verify(ROOT, "0" * 64)
+
+    def test_extra_generation_refuses(self):
+        with tempfile.TemporaryDirectory() as work:
+            copy = Path(work) / "copy"; shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+            shutil.copytree(copy / "generations/G10", copy / "generations/G11")
+            with self.assertRaisesRegex(ValueError, "G11"):
+                verify(copy, MANIFEST_PIN)
 
     def test_manifest_has_one_well_formed_record_per_path(self):
         row = b"a" * 64 + b"  evidence.json\n"

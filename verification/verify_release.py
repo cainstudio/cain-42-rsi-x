@@ -114,6 +114,10 @@ def verify(root, expected):
             got = hashlib.file_digest(stream, "sha256").hexdigest()
         if not hmac.compare_digest(got, digest):
             raise ValueError(f"digest mismatch: {name}")
+    listed = {PurePosixPath(n).parts[1] for n in entries if n.startswith("generations/")}
+    present = {p.name for p in (root / "generations").iterdir()}
+    if unexpected := (listed | present) - {f"G{g}" for g in range(GENERATION_COUNT)}:
+        raise ValueError(f"unexpected generation: {', '.join(sorted(unexpected))}")
     preceding = None
     for g in range(GENERATION_COUNT):
         loaded = [load_json(regular_file(root, f"generations/G{g}/{name}.json")) for name in SNAPSHOTS]

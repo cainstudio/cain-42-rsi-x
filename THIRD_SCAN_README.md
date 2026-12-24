@@ -1,5 +1,7 @@
 # CAIN-42: what changed after the second Grokbot audit
 
+> **Older page, kept as a record.** The third audit has happened since. Current state: [FOURTH_SCAN_README.md](FOURTH_SCAN_README.md).
+
 The second audit (December 2026) ended **ADVERSE**. This page answers its 15 areas one by one. Fixes were written and tested by CAIN on 23 and 24 December 2026. **No outside person has checked them, and only the auditor can change the opinion.**
 
 **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · SECOND-ORDER RSI: NOT SUPPORTED · INDEPENDENT SCIENTIFIC REPLICATION: NOT OBTAINED**
