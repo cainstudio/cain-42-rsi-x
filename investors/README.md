@@ -2,7 +2,9 @@
 
 ## Audit result, 24 December 2026: two PASS, no ADVERSE
 
-Grokbot, an AI auditor working at our request, finished its fourth audit of our public repositories. The second audit ended ADVERSE.
+**Grokbot gave two PASS attestations after rerunning both studies on its own system, from fresh anonymous copies of our public repositories.** For RSI-X it first deleted every published output, then regenerated all 200 covered files identically.
+
+Grokbot is an AI auditor working at our request, and this was its fourth audit. The second ended ADVERSE. Grokbot reports that it signed all five attestations; we have not received the signature files yet, so we have not checked them.
 
 | Area | Second | Third | **Fourth** |
 |---|---|---|---|
