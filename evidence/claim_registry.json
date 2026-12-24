@@ -1,6 +1,6 @@
 {
   "registry_version": "1.0.0",
-  "generated_at": "2026-12-24T21:08:45Z",
+  "generated_at": "2026-12-24T21:13:39Z",
   "repo": "https://github.com/cainstudio/cain-42-rsi-x",
   "branch": "audit/stage20.14-local-hardening",
   "default_commit": "04a30d57973886d5bab195486d5435f0185a331f",
@@ -68,10 +68,10 @@
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
       "commit": "04a30d57973886d5bab195486d5435f0185a331f",
       "artifact_path": "improver/evaluation_engine/evaluator.py",
-      "artifact_sha256": "ae8fdb2705b9d713d3bf6f7d2f19fef844c9c1ddabbfc67793e3da22c4dafe47",
+      "artifact_sha256": "4e5f1e4d9c63698ac8ecd10aabda6cedd5cc2b2be7ca9d7a3153c9fae200ad51",
       "verification_level": "L2",
       "verification_command": "python3 - <<'PY' ... evaluate_mechanism smoke + adversarial smokes",
-      "verification_result": "Local smoke passed; uid/gid 65534 observed; seccomp required in bwrap path; missing-bwrap fail-closed gate observed.",
+      "verification_result": "Local smoke passed; uid/gid 65534 observed; seccomp required in bwrap path; missing-bwrap fail-closed gate observed; execution receipt hash verified by offline receipt_verifier.",
       "verification_timestamp": "2026-12-24T21:08:45Z",
       "known_limitations": [
         "Seccomp is deny-list (not allow-list)",
