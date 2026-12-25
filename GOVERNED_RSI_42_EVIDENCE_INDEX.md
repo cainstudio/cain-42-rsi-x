@@ -1,3 +1,5 @@
+> **Not current.** This page describes the state of 24 December 2026 or earlier. The current state is in [README.md](README.md), and everything else in the [complete evidence catalogue](RSIX_COMPLETE_EVIDENCE.md).
+
 # GOVERNED RSI 42 — Public Evidence Index
 
 **Repository:** https://github.com/cainstudio/cain-42-rsi-x  

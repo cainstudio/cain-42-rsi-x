@@ -1,3 +1,5 @@
+> **Not current.** This page describes the state of 24 December 2026 or earlier. The current state is in [README.md](README.md), and everything else in the [complete evidence catalogue](RSIX_COMPLETE_EVIDENCE.md).
+
 # Evidence Index
 
 This index links major claims to concrete evidence artifacts in this repository. Status labels must be read with [ACCEPTANCE_MATRIX.md](ACCEPTANCE_MATRIX.md) and [LIMITATIONS.md](LIMITATIONS.md).

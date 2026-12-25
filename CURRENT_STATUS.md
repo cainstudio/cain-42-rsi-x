@@ -1,3 +1,5 @@
+> **Not current.** This page describes the state of 19 December 2026. The current state is in [README.md](README.md), and everything else in the [complete evidence catalogue](RSIX_COMPLETE_EVIDENCE.md).
+
 # Current Status (RSI-X)
 
 **Date:** 2026-12-19 (last evidence package update committed locally; see git history for commit timestamp)  
