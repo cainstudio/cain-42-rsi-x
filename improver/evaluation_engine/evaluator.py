@@ -173,18 +173,17 @@ def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int,
     """Execute program mechanism in a separate OS process (fail closed).
 
     Isolation layers (defense in depth):
-    - pre-validation (AST/sandbox) before spawn
+    - static AST validation before spawn
     - separate process with stripped env
     - rlimits inside worker (CPU/mem/fsize/nofile/nproc/core)
-    - optional bwrap container (no network, ro-bind repo+system libs, tmpfs, pid namespace)
+    - mandatory bwrap container (no network, read-only worker source and system libraries, tmpfs, PID namespace)
     - wall-clock timeout from parent
     - structured JSON I/O only
 
     Returns {"rows":[...], "security":{...}, "isolation_profile": "...", "bwrap_used": bool}.
     """
-    import os, shutil, subprocess, sys
+    import os, shutil, subprocess
     root = Path(__file__).resolve().parents[2]
-    worker = root / "improver" / "invention_engine" / "worker.py"
     payload = {
         "code": mechanism.get("code", ""),
         "mechanism_id": mechanism.get("id", ""),
@@ -202,18 +201,16 @@ def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int,
         "PYTHONHASHSEED": "0",
         "LANG": "C.UTF-8",
     }
-    inner_cmd = [sys.executable, "-I", str(worker), "--timeout-s", str(timeout_s), "--cpu-seconds", "10", "--mem-mb", "256", "--fsize-mb", "16"]
     bwrap = shutil.which("bwrap")
     required_profile = os.environ.get("RSIX_REQUIRED_ISOLATION", "OS_ISOLATED_UNPRIVILEGED_SECCOMP")
     bwrap_used = False
     if bwrap:
         # OS isolation: no network, read-only binds, tmpfs, pid/user ns, die-with-parent.
         # Run as nobody (65534) with no-new-privileges posture via user namespace mapping.
-        # Bind only what is required to run Python and read the repo.
-        seccomp_cmd = list(inner_cmd)
-        # Require seccomp in hardened bwrap path (fail closed if unavailable).
-        if "--require-seccomp" not in seccomp_cmd:
-            seccomp_cmd.append("--require-seccomp")
+        # A fixed mount avoids hiding checkouts below the sandbox's /tmp.
+        seccomp_cmd = ["/usr/bin/python3", "-I", "/rsix/improver/invention_engine/worker.py",
+                       "--timeout-s", str(timeout_s), "--cpu-seconds", "10", "--mem-mb", "256",
+                       "--fsize-mb", "16", "--require-seccomp"]
         cmd = [
             bwrap,
             "--die-with-parent",
@@ -227,11 +224,11 @@ def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int,
             "--ro-bind", "/usr", "/usr",
             "--ro-bind", "/lib", "/lib",
             "--ro-bind", "/lib64", "/lib64",
-            "--ro-bind", str(root), str(root),
+            "--ro-bind", str(root / "improver"), "/rsix/improver",
             "--proc", "/proc",
             "--dev", "/dev",
             "--tmpfs", "/tmp",
-            "--chdir", str(root),
+            "--chdir", "/rsix",
         ]
         # Some systems have /bin /sbin as symlinks into /usr; bind if real dirs exist.
         for p in ["/bin", "/sbin", "/etc/alternatives", "/etc/ld.so.cache", "/etc/ld.so.conf", "/etc/ld.so.conf.d"]:
