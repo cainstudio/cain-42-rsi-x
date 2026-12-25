@@ -14,3 +14,14 @@ Data: `dev-A.json`.
 1. **Credit.** Design 1 credited a feature with the absolute difference, which on six tasks is mostly noise. Now it is the squared difference minus its own squared error: noise gives zero on average.
 2. **Room.** After five batches all arms were close to the ceiling (PACK 0.957 of 0.970). The budget is now three batches, 324 task runs with 24 candidates, for every arm.
 3. **Experience.** Donors now run 12 generations instead of 4, on 12 variants.
+
+## Design 2, names `dev-B`, 40 pairs per family: no credible direction
+PACK and JOBS together, 80 pairs, 95% intervals:
+- learned minus empty **+0.0047 [-0.0057, +0.0150]**; learned minus shuffled **-0.0001 [-0.0105, +0.0102]**
+- empty minus frozen -0.0015 [-0.0109, +0.0078]
+- the donor's solver alone was better than learned knowledge by 0.0373 [+0.0280, +0.0466] on the donor's families, and worse on LINK, which donors never saw, by 0.0239 [0.0027, 0.0452]
+
+Data: `dev-B.json`.
+
+## No third design
+What a lineage passes on usefully here is its solver, not its search knowledge. The one obvious third design, storing in which *direction* each feature helped, would hand over the donor's solver under another name and break the separation this stage is about. Design 2 is therefore final and runs once on `fresh-*` names. Written before that run.
