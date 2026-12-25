@@ -18,14 +18,15 @@ bash quick_verify.sh
 
 ## Which version to use
 
-The repository has many branches, one for almost every experiment. Two matter to most readers:
+The repository has many branches, one for almost every experiment. Three matter to most readers:
 
 | Version | Use it for |
 |---|---|
 | [`main`](https://github.com/cainstudio/cain-42-rsi-x/tree/e49e58dd679c0f1297c8a4c00f3d167e4bae0f54) at `e49e58d` | Checking and rerunning the published experiments. This is the audited version |
-| [`stage20.31-durable-adoption-transaction`](https://github.com/cainstudio/cain-42-rsi-x/tree/f705ae6093588496b66907ed7602a4f9b06dc6b3) at `f705ae6` | The newest governed loop, its ledger, tests and evidence center. Not audited |
+| [`stage20.33-adaptive-improver`](https://github.com/cainstudio/cain-42-rsi-x/tree/e09e37a9b740ae3b022be6a1ceb12c51021e6aed) at `e09e37a` | The newest governed loop, with a separate witness and a recorded run. Not audited |
+| [`stage20.31-durable-adoption-transaction`](https://github.com/cainstudio/cain-42-rsi-x/tree/f705ae6093588496b66907ed7602a4f9b06dc6b3) at `f705ae6` | The version that the code links on this site describe. Not audited |
 
-Links to code on this site point to one of these two commits, so they do not change under you.
+Links to code on this site point to one of these commits, so they do not change under you.
 
 ## Where things are
 
