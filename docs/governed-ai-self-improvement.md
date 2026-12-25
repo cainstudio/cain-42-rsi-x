@@ -75,8 +75,9 @@ The tests kill processes at 14 points and let several compete in 8 cases. [All r
 
 ## What stays open
 
+- **The proposer chooses the confirmation tasks.** In our own tests on this version, a candidate that is worse than its parent was adopted in two ways: by leaving out the task families it fails on, and by storing the answers to tasks that can be known in advance. The offline check accepted both. The normal run does neither, but the ledger does not prevent it. The planned fix is to draw the tasks only after the candidate is fixed.
 - **Nobody independent approves.** Published runs approve themselves. Production mode needs an outside signature, but no complete run with an outside approver has been done.
-- **Whoever can write the ledger file can replace it,** also with an older copy. Only a copy of the history's last hash, kept elsewhere, would show that.
+- **Whoever can write the ledger file can replace it,** also with an older copy, in which a used approval works again. We tested this. Only the history's last hash, kept elsewhere, shows it.
 - **Code in the same Python process** can call the sandbox launcher directly. The program still runs in the sandbox, and the ledger refuses its result.
 - **The frozen first campaign** runs its own known programs without approval, so that its published results can be repeated.
 - **CAIN, MCPGate and ClawX** are not connected.

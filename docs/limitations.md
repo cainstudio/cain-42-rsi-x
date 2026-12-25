@@ -31,11 +31,12 @@ The ten defects listed here for Stage 20.26 and 20.27 are fixed in [Stage 20.31]
 
 Known weaknesses of the new version:
 
-1. The default engine adopts any higher average, without a statistical test.
-2. A stopped run can be recovered but not continued.
-3. Mechanism, policy and search memory are adopted in three separate transactions.
-4. Changes to the policy are decided on only 3 episodes.
-5. Four older campaign scripts and a set of security checks have no test of their own under the new rules.
+1. Whoever proposes a candidate also chooses its confirmation tasks, and can [get a worse candidate adopted](governed-ai-self-improvement.md#what-stays-open) that way.
+2. The default engine adopts any higher average, without a statistical test.
+3. A stopped run can be recovered but not continued.
+4. Mechanism, policy and search memory are adopted in three separate transactions.
+5. Changes to the policy are decided on only 3 episodes.
+6. Four older campaign scripts and a set of security checks have no test of their own under the new rules.
 
 The project keeps a [list of improvements, weaknesses and risks](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/STAGE20_31_IMPROVEMENT_LEDGER.md).
 
