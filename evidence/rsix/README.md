@@ -1,6 +1,6 @@
 # CAIN-42 RSI-X Public Evidence Center
 
-Every statement here leads to a file, a commit and a check. Current increment: [Stage 20.31](stage20/STAGE20_31_FINAL_REPORT.md), branch [`stage20.31-durable-adoption-transaction`](https://github.com/cainstudio/cain-42-rsi-x/tree/stage20.31-durable-adoption-transaction).
+Every statement here leads to a file, a commit and a check. Current increment: [Stage 20.33](stage20/stage20.33-adaptive-improver/STAGE20_33_FINAL_REPORT.md), branch [`stage20.33-adaptive-improver`](https://github.com/cainstudio/cain-42-rsi-x/tree/stage20.33-adaptive-improver).
 
 | I want to | Go to |
 |---|---|

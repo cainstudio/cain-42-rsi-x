@@ -5,7 +5,9 @@
 | [PUBLIC_EVIDENCE_RELEASE.md](PUBLIC_EVIDENCE_RELEASE.md) | What was built, what was checked, what is not established |
 | [INDEPENDENT_REVIEW_GUIDE.md](INDEPENDENT_REVIEW_GUIDE.md) | Commands to repeat the checks, and where to attack |
 | [evidence_inventory.json](evidence_inventory.json) | Every artifact with SHA-256, commit, check, result and limits |
-| **[STAGE20_32_FINAL_REPORT.md](STAGE20_32_FINAL_REPORT.md)** | **Current increment: a stricter acceptance test, and what it showed** |
+| **[STAGE20_33_FINAL_REPORT.md](stage20.33-adaptive-improver/STAGE20_33_FINAL_REPORT.md)** | **Current increment: outside witness, adaptive engine, 32 attack cases, and what the experiment showed** |
+| [stage20.33-adaptive-improver/](stage20.33-adaptive-improver) | Its evidence: recorded run, raw data, attacks, threat model, policy |
+| [STAGE20_32_FINAL_REPORT.md](STAGE20_32_FINAL_REPORT.md) | Stage 20.32: a stricter acceptance test, and what it showed |
 | [RSI_SECOND_ORDER_IMPROVEMENT_SPEC.md](RSI_SECOND_ORDER_IMPROVEMENT_SPEC.md) | What second-order improvement means and how to test it. Proposed, not run |
 | [STAGE_42_ROADMAP.md](STAGE_42_ROADMAP.md) | Milestones, each with acceptance and failure conditions |
 | [stage20.32-measurable-improvement/](stage20.32-measurable-improvement) | Rule, raw lineages, calibration, governance table, run ledger |

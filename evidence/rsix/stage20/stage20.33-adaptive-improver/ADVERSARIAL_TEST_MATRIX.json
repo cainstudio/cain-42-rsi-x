@@ -1,0 +1,333 @@
+{
+ "cases": [
+  {
+   "case": "concurrent adoption",
+   "attack": "3 processes adopt 3 different candidates for one parent, with a witness, then retry",
+   "expected": "exactly 1 adopted",
+   "test": "tests/governance/test_stage33_adversarial.py::test_concurrent_adoption",
+   "remaining_limit": ""
+  },
+  {
+   "case": "concurrent approvals",
+   "attack": "4 processes register the same approval",
+   "expected": "stored once",
+   "test": "tests/governance/test_stage33_adversarial.py::test_concurrent_approvals",
+   "remaining_limit": ""
+  },
+  {
+   "case": "concurrent exams",
+   "attack": "3 processes open the exam of one candidate",
+   "expected": "at most 1",
+   "test": "tests/governance/test_stage33_adversarial.py::test_concurrent_exams",
+   "remaining_limit": "if all collide, this candidate has used its exam"
+  },
+  {
+   "case": "concurrent executions",
+   "attack": "4 processes, one approval",
+   "expected": "work done once",
+   "test": "tests/governance/test_stage33_adversarial.py::test_concurrent_executions",
+   "remaining_limit": ""
+  },
+  {
+   "case": "confidential-data leakage",
+   "attack": "nine kinds of planted material",
+   "expected": "each refused, and the report does not repeat the text",
+   "test": "tests/governance/test_stage33_adversarial.py::test_confidential_data_leakage",
+   "remaining_limit": "rewritten or described code is not found; that needs a human review"
+  },
+  {
+   "case": "crash after execution",
+   "attack": "SIGKILL at work_done, restart, recovery, second try",
+   "expected": "never repeated on a used approval",
+   "test": "tests/governance/test_stage33_adversarial.py::test_crash_around_execution[crash after execution-work_done-True-UNKNOWN]",
+   "remaining_limit": "unknown work may have had an effect"
+  },
+  {
+   "case": "crash after receipt",
+   "attack": "SIGKILL at after:finish, restart, recovery, second try",
+   "expected": "never repeated on a used approval",
+   "test": "tests/governance/test_stage33_adversarial.py::test_crash_around_execution[crash after receipt-after:finish-True-COMPLETED]",
+   "remaining_limit": ""
+  },
+  {
+   "case": "crash before execution",
+   "attack": "SIGKILL at before:start, restart, recovery, second try",
+   "expected": "never repeated on a used approval",
+   "test": "tests/governance/test_stage33_adversarial.py::test_crash_around_execution[crash before execution-before:start-False-None]",
+   "remaining_limit": ""
+  },
+  {
+   "case": "crash before receipt",
+   "attack": "SIGKILL at before:finish, restart, recovery, second try",
+   "expected": "never repeated on a used approval",
+   "test": "tests/governance/test_stage33_adversarial.py::test_crash_around_execution[crash before receipt-before:finish-True-UNKNOWN]",
+   "remaining_limit": "unknown work may have had an effect"
+  },
+  {
+   "case": "crash during adoption",
+   "attack": "SIGKILL at adoption_half_written, restart, second try",
+   "expected": "all or nothing, adopted exactly once",
+   "test": "tests/governance/test_stage33_adversarial.py::test_crash_during_adoption[adoption_half_written-0]",
+   "remaining_limit": ""
+  },
+  {
+   "case": "crash during adoption",
+   "attack": "SIGKILL at after:adopt, restart, second try",
+   "expected": "all or nothing, adopted exactly once",
+   "test": "tests/governance/test_stage33_adversarial.py::test_crash_during_adoption[after:adopt-1]",
+   "remaining_limit": ""
+  },
+  {
+   "case": "crash during adoption",
+   "attack": "SIGKILL at before:adopt, restart, second try",
+   "expected": "all or nothing, adopted exactly once",
+   "test": "tests/governance/test_stage33_adversarial.py::test_crash_during_adoption[before:adopt-0]",
+   "remaining_limit": ""
+  },
+  {
+   "case": "crash during execution",
+   "attack": "SIGKILL at after:start, restart, recovery, second try",
+   "expected": "never repeated on a used approval",
+   "test": "tests/governance/test_stage33_adversarial.py::test_crash_around_execution[crash during execution-after:start-False-UNKNOWN]",
+   "remaining_limit": "unknown work may have had an effect"
+  },
+  {
+   "case": "duplicate nonce",
+   "attack": "second approval with a nonce that was used",
+   "expected": "refused",
+   "test": "tests/governance/test_stage33_adversarial.py::test_duplicate_nonce",
+   "remaining_limit": ""
+  },
+  {
+   "case": "evidence-manifest tampering",
+   "attack": "changed file, changed hash, broken line",
+   "expected": "all found",
+   "test": "tests/governance/test_stage33_adversarial.py::test_evidence_manifest_tampering",
+   "remaining_limit": "someone who changes file and list together is noticed only through the commit"
+  },
+  {
+   "case": "exam abandoned by a crash",
+   "attack": "SIGKILL between ticket and record, then again",
+   "expected": "refused; the next exam is number 2",
+   "test": "tests/governance/test_stage33_adversarial.py::test_exam_killed_after_the_ticket",
+   "remaining_limit": ""
+  },
+  {
+   "case": "expired authorization",
+   "attack": "approval that ended 90 seconds ago",
+   "expected": "refused",
+   "test": "tests/governance/test_stage33_adversarial.py::test_expired_authorization",
+   "remaining_limit": ""
+  },
+  {
+   "case": "failed sandbox initialization",
+   "attack": "a program candidate is evaluated",
+   "expected": "never run unprotected; recorded as failed",
+   "test": "tests/governance/test_stage33_adversarial.py::test_sandbox[failed sandbox initialization]",
+   "remaining_limit": ""
+  },
+  {
+   "case": "forged lineage",
+   "attack": "copy of the ledger adopts another candidate for the same parent",
+   "expected": "refused",
+   "test": "tests/governance/test_stage33_adversarial.py::test_second_adoption_for_one_parent",
+   "remaining_limit": ""
+  },
+  {
+   "case": "forged search knowledge",
+   "attack": "extra field",
+   "expected": "refused",
+   "test": "tests/governance/test_stage33_adversarial.py::test_forged_search_knowledge[extra field-<lambda>]",
+   "remaining_limit": "well-formed false counts are found only by verification/replay_adaptive.py"
+  },
+  {
+   "case": "forged search knowledge",
+   "attack": "other kind",
+   "expected": "refused",
+   "test": "tests/governance/test_stage33_adversarial.py::test_forged_search_knowledge[other kind-<lambda>]",
+   "remaining_limit": "well-formed false counts are found only by verification/replay_adaptive.py"
+  },
+  {
+   "case": "forged search knowledge",
+   "attack": "own limits raised",
+   "expected": "refused",
+   "test": "tests/governance/test_stage33_adversarial.py::test_forged_search_knowledge[own limits raised-<lambda>]",
+   "remaining_limit": "well-formed false counts are found only by verification/replay_adaptive.py"
+  },
+  {
+   "case": "forged search knowledge",
+   "attack": "skipped generation",
+   "expected": "refused",
+   "test": "tests/governance/test_stage33_adversarial.py::test_forged_search_knowledge[skipped generation-<lambda>]",
+   "remaining_limit": "well-formed false counts are found only by verification/replay_adaptive.py"
+  },
+  {
+   "case": "invalid signature",
+   "attack": "no signature, a stranger's, a wrong one, no hexadecimal text",
+   "expected": "all refused, the genuine one accepted",
+   "test": "tests/governance/test_stage33_adversarial.py::test_invalid_signature",
+   "remaining_limit": ""
+  },
+  {
+   "case": "ledger replacement",
+   "attack": "another ledger under the same id",
+   "expected": "refused",
+   "test": "tests/governance/test_stage33_adversarial.py::test_ledger_replacement",
+   "remaining_limit": ""
+  },
+  {
+   "case": "ledger rollback",
+   "attack": "older copy put back after an adoption",
+   "expected": "refused by a new process, and also without the witness",
+   "test": "tests/governance/test_stage33_adversarial.py::test_ledger_rollback",
+   "remaining_limit": "whoever also controls the witness can roll back both"
+  },
+  {
+   "case": "ledger truncation",
+   "attack": "last event deleted after removing the triggers",
+   "expected": "refused",
+   "test": "tests/governance/test_stage33_adversarial.py::test_ledger_truncation",
+   "remaining_limit": ""
+  },
+  {
+   "case": "missing authorization",
+   "attack": "execution without an approval",
+   "expected": "refused, nothing started",
+   "test": "tests/governance/test_stage33_adversarial.py::test_missing_authorization",
+   "remaining_limit": ""
+  },
+  {
+   "case": "missing sandbox",
+   "attack": "a program candidate is evaluated",
+   "expected": "never run unprotected; recorded as failed",
+   "test": "tests/governance/test_stage33_adversarial.py::test_sandbox[missing sandbox]",
+   "remaining_limit": ""
+  },
+  {
+   "case": "modified adoption decision",
+   "attack": "changed in the database, and in the exported file",
+   "expected": "database refuses, verifier finds each",
+   "test": "tests/governance/test_stage33_adversarial.py::test_modified_adoption_decision",
+   "remaining_limit": ""
+  },
+  {
+   "case": "modified candidate",
+   "attack": "approval used for something else, at execution and at adoption",
+   "expected": "both refused, incumbent unchanged",
+   "test": "tests/governance/test_stage33_adversarial.py::test_substitution[modified candidate-change0]",
+   "remaining_limit": ""
+  },
+  {
+   "case": "modified code",
+   "attack": "approval used for something else, at execution and at adoption",
+   "expected": "both refused, incumbent unchanged",
+   "test": "tests/governance/test_stage33_adversarial.py::test_substitution[modified code-change1]",
+   "remaining_limit": ""
+  },
+  {
+   "case": "modified evaluation policy",
+   "attack": "approval used for something else, at execution and at adoption",
+   "expected": "both refused, incumbent unchanged",
+   "test": "tests/governance/test_stage33_adversarial.py::test_substitution[modified evaluation policy-change3]",
+   "remaining_limit": ""
+  },
+  {
+   "case": "modified receipt",
+   "attack": "changed score with the old hash, and with a new matching hash",
+   "expected": "both refused",
+   "test": "tests/governance/test_stage33_adversarial.py::test_modified_receipt",
+   "remaining_limit": ""
+  },
+  {
+   "case": "modified task definition",
+   "attack": "approval used for something else, at execution and at adoption",
+   "expected": "both refused, incumbent unchanged",
+   "test": "tests/governance/test_stage33_adversarial.py::test_substitution[modified task definition-change2]",
+   "remaining_limit": ""
+  },
+  {
+   "case": "production without witness",
+   "attack": "adaptive engine, signed approvals, no witness",
+   "expected": "refused",
+   "test": "tests/governance/test_stage33_adversarial.py::test_production_adaptive_ledger_needs_a_witness",
+   "remaining_limit": ""
+  },
+  {
+   "case": "recovery after interrupted transaction",
+   "attack": "recovery itself killed, then run twice",
+   "expected": "recorded once as unknown",
+   "test": "tests/governance/test_stage33_adversarial.py::test_recovery_after_interruption",
+   "remaining_limit": ""
+  },
+  {
+   "case": "replayed authorization",
+   "attack": "a used adoption approval and a used execution approval again",
+   "expected": "both refused",
+   "test": "tests/governance/test_stage33_adversarial.py::test_replayed_authorization",
+   "remaining_limit": ""
+  },
+  {
+   "case": "stale generation",
+   "attack": "approval used for something else, at execution and at adoption",
+   "expected": "both refused, incumbent unchanged",
+   "test": "tests/governance/test_stage33_adversarial.py::test_substitution[stale generation-change4]",
+   "remaining_limit": ""
+  },
+  {
+   "case": "unauthorized state mutation",
+   "attack": "plain SQL on six tables without an approval",
+   "expected": "refused by the database",
+   "test": "tests/governance/test_stage33_adversarial.py::test_unauthorized_state_mutation",
+   "remaining_limit": "someone who may alter the file can remove the triggers first; then the hash chain and the witness are what is left"
+  },
+  {
+   "case": "unlimited fresh exams",
+   "attack": "ledger put back after an exam to draw another",
+   "expected": "refused; the exam stays in the witness's log",
+   "test": "tests/governance/test_stage33_adversarial.py::test_unlimited_exams",
+   "remaining_limit": "a new ledger with a new id starts again at 1; the witness's log shows it"
+  },
+  {
+   "case": "unverified adoption",
+   "attack": "self-chosen tasks, part of the exam, a worse candidate",
+   "expected": "refused; the better candidate is adopted",
+   "test": "tests/governance/test_stage33_adversarial.py::test_exam_of_the_adaptive_engine",
+   "remaining_limit": ""
+  },
+  {
+   "case": "valid authorization",
+   "attack": "approved proposal with a witness",
+   "expected": "adopted once, newest history known to the witness",
+   "test": "tests/governance/test_stage33_adversarial.py::test_valid_authorization",
+   "remaining_limit": ""
+  },
+  {
+   "case": "witness missing or false",
+   "attack": "seven ways",
+   "expected": "no adoption without a genuine, current answer",
+   "test": "tests/governance/test_stage33_adversarial.py::test_witness_missing_silent_or_false",
+   "remaining_limit": ""
+  },
+  {
+   "case": "wrong commit",
+   "attack": "approval used for something else, at execution and at adoption",
+   "expected": "both refused, incumbent unchanged",
+   "test": "tests/governance/test_stage33_adversarial.py::test_substitution[wrong commit-change5]",
+   "remaining_limit": ""
+  },
+  {
+   "case": "wrong parent",
+   "attack": "another parent, a future version, a parent receipt of something else",
+   "expected": "all refused",
+   "test": "tests/governance/test_stage33_adversarial.py::test_wrong_parent",
+   "remaining_limit": ""
+  },
+  {
+   "case": "wrong repository",
+   "attack": "approval used for something else, at execution and at adoption",
+   "expected": "both refused, incumbent unchanged",
+   "test": "tests/governance/test_stage33_adversarial.py::test_substitution[wrong repository-change6]",
+   "remaining_limit": ""
+  }
+ ]
+}

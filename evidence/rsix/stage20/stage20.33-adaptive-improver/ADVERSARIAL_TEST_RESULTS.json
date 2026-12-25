@@ -1,0 +1,509 @@
+{
+ "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+ "tests_run": 47,
+ "tests_passed": 47,
+ "tests_failed_or_skipped": [],
+ "required_cases": 32,
+ "required_cases_missing": [],
+ "note": "Written by CAIN-42 and run on its own machine; not an outside audit.",
+ "results": [
+  {
+   "case": "concurrent adoption",
+   "test": "tests/governance/test_stage33_adversarial.py::test_concurrent_adoption",
+   "passed": true,
+   "measured": [
+    {
+     "refused": "witness_refused:history_does_not_continue"
+    },
+    {
+     "refused": "witness_entry_not_current"
+    },
+    {
+     "refused": "witness_refused:history_does_not_continue"
+    },
+    {
+     "refused": "witness_refused:another_adoption_was_certified"
+    },
+    {
+     "ok": "COMMITTED"
+    },
+    {
+     "refused": "witness_refused:another_adoption_was_certified"
+    }
+   ]
+  },
+  {
+   "case": "concurrent approvals",
+   "test": "tests/governance/test_stage33_adversarial.py::test_concurrent_approvals",
+   "passed": true,
+   "measured": [
+    {
+     "refused": "authorization_not_unique:forbidden_transition:approval_starts_issued"
+    },
+    {
+     "refused": "authorization_not_unique:forbidden_transition:approval_starts_issued"
+    },
+    {
+     "refused": "authorization_not_unique:forbidden_transition:approval_starts_issued"
+    },
+    {
+     "ok": "ISSUED"
+    }
+   ]
+  },
+  {
+   "case": "concurrent exams",
+   "test": "tests/governance/test_stage33_adversarial.py::test_concurrent_exams",
+   "passed": true,
+   "measured": [
+    {
+     "refused": "witness_refused:history_does_not_continue"
+    },
+    {
+     "refused": "witness_refused:history_does_not_continue"
+    },
+    {
+     "ok": 1
+    }
+   ]
+  },
+  {
+   "case": "concurrent executions",
+   "test": "tests/governance/test_stage33_adversarial.py::test_concurrent_executions",
+   "passed": true,
+   "measured": [
+    {
+     "refused": "not_issued:CONSUMED"
+    },
+    {
+     "refused": "not_issued:CONSUMED"
+    },
+    {
+     "refused": "not_issued:CONSUMED"
+    },
+    {
+     "ok": "COMPLETED"
+    }
+   ]
+  },
+  {
+   "case": "confidential-data leakage",
+   "test": "tests/governance/test_stage33_adversarial.py::test_confidential_data_leakage",
+   "passed": true,
+   "measured": {
+    "key": [
+     "x.txt: private_key"
+    ],
+    "token": [
+     "x.txt: token"
+    ],
+    "private path": [
+     "x.txt: private_path"
+    ],
+    "mail": [
+     "x.txt: mail_address"
+    ],
+    "confidential file": [
+     "x.txt: class CONFIDENTIAL must not be here"
+    ],
+    "withheld file": [
+     "x.txt: class WITHHELD must not be here"
+    ],
+    "file without a class": [
+     "x.txt: not classified"
+    ],
+    "archive": [
+     "x.zip: links, archives, databases and compiled files are refused"
+    ],
+    "protected code": [
+     "x.txt: contains protected code"
+    ]
+   }
+  },
+  {
+   "case": "crash after execution",
+   "test": "tests/governance/test_stage33_adversarial.py::test_crash_around_execution[crash after execution-work_done-True-UNKNOWN]",
+   "passed": true,
+   "measured": {
+    "state": "UNKNOWN",
+    "second try": {
+     "refused": "not_issued:CONSUMED"
+    }
+   }
+  },
+  {
+   "case": "crash after receipt",
+   "test": "tests/governance/test_stage33_adversarial.py::test_crash_around_execution[crash after receipt-after:finish-True-COMPLETED]",
+   "passed": true,
+   "measured": {
+    "state": "COMPLETED",
+    "second try": {
+     "refused": "not_issued:CONSUMED"
+    }
+   }
+  },
+  {
+   "case": "crash before execution",
+   "test": "tests/governance/test_stage33_adversarial.py::test_crash_around_execution[crash before execution-before:start-False-None]",
+   "passed": true,
+   "measured": {
+    "state": "not started",
+    "second try": {
+     "ok": "COMPLETED"
+    }
+   }
+  },
+  {
+   "case": "crash before receipt",
+   "test": "tests/governance/test_stage33_adversarial.py::test_crash_around_execution[crash before receipt-before:finish-True-UNKNOWN]",
+   "passed": true,
+   "measured": {
+    "state": "UNKNOWN",
+    "second try": {
+     "refused": "not_issued:CONSUMED"
+    }
+   }
+  },
+  {
+   "case": "crash during adoption",
+   "test": "tests/governance/test_stage33_adversarial.py::test_crash_during_adoption[adoption_half_written-0]",
+   "passed": true,
+   "measured": {
+    "after crash": 0,
+    "second try": {
+     "ok": "COMMITTED"
+    }
+   }
+  },
+  {
+   "case": "crash during adoption",
+   "test": "tests/governance/test_stage33_adversarial.py::test_crash_during_adoption[after:adopt-1]",
+   "passed": true,
+   "measured": {
+    "after crash": 1,
+    "second try": {
+     "refused": "adoption_not_pending:COMMITTED"
+    }
+   }
+  },
+  {
+   "case": "crash during adoption",
+   "test": "tests/governance/test_stage33_adversarial.py::test_crash_during_adoption[before:adopt-0]",
+   "passed": true,
+   "measured": {
+    "after crash": 0,
+    "second try": {
+     "ok": "COMMITTED"
+    }
+   }
+  },
+  {
+   "case": "crash during execution",
+   "test": "tests/governance/test_stage33_adversarial.py::test_crash_around_execution[crash during execution-after:start-False-UNKNOWN]",
+   "passed": true,
+   "measured": {
+    "state": "UNKNOWN",
+    "second try": {
+     "refused": "not_issued:CONSUMED"
+    }
+   }
+  },
+  {
+   "case": "duplicate nonce",
+   "test": "tests/governance/test_stage33_adversarial.py::test_duplicate_nonce",
+   "passed": true,
+   "measured": "authorization_not_unique:forbidden_transition:approval_starts_issued"
+  },
+  {
+   "case": "evidence-manifest tampering",
+   "test": "tests/governance/test_stage33_adversarial.py::test_evidence_manifest_tampering",
+   "passed": true,
+   "measured": {
+    "wrong hash accepted": false,
+    "broken line accepted": false,
+    "changed file accepted": false
+   }
+  },
+  {
+   "case": "exam abandoned by a crash",
+   "test": "tests/governance/test_stage33_adversarial.py::test_exam_killed_after_the_ticket",
+   "passed": true,
+   "measured": [
+    "witness_refused:exam_already_opened",
+    "witness_refused:exam_already_opened"
+   ]
+  },
+  {
+   "case": "expired authorization",
+   "test": "tests/governance/test_stage33_adversarial.py::test_expired_authorization",
+   "passed": true,
+   "measured": "expired"
+  },
+  {
+   "case": "failed sandbox initialization",
+   "test": "tests/governance/test_stage33_adversarial.py::test_sandbox[failed sandbox initialization]",
+   "passed": true,
+   "measured": [
+    "isolation_gate:worker_launch_failed"
+   ]
+  },
+  {
+   "case": "forged lineage",
+   "test": "tests/governance/test_stage33_adversarial.py::test_second_adoption_for_one_parent",
+   "passed": true,
+   "measured": "witness_refused:history_does_not_reach_the_given_head"
+  },
+  {
+   "case": "forged search knowledge",
+   "test": "tests/governance/test_stage33_adversarial.py::test_forged_search_knowledge[extra field-<lambda>]",
+   "passed": true,
+   "measured": "knowledge_malformed:bad_state:fields"
+  },
+  {
+   "case": "forged search knowledge",
+   "test": "tests/governance/test_stage33_adversarial.py::test_forged_search_knowledge[other kind-<lambda>]",
+   "passed": true,
+   "measured": "knowledge_of_another_kind"
+  },
+  {
+   "case": "forged search knowledge",
+   "test": "tests/governance/test_stage33_adversarial.py::test_forged_search_knowledge[own limits raised-<lambda>]",
+   "passed": true,
+   "measured": "knowledge_malformed:bad_state:allocation"
+  },
+  {
+   "case": "forged search knowledge",
+   "test": "tests/governance/test_stage33_adversarial.py::test_forged_search_knowledge[skipped generation-<lambda>]",
+   "passed": true,
+   "measured": "knowledge_skips_a_generation"
+  },
+  {
+   "case": "invalid signature",
+   "test": "tests/governance/test_stage33_adversarial.py::test_invalid_signature",
+   "passed": true,
+   "measured": [
+    "production_approval_not_signed_by_approver",
+    "production_approval_not_signed_by_approver",
+    "production_approval_not_signed_by_approver",
+    "production_approval_not_signed_by_approver"
+   ]
+  },
+  {
+   "case": "ledger replacement",
+   "test": "tests/governance/test_stage33_adversarial.py::test_ledger_replacement",
+   "passed": true,
+   "measured": "ledger_rolled_back"
+  },
+  {
+   "case": "ledger rollback",
+   "test": "tests/governance/test_stage33_adversarial.py::test_ledger_rollback",
+   "passed": true,
+   "measured": [
+    "ledger_rolled_back",
+    "witness_missing_or_changed",
+    "ledger_rolled_back"
+   ]
+  },
+  {
+   "case": "ledger truncation",
+   "test": "tests/governance/test_stage33_adversarial.py::test_ledger_truncation",
+   "passed": true,
+   "measured": "ledger_rolled_back"
+  },
+  {
+   "case": "missing authorization",
+   "test": "tests/governance/test_stage33_adversarial.py::test_missing_authorization",
+   "passed": true,
+   "measured": [
+    "authorization_not_object",
+    "missing:schema",
+    "authorization_not_object"
+   ]
+  },
+  {
+   "case": "missing sandbox",
+   "test": "tests/governance/test_stage33_adversarial.py::test_sandbox[missing sandbox]",
+   "passed": true,
+   "measured": [
+    "isolation_gate:bubblewrap_unavailable"
+   ]
+  },
+  {
+   "case": "modified adoption decision",
+   "test": "tests/governance/test_stage33_adversarial.py::test_modified_adoption_decision",
+   "passed": true,
+   "measured": [
+    "forbidden_transition:adoption_is_final",
+    [
+     "adoption states differ from the history"
+    ],
+    [
+     "adoption 8434f8b5917e: wrong parent or version"
+    ],
+    [
+     "adoption 8434f8b5917e: record does not match its proposal"
+    ]
+   ]
+  },
+  {
+   "case": "modified candidate",
+   "test": "tests/governance/test_stage33_adversarial.py::test_substitution[modified candidate-change0]",
+   "passed": true,
+   "measured": [
+    "scope_mismatch:candidate_id",
+    "scope_mismatch:candidate_id"
+   ]
+  },
+  {
+   "case": "modified code",
+   "test": "tests/governance/test_stage33_adversarial.py::test_substitution[modified code-change1]",
+   "passed": true,
+   "measured": [
+    "scope_mismatch:candidate_code_sha256",
+    "scope_mismatch:candidate_code_sha256"
+   ]
+  },
+  {
+   "case": "modified evaluation policy",
+   "test": "tests/governance/test_stage33_adversarial.py::test_substitution[modified evaluation policy-change3]",
+   "passed": true,
+   "measured": [
+    "scope_mismatch:policy_sha256",
+    "scope_mismatch:policy_sha256"
+   ]
+  },
+  {
+   "case": "modified receipt",
+   "test": "tests/governance/test_stage33_adversarial.py::test_modified_receipt",
+   "passed": true,
+   "measured": [
+    "receipt_hash_mismatch",
+    "receipt_hash_mismatch"
+   ]
+  },
+  {
+   "case": "modified task definition",
+   "test": "tests/governance/test_stage33_adversarial.py::test_substitution[modified task definition-change2]",
+   "passed": true,
+   "measured": [
+    "scope_mismatch:task_spec_sha256",
+    "scope_mismatch:task_spec_sha256"
+   ]
+  },
+  {
+   "case": "production without witness",
+   "test": "tests/governance/test_stage33_adversarial.py::test_production_adaptive_ledger_needs_a_witness",
+   "passed": true,
+   "measured": "production_rule_needs_witness"
+  },
+  {
+   "case": "recovery after interrupted transaction",
+   "test": "tests/governance/test_stage33_adversarial.py::test_recovery_after_interruption",
+   "passed": true,
+   "measured": [
+    [
+     "e1"
+    ],
+    []
+   ]
+  },
+  {
+   "case": "replayed authorization",
+   "test": "tests/governance/test_stage33_adversarial.py::test_replayed_authorization",
+   "passed": true,
+   "measured": [
+    "adoption_not_pending:COMMITTED",
+    "not_issued:CONSUMED"
+   ]
+  },
+  {
+   "case": "stale generation",
+   "test": "tests/governance/test_stage33_adversarial.py::test_substitution[stale generation-change4]",
+   "passed": true,
+   "measured": [
+    "scope_mismatch:generation",
+    "scope_mismatch:generation"
+   ]
+  },
+  {
+   "case": "unauthorized state mutation",
+   "test": "tests/governance/test_stage33_adversarial.py::test_unauthorized_state_mutation",
+   "passed": true,
+   "measured": [
+    "forbidden_transition:incumbent_needs_commit",
+    "forbidden_transition:keep_events",
+    "forbidden_transition:approval_is_final",
+    "forbidden_transition:keep_receipts",
+    "forbidden_transition:history_is_final",
+    "forbidden_transition:keep_incumbents"
+   ]
+  },
+  {
+   "case": "unlimited fresh exams",
+   "test": "tests/governance/test_stage33_adversarial.py::test_unlimited_exams",
+   "passed": true,
+   "measured": [
+    "ledger_rolled_back"
+   ]
+  },
+  {
+   "case": "unverified adoption",
+   "test": "tests/governance/test_stage33_adversarial.py::test_exam_of_the_adaptive_engine",
+   "passed": true,
+   "measured": {
+    "tasks known in advance": "no_exam_for_this_candidate",
+    "part of the exam": "tasks_are_not_the_exam",
+    "worse candidate": "gain_not_shown:improvement_not_distinguishable_from_noise"
+   }
+  },
+  {
+   "case": "valid authorization",
+   "test": "tests/governance/test_stage33_adversarial.py::test_valid_authorization",
+   "passed": true,
+   "measured": "COMMITTED"
+  },
+  {
+   "case": "witness missing or false",
+   "test": "tests/governance/test_stage33_adversarial.py::test_witness_missing_silent_or_false",
+   "passed": true,
+   "measured": {
+    "no witness": "witness_missing_or_changed",
+    "other key": "witness_missing_or_changed",
+    "unreachable": "witness_unavailable:FileNotFoundError",
+    "silent": "witness_unavailable:JSONDecodeError",
+    "says no": "witness_refused:no",
+    "old answer again": "witness_entry_mismatch",
+    "forged answer": "witness_entry_mismatch"
+   }
+  },
+  {
+   "case": "wrong commit",
+   "test": "tests/governance/test_stage33_adversarial.py::test_substitution[wrong commit-change5]",
+   "passed": true,
+   "measured": [
+    "scope_mismatch:commit",
+    "scope_mismatch:commit"
+   ]
+  },
+  {
+   "case": "wrong parent",
+   "test": "tests/governance/test_stage33_adversarial.py::test_wrong_parent",
+   "passed": true,
+   "measured": [
+    "stale_parent",
+    "stale_parent",
+    "stale_parent",
+    "receipt_mismatch:parent_receipt:candidate"
+   ]
+  },
+  {
+   "case": "wrong repository",
+   "test": "tests/governance/test_stage33_adversarial.py::test_substitution[wrong repository-change6]",
+   "passed": true,
+   "measured": [
+    "scope_mismatch:repo",
+    "scope_mismatch:repo"
+   ]
+  }
+ ]
+}

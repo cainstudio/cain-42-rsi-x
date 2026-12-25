@@ -1,0 +1,129 @@
+{
+ "stage": "20.33",
+ "code_commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+ "not_included": {
+  "EXPERIMENT_PREREGISTRATION.json": "nothing was frozen for a confirmatory test"
+ },
+ "files": {
+  "ADVERSARIAL_TEST_MATRIX.json": {
+   "sha256": "4c50ddfd3f2e8768a1e8732055cfd1d6eb65d20e627ece3bbffd13b0229330e9",
+   "bytes": 13819
+  },
+  "ADVERSARIAL_TEST_RESULTS.json": {
+   "sha256": "c8f8ac00ffdbe41a17702ec79e8cb0f72343251ead22cc7b25f16cdb55ab9ef1",
+   "bytes": 14067
+  },
+  "BASELINE.json": {
+   "sha256": "0544ca0326602b688cc3d2e184b04c51c58183f04307279b91246b766e1aa750",
+   "bytes": 13416
+  },
+  "DESIGNS.md": {
+   "sha256": "870ba347b4a66bfd737f9d7b04a4467ea966a3772d8527b34c63cf88b3edb8fd",
+   "bytes": 1948
+  },
+  "DISCLOSURE.json": {
+   "sha256": "05a0dbe94312ac24068335952eca86ac86e941e3244660e7e8f3c1178758587e",
+   "bytes": 1211
+  },
+  "EXPLORATION_PLAN.md": {
+   "sha256": "0f032964fb378e163a078fb7dd3706432671ddb93c66a54faa2d24684e7d1063",
+   "bytes": 2763
+  },
+  "GOVERNANCE_SECURITY_AUDIT.md": {
+   "sha256": "d84f5665553a8ce3b47dd1b7b5e850891ff5373a26d8f22f69dcc8220ad7f238",
+   "bytes": 2198
+  },
+  "IMPROVEMENT_LINEAGE.json": {
+   "sha256": "e3e70a0127d7e3eea025f0f17258b83153d07e6f6dc6f17a0bd7ebba9e4a3822",
+   "bytes": 5456
+  },
+  "IP_DISCLOSURE_POLICY.md": {
+   "sha256": "6778b7ad3c951bb1dd1a931705dee3c6573511bb9cc6731d1fe22c5c7ed30c9d",
+   "bytes": 1185
+  },
+  "LIMITATIONS.md": {
+   "sha256": "0c1df40bbd23b3aa9791aa49b99bd977be45f751b9c39e7074ede391b91934d8",
+   "bytes": 790
+  },
+  "M2_OWNER_DECISION_RECORD.md": {
+   "sha256": "8bbd985bbffabd1b1b0f6b4fa4489e9b4e5cfff656ac3b1cf2316ba54b358472",
+   "bytes": 1400
+  },
+  "M3_EXPLORATORY_RESULTS.md": {
+   "sha256": "609f95395c5880d7ab944c10679b8f8f2888486c12c2fa9747e086401ddee68c",
+   "bytes": 2700
+  },
+  "M3_IMPROVER_ARCHITECTURE.md": {
+   "sha256": "1ccfd097d846c58e61a9fd1d27f8832272ba35d55e615304b0a8026b585a2f5c",
+   "bytes": 2012
+  },
+  "RAW_EXPERIMENT_RESULTS.json": {
+   "sha256": "1fb5867c19fc308a7dfad11a9dc0d6c6494981fbaee638577e63108809c6254d",
+   "bytes": 9151
+  },
+  "REPRODUCIBILITY.md": {
+   "sha256": "067059862d1023efa1784b798342bf32ca0e56e4a62570b63d224e07d817eca6",
+   "bytes": 1378
+  },
+  "STAGE20_33_FINAL_REPORT.md": {
+   "sha256": "943c9b2267cb7150d076b97bc3e6899a3f2fe9a6b2f19e8bc4cf76a4bf1b2399",
+   "bytes": 3460
+  },
+  "THREAT_MODEL.md": {
+   "sha256": "d3f5a8785ce5e0eea6bb1b9d6e1771251b1e55fe98d4c86f3bc080a7d003c8be",
+   "bytes": 1405
+  },
+  "adaptive-run-ledger.json.gz": {
+   "sha256": "4ec76e92d59205ef8d287483ceb4a0a6419807c6e1129d21bba789825b5050f5",
+   "bytes": 82293
+  },
+  "adversarial_results.py": {
+   "sha256": "935282006be187a7501766014fa5a0f0cf3f0ed1655abc706de7a1be43721b8b",
+   "bytes": 3556
+  },
+  "build_manifest.py": {
+   "sha256": "7c860e5ddbc6eb479885e4c1562141e2aa77a248304446be6b1efa219b5f02de",
+   "bytes": 1882
+  },
+  "dev-A.json": {
+   "sha256": "66577acf59b1e47401ae1659a7e14c95e82fd6399f1fa29a4742ef20a229be5f",
+   "bytes": 152605
+  },
+  "dev-A.txt": {
+   "sha256": "5369c1072f4d9bf573d08ef1ef644b78f2100da80446ec6cdecbe83b95d2e7ab",
+   "bytes": 2529
+  },
+  "dev-B.json": {
+   "sha256": "ff305a0f98213a32349b26c9e8f5dbc2bbfc0a5f06dfb15d9f0ef6e02b3b5716",
+   "bytes": 309691
+  },
+  "dev-B.txt": {
+   "sha256": "3465ea7e6901ee12da89ad5046888710c5b6649dcb5820def5c845da63c4028c",
+   "bytes": 2529
+  },
+  "explore.py": {
+   "sha256": "0fcd708b4b6d430c398693920c3d79c6261256685cdc6e953e3ffce069ec9ef5",
+   "bytes": 5515
+  },
+  "fresh-1.json": {
+   "sha256": "ed12bad7f56966112615879ee470fb04a94bb700859750d434cbcfb782e00a61",
+   "bytes": 464679
+  },
+  "fresh-1.txt": {
+   "sha256": "9e213128c9095016c2ae0747c2e893b66199130d49612695be87a45b6b6523f8",
+   "bytes": 2530
+  },
+  "record_run.py": {
+   "sha256": "da0ed1b4387c73f7903c7c05be601ec0653da65e490bfa17d9b424c4233a83ec",
+   "bytes": 3681
+  },
+  "witness-log.jsonl": {
+   "sha256": "f91412997406df81bf630b26913bfda07cd0de92ceebc31db4f79e7104840d54",
+   "bytes": 11884
+  },
+  "witness.pub": {
+   "sha256": "23989244c047b4af769c712213ddc4298edc76deb40f2d11cd300956b72dd10d",
+   "bytes": 113
+  }
+ }
+}
