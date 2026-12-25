@@ -379,6 +379,16 @@ class AuthorizationLedger:
                 payload_json TEXT NOT NULL
             )
         """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS adoption_transitions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                adoption_id TEXT,
+                receipt_hash TEXT,
+                state TEXT NOT NULL,
+                detail TEXT,
+                ts INTEGER NOT NULL
+            )
+        """)
 
     def commit_verified_adoption(self, *, adoption_authorization: Dict[str, Any], receipt: Dict[str, Any],
                                  candidate_id: str, candidate_code_sha256: str, task_spec_sha256: str,
@@ -413,23 +423,37 @@ class AuthorizationLedger:
         with self._conn() as conn:
             conn.execute("BEGIN IMMEDIATE")
             self._ensure_adoptions_table(conn)
+            conn.execute("INSERT INTO adoption_transitions (adoption_id,receipt_hash,state,detail,ts) VALUES (?,?,?,?,?)",
+                         (adoption_id, receipt_hash, "RECEIPT_VERIFIED", "binding_validated", now_i))
             row = conn.execute("SELECT status, auth_hash FROM authorizations WHERE authorization_id=?", (auth["authorization_id"],)).fetchone()
             if row is None:
+                conn.execute("INSERT INTO adoption_transitions (adoption_id,receipt_hash,state,detail,ts) VALUES (?,?,?,?,?)",
+                             (adoption_id, receipt_hash, "REJECTED", "authorization_not_registered", now_i))
                 conn.rollback(); raise AdoptionError("authorization_not_registered")
             if row["auth_hash"] != auth["authorization_hash"]:
+                conn.execute("INSERT INTO adoption_transitions (adoption_id,receipt_hash,state,detail,ts) VALUES (?,?,?,?,?)",
+                             (adoption_id, receipt_hash, "REJECTED", "auth_hash_mismatch", now_i))
                 conn.rollback(); raise AdoptionError("auth_hash_mismatch")
             if row["status"] != "CONSUMED":
+                conn.execute("INSERT INTO adoption_transitions (adoption_id,receipt_hash,state,detail,ts) VALUES (?,?,?,?,?)",
+                             (adoption_id, receipt_hash, "REJECTED", f"authorization_not_consumed:{row['status']}", now_i))
                 conn.rollback(); raise AdoptionError(f"authorization_not_consumed:{row['status']}")
+            conn.execute("INSERT INTO adoption_transitions (adoption_id,receipt_hash,state,detail,ts) VALUES (?,?,?,?,?)",
+                         (adoption_id, receipt_hash, "ADOPTION_PENDING", "auth_consumed_verified", now_i))
             try:
                 conn.execute("""INSERT INTO adoptions
                     (adoption_id,receipt_hash,authorization_id,candidate_id,candidate_code_sha256,task_spec_sha256,policy_sha256,generation,parent_generation,status,committed_at,payload_json)
                     VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
                     (adoption_id, receipt_hash, auth["authorization_id"], candidate_id, candidate_code_sha256, task_spec_sha256, policy_sha256,
                      json.dumps(generation), json.dumps(parent_generation), "ADOPTION_COMMITTED", now_i, json.dumps(decision, sort_keys=True, default=str)))
+                conn.execute("INSERT INTO adoption_transitions (adoption_id,receipt_hash,state,detail,ts) VALUES (?,?,?,?,?)",
+                             (adoption_id, receipt_hash, "ADOPTION_COMMITTED", "committed", now_i))
                 conn.execute("INSERT INTO transitions (authorization_id, transition, status, detail, ts) VALUES (?,?,?,?,?)",
                              (auth["authorization_id"], "ADOPTION_COMMIT", "OK", adoption_id, now_i))
                 conn.commit()
             except sqlite3.IntegrityError as e:
+                conn.execute("INSERT INTO adoption_transitions (adoption_id,receipt_hash,state,detail,ts) VALUES (?,?,?,?,?)",
+                             (adoption_id, receipt_hash, "REJECTED", f"duplicate_or_conflict:{e}", now_i))
                 conn.rollback(); raise AdoptionError(f"duplicate_or_conflict:{e}") from e
         return {"adoption_id": adoption_id, "status": "ADOPTION_COMMITTED", "receipt_hash": receipt_hash}
 
@@ -669,6 +693,15 @@ class AdoptionLedger:
                 conn.rollback()
                 raise AdoptionError(f"duplicate_or_conflict:{e}") from e
         return {"adoption_id": adoption_id, "status": "ADOPTION_COMMITTED", "receipt_hash": receipt_hash}
+
+    def mark_adoption_recovery_required(self, *, adoption_id: str, receipt_hash: str, detail: str) -> None:
+        now_i=_now()
+        with self._conn() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            self._ensure_adoptions_table(conn)
+            conn.execute("INSERT INTO adoption_transitions (adoption_id,receipt_hash,state,detail,ts) VALUES (?,?,?,?,?)",
+                         (adoption_id, receipt_hash, "RECOVERY_REQUIRED", detail, now_i))
+            conn.commit()
 
     def get_by_receipt(self, receipt_hash: str):
         with self._conn() as conn:
