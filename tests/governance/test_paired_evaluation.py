@@ -43,7 +43,7 @@ def test_average_score_is_the_same_as_without_pairing():
     assert abs(statistics.fmean(d)) < 3.5 * statistics.stdev(d) / len(d) ** .5
 
 
-def rows(values): return [{"uid": str(i), "domain": "ABC"[i % 3], "quality": v} for i, v in enumerate(values)]
+def rows(values): return [{"uid": str(i), "domain": GATE_V2["domains"][i // 240], "quality": v} for i, v in enumerate(values)]
 
 
 def test_gate_refuses_a_copy_and_any_other_task_count():
@@ -51,6 +51,9 @@ def test_gate_refuses_a_copy_and_any_other_task_count():
     better = [{**r, "quality": r["quality"] + .05 + rng.uniform(-.1, .1)} for r in parent]
     assert not paired_gate(parent, parent, GATE_V2)["eligible"]
     assert paired_gate(better, parent, GATE_V2)["eligible"]
+    lucky = [{**r, "quality": r["quality"] + (.05 if i % 5 == 0 else -.0035)} for i, r in enumerate(parent)]
+    assert paired_gate(better, parent, GATE_V2, 50)["eligible"] and paired_gate(lucky, parent, GATE_V2, 1)["z"] < paired_gate(lucky, parent, GATE_V2, 9)["z"]
+    assert paired_gate(better[:240] * 1, parent[:240], GATE_V2)["reason"] == "wrong_task_count"  # a family left out
     for n in (0, 3, 717, 719):
         assert paired_gate(better[:n], parent[:n], GATE_V2)["reason"] == "wrong_task_count"
 
@@ -61,8 +64,9 @@ def test_offline_verifier_computes_the_same_gate():
     for shift in (-.02, 0, .005, .01, .02, .03):
         for _ in range(5):
             new = [{**r, "quality": r["quality"] + shift + rng.gauss(0, .27)} for r in parent]
-            eligible = paired_gate(new, parent, GATE_V2)["eligible"]; results.add(eligible)
-            assert eligible == (gate_problem("paired_gate.v2", receipt(new), receipt(parent)) is None)
+            for attempt in (1, 2, 7):
+                eligible = paired_gate(new, parent, GATE_V2, attempt)["eligible"]; results.add(eligible)
+                assert eligible == (gate_problem("paired_gate.v2", receipt(new), receipt(parent), attempt) is None)
     assert results == {True, False}
     assert gate_problem("paired_gate.v2", receipt(new, None), receipt(parent)) == "wrong pairing"
 

@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 from improver.evaluation_engine import evaluator
 from improver.evaluation_engine.evaluator import make_task_suite, DOMAINS
 from improver.evaluation_engine.security_profile import make_receipt
-from improver.governance.authorization import (
+from improver.governance.authorization import (EXAM, exam_scope, exam_tasks,
     ADOPT, GENESIS, ApprovalDenied, AuthorizationError, AuthorizationLedger, LocalDevApprover, SignedApprover,
     adoption_scope, genesis_scope, make_proposal, production_requested)
 from improver.improvement_engine import engine as race_engine, memory as search_memory
@@ -225,7 +225,7 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
             except Exception:
                 pass
     incumbent = copy.deepcopy(parent_mech)
-    race = gate = None
+    race = gate = exam = None
     inc_dev = evaluate(incumbent, dev, discovery_seeds)["mean_quality"] if engine == "legacy" else None
     budget = int(parent_policy["discovery_budget"])
     inv_quota = int(parent_policy["invention_quota"])
@@ -254,9 +254,16 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
                                     oracle_budget=parent_policy.get("eval_budget", 16))
         best, history, best_dev = race["best"], race["history"], race["dev_gain"]
         invented = [best] if best is not incumbent else []
-        hold = make_task_suite(f"{salt}_g{gen}_gate", "hold", per_domain=gate_rule["tasks_per_domain"],
-                               budget=parent_policy.get("eval_budget", 16))
         hold_seeds = [seeds[0]]
+        if engine == "race":
+            hold = make_task_suite(f"{salt}_g{gen}_gate", "hold", per_domain=gate_rule["tasks_per_domain"],
+                                   budget=parent_policy.get("eval_budget", 16))
+        elif best is not incumbent:  # the candidate is fixed now; only then does the ledger draw its exam
+            if parent_policy["eval_budget"] != gate_rule["pulls"]:
+                raise ValueError("policy_and_gate_use_different_pull_budgets")
+            scope = exam_scope(best, policy_sha256=policy_sha, repo=_repo(), commit=evaluator.current_commit(), **lineage_args)
+            exam = ledger.open_exam(best, governance.approve(EXAM, scope, best), **scope)
+            hold, hold_seeds, _ = exam_tasks(exam)
     else:
         # adaptive: evaluate inventions first, then generate in batches using selector feedback
         invented = invent_mechanisms(rng, inv_quota, salt=f"g{gen}")
@@ -277,7 +284,7 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
     best_hold, parent_hold = best_result["mean_quality"], parent_result["mean_quality"]
     if race is not None:
         gate = paired_gate(best_result["execution_receipt"]["result"]["rows"],
-                           parent_result["execution_receipt"]["result"]["rows"], gate_rule)
+                           parent_result["execution_receipt"]["result"]["rows"], gate_rule, exam["attempt"] if exam else 1)
     mechanism_eligible = (best_hold > parent_hold if gate is None else gate["eligible"]) and not (
         best_result["n_failures"] or parent_result["n_failures"])
 
@@ -440,7 +447,7 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
         "primary_metric":"sealed_mean_quality (mean task quality, higher better, normalized by task best)",
         "secondary":["improvement_over_baseline","second_order_policy_yield","invention_accept_rate","transfer_mean_quality","regressions"],
         "seeds":seeds,"discovery_seeds":discovery_seeds,
-        "fixed_budgets":{"solver_oracle_budget_per_task":16,"discovery_budget_per_generation":24,"policy_discovery_budget":24,"meta_policy_candidates":6},
+        "fixed_budgets":{"solver_oracle_budget_per_task":GATES.get(RULE_OF_ENGINE[engine], {}).get("pulls", 16),"discovery_budget_per_generation":24,"policy_discovery_budget":24,"meta_policy_candidates":6},
         "controls":["frozen_g0_baseline","random_search_same_budget","no_inheritance_ablation","frozen_policy_ablation"],
         "confounds_disclosed":["constructed_synthetic_tasks","small_scale","human_authored_grammar_and_evaluator","no_external_replication"],
         "accept_rule":"mechanism adopted if holdout quality > incumbent holdout quality; policy adopted if meta-hold discovery yield > parent"
@@ -448,10 +455,13 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
 
     # ---- G0 baseline ----
     g0_mech = copy.deepcopy(BASELINE_MECHANISM)
-    g0_policy = baseline_policy()
+    pulls = GATES.get(RULE_OF_ENGINE[engine], {}).get("pulls", 16)  # version 2 of the gate examines with 32
+    def first_policy():
+        return {**baseline_policy(), "eval_budget": pulls}
+    g0_policy = first_policy()
     g0_dir = outdir/"generations/G0"
     g0_dir.mkdir(parents=True, exist_ok=True)
-    sealed0 = make_task_suite(f"{salt}_sealed","sealed",5,16)
+    sealed0 = make_task_suite(f"{salt}_sealed","sealed",5,pulls)
     g0_eval = evaluate_mechanism(g0_mech, sealed0, seeds)
     jdump(g0_dir/"config.json", {"generation":0,"policy":g0_policy,"mechanism":g0_mech,"note":"frozen baseline"})
     jdump(g0_dir/"policy_before.json", g0_policy)
@@ -481,7 +491,7 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
         print(f" G{gen}: sealed={r['manifest']['sealed_quality_mean']:.4f} delta_vs_parent={r['manifest']['delta_vs_parent_sealed']:+.4f} mech_adopted={r['manifest']['mechanism_adopted']} policy_adopted={r['manifest']['policy_adopted']}")
 
     # ---- cross-generation comparison (same sealed suite, equal compute) ----
-    sealed = make_task_suite(f"{salt}_sealed","sealed",5,16)
+    sealed = make_task_suite(f"{salt}_sealed","sealed",5,pulls)
     gen_scores = {}
     gen_mechs = {}
     gen_policies = {}
@@ -517,8 +527,8 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
     rand_scores = []
     for sidx, s in enumerate(seeds):
         rng = random.Random(1000+sidx)
-        tasks_dev = make_task_suite(f"{salt}_rand_dev_{sidx}","dev",4,16)
-        tasks_sealed = make_task_suite(f"{salt}_sealed","sealed",5,16)
+        tasks_dev = make_task_suite(f"{salt}_rand_dev_{sidx}","dev",4,pulls)
+        tasks_sealed = make_task_suite(f"{salt}_sealed","sealed",5,pulls)
         # random search: same number of candidates as G1-G5 total? compare per-generation budget.
         best = copy.deepcopy(BASELINE_MECHANISM); best_sc = evaluate_mechanism(best, tasks_dev, [7])["mean_quality"]
         for _ in range(24): # same discovery budget as one generation
@@ -534,11 +544,11 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
     # ---- frozen-policy ablation (no second-order) ----
     print("=== Ablation: frozen policy (no self-mod) ===")
     frozen = []
-    mech_f = copy.deepcopy(BASELINE_MECHANISM); pol_f = baseline_policy()
+    mech_f = copy.deepcopy(BASELINE_MECHANISM); pol_f = first_policy()
     for gen in range(1,6):
         rng = random.Random(hashlib.sha256(f"frozen{gen}|{salt}".encode()).hexdigest())
-        dev = make_task_suite(f"{salt}_g{gen}","dev",4,16)
-        hold = make_task_suite(f"{salt}_g{gen}","hold",4,16)
+        dev = make_task_suite(f"{salt}_g{gen}","dev",4,pulls)
+        hold = make_task_suite(f"{salt}_g{gen}","hold",4,pulls)
         invented = invent_mechanisms(rng, pol_f["invention_quota"], salt=f"fg{gen}")
         pool = generate_candidates(mech_f, rng, n=pol_f["discovery_budget"]-len(invented), policy=pol_f) + invented
         inc = mech_f; inc_dev = evaluate_mechanism(inc, dev, discovery_seeds)["mean_quality"]
@@ -557,11 +567,11 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
     no_inh = []
     for gen in range(1,6):
         rng = random.Random(hashlib.sha256(f"noinh{gen}|{salt}".encode()).hexdigest())
-        dev = make_task_suite(f"{salt}_g{gen}","dev",4,16)
-        hold = make_task_suite(f"{salt}_g{gen}","hold",4,16)
+        dev = make_task_suite(f"{salt}_g{gen}","dev",4,pulls)
+        hold = make_task_suite(f"{salt}_g{gen}","hold",4,pulls)
         # always start from G0
         invented = invent_mechanisms(rng, 4, salt=f"ni{gen}")
-        pool = generate_candidates(BASELINE_MECHANISM, rng, n=20, policy=baseline_policy()) + invented
+        pool = generate_candidates(BASELINE_MECHANISM, rng, n=20, policy=first_policy()) + invented
         inc = copy.deepcopy(BASELINE_MECHANISM); inc_dev = evaluate_mechanism(inc, dev, discovery_seeds)["mean_quality"]
         for cand in pool:
             sc = evaluate_mechanism(cand, dev, discovery_seeds)["mean_quality"]
@@ -576,7 +586,7 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
     print("=== Second-order experiment ===")
     # compare discovery yield of G0 policy vs G5 policy on fresh meta-tasks
     meta_test_salt = f"{salt}_meta_test_final"
-    g0_pol = baseline_policy(); g5_pol = gen_policies[5]
+    g0_pol = first_policy(); g5_pol = gen_policies[5]
     g0_yields=[]; g5_yields=[]
     for k in range(10):
         sy = f"{meta_test_salt}_{k}"
@@ -615,7 +625,7 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
     rand_transfer = []
     for sidx, s in enumerate(seeds):
         rng = random.Random(2000+sidx)
-        dev = make_task_suite(f"{salt}_rand_dev_{sidx}","dev",4,16)
+        dev = make_task_suite(f"{salt}_rand_dev_{sidx}","dev",4,pulls)
         best = copy.deepcopy(BASELINE_MECHANISM); best_sc = evaluate_mechanism(best, dev, [7])["mean_quality"]
         for _ in range(24):
             cand = {"id":f"rt_{_}","kind":"param","strategy":rng.choice(["epsilon_greedy","ucb","thompson","successive_halving"]),
@@ -624,7 +634,7 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
             if sc > best_sc: best, best_sc = cand, sc
         rand_transfer.append(evaluate_mechanism(best, transfer_tasks, [s])["mean_quality"])
     jdump(outdir/"experiments/transfer/transfer_results.json", {
-        "note":"Transfer uses unseen split and different oracle budget (24 vs 16). Constructed tasks; not real-world transfer.",
+        "note":f"Transfer uses unseen split and different oracle budget (24 vs {pulls}). Constructed tasks; not real-world transfer.",
         "g_scores":transfer,"random_control_mean":mean(rand_transfer),"random_control_per_seed":rand_transfer,
         "g5_vs_g0_delta": transfer[-1]["transfer_mean_quality"]-transfer[0]["transfer_mean_quality"]})
     write_csv(outdir/"experiments/transfer/transfer_results.csv", transfer)

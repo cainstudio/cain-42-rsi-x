@@ -8,7 +8,7 @@ It cannot find: a ledger rewritten as a whole by someone who can write the file 
 copy kept elsewhere), a removed end of the history without that copy, or a wrong claim made by the program that wrote
 the receipts. In a local-dev ledger the program approved itself.
 """
-import argparse, gzip, hashlib, json, math, subprocess, sys, tempfile
+import argparse, gzip, hashlib, json, math, random, statistics, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -66,9 +66,28 @@ def check_program_receipt(r, scope, where, say):
 
 
 GATES = {"paired_gate.v1": (20, 0.10, None), "paired_gate.v2": (240, 0.05, "paired.v1")}  # tasks per domain, allowed domain loss, pairing
+FAMILIES = {"REPAIR": (24, 0.25), "MATH": (32, 0.35), "CAUSAL": (20, 0.30)}  # arms, noise
 
 
-def gate_problem(rule, new, old):
+def exam_spec(seed):
+    """The tasks of an exam, generated again from its seed. Written separately from the program's own generator."""
+    tasks = []
+    for domain, (n, noise) in FAMILIES.items():
+        for i in range(240):
+            r = random.Random(int.from_bytes(hashlib.sha256(f"task|{domain}|{seed}|exam|{i}".encode()).digest()[:8], "big"))
+            q = [r.random() * 0.3 for _ in range(n)]
+            best = r.randrange(n)
+            q[best] = 0.85 + r.random() * 0.15
+            for j in r.sample(range(n), k=max(2, n // 6)):
+                q[j] = max(q[j], 0.45 + r.random() * 0.25)
+            tasks.append({"uid": hashlib.sha256(f"{domain}|{seed}|exam|{i}".encode()).hexdigest()[:16], "domain": domain,
+                          "n": n, "qualities": q, "noise": noise, "budget": 32})
+    uids = [t["uid"] for t in tasks]
+    return uids, sha({"pairing": "paired.v1", "n_tasks": len(tasks), "seeds": [0], "task_uids_sha256": sha(uids), "purpose": "holdout",
+                      "task_contents_sha256": sha(tasks), "task_domains": sorted(FAMILIES)})
+
+
+def gate_problem(rule, new, old, attempt=1):
     """The paired gate, written again here so that it is checked without the program's own code."""
     size, loss, pairing = GATES[rule]
     a, b = new["result"]["rows"], old["result"]["rows"]
@@ -79,12 +98,13 @@ def gate_problem(rule, new, old):
     by_domain = {}
     for x, y in zip(a, b):
         by_domain.setdefault(x["domain"], []).append(x["quality"] - y["quality"])
-    if any(len(v) != size for v in by_domain.values()):
+    if set(by_domain) != set(FAMILIES) or any(len(v) != size for v in by_domain.values()):
         return "wrong number of tasks"
     every = [d for v in by_domain.values() for d in v]
     mean = sum(every) / len(every)
     error = math.sqrt(sum((d - mean) ** 2 for d in every) / (len(every) - 1) / len(every))
-    if not mean - 1.645 * error > 0:
+    z = 1.645 if rule == "paired_gate.v1" else statistics.NormalDist().inv_cdf(1 - 0.05 / (attempt * (attempt + 1)))
+    if not mean - z * error > 0:
         return "gain is not distinguishable from noise"
     if min(sum(v) / len(v) for v in by_domain.values()) < -loss:
         return "too large a loss in one domain"
@@ -122,8 +142,8 @@ def verify(export, expected_head=None):
                 say(f"approval {row['authorization_id']}: made for another ledger")
             if meta["mode"] == "production" and not signed(meta["approver_public_key"], a):
                 say(f"approval {row['authorization_id']}: not signed by the approver")
-            used = [e for e in events if e["event"] in ("START", "ADOPT", "GENESIS", "REVOKE") and e["authorization"] == row["auth_hash"]]
-            want = {"START": "CONSUMED", "ADOPT": "CONSUMED", "GENESIS": "CONSUMED", "REVOKE": "REVOKED"}[used[0]["event"]] if used else "ISSUED"
+            used = [e for e in events if e["event"] in ("START", "ADOPT", "GENESIS", "REVOKE", "EXAM") and e["authorization"] == row["auth_hash"]]
+            want = {"START": "CONSUMED", "ADOPT": "CONSUMED", "GENESIS": "CONSUMED", "EXAM": "CONSUMED", "REVOKE": "REVOKED"}[used[0]["event"]] if used else "ISSUED"
             if len(used) > 1:
                 say(f"approval {row['authorization_id']}: used more than once")
             if row["status"] != want:
@@ -191,6 +211,23 @@ def verify(export, expected_head=None):
                 say(f"event {e['seq']}: decided before it was proposed")
             if e["event"] in done:
                 done[e["event"]].add(e.get("execution_id") or e.get("proposal") or (e.get("receipt") if e.get("ok") else None))
+        exams, versions = {}, {0: next((e["config_sha256"] for e in of("GENESIS") if e["kind"] == "MECHANISM"), None)}
+        for e in events:
+            if e["event"] == "ADOPT" and e["kind"] == "MECHANISM":
+                versions[e["version"]] = e["config_sha256"]
+            if e["event"] != "EXAM":
+                continue
+            where, key = f"exam at event {e['seq']}", (e["parent_version"], e["candidate_sha256"])
+            a = next((a for _, a in auths.values() if a["authorization_hash"] == e["authorization"]), None)
+            if not a or a["action"] != "OPEN_EXAM" or a["scope"]["candidate_code_sha256"] != e["candidate_sha256"]:
+                say(f"{where}: no matching approval")
+            elif meta["mode"] == "production" and e["seed"] != hashlib.sha256((a["authorization_hash"] + a["signature"]).encode()).hexdigest():
+                say(f"{where}: seed does not follow from the approver's signature")
+            if e["parent_version"] != max(versions) or e["parent_sha256"] != versions[max(versions)]:
+                say(f"{where}: wrong parent")
+            if key in exams or e["attempt"] != 1 + sum(v == e["parent_version"] for v, _ in exams):
+                say(f"{where}: attempts not counted correctly")
+            exams[key] = e
         for e in of("ADOPT"):
             where, row = f"adoption {e['proposal'][:12]}", adoptions.get(e["proposal"])
             if not row:
@@ -227,8 +264,13 @@ def verify(export, expected_head=None):
                 say(f"{where}: candidate_receipt is about another candidate")
             if not pair[0]["result"]["mean_quality"] > pair[1]["result"]["mean_quality"]:
                 say(f"{where}: receipts show no gain")
-            if p["rule"] in GATES and gate_problem(p["rule"], *pair):
-                say(f"{where}: {gate_problem(p['rule'], *pair)}")
+            exam = exams.get((p["parent_version"], p["candidate_sha256"]))
+            if p["rule"] == "paired_gate.v2":
+                uids, spec = exam_spec(exam["seed"]) if exam else (None, None)
+                if not exam or p["task_spec_sha256"] != spec or any([x["uid"] for x in r["result"]["rows"]] != uids for r in pair):
+                    say(f"{where}: its tasks are not the exam drawn for it")
+            if p["rule"] in GATES and (problem := gate_problem(p["rule"], *pair, exam["attempt"] if exam else 1)):
+                say(f"{where}: {problem}")
         if len(used) != len(set(used)):
             say("a receipt supports two adoptions")
         final = {r["kind"]: (r["version"], r["config_sha256"]) for r in export["incumbents"]}

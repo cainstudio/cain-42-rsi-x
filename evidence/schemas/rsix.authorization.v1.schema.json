@@ -44,7 +44,8 @@
       "enum": [
         "EXECUTE_PROGRAM_CANDIDATE",
         "ADOPT_CANDIDATE",
-        "SET_FIRST_CONFIGURATION"
+        "SET_FIRST_CONFIGURATION",
+        "OPEN_EXAM"
       ]
     },
     "scope": {

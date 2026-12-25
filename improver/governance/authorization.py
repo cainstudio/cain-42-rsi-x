@@ -5,6 +5,7 @@
     STARTED --finish_execution--> COMPLETED or FAILED + receipt stored    (one transaction)
     STARTED, owner process gone --recover--> UNKNOWN                      (never retried on the same approval)
     receipt RECORDED --verify_receipt--> VERIFIED or REJECTED             (verifier and its hash are stored)
+    ISSUED exam approval --open_exam--> exam seed drawn, attempt counted  (one transaction; rule paired_gate.v2)
     two VERIFIED receipts --propose_adoption--> PENDING                   (changes no configuration)
     PENDING + ISSUED adoption approval --commit_adoption--> COMMITTED:
         approval CONSUMED + receipts used + incumbent replaced            (one transaction)
@@ -32,6 +33,7 @@ import json
 import math
 import os
 import re
+import secrets
 import sqlite3
 import subprocess
 import sys
@@ -46,7 +48,9 @@ SCHEMA = "rsix.authorization.v1"
 PROPOSAL_SCHEMA = "rsix.adoption_proposal.v1"
 LEDGER_VERSION = 6
 EXECUTE, ADOPT, GENESIS = "EXECUTE_PROGRAM_CANDIDATE", "ADOPT_CANDIDATE", "SET_FIRST_CONFIGURATION"
-ACTIONS = {EXECUTE, ADOPT, GENESIS}
+EXAM = "OPEN_EXAM"
+ACTIONS = {EXECUTE, ADOPT, GENESIS, EXAM}
+EXAM_RULE = "paired_gate.v2"
 RULES = ("mean_gain.v1", "paired_gate.v1", "paired_gate.v2")
 STATUSES = {"ISSUED", "CONSUMED", "REVOKED", "EXPIRED"}
 PROPOSAL_FIELDS = {"schema", "kind", "candidate", "candidate_sha256", "parent_sha256", "parent_version", "generation",
@@ -558,6 +562,37 @@ class AuthorizationLedger:
                     "unverified_receipts": some("SELECT receipt_hash FROM receipts WHERE status='RECORDED'"),
                     "pending_adoptions": {p: approved.get(p) for p in some("SELECT proposal_sha256 FROM adoptions WHERE state='PENDING'")}}
 
+    # --- exam ---------------------------------------------------------------------------------------------------
+    @staticmethod
+    def _exams(conn, parent_version: int) -> list:
+        return [body for body in (json.loads(r[0]) for r in conn.execute(
+            "SELECT body_json FROM events WHERE json_extract(body_json, '$.event')='EXAM' ORDER BY seq"))
+                if body["parent_version"] == parent_version]
+
+    def open_exam(self, candidate: Dict[str, Any], auth: Dict[str, Any], **scope: Any) -> Dict[str, Any]:
+        """Fix the candidate, then draw the seed of its exam. Every exam counts, also one that is never finished.
+
+        In production the seed follows from the approver's signature, so this program can neither foresee nor redraw
+        it. In a local ledger it comes from this machine: someone who controls the process could redraw it.
+        """
+        _require(self.rules["MECHANISM"] == EXAM_RULE, "rule_has_no_exam")
+        candidate = json.loads(_canon(candidate))
+        _require(scope.get("candidate_code_sha256") == _sha256(candidate), "candidate_hash_mismatch")
+        a = validate_authorization(auth, action=EXAM, **scope)
+        with self._tx("exam") as conn:
+            self._stored_auth(conn, a)
+            current = conn.execute("SELECT * FROM incumbents WHERE kind='MECHANISM'").fetchone()
+            _require(current, "no_incumbent")
+            earlier = self._exams(conn, current["version"])
+            _require(all(e["candidate_sha256"] != _sha256(candidate) for e in earlier), "exam_already_opened")
+            self._set_status(conn, a["authorization_id"], "CONSUMED")
+            seed = (hashlib.sha256((a["authorization_hash"] + a["signature"]).encode()).hexdigest()
+                    if self.mode == PRODUCTION else secrets.token_hex(32))
+            exam = {"seed": seed, "attempt": len(earlier) + 1, "candidate_sha256": _sha256(candidate),
+                    "parent_version": current["version"], "parent_sha256": current["config_sha256"], "rule": EXAM_RULE}
+            self._event(conn, "EXAM", authorization=a["authorization_hash"], **exam)
+        return exam
+
     # --- adoption -----------------------------------------------------------------------------------------------
     def initialize(self, kind: str, config: Dict[str, Any], auth: Dict[str, Any], *, repo: str, commit: str) -> None:
         """Set the first incumbent. It decides everything after it, so it needs its own approval too."""
@@ -609,7 +644,8 @@ class AuthorizationLedger:
                                          (proposal[name],)).fetchone()
                 _require(execution and execution["state"] == "COMPLETED" and execution["status"] == "CONSUMED",
                          f"execution_not_completed:{name}")
-        check_evidence(proposal, json.loads(current["config_json"]), receipts, commit)
+        exam = next((e for e in self._exams(conn, current["version"]) if e["candidate_sha256"] == proposal["candidate_sha256"]), None)
+        check_evidence(proposal, json.loads(current["config_json"]), receipts, commit, exam)
         return current
 
     def propose_adoption(self, proposal: Dict[str, Any], *, commit: str) -> str:
@@ -707,6 +743,22 @@ def genesis_scope(kind: str, config: Dict[str, Any], *, repo: str, commit: str) 
             "parent_generation": None}
 
 
+def exam_tasks(exam: Dict[str, Any]) -> tuple:
+    """(tasks, seeds, hash of the task spec) of an exam. Nobody supplies them; they follow from the drawn seed."""
+    from improver.evaluation_engine.evaluator import _task_spec_for_auth, make_task
+    from improver.improvement_engine.gate import GATES
+    gate = GATES[exam["rule"]]
+    tasks = [make_task(d, exam["seed"], "exam", i, gate["pulls"]) for d in gate["domains"] for i in range(gate["tasks_per_domain"])]
+    return tasks, list(gate["seeds"]), _sha256(_task_spec_for_auth(tasks, gate["seeds"], "holdout", gate["pairing"]))
+
+
+def exam_scope(candidate: Dict[str, Any], *, policy_sha256: str, generation: int, parent_generation: Optional[int],
+               repo: str, commit: str) -> Dict[str, Any]:
+    return {"candidate_id": str(candidate.get("id") or "candidate"), "candidate_code_sha256": _sha256(candidate),
+            "task_spec_sha256": "drawn-after-approval", "policy_sha256": policy_sha256, "repo": repo, "commit": commit,
+            "generation": generation, "parent_generation": parent_generation}
+
+
 def adoption_scope(proposal: Dict[str, Any], *, repo: str, commit: str) -> Dict[str, Any]:
     return {"candidate_id": str(proposal["candidate"].get("id") or proposal["kind"]),
             "candidate_code_sha256": proposal["candidate_sha256"],
@@ -727,7 +779,7 @@ def _evidence_names(proposal: Dict[str, Any]) -> tuple:
     return ("candidate_receipt", "parent_receipt")
 
 
-def check_evidence(proposal, incumbent, receipts, commit) -> None:
+def check_evidence(proposal, incumbent, receipts, commit, exam=None) -> None:
     """The receipts must be about this candidate, this incumbent and the same tasks, and must show the gain."""
     if not receipts:
         return
@@ -751,7 +803,10 @@ def check_evidence(proposal, incumbent, receipts, commit) -> None:
         gate = GATES[proposal["rule"]]
         for name, r in receipts.items():
             _require(r["task"].get("pairing") == gate.get("pairing"), f"wrong_pairing:{name}")
-        verdict = paired_gate(new.get("rows") or [], old.get("rows") or [], gate)
+        if proposal["rule"] == EXAM_RULE:
+            _require(exam, "no_exam_for_this_candidate")
+            _require(exam_tasks(exam)[2] == proposal["task_spec_sha256"], "tasks_are_not_the_exam")
+        verdict = paired_gate(new.get("rows") or [], old.get("rows") or [], gate, exam["attempt"] if exam else 1)
         _require(verdict["eligible"], f"gain_not_shown:{verdict['reason']}")
     else:
         _require(new["mean_quality"] > old["mean_quality"], "gain_not_shown:mean")
