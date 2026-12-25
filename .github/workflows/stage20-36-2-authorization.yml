@@ -45,8 +45,10 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - run: python3 -m pip install pytest==9.1.1
-      - name: Attack tests, none may be skipped
+      - name: Attack tests, none may fail or be skipped
+        shell: bash          # with pipefail; without it a failing test would be hidden by tee
         run: |
           RSIX_ATTACK_LOG="$RUNNER_TEMP/attacks.jsonl" python3 -B -m pytest -v -p no:cacheprovider tests/authorization_v2/test_${{ matrix.part }}.py | tee "$RUNNER_TEMP/out.txt"
-          ! grep -E "[0-9]+ (skipped|xfailed|deselected)" "$RUNNER_TEMP/out.txt"
+          if grep -E "[0-9]+ (skipped|xfailed|xpassed|deselected)" "$RUNNER_TEMP/out.txt"; then exit 1; fi
+          echo "::notice title=${{ matrix.part }}::$(tail -1 "$RUNNER_TEMP/out.txt" | tr -d =), $(wc -l < "$RUNNER_TEMP/attacks.jsonl") attack results, commit $(git rev-parse HEAD)"
           cat "$RUNNER_TEMP/attacks.jsonl"
