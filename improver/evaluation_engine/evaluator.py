@@ -390,6 +390,9 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
         if enforce:
             try:
                 # Explicit local-dev auto-issue path (NOT CAIN/MCPGate). Disabled by default.
+                # Production mode fails closed: local-dev autoauth is not an independent approval.
+                if os.environ.get("RSIX_PRODUCTION_MODE") == "1" and os.environ.get("RSIX_LOCAL_DEV_AUTOAUTH") == "1":
+                    raise PermissionError("production_mode_rejects_local_dev_autoauth")
                 if (authorization is None or auth_ledger is None) and os.environ.get("RSIX_LOCAL_DEV_AUTOAUTH") == "1":
                     from improver.governance.authorization import AuthorizationLedger, issue_local_dev_authorization
                     from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes

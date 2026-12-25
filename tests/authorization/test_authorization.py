@@ -208,3 +208,13 @@ def test_revoked_authorization_rejected(tmp_path):
                        task_spec_sha256=sha256_obj(_task_spec_for_auth(tasks,seeds)),
                        policy_sha256=sha256_obj({}), repo="cainstudio/cain-42-rsi-x", commit="deadbeef",
                        generation=None, parent_generation=None, execution_id="x", consumed_by="test")
+
+
+def test_production_mode_rejects_local_dev_autoauth(monkeypatch, tmp_path):
+    monkeypatch.setenv("RSIX_ENFORCE_AUTHORIZATION", "1")
+    monkeypatch.setenv("RSIX_PRODUCTION_MODE", "1")
+    monkeypatch.setenv("RSIX_LOCAL_DEV_AUTOAUTH", "1")
+    mech = _program_mech()
+    tasks = make_task_suite("auth-prod", "dev", per_domain=1, budget=8)
+    res = evaluate_mechanism(mech, tasks, seeds=[1], evaluator_commit="deadbeef")
+    assert any("production_mode_rejects_local_dev_autoauth" in str(e) for e in res.get("failure_reasons", []))
