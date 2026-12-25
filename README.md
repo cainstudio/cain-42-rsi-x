@@ -2,6 +2,18 @@
 
 **AGI: NOT ESTABLISHED. FULL RSI: NOT ESTABLISHED. Scoped evidence only.**
 
+## Public engineering evidence (Stage 20.24–20.27 publication)
+
+- **Verified published implementation branch/HEAD:** `rsix-max-evolution-2026-12-25` @ `304c6e0bbe0bea6692cedfe88f7a54e5c2112a97`
+- **Stage 20 evidence index:** [`evidence/rsix/stage20/README.md`](evidence/rsix/stage20/README.md)
+- **Stage 20.25 evidence:** receipt provenance + verifier + tests/docs (commits `a7b7138`, `10ec920`, `7cc90e4`; CI-confirmed)
+- **Stage 20.26 evidence:** local durable authorization ledger + fail-closed program execution gate + adoption hook + replay ledger + tests (commit `304c6e0`; CI-confirmed)
+- **Stage 20.24 checkpoint (preserved, NOT integrated):** [`evidence/rsix/stage20/stage20.24-checkpoint/`](evidence/rsix/stage20/stage20.24-checkpoint/) (bundle SHA256 `e6f7f69eee318a74f8f86cb71fdd443f56c248836aa7eb1f3a9a718d00c43d83`, commit `d021ae5093d4d2aaa34885798abf5e8d5661ae46`)
+- **Reproduction/verification:** [`reproduction/VERIFY_INCREMENT.md`](reproduction/VERIFY_INCREMENT.md) and [`evidence/rsix/stage20/INDEPENDENT_REVIEW_GUIDE.md`](evidence/rsix/stage20/INDEPENDENT_REVIEW_GUIDE.md)
+- **Status/limits:** see [`evidence/rsix/stage20/PUBLIC_EVIDENCE_RELEASE.md`](evidence/rsix/stage20/PUBLIC_EVIDENCE_RELEASE.md). Local-dev authorization is not independent approval / not CAIN/MCPGate / not external trust anchor. AGI/Scientific RSI/Level E NOT ESTABLISHED. Independent replications: 0.
+
+
+
 This repository contains a runnable, stdlib-only recursive-self-improvement harness that produces
 measurable evidence for the 7 demanded outcomes within a synthetic, auditable scope.
 

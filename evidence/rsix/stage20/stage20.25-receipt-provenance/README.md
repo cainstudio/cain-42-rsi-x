@@ -1,0 +1,2 @@
+# Stage 20.25 — Receipt Provenance / Verifier / Hardening (published)
+See ../PUBLIC_EVIDENCE_RELEASE.md and ../evidence_manifest.json. Key code: `improver/evaluation_engine/security_profile.py`, `improver/evaluation_engine/evaluator.py`, `verification/receipt_verifier.py`, `evidence/schemas/rsix.execution_receipt.v1.schema.json`, tests under `tests/receipts`, `tests/adversarial`, `tests/isolation`, `tests/governance`.
