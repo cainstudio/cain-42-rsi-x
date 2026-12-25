@@ -41,29 +41,22 @@ Grokbot, an external AI auditor working at our request, certified **reproducibil
 
 ## Check it yourself
 
-[![independent audit](https://github.com/cainstudio/cain-42-rsi-x/actions/workflows/independent-audit.yml/badge.svg?branch=main)](https://github.com/cainstudio/cain-42-rsi-x/actions/workflows/independent-audit.yml?query=branch%3Amain)
+Needs Python 3.10 or newer and git. No account.
 
-About 30 seconds, no account needed. Needs Python 3.10 or newer and git:
-
-```bash
-git clone --depth 1 -b stage17-kit-integrity-2026-12-23 https://github.com/cainstudio/cain-42-rsi-x.git cain42-audit
-sh cain42-audit/independent_audit/run_audit.sh
-```
-
-It checks files, commits, signatures and the published numbers of Stages 13 and 14 with its own code. It verifies; it does not repeat the experiments.
-
-Repeat the first two campaigns byte for byte, about 90 seconds:
+**Repeat the first two campaigns** and compare all results byte for byte, with forgery tests, about 90 seconds:
 
 ```bash
 git clone https://github.com/cainstudio/cain-42-rsi-x.git && cd cain-42-rsi-x && bash quick_verify.sh
 ```
 
-Recompute the newest results from the raw rows:
+**Recompute the newest results** from the raw rows, a few seconds:
 
 ```bash
 git clone -b stage20.33-meta-learning https://github.com/cainstudio/cain-42-rsi-x.git rsix-new && cd rsix-new
 python3 -B evidence/rsix/stage20/stage20.33-meta-learning/results.py
 ```
+
+**Not working at the moment:** the older 30-second audit kit and its daily GitHub run. They need a second evidence repository, which the owner made private on 25 December 2026 to protect proprietary code. The daily run therefore fails; that is a missing download, not a wrong number. The [last full report](https://github.com/cainstudio/cain-42-rsi-x/blob/stage17-kit-integrity-2026-12-23/independent_audit/docs/LATEST_AUDIT_REPORT.md) is still public.
 
 For a real replication, by another group: [replication package](EXTERNAL_REPLICATION_PACKAGE.md).
 

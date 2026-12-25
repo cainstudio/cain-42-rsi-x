@@ -1,3 +1,5 @@
+> **Not current.** This page describes the state of 24 December 2026 or earlier. The current results are in the [README](../README.md). The audit command below does not work at the moment, because one of the two evidence repositories it downloads is private since 25 December 2026.
+
 # CAIN-42 / RSI-X: Investor evidence portal
 
 ## Audit result, 24 December 2026: three PASS, two certificates
