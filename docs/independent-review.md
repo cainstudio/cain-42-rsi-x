@@ -13,11 +13,11 @@ The project gains more from a well-documented failure than from agreement. You n
 | Time | Do this |
 |---|---|
 | 10 minutes | Run [`quick_verify.sh`](reproducibility.md#1-check-the-published-release), then change one evidence file in your copy and run it again. It must fail |
-| 1 hour | Read [`authorization.py`](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/improver/governance/authorization.py) and look for an eleventh gap beyond the [ten already listed](limitations.md#defects-in-the-newest-branch) |
-| Half a day | Attack the [sandbox](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/improver/invention_engine/sandbox.py) from inside a generated program |
+| 1 hour | Read [`authorization.py`](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/improver/governance/authorization.py) and look for a way around it beyond [those already listed](governed-ai-self-improvement.md#what-stays-open) |
+| Half a day | Attack the [sandbox](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/improver/invention_engine/sandbox.py) from inside a generated program |
 | Several days | Write your own evaluator and test whether the G1 mechanism really beats the baseline |
 
-The repository has a more detailed [technical guide](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/evidence/rsix/stage20/INDEPENDENT_REVIEW_GUIDE.md).
+The repository has a more detailed [technical guide](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/INDEPENDENT_REVIEW_GUIDE.md).
 
 ## Questions for scientists
 
@@ -28,8 +28,8 @@ The repository has a more detailed [technical guide](https://github.com/cainstud
 
 ## Questions for security researchers
 
-- Can a generated program affect the main process during its trial run?
-- Can two processes use one authorization, or can an edited database restore a used one?
+- Can a generated program learn the hidden answers or affect the main process?
+- Can two processes use one authorization, or can plain SQL restore a used one?
 - Can a false receipt pass every check?
 
 Work only on your own copy and machine.

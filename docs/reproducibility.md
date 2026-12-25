@@ -40,13 +40,22 @@ It runs both original campaigns with the published code in a working copy and co
 ## 3. Test the newest code
 
 ```bash
-git checkout a512de9e8556d61c51aed69497db6e0cc108615b
+git checkout f705ae6093588496b66907ed7602a4f9b06dc6b3
 python3 -m pip install pytest
-python3 -m pytest -q tests/receipts tests/adversarial tests/isolation tests/governance tests/authorization
+RSIX_REQUIRE_SANDBOX=1 python3 -B -m pytest -q -p no:cacheprovider tests
 python3 -B evidence/validate_registry.py
 ```
 
-Install bubblewrap (`bwrap`) first; the isolation tests depend on it. The registry check needs a full clone, not a shallow one.
+This needs root, bubblewrap (`bwrap`) and libseccomp. The registry check needs a full clone, not a shallow one.
+
+A complete governed run, and an offline check of its ledger:
+
+```bash
+python3 -B run_rsix.py run --approver local-dev --out /tmp/rsix-run
+python3 -B verification/ledger_verifier.py /tmp/rsix-run/governance/ledger_export.json
+```
+
+`local-dev` means that the program approves itself.
 
 ## What each check proves
 

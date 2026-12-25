@@ -27,6 +27,10 @@ The audited `main` branch was not changed and stays at `e49e58dd`.
 
 Earlier pages on the branch `stage20.29-public-docs-site` (`7ee676c`) cover the same subjects in shorter form. That branch is preserved and was not merged. Its `.html` addresses were never live.
 
+## Update after Stage 20.31
+
+On 25 December 2026, 13 pages were changed to describe Stage 20.31 (`f705ae6093588496b66907ed7602a4f9b06dc6b3`) and now link to that commit. They cover the adoption transaction, crash recovery, the routes that stay open, and the engine comparison, which did not show that the new engine ends better. The checks below describe the first publication.
+
 ## Checks
 
 | Check | Result |

@@ -1,7 +1,7 @@
 ---
 title: "Governed AI Self-Improvement: Authorization, Execution and Verification"
 heading: "Governance and authorization"
-description: "How CAIN-42 RSI-X binds permission to one candidate, one task set and one use, what its local ledger enforces, and the documented ways around it."
+description: "How CAIN-42 RSI-X binds permission to one candidate, one task set and one use, how an adoption is stored in one transaction, and the routes that stay open."
 permalink: "/governed-ai-self-improvement/"
 ---
 # Governance and authorization
@@ -10,29 +10,30 @@ The governing rule of RSI-X is short:
 
 > **No authorization → no execution → no unauthorized adoption.**
 
-This is the principle the project is building toward. In the published Stage 20.26 code it holds on **one path**: when a generated program is scored through `evaluate_mechanism`. The gaps are listed below.
+Since Stage 20.31 the normal run follows this rule: every generated program needs an approval before it runs, and every change needs another one before it replaces its parent. **In development, the program gives itself these approvals.** The rule is enforced; an independent decision is not yet part of it.
 
 ## The lifecycle
 
-<figure><svg viewBox="0 0 740 95" role="img" aria-labelledby="d1t"><title id="d1t">Lifecycle: candidate, authorization, execution, receipt, verification, adoption</title><defs><marker id="d1a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs><rect class="ok" x="6" y="20" width="108" height="54" rx="8"/><text x="60.0" y="43" text-anchor="middle">Candidate</text><text class="s" x="60.0" y="61" text-anchor="middle">code is hashed</text><rect class="part" x="129" y="20" width="108" height="54" rx="8"/><text x="183.0" y="43" text-anchor="middle">Authorization</text><text class="s" x="183.0" y="61" text-anchor="middle">one path, local</text><rect class="ok" x="252" y="20" width="108" height="54" rx="8"/><text x="306.0" y="43" text-anchor="middle">Execution</text><text class="s" x="306.0" y="61" text-anchor="middle">isolated process</text><rect class="ok" x="375" y="20" width="108" height="54" rx="8"/><text x="429.0" y="43" text-anchor="middle">Receipt</text><text class="s" x="429.0" y="61" text-anchor="middle">hashed record</text><rect class="part" x="498" y="20" width="108" height="54" rx="8"/><text x="552.0" y="43" text-anchor="middle">Verification</text><text class="s" x="552.0" y="61" text-anchor="middle">separate command</text><rect class="part" x="621" y="20" width="108" height="54" rx="8"/><text x="675.0" y="43" text-anchor="middle">Adoption</text><text class="s" x="675.0" y="61" text-anchor="middle">not tied to receipt</text><path marker-end="url(#d1a)" d="M114 47H127"/><path marker-end="url(#d1a)" d="M237 47H250"/><path marker-end="url(#d1a)" d="M360 47H373"/><path marker-end="url(#d1a)" d="M483 47H496"/><path marker-end="url(#d1a)" d="M606 47H619"/></svg><figcaption>The steps from candidate to adoption. Solid green: implemented. Solid amber: partial. Dashed gray: not connected.</figcaption></figure>
+<figure><svg viewBox="0 0 740 95" role="img" aria-labelledby="d1t"><title id="d1t">Lifecycle: candidate, authorization, execution, receipt, verification, adoption</title><defs><marker id="d1a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs><rect class="ok" x="6" y="20" width="108" height="54" rx="8"/><text x="60.0" y="43" text-anchor="middle">Candidate</text><text class="s" x="60.0" y="61" text-anchor="middle">code is hashed</text><rect class="part" x="129" y="20" width="108" height="54" rx="8"/><text x="183.0" y="43" text-anchor="middle">Authorization</text><text class="s" x="183.0" y="61" text-anchor="middle">self-approved</text><rect class="ok" x="252" y="20" width="108" height="54" rx="8"/><text x="306.0" y="43" text-anchor="middle">Execution</text><text class="s" x="306.0" y="61" text-anchor="middle">isolated process</text><rect class="ok" x="375" y="20" width="108" height="54" rx="8"/><text x="429.0" y="43" text-anchor="middle">Receipt</text><text class="s" x="429.0" y="61" text-anchor="middle">hashed record</text><rect class="ok" x="498" y="20" width="108" height="54" rx="8"/><text x="552.0" y="43" text-anchor="middle">Verification</text><text class="s" x="552.0" y="61" text-anchor="middle">own process</text><rect class="ok" x="621" y="20" width="108" height="54" rx="8"/><text x="675.0" y="43" text-anchor="middle">Adoption</text><text class="s" x="675.0" y="61" text-anchor="middle">tied to receipts</text><path marker-end="url(#d1a)" d="M114 47H127"/><path marker-end="url(#d1a)" d="M237 47H250"/><path marker-end="url(#d1a)" d="M360 47H373"/><path marker-end="url(#d1a)" d="M483 47H496"/><path marker-end="url(#d1a)" d="M606 47H619"/></svg><figcaption>The steps from candidate to adoption. Solid green: implemented. Solid amber: partial. Dashed gray: not connected.</figcaption></figure>
 
-Being allowed to *run* a candidate is not permission to *adopt* it. The code has two separate actions for this reason, and an execution approval is refused for adoption.
+Being allowed to *run* a candidate is not permission to *adopt* it. These are two approvals, and one is refused in place of the other.
 
 ## What an authorization contains
 
-[`authorization.py`](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/improver/governance/authorization.py) creates a record that covers:
+[`authorization.py`](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/improver/governance/authorization.py) creates a record that covers:
 
 - the action: execute or adopt;
 - the candidate's ID and the SHA-256 of its code;
-- hashes of the task list and the policy;
+- hashes of the tasks, including their contents, and of the policy;
+- the ledger it was made for;
 - repository, commit, generation and parent generation;
 - a unique ID, a one-time number, an issue time and an expiry time.
 
-A hash over the whole record exposes later edits. It is not a signature: anyone who can run the code can create a record with a valid hash.
+A hash over the whole record exposes later edits. It is not a signature. In production mode the approval must also carry an Ed25519 signature from a fixed key, which is checked when the approval is registered and again when it is used.
 
 ## What the ledger enforces
 
-A SQLite database records each authorization and its state. The project's tests cover these cases:
+One SQLite database holds approvals, executions, receipts, adoptions and the history. The project's tests cover these cases:
 
 | Attempt | Result |
 |---|---|
@@ -42,26 +43,42 @@ A SQLite database records each authorization and its state. The project's tests 
 | Use an expired or revoked one | Refused |
 | Use one again after a restart | Refused |
 | Use an execution approval for adoption | Refused |
+| Use one in a second ledger | Refused |
+| Use one that nobody registered | Refused |
+| Adopt without a verified receipt, or with one of another candidate | Refused |
 
-[Tests](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/tests/authorization/test_authorization.py) · [Stage 20.26 evidence](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/evidence/rsix/stage20/stage20.26-authorization-ledger/README.md)
+[Tests](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/tests/governance) · [Specification](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/STAGE20_31_TRANSACTION_SPEC.md)
 
-## Known ways around it
+## How an adoption is stored
 
-The repository includes a [script that demonstrates each gap](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/evidence/rsix/stage20/stage20.26-authorization-ledger/known_defect_probes.py).
+1. **Propose.** The proposal names the candidate, the parent, the tasks, the policy, the acceptance rule and both receipts.
+2. **Approve.** The approval is for the hash of that exact proposal.
+3. **Commit.** One database transaction checks the approval, that the parent is still current, and that both receipts are verified, unused and show the required gain. Then it uses up the approval and the receipts, replaces the configuration and extends the history. Either all of this happens or none of it.
 
-- The runner issues the approvals that it then uses. Nobody independent decides.
-- `consume` accepts a well-formed authorization that no issuer registered.
-- Setting `RSIX_ENFORCE_AUTHORIZATION=0` turns the gate off.
-- Calling `solve_task` directly runs a program without asking.
-- The task hash covers task IDs, not their contents.
-- Adoption approval exists but is off by default.
+If two processes try to replace the same parent, the first one wins and the other is rejected as out of date.
 
-The ledger therefore protects against mistakes and accidental reuse. It does not stop someone who controls the process.
+## After a crash
 
-## What single use does not mean
+`run_rsix.py recover` reads what is stored. It never repeats a program and never adopts anything.
 
-Using an authorization at most once is not the same as running a program *exactly* once. If the process dies after the authorization is used, the ledger cannot say whether the program ran. The published code has no recovery step for that case.
+| Found | Result |
+|---|---|
+| Program started, no receipt, process gone | Marked UNKNOWN; its approval stays used |
+| Receipt stored but not checked | Can be checked |
+| Adoption waiting, parent unchanged | Can still be committed with its approval |
+| Adoption waiting, parent replaced | Rejected |
+| Adoption committed | Nothing to do |
 
-## What real separation needs
+The tests kill processes at 14 points and let several compete in 8 cases. [All results](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/STAGE20_31_PROCESS_AND_CRASH_MATRIX.md).
 
-An approver outside the process, with keys the runner cannot read; adoption tied to a checked receipt; and no route to execution that skips the gate. Earlier stages built parts of this on other branches, including Ed25519-signed approvals and a broker running under a different user. They are not merged into the newest code. Closing the gap between receipt and adoption is the goal of Stage 20.30, which is in progress and not published.
+**This is not exactly-once execution.** A program may have run just before a crash. The ledger then says UNKNOWN instead of guessing.
+
+## What stays open
+
+- **Nobody independent approves.** Published runs approve themselves. Production mode needs an outside signature, but no complete run with an outside approver has been done.
+- **Whoever can write the ledger file can replace it,** also with an older copy. Only a copy of the history's last hash, kept elsewhere, would show that.
+- **Code in the same Python process** can call the sandbox launcher directly. The program still runs in the sandbox, and the ledger refuses its result.
+- **The frozen first campaign** runs its own known programs without approval, so that its published results can be repeated.
+- **CAIN, MCPGate and ClawX** are not connected.
+
+[Every route and its state](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/STAGE20_31_ENTRYPOINT_INVENTORY.md). A second working session of the same project attacked this design, and the defects it found were fixed. That is an internal review, not an independent audit.

@@ -27,25 +27,22 @@ permalink: "/limitations/"
 
 ## Defects in the newest branch
 
-These are present in the Stage 20.26 code and still in [`stage20.27-verified-evidence-release`](https://github.com/cainstudio/cain-42-rsi-x/tree/a512de9e8556d61c51aed69497db6e0cc108615b), which demonstrates them:
+The ten defects listed here for Stage 20.26 and 20.27 are fixed in [Stage 20.31](https://github.com/cainstudio/cain-42-rsi-x/tree/f705ae6093588496b66907ed7602a4f9b06dc6b3) or no longer apply. The [script that demonstrates them](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/stage20.26-authorization-ledger/known_defect_probes.py) still runs against the old commit. One remains in a different form: **in development the runner still approves its own requests.**
 
-1. The default `run_rsix.py run` stops with `bad:scope.commit` at the first invented program unless `RSIX_COMMIT` is set.
-2. The search for better policies scores every invented program as a failure, because it passes no authorization.
-3. The ledger accepts an authorization that nobody registered.
-4. An environment variable turns the execution gate off.
-5. `solve_task` runs a program without authorization.
-6. The runner approves its own requests.
-7. Adoption approval is off by default.
-8. The task hash covers IDs, not contents.
-9. A changed receipt can be stored as verified.
-10. Receipts of parameter candidates fail the verifier.
+Known weaknesses of the new version:
 
-Use `main` to rerun experiments. The first two defects do not affect it.
+1. The default engine adopts any higher average, without a statistical test.
+2. A stopped run can be recovered but not continued.
+3. Mechanism, policy and search memory are adopted in three separate transactions.
+4. Changes to the policy are decided on only 3 episodes.
+5. Four older campaign scripts and a set of security checks have no test of their own under the new rules.
+
+The project keeps a [list of improvements, weaknesses and risks](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/STAGE20_31_IMPROVEMENT_LEDGER.md).
 
 ## Engineering limits
 
-- Adoption is not tied to a checked receipt.
-- There is no tested recovery for a crash between running a program and saving its receipt.
+- After a crash between running a program and saving its receipt, the outcome is recorded as UNKNOWN. Exactly-once execution is not claimed.
+- Whoever can write the ledger file can replace it.
 - The system-call filter blocks a list instead of allowing one.
 - Full isolation needs Linux and bubblewrap.
 - CAIN, MCPGate and ClawX are not connected to the loop.
@@ -54,7 +51,6 @@ Use `main` to rerun experiments. The first two defects do not affect it.
 ## Most important open problems
 
 1. **An approver outside the runner**, with keys it cannot reach.
-2. **One recoverable path** from approval through execution and checking to adoption.
-3. **An evaluator that can detect small gains**, since the current test rejects many of them.
-4. **Harder and richer tasks**, where more than one real improvement is available.
-5. **Outside review and replication.**
+2. **An evaluator that can detect small gains**, since the current test misses many of them.
+3. **Harder and richer tasks**, where more than one real improvement is available.
+4. **Outside review and replication.**

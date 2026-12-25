@@ -6,7 +6,7 @@ permalink: "/evidence/"
 ---
 # Public evidence center
 
-This page connects claims to files you can open. The [evidence index in the repository](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/evidence/rsix/README.md) goes down to individual files, hashes and commits.
+This page connects claims to files you can open. The [evidence index in the repository](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/README.md) goes down to individual files, hashes and commits.
 
 ## Levels of evidence
 
@@ -26,9 +26,12 @@ The words below are kept apart throughout the project.
 | Claim | Highest level reached | Evidence |
 |---|---|---|
 | The published campaign files are intact and reproducible at `e49e58d` | Externally audited | [Audit record](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/5df5756d1a3004690bba4680ee023c9891f73686/AUDIT_SCAN_10.md) |
-| Receipts expose changed content | CI confirmed | [Stage 20.25](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/evidence/rsix/stage20/stage20.25-receipt-provenance/README.md) |
-| Authorizations are single use in the local ledger | CI confirmed | [Stage 20.26](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/evidence/rsix/stage20/stage20.26-authorization-ledger/README.md) |
-| Every execution needs approval | **Not true yet** | [Known gaps](governed-ai-self-improvement.md#known-ways-around-it) |
+| Receipts expose changed content | CI confirmed | [Stage 20.25](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/stage20.25-receipt-provenance/README.md) |
+| Approvals are single use within one ledger | CI confirmed | [Specification](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/STAGE20_31_TRANSACTION_SPEC.md) |
+| An adoption is stored completely or not at all, also after a kill | CI confirmed for the tested points | [Crash tests](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/STAGE20_31_PROCESS_AND_CRASH_MATRIX.md) |
+| A complete governed run reaches its end | CI confirmed, self-approved | [Report](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/STAGE20_31_FINAL_REPORT.md) |
+| Every execution route is enforced | **Partly** | [Routes](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/STAGE20_31_ENTRYPOINT_INVENTORY.md) |
+| The race engine ends better than the old one | **Not shown** | [Comparison](experiments.md#why-the-loop-levels-off) |
 | Improvements continue over generations | **Not established** | [Experiments](experiments.md) |
 | Second-order improvement | **Not supported** | [Correction](https://github.com/cainstudio/cain-42-rsi-x/blob/e49e58dd679c0f1297c8a4c00f3d167e4bae0f54/experiments/second_order_correction_2026-12-23/README.md) |
 | Independent scientific replication | **None** | |
@@ -44,8 +47,8 @@ The project's [published record of the audit](https://github.com/cainstudio/CAIN
 
 ## Stage 20.24 checkpoint
 
-**PRESERVED HISTORICAL CHECKPOINT — NOT INTEGRATED.** An earlier line of governance work was saved unchanged as a Git bundle so that it could be compared and not lost. It is not part of the current code. [Contents, hashes and checks](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/evidence/rsix/stage20/stage20.24-checkpoint/README.md).
+**PRESERVED HISTORICAL CHECKPOINT — NOT INTEGRATED.** An earlier line of governance work was saved unchanged as a Git bundle so that it could be compared and not lost. It is not part of the current code. [Contents, hashes and checks](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/stage20.24-checkpoint/README.md).
 
 ## Corrections
 
-Errors in earlier records are listed, not hidden: see the [errata](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/evidence/rsix/stage20/ERRATA.md). They include citations of commits that do not exist and hashes that did not match.
+Errors in earlier records are listed, not hidden: see the [errata](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/ERRATA.md). They include citations of commits that do not exist and hashes that did not match.

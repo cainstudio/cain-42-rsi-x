@@ -23,9 +23,10 @@ CAIN-42 plans 42 stages, from basic governance to independent verification. A st
 | 20.24 | Governance checkpoint | **PRESERVED HISTORICAL CHECKPOINT — NOT INTEGRATED** |
 | [20.25](https://github.com/cainstudio/cain-42-rsi-x/commit/7cc90e49c95291f5cc4c564ccf2f785e3c3f3795) | Execution receipts and their verifier | Implemented and tested |
 | [20.26](https://github.com/cainstudio/cain-42-rsi-x/commit/304c6e0bbe0bea6692cedfe88f7a54e5c2112a97) | Local authorization ledger | Implemented; ten gaps documented |
-| [20.27](https://github.com/cainstudio/cain-42-rsi-x/tree/a512de9e8556d61c51aed69497db6e0cc108615b) | Evidence center, corrections and gap demonstrations | Published; CI passed |
-| [20.28](https://github.com/cainstudio/cain-42-rsi-x/commit/63d315d6b147560d8fdb63be6c07845e7355793c) | Comparison with the 20.24 checkpoint, concurrency test | On a separate branch, not yet combined with 20.27 |
-| 20.30 | Tie authorization, receipt and adoption together | In progress, not published |
+| [20.27](https://github.com/cainstudio/cain-42-rsi-x/commit/a512de9e8556d61c51aed69497db6e0cc108615b) | Evidence center, corrections and gap demonstrations | Published; CI passed |
+| [20.28](https://github.com/cainstudio/cain-42-rsi-x/commit/63d315d6b147560d8fdb63be6c07845e7355793c) | Comparison with the 20.24 checkpoint, concurrency test | Published; part of 20.31 |
+| [20.30](https://github.com/cainstudio/cain-42-rsi-x/commit/037232c090bf2be98be9b014568f098fc274aebb) | First attempt to tie authorization, receipt and adoption together | Partial: a normal run stopped at its first adoption |
+| [20.31](https://github.com/cainstudio/cain-42-rsi-x/commit/f705ae6093588496b66907ed7602a4f9b06dc6b3) | One transaction from checked receipt to adoption, crash recovery, engine comparison | Published; CI passed. Runs approve themselves. The new engine is not shown to end better |
 
 Stages not listed are described on their own branches or in the [timeline](https://github.com/cainstudio/cain-42-rsi-x/blob/e49e58dd679c0f1297c8a4c00f3d167e4bae0f54/TIMELINE.md) and [README](https://github.com/cainstudio/cain-42-rsi-x/blob/e49e58dd679c0f1297c8a4c00f3d167e4bae0f54/README.md) on `main`.
 

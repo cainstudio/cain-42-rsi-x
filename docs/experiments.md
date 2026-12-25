@@ -62,6 +62,24 @@ The [README on `main`](https://github.com/cainstudio/cain-42-rsi-x/blob/e49e58dd
 
 A later confirmatory campaign, prepared in Stage 20, has not produced a result.
 
+## Why the loop levels off
+
+In December 2026 the project compared its default engine with a newer one, the race engine: 24 separate runs each, six generations, with the decision rule written before the runs. Average quality on fresh tasks:
+
+| Engine | Start | After 1 generation | After 6 generations |
+|---|---|---|---|
+| Default | 0.458 | 0.537 | 0.609 |
+| Race | 0.458 | 0.609 | 0.618 |
+
+**The race engine is not shown to end better.** The final difference is +0.0089, 95% interval −0.0017 to 0.0195. It is ahead after one generation (+0.0725, interval 0.0380 to 0.1070), a secondary result. The computing effort was not equal.
+
+Two measurements explain the flat line:
+
+- **Little is left to gain.** A planner written by hand for these tasks reaches 0.641. That is probably close to the best possible score, but not a proven limit.
+- **The test for adoption cannot see it.** With 60 tasks it reliably notices only gains of about 0.12.
+
+So on these tasks a flat line is evidence neither for nor against further improvement. [Data, scripts and limits](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/stage20.31-adoption-transaction/engine-comparison/README.md).
+
 ## What would change the conclusion
 
 A plan published in advance, a valid placebo, several genuine cycles in most runs, an advantage over random search with an equal budget, and a repeat by people outside the project. Until then: scientific RSI, Level E and AGI are **not established**.

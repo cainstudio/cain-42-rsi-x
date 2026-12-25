@@ -23,7 +23,7 @@ The repository has many branches, one for almost every experiment. Two matter to
 | Version | Use it for |
 |---|---|
 | [`main`](https://github.com/cainstudio/cain-42-rsi-x/tree/e49e58dd679c0f1297c8a4c00f3d167e4bae0f54) at `e49e58d` | Checking and rerunning the published experiments. This is the audited version |
-| [`stage20.27-verified-evidence-release`](https://github.com/cainstudio/cain-42-rsi-x/tree/a512de9e8556d61c51aed69497db6e0cc108615b) at `a512de9` | Reading the newest receipts, authorization ledger, tests and evidence center |
+| [`stage20.31-durable-adoption-transaction`](https://github.com/cainstudio/cain-42-rsi-x/tree/f705ae6093588496b66907ed7602a4f9b06dc6b3) at `f705ae6` | The newest governed loop, its ledger, tests and evidence center. Not audited |
 
 Links to code on this site point to one of these two commits, so they do not change under you.
 
@@ -31,24 +31,25 @@ Links to code on this site point to one of these two commits, so they do not cha
 
 | Folder | Contents |
 |---|---|
-| [`improver/candidate_generation`](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/improver/candidate_generation/generator.py) | Six ways to derive a new candidate from the current one |
-| [`improver/invention_engine`](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/improver/invention_engine/invent.py) | Program templates, the syntax filter and the isolated worker |
-| [`improver/evaluation_engine`](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/improver/evaluation_engine/evaluator.py) | Tasks, scoring, the execution gate and receipts |
-| [`improver/adaptive_selection`](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/improver/adaptive_selection/selector.py) | Learns which kind of candidate tends to help |
-| [`improver/self_modification`](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/improver/self_modification/self_modify.py) | Proposes changes to the search policy |
-| [`improver/governance`](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/improver/governance/authorization.py) | Authorization and receipt ledgers |
+| [`improver/candidate_generation`](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/improver/candidate_generation/generator.py) | Six ways to derive a new candidate from the current one |
+| [`improver/invention_engine`](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/improver/invention_engine/invent.py) | Program templates, the syntax filter and the isolated worker |
+| [`improver/evaluation_engine`](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/improver/evaluation_engine/evaluator.py) | Tasks, scoring, the execution gate and receipts |
+| [`improver/adaptive_selection`](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/improver/adaptive_selection/selector.py) | Learns which kind of candidate tends to help |
+| [`improver/improvement_engine`](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/improver/improvement_engine/engine.py) | The optional race engine and its paired adoption test |
+| [`improver/self_modification`](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/improver/self_modification/self_modify.py) | Proposes changes to the search policy |
+| [`improver/governance`](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/improver/governance/authorization.py) | The ledger for approvals, executions, receipts and adoptions |
 | `generations/` | Frozen records of every generation: settings, candidates, scores, parentage |
 | `experiments/`, `results/`, `reports/` | Raw data, statistics and write-ups |
 | `verification/` | Offline verifier, tamper tests and receipt verifier |
-| [`evidence/rsix`](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/evidence/rsix/README.md) | Evidence center for the Stage 20 work |
+| [`evidence/rsix`](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/README.md) | Evidence center for the Stage 20 work |
 | `tests/` | Receipts, sandbox, isolation, governance and authorization tests |
 
-[`run_rsix.py`](https://github.com/cainstudio/cain-42-rsi-x/blob/a512de9e8556d61c51aed69497db6e0cc108615b/run_rsix.py) ties the loop together. Start with its `run_generation` function.
+[`run_rsix.py`](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/run_rsix.py) ties the loop together. Start with its `run_generation` function.
 
 ## Before you run the experiments
 
 - **Do not use `--out .`** It overwrites the frozen evidence in your copy. Write to a new folder.
-- **Use `main` for reruns.** On the newest branch, the default run stops at the first invented program because of a known defect. See [limitations](limitations.md#defects-in-the-newest-branch).
+- **Use `main` to reproduce the published numbers.** The newest branch also completes a full run, but its results are new ones. It needs Linux, root, bubblewrap and libseccomp. See [Reproducibility](reproducibility.md#3-test-the-newest-code).
 
 ## License and contributions
 
