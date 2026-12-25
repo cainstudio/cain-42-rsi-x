@@ -323,6 +323,8 @@ def verify(export, expected_head=None):
             s = a["scope"]
             if sha(p) != row["proposal_sha256"] or sha(p["candidate"]) != p["candidate_sha256"]:
                 say(f"{where}: proposal changed")
+            if any(row[k] != p[k] for k in ("kind", "candidate_sha256", "parent_sha256", "candidate_receipt", "parent_receipt")):
+                say(f"{where}: record does not match its proposal")
             if a["action"] != "ADOPT_CANDIDATE" or s.get("proposal_sha256") != row["proposal_sha256"] or e["authorization"] != a["authorization_hash"]:
                 say(f"{where}: no matching approval")
             version, current = state[p["kind"]]
@@ -369,8 +371,9 @@ def verify(export, expected_head=None):
                 "executions": {s: states.count(s) for s in sorted(set(states))}, "receipts": len(receipts),
                 "adoptions": {s: list(final_states.values()).count(s) for s in sorted(set(final_states.values()))}, "independent_approval": False,
                 "not_checked": ["whole-file replacement or an older copy put back, without an external head", "who holds the approver key",
+                                *(["who runs the witness"] if "witness_public_key" in meta else []),
                                 "scientific meaning of the scores"]}
-    except (KeyError, TypeError, ValueError, AttributeError, IndexError, OSError, subprocess.SubprocessError) as exc:
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError, ArithmeticError, OSError, subprocess.SubprocessError) as exc:
         return {"ok": False, "errors": [*errors, f"malformed:{type(exc).__name__}:{exc}"]}
 
 

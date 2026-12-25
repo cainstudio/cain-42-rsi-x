@@ -8,6 +8,7 @@ Honesty: constructed tasks, small scale, no external model calls. Claims scoped.
 """
 from __future__ import annotations
 import argparse, copy, csv, hashlib, json, math, os, platform, random, statistics, sys, time
+from dataclasses import asdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -19,7 +20,10 @@ from improver.evaluation_engine.security_profile import make_receipt
 from improver.governance.authorization import (EXAM, exam_scope, exam_tasks,
     ADOPT, GENESIS, ApprovalDenied, AuthorizationError, AuthorizationLedger, LocalDevApprover, SignedApprover,
     adoption_scope, genesis_scope, make_proposal, production_requested)
-from improver.improvement_engine import engine as race_engine, memory as search_memory
+from improver.adaptive_improver import state as adaptive_state
+from improver.adaptive_improver.families import start_solver
+from improver.governance.witness import Witness
+from improver.improvement_engine import adaptive as adaptive_engine, engine as race_engine, memory as search_memory
 from improver.improvement_engine.gate import GATES, paired_gate
 from improver.candidate_generation.generator import generate_candidates
 from improver.invention_engine.invent import invent_mechanisms, GRAMMAR
@@ -91,6 +95,8 @@ def _file_sha256(path: Path) -> str:
 
 
 def _suite_spec(tasks):
+    if hasattr(tasks[0], "optimum"):
+        return [asdict(t) for t in tasks]
     return [{"uid": t.uid, "domain": t.domain, "n": t.n, "budget": t.budget, "noise": t.noise,
              "qualities_sha256": _sha256_obj(t.qualities)} for t in tasks]
 
@@ -130,7 +136,7 @@ def baseline_policy():
     return p
 
 # engine -> the acceptance rule that its ledger is created with
-RULE_OF_ENGINE = {"legacy": "mean_gain.v1", "race": "paired_gate.v1", "paired": "paired_gate.v2"}
+RULE_OF_ENGINE = {"legacy": "mean_gain.v1", "race": "paired_gate.v1", "paired": "paired_gate.v2", "adaptive": adaptive_engine.RULE}
 
 
 def first_policy(engine):
@@ -138,12 +144,17 @@ def first_policy(engine):
     return {**baseline_policy(), "eval_budget": GATES.get(RULE_OF_ENGINE[engine], {}).get("pulls", 16)}
 
 
+def suite_for(engine, salt, split, per_domain, budget):
+    """The engine `adaptive` works on the Stage 20.33 families, all others on the original ones."""
+    return adaptive_engine.suite(salt, split, per_domain) if engine == "adaptive" else make_task_suite(salt, split, per_domain, budget)
+
+
 def open_governance(outdir: Path, approver=None, engine="legacy"):
     """Choose who approves. There is no default and no way to run without an approver."""
     folder = outdir / "governance"
-    rule = RULE_OF_ENGINE[engine]
+    rule, witness = RULE_OF_ENGINE[engine], Witness.from_environment()
     if approver == "local-dev":
-        governance = LocalDevApprover(AuthorizationLedger(folder / "ledger.sqlite3", mechanism_rule=rule))
+        governance = LocalDevApprover(AuthorizationLedger(folder / "ledger.sqlite3", mechanism_rule=rule, witness=witness))
         print("LOCAL DEVELOPMENT: this program approves its own work. This is not independent approval.")
         return governance
     if approver == "production":
@@ -151,13 +162,14 @@ def open_governance(outdir: Path, approver=None, engine="legacy"):
         if not key:
             raise AuthorizationError("production_needs_approver_public_key")
         ledger = AuthorizationLedger(folder / "ledger.sqlite3", approver_public_key=Path(key).read_text(),
-                                     mechanism_rule=rule)
+                                     mechanism_rule=rule, witness=witness)
         return SignedApprover(ledger, folder / "approvals", wait_seconds=float(os.environ.get("RSIX_APPROVAL_WAIT_SECONDS", "600")))
     raise AuthorizationError("approver_required:choose --approver local-dev or --approver production")
 
 
-def start_lineage(governance, mech, policy):
-    for kind, config in (("MECHANISM", mech), ("POLICY", policy), ("SEARCH_MEMORY", search_memory.empty())):
+def start_lineage(governance, mech, policy, engine="legacy"):
+    memory = adaptive_state.Knowledge().dump() if engine == "adaptive" else search_memory.empty()
+    for kind, config in (("MECHANISM", mech), ("POLICY", policy), ("SEARCH_MEMORY", memory)):
         where = {"repo": _repo(), "commit": evaluator.current_commit()}
         approval = governance.approve(GENESIS, genesis_scope(kind, config, **where), {"kind": kind, "first_configuration": config})
         governance.ledger.initialize(kind, config, approval, **where)
@@ -214,8 +226,8 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
     gdir = outdir / "generations" / f"G{gen}"
     gdir.mkdir(parents=True, exist_ok=True)
     rng = random.Random(hashlib.sha256(f"gen{gen}|{salt}".encode()).hexdigest())
-    dev = make_task_suite(f"{salt}_g{gen}", "dev", per_domain=4, budget=parent_policy.get("eval_budget",16))
-    hold = make_task_suite(f"{salt}_g{gen}", "hold", per_domain=4, budget=parent_policy.get("eval_budget",16))
+    dev = suite_for(engine, f"{salt}_g{gen}", "dev", 4, parent_policy.get("eval_budget",16))
+    hold = suite_for(engine, f"{salt}_g{gen}", "hold", 4, parent_policy.get("eval_budget",16))
 
     # --- phase A: mechanism discovery using parent policy ---
     selector = AdaptiveSelector(parent_policy)
@@ -254,11 +266,11 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         gate_rule = GATES[RULE_OF_ENGINE[engine]]
         gate_pairing = gate_rule.get("pairing")
         memory_before = ledger.incumbent("SEARCH_MEMORY")["config"]
-        race = race_engine.discover(incumbent, rng, f"{salt}|G{gen}",
+        race = (adaptive_engine if engine == "adaptive" else race_engine).discover(incumbent, rng, f"{salt}|G{gen}",
                                     lambda m, tasks, s: evaluate(m, tasks, s, pairing=gate_pairing), memory=memory_before,
                                     oracle_budget=parent_policy.get("eval_budget", 16))
         best, history, best_dev = race["best"], race["history"], race["dev_gain"]
-        invented = [best] if best is not incumbent else []
+        invented = [best] if best is not incumbent and best["kind"] == "program" else []
         hold_seeds = [seeds[0]]
         if engine == "race":
             hold = make_task_suite(f"{salt}_g{gen}_gate", "hold", per_domain=gate_rule["tasks_per_domain"],
@@ -372,7 +384,7 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         policy_after=policy_after, parent_policy=parent_policy, policy_adopted=policy_adopted, best_policy=best_policy,
     )
     # full evaluation on sealed suite for record
-    sealed = make_task_suite(f"{salt}_sealed", "sealed", per_domain=5, budget=policy_after.get("eval_budget",16))
+    sealed = suite_for(engine, f"{salt}_sealed", "sealed", 40 if engine == "adaptive" else 5, policy_after.get("eval_budget",16))
     sealed_score = evaluate(adopted_mech, sealed, seeds, policy_after, "sealed")
     parent_sealed = evaluate(parent_mech, sealed, seeds, purpose="sealed")
 
@@ -404,7 +416,8 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
     }
     if race is not None:
         manifest.update(gate=gate, search_memory_adopted=memory_decision["adopted"],
-                        **{k: race[k] for k in ("task_runs", "failures", "duplicates_rejected", "param_candidates_skipped")})
+                        **{k: race[k] for k in ("task_runs", "failures", "duplicates_rejected", "param_candidates_skipped")},
+                        **{k: race[k] for k in ("evaluation_history", "evaluation_history_sha256") if k in race})
     jdump(gdir/"config.json", {"generation": gen, "policy": policy_after, "mechanism": adopted_mech,
                                "parent_mechanism_id": parent_mech.get("id"), "parent_policy_id": parent_policy.get("id"),
                                "salt": salt})
@@ -461,12 +474,12 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
     })
 
     # ---- G0 baseline ----
-    g0_mech = copy.deepcopy(BASELINE_MECHANISM)
+    g0_mech = start_solver() if engine == "adaptive" else copy.deepcopy(BASELINE_MECHANISM)
     pulls = first_policy(engine)["eval_budget"]
     g0_policy = first_policy(engine)
     g0_dir = outdir/"generations/G0"
     g0_dir.mkdir(parents=True, exist_ok=True)
-    sealed0 = make_task_suite(f"{salt}_sealed","sealed",5,pulls)
+    sealed0 = suite_for(engine, f"{salt}_sealed", "sealed", 40 if engine == "adaptive" else 5, pulls)
     g0_eval = evaluate_mechanism(g0_mech, sealed0, seeds)
     jdump(g0_dir/"config.json", {"generation":0,"policy":g0_policy,"mechanism":g0_mech,"note":"frozen baseline"})
     jdump(g0_dir/"policy_before.json", g0_policy)
@@ -477,7 +490,7 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
                                   "adopted_mechanism":g0_mech["id"],"adopted_policy":g0_policy["id"],
                                   "mechanism_changed":False,"policy_changed":False})
 
-    start_lineage(governance, g0_mech, g0_policy)
+    start_lineage(governance, g0_mech, g0_policy, engine)
 
     # ---- G1-G5 ----
     results = []
@@ -494,6 +507,15 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
         mech = r["mechanism"]
         policy = r["policy"]
         print(f" G{gen}: sealed={r['manifest']['sealed_quality_mean']:.4f} delta_vs_parent={r['manifest']['delta_vs_parent_sealed']:+.4f} mech_adopted={r['manifest']['mechanism_adopted']} policy_adopted={r['manifest']['policy_adopted']}")
+
+    if engine == "adaptive":  # the ablations below belong to the original tasks; see evidence/rsix/stage20/stage20.33-*
+        table = [{"generation": "G0", "sealed_quality": g0_eval["mean_quality"], "adopted": True}] + [
+            {"generation": f"G{m['generation']}", "sealed_quality": m["sealed_quality_mean"], "adopted": m["mechanism_adopted"],
+             "gate": m["gate"], "search_knowledge_adopted": m["search_memory_adopted"]} for m in results]
+        jdump(outdir / "results/lineage_table.json", {"table": table, "note":
+              "One lineage. Later solvers inherit earlier ones, so this shows first-order improvement at most, not a better improver."})
+        finish(outdir, governance.ledger)
+        return table
 
     # ---- cross-generation comparison (same sealed suite, equal compute) ----
     sealed = make_task_suite(f"{salt}_sealed","sealed",5,pulls)
@@ -891,7 +913,7 @@ if __name__ == "__main__":
     if args.cmd == "recover":
         if not (out / "governance" / "ledger.sqlite3").is_file():
             raise SystemExit("no ledger in that folder")
-        ledger = AuthorizationLedger(out / "governance" / "ledger.sqlite3", expected_head=args.expected_head)
+        ledger = AuthorizationLedger(out / "governance" / "ledger.sqlite3", expected_head=args.expected_head, witness=Witness.from_environment())
         print(json.dumps({**ledger.recover(), "incumbents": {k: ledger.incumbent(k) for k in
                                                              ("MECHANISM", "POLICY", "SEARCH_MEMORY")}}, indent=2))
         finish(out, ledger)

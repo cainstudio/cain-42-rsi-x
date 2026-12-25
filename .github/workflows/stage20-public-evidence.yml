@@ -39,10 +39,19 @@ jobs:
           cd evidence/rsix/stage20/stage20.32-measurable-improvement
           python3 -B analyze.py lineages.json | diff - RESULT.txt
 
+      - name: Stage 20.33, no confidential material, results recomputed from raw data, recorded run checked and replayed
+        run: |
+          D=evidence/rsix/stage20/stage20.33-adaptive-improver
+          python3 -B scripts/check_public_evidence.py $D
+          (cd $D && sha256sum -c --strict --quiet SHA256SUMS.txt)
+          for name in dev-A dev-B fresh-1; do (cd $D && python3 -B explore.py analyze $name.json | diff - $name.txt); done
+          python3 -B verification/ledger_verifier.py $D/adaptive-run-ledger.json.gz
+          python3 -B verification/replay_adaptive.py $D/adaptive-run-ledger.json.gz
+
   governed-loop:
     # The real worker and the real loop. A missing sandbox is a failure here, not a skip.
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Install Bubblewrap and allow it to create user namespaces on this runner
@@ -54,10 +63,14 @@ jobs:
         run: sudo RSIX_REQUIRE_SANDBOX=1 /usr/bin/python3 -B -m pytest -v -p no:cacheprovider tests/authorization tests/governance tests/receipts tests/isolation tests/adversarial
       - name: Complete governed runs with all engines, and their ledgers checked offline
         run: |
-          for engine in legacy race paired; do
-            ( sudo /usr/bin/python3 -B run_rsix.py run --approver local-dev --engine $engine --out "$RUNNER_TEMP/$engine" > "$RUNNER_TEMP/$engine.txt" 2>&1; echo "exit $?" >> "$RUNNER_TEMP/$engine.txt" ) &
+          python3 scripts/witness.py init "$RUNNER_TEMP/witness"
+          for engine in legacy race paired adaptive; do
+            W=(); [ $engine != adaptive ] || W=(RSIX_WITNESS_COMMAND="python3 $PWD/scripts/witness.py serve-one $RUNNER_TEMP/witness" RSIX_WITNESS_PUBLIC_KEY_FILE="$RUNNER_TEMP/witness/witness.pub")
+            ( sudo "${W[@]}" /usr/bin/python3 -B run_rsix.py run --approver local-dev --engine $engine --out "$RUNNER_TEMP/$engine" > "$RUNNER_TEMP/$engine.txt" 2>&1; echo "exit $?" >> "$RUNNER_TEMP/$engine.txt" ) &
           done; wait
-          for engine in legacy race paired; do
+          for engine in legacy race paired adaptive; do
             cat "$RUNNER_TEMP/$engine.txt"; tail -n1 "$RUNNER_TEMP/$engine.txt" | grep -qx "exit 0"
             python3 -B verification/ledger_verifier.py "$RUNNER_TEMP/$engine/governance/ledger_export.json"
           done
+          python3 -B verification/replay_adaptive.py "$RUNNER_TEMP/adaptive/governance/ledger_export.json"
+          python3 scripts/witness.py check "$RUNNER_TEMP/witness"

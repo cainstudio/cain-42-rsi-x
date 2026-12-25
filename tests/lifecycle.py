@@ -10,6 +10,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from improver.evaluation_engine.security_profile import make_receipt, sha256_bytes, sha256_obj
 from improver.governance import authorization as gov
+from improver.governance.witness import Witness
 
 REPO, COMMIT, POLICY, TASK = (
     "test/repo", "c" * 40, {"id": "p"}, {"n_tasks": 1, "seeds": [1], "task_uids_sha256": sha256_obj(["t"]), "purpose": "holdout"})
@@ -48,8 +49,8 @@ def initialize(ledger, kind, config):
     ledger.initialize(kind, config, ledger.register(auth), repo=REPO, commit=COMMIT)
 
 
-def ledger_at(path):
-    ledger = gov.AuthorizationLedger(path)
+def ledger_at(path, witness=None):
+    ledger = gov.AuthorizationLedger(path, witness=witness)
     if ledger.incumbent("MECHANISM") is None:
         initialize(ledger, "MECHANISM", PARENT)
     return ledger
@@ -74,9 +75,9 @@ def approve(ledger, digest, prop, register=True, **changes):
     return ledger.register(auth) if register else auth
 
 
-def pending(path, candidate=CANDIDATE):
+def pending(path, candidate=CANDIDATE, witness=None):
     """A ledger with one approved, uncommitted proposal: (ledger, digest, approval)."""
-    ledger = ledger_at(path)
+    ledger = ledger_at(path, witness)
     prop = proposal(ledger, candidate)
     digest = ledger.propose_adoption(prop, commit=COMMIT)
     return ledger, digest, approve(ledger, digest, prop)
@@ -101,6 +102,8 @@ def _operate(operation, ledger, a):
         return ledger.register(a["auth"])["status"]
     if operation == "commit":
         return ledger.commit_adoption(a["digest"], a["auth"], repo=REPO, commit=COMMIT)["status"]
+    if operation == "exam":
+        return ledger.open_exam(a["candidate"], a["auth"], **a["scope"])["attempt"]
     if operation == "recover":
         return ledger.recover()
     raise SystemExit("unknown operation")
@@ -109,7 +112,7 @@ def _operate(operation, ledger, a):
 def main():
     operation, path, arguments = sys.argv[1:]
     a, kill_at, barrier = json.loads(arguments), os.environ.get("RSIX_TEST_KILL_AT"), os.environ.get("RSIX_TEST_BARRIER")
-    ledger = gov.AuthorizationLedger(path)
+    ledger = gov.AuthorizationLedger(path, witness=Witness.from_environment())
     if kill_at:
         ledger.fault = lambda point: os.kill(os.getpid(), signal.SIGKILL) if point == kill_at else None
     if barrier:
@@ -123,7 +126,7 @@ def main():
 
 
 def spawn(operation, path, kill_at=None, barrier=None, **arguments):
-    env = {k: v for k, v in os.environ.items() if not k.startswith("RSIX_")}
+    env = {k: v for k, v in os.environ.items() if not k.startswith("RSIX_") or k.startswith("RSIX_WITNESS_")}
     env.update({k: str(v) for k, v in (("RSIX_TEST_KILL_AT", kill_at), ("RSIX_TEST_BARRIER", barrier)) if v})
     return subprocess.Popen([sys.executable, "-B", "-m", "tests.lifecycle", operation, str(path), json.dumps(arguments)],
                             cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)

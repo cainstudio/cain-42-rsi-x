@@ -687,6 +687,8 @@ class AuthorizationLedger:
                                          (proposal[name],)).fetchone()
                 _require(execution and execution["state"] == "COMPLETED" and execution["status"] == "CONSUMED",
                          f"execution_not_completed:{name}")
+        if proposal["kind"] == "SEARCH_MEMORY":
+            check_knowledge(proposal["candidate"], json.loads(current["config_json"]))
         exam = next((e for e in self._exams(conn, current["version"]) if e["candidate_sha256"] == proposal["candidate_sha256"]), None)
         check_evidence(proposal, json.loads(current["config_json"]), receipts, commit, exam)
         return current
@@ -759,9 +761,13 @@ class AuthorizationLedger:
                 if str(exc) == "stale_parent":
                     self._reject(conn, digest, "stale_parent", "commit_adoption")
             raise
-        if self.witness:  # the new state is outside this machine before anything is built on it
-            self._ask_witness("checkpoint")
-        return {"status": "COMMITTED", "proposal_sha256": digest, "version": version, "transaction_id": transaction,
+        done = {}
+        if self.witness:
+            try:
+                self._ask_witness("checkpoint")
+            except AuthorizationError as exc:  # it is committed and certified; the next step needs the witness again anyway
+                done = {"witness_checkpoint": str(exc)}
+        return {**done, "status": "COMMITTED", "proposal_sha256": digest, "version": version, "transaction_id": transaction,
                 "authorization_id": a["authorization_id"]}
 
     def adoption(self, proposal_sha256: str) -> Optional[Dict[str, Any]]:
@@ -835,6 +841,19 @@ def _evidence_names(proposal: Dict[str, Any]) -> tuple:
     _require(proposal["rule"] in RULES, "bad_rule")
     _require(proposal["candidate_receipt"] and proposal["parent_receipt"], "adoption_needs_receipts")
     return ("candidate_receipt", "parent_receipt")
+
+
+def check_knowledge(new, old) -> None:
+    """Search knowledge carries no score, so it cannot be examined. It must keep its kind, be well formed and follow its parent."""
+    _require(isinstance(new, dict) and new.get("schema") == old.get("schema"), "knowledge_of_another_kind")
+    if str(new.get("schema")).startswith("rsix.adaptive_search_state."):
+        from improver.adaptive_improver.state import load
+        try:
+            after, before = load(new), load(old)
+        except (ValueError, TypeError) as exc:
+            raise AuthorizationError(f"knowledge_malformed:{exc}") from exc
+        _require(after.experience.generations == before.experience.generations + 1, "knowledge_skips_a_generation")
+        _require((after.strategy, after.policy, after.allocation) == (before.strategy, before.policy, before.allocation), "knowledge_changes_its_limits")
 
 
 def check_evidence(proposal, incumbent, receipts, commit, exam=None) -> None:
