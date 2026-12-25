@@ -359,7 +359,8 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
     mean_norm = sum(r["normalized"] for r in rows) / len(rows)
     mean_regret = sum(r["regret"] for r in rows) / len(rows)
     by_domain = {}
-    for d in DOMAINS:
+    new = sorted({r["domain"] for r in rows} - set(DOMAINS))     # the newer families were reported as 0 for the three oldest ones
+    for d in new or DOMAINS:
         dr = [r for r in rows if r["domain"] == d]
         by_domain[d] = sum(r["quality"] for r in dr) / len(dr) if dr else 0.0
     failures = [r for r in rows if r.get("error")]
