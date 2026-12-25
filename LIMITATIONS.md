@@ -20,3 +20,4 @@
 17. **The engines `legacy` and `race` can adopt a worse candidate.** Their acceptance rules can be passed by a candidate that knows its test tasks or leaves out a task family. Only the opt-in engine `paired` fixes the candidate before its tasks are drawn ([report](evidence/rsix/stage20/STAGE20_32_FINAL_REPORT.md)).
 18. **Repeated improvement is not shown** with that stricter engine either: +0.0134, 95% interval [-0.0007, +0.0274], over 24 lineages.
 19. **An exam can be redrawn by the owner of the machine,** by restoring an older ledger without the newest history hash, or by withholding a signed approval and signing again.
+20. **The exam's 5% error limit holds per adopted solver, not for a whole run.** Every adoption starts a new count, so over many adoptions the chance that some change was no real gain adds up. In a test of 371 first exams with candidates equal to their parent, 1.9% passed.

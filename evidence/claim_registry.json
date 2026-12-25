@@ -357,8 +357,7 @@
       "verification_timestamp": "2026-12-25T05:22:00Z",
       "known_limitations": [
         "Run by the project itself",
-        "Synthetic tasks with little room left",
-        "Not published at the time of writing"
+        "Synthetic tasks with little room left"
       ]
     },
     {
@@ -376,8 +375,7 @@
       "verification_timestamp": "2026-12-25T05:22:00Z",
       "known_limitations": [
         "Exploratory, not a confirmatory test",
-        "Run by the project itself",
-        "Not published at the time of writing"
+        "Run by the project itself"
       ]
     }
   ]

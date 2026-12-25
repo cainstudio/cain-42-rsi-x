@@ -44,6 +44,11 @@ Points 1 to 4 are facts about code and data. That they *caused* the loss is like
 ## The recorded run
 One complete run of `paired` from commit `fdf821c`: [ledger](stage20.32-measurable-improvement/paired-run-ledger.json.gz), newest history hash `22bdbdc38a55a078c275234513762085221b036b627f30aa815670f3220b6262`. Of 319 executions 12 failed: mutated programs that crashed in the worker, and none of them was adopted. One new solver was adopted, in generation 1. Three later candidates did not pass their exam, and in generation 5 there was none to examine. The other adoptions are the learned search memory of each generation. Two earlier full runs with other random exams ended the same way.
 
+## Attack on the exam
+The second session attacked commit `f6231c0` with the real ledger and sandbox. **No worse candidate was adopted.** Refused: a candidate that plays only one task family, memorised tasks, the exam of a decoy candidate, a changed program under a known name, the older rule, and a clearly worse candidate at its first and sixth attempt. A really better candidate was adopted, as it should be. Of 371 first exams with an equal candidate, 1.9% passed by chance (allowed: 2.5%).
+
+Not tested: production mode with an outside approver, an approver who signs again to redraw, a replaced database without the newest hash, many adoptions in a row, exams opened at the same time, escape from the sandbox. This is a review inside the project, not an independent audit.
+
 ## Governance
 [Ten groups of tests](stage20.32-measurable-improvement/GOVERNANCE_INVARIANTS.md), all passed. Cross-tenant contamination does not apply, because RSI-X has no tenants. Privilege escalation is only partly tested. MCPGate, ClawX and a CAIN decision service are not connected: one local ledger stands in for them.
 

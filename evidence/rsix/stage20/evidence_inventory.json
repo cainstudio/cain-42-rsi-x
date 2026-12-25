@@ -1651,8 +1651,9 @@
    "evidence_date": "2026-12-25T05:14:17Z",
    "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
+    "PUBLISHED",
     "VERIFIED LOCALLY"
    ],
    "claim": "Stage 20.32 workflow",
@@ -1668,8 +1669,9 @@
    "evidence_date": "2026-12-25T05:14:17Z",
    "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
+    "PUBLISHED",
     "VERIFIED LOCALLY"
    ],
    "claim": "Stage 20.32 workflow",
@@ -1685,8 +1687,9 @@
    "evidence_date": "2026-12-25T05:14:17Z",
    "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
+    "PUBLISHED",
     "VERIFIED LOCALLY",
     "IMPLEMENTED",
     "TESTED"
@@ -1704,8 +1707,9 @@
    "evidence_date": "2026-12-25T05:14:17Z",
    "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
+    "PUBLISHED",
     "VERIFIED LOCALLY",
     "IMPLEMENTED",
     "TESTED"
@@ -1723,8 +1727,9 @@
    "evidence_date": "2026-12-25T05:14:17Z",
    "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
+    "PUBLISHED",
     "VERIFIED LOCALLY",
     "IMPLEMENTED",
     "TESTED"
@@ -1744,8 +1749,9 @@
    "evidence_date": "2026-12-25T05:14:17Z",
    "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
+    "PUBLISHED",
     "VERIFIED LOCALLY",
     "IMPLEMENTED",
     "TESTED"
@@ -1765,8 +1771,9 @@
    "evidence_date": "2026-12-25T05:14:17Z",
    "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
+    "PUBLISHED",
     "VERIFIED LOCALLY",
     "IMPLEMENTED",
     "TESTED"
@@ -1784,8 +1791,9 @@
    "evidence_date": "2026-12-25T05:14:17Z",
    "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
+    "PUBLISHED",
     "VERIFIED LOCALLY",
     "IMPLEMENTED",
     "TESTED"
@@ -1803,8 +1811,9 @@
    "evidence_date": "2026-12-25T05:14:17Z",
    "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
+    "PUBLISHED",
     "VERIFIED LOCALLY"
    ],
    "claim": "Stage 20.32 test",
@@ -1820,8 +1829,9 @@
    "evidence_date": "2026-12-25T05:14:17Z",
    "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
+    "PUBLISHED",
     "VERIFIED LOCALLY"
    ],
    "claim": "Stage 20.32 test",
@@ -1837,8 +1847,9 @@
    "evidence_date": "2026-12-25T05:14:17Z",
    "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
+    "PUBLISHED",
     "VERIFIED LOCALLY"
    ],
    "claim": "Stage 20.32 test",
@@ -1854,8 +1865,9 @@
    "evidence_date": "2026-12-25T05:14:17Z",
    "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
+    "PUBLISHED",
     "VERIFIED LOCALLY"
    ],
    "claim": "Stage 20.32 test",
@@ -1871,8 +1883,9 @@
    "evidence_date": "2026-12-25T05:14:17Z",
    "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
+    "PUBLISHED",
     "VERIFIED LOCALLY"
    ],
    "claim": "Stage 20.32 test",
@@ -1888,8 +1901,9 @@
    "evidence_date": "2026-12-25T05:14:17Z",
    "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
+    "PUBLISHED",
     "VERIFIED LOCALLY"
    ],
    "claim": "Stage 20.32 test",
@@ -1905,8 +1919,9 @@
    "evidence_date": "2026-12-25T05:14:17Z",
    "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
+    "PUBLISHED",
     "VERIFIED LOCALLY"
    ],
    "claim": "Stage 20.32 test",
@@ -1922,8 +1937,9 @@
    "evidence_date": "2026-12-25T05:14:17Z",
    "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
+    "PUBLISHED",
     "VERIFIED LOCALLY"
    ],
    "claim": "Stage 20.32 verifier",
@@ -1956,9 +1972,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -1990,9 +2006,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -2007,9 +2023,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -2143,9 +2159,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -2170,16 +2186,16 @@
   {
    "path": "evidence/rsix/stage20/STAGE20_32_FINAL_REPORT.md",
    "type": "document",
-   "sha256": "b0fe89056ffe65b376f73f376abea20f9ee0b68bb582295baa9a18e4756f19e5",
+   "sha256": "561fc86dca862a283fb644e54cffc077115c81e007f32f6715f6b584be9ff5fa",
    "commit": null,
    "increment": "20.32",
    "source": "this release",
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -2187,16 +2203,16 @@
   {
    "path": "evidence/rsix/stage20/STAGE_42_ROADMAP.md",
    "type": "document",
-   "sha256": "f6d4d5b313ec66a28593256e6afa71323045fc95a20b27542f2193da9be4a9d1",
+   "sha256": "e466aa482196816f80d9fd8f6f08777b70be5499591e552327a2c68d575a51f2",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -2204,16 +2220,16 @@
   {
    "path": "evidence/rsix/stage20/build_inventory.py",
    "type": "tool",
-   "sha256": "1387537a62e69f5750e17e3cfc32b2bb96005f5e1e2a065682041fca3aeb6b14",
+   "sha256": "295fce3f88e30d675415017ff10c0ac555dccf8d2fc7b28df8d023b60fc1fa2b",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -2228,9 +2244,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -2245,9 +2261,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -3592,9 +3608,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -3609,9 +3625,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -3626,9 +3642,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -3643,9 +3659,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -3660,9 +3676,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -3677,9 +3693,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -3694,9 +3710,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -3711,9 +3727,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -3728,9 +3744,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -3745,9 +3761,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -3762,9 +3778,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -3779,9 +3795,9 @@
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "LOCAL, NOT PUBLISHED",
+   "publication_status": "PUBLISHED",
    "classification": [
-    "VERIFIED LOCALLY"
+    "PUBLISHED"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
