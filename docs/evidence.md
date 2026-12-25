@@ -25,7 +25,7 @@ The words below are kept apart throughout the project.
 
 | Claim | Highest level reached | Evidence |
 |---|---|---|
-| The published campaign files are intact and reproducible at `e49e58d` | Externally audited | [Audit record](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/5df5756d1a3004690bba4680ee023c9891f73686/AUDIT_SCAN_10.md) |
+| The published campaign files are intact and reproducible at `e49e58d` | Externally audited | [Audit record](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/9ba5bc71464530a14017d57a4903e2400ed245bc/AUDIT_SCAN_11.md) |
 | Receipts expose changed content | CI confirmed | [Stage 20.25](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/stage20.25-receipt-provenance/README.md) |
 | Approvals are single use within one ledger | CI confirmed | [Specification](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/STAGE20_31_TRANSACTION_SPEC.md) |
 | An adoption is stored completely or not at all, also after a kill | CI confirmed for the tested points | [Crash tests](https://github.com/cainstudio/cain-42-rsi-x/blob/f705ae6093588496b66907ed7602a4f9b06dc6b3/evidence/rsix/stage20/STAGE20_31_PROCESS_AND_CRASH_MATRIX.md) |
@@ -40,10 +40,10 @@ The words below are kept apart throughout the project.
 
 Grokbot, an external AI auditor working at the project's request, examined the main release and the project's libraries. On December 24, 2026 it reported:
 
-- **Certified:** reproducibility, and evidence and release integrity, for the sixth audit in a row.
-- **Not certified:** the security of the libraries, and the overall release. The audit found 125 open cases in the project's prompt firewall.
+- **Certified:** reproducibility, and evidence and release integrity, for the seventh audit in a row.
+- **Not certified:** the security of the libraries, and the overall release. The audit confirmed that all 125 cases found earlier in the project's prompt firewall are now blocked, and found 27 new ones in version 0.5.6.
 
-The project's [published record of the audit](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/5df5756d1a3004690bba4680ee023c9891f73686/AUDIT_SCAN_10.md) lists the audited commits. CAIN has not yet checked the auditor's signature files itself. The Stage 20 branches were not part of the audit.
+The project's [published record of the audit](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/9ba5bc71464530a14017d57a4903e2400ed245bc/AUDIT_SCAN_11.md) lists the audited commits. CAIN has not yet checked the auditor's signature files itself. The Stage 20 branches were not part of the audit.
 
 ## Stage 20.24 checkpoint
 

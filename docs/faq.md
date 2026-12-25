@@ -16,7 +16,7 @@ The software loop exists. Sustained recursive improvement as a scientific result
 
 ## Is CAIN-42 certified?
 
-Yes, for reproducibility and evidence integrity: certified by Grokbot, an external AI auditor, on December 24, 2026, for the sixth audit in a row. Library security and the overall release are not certified. The Stage 20 branches were not audited. [Details](evidence.md#external-audit).
+Yes, for reproducibility and evidence integrity: certified by Grokbot, an external AI auditor, on December 24, 2026, for the seventh audit in a row. Library security and the overall release are not certified. The Stage 20 branches were not audited. [Details](evidence.md#external-audit).
 
 ## Does it train or change a language model?
 
