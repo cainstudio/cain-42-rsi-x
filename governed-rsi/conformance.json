@@ -1,0 +1,111 @@
+{
+ "standard": "FCGRI draft 0.1",
+ "assessed": "2026-12-25",
+ "assessed_by": "the project itself",
+ "result": "NOT COMPLIANT",
+ "baseline": {
+  "governance": "c2414c1dbd97b2159a54c49e78313ee445e647ed",
+  "adoption_and_lineage": "e09e37a9b740ae3b022be6a1ceb12c51021e6aed",
+  "learned_improvers": "76a20dd52dc4d89fa5c7df0a5fe4a6ba003adfe3",
+  "main_before_this_package": "e81a2d2f53867fc1fff9a39672ea4ac438a16022"
+ },
+ "properties": [
+  {
+   "number": 1,
+   "name": "Default-deny execution",
+   "status": "NOT MET",
+   "reason": "24 files of two frozen engine copies have no check. Three ways around the check in the current engine were found and closed on 25 December"
+  },
+  {
+   "number": 2,
+   "name": "Authenticated authorization",
+   "status": "MET",
+   "reason": "Ed25519, trust list in the approved commit"
+  },
+  {
+   "number": 3,
+   "name": "Repository and commit",
+   "status": "MET",
+   "reason": "File contents compared, not git's marks"
+  },
+  {
+   "number": 4,
+   "name": "Complete active code",
+   "status": "PARTIAL",
+   "reason": "All repository files; not Python, git, openssl or system packages, and the receipt does not name their versions"
+  },
+  {
+   "number": 5,
+   "name": "Frozen protocol",
+   "status": "MET",
+   "reason": "Append-only protocol list"
+  },
+  {
+   "number": 6,
+   "name": "Action type",
+   "status": "PARTIAL",
+   "reason": "Three kinds of run are enforced; adoption, publication and rule changes are named but not connected"
+  },
+  {
+   "number": 7,
+   "name": "Expiry and replay",
+   "status": "MET",
+   "reason": "At most 24 hours; the machine's clock is trusted"
+  },
+  {
+   "number": 8,
+   "name": "Single use",
+   "status": "MET",
+   "reason": "One SQLite transaction; 40 simultaneous attempts gave one start"
+  },
+  {
+   "number": 9,
+   "name": "Workers",
+   "status": "PARTIAL",
+   "reason": "Workers of an approved run check for themselves; the run's own program can write to the work counter"
+  },
+  {
+   "number": 10,
+   "name": "Independent evaluation",
+   "status": "NOT MET",
+   "reason": "The exam is separate code, but same author and same machine"
+  },
+  {
+   "number": 11,
+   "name": "Adoption",
+   "status": "PARTIAL",
+   "reason": "Shown in the Stage 20.33 loop with an older approval system; not connected to this gate"
+  },
+  {
+   "number": 12,
+   "name": "Receipts",
+   "status": "MET",
+   "reason": "365 changed receipts, none accepted"
+  },
+  {
+   "number": 13,
+   "name": "Independent verification",
+   "status": "PARTIAL",
+   "reason": "Verifier and fixture are public; nobody outside has used them"
+  },
+  {
+   "number": 14,
+   "name": "Causal lineage",
+   "status": "PARTIAL",
+   "reason": "Parents and changes are recorded and can be replayed; a causal effect of inheritance is not shown"
+  },
+  {
+   "number": 15,
+   "name": "Recovery",
+   "status": "MET",
+   "reason": "Killed at many moments, never a second run; power loss not tested"
+  }
+ ],
+ "labels": {
+  "AGI": "NOT ESTABLISHED",
+  "RSI": "EXPERIMENTAL",
+  "LEVEL_E": "NOT ESTABLISHED",
+  "FULL_RSI_X_LOOP": "NOT ESTABLISHED",
+  "INDEPENDENT_EXTERNAL_REPLICATIONS": 0
+ }
+}

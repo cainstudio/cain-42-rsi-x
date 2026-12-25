@@ -1,0 +1,73 @@
+{
+ "schema": "fcgri.evidence_manifest.v1",
+ "date": "2026-12-25",
+ "source_commits": {
+  "governance": "c2414c1dbd97b2159a54c49e78313ee445e647ed",
+  "adoption_and_lineage": "e09e37a9b740ae3b022be6a1ceb12c51021e6aed",
+  "learned_improvers": "76a20dd52dc4d89fa5c7df0a5fe4a6ba003adfe3",
+  "main_before_this_package": "e81a2d2f53867fc1fff9a39672ea4ac438a16022"
+ },
+ "exact_copies": {
+  "verifier/campaign_receipt_verifier.py": {
+   "copied_from": "verification/campaign_receipt_verifier.py",
+   "commit": "c2414c1dbd97b2159a54c49e78313ee445e647ed",
+   "sha256": "8526bbbfcb24a9efaeec89d94c032cce19583169521539b36f01c5b749799278"
+  },
+  "schemas/rsix.campaign_authorization.v2.schema.json": {
+   "copied_from": "governance/schemas/rsix.campaign_authorization.v2.schema.json",
+   "commit": "c2414c1dbd97b2159a54c49e78313ee445e647ed",
+   "sha256": "80881414f9ae76b688c7cb24a6fddfafd54715abab0e685f2a61ffe2b5d56bc0"
+  },
+  "schemas/rsix.campaign_protocol.v2.schema.json": {
+   "copied_from": "governance/schemas/rsix.campaign_protocol.v2.schema.json",
+   "commit": "c2414c1dbd97b2159a54c49e78313ee445e647ed",
+   "sha256": "63dfae43dce51642b4ac1b9fe0bf12e47554523d9eff2a3704c029559d004f85"
+  },
+  "schemas/rsix.campaign_receipt.v2.schema.json": {
+   "copied_from": "governance/schemas/rsix.campaign_receipt.v2.schema.json",
+   "commit": "c2414c1dbd97b2159a54c49e78313ee445e647ed",
+   "sha256": "e6b9bf190bc242a0da8c56a5753d7851a550ee9b9155ea01003bebd47e77b012"
+  }
+ },
+ "fixture": "toy program without an engine; the private keys were destroyed",
+ "claims": {
+  "A_demonstrated": "SUPPORTED, only together with the published gaps",
+  "B_contribution": "SUPPORTED, draft",
+  "C_first_in_history": "NOT ESTABLISHED"
+ },
+ "external_security_review": null,
+ "labels": {
+  "AGI": "NOT ESTABLISHED",
+  "RSI": "EXPERIMENTAL",
+  "LEVEL_E": "NOT ESTABLISHED",
+  "FULL_RSI_X_LOOP": "NOT ESTABLISHED",
+  "INDEPENDENT_EXTERNAL_REPLICATIONS": 0
+ },
+ "files": {
+  "CAIN42_ADVERSARIAL_TEST_CATALOG.md": "405eee0faae4485db7f737ef98b1a82e8b1162d88cbfc7277fa5aa86fc90f489",
+  "CAIN42_EXECUTION_RECEIPT_SPECIFICATION.md": "2ac841a482e699564e024aaf87bb8b8bcb4d81ea8a71a0dfa043b367ef239b97",
+  "CAIN42_GOVERNANCE_VERIFICATION.md": "a6d9118366b54c4411f5e0bef325f653883a80f322a7c4f1b788cb66d8dcca07",
+  "CAIN42_GOVERNED_RSI_SPECIFICATION.md": "96784a09b257f885770d121831b8523280844fdf3e0c0709a136ac96a18d0de3",
+  "CAIN42_INDEPENDENT_REPLICATION_GUIDE.md": "dc41e0e51e503a3cb5bb4188bff23c21f12ba4c332acb736fd9bc4726982b9fb",
+  "CAIN42_LIMITATIONS_AND_OPEN_RISKS.md": "3b84caac240658af51a6f6e6c84454fa7159c05e18265fe8f4c7a1d6174c5bdd",
+  "CAIN42_PRIOR_ART_AND_NOVELTY_AUDIT.md": "9a72455737369e4279b04976d7f0b6b1cb5afb08cb38e853621e71bdf96c6ee7",
+  "CAIN42_RSI_EVIDENCE_REGISTRY.md": "6cb0fc74e5d7c4f64f5595b459fda0b60e9cd8c1126fd5bb9e616732dd114f17",
+  "CAIN42_THREAT_MODEL.md": "b3cd542cb5d63517c7f4fa04229b375fc651bb4897d82251d4920767a99f02b6",
+  "README.md": "69acc566873b9a671d7ddd5ce60423147070bb1e6a9ec3b56854688062d1a1cc",
+  "conformance.json": "5018f86a21129fcf4a088f43572d11b50be88022401e8bf41766fd7ca367eff0",
+  "fixtures/good/export.json": "0df420c7c571e0c21359e45ffb8fec5f46df78a0dfad4f7aa818d5c71136fb4f",
+  "fixtures/good/files/probe_result.txt": "6d89bd88c5c96aeeffbe783feaaeefb3cd896b8ae3dbc782730e0e3d7c9ea31f",
+  "fixtures/good/output.txt": "9fc0d51f10046756dc2421fc22bf8089edff9cb063131bd38b5c1e6f03227f43",
+  "fixtures/good/protocol.json": "e9194c6359d0dc2f869229258dfa0796973111213b3bc9b4582c41e42a840034",
+  "fixtures/good/receipt.json": "0f08a06a2f320a768df99b0e0d583baae8ba290cfae02f5a54afa5f11be794b9",
+  "fixtures/good/repo.bundle": "340fbbe6781f1780e3f0f0ddd31218dffe0ce2b128aec04613635d1ff6252515",
+  "fixtures/good/token.json": "4fb0d1268b2ff87b6ae5c4ec82b271b2edfe6d913fa7f9b9c8612d739e6f360b",
+  "fixtures/good/trust.json": "fdf67ceb40ee031fa11f14597482589349cdc34e515fd334fa0273347eb608f1",
+  "fixtures/good/witness_log.jsonl": "a412562e332c96a6c20cd16c65557721b5cd08e326c8e4f7c386770e0a78663b",
+  "schemas/rsix.campaign_authorization.v2.schema.json": "80881414f9ae76b688c7cb24a6fddfafd54715abab0e685f2a61ffe2b5d56bc0",
+  "schemas/rsix.campaign_protocol.v2.schema.json": "63dfae43dce51642b4ac1b9fe0bf12e47554523d9eff2a3704c029559d004f85",
+  "schemas/rsix.campaign_receipt.v2.schema.json": "e6b9bf190bc242a0da8c56a5753d7851a550ee9b9155ea01003bebd47e77b012",
+  "verifier/campaign_receipt_verifier.py": "8526bbbfcb24a9efaeec89d94c032cce19583169521539b36f01c5b749799278",
+  "verify_package.py": "d09458efed957ead6ff068b90adebc623afdf830ccf8e03c569bd71a1a369830"
+ }
+}

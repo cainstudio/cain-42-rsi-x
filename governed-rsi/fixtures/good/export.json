@@ -1,0 +1,158 @@
+{
+ "schema": "rsix.campaign_ledger_export.v2",
+ "ledger_id": "7edf1d01ed8b4633ab8b4ad9ed846774",
+ "head": "26c7e0f5d3212efd23b3b6d6ed347014cd4d9a007be030044ea49d1912d228fb",
+ "events": [
+  {
+   "seq": 1,
+   "body_json": "{\"event\":\"CREATE\",\"ledger_id\":\"7edf1d01ed8b4633ab8b4ad9ed846774\",\"seq\":1,\"time\":1798217984}",
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "13031357c8fabca5f53bc60d7ad5e2a789a661da013230a715bbe885a9866145"
+  },
+  {
+   "seq": 2,
+   "body_json": "{\"authorization_id\":\"auth-7ecba96c4fad4979b017402874618838\",\"campaign_id\":\"fixture-1\",\"event\":\"START\",\"execution_id\":\"exec-fixture-1-335bf0b0314097b7\",\"owner\":\"0d32be0b-dfca-41c8-9187-0ec169b3a942:2005409:59343910\",\"payload_sha256\":\"7953f75334be2b42a14cb12cc6f2d3b323e3e0963066e688a39bea5a9ccffc5c\",\"seq\":2,\"time\":1798217985}",
+   "prev": "13031357c8fabca5f53bc60d7ad5e2a789a661da013230a715bbe885a9866145",
+   "hash": "b32ac29600fa9008bc564882b3db1468674e45d415e6d5c210e8c5807fbb381c"
+  },
+  {
+   "seq": 3,
+   "body_json": "{\"event\":\"FINISH\",\"execution_id\":\"exec-fixture-1-335bf0b0314097b7\",\"receipt\":\"20ba98d6de80d48ad57bc9871bb5845048ff5740aa38ed317c5a6e9e78f9412d\",\"seq\":3,\"state\":\"COMPLETED\",\"time\":1798217985}",
+   "prev": "b32ac29600fa9008bc564882b3db1468674e45d415e6d5c210e8c5807fbb381c",
+   "hash": "26c7e0f5d3212efd23b3b6d6ed347014cd4d9a007be030044ea49d1912d228fb"
+  }
+ ],
+ "tokens": [
+  {
+   "action_type": "RUN_DEV_CAMPAIGN",
+   "approver": {
+    "identity": "owner",
+    "key_algorithm": "ed25519",
+    "public_key_sha256": "56c1a80dab8143bc5d5b8ba945f2d6a259cc9fb7d7739eda38043bc5adf39aaf"
+   },
+   "authorization_id": "auth-7ecba96c4fad4979b017402874618838",
+   "binding": {
+    "code_manifest_sha256": "54596d5cae494deffad285650458af90e67936ad88894b3729c5d9f79626b162",
+    "commit_sha": "6e38e59729b132d399c408b0af534dfa1ecc808f",
+    "compute_ceiling": {
+     "max_task_runs": 10,
+     "max_wall_seconds": 60
+    },
+    "expected_ledger_head": "13031357c8fabca5f53bc60d7ad5e2a789a661da013230a715bbe885a9866145",
+    "ledger_id": "7edf1d01ed8b4633ab8b4ad9ed846774",
+    "protocol_registry_head": "9479019401f7e800bbaf8944a28b5a6b322913e89397f8a393f219088ba71bed",
+    "protocol_sha256": "422bc1b6b01125c9e08c999a0d3e3fe702b369a69fe0d6861662b772abe5961f",
+    "repository": "example/fcgri-fixture",
+    "require_clean_worktree": true,
+    "root_commit": "4001628f86b551d48bf3b87a283058a323cad276",
+    "target": {
+     "arguments": [
+      "run",
+      "3"
+     ],
+     "entrypoint": "experiments/probe/probe.py"
+    },
+    "witness": {
+     "identity": "witness",
+     "public_key_sha256": "5e07bcfc551d0950aa4178dd8536b76b0644051f6b118bb6ada99ab4559870d5"
+    }
+   },
+   "campaign_id": "fixture-1",
+   "nonce": "3e791924265a03170f0f8e06185ddaa00b3cedae27275209d15713fcbf4d1393",
+   "payload_sha256": "7953f75334be2b42a14cb12cc6f2d3b323e3e0963066e688a39bea5a9ccffc5c",
+   "schema": "rsix.campaign_authorization.v2",
+   "signature": {
+    "algorithm": "ed25519",
+    "signature_hex": "cf8050e3a6c03fde1f48fd5991441d59db7148915def5a0d1affe29d99e3354889a96e9846fb242ee2e1917fdac244829637f82a8531ad005381f9274445b30c",
+    "signed_message": "rsix.campaign_authorization.v2:7953f75334be2b42a14cb12cc6f2d3b323e3e0963066e688a39bea5a9ccffc5c"
+   },
+   "single_use": true,
+   "validity": {
+    "expires_at_utc": 1798218884,
+    "issued_at_utc": 1798217984,
+    "max_clock_skew_seconds": 5
+   }
+  }
+ ],
+ "receipts": [
+  {
+   "action_type": "RUN_DEV_CAMPAIGN",
+   "authorization_ref": {
+    "approver_identity": "owner",
+    "approver_key_sha256": "56c1a80dab8143bc5d5b8ba945f2d6a259cc9fb7d7739eda38043bc5adf39aaf",
+    "authorization_id": "auth-7ecba96c4fad4979b017402874618838",
+    "payload_sha256": "7953f75334be2b42a14cb12cc6f2d3b323e3e0963066e688a39bea5a9ccffc5c"
+   },
+   "campaign_id": "fixture-1",
+   "epistemic_labels": {
+    "AGI": "NOT ESTABLISHED",
+    "FULL_RSI_X_LOOP": "NOT ESTABLISHED",
+    "INDEPENDENT_EXTERNAL_REPLICATIONS": 0,
+    "LEVEL_E": "NOT ESTABLISHED",
+    "RSI": "EXPERIMENTAL"
+   },
+   "execution_accounting": {
+    "exit_code": 0,
+    "finished_at_utc": 1798217985,
+    "rename_delta": null,
+    "started_at_utc": 1798217985,
+    "stopped": null,
+    "task_runs": 3,
+    "terminal_state": "COMPLETED",
+    "within_compute_ceiling": true
+   },
+   "execution_id": "exec-fixture-1-335bf0b0314097b7",
+   "outputs": {
+    "files": {
+     "probe_result.txt": "6d89bd88c5c96aeeffbe783feaaeefb3cd896b8ae3dbc782730e0e3d7c9ea31f"
+    },
+    "log_sha256": "9fc0d51f10046756dc2421fc22bf8089edff9cb063131bd38b5c1e6f03227f43",
+    "verdict": null
+   },
+   "provenance": {
+    "binding": {
+     "code_manifest_sha256": "54596d5cae494deffad285650458af90e67936ad88894b3729c5d9f79626b162",
+     "commit_sha": "6e38e59729b132d399c408b0af534dfa1ecc808f",
+     "compute_ceiling": {
+      "max_task_runs": 10,
+      "max_wall_seconds": 60
+     },
+     "expected_ledger_head": "13031357c8fabca5f53bc60d7ad5e2a789a661da013230a715bbe885a9866145",
+     "ledger_id": "7edf1d01ed8b4633ab8b4ad9ed846774",
+     "protocol_registry_head": "9479019401f7e800bbaf8944a28b5a6b322913e89397f8a393f219088ba71bed",
+     "protocol_sha256": "422bc1b6b01125c9e08c999a0d3e3fe702b369a69fe0d6861662b772abe5961f",
+     "repository": "example/fcgri-fixture",
+     "require_clean_worktree": true,
+     "root_commit": "4001628f86b551d48bf3b87a283058a323cad276",
+     "target": {
+      "arguments": [
+       "run",
+       "3"
+      ],
+      "entrypoint": "experiments/probe/probe.py"
+     },
+     "witness": {
+      "identity": "witness",
+      "public_key_sha256": "5e07bcfc551d0950aa4178dd8536b76b0644051f6b118bb6ada99ab4559870d5"
+     }
+    },
+    "git_status_clean": true,
+    "ledger_head_after_start": "b32ac29600fa9008bc564882b3db1468674e45d415e6d5c210e8c5807fbb381c",
+    "witness_on_another_host": "NOT VERIFIED",
+    "witness_start_entry": {
+     "head": "b32ac29600fa9008bc564882b3db1468674e45d415e6d5c210e8c5807fbb381c",
+     "kind": "checkpoint",
+     "ledger_id": "7edf1d01ed8b4633ab8b4ad9ed846774",
+     "number": 2,
+     "prev": "24787843a0006b54d02f5b0c5236594ffc3914266fdefdf545ddde60ff999ae4",
+     "seq": 2,
+     "signature": "a073bcacb79e70969e0aee389b0cbc1f90289f20c29b6df0a6b894a98a29500a943119dff8601795432ed1e7fd35f1fd24dc45880621dc03583f2bd7b390cc04",
+     "time": 1798217985
+    }
+   },
+   "receipt_hash": "20ba98d6de80d48ad57bc9871bb5845048ff5740aa38ed317c5a6e9e78f9412d",
+   "receipt_id": "rcpt-9609b3a4750145968035a77d33ce1bba",
+   "schema": "rsix.campaign_receipt.v2"
+  }
+ ]
+}

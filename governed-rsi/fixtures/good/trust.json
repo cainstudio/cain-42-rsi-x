@@ -1,0 +1,51 @@
+{
+ "schema": "rsix.trust.v2",
+ "repository": "example/fcgri-fixture",
+ "root_commit": "4001628f86b551d48bf3b87a283058a323cad276",
+ "note": "TEST FIXTURE. The keys here were made for this example and destroyed. They approve nothing.",
+ "witness_required_for": [
+  "RUN_DEV_CAMPAIGN",
+  "RUN_CONFIRMATORY_CAMPAIGN"
+ ],
+ "confirmatory_programs": [
+  "experiments/probe/probe.py"
+ ],
+ "revoked_authorizations": [],
+ "approvers": [
+  {
+   "identity": "owner",
+   "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAlR3Mc9uAiRV3Fop2YTyGs/4WE/UTCqaE4uVCw7YdB9w=\n-----END PUBLIC KEY-----\n",
+   "status": "active",
+   "actions": [
+    "RUN_REHEARSAL_CAMPAIGN",
+    "RUN_DEV_CAMPAIGN",
+    "RUN_CONFIRMATORY_CAMPAIGN",
+    "STATISTICAL_REANALYSIS",
+    "ADOPT_CANDIDATE",
+    "PUBLISH_EVIDENCE",
+    "CHANGE_AUTH_POLICY"
+   ]
+  },
+  {
+   "identity": "old",
+   "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA8+4jgod/Y+cdtzrKX2oy4LuI22odtg8YHj/C2aR4VX4=\n-----END PUBLIC KEY-----\n",
+   "status": "revoked",
+   "actions": [
+    "RUN_REHEARSAL_CAMPAIGN",
+    "RUN_DEV_CAMPAIGN",
+    "RUN_CONFIRMATORY_CAMPAIGN",
+    "STATISTICAL_REANALYSIS",
+    "ADOPT_CANDIDATE",
+    "PUBLISH_EVIDENCE",
+    "CHANGE_AUTH_POLICY"
+   ]
+  }
+ ],
+ "witnesses": [
+  {
+   "identity": "witness",
+   "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAqLl7Z3QGshYlT9hZjCZ7qaakDUPgiqItjNCSwMRTh8Q=\n-----END PUBLIC KEY-----\n",
+   "status": "active"
+  }
+ ]
+}

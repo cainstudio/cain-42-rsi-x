@@ -1,6 +1,6 @@
 # CAIN-42 RSI-X: governed research on recursive self-improvement
 
-**Can a system become better at improving itself, and can others check it?** RSI-X is FIRME AI CORPORATION's open experiment on that question. Every result is published, including the ones that went against us.
+**Can recursive AI improvement be made cryptographically governed, fail-closed and independently verifiable? FIRME AI is building and publishing the evidence.** RSI-X is FIRME AI CORPORATION's open experiment on recursive self-improvement. Every result is published, including the ones that went against us.
 
 > **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · FULL RSI-X LOOP: NOT ESTABLISHED · INDEPENDENT EXTERNAL REPLICATIONS: 0**
 
@@ -8,17 +8,23 @@
 
 - **Solvers get better.** In several experiments the loop found better solvers than it started with, also on new tasks. Learned improvers beat the original with equal compute in 5 of 5 lineages.
 - **The governed loop has run from end to end.** Five generations, 16 signed approvals, 3 adoptions, 2 refusals, score 0.692 to 0.915 on synthetic tasks.
-- **No approval, no campaign.** On its own branch, the engine now refuses to calculate without a signed, single-use approval. 114 attack tests pass.
+- **No approval, no campaign: almost.** On its own branch, the engine asks for a signed, single-use approval before it calculates. 115 attack tests pass. On 25 December we found and closed three ways around the check that earlier tests had missed. Two frozen old copies still have no check. [Open risks](governed-rsi/CAIN42_LIMITATIONS_AND_OPEN_RISKS.md)
 - **An improver that gets better at improving: not shown.** The larger repetition did not confirm the small gain of the first run. Doubling the compute still does better than learning.
 
 All of this is our own work on synthetic tasks. Approver and witness ran on the same machine.
+
+## Governed improvement: standard, evidence and open holes
+
+**[Start here: governed-rsi](governed-rsi/README.md).** We wrote down 15 properties that a governed self-improving system should have, and scored ourselves: **7 met in our own tests, 6 in part, 2 not met. By our own standard, CAIN-42 does not comply yet.** We do not claim to be the first; [others published much of this earlier](governed-rsi/CAIN42_PRIOR_ART_AND_NOVELTY_AUDIT.md).
+
+[Specification](governed-rsi/CAIN42_GOVERNED_RSI_SPECIFICATION.md) · [threat model](governed-rsi/CAIN42_THREAT_MODEL.md) · [claims and evidence](governed-rsi/CAIN42_RSI_EVIDENCE_REGISTRY.md) · [attack catalogue](governed-rsi/CAIN42_ADVERSARIAL_TEST_CATALOG.md) · [verify it](governed-rsi/CAIN42_GOVERNANCE_VERIFICATION.md) · [guide for outside reviewers](governed-rsi/CAIN42_INDEPENDENT_REPLICATION_GUIDE.md)
 
 ## All main results, newest first
 
 | Date | Experiment | Result, 95% interval in brackets | Reading |
 |---|---|---|---|
 | 25 Dec | [Recursion repeated with 16 new lineages](https://github.com/cainstudio/cain-42-rsi-x/blob/76a20dd52dc4d89fa5c7df0a5fe4a6ba003adfe3/evidence/rsix/stage20/stage20.33-meta-learning/README.md#the-repeat-of-the-recursion-run-not-confirmed) | Each improver finds the next one, against a fixed improver: **+0.0018** [-0.0008, +0.0044] | **Negative.** An earlier small gain was not confirmed |
-| 25 Dec | [Authorization check inside the engine, Stage 20.36.2](https://github.com/cainstudio/cain-42-rsi-x/blob/f5ddf51eb24c91a1a0ebb466030f5091d89c88df/research/stage20_36_2/RSIX_STAGE20_36_2_IMPLEMENTATION_REPORT.md) | 114 attack tests pass, here and in public CI; 221 attack results published | **PARTIAL.** Two frozen engine copies have no check |
+| 25 Dec | [Authorization check inside the engine, Stage 20.36.2](https://github.com/cainstudio/cain-42-rsi-x/blob/c2414c1dbd97b2159a54c49e78313ee445e647ed/research/stage20_36_2/RSIX_STAGE20_36_2_IMPLEMENTATION_REPORT.md) | 115 attack tests pass; 239 results published. [Three holes found and closed](https://github.com/cainstudio/cain-42-rsi-x/blob/c2414c1dbd97b2159a54c49e78313ee445e647ed/research/stage20_36_2/RSIX_ALLOWED_CHECK_BYPASS_2026-12-25.md) | **PARTIAL.** Two frozen engine copies have no check |
 | 25 Dec | [Learned improvers against the original, equal compute, 5 lineages](https://github.com/cainstudio/cain-42-rsi-x/blob/76a20dd52dc4d89fa5c7df0a5fe4a6ba003adfe3/evidence/rsix/stage20/stage20.33-meta-learning/README.md) | Known kinds of task **+0.0186** [+0.0139, +0.0233], unseen kinds **+0.0146** [+0.0104, +0.0187] | **Positive, exploratory.** Doubling the compute still does better |
 | 25 Dec | [Are learned improvers better at finding improvers?](https://github.com/cainstudio/cain-42-rsi-x/blob/76a20dd52dc4d89fa5c7df0a5fe4a6ba003adfe3/evidence/rsix/stage20/stage20.33-meta-learning/RESULTS.txt) | Against the original +0.0077 [+0.0036, +0.0118]; against blind search +0.0027 [-0.0025, +0.0078] | **Not shown** against blind search |
 | 25 Dec | [Closed governed loop, 5 generations, Stage 20.33](https://github.com/cainstudio/cain-42-rsi-x/blob/e09e37a9b740ae3b022be6a1ceb12c51021e6aed/evidence/rsix/stage20/stage20.33-adaptive-improver/STAGE20_33_FINAL_REPORT.md) | 16 signed approvals, 3 solvers adopted, 2 candidates refused, score 0.692 to 0.915 | **Loop shown.** A better improver was not |
@@ -67,6 +73,7 @@ For a real replication, by another group: [replication package](EXTERNAL_REPLICA
 3. In the first engine a score depends on the name of a candidate. New measurements remove that; the old results are kept and marked.
 4. All tasks are synthetic.
 5. Approver, witness and author are not separated yet, and nobody outside has replicated anything.
+6. The approval check does not cover two frozen copies of the engine, and nobody outside has tested it.
 
 **Next:** a preregistered campaign that decides whether learning beats blind search. It is prepared, and needs the owner's signature before it can start. [Plan](https://github.com/cainstudio/cain-42-rsi-x/blob/76a20dd52dc4d89fa5c7df0a5fe4a6ba003adfe3/evidence/rsix/stage20/stage20.33-meta-learning/NEXT_RESEARCH.md)
 

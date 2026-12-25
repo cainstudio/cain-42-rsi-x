@@ -1,0 +1,18 @@
+{
+ "schema": "rsix.campaign_protocol.v2",
+ "name": "fixture-1",
+ "kind": "exploratory",
+ "question": "Fixture only: does the verifier accept a complete and honest set of evidence?",
+ "target": {
+  "entrypoint": "experiments/probe/probe.py",
+  "arguments": [
+   "run",
+   "3"
+  ]
+ },
+ "compute_ceiling": {
+  "max_task_runs": 10,
+  "max_wall_seconds": 60
+ },
+ "approver_key_sha256": "56c1a80dab8143bc5d5b8ba945f2d6a259cc9fb7d7739eda38043bc5adf39aaf"
+}

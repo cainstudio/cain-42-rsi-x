@@ -1,0 +1,451 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "rsix.campaign_receipt.v2",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "action_type",
+  "authorization_ref",
+  "campaign_id",
+  "epistemic_labels",
+  "execution_accounting",
+  "execution_id",
+  "outputs",
+  "provenance",
+  "receipt_hash",
+  "receipt_id",
+  "schema"
+ ],
+ "properties": {
+  "schema": {
+   "const": "rsix.campaign_receipt.v2"
+  },
+  "receipt_id": {
+   "type": "string",
+   "pattern": "^rcpt-[0-9a-f]{32}$"
+  },
+  "execution_id": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 200
+  },
+  "campaign_id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9._-]{2,80}$"
+  },
+  "action_type": {
+   "enum": [
+    "RUN_REHEARSAL_CAMPAIGN",
+    "RUN_DEV_CAMPAIGN",
+    "RUN_CONFIRMATORY_CAMPAIGN"
+   ]
+  },
+  "authorization_ref": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "approver_identity",
+    "approver_key_sha256",
+    "authorization_id",
+    "payload_sha256"
+   ],
+   "properties": {
+    "authorization_id": {
+     "type": "string",
+     "pattern": "^auth-[0-9a-f]{32}$"
+    },
+    "payload_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "approver_identity": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "approver_key_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "provenance": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "binding",
+    "git_status_clean",
+    "ledger_head_after_start",
+    "witness_on_another_host",
+    "witness_start_entry"
+   ],
+   "properties": {
+    "binding": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "code_manifest_sha256",
+      "commit_sha",
+      "compute_ceiling",
+      "expected_ledger_head",
+      "ledger_id",
+      "protocol_registry_head",
+      "protocol_sha256",
+      "repository",
+      "require_clean_worktree",
+      "root_commit",
+      "target",
+      "witness"
+     ],
+     "properties": {
+      "repository": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200
+      },
+      "root_commit": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{40}$"
+      },
+      "commit_sha": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{40}$"
+      },
+      "require_clean_worktree": {
+       "const": true
+      },
+      "code_manifest_sha256": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "protocol_sha256": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "protocol_registry_head": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "ledger_id": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{32}$"
+      },
+      "expected_ledger_head": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "target": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "arguments",
+        "entrypoint"
+       ],
+       "properties": {
+        "entrypoint": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*)*\\.py$",
+         "maxLength": 300
+        },
+        "arguments": {
+         "type": "array",
+         "maxItems": 50,
+         "items": {
+          "type": "string",
+          "maxLength": 1000
+         }
+        }
+       }
+      },
+      "compute_ceiling": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "max_task_runs",
+        "max_wall_seconds"
+       ],
+       "properties": {
+        "max_task_runs": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 9007199254740991
+        },
+        "max_wall_seconds": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 604800
+        }
+       }
+      },
+      "witness": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "identity",
+          "public_key_sha256"
+         ],
+         "properties": {
+          "identity": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 200
+          },
+          "public_key_sha256": {
+           "type": "string",
+           "pattern": "^[0-9a-f]{64}$"
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    "git_status_clean": {
+     "const": true
+    },
+    "ledger_head_after_start": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "witness_start_entry": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "head",
+        "kind",
+        "ledger_id",
+        "number",
+        "prev",
+        "seq",
+        "signature",
+        "time"
+       ],
+       "properties": {
+        "number": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 9007199254740991
+        },
+        "prev": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{64}$"
+        },
+        "time": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 9007199254740991
+        },
+        "ledger_id": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{32}$"
+        },
+        "seq": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 9007199254740991
+        },
+        "head": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{64}$"
+        },
+        "kind": {
+         "const": "checkpoint"
+        },
+        "signature": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{128}$"
+        }
+       }
+      }
+     ]
+    },
+    "witness_on_another_host": {
+     "enum": [
+      "NOT VERIFIED",
+      "NO WITNESS"
+     ]
+    }
+   }
+  },
+  "execution_accounting": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "exit_code",
+    "finished_at_utc",
+    "rename_delta",
+    "started_at_utc",
+    "stopped",
+    "task_runs",
+    "terminal_state",
+    "within_compute_ceiling"
+   ],
+   "properties": {
+    "started_at_utc": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 9007199254740991
+    },
+    "finished_at_utc": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 9007199254740991
+    },
+    "terminal_state": {
+     "enum": [
+      "COMPLETED",
+      "FAILED",
+      "INTERRUPTED",
+      "UNKNOWN"
+     ]
+    },
+    "exit_code": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "integer",
+       "minimum": -255,
+       "maximum": 255
+      }
+     ]
+    },
+    "stopped": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300
+      }
+     ]
+    },
+    "task_runs": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      }
+     ]
+    },
+    "within_compute_ceiling": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "boolean"
+      }
+     ]
+    },
+    "rename_delta": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "files",
+    "log_sha256",
+    "verdict"
+   ],
+   "properties": {
+    "files": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string",
+        "pattern": "^([0-9a-f]{64}|symlink:[0-9a-f]{64}|deleted)$"
+       }
+      }
+     ]
+    },
+    "log_sha256": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      }
+     ]
+    },
+    "verdict": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200
+      }
+     ]
+    }
+   }
+  },
+  "epistemic_labels": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "AGI",
+    "FULL_RSI_X_LOOP",
+    "INDEPENDENT_EXTERNAL_REPLICATIONS",
+    "LEVEL_E",
+    "RSI"
+   ],
+   "properties": {
+    "AGI": {
+     "const": "NOT ESTABLISHED"
+    },
+    "RSI": {
+     "const": "EXPERIMENTAL"
+    },
+    "LEVEL_E": {
+     "const": "NOT ESTABLISHED"
+    },
+    "FULL_RSI_X_LOOP": {
+     "const": "NOT ESTABLISHED"
+    },
+    "INDEPENDENT_EXTERNAL_REPLICATIONS": {
+     "const": 0
+    }
+   }
+  },
+  "receipt_hash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  }
+ }
+}
