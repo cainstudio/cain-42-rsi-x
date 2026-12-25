@@ -59,6 +59,11 @@
       "artifact_sha256": "c8789be5a42597bc07ad86d62fe592f9f31e2bf762cc910eddb321ba4dadd1a9",
       "commit": "ef13f17f393451ff49a1d6808c930670494ffbdd"
     },
+    "stage20_31_engineering_report": {
+      "artifact_path": "evidence/rsix/stage20/STAGE20_31_FINAL_REPORT.md",
+      "artifact_sha256": "4aa04766c44aea4d22c1deb8f27df699f023d325df831631bfc310a35d598af3",
+      "commit": "f8e73a9357cc6b00e5cca7acb8bec8d0c3b8ae95"
+    },
     "claim_registry_schema": {
       "artifact_path": "evidence/SCHEMA_claim_registry.json",
       "artifact_sha256": "29c431eabce43da78e70c92877259c57f9ab7e54bb986c4eed1bb0de06910941",

@@ -9,7 +9,7 @@ description: "How RSI-X enforces local authorization before program execution an
 - **Authorization object** (`improver/governance/authorization.py`): hash-bound scope (action, candidate id/code hash, task spec hash, policy hash, repo, commit, generation/parent), nonce, unique ID, expiry, revocation, status.
 - **Durable SQLite ledger**: unique auth IDs/nonces, atomic single-use consumption, restart persistence.
 - **Execution gate**: `evaluate_mechanism` fails closed for program candidates when authorization is missing/invalid/expired/revoked/reused/mismatched.
-- **Adoption hook**: `run_generation` can enforce adoption authorization (default follows execution enforcement).
+- **Adoption transaction**: program adoption requires a verified holdout receipt and a separate registered approval. [State machine and recovery](adoption-transaction.md).
 - **Receipt replay ledger**: duplicate receipt-hash detection.
 
 ## What this is NOT

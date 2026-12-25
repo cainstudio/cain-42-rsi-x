@@ -278,6 +278,25 @@
         "Not independent external scientific replication",
         "No 'fully certified' / 'fully verified' / 'security certified' / 'independently replicated'"
       ]
+    },
+    {
+      "claim_id": "C-015",
+      "claim_text": "The local program adoption path atomically consumes a separate approval and stores the adopted configuration bound to a verified execution receipt.",
+      "claim_category": "implementation",
+      "claim_status": "VERIFIED_LOCAL",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "f8e73a9357cc6b00e5cca7acb8bec8d0c3b8ae95",
+      "artifact_path": "evidence/rsix/stage20/STAGE20_31_FINAL_REPORT.md",
+      "artifact_sha256": "4aa04766c44aea4d22c1deb8f27df699f023d325df831631bfc310a35d598af3",
+      "verification_level": "L2",
+      "verification_command": "RSIX_TEST_LIVE_WORKER=1 python3 -m pytest -q tests",
+      "verification_result": "Local run: 62 passed, including a benign isolated worker transaction and deterministic process-kill tests at ledger boundaries.",
+      "verification_timestamp": null,
+      "known_limitations": [
+        "Trusted local host and controller; no production authority or independent audit",
+        "SQLite atomicity does not imply exactly-once worker execution",
+        "Policy and parameter changes are not supported adoption types"
+      ]
     }
   ]
 }
