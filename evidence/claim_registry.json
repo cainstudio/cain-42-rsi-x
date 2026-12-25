@@ -485,6 +485,24 @@
         "Exploratory, 5 lineages and 8 repeats",
         "Run by the project itself"
       ]
+    },
+    {
+      "claim_id": "C-026",
+      "claim_text": "Recursion helps: when each adopted improver searches for the next, the last one is better than with a fixed searcher.",
+      "claim_category": "scientific",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "8c83822cb78991e3fbddd8f63e1550c8e33e0b1f",
+      "artifact_path": "evidence/rsix/stage20/stage20.33-meta-learning/explore-recursion.json",
+      "artifact_sha256": "3ff6d0725a54876b23d9dc0aca2933f275a14d4e772ab1daf01cee17dc913ac3",
+      "verification_level": "L2",
+      "verification_command": "python3 -B evidence/rsix/stage20/stage20.33-meta-learning/results.py; python3 -B evidence/rsix/stage20/stage20.33-meta-learning/audit_recursion.py evidence/rsix/stage20/stage20.33-meta-learning/explore-recursion.json --again 4",
+      "verification_result": "Recursive minus fixed after 6 generations +0.0040 [+0.0001, +0.0080], 10 lineages; ancestry checked, 4 of 4 lineages repeated exactly",
+      "verification_timestamp": "2026-12-25T13:54:37Z",
+      "known_limitations": [
+        "Exploratory and barely above zero; a repetition with 16 lineages is under way",
+        "Run by the project itself"
+      ]
     }
   ]
 }

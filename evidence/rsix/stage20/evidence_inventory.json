@@ -265,7 +265,7 @@
   "independent_scientific_replications": 0,
   "independent_security_audit_of_this_increment": "NOT PERFORMED"
  },
- "artifact_count": 302,
+ "artifact_count": 305,
  "artifacts": [
   {
    "path": ".github/workflows/rsix-hardening-tests.yml",
@@ -5211,7 +5211,7 @@
   {
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/DISCLOSURE.json",
    "type": "raw result",
-   "sha256": "b045c50fc1a5d3146424e41320a1288eb3027ebf1d4e45b246060c896eb9b5c2",
+   "sha256": "ddfb822d12b71ae239be7935e12a62a5d107013631ac1460d9064a98d5f06293",
    "commit": null,
    "increment": "20.33",
    "source": "this release",
@@ -5228,7 +5228,7 @@
   {
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/EVIDENCE_MANIFEST.json",
    "type": "raw result",
-   "sha256": "4137e93d2ba1b4bb4156a766dbc4ad12467ce9a28260244e09c295f980cc9694",
+   "sha256": "ebcb45dba4d01487ded64a88c7b2941032ee8c89ebbbc415f94f25fb2a11aa43",
    "commit": null,
    "increment": "20.33",
    "source": "this release",
@@ -5262,7 +5262,7 @@
   {
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/README.md",
    "type": "document",
-   "sha256": "dc05bdf4ef70ddd421ec9e6a10a756ffd454db616743edd6e362d54caa677c20",
+   "sha256": "ef03523f45c69726c578f3c115ac7d14b14f89b86206bf4ee89861c24fe04327",
    "commit": null,
    "increment": "20.33",
    "source": "this release",
@@ -5279,7 +5279,7 @@
   {
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/RESULTS.txt",
    "type": "document",
-   "sha256": "3f3be67f2ff95175b97cff0f0a98db4fe4335ba2a9ae21bc5ce1379336767fc3",
+   "sha256": "bd18e9c54434876a8a374ca56a8ef9886061584d91b37f74ec6b4676e367c44a",
    "commit": null,
    "increment": "20.33",
    "source": "this release",
@@ -5296,7 +5296,7 @@
   {
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/SHA256SUMS.txt",
    "type": "document",
-   "sha256": "cfb7eb26a38da31b488be6aef07f7d361a2676216534b670d3cb35ec587be382",
+   "sha256": "bd5ef55e8e0d2433926492082b1e4b41a343dc5363da1aa06690e77c678e98de",
    "commit": null,
    "increment": "20.33",
    "source": "this release",
@@ -5314,6 +5314,23 @@
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/analyze.py",
    "type": "tool",
    "sha256": "30a55f353d95724b592d3a22011be1ec9812ca5e4706e4a387a7ff27983e1780",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/audit-explore-A.json",
+   "type": "raw result",
+   "sha256": "54b75d08eb0504bafd0d38162ad1df867439e215eb86411e3a061ff4a99d0118",
    "commit": null,
    "increment": "20.33",
    "source": "this release",
@@ -5416,6 +5433,40 @@
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/explore-A.json",
    "type": "raw result",
    "sha256": "9a624c5b11163e9b991fcedcee4f35fe9dc7e74db97f318644222daacc7004f2",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/explore-recursion-audit.json",
+   "type": "raw result",
+   "sha256": "135f9e849a76be50f47aa19cad166bc9f402bf397379cce79770d778079398b2",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/explore-recursion.json",
+   "type": "raw result",
+   "sha256": "3ff6d0725a54876b23d9dc0aca2933f275a14d4e772ab1daf01cee17dc913ac3",
    "commit": null,
    "increment": "20.33",
    "source": "this release",
@@ -5551,7 +5602,7 @@
   {
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/recursion_arms.py",
    "type": "tool",
-   "sha256": "528fbc7edac1ae6fc837db709bcaebc7bd06e19ef4e0f07b24c1fd5d65b0ca58",
+   "sha256": "2ee599bdb5ebc0d9705b2894d750a503b631484dae12df4e5ebab2562f2d850f",
    "commit": null,
    "increment": "20.33",
    "source": "this release",
