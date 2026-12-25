@@ -603,3 +603,85 @@ class AdoptionLedger:
         with self._conn() as conn:
             row = conn.execute("SELECT * FROM adoptions WHERE receipt_hash=?", (receipt_hash,)).fetchone()
             return dict(row) if row else None
+
+
+def commit_verified_adoption_atomically(
+    *,
+    auth_ledger: AuthorizationLedger,
+    adoption_ledger: AdoptionLedger,
+    adoption_authorization: Dict[str, Any],
+    receipt: Dict[str, Any],
+    candidate_id: str,
+    candidate_code_sha256: str,
+    task_spec_sha256: str,
+    policy_sha256: str,
+    generation: Any,
+    parent_generation: Any,
+    repo: str,
+    commit: str,
+    decision: Dict[str, Any],
+    now: Optional[int] = None,
+) -> Dict[str, Any]:
+    """Bind consumed adoption auth + verified receipt to adoption commit.
+
+    Atomicity note: checks auth consumption in auth DB and commits adoption record in
+    adoption DB in a coordinated fail-closed sequence. Not a single cross-file SQLite
+    transaction; callers must treat partial failure as RECOVERY_REQUIRED.
+    """
+    if not isinstance(receipt, dict):
+        raise AdoptionError("receipt_not_object")
+    receipt_hash = receipt.get("receipt_hash")
+    if not isinstance(receipt_hash, str) or len(receipt_hash) != 64:
+        raise AdoptionError("bad_receipt_hash")
+    # verify receipt hash binds content
+    body = dict(receipt)
+    body.pop("signature", None)
+    claimed = body.pop("receipt_hash", None)
+    if claimed != receipt_hash or _sha256(body) != receipt_hash:
+        raise AdoptionError("receipt_hash_mismatch")
+    # receipt must match bound scope
+    cand = receipt.get("candidate") or {}
+    task = receipt.get("task") or {}
+    pol = receipt.get("policy") or {}
+    if cand.get("id") != candidate_id:
+        raise AdoptionError("receipt_candidate_mismatch")
+    if cand.get("code_sha256") and cand.get("code_sha256") != candidate_code_sha256:
+        raise AdoptionError("receipt_code_hash_mismatch")
+    if task.get("task_spec_sha256") and task.get("task_spec_sha256") != task_spec_sha256:
+        raise AdoptionError("receipt_task_mismatch")
+    if pol.get("sha256") and pol.get("sha256") != policy_sha256:
+        raise AdoptionError("receipt_policy_mismatch")
+    if receipt.get("generation") != generation or receipt.get("parent_generation") != parent_generation:
+        raise AdoptionError("receipt_generation_mismatch")
+
+    # ensure auth is valid for this adoption and is consumed/consumable
+    auth = _validate_shape(adoption_authorization)
+    if auth.get("action") != "ADOPT_CANDIDATE":
+        raise AdoptionError("wrong_action")
+    scope = auth.get("scope") or {}
+    checks = {"candidate_id": candidate_id, "candidate_code_sha256": candidate_code_sha256,
+              "task_spec_sha256": task_spec_sha256, "policy_sha256": policy_sha256,
+              "repo": repo, "commit": commit, "generation": generation, "parent_generation": parent_generation}
+    for k,v in checks.items():
+        if scope.get(k) != v:
+            raise AdoptionError(f"scope_mismatch:{k}")
+    # auth must already be consumed (execution/consumption happens before adoption)
+    stored = auth_ledger.get(auth["authorization_id"])
+    if stored is None:
+        raise AdoptionError("authorization_not_registered")
+    if stored.get("status") != "CONSUMED":
+        raise AdoptionError(f"authorization_not_consumed:{stored.get('status')}")
+
+    adoption_id = "adoption-" + _sha256({"auth":auth["authorization_id"],"receipt":receipt_hash,"cand":candidate_id,"gen":generation,"parent":parent_generation})[:24]
+    return adoption_ledger.commit_adoption(
+        adoption_id=adoption_id,
+        receipt_hash=receipt_hash,
+        authorization_id=auth["authorization_id"],
+        candidate_id=candidate_id,
+        candidate_code_sha256=candidate_code_sha256,
+        task_spec_sha256=task_spec_sha256,
+        policy_sha256=policy_sha256,
+        generation=generation,
+        parent_generation=parent_generation,
+        decision=decision,
+    )

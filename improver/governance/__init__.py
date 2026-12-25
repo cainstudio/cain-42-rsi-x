@@ -9,4 +9,5 @@ from .authorization import (
     consume_adoption_authorization,
     AdoptionError,
     AdoptionLedger,
+    commit_verified_adoption_atomically,
 )
