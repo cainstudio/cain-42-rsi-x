@@ -18,25 +18,28 @@ Do not use `--depth 1`: the checks read older commits.
 | Command | What it shows | Expected |
 |---|---|---|
 | `python3 -B evidence/validate_registry.py` | Hashes, commits, claims, checkpoint bundle and patch | `"ok": true` |
-| `python3 -B -m pytest -q tests` | Receipts, sandbox, authorization, ledger persistence, forged evidence | all pass |
-| `python3 -B -m pytest -q tests/authorization` | Only authorization and restart | all pass |
+| `python3 -B -m pytest -q -p no:cacheprovider tests` | Receipts, sandbox, authorization, ledger persistence, forged evidence | all pass |
+| `python3 -B -m pytest -q -p no:cacheprovider tests/authorization` | Only authorization and restart | all pass |
 | `python3 -B verification/offline_verifier.py --root .` | Published research records are consistent | `"ok": true` |
 | `python3 -B verification/tamper_tests/tamper_test.py --root .` | Changes to those records are noticed | `"ok": true` |
 | `bash quick_verify.sh --commit "$(git rev-parse HEAD)"` | Files equal the commit, plus the checks above | `VERDICT=PASS` |
-| `python3 -B evidence/rsix/stage20/stage20.26-authorization-ledger/known_defect_probes.py --root .` | The known gaps are real | nine times `PRESENT` |
+| `python3 -B evidence/rsix/stage20/stage20.26-authorization-ledger/known_defect_probes.py --root .` | The known gaps are real | ten times `PRESENT` |
 
-Check one receipt yourself:
+Make and check one receipt yourself. This runs a small program in the sandbox, so install Bubblewrap and libseccomp first (`sudo apt install bubblewrap libseccomp2`). The first line lets the evaluator approve itself, which is for local tests only:
 
 ```bash
-python3 - <<'PY' > /tmp/receipt.json
+export RSIX_LOCAL_DEV_AUTOAUTH=1 RSIX_LOCAL_AUTH_LEDGER=$(mktemp -d)/ledger.db RSIX_COMMIT=$(git rev-parse HEAD)
+python3 -B - <<'PY' > /tmp/receipt.json
 import json
 from improver.evaluation_engine.evaluator import evaluate_mechanism, make_task_suite
-r = evaluate_mechanism({"id": "demo", "kind": "param"}, make_task_suite("demo", "dev", 1), [0])
+code = "def choose_arm(n_arms, budget, pull, rng):\n    pull(0)\n    return 0\n"
+r = evaluate_mechanism({"id": "demo", "kind": "program", "code": code}, make_task_suite("demo", "dev", 1), [0])
 print(json.dumps(r["execution_receipt"]))
 PY
 python3 verification/receipt_verifier.py /tmp/receipt.json     # "ok": true
 sed -i 's/"n_failures": 0/"n_failures": 1/' /tmp/receipt.json
 python3 verification/receipt_verifier.py /tmp/receipt.json     # receipt_hash_mismatch
+unset RSIX_LOCAL_DEV_AUTOAUTH RSIX_LOCAL_AUTH_LEDGER RSIX_COMMIT
 ```
 
 ## 3. Inspect the checkpoint
@@ -67,7 +70,7 @@ python3 -B verification/reexecute.py
 
 ## 5. Where to attack
 
-- Get a program to run without a valid approval, in a way that the nine probes do not cover.
+- Get a program to run without a valid approval, in a way that the ten probes do not cover.
 - Make `consume` accept one approval twice, from two processes at once.
 - Kill the program between consumption and the receipt, and find out what the ledger says.
 - Escape the worker. The [threat model](../../../SECURITY_THREAT_MODEL.md) lists what is assumed.

@@ -81,7 +81,7 @@
         "No independent certification",
         "Receipt now binds worker security metadata; still no external trust anchor / no CAIN-MCPGate governance",
         "Local authorization ledger is local-dev enforcement only (not CAIN governance, not MCPGate, not external trust anchor); auto-issue mode is explicit opt-in for research harness.",
-        "Stage 20.27: 'requires a consumed authorization' holds only for callers that use the gate as intended. Nine demonstrated gaps are listed in evidence/rsix/stage20/stage20.26-authorization-ledger/README.md."
+        "Stage 20.27: 'requires a consumed authorization' holds only for callers that use the gate as intended. Ten demonstrated gaps are listed in evidence/rsix/stage20/stage20.26-authorization-ledger/README.md."
       ],
       "correction": "Stage 20.27: commit corrected from 7cc90e422f457809d90f412ef5923f671a800ec0, which does not exist."
     },

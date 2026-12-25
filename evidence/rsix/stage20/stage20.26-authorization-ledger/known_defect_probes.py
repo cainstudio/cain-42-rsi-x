@@ -143,8 +143,16 @@ def policy_search_refuses_every_program(tmp):
     return bool(seen) and all(seen)
 
 
+def parameter_receipts_fail_the_verifier(tmp):
+    """Receipts of parameter candidates, which need no sandbox, are refused by receipt_verifier.py."""
+    from verification.receipt_verifier import verify_receipt
+    receipt = ev.evaluate_mechanism({"id": "probe", "kind": "param"}, TASKS, [1])["execution_receipt"]
+    return "unsatisfied_profile_missing_rejection" in verify_receipt(receipt)["errors"]
+
+
 PROBES = [default_run_crashes_on_invention, policy_search_refuses_every_program, unregistered_authorization, environment_switch, direct_solve_task, runner_issues_its_own_authorization,
-          adoption_gate_off_by_default, task_content_not_bound, unverified_receipt_recorded_as_verified]
+          adoption_gate_off_by_default, task_content_not_bound, unverified_receipt_recorded_as_verified,
+          parameter_receipts_fail_the_verifier]
 rows, broken = [], False
 for probe in PROBES:
     with tempfile.TemporaryDirectory() as tmp:

@@ -953,6 +953,7 @@
    ],
    "claim": "Receipts can be checked without the evaluator",
    "limitations": [
+    "Refuses receipts of parameter candidates (probe 10)",
     "Integrity only: a changed receipt with a recomputed hash passes unless signed"
    ],
    "ci": {
@@ -984,7 +985,7 @@
   {
    "path": "evidence/rsix/stage20/INDEPENDENT_REVIEW_GUIDE.md",
    "type": "document",
-   "sha256": "ff28bd837c6b496d9deb9e2bb4442d2b28954269600f632db5a9eb79dfea6449",
+   "sha256": "e4fb388a825d2a66b7527fab689b979b299ee9d7107d76ab7d69dddc31d4217d",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
@@ -1001,7 +1002,7 @@
   {
    "path": "evidence/rsix/stage20/PUBLIC_EVIDENCE_RELEASE.md",
    "type": "document",
-   "sha256": "556118d3eca8558a47e10f0f9278b49f65c18dc6c80a918eb9f1bb1f495afa99",
+   "sha256": "e872da72c7df180d54798b04b8fa53daa84f1be48e87773be4cb8aa552c44a39",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
@@ -1035,7 +1036,7 @@
   {
    "path": "evidence/rsix/stage20/build_inventory.py",
    "type": "tool",
-   "sha256": "119f99f23bb79e6a9c515c09125f26c4a76135cd94efe627e273671e74fb8345",
+   "sha256": "7620001355a8da1c1f0bc47f0220fd29b296fe50bc09f279004d6cc552631249",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
@@ -1588,7 +1589,7 @@
   {
    "path": "evidence/rsix/stage20/stage20.26-authorization-ledger/README.md",
    "type": "document",
-   "sha256": "738de0fa9d14e65e18d9c4b170047e8af0dd34ec7399187e0420205db8cb2f35",
+   "sha256": "cb627374944c8dc18e3f09a3bc4197e1ba8403993d8758ea873e66242d1915c7",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
@@ -1605,7 +1606,7 @@
   {
    "path": "evidence/rsix/stage20/stage20.26-authorization-ledger/known_defect_probes.json",
    "type": "raw result",
-   "sha256": "c75804e2190379c4f33547b3c2d68293c7f3dbb60b20690242da93d7331fb589",
+   "sha256": "ed2d9c4343bb4c48de91cea439c83eae27b584f97b1660f3eb6de7c744a918e4",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
@@ -1622,7 +1623,7 @@
   {
    "path": "evidence/rsix/stage20/stage20.26-authorization-ledger/known_defect_probes.py",
    "type": "tool",
-   "sha256": "b726d2ac3007a9ea64f1e40221a9c823f84394334d6daf751fdb6b8fd9ff5ad8",
+   "sha256": "e12091586582d2549d12e52ee691e968d5162de989ba64d4babbf24285775538",
    "commit": null,
    "increment": "20.27",
    "source": "this release",

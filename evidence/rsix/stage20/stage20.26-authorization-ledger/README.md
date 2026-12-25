@@ -18,7 +18,7 @@ This is a **local-development** mechanism. It is not independent approval, not a
 
 ## Known gaps, with proof
 
-[`known_defect_probes.py`](known_defect_probes.py) demonstrates each gap on this commit; the output is in [`known_defect_probes.json`](known_defect_probes.json). All nine are **PRESENT**. The first two are regressions that stop the loop from working:
+[`known_defect_probes.py`](known_defect_probes.py) demonstrates each gap on this commit; the output is in [`known_defect_probes.json`](known_defect_probes.json). All ten are **PRESENT**. The first two are regressions that stop the loop from working:
 
 1. `default_run_crashes_on_invention`: unless `RSIX_COMMIT` is set, `run_rsix.py run` stops with `bad:scope.commit` at the first invented program. No test runs the whole loop, so CI stayed green. [Workaround](../INDEPENDENT_REVIEW_GUIDE.md#4-run-the-loop).
 2. `policy_search_refuses_every_program`: `evaluate_policy` passes no authorization, so the search for better policies scores every invented program as a failure.
@@ -29,6 +29,7 @@ This is a **local-development** mechanism. It is not independent approval, not a
 7. `adoption_gate_off_by_default`: a better candidate is adopted without adoption approval.
 8. `task_content_not_bound`: the task hash covers IDs, not contents.
 9. `unverified_receipt_recorded_as_verified`: a changed receipt is stored with the status VERIFIED.
+10. `parameter_receipts_fail_the_verifier`: the evaluator asks for sandbox isolation even for parameter candidates, which run no untrusted code. Their receipts then fail the project's own verifier. Receipts of invented programs pass.
 
 So the checks in the table hold when a caller uses the ledger as intended. They are not yet a boundary against a caller who does not.
 

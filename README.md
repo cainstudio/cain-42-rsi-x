@@ -54,7 +54,7 @@ flowchart LR
 - **Invent and vary strategies.** Six operators change parameters, and a grammar composes new small programs.
 - **Run untrusted candidates in isolation.** A syntax allow-list, then a separate process under Bubblewrap with no network, an unprivileged user, resource limits and a seccomp deny-list. If Bubblewrap is missing, the run is refused.
 - **Approve one execution at a time.** A durable SQLite ledger binds an approval to the candidate, task, policy, repository, commit and generation, and accepts it once.
-- **Leave checkable evidence.** Every evaluation makes a receipt with hashes that a separate program recalculates.
+- **Leave checkable evidence.** Every evaluation makes a receipt with hashes that a separate program recalculates. At `304c6e0`, that program accepts receipts of invented programs and wrongly refuses those of parameter candidates.
 
 ## Evidence
 
@@ -62,7 +62,7 @@ Start at the **[Public Evidence Center](evidence/rsix/README.md)**.
 
 | Stage | What is there | State |
 |---|---|---|
-| [20.26](evidence/rsix/stage20/stage20.26-authorization-ledger/README.md) | Authorization ledger, execution gate, replay protection, and nine demonstrated gaps | Published in `304c6e0` |
+| [20.26](evidence/rsix/stage20/stage20.26-authorization-ledger/README.md) | Authorization ledger, execution gate, replay protection, and ten demonstrated gaps | Published in `304c6e0` |
 | [20.25](evidence/rsix/stage20/stage20.25-receipt-provenance/README.md) | Receipt provenance, verifier, sandbox and governance tests, threat model | Published in `a7b7138` |
 | [20.24](evidence/rsix/stage20/stage20.24-checkpoint/README.md) | Original governance checkpoint `d021ae5`: bundle, patch, raw results | **Preserved historical checkpoint. NOT INTEGRATED** |
 
@@ -77,7 +77,7 @@ git clone -b stage20.27-verified-evidence-release https://github.com/cainstudio/
 cd cain-42-rsi-x
 python3 -m pip install pytest==9.1.1
 python3 -B evidence/validate_registry.py
-python3 -B -m pytest -q tests
+python3 -B -m pytest -q -p no:cacheprovider tests
 bash quick_verify.sh --commit "$(git rev-parse HEAD)"
 ```
 
@@ -105,7 +105,7 @@ These are different things, and only the first two have any support here: a work
 ## Limits
 
 - **Synthetic tasks only.** Nothing here shows a gain on real problems.
-- **Governance is local.** The program issues its own approvals. No independent approver exists, and nine gaps are demonstrated.
+- **Governance is local.** The program issues its own approvals. No independent approver exists, and ten gaps are demonstrated.
 - **Not atomic, not crash-tested.** Receipts are not bound to adoption in one transaction. Concurrent processes and crash recovery are not tested for this ledger.
 - **No trust anchor.** Receipts are unsigned by default. A hash shows that something changed, not who made it.
 - **The sandbox is one layer.** Its system-call filter is a deny-list, nothing attests the host or kernel, and one probe of a candidate runs outside the isolated worker.

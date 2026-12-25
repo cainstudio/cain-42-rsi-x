@@ -7,7 +7,7 @@ Every statement here leads to a file, a commit and a check. Current code: [`304c
 | **See what was built** (implementation evidence) | [Stage 20.25: receipts](stage20/stage20.25-receipt-provenance/README.md) · [Stage 20.26: authorization](stage20/stage20.26-authorization-ledger/README.md) · [schemas](../schemas) |
 | **Check it** (verification evidence) | [Review guide](stage20/INDEPENDENT_REVIEW_GUIDE.md) · [raw test logs](stage20/stage20.27-publication/results) · [CI runs](https://github.com/cainstudio/cain-42-rsi-x/actions) |
 | **Read the history** (preserved evidence) | [Stage 20.24 checkpoint, NOT INTEGRATED](stage20/stage20.24-checkpoint/README.md) |
-| **Know what is unproven** (limitations) | [Nine demonstrated gaps](stage20/stage20.26-authorization-ledger/README.md) · [claim matrix](stage20/PUBLIC_EVIDENCE_RELEASE.md#claim-matrix) · [limitations](../../LIMITATIONS.md) |
+| **Know what is unproven** (limitations) | [Ten demonstrated gaps](stage20/stage20.26-authorization-ledger/README.md) · [claim matrix](stage20/PUBLIC_EVIDENCE_RELEASE.md#claim-matrix) · [limitations](../../LIMITATIONS.md) |
 | **Look up one file** | [Inventory](stage20/evidence_inventory.json): path, SHA-256, commit, check, result, limits |
 | **See what we got wrong** | [Corrections](stage20/ERRATA.md) |
 | **Find research results** | [Main README](../../README.md#research-results) · [second-order correction](../../experiments/second_order_correction_2026-12-23/README.md) |

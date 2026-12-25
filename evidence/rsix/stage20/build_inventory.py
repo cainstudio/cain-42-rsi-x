@@ -47,7 +47,7 @@ NOTES = {
     "improver/evaluation_engine/security_profile.py": ("Receipts bind candidate, task, policy, controls and result by hash",
         ["IMPLEMENTED", "TESTED", "VERIFIED LOCALLY", "PUBLISHED", "CI-CONFIRMED"], ["Unsigned by default", "Task contents not bound (probe 8)"]),
     "verification/receipt_verifier.py": ("Receipts can be checked without the evaluator", ["IMPLEMENTED", "TESTED", "VERIFIED LOCALLY", "PUBLISHED", "CI-CONFIRMED"],
-        ["Integrity only: a changed receipt with a recomputed hash passes unless signed"]),
+        ["Refuses receipts of parameter candidates (probe 10)", "Integrity only: a changed receipt with a recomputed hash passes unless signed"]),
     "evidence/claim_registry.json": ("Claims bound to artifacts", ["PUBLISHED", "PARTIAL"], ["Two claims cited a commit that does not exist; corrected in this release"]),
     "evidence/investor_evidence_manifest.json": ("Evidence manifest", ["PUBLISHED", "PARTIAL"], ["Had a placeholder instead of a commit; corrected in this release"]),
     "evidence/baseline_inventory_2026-12-25.json": ("Baseline record", ["PUBLISHED", "PARTIAL"], ["Cites a commit that does not exist; see errata", "Time 00:00:00Z is a placeholder"]),

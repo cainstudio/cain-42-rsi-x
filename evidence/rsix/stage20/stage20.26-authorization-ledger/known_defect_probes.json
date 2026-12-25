@@ -45,6 +45,11 @@
       "gap": "unverified_receipt_recorded_as_verified",
       "state": "PRESENT",
       "meaning": "The receipt ledger stores a tampered receipt with status VERIFIED."
+    },
+    {
+      "gap": "parameter_receipts_fail_the_verifier",
+      "state": "PRESENT",
+      "meaning": "Receipts of parameter candidates, which need no sandbox, are refused by receipt_verifier.py."
     }
   ]
 }

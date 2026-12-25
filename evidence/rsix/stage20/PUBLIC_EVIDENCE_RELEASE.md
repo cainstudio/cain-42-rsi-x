@@ -1,6 +1,6 @@
 # Public evidence release: Stages 20.24, 20.25 and 20.26
 
-**In short:** receipts and a local authorization ledger exist and are tested. They are not a production security boundary: nine gaps are demonstrated, and two of them are regressions that break a default full run. The Stage 20.24 checkpoint is preserved next to them and is **not integrated**.
+**In short:** receipts and a local authorization ledger exist and are tested. They are not a production security boundary: ten gaps are demonstrated, and two of them are regressions that break a default full run. The Stage 20.24 checkpoint is preserved next to them and is **not integrated**.
 
 ## Repository state
 
@@ -36,7 +36,7 @@ The first tamper and verification runs failed because the temporary disk was ful
 | Claim | Status | Limit |
 |---|---|---|
 | Receipts bind candidate, code, task, policy, controls and result by hash | IMPLEMENTED, TESTED, VERIFIED LOCALLY, CLEAN-CHECKOUT VERIFIED, PUBLISHED, CI-CONFIRMED | Unsigned by default; task contents not bound |
-| Receipts can be checked by a separate program | IMPLEMENTED, TESTED, CLEAN-CHECKOUT VERIFIED, PUBLISHED, CI-CONFIRMED | Same project wrote both |
+| Receipts can be checked by a separate program | IMPLEMENTED, TESTED, CLEAN-CHECKOUT VERIFIED, PUBLISHED, CI-CONFIRMED | Same project wrote both. Receipts of parameter candidates are refused (gap 10) |
 | Durable local authorization, single use, expiry, revocation | IMPLEMENTED, TESTED, CLEAN-CHECKOUT VERIFIED, PUBLISHED | Accepts unregistered approvals. Not run by CI at `304c6e0` |
 | Execution needs authorization | PARTIAL | Only in `evaluate_mechanism`; an environment variable turns it off |
 | Adoption needs authorization in every production path | NOT ESTABLISHED | The hook is off by default and has no test |
@@ -61,7 +61,7 @@ Nothing was left out of the checkpoint bundle, the patch or the raw results. In 
 ## Outstanding, in order
 
 1. Fix the two regressions and add a test that runs the whole loop.
-2. Close the other seven gaps, starting with approvals that nobody registered.
+2. Close the other eight gaps, starting with approvals that nobody registered.
 3. Reconcile the checkpoint file by file, and make adoption authorization the default.
 4. Bind receipt and adoption in one transaction; test concurrent processes and crashes.
 5. Connect a real decision service and an approver outside this project.
