@@ -133,6 +133,11 @@ def baseline_policy():
 RULE_OF_ENGINE = {"legacy": "mean_gain.v1", "race": "paired_gate.v1", "paired": "paired_gate.v2"}
 
 
+def first_policy(engine):
+    """The baseline policy with the pull budget that this engine's acceptance rule examines with."""
+    return {**baseline_policy(), "eval_budget": GATES.get(RULE_OF_ENGINE[engine], {}).get("pulls", 16)}
+
+
 def open_governance(outdir: Path, approver=None, engine="legacy"):
     """Choose who approves. There is no default and no way to run without an approver."""
     folder = outdir / "governance"
@@ -447,7 +452,7 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
         "primary_metric":"sealed_mean_quality (mean task quality, higher better, normalized by task best)",
         "secondary":["improvement_over_baseline","second_order_policy_yield","invention_accept_rate","transfer_mean_quality","regressions"],
         "seeds":seeds,"discovery_seeds":discovery_seeds,
-        "fixed_budgets":{"solver_oracle_budget_per_task":GATES.get(RULE_OF_ENGINE[engine], {}).get("pulls", 16),"discovery_budget_per_generation":24,"policy_discovery_budget":24,"meta_policy_candidates":6},
+        "fixed_budgets":{"solver_oracle_budget_per_task":first_policy(engine)["eval_budget"],"discovery_budget_per_generation":24,"policy_discovery_budget":24,"meta_policy_candidates":6},
         "controls":["frozen_g0_baseline","random_search_same_budget","no_inheritance_ablation","frozen_policy_ablation"],
         "confounds_disclosed":["constructed_synthetic_tasks","small_scale","human_authored_grammar_and_evaluator","no_external_replication"],
         "accept_rule":"mechanism adopted if holdout quality > incumbent holdout quality; policy adopted if meta-hold discovery yield > parent"
@@ -455,10 +460,8 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
 
     # ---- G0 baseline ----
     g0_mech = copy.deepcopy(BASELINE_MECHANISM)
-    pulls = GATES.get(RULE_OF_ENGINE[engine], {}).get("pulls", 16)  # version 2 of the gate examines with 32
-    def first_policy():
-        return {**baseline_policy(), "eval_budget": pulls}
-    g0_policy = first_policy()
+    pulls = first_policy(engine)["eval_budget"]
+    g0_policy = first_policy(engine)
     g0_dir = outdir/"generations/G0"
     g0_dir.mkdir(parents=True, exist_ok=True)
     sealed0 = make_task_suite(f"{salt}_sealed","sealed",5,pulls)
@@ -544,7 +547,7 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
     # ---- frozen-policy ablation (no second-order) ----
     print("=== Ablation: frozen policy (no self-mod) ===")
     frozen = []
-    mech_f = copy.deepcopy(BASELINE_MECHANISM); pol_f = first_policy()
+    mech_f = copy.deepcopy(BASELINE_MECHANISM); pol_f = first_policy(engine)
     for gen in range(1,6):
         rng = random.Random(hashlib.sha256(f"frozen{gen}|{salt}".encode()).hexdigest())
         dev = make_task_suite(f"{salt}_g{gen}","dev",4,pulls)
@@ -571,7 +574,7 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
         hold = make_task_suite(f"{salt}_g{gen}","hold",4,pulls)
         # always start from G0
         invented = invent_mechanisms(rng, 4, salt=f"ni{gen}")
-        pool = generate_candidates(BASELINE_MECHANISM, rng, n=20, policy=first_policy()) + invented
+        pool = generate_candidates(BASELINE_MECHANISM, rng, n=20, policy=first_policy(engine)) + invented
         inc = copy.deepcopy(BASELINE_MECHANISM); inc_dev = evaluate_mechanism(inc, dev, discovery_seeds)["mean_quality"]
         for cand in pool:
             sc = evaluate_mechanism(cand, dev, discovery_seeds)["mean_quality"]
@@ -586,7 +589,7 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
     print("=== Second-order experiment ===")
     # compare discovery yield of G0 policy vs G5 policy on fresh meta-tasks
     meta_test_salt = f"{salt}_meta_test_final"
-    g0_pol = first_policy(); g5_pol = gen_policies[5]
+    g0_pol = first_policy(engine); g5_pol = gen_policies[5]
     g0_yields=[]; g5_yields=[]
     for k in range(10):
         sy = f"{meta_test_salt}_{k}"

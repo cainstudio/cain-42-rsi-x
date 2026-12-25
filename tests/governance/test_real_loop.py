@@ -76,7 +76,7 @@ def test_parent_enforces_budget_and_protocol():
 def test_small_loop_runs_to_the_end(tmp_path, engine):
     """Two generations of the real loop, with policy search, all approvals and all adoptions."""
     governance = run_rsix.open_governance(tmp_path, "local-dev", engine)
-    mech, policy = run_rsix.BASELINE_MECHANISM, {**run_rsix.baseline_policy(), "discovery_budget": 4, "invention_quota": 2}
+    mech, policy = run_rsix.BASELINE_MECHANISM, {**run_rsix.first_policy(engine), "discovery_budget": 4, "invention_quota": 2}
     run_rsix.start_lineage(governance, mech, policy)
     for generation in (1, 2):
         out = run_rsix.run_generation(generation, mech, policy, "small-3", tmp_path, [1, 2], [7], governance=governance, engine=engine)
