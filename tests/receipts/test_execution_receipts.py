@@ -14,7 +14,7 @@ from verification.receipt_verifier import verify_receipt
 def _sample_receipt(**overrides):
     base = dict(
         candidate={"id": "cand1", "kind": "param", "strategy": "epsilon_greedy", "epsilon": 0.2},
-        task_spec={"n_tasks": 2, "seeds": [1, 2], "task_uids_sha256": "a" * 64},
+        task_spec={"n_tasks": 2, "seeds": [1, 2], "task_uids_sha256": sha256_obj(["a", "b"])},
         generation=3,
         parent_generation=2,
         evaluator_commit="abc123",
@@ -24,7 +24,7 @@ def _sample_receipt(**overrides):
         actual_profile="OS_ISOLATED_UNPRIVILEGED_SECCOMP",
         controls={"bwrap_used": True, "seccomp": {"applied": True}, "uid_gid_expected": [65534, 65534]},
         execution={"n_evals": 4, "n_failures": 0},
-        result={"mean_quality": 0.5, "oracle_calls": 100},
+        result={"mean_quality": 0.5, "oracle_calls": 100, "rows": [{"uid": u, "domain": "MATH", "quality": 0.5} for u in ("a", "b") for _ in (1, 2)]},
         rejection_reason=None,
     )
     base.update(overrides)
@@ -106,3 +106,19 @@ def test_signed_receipt_verifies_with_key():
     bad = verify_receipt(r, signing_key="wrong")
     assert not bad["ok"]
     assert "invalid_signature" in bad["errors"]
+
+
+def _resealed(r):
+    body = {k: v for k, v in r.items() if k not in ("receipt_hash", "signature")}
+    body["result_sha256"] = sha256_obj(body["result"])
+    return {**body, "receipt_hash": sha256_obj(body), "signature": r["signature"]}
+
+
+def test_resealed_receipts_with_unsupported_scores_are_refused():
+    for change, error in ((lambda r: r["result"].pop("rows"), "missing:rows_behind_the_score"),
+                          (lambda r: (r["result"]["rows"][0].update(quality=float("inf")), r["result"].update(mean_quality=float("inf"))), "nonfinite_score"),
+                          (lambda r: r.update(policy_object={"id": "another"}), "policy_hash_mismatch")):
+        r = _sample_receipt(); change(r); res = verify_receipt(_resealed(r))
+        assert not res["ok"] and error in res["errors"], res
+    r = _sample_receipt(); r["policy_object"] = {"id": "p1", "discovery_budget": 24}
+    assert verify_receipt(_resealed(r))["ok"]

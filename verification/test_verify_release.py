@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import unittest
@@ -8,8 +9,8 @@ from verify_release import check_generation, load_json, parse_manifest, validate
 
 
 ROOT = Path(__file__).resolve().parents[1]
-import hashlib as _hashlib
-MANIFEST_PIN = _hashlib.sha256((ROOT / "verification/SHA256SUMS.txt").read_bytes()).hexdigest()
+# The reviewed digest is written down in two other files; a manifest changed on its own does not become its own reference.
+MANIFEST_PIN = re.search(r"^pin=([0-9a-f]{64})$", (ROOT / "quick_verify.sh").read_text(), re.M)[1]
 
 
 class VerifyReleaseTests(unittest.TestCase):
@@ -18,6 +19,9 @@ class VerifyReleaseTests(unittest.TestCase):
         self.assertGreaterEqual(result["verified_policy_generations"], 11)
         with self.assertRaisesRegex(ValueError, "reviewer-supplied digest"):
             verify(ROOT, "0" * 64)
+
+    def test_the_pin_is_the_same_everywhere(self):
+        self.assertIn(f"--manifest-sha256 {MANIFEST_PIN}", (ROOT / ".github/workflows/release-evidence.yml").read_text())
 
     def test_extra_generation_refuses(self):
         with tempfile.TemporaryDirectory() as work:

@@ -51,5 +51,17 @@ def interval_many(xs, comparisons):
     return interval(xs, 1 - .05 / comparisons)
 
 
+def difference(xs, ys, level=.95):
+    """Mean of xs minus mean of ys for two separate groups (Welch, unequal variances)."""
+    a, b = interval(xs), interval(ys)
+    if a["sd"] is None or b["sd"] is None:
+        raise ValueError("each_group_needs_two_values")
+    xs, ys = list(xs), list(ys); u, v = statistics.variance(xs) / len(xs), statistics.variance(ys) / len(ys); m = statistics.fmean(xs) - statistics.fmean(ys)
+    if not u + v:
+        return {"n": [len(xs), len(ys)], "mean": round(m, 6), "low": None, "high": None, "sd": 0.0, "d": None}
+    df = (u + v) ** 2 / ((u ** 2 / (len(xs) - 1)) + (v ** 2 / (len(ys) - 1))); h = tpoint(df, level) * math.sqrt(u + v); pooled = math.sqrt((statistics.variance(xs) + statistics.variance(ys)) / 2)
+    return {"n": [len(xs), len(ys)], "mean": round(m, 6), "low": round(m - h, 6), "high": round(m + h, 6), "sd": round(pooled, 6), "d": round(m / pooled, 3)}
+
+
 def show(i):
     return f"{i['mean']:+.4f} " + (f"[{i['low']:+.4f}, {i['high']:+.4f}]" if i["low"] is not None else "[no interval]")

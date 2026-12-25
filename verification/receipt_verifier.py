@@ -79,8 +79,8 @@ def verify_receipt(r, signing_key=None):
     pol = r.get("policy") or {}
     if not isinstance(pol, dict):
         errors.append("policy_not_object")
-    elif "policy_sha256" in pol and "policy_object" in r:
-        if sha256_obj(r["policy_object"]) != pol.get("policy_sha256"):
+    elif "policy_object" in r:  # make_receipt writes `sha256`; `policy_sha256` is an older name
+        if sha256_obj(r["policy_object"]) != pol.get("sha256", pol.get("policy_sha256")):
             errors.append("policy_hash_mismatch")
 
     iso = r.get("isolation") or {}
@@ -116,6 +116,9 @@ def verify_receipt(r, signing_key=None):
     listed = None
     if isinstance(result, dict):
         listed = result.get("yields") if cand.get("kind") == "policy" else result.get("rows")
+    refused = str(r.get("rejection_reason") or "")
+    if listed is None and isinstance(result, dict) and result.get("mean_quality") is not None and not refused:
+        errors.append("missing:rows_behind_the_score")
     if listed is not None:
         try:
             values = listed if cand.get("kind") == "policy" else [row["quality"] for row in listed]
@@ -129,6 +132,8 @@ def verify_receipt(r, signing_key=None):
                 if (len(distinct) != task_spec["n_tasks"] or sha256_obj(distinct) != task_spec["task_uids_sha256"]
                         or not task_spec["seeds"] or any(uids.count(u) != len(task_spec["seeds"]) for u in distinct)):
                     errors.append("rows_do_not_cover_all_tasks")
+            if not all(type(v) in (int, float) and math.isfinite(v) for v in [*values, result["mean_quality"]]):
+                errors.append("nonfinite_score")
             if not values or not math.isclose(sum(values) / len(values), result["mean_quality"], rel_tol=0, abs_tol=1e-12):
                 errors.append("mean_quality_does_not_follow_from_rows")
             counts = r.get("execution") or {}

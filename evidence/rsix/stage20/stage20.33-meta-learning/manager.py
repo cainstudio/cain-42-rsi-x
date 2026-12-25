@@ -4,6 +4,7 @@
     manager.py create   DRAFT.json --name explore-nine --strategies all --lineages 10 --searches 8640 --variants 60
     manager.py validate DRAFT.json              complete, consistent, equal to the code?
     manager.py freeze   DRAFT.json              (or `preregister`) store it and its digest; no permission to run
+                        --approver-key FILE     name the approver by the public key, if the draft leaves it open
     manager.py request  NAME                    write the request that the approver has to sign
     manager.py run      NAME                    refuses without an approval for exactly this protocol, code and limit
     manager.py status   NAME | list             state, from the registry, the ledger and the files
@@ -15,13 +16,14 @@ A signed ledger is opened only with RSIX_CAMPAIGN_HEAD, the head printed by the 
 Exit codes: 0 done, 2 refused (protocol, state or files), 3 approval missing or refused, 1 any other error.
 `--approver local-dev` lets the program approve itself. It is accepted for small rehearsals only, and never in production mode.
 """
-import argparse, datetime, json, os, sys, time
+import argparse, datetime, hashlib, json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parents[3]))
 from analyze import table
 from campaign import WORLD, one_variant
+from decide import decide
 from improver.evaluation_engine.security_profile import _git_commit
 from improver.governance import authorization as gov
 from improver.meta_improver import campaigns as C, lineages as M, policy as P, yields as Y
@@ -34,7 +36,7 @@ def draft(a):
     return {"schema": C.SCHEMA, "name": a.name, "kind": "confirmatory" if a.name.startswith("confirm-") else a.kind, "version": 1, "amends": None, "amendment_reason": None,
             "written": datetime.date.today().isoformat(), "strategies": [{"id": n, "definition": C.strategy_definition(n)} for n in names], "lineages_per_strategy": a.lineages, "searches_per_lineage": a.searches,
             "runs_per_search": P.RUNS, "test_variants_per_family": a.variants, "learning_families": list(Y.FAMILIES), "held_out_families": list(C.W.HELD_OUT),
-            "harder_tasks": "the three learning families with 3 more items and limits tightened to 85 percent", "transfers": [], "player": "CompiledPlayer", "code_sha256": C.code_hashes(), "approver_key_sha256": None if a.kind == "rehearsal" else "TODO: sha256 of the public key file",
+            "harder_tasks": "the three learning families with 3 more items and limits tightened to 85 percent", "transfers": [], "player": "CompiledPlayer", "code_sha256": C.code_hashes(), "approver_key_sha256": None,
             **{k: "TODO" for k in sorted(C.TEXT)}, **{k: ["TODO"] for k in sorted(C.LISTS)}}
 
 
@@ -102,7 +104,10 @@ def report(folder, name):
     for title, g in t.items():
         control = g["arms"]["random"]["each"]
         pairs[title] = {i: interval_many([a - b for a, b in zip(g["arms"][i]["each"], control)], len(ids)) for i in ids}
-    (folder / name / "report.json").write_text(json.dumps({"protocol_sha256": digest, "against_original": t, "against_random_policies_corrected": pairs}, indent=1) + "\n")
+    decision = decide(rows, [s["id"] for s in p["strategies"]]) if "full" in ids else None
+    (folder / name / "report.json").write_text(json.dumps({"protocol_sha256": digest, "decision": decision, "against_original": t, "against_random_policies_corrected": pairs}, indent=1) + "\n")
+    if decision:
+        print("DECISION:", decision["verdict"], "" if p["kind"] == "confirmatory" else "(not a confirmation)")
     for title, g in t.items():
         print(f"== {title}: {g['variants']} variants")
         for arm, i in g["arms"].items():
@@ -116,7 +121,7 @@ def main(argv=None):
     s = sub.add_parser("create"); s.add_argument("draft", type=Path); s.add_argument("--name", required=True); s.add_argument("--kind", default="exploratory", choices=["exploratory", "rehearsal"]); s.add_argument("--strategies", default="all")
     s.add_argument("--lineages", type=int, required=True); s.add_argument("--searches", type=int, required=True); s.add_argument("--variants", type=int, required=True)
     for c in ("validate", "freeze", "preregister"):
-        sub.add_parser(c).add_argument("draft", type=Path)
+        s = sub.add_parser(c); s.add_argument("draft", type=Path); s.add_argument("--approver-key", type=Path)
     for c in ("request", "run", "status", "verify", "report", "export"):
         s = sub.add_parser(c); s.add_argument("name")
         if c in ("run", "request"):
@@ -130,7 +135,10 @@ def main(argv=None):
                 f.write(json.dumps(draft(a), indent=1) + "\n")
             print("draft written; replace every TODO, then validate")
         elif a.cmd in ("validate", "freeze", "preregister"):
-            p = json.loads(a.draft.read_text()); print(C.validate(p) if a.cmd == "validate" else C.freeze(folder, p))
+            p = json.loads(a.draft.read_text())
+            if a.approver_key:
+                C.need(isinstance(p, dict) and p.get("approver_key_sha256") is None, "draft_already_names_another_approver"); p["approver_key_sha256"] = hashlib.sha256(a.approver_key.read_bytes()).hexdigest()
+            print(C.validate(p) if a.cmd == "validate" else C.freeze(folder, p))
         elif a.cmd == "request":
             C.frozen(folder, a.name); who = approver(folder, "signed"); _, _, _, scope, detail = C.wanted(folder, a.name, who, real_commit())
             try:

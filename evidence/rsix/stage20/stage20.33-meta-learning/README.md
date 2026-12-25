@@ -32,7 +32,8 @@ In the earlier [trial run](trial/README.md) the exam refused one gain and adopte
 
 - `improver/meta_improver/`: search policies as bounded data, the second-level learner, separate lineages, held-out task families with exact optima.
 - `improver/governance/authorization.py`: exam rule `paired_gate.v4`; the ledger itself refuses false parents, altered settings, extra fields and altered knowledge. A policy cannot change its compute, its exam or its permissions.
-- `improver/meta_improver/player.c`: compiled player, checked against the Python one play by play. A stored comparison of 6,792 plays found no difference and 24 times less CPU time per search ([player_equivalence.json](player_equivalence.json), older build of the player).
+- `improver/meta_improver/player.c`: compiled player, checked against the Python one play by play. A stored comparison of 6,792 plays found no difference and 24 times less CPU time per search ([player_equivalence.json](player_equivalence.json), older build of the player). `benchmark.py` measures search, task making and whole searches separately.
+- [GOVERNANCE_ASSESSMENT.md](GOVERNANCE_ASSESSMENT.md): what is separated and what is not, attacks tested, defects found. [NEXT_RESEARCH.md](NEXT_RESEARCH.md): what to try next, ranked.
 - `improver/meta_improver/campaigns.py`, `manager.py`: a campaign runs only with a frozen protocol and an outside approval that holds for exactly one state of the ledger.
 
 ## Check it
@@ -52,4 +53,4 @@ From the top of the repository:
 - The intervals over lineages do not include that all lineages were scored on the same task variants.
 - The improver tunes 18 settings of a fixed set of operators. It does not write new methods, and the learner above it is fixed.
 - Synthetic tasks: six small optimisation families, three of them used for learning.
-- A confirmatory campaign with nine strategies is prepared but not run. It needs a frozen protocol and an approval from outside this program.
+- A confirmatory campaign with nine strategies is prepared but not run. Its [protocol](confirm-nine.draft.json) and [decision rule](decide.py) are complete. It is not frozen: the owner must name a key, and then sign the request for exactly this protocol, code and ledger state.

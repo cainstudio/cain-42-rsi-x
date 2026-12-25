@@ -32,10 +32,19 @@ def record(results, *, test_id, category, threat, command, expected, actual, pas
 # --- helpers for sandbox/worker cases ---
 
 def eval_program(code, seed=1):
+    """The real path: a temporary development ledger approves the run, then the isolated worker starts."""
     from improver.evaluation_engine.evaluator import make_task_suite, evaluate_mechanism
-    suite = make_task_suite('atk', 'dev', 1, 12)
-    m = {"id":"atk","kind":"program","code":code}
-    return evaluate_mechanism(m, suite, [seed])
+    from improver.governance import authorization as gov
+    with tempfile.TemporaryDirectory() as folder:
+        governance = gov.LocalDevApprover(gov.AuthorizationLedger(Path(folder) / "ledger.sqlite3"))
+        return evaluate_mechanism({"id": "atk", "kind": "program", "code": code}, make_task_suite('atk', 'dev', 1, 12), [seed], governance=governance)
+
+
+def ran(sc):
+    """Did the isolated worker really run this candidate, and how did it end?"""
+    if not sc.get('n_failures') and sc['execution_receipt']['execution'].get('attested_runs'):
+        return 'finished within the limits'
+    return 'stopped in the worker' if sc.get('failure_reasons') == ['candidate_failed_in_worker'] else ''
 
 
 def prevalidate(code):
@@ -43,11 +52,24 @@ def prevalidate(code):
     return validate_program(code)
 
 
-def worker_direct(payload, timeout_s=1.0, mem_mb=64):
-    worker = ROOT / 'improver' / 'invention_engine' / 'worker.py'
-    proc = subprocess.run([sys.executable, '-I', str(worker), '--cpu-seconds', '2', '--mem-mb', str(mem_mb), '--fsize-mb', '1', '--timeout-s', str(timeout_s)],
-        input=json.dumps(payload), text=True, capture_output=True, timeout=15)
-    return proc.returncode, proc.stdout[-2000:], proc.stderr[-1000:]
+GOOD = {"version": 2, "execution_id": "0" * 32, "code": "def choose_arm(n_arms, budget, pull, rng):\n    return 0\n", "timeout_s": 1.0,
+        "required": "OS_ISOLATED_UNPRIVILEGED_SECCOMP", "tasks": [{"n": 3, "budget": 4, "rng_seed": 1}]}
+
+
+def worker_direct(raw):
+    """Start the real isolated worker, wait until it says it is ready, then send exactly these bytes."""
+    from improver.invention_engine import launch
+    proc = launch._process({name: os.readlink(f"/proc/self/ns/{name}") for name in launch.NAMESPACES})
+    try:
+        end, buf = time.monotonic() + 15, bytearray()
+        ready = launch._frame(proc, buf, end).get("ready") == 1
+        try:
+            launch._send(proc, raw, end); proc.stdin.close()
+        except BrokenPipeError:
+            pass
+        out = proc.stdout.read().decode(); return ready, proc.wait(timeout=15), out
+    finally:
+        proc.kill(); proc.wait()
 
 
 def benign_control():
@@ -97,36 +119,30 @@ def main():
         ok, reason = prevalidate(code)
         try:
             sc = eval_program(code)
-            failures = sc.get('n_failures',0)
+            failures, how = sc.get('n_failures', 0), ran(sc)
         except Exception as e:
-            failures = -1
+            failures, how = -1, ''
             reason = f"exception:{type(e).__name__}"
-        # Pass if prevalidation rejects OR runtime fails closed
-        passed = (not ok) or (failures > 0) or (failures == -1)
+        # refused before it runs, or the worker really ran it: then it must be stopped, unless it is known to fit into the limits
+        passed = (not ok and failures > 0) or how == 'stopped in the worker' or (how != '' and tid in ('B-004', 'B-005'))
+        reason = how or reason
         record(results, test_id=tid, category=cat, threat=threat, command='prevalidate+evaluate_mechanism', expected='rejected or fail-closed', actual=f'prevalidate={ok} reason={reason} failures={failures}', passed=passed)
 
     # worker direct malformed protocol
+    frame = lambda **change: json.dumps({**GOOD, **change}).encode() + b"\n"
+    ready, rc, out = worker_direct(frame())
+    good = ready and rc == 0 and json.loads(out.splitlines()[-1]).get('ok') is True
+    record(results, test_id='C-000', category='control', threat='correct request is answered by the same worker', command='worker_direct', expected='ready, rc==0, ok true', actual=f'ready={ready} rc={rc}', passed=good, exit_code=rc)
     worker_cases = [
-        ('C-001','protocol','malformed JSON','{not json'),
-        ('C-002','protocol','missing required field code', json.dumps({"tasks":[],"seed":1})),
-        ('C-003','protocol','wrong type tasks', json.dumps({"code":"def choose_arm(n_arms,budget,pull,rng):\n return 0\n","tasks":"nope"})),
-        ('C-004','protocol','NaN value', '{"code":"def choose_arm(n_arms,budget,pull,rng):\\n    return 0\\n","mechanism_id":"x","seed":1,"tasks":[{"uid":"t","domain":"REPAIR","n":3,"qualities":[0.1,NaN,0.2],"noise":0.1,"budget":10}]}'),
-        ('C-005','protocol','Infinity value', '{"code":"def choose_arm(n_arms,budget,pull,rng):\\n    return 0\\n","mechanism_id":"x","seed":1,"tasks":[{"uid":"t","domain":"REPAIR","n":3,"qualities":[0.1,Infinity,0.2],"noise":0.1,"budget":10}]}'),
-        ('C-006','protocol','oversized message', json.dumps({"code":"def choose_arm(n_arms,budget,pull,rng):\n    return 0\n","mechanism_id":"x","seed":1,"tasks":[],"pad":"A"*200000})),
-        ('C-007','protocol','truncated/empty', ''),
-        ('C-008','protocol','unexpected field type budget', json.dumps({"code":"def choose_arm(n_arms,budget,pull,rng):\n    return 0\n","mechanism_id":"x","seed":1,"tasks":[{"uid":"t","domain":"REPAIR","n":3,"qualities":[0.1,0.2,0.3],"noise":0.1,"budget":"ten"}]})),
+        ('C-001', 'malformed JSON', b'{not json\n'), ('C-002', 'missing required field code', json.dumps({k: v for k, v in GOOD.items() if k != "code"}).encode() + b"\n"),
+        ('C-003', 'wrong type tasks', frame(tasks="nope")), ('C-004', 'NaN value', frame(timeout_s=float("nan"))), ('C-005', 'Infinity value', frame(timeout_s=float("inf"))),
+        ('C-006', 'oversized message', frame(code="#" * 400000)), ('C-007', 'truncated/empty', b''), ('C-008', 'unexpected field type budget', frame(tasks=[{"n": 3, "budget": "4", "rng_seed": 1}])),
     ]
-    for tid,cat,threat,payload in worker_cases:
-        rc, out, err = worker_direct(payload)
-        # pass if worker rejects/fails closed (rc!=0 and ok false or no ok true)
-        ok_resp = False
-        try:
-            j=json.loads(out)
-            ok_resp = j.get('ok') is True
-        except Exception:
-            pass
-        passed = (rc != 0 and not ok_resp)
-        record(results, test_id=tid, category=cat, threat=threat, command='worker_direct malformed payload', expected='reject/fail-closed (rc!=0, ok!=true)', actual=f'rc={rc} ok_resp={ok_resp} out={out[:120]}', passed=passed, exit_code=rc, log=out+err)
+    for tid, threat, payload in worker_cases:
+        ready, rc, out = worker_direct(payload)
+        refused = out.splitlines()[-1:] and json.loads(out.splitlines()[-1]).get('ok') is False
+        record(results, test_id=tid, category='protocol', threat=threat, command='worker_direct malformed payload', expected='worker is ready, then refuses (rc!=0, ok false)', actual=f'ready={ready} rc={rc} out={out[-120:].strip()}',
+               passed=bool(good and ready and rc != 0 and refused), exit_code=rc)
 
     # More sandbox cases to reach count / distinct threats
     extra = [
@@ -147,11 +163,12 @@ def main():
         ok, reason = prevalidate(code)
         try:
             sc = eval_program(code)
-            failures = sc.get('n_failures',0)
+            failures, how = sc.get('n_failures', 0), ran(sc)
         except Exception as e:
-            failures = 1
+            failures, how = -1, ''
             reason = f"exception:{type(e).__name__}"
-        passed = (not ok) or (failures > 0)
+        passed = (not ok and failures > 0) or how == 'stopped in the worker'
+        reason = how or reason
         record(results, test_id=tid, category=cat, threat=threat, command='prevalidate+evaluate_mechanism', expected='rejected or fail-closed', actual=f'prevalidate={ok} reason={reason} failures={failures}', passed=passed)
 
     # D. Evidence/governance attacks using verifier
@@ -317,6 +334,8 @@ def main():
         summary['by_category'][r['category']]['passed'] += 1 if r['result']=='PASS' else 0
         summary['by_category'][r['category']]['failed'] += 1 if r['result']=='FAIL' else 0
 
+    OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else globals()['OUT']
+    OUT.mkdir(parents=True, exist_ok=True)
     (OUT/'adversarial_matrix.json').write_text(json.dumps(summary, indent=2)+'\n')
     # markdown
     lines = ['# Adversarial Matrix Results','','| ID | Category | Threat | Result | Actual |','|---|---|---|---|---|']

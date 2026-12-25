@@ -6,19 +6,19 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from improver.evaluation_engine.security_profile import make_receipt
+from improver.evaluation_engine.security_profile import make_receipt, sha256_obj
 from improver.governance.authorization import ReceiptLedger, ReceiptReplayError
 
 
 def _r():
     return make_receipt(
         candidate={"id": "c1", "kind": "param", "strategy": "epsilon_greedy"},
-        task_spec={"n_tasks": 1, "seeds": [1], "task_uids_sha256": "a" * 64},
+        task_spec={"n_tasks": 1, "seeds": [1], "task_uids_sha256": sha256_obj(["t"])},
         generation=1, parent_generation=0,
         evaluator_commit="deadbeef", worker_commit="deadbeef",
         policy={"id": "p1"},
         required_profile="VALIDATION_ONLY", actual_profile="VALIDATION_ONLY",
-        controls={}, execution={"n_evals": 1, "n_failures": 0}, result={"mean_quality": 0.1},
+        controls={}, execution={"n_evals": 1, "n_failures": 0}, result={"mean_quality": 0.1, "rows": [{"uid": "t", "domain": "MATH", "quality": 0.1}]},
     )
 
 

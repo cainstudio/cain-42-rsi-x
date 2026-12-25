@@ -318,3 +318,33 @@ def test_intervals():
 def test_ninety_five_percent_intervals_hold_in_ninety_five_percent():
     import stats
     r = random.Random(5); hits = sum((lambda i: i["low"] <= 0 <= i["high"])(stats.interval([r.gauss(0, 1) for _ in range(5)])) for _ in range(4000)); assert .94 < hits / 4000 < .96
+
+
+# ---- the decision rule of the nine-strategy campaign
+
+def rows_of(gain_full, gain_random, seed=1, n=20, variants=60):
+    r = random.Random(seed); a, b = [r.gauss(gain_full, .002) for _ in range(n)], [r.gauss(gain_random, .002) for _ in range(n)]; out = []
+    for f, s in [*[(f, False) for f in ("PACK", "JOBS", "LINK", "DUAL", "CREW", "RUSH")], *[(f, True) for f in ("PACK", "JOBS", "LINK")]]:
+        for i in range(variants):
+            base = r.gauss(.9, .03); out.append({"family": f, "shift": s, "variant": i, "original": base, "original x2 compute": base + .02, **{f"full:{k}": base + x + r.gauss(0, .01) for k, x in enumerate(a)}, **{f"random:{k}": base + x + r.gauss(0, .01) for k, x in enumerate(b)}})
+    return out
+
+
+@pytest.mark.parametrize("full, blind, verdict", [(.02, .005, "LEARNING BEATS BLIND SEARCH, WORTHWHILE"), (.0135, .01, "LEARNING BEATS BLIND SEARCH, SIZE NOT SHOWN"), (.01, .01, "BETTER THAN THE ORIGINAL, NOT SHOWN BETTER THAN BLIND"), (0, -.02, "NOT SHOWN"), (-.01, 0, "NOT SHOWN")])
+def test_the_decision(full, blind, verdict):
+    import decide
+    assert decide.decide(rows_of(full, blind), ["full", "random"])["verdict"].startswith(verdict)
+
+
+def test_welch_difference():
+    import stats
+    d = stats.difference([27.5, 21.0, 19.0, 23.6, 17.0, 17.9], [27.1, 22.0, 20.8, 23.4, 23.4, 23.5]); assert abs(d["mean"] + 2.366667) < 1e-5 and d["low"] < 0 < d["high"]
+    with pytest.raises(ValueError): stats.difference([1.0], [1.0, 2.0])
+    a = [random.Random(i).gauss(0, 1) for i in range(8)]; assert stats.difference(a, a)["mean"] == 0
+
+
+def test_the_prepared_protocol_waits_for_the_owner_and_nothing_else(tmp_path):
+    folder = C.ROOT / "evidence/rsix/stage20/stage20.33-meta-learning"; p = json.loads((folder / "confirm-nine.draft.json").read_text())
+    with pytest.raises(C.CampaignError, match="approver_key_must_be_named"): C.validate(p)
+    C.validate({**p, "approver_key_sha256": "a" * 64}); assert len(p["strategies"]) == 9
+    with pytest.raises(C.CampaignError, match="random_control_missing"): C.validate({**json.loads((folder / "example-refused.draft.json").read_text()), "approver_key_sha256": "a" * 64})

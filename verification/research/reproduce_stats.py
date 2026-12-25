@@ -40,6 +40,12 @@ def main():
            f"recomputed={recomputed} reported={g5['delta']}")
     ok('second_order delta == g5_mean_yield-g0_mean_yield', abs(so['delta_mean'] - (so['g5_mean_yield']-so['g0_mean_yield'])) < 1e-9)
 
+    for who in ('g0', 'g5'):
+        raw = so[f'{who}_yields']
+        ok(f'second_order {who}_mean_yield == mean({who}_yields)', len(raw) == so['n_meta_episodes'] and abs(sum(raw)/len(raw) - so[f'{who}_mean_yield']) < 1e-9)
+    paired = [b - a for a, b in zip(so['g0_yields'], so['g5_yields'], strict=True)]
+    ok('second_order delta == mean of paired raw differences', abs(sum(paired)/len(paired) - so['delta_mean']) < 1e-9)
+
     # no new observations generated
     result = {
         'ok': all(c['ok'] for c in checks),

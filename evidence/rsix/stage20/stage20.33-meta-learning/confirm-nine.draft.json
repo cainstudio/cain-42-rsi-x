@@ -1,0 +1,350 @@
+{
+ "schema": "rsix.protocol.v1",
+ "name": "confirm-nine",
+ "kind": "confirmatory",
+ "version": 1,
+ "amends": null,
+ "amendment_reason": null,
+ "written": "2026-12-25",
+ "strategies": [
+  {
+   "id": "full",
+   "definition": {
+    "hypothesis": "all kinds of change, with knowledge from earlier generations",
+    "stages": [
+     [
+      32,
+      9
+     ],
+     [
+      10,
+      18
+     ],
+     [
+      4,
+      45
+     ]
+    ],
+    "kinds": [
+     "few",
+     "many",
+     "trend",
+     "onward",
+     "away"
+    ],
+    "width": 1.0,
+    "carry": true,
+    "archive": 0,
+    "random": false
+   }
+  },
+  {
+   "id": "forget",
+   "definition": {
+    "hypothesis": "the same without memory: knowledge is emptied before every generation",
+    "stages": [
+     [
+      32,
+      9
+     ],
+     [
+      10,
+      18
+     ],
+     [
+      4,
+      45
+     ]
+    ],
+    "kinds": [
+     "few",
+     "many",
+     "trend",
+     "onward",
+     "away"
+    ],
+    "width": 1.0,
+    "carry": false,
+    "archive": 0,
+    "random": false
+   }
+  },
+  {
+   "id": "failures",
+   "definition": {
+    "hypothesis": "learns only from changes that lost",
+    "stages": [
+     [
+      32,
+      9
+     ],
+     [
+      10,
+      18
+     ],
+     [
+      4,
+      45
+     ]
+    ],
+    "kinds": [
+     "few",
+     "many",
+     "away"
+    ],
+    "width": 1.0,
+    "carry": true,
+    "archive": 0,
+    "random": false
+   }
+  },
+  {
+   "id": "exploit",
+   "definition": {
+    "hypothesis": "small steps along what has worked",
+    "stages": [
+     [
+      32,
+      9
+     ],
+     [
+      10,
+      18
+     ],
+     [
+      4,
+      45
+     ]
+    ],
+    "kinds": [
+     "few",
+     "trend",
+     "onward"
+    ],
+    "width": 0.7,
+    "carry": true,
+    "archive": 0,
+    "random": false
+   }
+  },
+  {
+   "id": "explore",
+   "definition": {
+    "hypothesis": "large blind steps",
+    "stages": [
+     [
+      32,
+      9
+     ],
+     [
+      10,
+      18
+     ],
+     [
+      4,
+      45
+     ]
+    ],
+    "kinds": [
+     "few",
+     "many"
+    ],
+    "width": 2.0,
+    "carry": true,
+    "archive": 0,
+    "random": false
+   }
+  },
+  {
+   "id": "careful",
+   "definition": {
+    "hypothesis": "fewer children, each measured longer, because of uncertainty",
+    "stages": [
+     [
+      12,
+      24
+     ],
+     [
+      6,
+      36
+     ],
+     [
+      3,
+      60
+     ]
+    ],
+    "kinds": [
+     "few",
+     "many",
+     "trend",
+     "onward",
+     "away"
+    ],
+    "width": 1.0,
+    "carry": true,
+    "archive": 0,
+    "random": false
+   }
+  },
+  {
+   "id": "thrifty",
+   "definition": {
+    "hypothesis": "cheap generations, therefore more of them",
+    "stages": [
+     [
+      16,
+      6
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      2,
+      30
+     ]
+    ],
+    "kinds": [
+     "few",
+     "many",
+     "trend",
+     "onward",
+     "away"
+    ],
+    "width": 1.0,
+    "carry": true,
+    "archive": 0,
+    "random": false
+   }
+  },
+  {
+   "id": "diverse",
+   "definition": {
+    "hypothesis": "good policies that were not adopted have children too",
+    "stages": [
+     [
+      32,
+      9
+     ],
+     [
+      10,
+      18
+     ],
+     [
+      4,
+      45
+     ]
+    ],
+    "kinds": [
+     "few",
+     "many",
+     "trend",
+     "onward",
+     "away"
+    ],
+    "width": 1.0,
+    "carry": true,
+    "archive": 3,
+    "random": false
+   }
+  },
+  {
+   "id": "random",
+   "definition": {
+    "hypothesis": "control: policies drawn at random, the same races",
+    "stages": [
+     [
+      32,
+      9
+     ],
+     [
+      10,
+      18
+     ],
+     [
+      4,
+      45
+     ]
+    ],
+    "kinds": [
+     "few",
+     "many",
+     "trend",
+     "onward",
+     "away"
+    ],
+    "width": 1.0,
+    "carry": true,
+    "archive": 0,
+    "random": true
+   }
+  }
+ ],
+ "lineages_per_strategy": 20,
+ "searches_per_lineage": 8640,
+ "runs_per_search": 324,
+ "test_variants_per_family": 60,
+ "learning_families": [
+  "PACK",
+  "JOBS",
+  "LINK"
+ ],
+ "held_out_families": [
+  "DUAL",
+  "CREW",
+  "RUSH"
+ ],
+ "harder_tasks": "the three learning families with 3 more items and limits tightened to 85 percent",
+ "transfers": [],
+ "player": "CompiledPlayer",
+ "code_sha256": {
+  "improver/meta_improver/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "improver/meta_improver/campaigns.py": "72e6d30d2ee2fa9e4a7a082cedbae5ddcb03c10c7dd95aa122e20c7f94d58b19",
+  "improver/meta_improver/fast.py": "c452e64cddc2ec0f17e3c7ff17d31acbedc3f03ad45e237ceda1669994be71da",
+  "improver/meta_improver/learn.py": "f21ee4a2d5cb11852a9cfe77f8e6df20fbb115152c3750035cfe94098c3312c2",
+  "improver/meta_improver/lineages.py": "b12fcf47293858ed87f928716fa1823ea826c88ec961e9e07cb4d7e6ad412dbb",
+  "improver/meta_improver/policy.py": "f6b93d2846b447524334109bd416761df19eab32317695cbd863eeac5aee13ee",
+  "improver/meta_improver/search.py": "d10a94c8cc8255ba2e94645140121f19732310addcde64ec7f33a2877ec1e5d0",
+  "improver/meta_improver/worlds.py": "8daa78fd8682a729e867aeebd38df447ce4b456ae6e04c04f457fa6d7d7d7e92",
+  "improver/meta_improver/yields.py": "c46c09e7df221afd543f0fe1cbd2dd6893c20dfb26e8b9b0de3933d8cf4fbe2f",
+  "improver/meta_improver/player.c": "41817892d1183b3f2f906c691e5afb68cb1c7c3379e8e5bef73949a89e67aa49",
+  "improver/adaptive_improver/families.py": "7ba9cca8905f04e4cf9431331fd8ccb838682257f42f8fbd43a54d78d8a5a846",
+  "improver/adaptive_improver/engine.py": "84383212ac00a8c89f04d9eab1fdf1db0311d160e05b1055d8153a0fb3be9dee",
+  "improver/improvement_engine/gate.py": "4a47347fac8cd1720c05258d4284452819c00d4b1cad83df408951d4b0cf7ebc"
+ },
+ "approver_key_sha256": null,
+ "approver": "Owner of CAIN-42, with a key kept off the machine that runs the campaign",
+ "baseline": "The original improver with the same compute (H1) and policies found by blind search with the same number of searches (H2).",
+ "decision_rule": "H1 and H2: learning beats blind search. H1 only: better than the original, not shown better than blind search. Otherwise: not shown. An interval that includes 0 is not evidence of equality.",
+ "effect_size": "Smallest worthwhile effect 0.005, a quarter of what doubling the compute gave on held-out families in the exploratory campaign A. The result is called worthwhile only if the lower limit over lineages is above it. The owner confirms this value by signing.",
+ "evaluation": "After learning ends, every final policy, the original, and the original with 2x and 4x compute each run one whole search on every test variant: 60 variants for each of 9 groups, the same for all.",
+ "exclusion_criteria": "None. Every lineage and every test variant counts, also lineages that never adopted anything.",
+ "failure_conditions": "A damaged record, a program that differs from the hashes in this protocol, a missing compiled player or any incomplete lineage makes the campaign failed. A failed campaign stays recorded and is not repeated under this protocol.",
+ "hypothesis": "H1: improvers learned by the strategy full find better solvers than the original improver. H2, which decides about learning: they also find better solvers than improvers found by the strategy random.",
+ "interval_method": "Student t intervals, two-sided, 95%; Welch degrees of freedom for two groups.",
+ "limits_of_the_claim": "Six synthetic task families, one fixed set of search operators with 18 settings, a fixed second-level learner, one machine. A positive result would not establish recursive self-improvement, AGI or Level E, and would not be an independent replication.",
+ "missing_results": "There can be none: an incomplete campaign gives no verdict. After an interruption the same records are continued, which needs a new approval.",
+ "multiple_comparisons": "H1 and H2 are tested in fixed order, so they need no correction. All 8 strategies against random in 3 groups are secondary, with Bonferroni correction for 24 comparisons.",
+ "outliers": "Kept. Nothing is trimmed or replaced.",
+ "primary_outcome": "Quality of the solver found by one whole search (324 task runs) from the same start solver, scored on 60 fresh tasks, 1 being the exact optimum; mean over 180 new variants of the three held-out families.",
+ "primary_test": "decide.py: H1, then H2 only if H1 holds. Each needs a 95% interval above 0 both over lineages (H1: one sample; H2: Welch, two samples of 20) and over the 180 task variants.",
+ "proposer": "RSI-X campaign program and its software assistant",
+ "question": "Does learning how to search, from generation to generation, give a better improver than the original one and than blind search for improvers with the same compute?",
+ "sample_size_reason": "Simulation with the spread seen in campaign A (decide.py power): 20 lineages find a true H2 effect of 0.005 in about 85% of campaigns, 10 lineages in about 60%; with no effect about 3% find one. An effect of 0.0025 would be missed more often than found.",
+ "seed_protocol": "All randomness follows from the campaign name confirm-nine, strategy, lineage number and generation, by SHA-256. The names have not been used before. Lineages share no state.",
+ "sensitivity_analysis": "Leaving out one lineage at a time; each held-out family alone; harder tasks; learned policies with their changes attached to other settings.",
+ "stopping_rule": "A lineage stops when the next generation would exceed 8,640 searches. All 180 lineages are run. No interim look at results, no added lineages, no early stop.",
+ "training_and_test_separation": "Learning uses PACK, JOBS and LINK under names of its own; exams use new variants; the test uses other names and the families DUAL, CREW and RUSH, which no learner has seen. No test result reaches a learner.",
+ "controls": [
+  "random: policies drawn blindly, same races, exams and compute",
+  "forget: same learner without memory",
+  "original improver with the same, 2x and 4x compute",
+  "scrambled: the learned changes attached to other settings"
+ ],
+ "secondary_outcomes": [
+  "every strategy minus random, on seen families, held-out families and harder tasks",
+  "full minus the original with 2x and 4x compute",
+  "gain after 1, 2, 3, 4 and 6 generations",
+  "adoptions, refused exams and searches per adoption"
+ ]
+}

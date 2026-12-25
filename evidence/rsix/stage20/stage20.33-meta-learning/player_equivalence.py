@@ -65,7 +65,7 @@ def searches(n=12):
     for i in range(n):
         family, found = (*FAMILIES, *W.HELD_OUT)[i % 6], {}
         for label, kind, measure in (("original", Slow, lambda s, ts: [play(x.t, s) for x in ts]), ("fast", Y.player(), Y.measure)):
-            t0 = time.process_time(); at = [0]; tasks = [kind(W.make_task(family, f"speed{i}", "develop", j, best=getattr(kind, "best", None))) for j in range(400)]
+            t0 = time.process_time(); at = [0]; tasks = [kind(W.make_task(family, f"speed{i}", "develop", j)) if kind is Slow else kind.make(family, f"speed{i}", "develop", j, False) for j in range(400)]
             making[label] += time.process_time() - t0; t0 = time.process_time()
             def take(k):
                 at[0] += k
