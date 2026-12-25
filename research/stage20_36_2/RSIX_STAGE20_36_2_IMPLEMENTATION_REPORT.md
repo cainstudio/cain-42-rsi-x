@@ -1,5 +1,7 @@
 # Implementation report
 
+> **Correction, 25 December 2026:** three ways around the check were open when this was written. They are closed in `11b4491`. [Report](RSIX_ALLOWED_CHECK_BYPASS_2026-12-25.md)
+
 Stage 20.36.2 · baseline `e49e58dd679c0f1297c8a4c00f3d167e4bae0f54` · implementation `f59667d18ef52b843b17d60951a1cfb74e225eb1` · 2026-12-25
 
 **Status: PARTIAL.** Starting a campaign without an approval is refused on every path that was attacked in the current engine. The CI passes on the implementation commit. One known way to calculate without approval stays open: 24 files of two frozen copies of the first engine have no check. The task was to remove every such way, so the stage is not called closed.
@@ -85,7 +87,7 @@ python3 -m pip install pytest==9.1.1
 python3 -B -m pytest -v -p no:cacheprovider tests/authorization_v2      # needs Linux, git, openssl 3
 python3 -B scripts/check_execution_paths.py
 python3 -B scripts/update_allowed_checks.py --check
-python3 -B verification/name_invariance.py --raw rename.json
+python3 -I -S -B "$PWD/verification/name_invariance.py" --raw rename.json
 python3 -B -m unittest discover -s verification -p 'test_*.py'
 bash quick_verify.sh --commit $(git rev-parse HEAD)
 ```

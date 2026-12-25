@@ -1,5 +1,7 @@
 # Execution paths
 
+> **Correction, 25 December 2026:** three ways around the check were open when this was written. They are closed in `11b4491`. [Report](RSIX_ALLOWED_CHECK_BYPASS_2026-12-25.md)
+
 Stage 20.36.2 · baseline `e49e58dd679c0f1297c8a4c00f3d167e4bae0f54` · implementation `f59667d18ef52b843b17d60951a1cfb74e225eb1` · 2026-12-25
 
 All 139 program files are listed in `governance/execution_paths.json`: 98 NOT APPLICABLE, 17 PROTECTED AND VERIFIED, 24 UNPROTECTED, 0 UNKNOWN. `scripts/check_execution_paths.py` fails when a file is new, gone, or can do something else than before.

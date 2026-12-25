@@ -1,5 +1,7 @@
 # Adversarial tests
 
+> **Correction, 25 December 2026:** three ways around the check were open when this was written. They are closed in `11b4491`. [Report](RSIX_ALLOWED_CHECK_BYPASS_2026-12-25.md)
+
 Stage 20.36.2 · baseline `e49e58dd679c0f1297c8a4c00f3d167e4bae0f54` · implementation `f59667d18ef52b843b17d60951a1cfb74e225eb1` · 2026-12-25
 
 114 tests passed, 0 failed, 0 skipped, locally on a clean clone of `aacf91a1585aee2f42bc1750e243d4d96e952820`, and again in CI on the implementation commit. 221 attack results were recorded while the attacks ran: 28 authorization, 35 binding substitution, 1 control, 31 evidence, 62 execution bypass, 4 known limit, 44 persistence, 16 rename. Four of them are known limits, where the attack **succeeds** and the test shows it.

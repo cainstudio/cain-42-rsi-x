@@ -1,5 +1,7 @@
 # Security of the authorization
 
+> **Correction, 25 December 2026:** three ways around the check were open when this was written. They are closed in `11b4491`. [Report](RSIX_ALLOWED_CHECK_BYPASS_2026-12-25.md)
+
 Stage 20.36.2 · baseline `e49e58dd679c0f1297c8a4c00f3d167e4bae0f54` · implementation `f59667d18ef52b843b17d60951a1cfb74e225eb1` · 2026-12-25
 
 63 attack results on approvals and on what they are bound to. All were refused, and none used up the valid approval. In the race tests exactly one start won.
