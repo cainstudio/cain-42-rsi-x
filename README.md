@@ -13,10 +13,10 @@ CAIN-42 RSI-X is an experimental, governed AI recursive-improvement research sys
 
 | | |
 |---|---|
-| Current increment | [Stage 20.31](evidence/rsix/stage20/STAGE20_31_FINAL_REPORT.md), branch `stage20.31-durable-adoption-transaction`: one durable transaction from verified receipt to adopted state, tested with competing and killed processes |
+| Current increment | [Stage 20.32](evidence/rsix/stage20/STAGE20_32_FINAL_REPORT.md), branch `stage20.32-measurable-improvement`: a stricter acceptance test for the opt-in engine `paired`. Repeated improvement was **not shown** with it |
 | Fixed since Stage 20.26 | A normal run finishes again, runs repeat exactly, and a program cannot run without a registered approval |
-| Main weakness | The synthetic tasks are nearly exhausted, so further improvement can hardly be measured ([what comes next](evidence/rsix/stage20/STAGE20_31_IMPROVEMENT_LEDGER.md)) |
-| External audit of `main` | On December 24, 2026, Grokbot, an external AI auditor, certified CAIN-42 for reproducibility and for evidence integrity, for the sixth audit in a row. Library security and the overall release are **not certified**. The audit covers commit `e49e58dd` on `main`, **not this branch** ([record](evidence/GROKBOT_SCAN_10_ATTESTATION.md)) |
+| Main weakness | The synthetic tasks are nearly exhausted, so further improvement can hardly be measured ([what comes next](evidence/rsix/stage20/STAGE_42_ROADMAP.md)) |
+| External audit of `main` | On December 24, 2026, Grokbot, an external AI auditor, certified CAIN-42 for reproducibility and for evidence integrity; Scan 11 confirmed it for the seventh audit in a row. Library security and the overall release are **not certified** (27 open firewall cases). The audits cover commit `e49e58dd` on `main`, **not this branch** ([Scan 11](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/main/AUDIT_SCAN_11.md)) |
 
 ## Architecture
 
@@ -64,7 +64,8 @@ Start at the **[Public Evidence Center](evidence/rsix/README.md)**.
 
 | Stage | What is there | State |
 |---|---|---|
-| [20.31](evidence/rsix/stage20/STAGE20_31_FINAL_REPORT.md) | Adoption transaction, crash matrix, two complete run ledgers, engine comparison | This branch |
+| [20.32](evidence/rsix/stage20/STAGE20_32_FINAL_REPORT.md) | Paired rewards, exam drawn after the candidate is fixed, comparison with raw data, one complete run ledger | This branch |
+| [20.31](evidence/rsix/stage20/STAGE20_31_FINAL_REPORT.md) | Adoption transaction, crash matrix, two complete run ledgers, engine comparison | Published in `f705ae6` |
 | [20.26](evidence/rsix/stage20/stage20.26-authorization-ledger/README.md) | Authorization ledger, execution gate, replay protection, and ten demonstrated gaps | Published in `304c6e0` |
 | [20.25](evidence/rsix/stage20/stage20.25-receipt-provenance/README.md) | Receipt provenance, verifier, sandbox and governance tests, threat model | Published in `a7b7138` |
 | [20.24](evidence/rsix/stage20/stage20.24-checkpoint/README.md) | Original governance checkpoint `d021ae5`: bundle, patch, raw results | **Preserved historical checkpoint, not merged**; [decision for each file](evidence/rsix/stage20/STAGE20_31_CHECKPOINT_RECONCILIATION.md) |
@@ -76,7 +77,7 @@ Start at the **[Public Evidence Center](evidence/rsix/README.md)**.
 **Check this release** (Linux, Python 3.12 or newer, Git, about three minutes; the sandbox tests also need root and Bubblewrap, and are skipped without them):
 
 ```bash
-git clone -b stage20.31-durable-adoption-transaction https://github.com/cainstudio/cain-42-rsi-x
+git clone -b stage20.32-measurable-improvement https://github.com/cainstudio/cain-42-rsi-x
 cd cain-42-rsi-x
 python3 -m pip install pytest==9.1.1
 python3 -B evidence/validate_registry.py
@@ -109,6 +110,8 @@ Use a full clone, because pins are checked against their commits. Passing shows 
 | Did the improver get better at improving? | **Not supported.** +0.00525 [-0.0206, 0.0309] over 30 episodes, and [the earlier results do not support it either](experiments/second_order_correction_2026-12-23/README.md) |
 | Did a larger preregistered test show it? | **No.** Stage 13 met [3 of 9 criteria](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage13-2026-12-21/experiments/stage_13/evidence/main_1fe732d/REPORT.md); inheritance did not raise the rate of improvement |
 | Does the new search engine end better? | **Not shown.** +0.0089 [-0.0017, 0.0195] over 24 lineages. It is faster at first: +0.0725 [0.0380, 0.1070] after one generation ([comparison](evidence/rsix/stage20/stage20.31-adoption-transaction/engine-comparison/README.md)) |
+| Does the loop keep improving after its first generation? | **Not shown.** +0.0134 [-0.0007, 0.0274] over 24 lineages with the stricter test ([report](evidence/rsix/stage20/STAGE20_32_FINAL_REPORT.md)) |
+| Does learned search knowledge help a fresh search? | No sign of it: -0.0073 [-0.0233, 0.0088] over 40 pairs (exploratory). Later generations gained from the inherited solution |
 | Is there room left on these tasks? | Hardly. A hand-written planner reaches 0.641, the engines 0.609 and 0.618 (exploratory) |
 | Why does improvement stop? | [Stage 14](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage14-2026-12-21/experiments/stage_14/STAGE_14_DIAGNOSTIC_REPORT.md): after the first gain, a genuine improvement per generation fell from 0.47 to 0.003 (exploratory) |
 

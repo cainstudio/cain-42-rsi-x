@@ -17,3 +17,6 @@
 14. **The ledger file can be replaced by whoever can write it,** also with an older copy in which used approvals are unused. Only a history head kept elsewhere shows that.
 15. **Not every route is enforced.** Code in the same Python process can call the sandbox launcher directly, and the frozen first-campaign code runs its own known programs in process ([inventory](evidence/rsix/stage20/STAGE20_31_ENTRYPOINT_INVENTORY.md)).
 16. **The tasks are nearly exhausted.** The engines reach 0.609 and 0.618, a hand-written planner 0.641, and the 60-task gate reliably notices only gains of about 0.12. A flat line is therefore no evidence for or against further improvement. The new race engine is not shown to end better than the old one.
+17. **The engines `legacy` and `race` can adopt a worse candidate.** Their acceptance rules can be passed by a candidate that knows its test tasks or leaves out a task family. Only the opt-in engine `paired` fixes the candidate before its tasks are drawn ([report](evidence/rsix/stage20/STAGE20_32_FINAL_REPORT.md)).
+18. **Repeated improvement is not shown** with that stricter engine either: +0.0134, 95% interval [-0.0007, +0.0274], over 24 lineages.
+19. **An exam can be redrawn by the owner of the machine,** by restoring an older ledger without the newest history hash, or by withholding a signed approval and signing again.

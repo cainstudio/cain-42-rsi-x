@@ -115,10 +115,11 @@ def check_stage20(ok):
         published = set(git("diff", "--name-only", base, head).decode().split())
         pinned = {p for p, c in seen if c in older}
         ok("stage20.covers_published_changes", published <= pinned, sorted(published - pinned))
-        code = inv["stage20_31_code"]
-        changed = set(git("diff", "--name-only", "--diff-filter=AM", head, code["commit"], "--", *code["paths"]).decode().split())
-        pinned = {p for p, c in seen if c == code["commit"]}
-        ok("stage20.covers_stage20_31_code", changed <= pinned, sorted(changed - pinned))
+        for stage, start in (("stage20_31_code", head), ("stage20_32_code", inv["stage20_31_code"]["commit"])):
+            code = inv[stage]
+            changed = set(git("diff", "--name-only", "--diff-filter=AM", start, code["commit"], "--", *code["paths"]).decode().split())
+            pinned = {p for p, c in seen if c == code["commit"]}
+            ok(f"stage20.covers_{stage}", bool(changed) and changed <= pinned, sorted(changed - pinned))
         skip = {f"{STAGE20}/evidence_inventory.json", f"{STAGE20}/STAGE20_27_PUBLICATION_REPORT.md"}
         files = {p.relative_to(root).as_posix() for p in (root/STAGE20).rglob("*") if p.is_file() and "__pycache__" not in p.parts}
         ok("stage20.covers_release_files", files - skip == {p for p, c in seen if c is None}, sorted((files - skip) ^ {p for p, c in seen if c is None}))

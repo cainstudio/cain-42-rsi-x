@@ -42,6 +42,21 @@ python3 verification/receipt_verifier.py /tmp/receipt.json     # receipt_hash_mi
 unset RSIX_LOCAL_DEV_AUTOAUTH RSIX_LOCAL_AUTH_LEDGER RSIX_COMMIT
 ```
 
+## Stage 20.32
+
+After the setup of Stage 20.31 below, on branch `stage20.32-measurable-improvement`:
+
+```bash
+D=evidence/rsix/stage20/stage20.32-measurable-improvement
+python3 -B verification/ledger_verifier.py $D/paired-run-ledger.json.gz        # the recorded run
+(cd $D && python3 -B analyze.py lineages.json | diff - RESULT.txt) && echo same  # the verdict from the raw lineages
+RSIX_REQUIRE_SANDBOX=1 python3 -B $D/governance_invariants.py                  # about 2 minutes
+python3 -B evidence/rsix/stage20/negative-pilot-diagnosis/diagnose.py          # what the 2026-12-20 pilot proposed
+python3 -B run_rsix.py run --approver local-dev --engine paired --out /tmp/rsix-paired   # a new run, about 5 minutes
+```
+
+Where to attack: get a worse candidate through an exam, get a second exam for the same candidate, or adopt without one.
+
 ## Stage 20.31
 
 Needs Linux, root, Bubblewrap, libseccomp and a clean clone. The sandbox tests are skipped without root unless `RSIX_REQUIRE_SANDBOX=1` makes that a failure.

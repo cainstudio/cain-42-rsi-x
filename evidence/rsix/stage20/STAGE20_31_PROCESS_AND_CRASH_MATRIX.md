@@ -34,6 +34,6 @@ Every case starts separate operating-system processes on one shared SQLite file.
 | C8 | SIGKILL at after:adopt | restart sees the stored state and ends with one adoption | receipt = VERIFIED, adoption = COMMITTED, version = 1, resumed = refused: adoption_not_pending:COMMITTED | - |
 | C9 | SIGKILL during recovery, then 3 recoveries at once | marked UNKNOWN once | ok; ok; ok | - |
 
-A thirteenth kill test, `tests/governance/test_real_loop.py::test_kill_the_whole_run_and_recover`, kills a complete run with its real sandbox worker and recovers the ledger.
+A further kill test, `tests/governance/test_real_loop.py::test_kill_the_whole_run_and_recover`, kills a complete run with its real sandbox worker and recovers the ledger.
 
 Repeat: `RSIX_MATRIX_OUT=matrix.jsonl python3 -B -m pytest -q tests/authorization/test_adoption_processes.py`

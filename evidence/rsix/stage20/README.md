@@ -5,7 +5,12 @@
 | [PUBLIC_EVIDENCE_RELEASE.md](PUBLIC_EVIDENCE_RELEASE.md) | What was built, what was checked, what is not established |
 | [INDEPENDENT_REVIEW_GUIDE.md](INDEPENDENT_REVIEW_GUIDE.md) | Commands to repeat the checks, and where to attack |
 | [evidence_inventory.json](evidence_inventory.json) | Every artifact with SHA-256, commit, check, result and limits |
-| **[STAGE20_31_FINAL_REPORT.md](STAGE20_31_FINAL_REPORT.md)** | **Current increment: result, guarantees, limits** |
+| **[STAGE20_32_FINAL_REPORT.md](STAGE20_32_FINAL_REPORT.md)** | **Current increment: a stricter acceptance test, and what it showed** |
+| [RSI_SECOND_ORDER_IMPROVEMENT_SPEC.md](RSI_SECOND_ORDER_IMPROVEMENT_SPEC.md) | What second-order improvement means and how to test it. Proposed, not run |
+| [STAGE_42_ROADMAP.md](STAGE_42_ROADMAP.md) | Milestones, each with acceptance and failure conditions |
+| [stage20.32-measurable-improvement/](stage20.32-measurable-improvement) | Rule, raw lineages, calibration, governance table, run ledger |
+| [negative-pilot-diagnosis/](negative-pilot-diagnosis) | Why the guided search of the Campaign 4 pilot lost |
+| [STAGE20_31_FINAL_REPORT.md](STAGE20_31_FINAL_REPORT.md) | Stage 20.31: the adoption transaction |
 | [STAGE20_31_TRANSACTION_SPEC.md](STAGE20_31_TRANSACTION_SPEC.md) | States, transaction, recovery |
 | [STAGE20_31_PROCESS_AND_CRASH_MATRIX.md](STAGE20_31_PROCESS_AND_CRASH_MATRIX.md) | Measured results of competing and killed processes |
 | [STAGE20_31_ENTRYPOINT_INVENTORY.md](STAGE20_31_ENTRYPOINT_INVENTORY.md) | Every way to execute or adopt |
