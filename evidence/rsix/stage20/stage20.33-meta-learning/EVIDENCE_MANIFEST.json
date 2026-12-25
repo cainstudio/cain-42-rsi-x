@@ -4,8 +4,8 @@
  "governed_run_commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
  "files": {
   "DISCLOSURE.json": {
-   "sha256": "3a318a14e0ef3b4c7a4ccadedc90f44af19c406c8c307e5bff4519fe1805b2b3",
-   "bytes": 1677
+   "sha256": "f38648e865e089b06b43d17530ba4094864fd1836bff7ed22c853f652979ccad",
+   "bytes": 1705
   },
   "GENERATIONAL_LINEAGE.json": {
    "sha256": "8b2a2f25f619566cd6ce1abbdbfca93bb7287e9fe190f1f082897e2f8e659f12",
@@ -94,6 +94,10 @@
   "meta-run-ledger.json.gz": {
    "sha256": "37bcce41f908bc67e6594515a5e8ccf95afa5a35be13fc0b155d5318f9acf369",
    "bytes": 30673
+  },
+  "operators.py": {
+   "sha256": "1d675ac0ed7ada31327922de56e078e23777bed9471955e90cb53c458f2cd4f0",
+   "bytes": 5651
   },
   "player_equivalence.json": {
    "sha256": "dd22d498cf223afac835e7727c0955ca942811fac84c3b917f57d0623dece859",

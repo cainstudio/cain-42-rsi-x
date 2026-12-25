@@ -25,6 +25,7 @@
   "explore-self.json": "PUBLIC",
   "manager.py": "PUBLIC",
   "meta-run-ledger.json.gz": "PUBLIC",
+  "operators.py": "PUBLIC",
   "player_equivalence.json": "PUBLIC",
   "player_equivalence.py": "PUBLIC",
   "record_run.py": "PUBLIC",
