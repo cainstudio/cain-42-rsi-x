@@ -2,7 +2,7 @@
   "registry_version": "1.0.0",
   "generated_at": "2026-12-24T22:00:48Z",
   "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-  "branch": "stage20.27-verified-evidence-release",
+  "branch": "stage20.33-adaptive-improver",
   "default_commit": "04a30d57973886d5bab195486d5435f0185a331f",
   "rules": {
     "required_fields": [
@@ -375,6 +375,60 @@
       "verification_timestamp": "2026-12-25T05:22:00Z",
       "known_limitations": [
         "Exploratory, not a confirmatory test",
+        "Run by the project itself"
+      ]
+    },
+    {
+      "claim_id": "C-020",
+      "claim_text": "One complete governed run of the engine adaptive: signed approvals, exam, receipts, adoption, inheritance, with a separate witness process.",
+      "claim_category": "governance",
+      "claim_status": "TESTED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "4723048d6f760778ef41729f04cc94f582b090be",
+      "artifact_path": "evidence/rsix/stage20/stage20.33-adaptive-improver/adaptive-run-ledger.json.gz",
+      "artifact_sha256": "4ec76e92d59205ef8d287483ceb4a0a6419807c6e1129d21bba789825b5050f5",
+      "verification_level": "L2",
+      "verification_command": "python3 -B verification/ledger_verifier.py evidence/rsix/stage20/stage20.33-adaptive-improver/adaptive-run-ledger.json.gz",
+      "verification_result": "ok, 8 adoptions, 5 exams; every search replayed with the same result",
+      "verification_timestamp": "2026-12-25T12:29:53Z",
+      "known_limitations": [
+        "Approver and witness ran on the same machine; not independent approval",
+        "One lineage on synthetic tasks"
+      ]
+    },
+    {
+      "claim_id": "C-021",
+      "claim_text": "The 32 attack cases listed for Stage 20.33 behave as expected.",
+      "claim_category": "governance",
+      "claim_status": "TESTED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "4723048d6f760778ef41729f04cc94f582b090be",
+      "artifact_path": "evidence/rsix/stage20/stage20.33-adaptive-improver/ADVERSARIAL_TEST_RESULTS.json",
+      "artifact_sha256": "c8f8ac00ffdbe41a17702ec79e8cb0f72343251ead22cc7b25f16cdb55ab9ef1",
+      "verification_level": "L2",
+      "verification_command": "RSIX_REQUIRE_SANDBOX=1 python3 -B evidence/rsix/stage20/stage20.33-adaptive-improver/adversarial_results.py",
+      "verification_result": "47 of 47 tests passed",
+      "verification_timestamp": "2026-12-25T12:29:53Z",
+      "known_limitations": [
+        "Written and run by the project itself",
+        "Whoever controls both ledger and witness can still replace the history"
+      ]
+    },
+    {
+      "claim_id": "C-022",
+      "claim_text": "Search knowledge learned by the adaptive improver makes a fresh search better.",
+      "claim_category": "scientific",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "4723048d6f760778ef41729f04cc94f582b090be",
+      "artifact_path": "evidence/rsix/stage20/stage20.33-adaptive-improver/fresh-1.json",
+      "artifact_sha256": "ed12bad7f56966112615879ee470fb04a94bb700859750d434cbcfb782e00a61",
+      "verification_level": "L2",
+      "verification_command": "python3 -B explore.py analyze fresh-1.json (in the folder)",
+      "verification_result": "Learned minus empty +0.0119 [+0.0028, +0.0210], but learned minus shuffled -0.0002 [-0.0082, +0.0078]; on an unseen family learned minus empty -0.0141 [-0.0257, -0.0025]",
+      "verification_timestamp": "2026-12-25T12:29:53Z",
+      "known_limitations": [
+        "Exploratory, intervals not corrected for several comparisons",
         "Run by the project itself"
       ]
     }

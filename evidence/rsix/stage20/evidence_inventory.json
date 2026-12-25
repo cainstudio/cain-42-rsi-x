@@ -30,6 +30,18 @@
    ".github"
   ]
  },
+ "stage20_33_code": {
+  "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+  "paths": [
+   "improver",
+   "run_rsix.py",
+   "scripts",
+   "tests",
+   "verification/ledger_verifier.py",
+   "verification/receipt_verifier.py",
+   ".github"
+  ]
+ },
  "checkpoint": {
   "commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46",
   "base": "4bdea264adc3bfad0a2e7b965a0b6d9e672cc1a1",
@@ -241,7 +253,7 @@
   "independent_scientific_replications": 0,
   "independent_security_audit_of_this_increment": "NOT PERFORMED"
  },
- "artifact_count": 188,
+ "artifact_count": 238,
  "artifacts": [
   {
    "path": ".github/workflows/rsix-hardening-tests.yml",
@@ -1946,6 +1958,356 @@
    "limitations": []
   },
   {
+   "path": ".github/workflows/release-evidence.yml",
+   "type": "workflow",
+   "sha256": "0ae9d63e69c89e30f97f458269857e6e651367bd0c8890cf825ac8eea097b625",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 workflow",
+   "limitations": []
+  },
+  {
+   "path": ".github/workflows/stage20-public-evidence.yml",
+   "type": "workflow",
+   "sha256": "67690afefd21e3537f0779cd6e665acb31acfc9608a73831fa3484c5db3d986c",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 workflow",
+   "limitations": []
+  },
+  {
+   "path": "improver/adaptive_improver/__init__.py",
+   "type": "source",
+   "sha256": "3abb5504d37d2fc40d8c6fb9e79616b2c35223062d53010b84525b8e7abac9df",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/adaptive_improver/engine.py",
+   "type": "source",
+   "sha256": "84383212ac00a8c89f04d9eab1fdf1db0311d160e05b1055d8153a0fb3be9dee",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/adaptive_improver/families.py",
+   "type": "source",
+   "sha256": "1a451bc17923ad9c0ed73c07a57585f1740c2d32b4c4948d829d25ee7804637e",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/adaptive_improver/state.py",
+   "type": "source",
+   "sha256": "d7d6f18423bbea5374758f1a937d52e89967ab37825682ae7a4ffc6ec20a1821",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/evaluation_engine/evaluator.py",
+   "type": "source",
+   "sha256": "4a7ea69df7e13bac60d4e72c22c301645e9cfb391e5bce0f340182e50edbbb10",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/governance/authorization.py",
+   "type": "source",
+   "sha256": "ca00e6ee82c9264b05a4f6903dbc85e16c7aeab23ca11c39cdaf40b82d8ee6d6",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": [
+    "Development runs approve themselves"
+   ]
+  },
+  {
+   "path": "improver/governance/witness.py",
+   "type": "source",
+   "sha256": "ec1491afd5014a888baa8e77417d82f979f381676b0d23851c3f0182ea6e7dd8",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/improvement_engine/adaptive.py",
+   "type": "source",
+   "sha256": "699cc84ca7f6fb13791cac15e209de53261e8571ddb68fe3409330f43c7b34e6",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": [
+    "Opt-in; not shown to end better than the default engine"
+   ]
+  },
+  {
+   "path": "improver/improvement_engine/gate.py",
+   "type": "source",
+   "sha256": "3a0db6b994610edad13b827bf72c13c950be75d649272c003a2b0e8846ea5b06",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": [
+    "Opt-in; not shown to end better than the default engine"
+   ]
+  },
+  {
+   "path": "run_rsix.py",
+   "type": "source",
+   "sha256": "d6650e623eb0154f08e23888e2461076a3ca484f2d14514150470bb66d23f674",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "scripts/check_public_evidence.py",
+   "type": "data",
+   "sha256": "c4b33298f02de8d125858471df61954afed092a099a0a437098364d49d03e71b",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 data",
+   "limitations": []
+  },
+  {
+   "path": "scripts/witness.py",
+   "type": "data",
+   "sha256": "7fffc03f2a5d8ee7a536de13a45cc3f21b9893ca6ef5e2072855235dab830baf",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 data",
+   "limitations": []
+  },
+  {
+   "path": "tests/governance/test_adaptive_engine.py",
+   "type": "test",
+   "sha256": "3da6640709f4b690eee2eac944a03fbc91da6020d421fff141df558c33596b0b",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/governance/test_stage33_adversarial.py",
+   "type": "test",
+   "sha256": "b8cda2c3afe9ce8dc9d6eb0539d95ea0c3b7fe1dc4574ed2d2942380bcfb2a65",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/lifecycle.py",
+   "type": "test",
+   "sha256": "be8e84fa4c010efc8c75f5d0b00aa79c05fef3ebcfb46b1ae201c88deb6fc13b",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 test",
+   "limitations": []
+  },
+  {
+   "path": "verification/ledger_verifier.py",
+   "type": "verifier",
+   "sha256": "59bfb4a875635ae6aaff14e4c9102941c32c040c46803d72774f1b3b41036b94",
+   "commit": "018b838d93b1bc8a569a5650709c82c4ffce461e",
+   "increment": "20.33",
+   "source": "branch stage20.33-adaptive-improver",
+   "evidence_date": "2026-12-25T12:21:53Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 verifier",
+   "limitations": []
+  },
+  {
    "path": "evidence/rsix/stage20/ERRATA.md",
    "type": "document",
    "sha256": "9b40d8adbf89de6c031d2fc99f98a551c1747aff5c56ba07823a00bc829e9307",
@@ -1999,7 +2361,7 @@
   {
    "path": "evidence/rsix/stage20/README.md",
    "type": "document",
-   "sha256": "ba67cfe08027a4ab735598e3403415eb4dbce7177f090463a7ee7f5abd902e2c",
+   "sha256": "3cbdc62875fa0a5d5c9b55a70caee1682d000dff3a866572033fce4d8c5310d3",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
@@ -2203,7 +2565,7 @@
   {
    "path": "evidence/rsix/stage20/STAGE_42_ROADMAP.md",
    "type": "document",
-   "sha256": "e466aa482196816f80d9fd8f6f08777b70be5499591e552327a2c68d575a51f2",
+   "sha256": "16edab03e8ff5bba3651ac3c3f69994be3f8448e493b096c8b04f768a45f0833",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
@@ -2220,7 +2582,7 @@
   {
    "path": "evidence/rsix/stage20/build_inventory.py",
    "type": "tool",
-   "sha256": "295fce3f88e30d675415017ff10c0ac555dccf8d2fc7b28df8d023b60fc1fa2b",
+   "sha256": "6101ad07dcc1c0bb518cbec0b0456a69300b220a8362a698589dce30791ee7ab",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
@@ -3791,6 +4153,550 @@
    "sha256": "94cbf2206557708ad5c1ea04aa193b0028e77a1aacae45b23f1169da2d05b454",
    "commit": null,
    "increment": "20.32",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/ADVERSARIAL_TEST_MATRIX.json",
+   "type": "raw result",
+   "sha256": "4c50ddfd3f2e8768a1e8732055cfd1d6eb65d20e627ece3bbffd13b0229330e9",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/ADVERSARIAL_TEST_RESULTS.json",
+   "type": "raw result",
+   "sha256": "c8f8ac00ffdbe41a17702ec79e8cb0f72343251ead22cc7b25f16cdb55ab9ef1",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/BASELINE.json",
+   "type": "raw result",
+   "sha256": "0544ca0326602b688cc3d2e184b04c51c58183f04307279b91246b766e1aa750",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/DESIGNS.md",
+   "type": "document",
+   "sha256": "870ba347b4a66bfd737f9d7b04a4467ea966a3772d8527b34c63cf88b3edb8fd",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/DISCLOSURE.json",
+   "type": "raw result",
+   "sha256": "05a0dbe94312ac24068335952eca86ac86e941e3244660e7e8f3c1178758587e",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/EVIDENCE_MANIFEST.json",
+   "type": "raw result",
+   "sha256": "72cfaec95097c430d981efad3f95044e39cf593ae65a6acd1729652779a3ccf4",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/EXPLORATION_PLAN.md",
+   "type": "document",
+   "sha256": "0f032964fb378e163a078fb7dd3706432671ddb93c66a54faa2d24684e7d1063",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/GOVERNANCE_SECURITY_AUDIT.md",
+   "type": "document",
+   "sha256": "d84f5665553a8ce3b47dd1b7b5e850891ff5373a26d8f22f69dcc8220ad7f238",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/IMPROVEMENT_LINEAGE.json",
+   "type": "raw result",
+   "sha256": "e3e70a0127d7e3eea025f0f17258b83153d07e6f6dc6f17a0bd7ebba9e4a3822",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/IP_DISCLOSURE_POLICY.md",
+   "type": "document",
+   "sha256": "6778b7ad3c951bb1dd1a931705dee3c6573511bb9cc6731d1fe22c5c7ed30c9d",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/LIMITATIONS.md",
+   "type": "document",
+   "sha256": "0c1df40bbd23b3aa9791aa49b99bd977be45f751b9c39e7074ede391b91934d8",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/M2_OWNER_DECISION_RECORD.md",
+   "type": "document",
+   "sha256": "8bbd985bbffabd1b1b0f6b4fa4489e9b4e5cfff656ac3b1cf2316ba54b358472",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/M3_EXPLORATORY_RESULTS.md",
+   "type": "document",
+   "sha256": "609f95395c5880d7ab944c10679b8f8f2888486c12c2fa9747e086401ddee68c",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/M3_IMPROVER_ARCHITECTURE.md",
+   "type": "document",
+   "sha256": "1ccfd097d846c58e61a9fd1d27f8832272ba35d55e615304b0a8026b585a2f5c",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/RAW_EXPERIMENT_RESULTS.json",
+   "type": "raw result",
+   "sha256": "1fb5867c19fc308a7dfad11a9dc0d6c6494981fbaee638577e63108809c6254d",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/REPRODUCIBILITY.md",
+   "type": "document",
+   "sha256": "067059862d1023efa1784b798342bf32ca0e56e4a62570b63d224e07d817eca6",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/SHA256SUMS.txt",
+   "type": "document",
+   "sha256": "b15c3e7f293914142245ed1a828b456c9b2cc5f818bd2df686718bea5f6aaf6e",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/STAGE20_33_FINAL_REPORT.md",
+   "type": "document",
+   "sha256": "943c9b2267cb7150d076b97bc3e6899a3f2fe9a6b2f19e8bc4cf76a4bf1b2399",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/THREAT_MODEL.md",
+   "type": "document",
+   "sha256": "d3f5a8785ce5e0eea6bb1b9d6e1771251b1e55fe98d4c86f3bc080a7d003c8be",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/adaptive-run-ledger.json.gz",
+   "type": "document",
+   "sha256": "4ec76e92d59205ef8d287483ceb4a0a6419807c6e1129d21bba789825b5050f5",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/adversarial_results.py",
+   "type": "tool",
+   "sha256": "935282006be187a7501766014fa5a0f0cf3f0ed1655abc706de7a1be43721b8b",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/build_manifest.py",
+   "type": "tool",
+   "sha256": "7c860e5ddbc6eb479885e4c1562141e2aa77a248304446be6b1efa219b5f02de",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/dev-A.json",
+   "type": "raw result",
+   "sha256": "66577acf59b1e47401ae1659a7e14c95e82fd6399f1fa29a4742ef20a229be5f",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/dev-A.txt",
+   "type": "document",
+   "sha256": "5369c1072f4d9bf573d08ef1ef644b78f2100da80446ec6cdecbe83b95d2e7ab",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/dev-B.json",
+   "type": "raw result",
+   "sha256": "ff305a0f98213a32349b26c9e8f5dbc2bbfc0a5f06dfb15d9f0ef6e02b3b5716",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/dev-B.txt",
+   "type": "document",
+   "sha256": "3465ea7e6901ee12da89ad5046888710c5b6649dcb5820def5c845da63c4028c",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/explore.py",
+   "type": "tool",
+   "sha256": "0fcd708b4b6d430c398693920c3d79c6261256685cdc6e953e3ffce069ec9ef5",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/fresh-1.json",
+   "type": "raw result",
+   "sha256": "ed12bad7f56966112615879ee470fb04a94bb700859750d434cbcfb782e00a61",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/fresh-1.txt",
+   "type": "document",
+   "sha256": "9e213128c9095016c2ae0747c2e893b66199130d49612695be87a45b6b6523f8",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/record_run.py",
+   "type": "tool",
+   "sha256": "da0ed1b4387c73f7903c7c05be601ec0653da65e490bfa17d9b424c4233a83ec",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/witness-log.jsonl",
+   "type": "document",
+   "sha256": "f91412997406df81bf630b26913bfda07cd0de92ceebc31db4f79e7104840d54",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/witness.pub",
+   "type": "document",
+   "sha256": "23989244c047b4af769c712213ddc4298edc76deb40f2d11cd300956b72dd10d",
+   "commit": null,
+   "increment": "20.33",
    "source": "this release",
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
