@@ -65,7 +65,7 @@ def check_program_receipt(r, scope, where, say):
         say(f"{where}: result differs from worker rows")
 
 
-GATES = {"paired_gate.v1": (20, 0.10, None), "paired_gate.v2": (240, 0.05, "paired.v1"), "paired_gate.v3": (150, 0.05, "paired.v1")}  # tasks per domain, allowed domain loss, pairing
+GATES = {"paired_gate.v1": (20, 0.10, None), "paired_gate.v2": (240, 0.05, "paired.v1"), "paired_gate.v3": (150, 0.05, "paired.v1"), "paired_gate.v4": (60, 0.01, "paired.v1")}  # tasks per domain, allowed domain loss, pairing
 FAMILIES = {"REPAIR": (24, 0.25), "MATH": (32, 0.35), "CAUSAL": (20, 0.30)}  # arms, noise
 
 
@@ -142,6 +142,12 @@ def item_exam_spec(seed):
     return tasks
 
 
+def search_exam_spec(seed):
+    """The exam for search policies: 60 variants per family, each a whole search. Its scores are repeated by replay_meta.py."""
+    names = [(f, f"{seed}/exam/{i}") for f in ("PACK", "JOBS", "LINK") for i in range(60)]
+    return [{"uid": hashlib.sha256(f"search|{f}|{n}|exam".encode()).hexdigest()[:16], "domain": f, "name": n, "split": "exam"} for f, n in names]
+
+
 def item_spec_hash(tasks):
     return sha({"pairing": "paired.v1", "n_tasks": len(tasks), "seeds": [0], "task_uids_sha256": sha([t["uid"] for t in tasks]),
                 "purpose": "holdout", "task_contents_sha256": sha(tasks), "task_domains": ["JOBS", "LINK", "PACK"]})
@@ -167,7 +173,7 @@ def gate_problem(rule, new, old, attempt=1):
     by_domain = {}
     for x, y in zip(a, b):
         by_domain.setdefault(x["domain"], []).append(x["quality"] - y["quality"])
-    if set(by_domain) != ({"PACK", "JOBS", "LINK"} if rule == "paired_gate.v3" else set(FAMILIES)) or any(len(v) != size for v in by_domain.values()):
+    if set(by_domain) != ({"PACK", "JOBS", "LINK"} if rule in ("paired_gate.v3", "paired_gate.v4") else set(FAMILIES)) or any(len(v) != size for v in by_domain.values()):
         return "wrong number of tasks"
     every = [d for v in by_domain.values() for d in v]
     mean = sum(every) / len(every)
@@ -354,9 +360,9 @@ def verify(export, expected_head=None):
             if not pair[0]["result"]["mean_quality"] > pair[1]["result"]["mean_quality"]:
                 say(f"{where}: receipts show no gain")
             exam = exams.get((p["parent_version"], p["candidate_sha256"]))
-            if p["rule"] in ("paired_gate.v2", "paired_gate.v3"):
+            if p["rule"] in ("paired_gate.v2", "paired_gate.v3", "paired_gate.v4"):
                 uids, spec = (None, None) if not exam else exam_spec(exam["seed"]) if p["rule"] == "paired_gate.v2" else (
-                    lambda tasks: ([t["uid"] for t in tasks], item_spec_hash(tasks)))(item_exam_spec(exam["seed"]))
+                    lambda tasks: ([t["uid"] for t in tasks], item_spec_hash(tasks)))((search_exam_spec if p["rule"] == "paired_gate.v4" else item_exam_spec)(exam["seed"]))
                 if not exam or p["task_spec_sha256"] != spec or any([x["uid"] for x in r["result"]["rows"]] != uids for r in pair):
                     say(f"{where}: its tasks are not the exam drawn for it")
             if p["rule"] in GATES and (problem := gate_problem(p["rule"], *pair, exam["attempt"] if exam else 1)):

@@ -1,0 +1,17 @@
+LOCAL DEVELOPMENT: this program approves its own work. This is not independent approval.
+=== Running G1 ===
+ADOPTED SEARCH_MEMORY version 1, ledger head 4a996ef8d9dd819298d1a67835d6eb7b20170ceaf97d2d75d7c6fb1c969adf2e
+ G1: sealed=0.9177 delta_vs_parent=+0.0000 mech_adopted=False policy_adopted=False
+=== Running G2 ===
+ADOPTED SEARCH_MEMORY version 2, ledger head 3b9bdc5794f52a69b603d68fc0f453205aac238c9b43d7389e343024ceb6d2bd
+ G2: sealed=0.9177 delta_vs_parent=+0.0000 mech_adopted=False policy_adopted=False
+=== Running G3 ===
+ADOPTED MECHANISM version 1, ledger head 185fb4b2b3d42b986cd64d6a1e1015dc806a75e81021237ca86d022efd50e3d8
+ADOPTED SEARCH_MEMORY version 3, ledger head 60a93c39c1e071195e3f6bdadbfb739ba73b64241c2635d48e6c6ffae44d94e4
+ G3: sealed=0.9269 delta_vs_parent=+0.0092 mech_adopted=True policy_adopted=False
+=== Running G4 ===
+ADOPTED SEARCH_MEMORY version 4, ledger head 17e95ccf8155d0d3b6b772183bbd6f3e36f39a7bd6b1de4b4edaa4696673f473
+ G4: sealed=0.9269 delta_vs_parent=+0.0000 mech_adopted=False policy_adopted=False
+=== Running G5 ===
+ADOPTED SEARCH_MEMORY version 5, ledger head 0c14bd2da35fe21b1f3b1f4e465fc91c668572727d886a91a287bf1787c80766
+ G5: sealed=0.9269 delta_vs_parent=+0.0000 mech_adopted=False policy_adopted=False

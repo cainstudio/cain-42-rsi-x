@@ -51,7 +51,7 @@ EXECUTE, ADOPT, GENESIS = "EXECUTE_PROGRAM_CANDIDATE", "ADOPT_CANDIDATE", "SET_F
 EXAM = "OPEN_EXAM"
 ACTIONS = {EXECUTE, ADOPT, GENESIS, EXAM}
 EXAM_RULE = "paired_gate.v2"
-EXAM_RULES = ("paired_gate.v2", "paired_gate.v3")   # v3: the Stage 20.33 task families
+EXAM_RULES = ("paired_gate.v2", "paired_gate.v3", "paired_gate.v4")   # v3: the Stage 20.33 task families; v4: search policies
 RULES = ("mean_gain.v1", "paired_gate.v1", *EXAM_RULES)
 STATUSES = {"ISSUED", "CONSUMED", "REVOKED", "EXPIRED"}
 PROPOSAL_FIELDS = {"schema", "kind", "candidate", "candidate_sha256", "parent_sha256", "parent_version", "generation",
@@ -312,7 +312,7 @@ class AuthorizationLedger:
             if version == 0:
                 _require(not conn.execute("SELECT count(*) FROM sqlite_master").fetchone()[0], "ledger_schema_unsupported")
                 _require(approver_public_key or not wants_production, "production_needs_approver_public_key")
-                _require(witness or not wants_production or mechanism_rule != "paired_gate.v3", "production_rule_needs_witness")
+                _require(witness or not wants_production or mechanism_rule not in ("paired_gate.v3", "paired_gate.v4"), "production_rule_needs_witness")
                 for statement in DDL:
                     conn.execute(statement)
                 conn.execute(f"PRAGMA user_version={LEDGER_VERSION}")
@@ -687,6 +687,8 @@ class AuthorizationLedger:
                                          (proposal[name],)).fetchone()
                 _require(execution and execution["state"] == "COMPLETED" and execution["status"] == "CONSUMED",
                          f"execution_not_completed:{name}")
+        if proposal["rule"] == "paired_gate.v4":
+            check_policy(proposal["candidate"], json.loads(current["config_json"]))
         if proposal["kind"] == "SEARCH_MEMORY":
             check_knowledge(proposal["candidate"], json.loads(current["config_json"]))
         exam = next((e for e in self._exams(conn, current["version"]) if e["candidate_sha256"] == proposal["candidate_sha256"]), None)
@@ -808,6 +810,10 @@ def exam_tasks(exam: Dict[str, Any]) -> tuple:
     from improver.evaluation_engine.evaluator import _task_spec_for_auth, make_task
     from improver.improvement_engine.gate import GATES
     gate = GATES[exam["rule"]]
+    if exam["rule"] == "paired_gate.v4":
+        from improver.meta_improver.yields import suite
+        tasks = suite(exam["seed"], "exam", gate["tasks_per_domain"])
+        return tasks, list(gate["seeds"]), _sha256(_task_spec_for_auth(tasks, gate["seeds"], "holdout", gate["pairing"]))
     if exam["rule"] == "paired_gate.v3":  # every task has its own variant, so nothing can be tuned to one variant
         from improver.adaptive_improver.families import make_item_task
         tasks = [make_item_task(d, f"{exam['seed']}/{i}", "exam", i) for d in gate["domains"] for i in range(gate["tasks_per_domain"])]
@@ -843,9 +849,26 @@ def _evidence_names(proposal: Dict[str, Any]) -> tuple:
     return ("candidate_receipt", "parent_receipt")
 
 
+def check_policy(new, old) -> None:
+    """A search policy must be well formed, name its true parent and be one generation younger. It cannot carry anything else."""
+    from improver.meta_improver import policy as P
+    try:
+        _require(set(new) == {"id", "kind", "search_policy"} and new["kind"] == "param" and new["id"] == P.check(new["search_policy"])["id"], "policy_malformed")
+    except (ValueError, TypeError, KeyError, AttributeError) as exc:
+        raise AuthorizationError(f"policy_malformed:{exc}") from exc
+    parent = old["search_policy"]
+    _require((new["search_policy"]["generation"], new["search_policy"]["parent_sha256"]) == (parent["generation"] + 1, P.sha(parent)), "policy_names_another_parent")
+
+
 def check_knowledge(new, old) -> None:
     """Search knowledge carries no score, so it cannot be examined. It must keep its kind, be well formed and follow its parent."""
     _require(isinstance(new, dict) and new.get("schema") == old.get("schema"), "knowledge_of_another_kind")
+    if new.get("schema") == "rsix.meta_knowledge.v1":
+        from improver.meta_improver.learn import check
+        try:
+            _require(check(new)["generations"] == check(old)["generations"] + 1, "knowledge_skips_a_generation")
+        except (ValueError, TypeError, KeyError) as exc:
+            raise AuthorizationError(f"knowledge_malformed:{exc}") from exc
     if str(new.get("schema")).startswith("rsix.adaptive_search_state."):
         from improver.adaptive_improver.state import load
         try:

@@ -19,7 +19,9 @@ GATE_V2 = {"id": "paired-exam-gate-v2", "domains": ["REPAIR", "MATH", "CAUSAL"],
            "seeds_per_task": 1, "pairing": "paired.v1"}
 # Stage 20.33: the same exam on the new families. Tasks have no noise and one seed; the solver is data, not a program.
 GATE_V3 = {**GATE_V2, "id": "paired-exam-gate-v3", "domains": ["PACK", "JOBS", "LINK"], "tasks_per_domain": 150, "pulls": 1}
-GATES = {"paired_gate.v1": GATE, "paired_gate.v2": GATE_V2, "paired_gate.v3": GATE_V3}
+# Exam for improvers: one unit is a complete search from the frozen start solver on its own task variant.
+GATE_V4 = {**GATE_V2, "id": "paired-policy-gate-v4", "domains": ["PACK", "JOBS", "LINK"], "tasks_per_domain": 60, "pulls": 1, "max_domain_loss": 0.01}
+GATES = {"paired_gate.v1": GATE, "paired_gate.v2": GATE_V2, "paired_gate.v3": GATE_V3, "paired_gate.v4": GATE_V4}
 
 
 def gate_hash(gate):

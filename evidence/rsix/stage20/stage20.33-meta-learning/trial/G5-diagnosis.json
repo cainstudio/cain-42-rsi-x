@@ -1,0 +1,72 @@
+{
+  "facts": {
+    "stages": [
+      {
+        "children": 24,
+        "variants": 6,
+        "best_mean": 0.004355
+      },
+      {
+        "children": 8,
+        "variants": 12,
+        "best_mean": 0.012501
+      },
+      {
+        "children": 3,
+        "variants": 24,
+        "best_mean": 0.010246
+      }
+    ],
+    "searches": 354,
+    "children_better_in_first_look": 4,
+    "candidate": "policy_a7563c480034",
+    "candidate_kind": "away",
+    "development_gain": 0.010246,
+    "changed": {
+      "op_drop": [
+        0.0,
+        0.021
+      ],
+      "batch": [
+        0.379,
+        0.799
+      ],
+      "second_look": [
+        0.811,
+        1.0
+      ],
+      "caution": [
+        0.299,
+        0.156
+      ],
+      "credit": [
+        0.75,
+        0.473
+      ]
+    },
+    "worst_change": {
+      "step": -0.136,
+      "second_look": 0.137,
+      "caution": 0.383,
+      "elites": -0.179
+    },
+    "worst_gain": -0.029793,
+    "exam": {
+      "mean_diff": 0.0023485613666325614,
+      "lower_bound": -0.003905159693450719,
+      "domain_diffs": {
+        "JOBS": 0.002129380489499851,
+        "LINK": 0.0019692148762183686,
+        "PACK": 0.002947088734179465
+      },
+      "attempt": 1,
+      "reason": "improvement_not_distinguishable_from_noise"
+    },
+    "adopted": false,
+    "generations_without_adoption": 2,
+    "stagnation": true
+  },
+  "hypotheses": [
+    "The development gain was mostly luck of choosing the best of 24 children."
+  ]
+}

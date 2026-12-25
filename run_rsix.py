@@ -23,7 +23,7 @@ from improver.governance.authorization import (EXAM, exam_scope, exam_tasks,
 from improver.adaptive_improver import state as adaptive_state
 from improver.adaptive_improver.families import start_solver
 from improver.governance.witness import Witness
-from improver.improvement_engine import adaptive as adaptive_engine, engine as race_engine, memory as search_memory
+from improver.improvement_engine import adaptive as adaptive_engine, engine as race_engine, memory as search_memory, meta as meta_engine
 from improver.improvement_engine.gate import GATES, paired_gate
 from improver.candidate_generation.generator import generate_candidates
 from improver.invention_engine.invent import invent_mechanisms, GRAMMAR
@@ -94,8 +94,12 @@ def _file_sha256(path: Path) -> str:
     return _sha256_bytes(path.read_bytes())
 
 
+def engine_data(task):
+    return hasattr(task, "optimum") or hasattr(task, "split") and not hasattr(task, "qualities")
+
+
 def _suite_spec(tasks):
-    if hasattr(tasks[0], "optimum"):
+    if engine_data(tasks[0]):
         return [asdict(t) for t in tasks]
     return [{"uid": t.uid, "domain": t.domain, "n": t.n, "budget": t.budget, "noise": t.noise,
              "qualities_sha256": _sha256_obj(t.qualities)} for t in tasks]
@@ -136,7 +140,7 @@ def baseline_policy():
     return p
 
 # engine -> the acceptance rule that its ledger is created with
-RULE_OF_ENGINE = {"legacy": "mean_gain.v1", "race": "paired_gate.v1", "paired": "paired_gate.v2", "adaptive": adaptive_engine.RULE}
+RULE_OF_ENGINE = {"legacy": "mean_gain.v1", "race": "paired_gate.v1", "paired": "paired_gate.v2", "adaptive": adaptive_engine.RULE, "meta": meta_engine.RULE}
 
 
 def first_policy(engine):
@@ -146,6 +150,8 @@ def first_policy(engine):
 
 def suite_for(engine, salt, split, per_domain, budget):
     """The engine `adaptive` works on the Stage 20.33 families, all others on the original ones."""
+    if engine == "meta":
+        return meta_engine.Y.suite(salt, split, per_domain)
     return adaptive_engine.suite(salt, split, per_domain) if engine == "adaptive" else make_task_suite(salt, split, per_domain, budget)
 
 
@@ -168,7 +174,7 @@ def open_governance(outdir: Path, approver=None, engine="legacy"):
 
 
 def start_lineage(governance, mech, policy, engine="legacy"):
-    memory = adaptive_state.Knowledge().dump() if engine == "adaptive" else search_memory.empty()
+    memory = {"adaptive": lambda: adaptive_state.Knowledge().dump(), "meta": meta_engine.learn.empty}.get(engine, search_memory.empty)()
     for kind, config in (("MECHANISM", mech), ("POLICY", policy), ("SEARCH_MEMORY", memory)):
         where = {"repo": _repo(), "commit": evaluator.current_commit()}
         approval = governance.approve(GENESIS, genesis_scope(kind, config, **where), {"kind": kind, "first_configuration": config})
@@ -266,7 +272,7 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         gate_rule = GATES[RULE_OF_ENGINE[engine]]
         gate_pairing = gate_rule.get("pairing")
         memory_before = ledger.incumbent("SEARCH_MEMORY")["config"]
-        race = (adaptive_engine if engine == "adaptive" else race_engine).discover(incumbent, rng, f"{salt}|G{gen}",
+        race = {"adaptive": adaptive_engine, "meta": meta_engine}.get(engine, race_engine).discover(incumbent, rng, f"{salt}|G{gen}",
                                     lambda m, tasks, s: evaluate(m, tasks, s, pairing=gate_pairing), memory=memory_before,
                                     oracle_budget=parent_policy.get("eval_budget", 16))
         best, history, best_dev = race["best"], race["history"], race["dev_gain"]
@@ -281,6 +287,8 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
             scope = exam_scope(best, policy_sha256=policy_sha, repo=_repo(), commit=evaluator.current_commit(), **lineage_args)
             exam = ledger.open_exam(best, governance.approve(EXAM, scope, best), **scope)
             hold, hold_seeds, _ = exam_tasks(exam)
+            if engine == "meta":
+                meta_engine.Y.prepare([m[meta_engine.Y.KIND] for m in (best, incumbent)], hold)
     else:
         # adaptive: evaluate inventions first, then generate in batches using selector feedback
         invented = invent_mechanisms(rng, inv_quota, salt=f"g{gen}")
@@ -371,6 +379,8 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
     policy_decision = adopt(governance, kind="POLICY", candidate=best_policy, parent=parent_policy, eligible=policy_eligible,
                             rule="mean_gain.v1", policy_sha256=policy_sha, **policy_binding, **lineage_args)
     memory_decision = None
+    if race is not None and "after_decision" in race:
+        race["memory"] = race["after_decision"](mechanism_decision["adopted"])
     if race is not None:
         memory_decision = adopt(governance, kind="SEARCH_MEMORY", candidate=race["memory"], parent=memory_before,
                                 eligible=True, rule="advisory.v1", policy_sha256=policy_sha, **lineage_args)
@@ -384,7 +394,10 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         policy_after=policy_after, parent_policy=parent_policy, policy_adopted=policy_adopted, best_policy=best_policy,
     )
     # full evaluation on sealed suite for record
-    sealed = suite_for(engine, f"{salt}_sealed", "sealed", 40 if engine == "adaptive" else 5, policy_after.get("eval_budget",16))
+    seeds = [0] if engine == "meta" else seeds   # a search has one fixed random stream per variant
+    sealed = suite_for(engine, f"{salt}_sealed", "sealed", 40 if engine in ("adaptive", "meta") else 5, policy_after.get("eval_budget",16))
+    if engine == "meta":
+        meta_engine.Y.prepare([adopted_mech[meta_engine.Y.KIND]], sealed)
     sealed_score = evaluate(adopted_mech, sealed, seeds, policy_after, "sealed")
     parent_sealed = evaluate(parent_mech, sealed, seeds, purpose="sealed")
 
@@ -418,6 +431,9 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         manifest.update(gate=gate, search_memory_adopted=memory_decision["adopted"],
                         **{k: race[k] for k in ("task_runs", "failures", "duplicates_rejected", "param_candidates_skipped")},
                         **{k: race[k] for k in ("evaluation_history", "evaluation_history_sha256") if k in race})
+        if engine == "meta":
+            manifest["diagnosis"] = meta_engine.diagnosis(race["diagnosis_facts"], gate, mechanism_adopted, race["memory"])
+            jdump(gdir/"diagnosis.json", manifest["diagnosis"])
     jdump(gdir/"config.json", {"generation": gen, "policy": policy_after, "mechanism": adopted_mech,
                                "parent_mechanism_id": parent_mech.get("id"), "parent_policy_id": parent_policy.get("id"),
                                "salt": salt})
@@ -474,13 +490,15 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
     })
 
     # ---- G0 baseline ----
-    g0_mech = start_solver() if engine == "adaptive" else copy.deepcopy(BASELINE_MECHANISM)
+    g0_mech = meta_engine.first_mechanism() if engine == "meta" else start_solver() if engine == "adaptive" else copy.deepcopy(BASELINE_MECHANISM)
     pulls = first_policy(engine)["eval_budget"]
     g0_policy = first_policy(engine)
     g0_dir = outdir/"generations/G0"
     g0_dir.mkdir(parents=True, exist_ok=True)
-    sealed0 = suite_for(engine, f"{salt}_sealed", "sealed", 40 if engine == "adaptive" else 5, pulls)
-    g0_eval = evaluate_mechanism(g0_mech, sealed0, seeds)
+    sealed0 = suite_for(engine, f"{salt}_sealed", "sealed", 40 if engine in ("adaptive", "meta") else 5, pulls)
+    if engine == "meta":
+        meta_engine.Y.prepare([g0_mech[meta_engine.Y.KIND]], sealed0)
+    g0_eval = evaluate_mechanism(g0_mech, sealed0, [0] if engine == "meta" else seeds)
     jdump(g0_dir/"config.json", {"generation":0,"policy":g0_policy,"mechanism":g0_mech,"note":"frozen baseline"})
     jdump(g0_dir/"policy_before.json", g0_policy)
     jdump(g0_dir/"policy_after.json", g0_policy)
@@ -508,12 +526,13 @@ def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"
         policy = r["policy"]
         print(f" G{gen}: sealed={r['manifest']['sealed_quality_mean']:.4f} delta_vs_parent={r['manifest']['delta_vs_parent_sealed']:+.4f} mech_adopted={r['manifest']['mechanism_adopted']} policy_adopted={r['manifest']['policy_adopted']}")
 
-    if engine == "adaptive":  # the ablations below belong to the original tasks; see evidence/rsix/stage20/stage20.33-*
+    if engine in ("adaptive", "meta"):  # the ablations below belong to the original tasks; see evidence/rsix/stage20/stage20.33-*
         table = [{"generation": "G0", "sealed_quality": g0_eval["mean_quality"], "adopted": True}] + [
             {"generation": f"G{m['generation']}", "sealed_quality": m["sealed_quality_mean"], "adopted": m["mechanism_adopted"],
              "gate": m["gate"], "search_knowledge_adopted": m["search_memory_adopted"]} for m in results]
         jdump(outdir / "results/lineage_table.json", {"table": table, "note":
-              "One lineage. Later solvers inherit earlier ones, so this shows first-order improvement at most, not a better improver."})
+              "One lineage of search policies. Each score is the mean quality found from the same start solver with equal compute."
+              if engine == "meta" else "One lineage. Later solvers inherit earlier ones, so this shows first-order improvement at most, not a better improver."})
         finish(outdir, governance.ledger)
         return table
 

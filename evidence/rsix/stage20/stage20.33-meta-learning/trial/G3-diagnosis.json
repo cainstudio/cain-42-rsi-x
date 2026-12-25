@@ -1,0 +1,72 @@
+{
+  "facts": {
+    "stages": [
+      {
+        "children": 24,
+        "variants": 6,
+        "best_mean": 0.0204
+      },
+      {
+        "children": 8,
+        "variants": 12,
+        "best_mean": 0.009596
+      },
+      {
+        "children": 3,
+        "variants": 24,
+        "best_mean": 0.007432
+      }
+    ],
+    "searches": 354,
+    "children_better_in_first_look": 11,
+    "candidate": "policy_218c2409fbd8",
+    "candidate_kind": "many",
+    "development_gain": 0.007432,
+    "changed": {
+      "op_few": [
+        1.0,
+        0.876
+      ],
+      "op_fresh": [
+        0.0,
+        0.294
+      ],
+      "first_look": [
+        0.565,
+        0.214
+      ],
+      "caution": [
+        0.25,
+        0.299
+      ],
+      "elites": [
+        0.0,
+        0.218
+      ]
+    },
+    "worst_change": {
+      "batch": -0.379,
+      "second_look": -0.079,
+      "caution": 0.128,
+      "credit": 0.25
+    },
+    "worst_gain": -0.051391,
+    "exam": {
+      "mean_diff": 0.006415476717577379,
+      "lower_bound": 0.0007814243721285608,
+      "domain_diffs": {
+        "JOBS": 0.013047062647555471,
+        "LINK": 0.0026142872837172943,
+        "PACK": 0.0035850802214593747
+      },
+      "attempt": 2,
+      "reason": "eligible"
+    },
+    "adopted": true,
+    "generations_without_adoption": 0,
+    "stagnation": false
+  },
+  "hypotheses": [
+    "The changed settings use the same compute better; which of them matters is not separated here."
+  ]
+}

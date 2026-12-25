@@ -14,6 +14,7 @@ FEATURES = ("value", "cost_a", "cost_b", "value_per_cost", "tightest_share", "du
             "value_per_conflict", "value_squared", "cost_product", "position", "tag", "value_rank", "fits_after")
 D = len(FEATURES)
 SOLVER_KIND = "weights.v1"
+NO_DUE = 10 ** 6
 
 
 def rng_of(*parts) -> random.Random:
@@ -147,7 +148,7 @@ def play(t: ItemTask, solver) -> float:
         total += t.values[pick]
         left.discard(pick); left.difference_update(near[pick])
         a -= t.cost_a[pick]; b -= t.cost_b[pick]
-        if t.domain == "JOBS":
+        if t.due[pick] < NO_DUE:   # JOBS, and the mixed families of improver/meta_improver/worlds.py
             clock += t.cost_a[pick]
 
 
