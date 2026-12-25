@@ -341,6 +341,44 @@
         "Hash seed was not fixed",
         "Compute was not equal"
       ]
+    },
+    {
+      "claim_id": "C-018",
+      "claim_text": "The loop keeps improving after its first generation.",
+      "claim_category": "scientific",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "ae65f996b4f795755efa73e2fbbf101f0c3e09b3",
+      "artifact_path": "evidence/rsix/stage20/stage20.32-measurable-improvement/RESULT.txt",
+      "artifact_sha256": "da8089ec0c3a3c7f4dd3ac6cc688a4df702692df35ee7fe2e454e8bb8be700e3",
+      "verification_level": "L2",
+      "verification_command": "python3 -B analyze.py lineages.json (in the folder)",
+      "verification_result": "Difference +0.0134, 95% interval [-0.0007, 0.0274], 24 lineages, rule committed before the run: not shown.",
+      "verification_timestamp": "2026-12-25T05:22:00Z",
+      "known_limitations": [
+        "Run by the project itself",
+        "Synthetic tasks with little room left",
+        "Not published at the time of writing"
+      ]
+    },
+    {
+      "claim_id": "C-019",
+      "claim_text": "Search knowledge learned by one lineage makes a fresh search better.",
+      "claim_category": "scientific",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "ae65f996b4f795755efa73e2fbbf101f0c3e09b3",
+      "artifact_path": "evidence/rsix/stage20/stage20.32-measurable-improvement/second-order-calibration/SAMPLE_SIZE.txt",
+      "artifact_sha256": "2fe9e20955289e0176e0f111b4f44b5055076846b9730c5498015b0df0bec77e",
+      "verification_level": "L2",
+      "verification_command": "python3 -B sample_size.py calibration.json (in the folder)",
+      "verification_result": "Difference -0.0073, 95% interval [-0.0233, 0.0088], 40 pairs: no sign of it.",
+      "verification_timestamp": "2026-12-25T05:22:00Z",
+      "known_limitations": [
+        "Exploratory, not a confirmatory test",
+        "Run by the project itself",
+        "Not published at the time of writing"
+      ]
     }
   ]
 }

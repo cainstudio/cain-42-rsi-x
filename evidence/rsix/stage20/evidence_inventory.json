@@ -18,6 +18,18 @@
    ".github"
   ]
  },
+ "stage20_32_code": {
+  "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+  "paths": [
+   "improver",
+   "run_rsix.py",
+   "scripts",
+   "tests",
+   "verification/ledger_verifier.py",
+   "verification/receipt_verifier.py",
+   ".github"
+  ]
+ },
  "checkpoint": {
   "commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46",
   "base": "4bdea264adc3bfad0a2e7b965a0b6d9e672cc1a1",
@@ -229,7 +241,7 @@
   "independent_scientific_replications": 0,
   "independent_security_audit_of_this_increment": "NOT PERFORMED"
  },
- "artifact_count": 155,
+ "artifact_count": 188,
  "artifacts": [
   {
    "path": ".github/workflows/rsix-hardening-tests.yml",
@@ -1630,6 +1642,294 @@
    "limitations": []
   },
   {
+   "path": ".github/workflows/release-evidence.yml",
+   "type": "workflow",
+   "sha256": "719020cbb4306d588459b6e7eeeecfe0239169219c1f5ceece227be239a1d940",
+   "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+   "increment": "20.32",
+   "source": "branch stage20.32-measurable-improvement",
+   "evidence_date": "2026-12-25T05:14:17Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.32 workflow",
+   "limitations": []
+  },
+  {
+   "path": ".github/workflows/stage20-public-evidence.yml",
+   "type": "workflow",
+   "sha256": "50a5f524427f05999fad01ca15ca84d24dada1fd99e0b756c805c1d9b07db837",
+   "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+   "increment": "20.32",
+   "source": "branch stage20.32-measurable-improvement",
+   "evidence_date": "2026-12-25T05:14:17Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.32 workflow",
+   "limitations": []
+  },
+  {
+   "path": "improver/evaluation_engine/evaluator.py",
+   "type": "source",
+   "sha256": "39da3ee02cbca06f38136e92237ea60324644547fae8420e89d5fd36e15d0821",
+   "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+   "increment": "20.32",
+   "source": "branch stage20.32-measurable-improvement",
+   "evidence_date": "2026-12-25T05:14:17Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.32 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/evaluation_engine/security_profile.py",
+   "type": "source",
+   "sha256": "aa2b507306e25b15b840c3a7d3bd9977df90fbb3fe9804587be381fa9781f4c5",
+   "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+   "increment": "20.32",
+   "source": "branch stage20.32-measurable-improvement",
+   "evidence_date": "2026-12-25T05:14:17Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.32 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/governance/authorization.py",
+   "type": "source",
+   "sha256": "e70fc98b6bf6f7fd75d95ace28e161b157a75bd06166450847dea7a136907ff3",
+   "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+   "increment": "20.32",
+   "source": "branch stage20.32-measurable-improvement",
+   "evidence_date": "2026-12-25T05:14:17Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.32 source",
+   "limitations": [
+    "Development runs approve themselves"
+   ]
+  },
+  {
+   "path": "improver/improvement_engine/gate.py",
+   "type": "source",
+   "sha256": "bd513a0ca7bbfe56d9fe7d72bc4acfe2591fe1c15d6f9cddd0d58deae238aa98",
+   "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+   "increment": "20.32",
+   "source": "branch stage20.32-measurable-improvement",
+   "evidence_date": "2026-12-25T05:14:17Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.32 source",
+   "limitations": [
+    "Opt-in; not shown to end better than the default engine"
+   ]
+  },
+  {
+   "path": "improver/invention_engine/launch.py",
+   "type": "source",
+   "sha256": "9c69a2d41bca3d4ce29dac5c8143b219a14df498121375d79253a4dec82c00e7",
+   "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+   "increment": "20.32",
+   "source": "branch stage20.32-measurable-improvement",
+   "evidence_date": "2026-12-25T05:14:17Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.32 source",
+   "limitations": []
+  },
+  {
+   "path": "run_rsix.py",
+   "type": "source",
+   "sha256": "98a85ef99c2b944c82e6ae82a5e33ffa8f25dfd55108d80bab68a158dc204cc6",
+   "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+   "increment": "20.32",
+   "source": "branch stage20.32-measurable-improvement",
+   "evidence_date": "2026-12-25T05:14:17Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.32 source",
+   "limitations": []
+  },
+  {
+   "path": "tests/authorization/test_adoption_rules.py",
+   "type": "test",
+   "sha256": "a2059e7c6c081226fa7eb6a1d797a3f6441825ce5a1725f23c87d8007c04748d",
+   "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+   "increment": "20.32",
+   "source": "branch stage20.32-measurable-improvement",
+   "evidence_date": "2026-12-25T05:14:17Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.32 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/conftest.py",
+   "type": "test",
+   "sha256": "e8c76a957aa318339cee38832d4c04a8c73d68a60de04c6d7f916a017c3ee6b3",
+   "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+   "increment": "20.32",
+   "source": "branch stage20.32-measurable-improvement",
+   "evidence_date": "2026-12-25T05:14:17Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.32 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/evidence/test_stage20_inventory.py",
+   "type": "test",
+   "sha256": "14815457d7bee65b7cd3e1f2776c9a2b715aee37ed69bea41ee009474fdaf190",
+   "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+   "increment": "20.32",
+   "source": "branch stage20.32-measurable-improvement",
+   "evidence_date": "2026-12-25T05:14:17Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.32 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/governance/test_entry_points.py",
+   "type": "test",
+   "sha256": "cfa845dd689e4930a332b70ae55d4b1b945afd0bd97cadc5d8df5498c11626cf",
+   "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+   "increment": "20.32",
+   "source": "branch stage20.32-measurable-improvement",
+   "evidence_date": "2026-12-25T05:14:17Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.32 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/governance/test_exam.py",
+   "type": "test",
+   "sha256": "b0bbcaab85f0b0487542dfaf39b5382b3a4d9eb2a853395650bef161ad54ac3b",
+   "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+   "increment": "20.32",
+   "source": "branch stage20.32-measurable-improvement",
+   "evidence_date": "2026-12-25T05:14:17Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.32 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/governance/test_paired_evaluation.py",
+   "type": "test",
+   "sha256": "e7d616a62e1b1f3793c22beb713f8f5da138dd9864c666b3113e2ffd63e8be42",
+   "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+   "increment": "20.32",
+   "source": "branch stage20.32-measurable-improvement",
+   "evidence_date": "2026-12-25T05:14:17Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.32 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/governance/test_real_loop.py",
+   "type": "test",
+   "sha256": "0897d95126e72f3de78c0bafcd7a61e4457f8e81519d0cbd9e47b078f397d431",
+   "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+   "increment": "20.32",
+   "source": "branch stage20.32-measurable-improvement",
+   "evidence_date": "2026-12-25T05:14:17Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.32 test",
+   "limitations": []
+  },
+  {
+   "path": "verification/ledger_verifier.py",
+   "type": "verifier",
+   "sha256": "0e7a0c87d6f65060ca7b1b5edd49e6d586e706374da35f9f23872fd4aa8b6063",
+   "commit": "fdf821c2fb501ab89f402a7a66018e18825ad4fc",
+   "increment": "20.32",
+   "source": "branch stage20.32-measurable-improvement",
+   "evidence_date": "2026-12-25T05:14:17Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.32 verifier",
+   "limitations": []
+  },
+  {
    "path": "evidence/rsix/stage20/ERRATA.md",
    "type": "document",
    "sha256": "9b40d8adbf89de6c031d2fc99f98a551c1747aff5c56ba07823a00bc829e9307",
@@ -1649,16 +1949,16 @@
   {
    "path": "evidence/rsix/stage20/INDEPENDENT_REVIEW_GUIDE.md",
    "type": "document",
-   "sha256": "a512f0bb0f203fdb88c18be338748d1021294fa2b634038dd55cd38eecaa012b",
+   "sha256": "4469276aa7e1a81e18094c58531e20336224006c86dafa87f8fd1f6bf3b476c4",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "PUBLISHED",
+   "publication_status": "LOCAL, NOT PUBLISHED",
    "classification": [
-    "PUBLISHED"
+    "VERIFIED LOCALLY"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -1683,16 +1983,33 @@
   {
    "path": "evidence/rsix/stage20/README.md",
    "type": "document",
-   "sha256": "a7540d2f39a419fa64ae2af2032c94a12c720db7d198d97a8ec2a36159445715",
+   "sha256": "ba67cfe08027a4ab735598e3403415eb4dbce7177f090463a7ee7f5abd902e2c",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "PUBLISHED",
+   "publication_status": "LOCAL, NOT PUBLISHED",
    "classification": [
-    "PUBLISHED"
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/RSI_SECOND_ORDER_IMPROVEMENT_SPEC.md",
+   "type": "document",
+   "sha256": "23230cf30187aba6a274887012c52b68180bc2f7a1f43c81e8833929c3a214bd",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -1819,16 +2136,16 @@
   {
    "path": "evidence/rsix/stage20/STAGE20_31_PROCESS_AND_CRASH_MATRIX.md",
    "type": "document",
-   "sha256": "e14ba32204cadc58f2c55b52137f9f44edf8b973d95df62456a145f9153ae858",
+   "sha256": "944a768ce186e981aa4f8a82c0a25d299cc8a894792119b4bbe25f455ee793e7",
    "commit": null,
    "increment": "20.31",
    "source": "this release",
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "PUBLISHED",
+   "publication_status": "LOCAL, NOT PUBLISHED",
    "classification": [
-    "PUBLISHED"
+    "VERIFIED LOCALLY"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -1851,18 +2168,86 @@
    "limitations": []
   },
   {
-   "path": "evidence/rsix/stage20/build_inventory.py",
-   "type": "tool",
-   "sha256": "58330a6e2a2c71d8296abdec56ff0d5d4c877fbbfe7eeca6cd4bfd76fa8ae93c",
+   "path": "evidence/rsix/stage20/STAGE20_32_FINAL_REPORT.md",
+   "type": "document",
+   "sha256": "b0fe89056ffe65b376f73f376abea20f9ee0b68bb582295baa9a18e4756f19e5",
+   "commit": null,
+   "increment": "20.32",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/STAGE_42_ROADMAP.md",
+   "type": "document",
+   "sha256": "f6d4d5b313ec66a28593256e6afa71323045fc95a20b27542f2193da9be4a9d1",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
    "verification_result": "PASS",
-   "publication_status": "PUBLISHED",
+   "publication_status": "LOCAL, NOT PUBLISHED",
    "classification": [
-    "PUBLISHED"
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/build_inventory.py",
+   "type": "tool",
+   "sha256": "1387537a62e69f5750e17e3cfc32b2bb96005f5e1e2a065682041fca3aeb6b14",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/negative-pilot-diagnosis/OUTPUT.txt",
+   "type": "document",
+   "sha256": "2314df0ed51dd619606beaf1f0c356ab0a7c30af75a6f7531fb38c2f71fd0a51",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/negative-pilot-diagnosis/diagnose.py",
+   "type": "tool",
+   "sha256": "4a6bdb6a6e1e8d0d9d765134f7c4bf121cc472640909ea5613d33b02bdc91fea",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
@@ -3193,6 +3578,210 @@
    "publication_status": "PUBLISHED",
    "classification": [
     "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.32-measurable-improvement/COMPARISON_RULE.md",
+   "type": "document",
+   "sha256": "7b1a7f50b501b294fd4b345e5188e73d5e59e8579245ed9b2e3b9d1f9e85d39d",
+   "commit": null,
+   "increment": "20.32",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.32-measurable-improvement/GOVERNANCE_INVARIANTS.md",
+   "type": "document",
+   "sha256": "49967144f63e5c8f3872be567f20828126c2cb817d62863c854152d466992093",
+   "commit": null,
+   "increment": "20.32",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.32-measurable-improvement/RESULT.txt",
+   "type": "document",
+   "sha256": "da8089ec0c3a3c7f4dd3ac6cc688a4df702692df35ee7fe2e454e8bb8be700e3",
+   "commit": null,
+   "increment": "20.32",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.32-measurable-improvement/analyze.py",
+   "type": "tool",
+   "sha256": "9506420a2aafbc9c8f32c5d9dc3a6212495a0f0fe498818fa0a6777663e33925",
+   "commit": null,
+   "increment": "20.32",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.32-measurable-improvement/compare.py",
+   "type": "tool",
+   "sha256": "1a6aa5ee94b601059f5253ba26d93ad95de3baec431920f64eeb14d7610933cc",
+   "commit": null,
+   "increment": "20.32",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.32-measurable-improvement/governance_invariants.py",
+   "type": "tool",
+   "sha256": "0eddf0352cb4272adaabf77dbfba7b9c80569bae4b3783211d1fb94262514af0",
+   "commit": null,
+   "increment": "20.32",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.32-measurable-improvement/lineages.json",
+   "type": "raw result",
+   "sha256": "85ac64ce52e04c664cc73e7250476b1708da88e64ff6ca152775368c355a46bf",
+   "commit": null,
+   "increment": "20.32",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.32-measurable-improvement/paired-run-ledger.json.gz",
+   "type": "document",
+   "sha256": "a499b04b145808bcf7e02f9191416df3a618d627705ac2e6185633c970fac47b",
+   "commit": null,
+   "increment": "20.32",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.32-measurable-improvement/second-order-calibration/SAMPLE_SIZE.txt",
+   "type": "document",
+   "sha256": "2fe9e20955289e0176e0f111b4f44b5055076846b9730c5498015b0df0bec77e",
+   "commit": null,
+   "increment": "20.32",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.32-measurable-improvement/second-order-calibration/calibrate.py",
+   "type": "tool",
+   "sha256": "e98eff99fce6ca835cd9eccea73e6c85075973f375b5a01f468f1cee6298183f",
+   "commit": null,
+   "increment": "20.32",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.32-measurable-improvement/second-order-calibration/calibration.json",
+   "type": "raw result",
+   "sha256": "031e4a10d86f6170cb9fd3f1a3322f6ee26bd0ae68a5c39680d1130e3080a116",
+   "commit": null,
+   "increment": "20.32",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.32-measurable-improvement/second-order-calibration/sample_size.py",
+   "type": "tool",
+   "sha256": "94cbf2206557708ad5c1ea04aa193b0028e77a1aacae45b23f1169da2d05b454",
+   "commit": null,
+   "increment": "20.32",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "LOCAL, NOT PUBLISHED",
+   "classification": [
+    "VERIFIED LOCALLY"
    ],
    "claim": "Stage 20 release evidence",
    "limitations": []
