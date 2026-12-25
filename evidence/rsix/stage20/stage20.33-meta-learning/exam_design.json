@@ -1,0 +1,284 @@
+{
+ "from_stored_results": {
+  "sd_of_one_pair": 0.03436,
+  "exams": 108,
+  "average_true_value": 0.00417,
+  "spread_of_true_values": 0.0044
+ },
+ "tries": 40000,
+ "designs": {
+  "today: 180": {
+   "no_gain": {
+    "adopted": 0.0249,
+    "pairs": 180.0,
+    "gain_per_exam": 0.0,
+    "adopted_without_real_gain": 1.0
+   },
+   "gain_0.003": {
+    "adopted": 0.21657,
+    "pairs": 180.0,
+    "gain_per_exam": 0.00065,
+    "adopted_without_real_gain": 0.0
+   },
+   "gain_0.005": {
+    "adopted": 0.49807,
+    "pairs": 180.0,
+    "gain_per_exam": 0.00249,
+    "adopted_without_real_gain": 0.0
+   },
+   "gain_0.0075": {
+    "adopted": 0.8311,
+    "pairs": 180.0,
+    "gain_per_exam": 0.00623,
+    "adopted_without_real_gain": 0.0
+   },
+   "typical_candidates": {
+    "adopted": 0.43843,
+    "pairs": 180.0,
+    "gain_per_exam": 0.00335,
+    "adopted_without_real_gain": 0.00234,
+    "gain_per_1000_searches": 0.00146
+   },
+   "typical_candidates_third_attempt": {
+    "adopted": 0.30405,
+    "pairs": 180.0,
+    "gain_per_exam": 0.00259,
+    "adopted_without_real_gain": 0.00041
+   }
+  },
+  "one step of 90": {
+   "no_gain": {
+    "adopted": 0.0249,
+    "pairs": 90.0,
+    "gain_per_exam": 0.0,
+    "adopted_without_real_gain": 1.0
+   },
+   "gain_0.003": {
+    "adopted": 0.12895,
+    "pairs": 90.0,
+    "gain_per_exam": 0.00039,
+    "adopted_without_real_gain": 0.0
+   },
+   "gain_0.005": {
+    "adopted": 0.28173,
+    "pairs": 90.0,
+    "gain_per_exam": 0.00141,
+    "adopted_without_real_gain": 0.0
+   },
+   "gain_0.0075": {
+    "adopted": 0.5447,
+    "pairs": 90.0,
+    "gain_per_exam": 0.00409,
+    "adopted_without_real_gain": 0.0
+   },
+   "typical_candidates": {
+    "adopted": 0.30478,
+    "pairs": 90.0,
+    "gain_per_exam": 0.00248,
+    "adopted_without_real_gain": 0.00435,
+    "gain_per_1000_searches": 0.00117
+   },
+   "typical_candidates_third_attempt": {
+    "adopted": 0.16935,
+    "pairs": 90.0,
+    "gain_per_exam": 0.00156,
+    "adopted_without_real_gain": 0.00148
+   }
+  },
+  "one step of 720": {
+   "no_gain": {
+    "adopted": 0.0249,
+    "pairs": 720.0,
+    "gain_per_exam": 0.0,
+    "adopted_without_real_gain": 1.0
+   },
+   "gain_0.003": {
+    "adopted": 0.64882,
+    "pairs": 720.0,
+    "gain_per_exam": 0.00195,
+    "adopted_without_real_gain": 0.0
+   },
+   "gain_0.005": {
+    "adopted": 0.97383,
+    "pairs": 720.0,
+    "gain_per_exam": 0.00487,
+    "adopted_without_real_gain": 0.0
+   },
+   "gain_0.0075": {
+    "adopted": 1.0,
+    "pairs": 720.0,
+    "gain_per_exam": 0.0075,
+    "adopted_without_real_gain": 0.0
+   },
+   "typical_candidates": {
+    "adopted": 0.64567,
+    "pairs": 720.0,
+    "gain_per_exam": 0.00429,
+    "adopted_without_real_gain": 0.00093,
+    "gain_per_1000_searches": 0.00127
+   },
+   "typical_candidates_third_attempt": {
+    "adopted": 0.56447,
+    "pairs": 720.0,
+    "gain_per_exam": 0.004,
+    "adopted_without_real_gain": 0.00013
+   }
+  },
+  "two steps: 90, then up to 360": {
+   "no_gain": {
+    "adopted": 0.01878,
+    "pairs": 172.7685,
+    "gain_per_exam": 0.0,
+    "adopted_without_real_gain": 1.0
+   },
+   "gain_0.003": {
+    "adopted": 0.31157,
+    "pairs": 259.48575,
+    "gain_per_exam": 0.00093,
+    "adopted_without_real_gain": 0.0
+   },
+   "gain_0.005": {
+    "adopted": 0.6844,
+    "pairs": 307.88325,
+    "gain_per_exam": 0.00342,
+    "adopted_without_real_gain": 0.0
+   },
+   "gain_0.0075": {
+    "adopted": 0.93302,
+    "pairs": 344.5155,
+    "gain_per_exam": 0.007,
+    "adopted_without_real_gain": 0.0
+   },
+   "typical_candidates": {
+    "adopted": 0.50875,
+    "pairs": 269.388,
+    "gain_per_exam": 0.00371,
+    "adopted_without_real_gain": 0.00152,
+    "gain_per_1000_searches": 0.0015
+   },
+   "typical_candidates_third_attempt": {
+    "adopted": 0.42925,
+    "pairs": 269.24625,
+    "gain_per_exam": 0.00336,
+    "adopted_without_real_gain": 0.00035
+   }
+  },
+  "two steps: 180, then up to 540": {
+   "no_gain": {
+    "adopted": 0.02042,
+    "pairs": 290.358,
+    "gain_per_exam": 0.0,
+    "adopted_without_real_gain": 1.0
+   },
+   "gain_0.003": {
+    "adopted": 0.4681,
+    "pairs": 448.317,
+    "gain_per_exam": 0.0014,
+    "adopted_without_real_gain": 0.0
+   },
+   "gain_0.005": {
+    "adopted": 0.8727,
+    "pairs": 513.819,
+    "gain_per_exam": 0.00436,
+    "adopted_without_real_gain": 0.0
+   },
+   "gain_0.0075": {
+    "adopted": 0.99172,
+    "pairs": 537.345,
+    "gain_per_exam": 0.00744,
+    "adopted_without_real_gain": 0.0
+   },
+   "typical_candidates": {
+    "adopted": 0.5864,
+    "pairs": 438.3,
+    "gain_per_exam": 0.00405,
+    "adopted_without_real_gain": 0.00102,
+    "gain_per_1000_searches": 0.00143
+   },
+   "typical_candidates_third_attempt": {
+    "adopted": 0.51558,
+    "pairs": 438.525,
+    "gain_per_exam": 0.00381,
+    "adopted_without_real_gain": 0.0001
+   }
+  },
+  "one step of 268, same compute as 'two steps: 90, then up to 360'": {
+   "no_gain": {
+    "adopted": 0.0249,
+    "pairs": 268.0,
+    "gain_per_exam": 0.0,
+    "adopted_without_real_gain": 1.0
+   },
+   "gain_0.003": {
+    "adopted": 0.29825,
+    "pairs": 268.0,
+    "gain_per_exam": 0.00089,
+    "adopted_without_real_gain": 0.0
+   },
+   "gain_0.005": {
+    "adopted": 0.6627,
+    "pairs": 268.0,
+    "gain_per_exam": 0.00331,
+    "adopted_without_real_gain": 0.0
+   },
+   "gain_0.0075": {
+    "adopted": 0.94605,
+    "pairs": 268.0,
+    "gain_per_exam": 0.0071,
+    "adopted_without_real_gain": 0.0
+   },
+   "typical_candidates": {
+    "adopted": 0.50853,
+    "pairs": 268.0,
+    "gain_per_exam": 0.00373,
+    "adopted_without_real_gain": 0.00187,
+    "gain_per_1000_searches": 0.0015
+   },
+   "typical_candidates_third_attempt": {
+    "adopted": 0.38732,
+    "pairs": 268.0,
+    "gain_per_exam": 0.00313,
+    "adopted_without_real_gain": 0.00026
+   }
+  },
+  "one step of 438, same compute as 'two steps: 180, then up to 540'": {
+   "no_gain": {
+    "adopted": 0.0249,
+    "pairs": 438.0,
+    "gain_per_exam": 0.0,
+    "adopted_without_real_gain": 1.0
+   },
+   "gain_0.003": {
+    "adopted": 0.44627,
+    "pairs": 438.0,
+    "gain_per_exam": 0.00134,
+    "adopted_without_real_gain": 0.0
+   },
+   "gain_0.005": {
+    "adopted": 0.86005,
+    "pairs": 438.0,
+    "gain_per_exam": 0.0043,
+    "adopted_without_real_gain": 0.0
+   },
+   "gain_0.0075": {
+    "adopted": 0.99533,
+    "pairs": 438.0,
+    "gain_per_exam": 0.00746,
+    "adopted_without_real_gain": 0.0
+   },
+   "typical_candidates": {
+    "adopted": 0.58542,
+    "pairs": 438.0,
+    "gain_per_exam": 0.00408,
+    "adopted_without_real_gain": 0.00128,
+    "gain_per_1000_searches": 0.00145
+   },
+   "typical_candidates_third_attempt": {
+    "adopted": 0.4832,
+    "pairs": 438.0,
+    "gain_per_exam": 0.00365,
+    "adopted_without_real_gain": 0.00016
+   }
+  }
+ }
+}

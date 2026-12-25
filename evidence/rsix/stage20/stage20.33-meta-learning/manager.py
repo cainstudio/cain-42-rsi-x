@@ -16,7 +16,7 @@ A signed ledger is opened only with RSIX_CAMPAIGN_HEAD, the head printed by the 
 Exit codes: 0 done, 2 refused (protocol, state or files), 3 approval missing or refused, 1 any other error.
 `--approver local-dev` lets the program approve itself. It is accepted for small rehearsals only, and never in production mode.
 """
-import argparse, datetime, hashlib, json, os, sys, time
+import argparse, datetime, hashlib, json, os, subprocess, sys, time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -67,7 +67,9 @@ def ledger_if_any(folder, name):
 
 def real_commit():
     """The commit this program really is; a label from the environment is not accepted."""
-    commit = _git_commit(); C.need(commit, "no_git_commit"); return commit
+    commit = _git_commit(); C.need(commit, "no_git_commit")
+    changed = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all", "--", "*.py", "*.c"], cwd=C.ROOT, capture_output=True, text=True)
+    C.need(changed.returncode == 0 and not changed.stdout.strip(), "program_differs_from_the_commit"); return commit
 
 
 def run(folder, a):

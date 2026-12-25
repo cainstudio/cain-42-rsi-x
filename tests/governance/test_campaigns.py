@@ -348,3 +348,14 @@ def test_the_prepared_protocol_waits_for_the_owner_and_nothing_else(tmp_path):
     with pytest.raises(C.CampaignError, match="approver_key_must_be_named"): C.validate(p)
     C.validate({**p, "approver_key_sha256": "a" * 64}); assert len(p["strategies"]) == 9
     with pytest.raises(C.CampaignError, match="random_control_missing"): C.validate({**json.loads((folder / "example-refused.draft.json").read_text()), "approver_key_sha256": "a" * 64})
+
+
+@pytest.mark.parametrize("change", ["edited", "new", "staged", None])
+def test_a_program_that_differs_from_its_commit_is_refused(tmp_path, monkeypatch, change):
+    git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a], cwd=tmp_path, check=True, capture_output=True, text=True).stdout
+    (tmp_path / "pack").mkdir(); (tmp_path / "pack/a.py").write_text("x = 1\n"); git("init"); git("add", "."); git("commit", "-m", "one")
+    monkeypatch.setattr(C, "ROOT", tmp_path); monkeypatch.setattr(manager, "_git_commit", lambda: COMMIT); (tmp_path / "result.json").write_text("{}")      # results may appear
+    if change: (tmp_path / ("pack/b.py" if change == "new" else "pack/a.py")).write_text("x = 2\n")
+    if change == "staged": git("add", ".")
+    if change is None: assert manager.real_commit() == COMMIT; return
+    with pytest.raises(C.CampaignError, match="program_differs_from_the_commit"): manager.real_commit()

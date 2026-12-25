@@ -50,6 +50,9 @@ Each is an automatic test that runs in CI on every push.
 - The receipt checker accepted a score without the rows behind it, a score of infinity, and a policy text that did not match its hash. An automatic code review of pull request 12 reported this, and we reproduced it. The ledger itself refused the first two when adopting, so no recorded adoption is affected.
 - The older attack matrix reported 56 of 56, but later changes had made parts of it empty: eight protocol cases and most runtime cases never reached the worker, and its two harmless controls failed when it was run again. It now has to prove that the worker was reached. Two "attacks" (a 10 MB string and one large power) turned out to be harmless and to finish within the limits; it now says so.
 
+- An approval names a commit, but the campaign manager did not notice changed program files. It now refuses to start if any program differs from the commit.
+
 ## Known and not fixed
 
+- **Only the campaign manager and the governed loop ask for approval.** The exploratory programs in this folder and the oldest campaign scripts can be started without one. Their results adopted nothing, but "no authorization, no execution" does not hold for them. Closing this changes the governance rules and waits for the owner.
 - The early selector `improver/adaptive_selection/selector.py` rounds counts but not rewards when it passes on old evidence, which pulls inherited averages down. It belongs to the published first campaigns, whose results must stay repeatable, so it is recorded here and not changed. The engines of Stage 20.33 do not use it.
