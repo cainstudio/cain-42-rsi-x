@@ -1,0 +1,38 @@
+{
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "all_passed": true,
+  "results": [
+    {
+      "test": "has_required_fields",
+      "passed": true,
+      "evidence": "missing=[]"
+    },
+    {
+      "test": "holdout_disjoint_from_selection",
+      "passed": true,
+      "evidence": "holdout_suite=holdout_valid holdout_seeds=[101, 102] sel=[7]"
+    },
+    {
+      "test": "validated_yield_consistent",
+      "passed": true,
+      "evidence": "-0.05675833181160039"
+    },
+    {
+      "test": "discovery_budget_respected",
+      "passed": true,
+      "evidence": "evals=6"
+    },
+    {
+      "test": "deterministic",
+      "passed": true,
+      "evidence": "-0.05675833181160039 vs -0.05675833181160039"
+    },
+    {
+      "test": "evaluate_policy_still_works",
+      "passed": true,
+      "evidence": "['policy_id', 'baseline', 'best_score', 'improvement', 'evals']"
+    }
+  ]
+}

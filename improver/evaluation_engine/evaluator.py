@@ -223,3 +223,45 @@ def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, 
     return {"policy_id": policy.get("id"), "baseline": inc_score, "best_score": best_score,
             "improvement": best_score - inc_score, "evals": evals, "accepted": sum(1 for h in history if h["accepted"]),
             "best_mechanism": best, "history": history, "selector_stats": selector.stats()}
+
+
+def evaluate_policy_validated(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, seeds: List[int] = None,
+                              holdout_per_domain: int = 4, holdout_seeds: List[int] = None) -> Dict[str, Any]:
+    """Second-order metric with disjoint holdout (M1 / Stage 20.36).
+
+    Discovery/selection happens on dev suite + selection seeds (same as evaluate_policy).
+    Reported validated_yield is measured on a DISJOINT holdout suite and holdout seeds.
+    This separates search from evaluation to reduce in-sample optimism/noise.
+
+    Returns both in-sample improvement and validated_yield; validated_yield is the
+    primary metric for confirmatory claims (see RSIX_SECOND_ORDER_POWER_AUDIT.md).
+    """
+    if seeds is None:
+        seeds = [0, 1]
+    if holdout_seeds is None:
+        holdout_seeds = [101, 102, 103, 104, 105]
+    # discovery (in-sample) - uses same mechanism as evaluate_policy
+    dev_result = evaluate_policy(policy, salt, dev_per_domain=dev_per_domain, seeds=seeds)
+    best = dev_result["best_mechanism"]
+    incumbent = {"id": "baseline", "strategy": "epsilon_greedy", "epsilon": 0.3, "ucb_c": 1.0, "prior": 0.5, "warmup": 1, "kind": "param"}
+    holdout_tasks = make_task_suite(salt, "holdout_valid", holdout_per_domain, budget=policy.get("eval_budget", 16))
+    incumbent_hold = evaluate_mechanism(incumbent, holdout_tasks, holdout_seeds)["mean_quality"]
+    best_hold = evaluate_mechanism(best, holdout_tasks, holdout_seeds)["mean_quality"]
+    return {
+        "policy_id": policy.get("id"),
+        "in_sample_improvement": dev_result["improvement"],
+        "in_sample_baseline": dev_result["baseline"],
+        "in_sample_best_score": dev_result["best_score"],
+        "validated_baseline": incumbent_hold,
+        "validated_best_score": best_hold,
+        "validated_yield": best_hold - incumbent_hold,
+        "dev_suite": "dev",
+        "holdout_suite": "holdout_valid",
+        "selection_seeds": list(seeds),
+        "holdout_seeds": list(holdout_seeds),
+        "discovery_budget": int(policy.get("discovery_budget", 24)),
+        "evals": dev_result["evals"],
+        "best_mechanism": best,
+        "selector_stats": dev_result.get("selector_stats"),
+        "metric_note": "validated_yield is primary for confirmatory claims; in_sample_improvement is diagnostic only",
+    }
