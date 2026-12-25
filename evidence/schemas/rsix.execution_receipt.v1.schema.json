@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "rsix.execution_receipt.v1",
+  "type": "object",
+  "required": ["schema", "candidate", "task", "policy", "isolation", "execution", "result", "receipt_hash", "signature"],
+  "properties": {
+    "schema": {"const": "rsix.execution_receipt.v1"},
+    "receipt_id": {"type": "string"},
+    "created_at": {"type": "string"},
+    "candidate": {
+      "type": "object",
+      "required": ["id", "kind", "mechanism_sha256"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "kind": {"type": ["string", "null"]},
+        "origin": {"type": ["string", "null"]},
+        "code_sha256": {"type": ["string", "null"]},
+        "mechanism_sha256": {"type": "string"}
+      }
+    },
+    "task": {"type": "object"},
+    "generation": {},
+    "parent_generation": {},
+    "evaluator_commit": {"type": "string"},
+    "worker_commit": {"type": "string"},
+    "policy": {"type": "object"},
+    "isolation": {
+      "type": "object",
+      "required": ["required_profile", "actual_profile", "satisfies_required", "controls"],
+      "properties": {
+        "required_profile": {"type": "string"},
+        "actual_profile": {"type": "string"},
+        "satisfies_required": {"type": "boolean"},
+        "controls": {"type": "object"}
+      }
+    },
+    "execution": {"type": "object"},
+    "result": {"type": "object"},
+    "result_sha256": {"type": "string"},
+    "environment": {"type": "object"},
+    "rejection_reason": {"type": ["string", "null"]},
+    "receipt_hash": {"type": "string"},
+    "signature": {"type": "object"}
+  },
+  "additionalProperties": true
+}

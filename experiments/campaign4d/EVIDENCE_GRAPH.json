@@ -1,0 +1,28 @@
+{
+  "schema": "rsix.evidence_graph.v1",
+  "generated": "2026-12-20",
+  "public_baseline": {"repo":"https://github.com/cainstudio/cain-42-rsi-x","branch":"campaign4b-dev-evidence-2026-12-20","commit":"9ae1ccd0048c58e809d1d6edb5be5c08b837cb8d"},
+  "claims": [
+    {
+      "id": "CLAIM-C3-AUDIT-PASS",
+      "claim": "Campaign 3 verifier passes and reported random-null result is within random range (INCONCLUSIVE).",
+      "evidence": ["experiments/campaign3/verification.json","experiments/campaign3/second_order_campaign3.json","experiments/campaign3/random_policy_null.json","scripts/verify_campaign3.py"],
+      "verdict": "SUPPORTED_BY_LOCAL_VERIFIER",
+      "replication": "NONE_EXTERNAL"
+    },
+    {
+      "id": "CLAIM-C4B-DEV-NO-PROMOTION",
+      "claim": "C4B frozen 20-trial dev did not pass promotion gate; rel-base CI crossed 0.",
+      "evidence": ["experiments/campaign4b/CAMPAIGN4B_PREREGISTRATION_FROZEN_DEV.json","experiments/campaign4b/dev_trials.json","experiments/campaign4b/dev_summary.json","experiments/campaign4b/CAMPAIGN4B_POWER_REPORT.json"],
+      "verdict": "SUPPORTED_BY_RAW_LOCAL_ARTIFACTS",
+      "replication": "NONE_EXTERNAL"
+    },
+    {
+      "id": "CLAIM-PUBLIC-PUBLICATION-9AE1CCD",
+      "claim": "Public branch/commit exists with campaign4b/v2 evidence package.",
+      "evidence": ["(remote) https://github.com/cainstudio/cain-42-rsi-x/commit/9ae1ccd0048c58e809d1d6edb5be5c08b837cb8d"],
+      "verdict": "VERIFIED_REMOTE_PRESENCE",
+      "replication": "N/A"
+    }
+  ]
+}

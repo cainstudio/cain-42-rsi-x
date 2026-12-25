@@ -1,0 +1,55 @@
+{
+  "schema": "rsix.known_defect_probes.v1",
+  "probes": [
+    {
+      "gap": "default_run_crashes_on_invention",
+      "state": "PRESENT",
+      "meaning": "Unless RSIX_COMMIT is set, run_generation raises on the first invented program."
+    },
+    {
+      "gap": "policy_search_refuses_every_program",
+      "state": "PRESENT",
+      "meaning": "evaluate_policy passes no authorization, so invented programs always score as failures there."
+    },
+    {
+      "gap": "unregistered_authorization",
+      "state": "PRESENT",
+      "meaning": "A caller builds its own authorization; no issuer ever registered it."
+    },
+    {
+      "gap": "environment_switch",
+      "state": "PRESENT",
+      "meaning": "RSIX_ENFORCE_AUTHORIZATION=0 lets a program past the gate without authorization."
+    },
+    {
+      "gap": "direct_solve_task",
+      "state": "PRESENT",
+      "meaning": "solve_task takes a program without asking for authorization."
+    },
+    {
+      "gap": "runner_issues_its_own_authorization",
+      "state": "PRESENT",
+      "meaning": "run_generation issues the authorizations that it then consumes."
+    },
+    {
+      "gap": "adoption_gate_off_by_default",
+      "state": "PRESENT",
+      "meaning": "Without an explicit opt-in, a better candidate is adopted with no adoption authorization."
+    },
+    {
+      "gap": "task_content_not_bound",
+      "state": "PRESENT",
+      "meaning": "Two suites with the same task IDs but different hidden qualities get one task hash."
+    },
+    {
+      "gap": "unverified_receipt_recorded_as_verified",
+      "state": "PRESENT",
+      "meaning": "The receipt ledger stores a tampered receipt with status VERIFIED."
+    },
+    {
+      "gap": "parameter_receipts_fail_the_verifier",
+      "state": "PRESENT",
+      "meaning": "Receipts of parameter candidates, which need no sandbox, are refused by receipt_verifier.py."
+    }
+  ]
+}

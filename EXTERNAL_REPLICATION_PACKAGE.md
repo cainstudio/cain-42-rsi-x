@@ -33,7 +33,7 @@ python3 verification/offline_verifier.py --root .
 python3 verification/tamper_tests/tamper_test.py --root .
 python3 experiments/higher_order_protocol_2026-12-20/independent_eval.py
 # Full rerun (mutates/creates outputs in target dir):
-# PYTHONPATH=. python3 run_rsix.py run --out /tmp/rsix_rerun
+# python3 -B run_rsix.py run --approver local-dev --out /tmp/rsix_rerun
 ```
 
 ## Required replication report fields

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RSI-X one-time approval",
+  "description": "The ledger also requires ledger_id in production, and a signature over authorization_hash.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "authorization_id",
+    "nonce",
+    "issued_by",
+    "issued_at",
+    "expires_at",
+    "action",
+    "scope",
+    "status",
+    "authorization_hash"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rsix.authorization.v1"
+    },
+    "authorization_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nonce": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issued_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issued_at": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "expires_at": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "action": {
+      "enum": [
+        "EXECUTE_PROGRAM_CANDIDATE",
+        "ADOPT_CANDIDATE",
+        "SET_FIRST_CONFIGURATION",
+        "OPEN_EXAM"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_code_sha256",
+        "candidate_id",
+        "commit",
+        "generation",
+        "parent_generation",
+        "policy_sha256",
+        "repo",
+        "task_spec_sha256"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_code_sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_spec_sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generation": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "parent_generation": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "proposal_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ledger_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "ISSUED",
+        "CONSUMED",
+        "REVOKED",
+        "EXPIRED"
+      ]
+    },
+    "authorization_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[0-9a-f]+$"
+    }
+  }
+}

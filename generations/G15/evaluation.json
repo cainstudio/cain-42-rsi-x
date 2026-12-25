@@ -1,0 +1,74 @@
+{
+  "sealed": {
+    "mechanism_id": "inv_00ba619223",
+    "mean_quality": 0.595880583306048,
+    "mean_normalized": 0.6414856895762053,
+    "mean_regret": 0.33111829509791585,
+    "by_domain": {
+      "REPAIR": 0.7309006634630301,
+      "MATH": 0.4066698571629269,
+      "CAUSAL": 0.650071229292187
+    },
+    "n_evals": 75,
+    "oracle_calls": 1200
+  },
+  "parent_sealed": {
+    "mechanism_id": "inv_dd7e7e698b",
+    "mean_quality": 0.5545914964746683,
+    "mean_normalized": 0.6000819067332587,
+    "mean_regret": 0.37240738192929557,
+    "by_domain": {
+      "REPAIR": 0.6914638196519587,
+      "MATH": 0.45098457381095547,
+      "CAUSAL": 0.5213260959610906
+    },
+    "n_evals": 75,
+    "oracle_calls": 1200
+  },
+  "manifest": {
+    "generation": 15,
+    "salt": "RSIX-C3-2026-12-20",
+    "parent_mechanism": "inv_dd7e7e698b",
+    "adopted_mechanism": "inv_00ba619223",
+    "mechanism_adopted": true,
+    "parent_hold_quality": 0.6156332114725109,
+    "best_hold_quality": 0.6272889208071574,
+    "dev_incumbent_quality": 0.7078637346209155,
+    "dev_best_quality": 0.7078637346209155,
+    "policy_before": "pol_4a1adabb",
+    "policy_after": "pol_9d0cecd2",
+    "policy_adopted": true,
+    "n_candidates_evaluated": 24,
+    "n_invented": 2,
+    "n_mutated": 1,
+    "n_invented_accepted": 0,
+    "n_accepted": 0,
+    "finalist_recheck": [
+      {
+        "candidate_id": "inv_00ba619223",
+        "holdout": 0.6272889208071574,
+        "dev": 0.6600963511425277
+      },
+      {
+        "candidate_id": "inv_mut_30f61b4881",
+        "holdout": 0.6171094527293209,
+        "dev": 0.6123278434509737
+      },
+      {
+        "candidate_id": "nov_b00da602",
+        "holdout": 0.4292668635595784,
+        "dev": 0.5608023892286143
+      }
+    ],
+    "inherited_selector_prior": true,
+    "elite_archive_size": 7,
+    "sealed_quality_mean": 0.595880583306048,
+    "sealed_quality_by_domain": {
+      "REPAIR": 0.7309006634630301,
+      "MATH": 0.4066698571629269,
+      "CAUSAL": 0.650071229292187
+    },
+    "parent_sealed_quality_mean": 0.5545914964746683,
+    "delta_vs_parent_sealed": 0.04128908683137966
+  }
+}

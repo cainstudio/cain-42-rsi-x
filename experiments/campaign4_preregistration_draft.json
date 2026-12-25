@@ -1,0 +1,57 @@
+{
+  "schema": "rsix.campaign4.prereg.v1",
+  "status": "DRAFT_PREREGISTRATION_DEVELOPMENT_PHASE",
+  "date_drafted": "2026-12-20",
+  "title": "Campaign 4: Policy-discovery mechanism vs matched random search over the same policy space",
+  "purpose": "Test whether a guided policy-discovery procedure (successive halving + uncertainty-aware ranking + adaptive knob credit + diversity) outperforms unguided random search over the same frozen policy space under matched compute.",
+  "builds_on": {
+    "campaign3_finding": "Selected G9 delta +0.02126 vs G0 (CI [-0.00907,0.05019], p=0.0853, INCONCLUSIVE). Selected was within random-policy range (beat 4/5 random policies; one random scored +0.02276).",
+    "measurement_fix": "use_all_seeds=True retained as separately identifiable factor (default False preserves legacy)."
+  },
+  "frozen_policy_space": {
+    "version": "c4.policy_space.v1",
+    "bounds": {"invention_quota":[0,12],"accept_margin":[0.0,0.05],"selection_ucb_c":[0.0,2.0],"operator_weights":[0.05,3.0]},
+    "fixed_equal_budget": {"discovery_budget":24,"eval_budget":16},
+    "operator_keys": ["mutate_param","crossover","strategy_switch","novelty","local_refine","compose_hybrid"]
+  },
+  "methods": {
+    "baseline": "RandomSearchPolicyDiscovery: uniform random candidates from frozen space; same screening/confirm budget; select by screen mean.",
+    "candidate": "GuidedPolicyDiscovery: mutation-guided candidates with adaptive knob credit, diversity filter, successive-halving allocation, conservative ranking (mean-0.5*stderr); same total episode-eval budget."
+  },
+  "fairness_constraints": {
+    "same_policy_space": true,
+    "same_n_candidates": true,
+    "same_total_episode_evals": true,
+    "same_discovery_budget_per_episode": 24,
+    "same_eval_budget_per_episode": 16,
+    "same_seeds": [7,8],
+    "same_use_all_seeds": true,
+    "same_task_family": "REPAIR/MATH/CAUSAL synthetic suite (dev_per_domain=3) for development; transfer families SCHED/ROUTE reserved for generalization check",
+    "same_stopping_rule": "fixed budget; no early stopping by outcome",
+    "comparison_unit": "entire discovery procedure (selected policy yield), not cherry-picked winner"
+  },
+  "endpoints": {
+    "primary_dev": "Mean confirm yield of selected policy across independent trials (guided vs random), paired by trial salt.",
+    "secondary_dev": ["screen-to-confirm gap (selection bias indicator)", "win rate across trials", "transfer yield on SCHED/ROUTE for selected policies", "knob credit stability"],
+    "confirmatory_primary": "TBD after dev pilot; must be preregistered before confirmatory run with justified N/power."
+  },
+  "development_pilot": {
+    "n_trials": 10,
+    "n_candidates": 8,
+    "episodes_per_candidate_screen": 2,
+    "confirm_episodes": 2,
+    "total_episode_evals_per_method_per_trial": 18,
+    "purpose": "Check if guided method shows credible advantage and estimate variance for power calculation. No confirmatory claim.",
+    "decision": "If guided cannot show credible advantage over random in dev pilot (e.g. mean delta <= 0 or clearly within noise), redesign before confirmatory. If promising, freeze and preregister confirmatory N."
+  },
+  "power_justification": {
+    "basis": "Campaign 3 improved-protocol paired delta SD observed ~0.068 for single-policy yield comparisons. Discovery-procedure delta SD to be estimated from dev pilot.",
+    "minimum_meaningful_effect": "TBD after dev pilot; must exceed noise and beat random-search baseline with practical margin.",
+    "confirmatory_n_rule": "To be computed from dev-pilot SD: N >= ceil((z_alpha + z_beta)^2 * sd^2 / mde^2) for paired design; alpha=0.05 one-sided, power=0.8 unless justified otherwise."
+  },
+  "promotion_rules": {
+    "no_promotion_without": ["positive delta vs random-search baseline", "95% CI lower bound > 0 (or preregistered equivalent)", "matched-compute fairness verified", "no unacceptable transfer regression", "reproducibility/re-run check", "frozen prereg before confirmatory"],
+    "claim_boundaries": ["measurement improvement != second-order RSI", "task-level != improver-level != second-order", "no AGI/full-RSI claim from this campaign alone"]
+  },
+  "integrity_rules": ["no tuning on confirmatory data","no criterion weakening after observing outcomes","preserve all prior campaign evidence","separate dev/calibration/confirmatory salts"]
+}

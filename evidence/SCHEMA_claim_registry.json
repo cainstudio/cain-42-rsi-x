@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CAIN-42 Claim Registry",
+  "type": "object",
+  "required": [
+    "registry_version",
+    "generated_at",
+    "repo",
+    "branch",
+    "default_commit",
+    "claims"
+  ],
+  "properties": {
+    "registry_version": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "repo": {
+      "type": "string"
+    },
+    "branch": {
+      "type": "string"
+    },
+    "default_commit": {
+      "type": "string"
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "claim_text",
+          "claim_category",
+          "claim_status",
+          "repo",
+          "commit",
+          "artifact_path",
+          "artifact_sha256",
+          "verification_level",
+          "verification_result",
+          "known_limitations"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string"
+          },
+          "claim_text": {
+            "type": "string"
+          },
+          "claim_category": {
+            "type": "string"
+          },
+          "claim_status": {
+            "type": "string",
+            "enum": [
+              "VERIFIED_LOCAL",
+              "IMPLEMENTED",
+              "DOCUMENTED",
+              "NOT_ESTABLISHED",
+              "NOT_PERFORMED",
+              "BLOCKED",
+              "PENDING"
+            ]
+          },
+          "repo": {
+            "type": "string"
+          },
+          "commit": {
+            "type": "string"
+          },
+          "artifact_path": {
+            "type": "string"
+          },
+          "artifact_sha256": {
+            "type": "string"
+          },
+          "verification_level": {
+            "type": "string",
+            "enum": [
+              "L0",
+              "L1",
+              "L2",
+              "L3",
+              "L4",
+              "L5"
+            ]
+          },
+          "verification_command": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verification_result": {
+            "type": "string"
+          },
+          "verification_timestamp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "known_limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

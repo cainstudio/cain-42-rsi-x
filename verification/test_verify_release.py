@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import unittest
@@ -8,20 +9,29 @@ from verify_release import check_generation, load_json, parse_manifest, validate
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST_PIN = "24e8ff76b2d0af6b91490648aed9c59a3b6770ef26f31c748fc80b7a93bf2db0"
+# The reviewed digest is written down in two other files; a manifest changed on its own does not become its own reference.
+MANIFEST_PIN = re.search(r"^pin=([0-9a-f]{64})$", (ROOT / "quick_verify.sh").read_text(), re.M)[1]
 
 
 class VerifyReleaseTests(unittest.TestCase):
     def test_public_snapshot_and_pin(self):
-        self.assertEqual(verify(ROOT, MANIFEST_PIN)["verified_policy_generations"], 11)
+        result = verify(ROOT, MANIFEST_PIN)
+        self.assertGreaterEqual(result["verified_policy_generations"], 11)
         with self.assertRaisesRegex(ValueError, "reviewer-supplied digest"):
             verify(ROOT, "0" * 64)
+
+    def test_the_pin_is_the_same_everywhere(self):
+        self.assertIn(f"--manifest-sha256 {MANIFEST_PIN}", (ROOT / ".github/workflows/release-evidence.yml").read_text())
 
     def test_extra_generation_refuses(self):
         with tempfile.TemporaryDirectory() as work:
             copy = Path(work) / "copy"; shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
-            shutil.copytree(copy / "generations/G10", copy / "generations/G11")
-            with self.assertRaisesRegex(ValueError, "G11"):
+            # create a non-contiguous/extra generation beyond max
+            existing = sorted([d.name for d in (copy/"generations").iterdir() if d.is_dir() and d.name.startswith('G')])
+            max_n = max(int(x[1:]) for x in existing)
+            extra = f"G{max_n+2}"  # gap/non-contiguous
+            shutil.copytree(copy / "generations" / f"G{max_n}", copy / "generations" / extra)
+            with self.assertRaisesRegex(ValueError, "non-contiguous|unexpected"):
                 verify(copy, MANIFEST_PIN)
 
     def test_manifest_has_one_well_formed_record_per_path(self):

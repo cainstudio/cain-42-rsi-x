@@ -1,0 +1,26 @@
+{
+  "id": "inv_mut_32ac4ca26e",
+  "kind": "program",
+  "origin": "invention_mutation",
+  "template": "epsilon_decay",
+  "params": {
+    "mutated_from": "inv_ebc9546d87"
+  },
+  "validated": true,
+  "validation": "ok",
+  "provenance": {
+    "generator": "invention_engine.v2_mutation",
+    "parent_id": "inv_ebc9546d87",
+    "salt": "c3g11",
+    "human_authored": [
+      "grammar_templates",
+      "validator",
+      "evaluator",
+      "mutation_operator"
+    ],
+    "machine_authored": [
+      "ast_constant_mutation",
+      "selection_of_parent"
+    ]
+  }
+}

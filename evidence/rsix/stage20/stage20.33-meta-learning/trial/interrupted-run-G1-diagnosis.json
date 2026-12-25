@@ -1,0 +1,50 @@
+{
+  "facts": {
+    "stages": [
+      {
+        "children": 24,
+        "variants": 6,
+        "best_mean": 0.021724
+      },
+      {
+        "children": 8,
+        "variants": 12,
+        "best_mean": 0.00088
+      },
+      {
+        "children": 3,
+        "variants": 24,
+        "best_mean": 0.001346
+      }
+    ],
+    "searches": 354,
+    "children_better_in_first_look": 10,
+    "candidate": null,
+    "candidate_kind": "few",
+    "development_gain": 0.001346,
+    "changed": {
+      "op_blend": [
+        1.0,
+        0.64
+      ],
+      "op_average": [
+        0.0,
+        0.304
+      ]
+    },
+    "worst_change": {
+      "batch": -0.214,
+      "first_look": 0.176
+    },
+    "worst_gain": -0.023676,
+    "exam": {
+      "reason": "no_candidate_beat_the_parent_in_development"
+    },
+    "adopted": false,
+    "generations_without_adoption": 1,
+    "stagnation": false
+  },
+  "hypotheses": [
+    "No child was clearly better in development: changes too small, too many, or little room left."
+  ]
+}

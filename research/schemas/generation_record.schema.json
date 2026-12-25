@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "generation_record.schema.json",
+  "type": "object",
+  "required": [
+    "generation"
+  ],
+  "properties": {
+    "generation": {
+      "type": "number"
+    },
+    "config": {
+      "type": "object"
+    },
+    "evaluation": {
+      "type": "object"
+    },
+    "lineage": {
+      "type": "object"
+    }
+  }
+}

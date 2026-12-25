@@ -1,0 +1,200 @@
+{
+ "original_run": "ledger.json.gz",
+ "reconstruction": "verification/replay_meta.py of the commit that holds this file",
+ "compared": {
+  "knowledge after each generation (hash)": "5 of 5 equal",
+  "examined policies (hash)": "3 of 3 equal",
+  "adopted policy (hash)": "1 of 1 equal",
+  "single exam scores in stored receipts": "360 of 360 equal, bit for bit"
+ },
+ "different player": "the run used the slow Python player, the reconstruction the compiled one",
+ "not_compared": "ids, times, nonces and signatures of the ledger: random by design; exam scores of refused policies are not stored one by one",
+ "meaning": "same program, same inputs, same outputs. This is reproducibility of a computation, not scientific replication.",
+ "generations": [
+  {
+   "generation": 1,
+   "parent_sha256": null,
+   "candidate_policy": null,
+   "candidate_sha256": null,
+   "kind_of_change": "few",
+   "changed": {
+    "finalists": [
+     0.431,
+     0.335
+    ]
+   },
+   "searches": 354,
+   "development_gain": 0.00171,
+   "exam": {
+    "reason": "no_candidate_beat_the_parent_in_development"
+   },
+   "exam_seed": null,
+   "adopted": false,
+   "knowledge_after_sha256": "c227dbd3724074a60d5ed7b5b34edd9b1485fd980b5e03ef550a85ba28d68575"
+  },
+  {
+   "generation": 2,
+   "parent_sha256": "e18952019d09685721366ea9393fee4f8a9af3f188fb08f3e65cd61ba2d9ff78",
+   "candidate_policy": "policy_2b6bf6bec9fb",
+   "candidate_sha256": "25c6ccae60890ceba7b39d7fc0338fdb3f9186a2bcde3875948e8a538da261d5",
+   "kind_of_change": "many",
+   "changed": {
+    "op_few": [
+     1.0,
+     0.722
+    ],
+    "op_fresh": [
+     0.0,
+     0.022
+    ],
+    "op_drop": [
+     0.0,
+     0.077
+    ],
+    "step": [
+     0.578,
+     0.464
+    ],
+    "decay": [
+     0.774,
+     0.843
+    ],
+    "elites": [
+     0.0,
+     0.035
+    ]
+   },
+   "searches": 354,
+   "development_gain": 0.00626,
+   "exam": {
+    "mean_diff": -0.004411165291368904,
+    "lower_bound": -0.010624960757131697,
+    "domain_diffs": {
+     "JOBS": -0.011147810008432039,
+     "LINK": -0.0006374438539756555,
+     "PACK": -0.0014482420116990172
+    },
+    "attempt": 1,
+    "reason": "improvement_not_distinguishable_from_noise"
+   },
+   "exam_seed": "dbaf3d8a5024e665941131f5b03fb22e1e2f77ecc70564014b71d53ab1a4ed45",
+   "adopted": false,
+   "knowledge_after_sha256": "960c4936e6e31f321bac27d0a2e4c53794a1a85bb4d7af8666a19913a5e54a99"
+  },
+  {
+   "generation": 3,
+   "parent_sha256": "e18952019d09685721366ea9393fee4f8a9af3f188fb08f3e65cd61ba2d9ff78",
+   "candidate_policy": "policy_218c2409fbd8",
+   "candidate_sha256": "f5382ecc747805ad395a82ef49ef1fca4a3d484d10a335d0ebf6d9536dafe8b8",
+   "kind_of_change": "many",
+   "changed": {
+    "op_few": [
+     1.0,
+     0.876
+    ],
+    "op_fresh": [
+     0.0,
+     0.294
+    ],
+    "first_look": [
+     0.565,
+     0.214
+    ],
+    "caution": [
+     0.25,
+     0.299
+    ],
+    "elites": [
+     0.0,
+     0.218
+    ]
+   },
+   "searches": 354,
+   "development_gain": 0.007432,
+   "exam": {
+    "mean_diff": 0.006415476717577379,
+    "lower_bound": 0.0007814243721285608,
+    "domain_diffs": {
+     "JOBS": 0.013047062647555471,
+     "LINK": 0.0026142872837172943,
+     "PACK": 0.0035850802214593747
+    },
+    "attempt": 2,
+    "reason": "eligible"
+   },
+   "exam_seed": "1bdc60432a519e381a1deb2fc1984d829b67159f4b204752eda22811ceee86f9",
+   "adopted": true,
+   "knowledge_after_sha256": "aabe94024edaae01367969d62c05a3e0f38943bbdcbe89d40fdf7fa67fe3367d"
+  },
+  {
+   "generation": 4,
+   "parent_sha256": null,
+   "candidate_policy": null,
+   "candidate_sha256": null,
+   "kind_of_change": "few",
+   "changed": {
+    "second_look": [
+     0.811,
+     0.781
+    ],
+    "credit": [
+     0.75,
+     0.898
+    ]
+   },
+   "searches": 354,
+   "development_gain": 0.003736,
+   "exam": {
+    "reason": "no_candidate_beat_the_parent_in_development"
+   },
+   "exam_seed": null,
+   "adopted": false,
+   "knowledge_after_sha256": "39ccb71ea69ab255c81cbe0c5ba1fe14db90984a5d1c3935c1eb20422ab6c0a1"
+  },
+  {
+   "generation": 5,
+   "parent_sha256": "f5382ecc747805ad395a82ef49ef1fca4a3d484d10a335d0ebf6d9536dafe8b8",
+   "candidate_policy": "policy_a7563c480034",
+   "candidate_sha256": "a5133a2d6316ebf1f6ab05056f7324ba8bd0829540c50c8551a24bd519a8d9d9",
+   "kind_of_change": "away",
+   "changed": {
+    "op_drop": [
+     0.0,
+     0.021
+    ],
+    "batch": [
+     0.379,
+     0.799
+    ],
+    "second_look": [
+     0.811,
+     1.0
+    ],
+    "caution": [
+     0.299,
+     0.156
+    ],
+    "credit": [
+     0.75,
+     0.473
+    ]
+   },
+   "searches": 354,
+   "development_gain": 0.010246,
+   "exam": {
+    "mean_diff": 0.0023485613666325614,
+    "lower_bound": -0.003905159693450719,
+    "domain_diffs": {
+     "JOBS": 0.002129380489499851,
+     "LINK": 0.0019692148762183686,
+     "PACK": 0.002947088734179465
+    },
+    "attempt": 1,
+    "reason": "improvement_not_distinguishable_from_noise"
+   },
+   "exam_seed": "0c742b95da7e6649f867b60f9d53bcab487e2f4ac5de9d346fd9dd0c5bbf1a56",
+   "adopted": false,
+   "knowledge_after_sha256": "93cf3db4fe885450fc8f8c1ba6db7acde59e808c7c9d99ca67438de99405ddfc"
+  }
+ ]
+}

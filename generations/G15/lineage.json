@@ -1,0 +1,12 @@
+{
+  "generation": 15,
+  "parent_generation": 14,
+  "inherited_mechanism": "inv_dd7e7e698b",
+  "inherited_policy": "pol_4a1adabb",
+  "adopted_mechanism": "inv_00ba619223",
+  "adopted_policy": "pol_9d0cecd2",
+  "mechanism_changed": true,
+  "policy_changed": true,
+  "inherited_selector_prior": true,
+  "elite_archive_size": 7
+}

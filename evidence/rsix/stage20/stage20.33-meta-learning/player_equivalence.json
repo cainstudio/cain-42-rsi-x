@@ -1,0 +1,40 @@
+{
+ "python": "3.14.4",
+ "plays_compared": 6792,
+ "different": 0,
+ "different_optima": 0,
+ "tasks_or_solvers_changed": 0,
+ "plays_with_result_zero": 24,
+ "tasks": {
+  "PACK": 140,
+  "JOBS": 140,
+  "LINK": 140,
+  "DUAL": 140,
+  "CREW": 140,
+  "RUSH": 140,
+  "EDGES": 9
+ },
+ "bad_solvers_refused_alike": true,
+ "compiled": true,
+ "whole_searches": {
+  "searches": 12,
+  "same_solver_found": 12,
+  "cpu_seconds": {
+   "original": 4.571,
+   "fast": 0.189
+  },
+  "times_faster": 24.2,
+  "task_runs_per_cpu_second": {
+   "original": 851,
+   "fast": 20558
+  },
+  "making_400_tasks_cpu_seconds": {
+   "original": 6.848,
+   "fast": 2.55
+  },
+  "making_tasks_times_faster": 2.7,
+  "note": "CPU time of 12 searches on 12 variants. The 384 tasks of a variant are made once and used by all policies compared on it"
+ },
+ "peak_memory_mb": 152,
+ "equal": true
+}

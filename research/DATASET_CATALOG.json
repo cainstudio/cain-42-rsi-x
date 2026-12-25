@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-12-24T20:04:55Z",
+  "datasets": [
+    {
+      "dataset_id": "DS-001",
+      "name": "generational_comparison",
+      "path": "results/statistics/generational_comparison.json",
+      "format": "json",
+      "classification": "derived",
+      "provenance": "run_rsix.py output",
+      "schema": "research/schemas/generational_comparison.schema.json",
+      "sha256": "c378c5f6acb39cd550563a265a2e659e77ed495f5a1d97499b3560c32ca5345f",
+      "size_bytes": 1883
+    },
+    {
+      "dataset_id": "DS-002",
+      "name": "generational_comparison_csv",
+      "path": "results/statistics/generational_comparison.csv",
+      "format": "csv",
+      "classification": "derived",
+      "provenance": "run_rsix.py output",
+      "schema": "research/schemas/generational_comparison_csv.schema.json",
+      "sha256": "72a25c44e98f449e96c7810e42f55ac590ba1b5a0d716da9decf75bf1da20b31",
+      "size_bytes": 428
+    },
+    {
+      "dataset_id": "DS-003",
+      "name": "g5_vs_g0",
+      "path": "results/statistics/g5_vs_g0.json",
+      "format": "json",
+      "classification": "derived",
+      "provenance": "run_rsix.py output",
+      "schema": "research/schemas/g5_vs_g0.schema.json",
+      "sha256": "717557778dbb5466c7a89c981b17a75976cd28061f76ba76475a0552e4223784",
+      "size_bytes": 522
+    },
+    {
+      "dataset_id": "DS-004",
+      "name": "second_order",
+      "path": "results/statistics/second_order.json",
+      "format": "json",
+      "classification": "derived",
+      "provenance": "run_rsix.py output",
+      "schema": "research/schemas/second_order.schema.json",
+      "sha256": "3bbbd16de2be0e915c2adf019d4ccdc576333530b53da9a76a4fc766d3e3b7e8",
+      "size_bytes": 1041
+    },
+    {
+      "dataset_id": "DS-005",
+      "name": "generation_records",
+      "path": "generations/",
+      "format": "dir-json",
+      "classification": "raw-observations/records",
+      "provenance": "per-generation run artifacts",
+      "schema": "research/schemas/generation_record.schema.json",
+      "file_count": 223,
+      "sha256_manifest": "271bf14c9c9b66f95b47337f031c8f5114958578525ec8fb2b629cd7ff216b14"
+    },
+    {
+      "dataset_id": "DS-006",
+      "name": "invention_provenance",
+      "path": "inventions/INVENTION_PROVENANCE.json",
+      "format": "json",
+      "classification": "derived",
+      "provenance": "run_rsix.py output",
+      "schema": "research/schemas/invention_provenance.schema.json",
+      "sha256": "34d95ec51f9edb6cb5e57a7d5f9a83058e2ed8b15b595c57f976b9b0383e4982",
+      "size_bytes": 9912
+    },
+    {
+      "dataset_id": "DS-007",
+      "name": "tamper_results",
+      "path": "verification/public-audit/verification_results.json",
+      "format": "json",
+      "classification": "verification",
+      "provenance": "verifier/tamper execution",
+      "schema": "research/schemas/verification_results.schema.json",
+      "sha256": "503c51d8db18525f1a6d253f4b47c5244c38e2f7ba4b6217710db2e9352a0b9b",
+      "size_bytes": 2005
+    }
+  ]
+}

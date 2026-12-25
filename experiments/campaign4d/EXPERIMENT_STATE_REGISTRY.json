@@ -1,0 +1,41 @@
+{
+  "schema": "rsix.campaign4d.experiment_state_registry.v1",
+  "generated_at": "2026-12-20",
+  "experiments": [
+    {
+      "id": "campaign2",
+      "state": "VERIFIED",
+      "notes": "Historical; preserved"
+    },
+    {
+      "id": "campaign3",
+      "state": "VERIFIED",
+      "notes": "Reproduced; rerun matched; INCONCLUSIVE"
+    },
+    {
+      "id": "campaign4_dev_local",
+      "state": "DEVELOPMENT_COMPLETE",
+      "notes": "No credible advantage; REDESIGN_REQUIRED"
+    },
+    {
+      "id": "campaign4b_frozen_dev_n20",
+      "state": "VERIFIED",
+      "notes": "Frozen prereg hash verified; dev not confirmed; no promotion"
+    },
+    {
+      "id": "campaign4b_confirmatory",
+      "state": "BLOCKED",
+      "notes": "Needs power-sized N, gate validation, transfer, authorization"
+    },
+    {
+      "id": "campaign4c_dev",
+      "state": "DEVELOPMENT_COMPLETE",
+      "notes": "N=5 underpowered; no advantage vs random; REDESIGN_REQUIRED"
+    },
+    {
+      "id": "campaign4d_control_plane",
+      "state": "DEVELOPMENT_RUNNING",
+      "notes": "This package"
+    }
+  ]
+}

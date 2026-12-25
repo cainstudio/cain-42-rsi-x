@@ -1,0 +1,48 @@
+{
+  "schema": "rsix.campaign4d.research_memory.v1",
+  "generated_at": "2026-12-20",
+  "lessons": [
+    {
+      "id": "L1",
+      "source": "campaign3",
+      "strength": "verified",
+      "type": "failure",
+      "lesson": "Policy selection was within random-policy range; measurement noise mattered (all-seeds fix reduced noise modestly)."
+    },
+    {
+      "id": "L2",
+      "source": "campaign4_dev",
+      "strength": "verified_dev",
+      "type": "failure",
+      "lesson": "Guided successive-halving/knob-credit did not beat matched random search on holdout."
+    },
+    {
+      "id": "L3",
+      "source": "campaign4b_frozen_dev",
+      "strength": "verified_dev",
+      "type": "observation",
+      "lesson": "Reliability-first showed positive dev mean vs baseline but CI crossed zero (N=20 underpowered); promotion gate rejected 10/20."
+    },
+    {
+      "id": "L4",
+      "source": "campaign4b_confirmatory_readiness",
+      "strength": "diagnostic",
+      "type": "risk",
+      "lesson": "Synthetic gate validation leaked 23.3% on noisy/lucky/non-improver cases; real false-promotion rate unknown."
+    },
+    {
+      "id": "L5",
+      "source": "campaign4c_dev",
+      "strength": "verified_dev",
+      "type": "failure",
+      "lesson": "Failure-conditioned v1 did not beat random on holdout (N=5). Coarse history lessons insufficient."
+    },
+    {
+      "id": "L6",
+      "source": "power_analysis",
+      "strength": "computed",
+      "type": "constraint",
+      "lesson": "~73-80 paired trials needed for MDE=0.02 at observed SD; current dev runs underpowered."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RSI-X adoption proposal",
+  "description": "Its SHA-256 is its id. A proposal changes nothing until it is approved and committed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "candidate",
+    "candidate_receipt",
+    "candidate_sha256",
+    "generation",
+    "kind",
+    "parent_generation",
+    "parent_receipt",
+    "parent_sha256",
+    "parent_version",
+    "policy_sha256",
+    "rule",
+    "schema",
+    "task_spec_sha256"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rsix.adoption_proposal.v1"
+    },
+    "kind": {
+      "enum": [
+        "MECHANISM",
+        "POLICY",
+        "SEARCH_MEMORY"
+      ]
+    },
+    "candidate": {
+      "type": "object"
+    },
+    "candidate_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "parent_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "parent_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "generation": {
+      "type": "integer"
+    },
+    "parent_generation": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "policy_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "task_spec_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rule": {
+      "enum": [
+        "mean_gain.v1",
+        "paired_gate.v1",
+        "paired_gate.v2",
+        "advisory.v1"
+      ]
+    },
+    "candidate_receipt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "parent_receipt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

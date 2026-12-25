@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cainstudio.github.io/cain-42-rsi-x/sitemap.xml

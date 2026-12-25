@@ -1,0 +1,39 @@
+{
+ "files": {
+  "ADVERSARIAL_TEST_MATRIX.json": "PUBLIC",
+  "ADVERSARIAL_TEST_RESULTS.json": "SANITIZED_PUBLIC",
+  "BASELINE.json": "PUBLIC",
+  "DESIGNS.md": "PUBLIC",
+  "DISCLOSURE.json": "PUBLIC",
+  "EVIDENCE_MANIFEST.json": "PUBLIC",
+  "EXPLORATION_PLAN.md": "PUBLIC",
+  "GOVERNANCE_SECURITY_AUDIT.md": "PUBLIC",
+  "IMPROVEMENT_LINEAGE.json": "PUBLIC",
+  "IP_DISCLOSURE_POLICY.md": "PUBLIC",
+  "LIMITATIONS.md": "PUBLIC",
+  "M2_OWNER_DECISION_RECORD.md": "PUBLIC",
+  "M3_EXPLORATORY_RESULTS.md": "PUBLIC",
+  "M3_IMPROVER_ARCHITECTURE.md": "PUBLIC",
+  "RAW_EXPERIMENT_RESULTS.json": "PUBLIC",
+  "REPRODUCIBILITY.md": "PUBLIC",
+  "SHA256SUMS.txt": "PUBLIC",
+  "STAGE20_33_FINAL_REPORT.md": "PUBLIC",
+  "THREAT_MODEL.md": "PUBLIC",
+  "adaptive-run-ledger.json.gz": "PUBLIC",
+  "adversarial_results.py": "PUBLIC",
+  "build_manifest.py": "PUBLIC",
+  "dev-A.json": "PUBLIC",
+  "dev-A.txt": "PUBLIC",
+  "dev-B.json": "PUBLIC",
+  "dev-B.txt": "PUBLIC",
+  "explore.py": "PUBLIC",
+  "fresh-1.json": "PUBLIC",
+  "fresh-1.txt": "PUBLIC",
+  "record_run.py": "PUBLIC",
+  "witness-log.jsonl": "PUBLIC",
+  "witness.pub": "PUBLIC"
+ },
+ "sanitized": {
+  "ADVERSARIAL_TEST_RESULTS.json": "temporary folder names replaced"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "G2": {
+  "schema": "rsix.search_policy.v2",
+  "id": "policy_2b6bf6bec9fb",
+  "generation": 1,
+  "parent_sha256": "e2a06ea5825caadfe2d160623f377c91d7f1758d5cb7e3ff99751e75daaad69f",
+  "genes": {
+   "op_one": 1.0,
+   "op_few": 0.722444,
+   "op_many": 1.0,
+   "op_blend": 1.0,
+   "op_mirror": 0.0,
+   "op_repeat": 0.0,
+   "op_fresh": 0.021682,
+   "op_average": 0.0,
+   "op_drop": 0.077138,
+   "step": 0.464446,
+   "decay": 0.843304,
+   "batch": 0.378659,
+   "first_look": 0.564575,
+   "finalists": 0.430677,
+   "second_look": 0.811368,
+   "caution": 0.25,
+   "credit": 0.75,
+   "elites": 0.035485
+  }
+ },
+ "G3": {
+  "schema": "rsix.search_policy.v2",
+  "id": "policy_218c2409fbd8",
+  "generation": 1,
+  "parent_sha256": "e2a06ea5825caadfe2d160623f377c91d7f1758d5cb7e3ff99751e75daaad69f",
+  "genes": {
+   "op_one": 1.0,
+   "op_few": 0.875653,
+   "op_many": 1.0,
+   "op_blend": 1.0,
+   "op_mirror": 0.0,
+   "op_repeat": 0.0,
+   "op_fresh": 0.294426,
+   "op_average": 0.0,
+   "op_drop": 0.0,
+   "step": 0.577789,
+   "decay": 0.773706,
+   "batch": 0.378659,
+   "first_look": 0.213774,
+   "finalists": 0.430677,
+   "second_look": 0.811368,
+   "caution": 0.298978,
+   "credit": 0.75,
+   "elites": 0.217569
+  }
+ },
+ "G5": {
+  "schema": "rsix.search_policy.v2",
+  "id": "policy_a7563c480034",
+  "generation": 2,
+  "parent_sha256": "27c04e0df7766cddf20760289ccd47e764740110e1c1e833edd87aa6487d9ebb",
+  "genes": {
+   "op_one": 1.0,
+   "op_few": 0.875653,
+   "op_many": 1.0,
+   "op_blend": 1.0,
+   "op_mirror": 0.0,
+   "op_repeat": 0.0,
+   "op_fresh": 0.294426,
+   "op_average": 0.0,
+   "op_drop": 0.021265,
+   "step": 0.577789,
+   "decay": 0.773706,
+   "batch": 0.798609,
+   "first_look": 0.213774,
+   "finalists": 0.430677,
+   "second_look": 1.0,
+   "caution": 0.156477,
+   "credit": 0.472739,
+   "elites": 0.217569
+  }
+ }
+}

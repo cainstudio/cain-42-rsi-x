@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "g5_vs_g0.schema.json",
+  "type": "object",
+  "required": [
+    "metric",
+    "g0_mean",
+    "g5_mean",
+    "delta"
+  ],
+  "properties": {
+    "metric": {
+      "type": "string"
+    },
+    "g0_mean": {
+      "type": "number"
+    },
+    "g5_mean": {
+      "type": "number"
+    },
+    "delta": {
+      "type": "number"
+    }
+  }
+}

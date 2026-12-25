@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-12-24T19:43:29Z",
+  "environment": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "uname": {
+      "system": "Linux",
+      "node": "vultr",
+      "release": "7.0.0-44-generic",
+      "version": "#44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026",
+      "machine": "x86_64",
+      "processor": ""
+    }
+  },
+  "offline_verifier": {
+    "ok": true,
+    "n_checks": 116,
+    "n_errors": 0,
+    "errors": []
+  },
+  "tamper_tests": {
+    "ok": true,
+    "baseline_ok": true,
+    "tamper_summary_detected": true,
+    "tamper_lineage_detected": true,
+    "tamper_missing_invention_detected": true,
+    "tamper_semantic_regen_sums_detected": true,
+    "tamper_unsafe_code_regen_sums_detected": true
+  },
+  "external_anchor": {
+    "cryptographic_signature": "NOT_ESTABLISHED",
+    "signed_tag": "NOT_ESTABLISHED",
+    "transparency_log": "NOT_ESTABLISHED",
+    "reason": "No authorized signing identity / external attestation service configured in this environment; package is internally tamper-evident only."
+  },
+  "publication": {
+    "github_push": "NOT_PERFORMED",
+    "reason": "No confirmed git target/auth for this working copy (/root/RSI-X is not a git repo). Existing git clones present elsewhere but not modified/published by this run."
+  },
+  "clean_extraction": {
+    "performed": true,
+    "temp_dir": "/tmp/opencode/rsix-clean-AVEDQj",
+    "offline_verifier": {
+      "ok": true,
+      "n_checks": 116,
+      "n_errors": 0,
+      "errors": []
+    },
+    "tamper_tests": {
+      "ok": true,
+      "baseline_ok": true,
+      "tamper_summary_detected": true,
+      "tamper_lineage_detected": true,
+      "tamper_missing_invention_detected": true,
+      "tamper_semantic_regen_sums_detected": true,
+      "tamper_unsafe_code_regen_sums_detected": true
+    },
+    "note": "Copied working copy excluding __pycache__/pyc to temp dir; ran verifier and tamper tests there."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "rsix.campaign4d.resource_plan.v1",
+  "generated_at": "2026-12-20",
+  "observed": {
+    "c4b_frozen_dev_sd_rel_base": 0.07152349004361437,
+    "c4b_frozen_dev_sd_rel_random": 0.06857874524368994,
+    "observed_rel_base_mean": 0.01527099661933053
+  },
+  "power": {
+    "alpha_one_sided": 0.05,
+    "power": 0.8,
+    "mde": 0.02,
+    "required_paired_trials_vs_base": 80,
+    "required_paired_trials_vs_random": 73
+  },
+  "cost_model": {
+    "episode_evals_per_trial_per_method": 18,
+    "methods": 4,
+    "episode_evals_per_trial": 72,
+    "estimated_trials_needed": 80,
+    "estimated_total_episode_evals": 5760,
+    "note": "Rough estimate; actual runtime depends on evaluator cost. Pilot showed ~minutes for 10-20 trials."
+  },
+  "can_do_now": [
+    "package/publish evidence",
+    "run dev pilots",
+    "instrumentation",
+    "gate-validation synthetic diagnostics",
+    "repro audits"
+  ],
+  "requires_additional_compute": [
+    "power-sized confirmatory (73-80 paired trials)"
+  ],
+  "requires_authorization": [
+    "confirmatory execution",
+    "any public claim upgrade"
+  ],
+  "blocked": [
+    "LSD source integration (missing repo source)",
+    "independent external replication"
+  ]
+}

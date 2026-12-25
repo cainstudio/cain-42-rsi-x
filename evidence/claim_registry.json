@@ -1,0 +1,508 @@
+{
+  "registry_version": "1.0.0",
+  "generated_at": "2026-12-25T13:45:36Z",
+  "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+  "branch": "stage20.33-meta-learning",
+  "default_commit": "04a30d57973886d5bab195486d5435f0185a331f",
+  "rules": {
+    "required_fields": [
+      "repo",
+      "commit",
+      "artifact_path",
+      "artifact_sha256",
+      "verification_result",
+      "verification_level"
+    ],
+    "no_dashboard_only_numbers": true,
+    "no_level_jumps": true,
+    "levels": {
+      "L0": "documented",
+      "L1": "source inspected",
+      "L2": "local tests run",
+      "L3": "clean checkout reproduced",
+      "L4": "independent technical verification",
+      "L5": "independent scientific replication"
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "C-001",
+      "claim_text": "RSI-X software loop is implemented as a closed propose->validate->evaluate->select->adopt/record flow (local code).",
+      "claim_category": "implementation",
+      "claim_status": "IMPLEMENTED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+      "artifact_path": "run_rsix.py",
+      "artifact_sha256": "f326068c2e166741d366c5d60c01f55d924e6f7576213e4ab5e2a8a5e2e3ae0c",
+      "verification_level": "L1",
+      "verification_command": null,
+      "verification_result": "Source inspected locally; loop code present. | Stage 20.26: run_generation wired to local-dev auth ledger for program-candidate execution/adoption hook (local only).",
+      "verification_timestamp": null,
+      "known_limitations": [
+        "Not independent certification",
+        "Scientific RSI not established"
+      ],
+      "correction": "Stage 20.27: commit corrected from 7cc90e422f457809d90f412ef5923f671a800ec0, which does not exist."
+    },
+    {
+      "claim_id": "C-002",
+      "claim_text": "Candidate program evaluation uses hardened AST sandbox (no ambient builtins, allowlisted attrs/nodes, timeout, fail-closed).",
+      "claim_category": "security",
+      "claim_status": "IMPLEMENTED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+      "artifact_path": "improver/invention_engine/sandbox.py",
+      "artifact_sha256": "7d822381928572056c90c32a69f902eb1956b90da90706863b2b457a75b47c15",
+      "verification_level": "L1",
+      "verification_command": null,
+      "verification_result": "Source inspected locally.",
+      "verification_timestamp": null,
+      "known_limitations": [
+        "AST sandbox is defense-in-depth, not formal proof"
+      ]
+    },
+    {
+      "claim_id": "C-003",
+      "claim_text": "Program candidate evaluation uses subprocess worker (bwrap: unshare net/pid/user, uid/gid 65534, disable-userns, ro-binds), env stripping, rlimits, seccomp deny-list + NO_NEW_PRIVS required in bwrap path, JSON-only fail-closed.",
+      "claim_category": "security",
+      "claim_status": "VERIFIED_LOCAL",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+      "artifact_path": "improver/evaluation_engine/evaluator.py",
+      "artifact_sha256": "2d04528712d09ea24e171344b1dd65fc4e61bedff345966755e3ba29572b8096",
+      "verification_level": "L2",
+      "verification_command": "python3 - <<'PY' ... evaluate_mechanism smoke + adversarial smokes",
+      "verification_result": "Local smoke passed; uid/gid 65534 observed; seccomp required in bwrap path; missing-bwrap fail-closed gate observed; execution receipt hash verified by offline receipt_verifier. | 2026-12-25 increment: evaluator now plumbs worker security metadata into execution receipt; isolation-gate fail-closed test added (tests/isolation/test_isolation_gate.py); pytest 20 passed. | Stage 20.26: program execution now requires consumed local authorization object (fail-closed); adoption path supports authorization enforcement hook; 33 pytest tests pass. | Stage 20.31: no execution without a registered one-time approval, and no setting that turns this off; attested worker runs; the worker never receives the task answers.",
+      "verification_timestamp": "2026-12-25T00:00:00Z",
+      "known_limitations": [
+        "Seccomp is deny-list (not allow-list)",
+        "Host/container runtime is root (worker unprivileged in bwrap namespace only)",
+        "No independent certification",
+        "Receipt now binds worker security metadata; still no external trust anchor / no CAIN-MCPGate governance",
+        "In development the program approves itself; no CAIN, MCPGate or external trust anchor",
+        "Code in the same Python process can call the sandbox launcher directly; the ledger refuses the result"
+      ],
+      "correction": "Stage 20.27: commit corrected from 7cc90e422f457809d90f412ef5923f671a800ec0, which does not exist."
+    },
+    {
+      "claim_id": "C-004",
+      "claim_text": "Offline verifier passes on the hardened working copy.",
+      "claim_category": "verification",
+      "claim_status": "VERIFIED_LOCAL",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "artifact_path": "verification/offline_verifier.py",
+      "artifact_sha256": "2be20d5ecc86d4fe4b40841a56b0a6b51264c896fcb621e42003b24a197143ad",
+      "verification_level": "L2",
+      "verification_command": "python3 verification/offline_verifier.py --root .",
+      "verification_result": "PASS (116 checks, 0 errors)",
+      "verification_timestamp": "2026-12-24T20:03:46Z",
+      "known_limitations": [
+        "Local verification only; not independent audit"
+      ]
+    },
+    {
+      "claim_id": "C-005",
+      "claim_text": "Tamper suite (5 cases) and local adversarial matrix (56 executable cases) pass locally.",
+      "claim_category": "verification",
+      "claim_status": "VERIFIED_LOCAL",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "a259809e49791e3b94bfe95dcf457a57636f8f45",
+      "artifact_path": "verification/security/results/adversarial_matrix.json",
+      "artifact_sha256": "dab70ee55fb7c1b0dae92132e2e5063b4d87e2411386f5ffcbe9ed6329cd2c8a",
+      "verification_level": "L2",
+      "verification_command": "python3 verification/security/run_adversarial_matrix.py",
+      "verification_result": "PASS (56/56 cases; local executable matrix, not independent certification)",
+      "verification_timestamp": "2026-12-24T20:40:53Z",
+      "known_limitations": [
+        "Local matrix only",
+        "Not independent security certification",
+        "No seccomp/unprivileged worker identity"
+      ],
+      "correction": "Stage 20.27: commit corrected from 04a30d57973886d5bab195486d5435f0185a331f, which does not contain this version of the artifact. Stage 20.34: this is the result recorded on 24 December. Later changes to the program made parts of the matrix empty: protocol cases and most runtime cases no longer reached the worker. The repaired matrix proves that it does; see verification/security/results/2026-12-25-repaired."
+    },
+    {
+      "claim_id": "C-006",
+      "claim_text": "Clean extraction reproduces verifier and tamper results.",
+      "claim_category": "reproducibility",
+      "claim_status": "VERIFIED_LOCAL",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "artifact_path": "verification/public-audit/verification_results.json",
+      "artifact_sha256": "503c51d8db18525f1a6d253f4b47c5244c38e2f7ba4b6217710db2e9352a0b9b",
+      "verification_level": "L3",
+      "verification_command": "copy to /tmp excluding caches; run verifier+tamper",
+      "verification_result": "PASS (clean verifier 116/0, tamper 5/5)",
+      "verification_timestamp": "2026-12-24T20:03:46Z",
+      "known_limitations": [
+        "Clean extraction on same host class; not independent external reproduction"
+      ]
+    },
+    {
+      "claim_id": "C-007",
+      "claim_text": "Hardened package published to GitHub on a new branch (no force push).",
+      "claim_category": "publication",
+      "claim_status": "VERIFIED_LOCAL",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "artifact_path": "verification/public-audit/README.md",
+      "artifact_sha256": "d2ccbaad8b12abf36bb4cb21d73a7158d6896224ee6b8c3355b94f94e79fa638",
+      "verification_level": "L2",
+      "verification_command": "git push + git ls-remote verification",
+      "verification_result": "PUBLISHED commit 04a30d57973886d5bab195486d5435f0185a331f on audit/stage20.14-local-hardening",
+      "verification_timestamp": "2026-12-24T20:03:46Z",
+      "known_limitations": [
+        "Publication is not independent audit/certification"
+      ]
+    },
+    {
+      "claim_id": "C-008",
+      "claim_text": "External cryptographic trust anchor (signed tag/attestation/transparency) is established.",
+      "claim_category": "trust",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "6ad76a799bbc91ddc2c0c8afbce2683657a1386a",
+      "artifact_path": "verification/public-audit/KNOWN_LIMITATIONS.md",
+      "artifact_sha256": "5f7af1734e14d7395a5f60fc78b1f3a164b6133494cfaf0ee6371bca63cb3565",
+      "verification_level": "L0",
+      "verification_command": null,
+      "verification_result": "NOT ESTABLISHED (Grokbot Scan 10 signature archive hashes published; signatures not verified by CAIN)",
+      "verification_timestamp": null,
+      "known_limitations": [
+        "No authorized signing identity/attestation configured in this repo",
+        "Grokbot Scan 10 signatures NOT VERIFIED BY CAIN (archive not received as of 2026-12-24)"
+      ],
+      "correction": "Stage 20.27: commit corrected from 04a30d57973886d5bab195486d5435f0185a331f, which does not contain this version of the artifact."
+    },
+    {
+      "claim_id": "C-009",
+      "claim_text": "Independent external security audit of this branch (audit/stage20.14-local-hardening) completed.",
+      "claim_category": "audit",
+      "claim_status": "NOT_PERFORMED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "6ad76a799bbc91ddc2c0c8afbce2683657a1386a",
+      "artifact_path": "verification/public-audit/KNOWN_LIMITATIONS.md",
+      "artifact_sha256": "5f7af1734e14d7395a5f60fc78b1f3a164b6133494cfaf0ee6371bca63cb3565",
+      "verification_level": "L0",
+      "verification_command": null,
+      "verification_result": "NOT PERFORMED for this branch. Grokbot Scan 10 (2026-12-24) audited cain-42-rsi-x main@e49e58dd (C1/C2 CERTIFIED, C3 NOT CERTIFIED, Overall NOT CERTIFIED) — see C-014; this branch not covered.",
+      "verification_timestamp": "2026-12-24T22:00:48Z",
+      "known_limitations": [
+        "This branch not covered by Scan 10",
+        "No independent external security audit report for this branch"
+      ],
+      "correction": "Stage 20.27: commit corrected from 04a30d57973886d5bab195486d5435f0185a331f, which does not contain this version of the artifact."
+    },
+    {
+      "claim_id": "C-010",
+      "claim_text": "Scientific RSI is established.",
+      "claim_category": "science",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "artifact_path": "README.md",
+      "artifact_sha256": "5c521cae9fd8ed1c89d2beeda0421a97e7228db7a6dcff2191270cdc39310dd7",
+      "verification_level": "L0",
+      "verification_command": null,
+      "verification_result": "NOT ESTABLISHED",
+      "verification_timestamp": null,
+      "known_limitations": [
+        "Synthetic/small-scale tasks",
+        "Human-authored grammar/evaluator",
+        "No independent scientific replication"
+      ]
+    },
+    {
+      "claim_id": "C-011",
+      "claim_text": "AGI is established.",
+      "claim_category": "science",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "artifact_path": "README.md",
+      "artifact_sha256": "5c521cae9fd8ed1c89d2beeda0421a97e7228db7a6dcff2191270cdc39310dd7",
+      "verification_level": "L0",
+      "verification_command": null,
+      "verification_result": "NOT ESTABLISHED",
+      "verification_timestamp": null,
+      "known_limitations": [
+        "No AGI claim supported"
+      ]
+    },
+    {
+      "claim_id": "C-012",
+      "claim_text": "Level E is established.",
+      "claim_category": "science",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "artifact_path": "README.md",
+      "artifact_sha256": "5c521cae9fd8ed1c89d2beeda0421a97e7228db7a6dcff2191270cdc39310dd7",
+      "verification_level": "L0",
+      "verification_command": null,
+      "verification_result": "NOT ESTABLISHED",
+      "verification_timestamp": null,
+      "known_limitations": [
+        "No Level E claim supported"
+      ]
+    },
+    {
+      "claim_id": "C-013",
+      "claim_text": "Independent external scientific replications count.",
+      "claim_category": "science",
+      "claim_status": "DOCUMENTED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "6ad76a799bbc91ddc2c0c8afbce2683657a1386a",
+      "artifact_path": "verification/public-audit/CLAIM_REGISTRY.md",
+      "artifact_sha256": "e21d5087dfb2d5ec59fd48dd9df3c5926c0c04fb66ce9bf9395d405b81b2d723",
+      "verification_level": "L0",
+      "verification_command": null,
+      "verification_result": "0",
+      "verification_timestamp": null,
+      "known_limitations": [
+        "No independent external scientific replications"
+      ],
+      "correction": "Stage 20.27: commit corrected from 04a30d57973886d5bab195486d5435f0185a331f, which does not contain this version of the artifact."
+    },
+    {
+      "claim_id": "C-014",
+      "claim_text": "External AI audit (Grokbot Scan 10, 2026-12-24) certified C1 reproducibility and C2 evidence/release integrity for audited CAIN-42 commits (cain-42-rsi-x main@e49e58dd679c0f1297c8a4c00f3d167e4bae0f54); scope-limited, not overall certification, not this branch.",
+      "claim_category": "audit",
+      "claim_status": "VERIFIED_LOCAL",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "6ad76a799bbc91ddc2c0c8afbce2683657a1386a",
+      "artifact_path": "evidence/GROKBOT_SCAN_10_ATTESTATION.md",
+      "artifact_sha256": "a7bdf566824130054d0fc4f5c4469d63da5848ff2232908d68c15be6fcd6e2fc",
+      "verification_level": "L2",
+      "verification_command": "Record from published Grokbot Scan 10 evidence (CERTIFICATION.json / AUDIT_SCAN_10.md); CAIN signature verification NOT performed (archive not received).",
+      "verification_result": "C1 CERTIFIED, C2 CERTIFIED, A1/A2/A3 PASS, A4/A5 QUALIFIED, C3 NOT CERTIFIED, Overall NOT CERTIFIED. Scope: audited commits only (cain-42-rsi-x main@e49e58dd...). This branch NOT covered. Signatures NOT VERIFIED BY CAIN.",
+      "verification_timestamp": "2026-12-24T22:00:48Z",
+      "known_limitations": [
+        "Scope limited to audited commits; does not cover audit/stage20.14-local-hardening",
+        "Overall NOT CERTIFIED; C3 NOT CERTIFIED (125 open firewall cases)",
+        "Signatures NOT VERIFIED BY CAIN (archive not received as of 2026-12-24)",
+        "Not independent external scientific replication",
+        "No 'fully certified' / 'fully verified' / 'security certified' / 'independently replicated'"
+      ],
+      "correction": "Stage 20.27: commit corrected from f2698b8097ef81dc9fcaf2b81dc0e85ee633414a, which does not contain this version of the artifact."
+    },
+    {
+      "claim_id": "C-015",
+      "claim_text": "An adoption consumes its approval, uses two verified receipts and replaces the configuration in one SQLite transaction on the path run_generation uses.",
+      "claim_category": "governance",
+      "claim_status": "IMPLEMENTED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+      "artifact_path": "improver/governance/authorization.py",
+      "artifact_sha256": "363bbb7d516cf8b5a39fd7a604fc356ce87bb74d2d1f285e846d50b4a23c8e73",
+      "verification_level": "L2",
+      "verification_command": "python3 -B -m pytest -q tests/authorization tests/governance",
+      "verification_result": "Tests passed locally; both recorded runs verify offline.",
+      "verification_timestamp": "2026-12-25T04:29:08Z",
+      "known_limitations": [
+        "Development runs approve themselves",
+        "No exactly-once execution",
+        "Whoever can write the ledger file can replace it"
+      ]
+    },
+    {
+      "claim_id": "C-016",
+      "claim_text": "In 8 cases with competing processes and 14 with killed processes, no adoption was committed twice, partly or without approval.",
+      "claim_category": "governance",
+      "claim_status": "TESTED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "7e33db11a0222fb4ef9ac0d8c792c2cbc95184aa",
+      "artifact_path": "evidence/rsix/stage20/stage20.31-adoption-transaction/process-and-crash-matrix.jsonl",
+      "artifact_sha256": "f88c43eac8eaed2c909dddbb8b4ea4dc8f5c29ab666f3959cc1693e25298b205",
+      "verification_level": "L2",
+      "verification_command": "python3 -B -m pytest -q tests/authorization/test_adoption_processes.py",
+      "verification_result": "All cases behaved as specified.",
+      "verification_timestamp": "2026-12-25T04:29:08Z",
+      "known_limitations": [
+        "One Linux host",
+        "Only the tested points"
+      ]
+    },
+    {
+      "claim_id": "C-017",
+      "claim_text": "The race engine ends better than the existing engine.",
+      "claim_category": "scientific",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "7e33db11a0222fb4ef9ac0d8c792c2cbc95184aa",
+      "artifact_path": "evidence/rsix/stage20/stage20.31-adoption-transaction/engine-comparison/README.md",
+      "artifact_sha256": "f97a3978c577905bac4b3d40d165e11e803cf894ba26311c7f9253222d937650",
+      "verification_level": "L2",
+      "verification_command": "see the folder",
+      "verification_result": "Difference +0.0089, 95% interval [-0.0017, 0.0195], 24 lineages: not shown.",
+      "verification_timestamp": "2026-12-25T04:29:08Z",
+      "known_limitations": [
+        "Run by the project itself",
+        "Hash seed was not fixed",
+        "Compute was not equal"
+      ]
+    },
+    {
+      "claim_id": "C-018",
+      "claim_text": "The loop keeps improving after its first generation.",
+      "claim_category": "scientific",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "ae65f996b4f795755efa73e2fbbf101f0c3e09b3",
+      "artifact_path": "evidence/rsix/stage20/stage20.32-measurable-improvement/RESULT.txt",
+      "artifact_sha256": "da8089ec0c3a3c7f4dd3ac6cc688a4df702692df35ee7fe2e454e8bb8be700e3",
+      "verification_level": "L2",
+      "verification_command": "python3 -B analyze.py lineages.json (in the folder)",
+      "verification_result": "Difference +0.0134, 95% interval [-0.0007, 0.0274], 24 lineages, rule committed before the run: not shown.",
+      "verification_timestamp": "2026-12-25T05:22:00Z",
+      "known_limitations": [
+        "Run by the project itself",
+        "Synthetic tasks with little room left"
+      ]
+    },
+    {
+      "claim_id": "C-019",
+      "claim_text": "Search knowledge learned by one lineage makes a fresh search better.",
+      "claim_category": "scientific",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "ae65f996b4f795755efa73e2fbbf101f0c3e09b3",
+      "artifact_path": "evidence/rsix/stage20/stage20.32-measurable-improvement/second-order-calibration/SAMPLE_SIZE.txt",
+      "artifact_sha256": "2fe9e20955289e0176e0f111b4f44b5055076846b9730c5498015b0df0bec77e",
+      "verification_level": "L2",
+      "verification_command": "python3 -B sample_size.py calibration.json (in the folder)",
+      "verification_result": "Difference -0.0073, 95% interval [-0.0233, 0.0088], 40 pairs: no sign of it.",
+      "verification_timestamp": "2026-12-25T05:22:00Z",
+      "known_limitations": [
+        "Exploratory, not a confirmatory test",
+        "Run by the project itself"
+      ]
+    },
+    {
+      "claim_id": "C-020",
+      "claim_text": "One complete governed run of the engine adaptive: signed approvals, exam, receipts, adoption, inheritance, with a separate witness process.",
+      "claim_category": "governance",
+      "claim_status": "TESTED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "4723048d6f760778ef41729f04cc94f582b090be",
+      "artifact_path": "evidence/rsix/stage20/stage20.33-adaptive-improver/adaptive-run-ledger.json.gz",
+      "artifact_sha256": "4ec76e92d59205ef8d287483ceb4a0a6419807c6e1129d21bba789825b5050f5",
+      "verification_level": "L2",
+      "verification_command": "python3 -B verification/ledger_verifier.py evidence/rsix/stage20/stage20.33-adaptive-improver/adaptive-run-ledger.json.gz",
+      "verification_result": "ok, 8 adoptions, 5 exams; every search replayed with the same result",
+      "verification_timestamp": "2026-12-25T12:29:53Z",
+      "known_limitations": [
+        "Approver and witness ran on the same machine; not independent approval",
+        "One lineage on synthetic tasks"
+      ]
+    },
+    {
+      "claim_id": "C-021",
+      "claim_text": "The 32 attack cases listed for Stage 20.33 behave as expected.",
+      "claim_category": "governance",
+      "claim_status": "TESTED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "4723048d6f760778ef41729f04cc94f582b090be",
+      "artifact_path": "evidence/rsix/stage20/stage20.33-adaptive-improver/ADVERSARIAL_TEST_RESULTS.json",
+      "artifact_sha256": "c8f8ac00ffdbe41a17702ec79e8cb0f72343251ead22cc7b25f16cdb55ab9ef1",
+      "verification_level": "L2",
+      "verification_command": "RSIX_REQUIRE_SANDBOX=1 python3 -B evidence/rsix/stage20/stage20.33-adaptive-improver/adversarial_results.py",
+      "verification_result": "47 of 47 tests passed",
+      "verification_timestamp": "2026-12-25T12:29:53Z",
+      "known_limitations": [
+        "Written and run by the project itself",
+        "Whoever controls both ledger and witness can still replace the history"
+      ]
+    },
+    {
+      "claim_id": "C-022",
+      "claim_text": "Search knowledge learned by the adaptive improver makes a fresh search better.",
+      "claim_category": "scientific",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "4723048d6f760778ef41729f04cc94f582b090be",
+      "artifact_path": "evidence/rsix/stage20/stage20.33-adaptive-improver/fresh-1.json",
+      "artifact_sha256": "ed12bad7f56966112615879ee470fb04a94bb700859750d434cbcfb782e00a61",
+      "verification_level": "L2",
+      "verification_command": "python3 -B explore.py analyze fresh-1.json (in the folder)",
+      "verification_result": "Learned minus empty +0.0119 [+0.0028, +0.0210], but learned minus shuffled -0.0002 [-0.0082, +0.0078]; on an unseen family learned minus empty -0.0141 [-0.0257, -0.0025]",
+      "verification_timestamp": "2026-12-25T12:29:53Z",
+      "known_limitations": [
+        "Exploratory, intervals not corrected for several comparisons",
+        "Run by the project itself"
+      ]
+    },
+    {
+      "claim_id": "C-023",
+      "claim_text": "A complete governed run proposed, examined, adopted and inherited better search policies of the improver itself.",
+      "claim_category": "governance",
+      "claim_status": "TESTED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "4407680f74b24182ce050b2d6792a59ae8182c89",
+      "artifact_path": "evidence/rsix/stage20/stage20.33-meta-learning/meta-run-ledger.json.gz",
+      "artifact_sha256": "37bcce41f908bc67e6594515a5e8ccf95afa5a35be13fc0b155d5318f9acf369",
+      "verification_level": "L2",
+      "verification_command": "python3 -B verification/ledger_verifier.py evidence/rsix/stage20/stage20.33-meta-learning/meta-run-ledger.json.gz && python3 -B verification/replay_meta.py evidence/rsix/stage20/stage20.33-meta-learning/meta-run-ledger.json.gz",
+      "verification_result": "Generations 1 and 4 adopted, 2, 3 and 5 refused; ledger check and replay pass, 720 exam searches repeated bit for bit",
+      "verification_timestamp": "2026-12-25T13:45:36Z",
+      "known_limitations": [
+        "Approver and witness ran on the same machine; the approver signed everything",
+        "Run by the project itself"
+      ]
+    },
+    {
+      "claim_id": "C-024",
+      "claim_text": "With the same compute, learned search policies find better solvers than the original improver.",
+      "claim_category": "scientific",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "4407680f74b24182ce050b2d6792a59ae8182c89",
+      "artifact_path": "evidence/rsix/stage20/stage20.33-meta-learning/explore-A-test.json",
+      "artifact_sha256": "1983007786911d20f678062bc67fc10750470bd0d5073c15d2b87fdec94db9c0",
+      "verification_level": "L2",
+      "verification_command": "python3 -B evidence/rsix/stage20/stage20.33-meta-learning/results.py",
+      "verification_result": "Seen families +0.0186 [+0.0139, +0.0233], held-out +0.0146 [+0.0104, +0.0187], harder +0.0290 [+0.0226, +0.0354], 5 of 5 lineages; but below the original with 2x compute on seen and held-out families",
+      "verification_timestamp": "2026-12-25T13:45:36Z",
+      "known_limitations": [
+        "Exploratory, not preregistered, intervals not corrected for several comparisons",
+        "Run by the project itself"
+      ]
+    },
+    {
+      "claim_id": "C-025",
+      "claim_text": "A learned improver is better at finding better improvers.",
+      "claim_category": "scientific",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "4407680f74b24182ce050b2d6792a59ae8182c89",
+      "artifact_path": "evidence/rsix/stage20/stage20.33-meta-learning/explore-self.json",
+      "artifact_sha256": "c0e2a4a5dd755b010a366cc0aeb868ddadd9a0efb91c9fce4edb53a65ca1654f",
+      "verification_level": "L2",
+      "verification_command": "python3 -B evidence/rsix/stage20/stage20.33-meta-learning/results.py",
+      "verification_result": "Learned minus original +0.0077 [+0.0036, +0.0118]; learned minus blind proposals +0.0027 [-0.0025, +0.0078], so not shown against blind search",
+      "verification_timestamp": "2026-12-25T13:45:36Z",
+      "known_limitations": [
+        "Exploratory, 5 lineages and 8 repeats",
+        "Run by the project itself"
+      ]
+    },
+    {
+      "claim_id": "C-026",
+      "claim_text": "Recursion helps: when each adopted improver searches for the next, the last one is better than with a fixed searcher.",
+      "claim_category": "scientific",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "8c83822cb78991e3fbddd8f63e1550c8e33e0b1f",
+      "artifact_path": "evidence/rsix/stage20/stage20.33-meta-learning/explore-recursion.json",
+      "artifact_sha256": "3ff6d0725a54876b23d9dc0aca2933f275a14d4e772ab1daf01cee17dc913ac3",
+      "verification_level": "L2",
+      "verification_command": "python3 -B evidence/rsix/stage20/stage20.33-meta-learning/results.py; python3 -B evidence/rsix/stage20/stage20.33-meta-learning/audit_recursion.py evidence/rsix/stage20/stage20.33-meta-learning/explore-recursion.json --again 4",
+      "verification_result": "Recursive minus fixed after 6 generations +0.0040 [+0.0001, +0.0080], 10 lineages; ancestry checked, 4 of 4 lineages repeated exactly",
+      "verification_timestamp": "2026-12-25T13:54:37Z",
+      "known_limitations": [
+        "Exploratory and barely above zero; a repetition with 16 lineages is under way",
+        "Run by the project itself"
+      ]
+    }
+  ]
+}

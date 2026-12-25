@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "baseline_ok": true,
+  "tamper_summary_detected": true,
+  "tamper_lineage_detected": true,
+  "tamper_missing_invention_detected": true,
+  "tamper_semantic_regen_sums_detected": true,
+  "tamper_unsafe_code_regen_sums_detected": true
+}

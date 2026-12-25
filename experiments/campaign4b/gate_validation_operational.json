@@ -1,0 +1,14 @@
+{
+  "schema": "rsix.campaign4b.gate_validation_operational.v1",
+  "status": "OPERATIONAL_LIMITED_NOT_GROUND_TRUTH",
+  "n": 12,
+  "tp": 2,
+  "fp": 2,
+  "tn": 5,
+  "fn": 3,
+  "false_promotion_rate_fp_over_fp_tn": 0.2857142857142857,
+  "false_rejection_rate_fn_over_fn_tp": 0.6,
+  "sensitivity": 0.4,
+  "specificity": 0.7142857142857143,
+  "honesty": "Operational labels use larger-but-still-noisy 5-episode eval as proxy ground truth; NOT true ground truth. Small N=12. Insufficient for confirmatory gate validation."
+}

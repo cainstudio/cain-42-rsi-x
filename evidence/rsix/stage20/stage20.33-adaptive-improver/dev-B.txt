@@ -1,0 +1,36 @@
+PACK and JOBS: 80 pairs
+  mean quality: start 0.6475, donor_solver 0.9284, frozen 0.9042, empty 0.9026, learned 0.9073, shuffled 0.9074, random 0.8974, solver_only 0.9446
+  learned - empty: +0.0047 [-0.0057, +0.0150], effect size +0.10
+  learned - shuffled: -0.0001 [-0.0105, +0.0102], effect size -0.00
+  learned - frozen: +0.0031 [-0.0073, +0.0135], effect size +0.07
+  empty - frozen: -0.0015 [-0.0109, +0.0078], effect size -0.04
+  learned - random: +0.0098 [-0.0022, +0.0218], effect size +0.18
+  empty - random: +0.0052 [-0.0067, +0.0171], effect size +0.10
+  solver_only - learned: +0.0373 [+0.0280, +0.0466], effect size +0.89
+LINK (unseen family): 40 pairs
+  mean quality: start 0.7355, donor_solver 0.9001, frozen 0.9398, empty 0.9501, learned 0.9523, shuffled 0.9424, random 0.9441, solver_only 0.9284
+  learned - empty: +0.0022 [-0.0103, +0.0147], effect size +0.06
+  learned - shuffled: +0.0100 [-0.0051, +0.0251], effect size +0.21
+  learned - frozen: +0.0126 [-0.0014, +0.0266], effect size +0.29
+  empty - frozen: +0.0104 [-0.0022, +0.0229], effect size +0.26
+  learned - random: +0.0082 [-0.0032, +0.0196], effect size +0.23
+  empty - random: +0.0060 [-0.0032, +0.0151], effect size +0.21
+  solver_only - learned: -0.0239 [-0.0452, -0.0027], effect size -0.36
+PACK: 40 pairs
+  mean quality: start 0.6207, donor_solver 0.9439, frozen 0.9299, empty 0.9274, learned 0.9346, shuffled 0.9419, random 0.9226, solver_only 0.9626
+  learned - empty: +0.0072 [-0.0087, +0.0232], effect size +0.15
+  learned - shuffled: -0.0072 [-0.0184, +0.0039], effect size -0.21
+  learned - frozen: +0.0048 [-0.0083, +0.0178], effect size +0.12
+  empty - frozen: -0.0025 [-0.0146, +0.0097], effect size -0.06
+  learned - random: +0.0120 [-0.0071, +0.0311], effect size +0.20
+  empty - random: +0.0048 [-0.0137, +0.0232], effect size +0.08
+  solver_only - learned: +0.0280 [+0.0163, +0.0396], effect size +0.77
+JOBS: 40 pairs
+  mean quality: start 0.6744, donor_solver 0.9129, frozen 0.8784, empty 0.8778, learned 0.8799, shuffled 0.8729, random 0.8723, solver_only 0.9265
+  learned - empty: +0.0021 [-0.0118, +0.0160], effect size +0.05
+  learned - shuffled: +0.0070 [-0.0107, +0.0246], effect size +0.13
+  learned - frozen: +0.0015 [-0.0152, +0.0182], effect size +0.03
+  empty - frozen: -0.0006 [-0.0155, +0.0142], effect size -0.01
+  learned - random: +0.0077 [-0.0077, +0.0230], effect size +0.16
+  empty - random: +0.0055 [-0.0103, +0.0214], effect size +0.11
+  solver_only - learned: +0.0466 [+0.0322, +0.0610], effect size +1.03

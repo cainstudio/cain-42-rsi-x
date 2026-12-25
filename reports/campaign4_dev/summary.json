@@ -1,0 +1,37 @@
+{
+  "schema": "rsix.campaign4.dev_pilot.v1",
+  "status": "DEV_PILOT_NOT_CONFIRMATORY",
+  "config": {
+    "n_trials": 6,
+    "n_candidates": 6,
+    "screen_episodes": 1,
+    "finalist_k": 2,
+    "full_episodes": 2,
+    "confirm_episodes": 3,
+    "dev_per_domain": 3,
+    "seeds": [
+      7,
+      8
+    ],
+    "use_all_seeds": true,
+    "total_episode_evals_per_procedure": 10
+  },
+  "paired_delta_guided_minus_random": {
+    "mean": 0.04741951874839084,
+    "ci95_lo": 0.008257309462155927,
+    "ci95_hi": 0.09057090317146536,
+    "p_one_sided_guided_better": 0.00675,
+    "n": 6
+  },
+  "guided_wins": 4,
+  "random_wins": 2,
+  "ties": 0,
+  "mean_guided_confirm": 0.17010855544844083,
+  "mean_random_confirm": 0.12268903670004998,
+  "mean_base_confirm": 0.1822378356206238,
+  "mean_delta_guided_minus_base": -0.012129280172182988,
+  "mean_delta_random_minus_base": -0.059548798920573826,
+  "budget_matched_all": true,
+  "conclusion": "DEV_SIGNAL_GUIDED_BETTER",
+  "honesty": "Underpowered dev pilot (N=6). Not confirmatory. Human-authored guided heuristics. No AGI/full RSI claim."
+}

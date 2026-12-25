@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: /tmp
+configfile: pyproject.toml
+plugins: anyio-4.16.0, typeguard-4.4.4
+collecting ... collected 33 items
+
+tests/adversarial/test_sandbox.py::test_rejects_import PASSED            [  3%]
+tests/adversarial/test_sandbox.py::test_rejects_open_and_dunder PASSED   [  6%]
+tests/adversarial/test_sandbox.py::test_rejects_exec_eval PASSED         [  9%]
+tests/adversarial/test_sandbox.py::test_rejects_attribute_escape PASSED  [ 12%]
+tests/adversarial/test_sandbox.py::test_accepts_minimal_valid_program PASSED [ 15%]
+tests/adversarial/test_sandbox.py::test_compile_and_run_valid_program PASSED [ 18%]
+tests/adversarial/test_sandbox.py::test_rejects_infinite_loop_by_timeout_or_limit PASSED [ 21%]
+tests/authorization/test_authorization.py::test_missing_authorization_fails_closed PASSED [ 24%]
+tests/authorization/test_authorization.py::test_valid_authorization_allows_execution_and_is_consumed PASSED [ 27%]
+tests/authorization/test_authorization.py::test_reused_authorization_rejected PASSED [ 30%]
+tests/authorization/test_authorization.py::test_expired_authorization_rejected PASSED [ 33%]
+tests/authorization/test_authorization.py::test_candidate_substitution_rejected PASSED [ 36%]
+tests/authorization/test_authorization.py::test_task_substitution_rejected PASSED [ 39%]
+tests/authorization/test_authorization.py::test_nonce_uniqueness_enforced PASSED [ 42%]
+tests/authorization/test_authorization.py::test_ledger_persists_across_restart PASSED [ 45%]
+tests/authorization/test_authorization.py::test_execution_auth_cannot_be_used_for_adoption PASSED [ 48%]
+tests/authorization/test_authorization.py::test_revoked_authorization_rejected PASSED [ 51%]
+tests/governance/test_adoption_integrity.py::test_rejects_adopted_mechanism_not_best PASSED [ 54%]
+tests/governance/test_adoption_integrity.py::test_rejects_policy_budget_change_on_adoption PASSED [ 57%]
+tests/governance/test_adoption_integrity.py::test_accepts_valid_no_adoption PASSED [ 60%]
+tests/isolation/test_isolation_gate.py::test_program_rejected_when_bwrap_missing_and_hardened_required PASSED [ 63%]
+tests/isolation/test_isolation_gate.py::test_param_mechanism_not_blocked_by_bwrap_gate PASSED [ 66%]
+tests/receipts/test_execution_receipts.py::test_receipt_verifies_and_hash_binds PASSED [ 69%]
+tests/receipts/test_execution_receipts.py::test_tamper_result_detected PASSED [ 72%]
+tests/receipts/test_execution_receipts.py::test_tamper_profile_satisfaction_detected PASSED [ 75%]
+tests/receipts/test_execution_receipts.py::test_tamper_replay_like_candidate_substitution_detected PASSED [ 78%]
+tests/receipts/test_execution_receipts.py::test_missing_signature_rejected PASSED [ 81%]
+tests/receipts/test_execution_receipts.py::test_unsatisfied_profile_requires_rejection_reason PASSED [ 84%]
+tests/receipts/test_execution_receipts.py::test_program_candidate_requires_code_hash PASSED [ 87%]
+tests/receipts/test_execution_receipts.py::test_signed_receipt_verifies_with_key PASSED [ 90%]
+tests/receipts/test_receipt_replay.py::test_receipt_first_record_ok PASSED [ 93%]
+tests/receipts/test_receipt_replay.py::test_receipt_duplicate_rejected PASSED [ 96%]
+tests/receipts/test_receipt_replay.py::test_receipt_persists_across_restart PASSED [100%]
+
+============================== 33 passed in 2.58s ==============================

@@ -1,0 +1,110 @@
+{
+  "manifest_version": "1.0.0",
+  "generated_at": "2026-12-24T22:01:20Z",
+  "source": {
+    "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+    "branch": "audit/stage20.14-local-hardening",
+    "commit": "04a30d57973886d5bab195486d5435f0185a331f"
+  },
+  "status": {
+    "software_loop": "IMPLEMENTATION_CLOSED_LOCALLY_HARDENED_VERIFIED",
+    "scientific_rsi": "NOT_ESTABLISHED",
+    "agi": "NOT_ESTABLISHED",
+    "level_e": "NOT_ESTABLISHED",
+    "independent_external_scientific_replications": 0,
+    "external_cryptographic_anchor": "NOT_ESTABLISHED (Scan 10 archive hashes published; signatures NOT VERIFIED BY CAIN)",
+    "independent_external_security_audit": "PERFORMED_SCOPE_LIMITED_GROKBOT_SCAN10 (C1/C2 CERTIFIED for audited commits; C3/Overall NOT CERTIFIED; this branch not covered; signatures not verified by CAIN)",
+    "github_publication": "PUBLISHED_BRANCH_COMMIT"
+  },
+  "verification": {
+    "offline_verifier": {
+      "result": "PASS",
+      "checks": 116,
+      "errors": 0,
+      "artifact_path": "verification/public-audit/verification_results.json",
+      "artifact_sha256": "503c51d8db18525f1a6d253f4b47c5244c38e2f7ba4b6217710db2e9352a0b9b",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "level": "L2"
+    },
+    "tamper_suite": {
+      "result": "PASS",
+      "cases_detected": 5,
+      "cases_total": 5,
+      "artifact_path": "verification/tamper_tests/tamper_test.py",
+      "artifact_sha256": "1fb04deb7fc583d45cc372d8ec824d0fc98adcf759e26df1986862995c0d5c8a",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "level": "L2"
+    },
+    "clean_extraction": {
+      "result": "PASS",
+      "artifact_path": "verification/public-audit/verification_results.json",
+      "artifact_sha256": "503c51d8db18525f1a6d253f4b47c5244c38e2f7ba4b6217710db2e9352a0b9b",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "level": "L3"
+    },
+    "adversarial_matrix": {
+      "result": "PASS",
+      "cases_passed": 56,
+      "cases_total": 56,
+      "artifact_path": "verification/security/results/adversarial_matrix.json",
+      "artifact_sha256": "dab70ee55fb7c1b0dae92132e2e5063b4d87e2411386f5ffcbe9ed6329cd2c8a",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "level": "L2",
+      "note": "Local executable matrix; not independent certification"
+    }
+  },
+  "evidence": {
+    "claim_registry": {
+      "artifact_path": "evidence/claim_registry.json",
+      "artifact_sha256": "c44ac5cc7e48e7e18854346a824f485db038d7cd4d257e5ade779b0d4b84a90c",
+      "commit": "SAME_COMMIT"
+    },
+    "claim_registry_schema": {
+      "artifact_path": "evidence/SCHEMA_claim_registry.json",
+      "artifact_sha256": "29c431eabce43da78e70c92877259c57f9ab7e54bb986c4eed1bb0de06910941",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f"
+    },
+    "audit_package_manifest": {
+      "artifact_path": "verification/public-audit/MANIFEST.sha256",
+      "artifact_sha256": "acc41b1515971a93ff617e16763ef08feb0440fdbf87d0240ddb738a04177f05",
+      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a"
+    },
+    "grokbot_scan10_attestation": {
+      "artifact_path": "evidence/GROKBOT_SCAN_10_ATTESTATION.md",
+      "artifact_sha256": "a7bdf566824130054d0fc4f5c4469d63da5848ff2232908d68c15be6fcd6e2fc",
+      "commit": "6ad76a799bbc91ddc2c0c8afbce2683657a1386a"
+    }
+  },
+  "limitations": [
+    "External cryptographic anchor NOT ESTABLISHED",
+    "Independent external security audit NOT PERFORMED",
+    "Scientific RSI/AGI/Level E NOT ESTABLISHED",
+    "Independent external scientific replications = 0",
+    "No 40+ adversarial matrix with full fixture/log bundles"
+  ],
+  "rules": {
+    "no_dashboard_only_numbers": true,
+    "no_level_jumps": true,
+    "every_claim_must_bind": [
+      "repo",
+      "commit",
+      "artifact_path",
+      "sha256",
+      "verification_result",
+      "claim_level"
+    ]
+  },
+  "external_audit": {
+    "grokbot_scan_10": {
+      "date": "2026-12-24",
+      "status": "PERFORMED",
+      "C1_reproducibility": "CERTIFIED",
+      "C2_evidence_and_release_integrity": "CERTIFIED",
+      "C3_security_of_public_libraries": "NOT CERTIFIED",
+      "overall_public_release": "NOT CERTIFIED",
+      "scope": "audited commits only; cain-42-rsi-x main@e49e58dd679c0f1297c8a4c00f3d167e4bae0f54; this branch not covered",
+      "signatures_checked_by_cain": false,
+      "evidence_artifact": "evidence/GROKBOT_SCAN_10_ATTESTATION.md"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+PASS  summary.g0_mean == comp[0].mean_quality  summary=0.4583977367476354 comp=0.4583977367476354
+PASS  summary.g5_mean == comp[-1].mean_quality  summary=0.5648257647895928 comp=0.5648257647895928
+PASS  summary.g0_mean == G0.evaluation.sealed.mean_quality  
+PASS  summary.g5_mean == G5.evaluation.sealed.mean_quality  
+PASS  g5_vs_g0.delta == g5_mean-g0_mean  
+PASS  g5_vs_g0.delta == mean(per_seed_diffs)  recomputed=0.10642802804195743 reported=0.10642802804195743
+PASS  second_order delta == g5_mean_yield-g0_mean_yield  
+{
+  "ok": true,
+  "n_checks": 7,
+  "n_failed": 0,
+  "checks": [
+    {
+      "check": "summary.g0_mean == comp[0].mean_quality",
+      "ok": true,
+      "detail": "summary=0.4583977367476354 comp=0.4583977367476354"
+    },
+    {
+      "check": "summary.g5_mean == comp[-1].mean_quality",
+      "ok": true,
+      "detail": "summary=0.5648257647895928 comp=0.5648257647895928"
+    },
+    {
+      "check": "summary.g0_mean == G0.evaluation.sealed.mean_quality",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "summary.g5_mean == G5.evaluation.sealed.mean_quality",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "g5_vs_g0.delta == g5_mean-g0_mean",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "g5_vs_g0.delta == mean(per_seed_diffs)",
+      "ok": true,
+      "detail": "recomputed=0.10642802804195743 reported=0.10642802804195743"
+    },
+    {
+      "check": "second_order delta == g5_mean_yield-g0_mean_yield",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "artifacts_hashed": {
+    "reports/summary.json": "0716bc04929c8d94cab94e989a84924a3888972bb12d05081f73ef79b73cd4dd",
+    "results/statistics/generational_comparison.json": "c378c5f6acb39cd550563a265a2e659e77ed495f5a1d97499b3560c32ca5345f",
+    "results/statistics/g5_vs_g0.json": "717557778dbb5466c7a89c981b17a75976cd28061f76ba76475a0552e4223784"
+  },
+  "note": "Recomputed from stored artifacts only; no experiments rerun, no observations generated."
+}

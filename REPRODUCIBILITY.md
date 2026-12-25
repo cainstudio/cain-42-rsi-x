@@ -32,13 +32,16 @@ Expected: JSON reports with `"ok": true`.
 
 Baseline pipeline (G0-G5 + reports/stats):
 ```bash
-python3 run_rsix.py run --out .
+python3 -B run_rsix.py run --approver local-dev --out /tmp/rsix-run   # a new folder; never the checkout
+python3 -B verification/ledger_verifier.py /tmp/rsix-run/governance/ledger_export.json
 ```
+Since Stage 20.31 this needs Linux, root, Bubblewrap, libseccomp and a clean commit, and there is no default approver. `local-dev` means that the program approves itself. The published G0 to G5 numbers come from the first campaign's code: use `verification/reexecute.py`.
 
 Campaign 2 (G6-G10 + second-order/transfer/compounding campaign artifacts):
 ```bash
-python3 run_campaign2.py
+python3 -B run_campaign2.py      # refused without a signed approval, see improver/governance/entry.py
 ```
+To repeat the published numbers no approval is needed: check out `main` and run `python3 -B verification/reexecute.py`. It works on a copy and compares every file. On this branch only G0 to G5 can be repeated that way, because programs need an approval since Stage 20.31.
 
 **Warning:** `run_campaign2.py` mutates campaign artifacts/reports. Do not rerun it merely to "confirm publication". For publication verification, use the offline verifier and tamper tests.
 
