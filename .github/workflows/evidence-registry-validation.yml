@@ -1,0 +1,24 @@
+name: evidence-registry-validation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate-evidence-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # pins are checked against their commits
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate claim registry bindings
+        run: python3 evidence/validate_registry.py
+      - name: Recompute stored stats (no new observations)
+        run: python3 verification/research/reproduce_stats.py
+      - name: Run offline verifier
+        run: python3 verification/offline_verifier.py --root .
+      - name: Run tamper tests
+        run: python3 verification/tamper_tests/tamper_test.py --root .

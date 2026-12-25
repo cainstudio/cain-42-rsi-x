@@ -1,0 +1,28 @@
+{
+  "schema": "rsix.campaign4f.status.v1",
+  "date": "2026-12-20",
+  "status": "PARTIAL_REPRODUCIBILITY_AND_GOVERNANCE_AUDIT",
+  "components": {
+    "recovery_provenance": "IMPLEMENTED_AND_TESTED",
+    "evidence_graph": "IMPLEMENTED_PARTIALLY_TESTED",
+    "offline_verifier": "IMPLEMENTED_PARTIALLY_TESTED",
+    "clean_environment_repro": "IMPLEMENTED_AND_TESTED_SAME_OPERATOR",
+    "research_controller": "IMPLEMENTED_PARTIALLY_TESTED",
+    "execution_boundary_authorization": "DESIGNED_NOT_IMPLEMENTED",
+    "resource_planner": "IMPLEMENTED_PARTIALLY_TESTED",
+    "research_memory": "IMPLEMENTED_PARTIALLY_TESTED",
+    "adversarial_tests": "IMPLEMENTED_PARTIALLY_TESTED",
+    "c4d_fresh_assessment": "PARTIAL",
+    "next_experiment_proposal": "PARTIAL",
+    "independent_external_replication": "NOT_TESTED"
+  },
+  "claims": {
+    "agi": "NOT ESTABLISHED",
+    "rsi": "EXPERIMENTAL",
+    "bounded_rsi": "NOT ESTABLISHED",
+    "full_rsi": "NOT ESTABLISHED",
+    "second_order_rsi": "NOT ESTABLISHED",
+    "recursive_rsi": "NOT ESTABLISHED",
+    "independent_external_replications": 0
+  }
+}

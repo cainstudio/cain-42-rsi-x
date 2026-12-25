@@ -5,9 +5,10 @@ A mechanism is a dict describing a search strategy; the solver uses it to pick a
 Score = mean normalized quality over tasks. All randomness is seeded.
 """
 from __future__ import annotations
-import hashlib, math, random
+import hashlib, json, math, os, random, shutil, uuid
+from pathlib import Path
 from dataclasses import dataclass, asdict
-from typing import Dict, List, Any, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 DOMAINS = ("REPAIR", "MATH", "CAUSAL")  # original synthetic family
 TRANSFER_DOMAINS = ("SCHED", "ROUTE")  # genuinely different task family (different structure)
@@ -81,17 +82,86 @@ class Oracle:
         self.cache.setdefault(arm, []).append(obs)
         return obs
 
-def solve_task(task: Task, mechanism: Dict[str, Any], seed: int) -> Dict[str, Any]:
-    """Run a mechanism on one task. Mechanism is a param dict; may also carry synthesized code string."""
-    rng = _rng("eval", task.uid, seed, mechanism.get("id",""))
-    oracle = Oracle(task, rng)
+    def real(self, arm: int) -> int:
+        """The hidden arm behind the number that a mechanism uses."""
+        return arm
+
+
+PAIRED = "paired.v1"
+
+
+class PairedOracle(Oracle):
+    """Common random numbers for comparing mechanisms on one task.
+
+    The k-th pull of a hidden arm gives the same reward to every mechanism, and the j-th arm that a mechanism touches
+    is the same hidden arm for every mechanism. Each mechanism still sees a uniformly shuffled task with independent
+    rewards, so its expected score is unchanged; only the noise of a difference shrinks. Arms are renamed as they are
+    touched, so a program cannot choose which hidden arm comes next.
+    """
+    def __init__(self, task: Task, seed: int):
+        super().__init__(task, None)
+        self.seed, self.names, self.pulls = seed, {}, {}
+        self.order = list(range(task.n))
+        _rng(PAIRED, "order", task.uid, seed).shuffle(self.order)
+
+    def real(self, arm: int) -> int:
+        return self.order[self.names.setdefault(arm, len(self.names))]
+
+    def pull(self, arm: int) -> float:
+        hidden = self.real(arm)
+        self.pulls[hidden] = self.pulls.get(hidden, 0) + 1
+        self.rng = _rng(PAIRED, "reward", self.task.uid, self.seed, hidden, self.pulls[hidden])
+        return super().pull(hidden)
+
+
+def make_oracle(task: Task, seed: int, mechanism_id: str, pairing: Optional[str] = None):
+    """(oracle, the mechanism's own random stream)."""
+    if pairing is None:  # Stage 20.31 and earlier: one stream per mechanism id
+        rng = _rng("eval", task.uid, seed, mechanism_id)
+        return Oracle(task, rng), rng
+    if pairing != PAIRED:
+        raise ValueError(f"unknown_pairing:{pairing}")
+    return PairedOracle(task, seed), _rng(PAIRED, "solver", task.uid, seed)
+
+
+def _validate_mechanism(mechanism: Dict[str, Any]) -> None:
+    if not isinstance(mechanism, dict):
+        raise TypeError("mechanism_must_be_dict")
+    kind = mechanism.get("kind", "param")
+    if kind not in ("param", "program"):
+        raise ValueError(f"bad_kind:{kind}")
+    if kind == "program":
+        code = mechanism.get("code")
+        if not isinstance(code, str) or not code.strip():
+            raise ValueError("program_missing_code")
+        if len(code) > 20000:
+            raise ValueError("program_too_large")
+    strat = mechanism.get("strategy", "epsilon_greedy")
+    if strat not in ("epsilon_greedy", "ucb", "thompson", "successive_halving"):
+        # param mechanisms may carry unknown strategy; force safe default at runtime
+        mechanism["strategy"] = "epsilon_greedy"
+
+
+def solve_task(task: Task, mechanism: Dict[str, Any], seed: int, pairing: Optional[str] = None) -> Dict[str, Any]:
+    """Run a parameter mechanism on one task. Programs are refused: they need evaluate_mechanism and an approval."""
+    if isinstance(mechanism, dict) and mechanism.get("kind") == "program":
+        raise PermissionError("program_requires_authorized_evaluation")
+    if hasattr(task, "optimum"):  # Stage 20.33 families; a solver that is not a valid list of weights is refused, not replaced
+        from improver.adaptive_improver.families import play
+        share = play(task, mechanism)
+        return {"uid": task.uid, "domain": task.domain, "choice": None, "quality": share, "best": 1.0, "regret": 1.0 - share,
+                "used": 1, "budget": 1, "normalized": share}
+    try:
+        _validate_mechanism(mechanism)
+    except Exception:
+        mechanism = {"id": "invalid", "kind": "param", "strategy": "epsilon_greedy", "epsilon": 0.3, "ucb_c": 1.0, "prior": 0.5, "warmup": 1}
+    oracle, rng = make_oracle(task, seed, mechanism.get("id", ""), pairing)
     n, B = task.n, task.budget
-    # dispatch: synthesized program takes precedence
-    if mechanism.get("kind") == "program" and mechanism.get("code"):
-        choice = _run_program_mechanism(mechanism["code"], task, oracle, rng)
-    else:
-        choice = _run_param_mechanism(mechanism, task, oracle, rng)
-    q = task.qualities[choice] if (choice is not None and 0 <= choice < n) else 0.0
+    choice = _run_param_mechanism(mechanism, task, oracle, rng)
+    if not isinstance(choice, int) or not (0 <= choice < n):
+        choice = 0
+    choice = oracle.real(choice)
+    q = task.qualities[choice]
     best = max(task.qualities)
     regret = best - q
     return {"uid": task.uid, "domain": task.domain, "choice": choice, "quality": q,
@@ -146,24 +216,140 @@ def _run_param_mechanism(m: Dict[str, Any], task: Task, oracle: Oracle, rng: ran
     best = max(range(n), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))
     return best
 
-def _run_program_mechanism(code: str, task: Task, oracle: Oracle, rng: random.Random) -> int:
-    """Execute a synthesized mechanism program in a restricted namespace."""
-    ns = {"math": math, "range": range, "len": len, "max": max, "min": min, "sum": sum, "sorted": sorted, "list": list, "enumerate": enumerate}
-    loc: Dict[str, Any] = {}
-    try:
-        exec(compile(code, "<invented_mechanism>", "exec"), ns, loc)  # noqa: S102 - sandboxed by AST check before call
-        fn = loc.get("choose_arm")
-        if not callable(fn):
-            return rng.randrange(task.n)
-        return int(fn(n_arms=task.n, budget=task.budget, pull=oracle.pull, rng=rng))
-    except Exception:
-        return rng.randrange(task.n)
+def _run_program(mechanism: Dict[str, Any], tasks: List[Task], seeds: List[int], generation: Any,
+                 parent_generation: Any, still_open, pairing: Optional[str] = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], str]:
+    """Run an approved program in the isolated worker, 32 tasks at a time. Any problem gives marked failure rows."""
+    from improver.invention_engine.isolation import IsolationError, LEVEL
+    from improver.invention_engine.launch import execute
+    label = lambda g: None if g is None else f"G{g}"
+    rows, attested, failure = [], [], None
+    for seed in seeds:
+        for start in range(0, len(tasks), 32):
+            batch = tasks[start:start + 32]
+            try:
+                if os.environ.get("RSIX_REQUIRED_ISOLATION", LEVEL) != LEVEL:
+                    raise IsolationError("isolation_downgrade_refused")
+                if not shutil.which("bwrap"):
+                    raise IsolationError("bubblewrap_unavailable")
+                result, receipt = execute(
+                    {"code": mechanism["code"], "mechanism_id": str(mechanism.get("id", "")), "seed": int(seed),
+                     "timeout_s": 2.0, "tasks": [asdict(t) for t in batch], "generation": label(generation),
+                     "parent_generation": label(parent_generation), **({"pairing": pairing} if pairing else {})},
+                    required=LEVEL, authorize=lambda request_sha256: still_open())  # asked again before every worker
+                rows.extend(result); attested.append({"receipt": receipt, "rows": result})
+            except (IsolationError, ValueError) as exc:
+                failure = "candidate_failed_in_worker" if str(exc) == "worker_rejected" else f"isolation_gate:{exc}"
+                rows.extend(_program_failure_row(t, mechanism, seed, failure) for t in batch)
+    return rows, attested, failure
 
-def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List[int]) -> Dict[str, Any]:
-    rows = []
-    for t in tasks:
-        for s in seeds:
-            rows.append(solve_task(t, mechanism, s))
+
+def _program_failure_row(task: Task, mechanism: Dict[str, Any], seed: int, reason: str) -> Dict[str, Any]:
+    # Fail closed: deterministic fallback score, marked as failure.
+    q = task.qualities[0] if task.qualities else 0.0
+    best = max(task.qualities) if task.qualities else 0.0
+    return {"uid": task.uid, "domain": task.domain, "choice": 0, "quality": q,
+            "best": best, "regret": best - q, "used": 0, "budget": task.budget,
+            "normalized": q / best if best > 0 else 0.0,
+            "error": reason, "mechanism_id": mechanism.get("id")}
+
+
+def _task_spec_for_auth(tasks: List[Task], seeds: List[int], purpose: str = "development",
+                        pairing: Optional[str] = None) -> Dict[str, Any]:
+    from improver.evaluation_engine.security_profile import sha256_obj
+    return {
+        **({"pairing": pairing} if pairing else {}),  # absent in receipts of independent runs, as before
+        "n_tasks": len(tasks),
+        "seeds": list(seeds),
+        "task_uids_sha256": sha256_obj([t.uid for t in tasks]),
+        "purpose": purpose,
+        "task_contents_sha256": sha256_obj([asdict(t) for t in tasks]),
+        "task_domains": sorted(set(t.domain for t in tasks)),
+    }
+
+
+REPO = "cainstudio/cain-42-rsi-x"
+
+
+def current_commit(given: str = "") -> str:
+    """The commit written into approvals and receipts. In production it must be the real one."""
+    from improver.evaluation_engine.security_profile import _git_commit
+    from improver.governance.authorization import production_requested
+    label = given or os.environ.get("RSIX_COMMIT", "")
+    if label and not production_requested():
+        return label
+    actual = _git_commit()
+    if not actual or (label and label != actual):
+        raise PermissionError("commit_unknown_or_wrong")
+    return actual
+
+
+def execution_scope(mechanism, tasks, seeds, *, purpose="development", pairing=None, generation, parent_generation, policy, commit) -> Dict[str, Any]:
+    from improver.evaluation_engine.security_profile import sha256_bytes, sha256_obj
+    return {"candidate_id": str(mechanism.get("id")), "candidate_code_sha256": sha256_bytes((mechanism.get("code") or "").encode()),
+            "task_spec_sha256": sha256_obj(_task_spec_for_auth(tasks, seeds, purpose, pairing)), "policy_sha256": sha256_obj(policy or {}),
+            "repo": os.environ.get("RSIX_REPO", REPO), "commit": commit, "generation": generation,
+            "parent_generation": parent_generation}
+
+
+def _local_dev_governance():
+    from improver.governance.authorization import AuthorizationLedger, LocalDevApprover, production_requested
+    if production_requested():
+        raise PermissionError("production_mode_rejects_local_dev_autoauth")
+    return LocalDevApprover(AuthorizationLedger(os.environ.get("RSIX_LOCAL_AUTH_LEDGER") or ".rsix_local_auth.sqlite3"))
+
+
+def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List[int],
+                       *, generation: Any = None, parent_generation: Any = None,
+                       policy: Optional[Dict[str, Any]] = None, evaluator_commit: str = "",
+                       authorization: Optional[Dict[str, Any]] = None, auth_ledger: Any = None,
+                       governance: Any = None, purpose: str = "development",
+                       pairing: Optional[str] = None) -> Dict[str, Any]:
+    """Score a mechanism. NO AUTHORIZATION -> NO EXECUTION: a program needs `governance` (an approver) or a
+    registered `authorization` with its `auth_ledger`. There is no setting that turns this off."""
+    from improver.evaluation_engine.security_profile import make_receipt
+    from improver.governance.authorization import AuthorizationLedger, EXECUTE
+    mechanism = dict(mechanism)
+    is_program = mechanism.get("kind") == "program"  # any other kind only ever runs our own parameter solver
+    if pairing not in (None, PAIRED):
+        raise ValueError(f"unknown_pairing:{pairing}")
+    policy = policy or {}
+    rows: List[Dict[str, Any]] = []
+    attested, gate_failure, link, ledger, commit = [], None, None, None, evaluator_commit
+    if is_program:
+        fail = lambda reason: [_program_failure_row(t, mechanism, s, reason) for s in seeds for t in tasks]
+        try:
+            if governance is None and authorization is None and os.environ.get("RSIX_LOCAL_DEV_AUTOAUTH") == "1":
+                governance = _local_dev_governance()
+            commit = current_commit(evaluator_commit)
+            scope = execution_scope(mechanism, tasks, seeds, purpose=purpose, pairing=pairing, generation=generation, parent_generation=parent_generation,
+                                    policy=policy, commit=commit)
+            from improver.invention_engine.sandbox import validate_program
+            valid, reason = validate_program(mechanism.get("code", ""))  # syntax only, nothing runs
+            if not valid:
+                gate_failure = f"prevalidate:{reason}"
+            else:
+                if governance is not None:
+                    ledger, authorization = governance.ledger, governance.approve(EXECUTE, scope)
+                elif authorization is None or auth_ledger is None:
+                    raise PermissionError("missing_execution_authorization")
+                else:
+                    ledger = auth_ledger if isinstance(auth_ledger, AuthorizationLedger) else AuthorizationLedger(auth_ledger)
+                execution_id = "exec-" + uuid.uuid4().hex
+                started = ledger.begin_execution(authorization, execution_id=execution_id, **scope)
+                link = {"execution_id": execution_id, "authorization_id": started["authorization_id"]}
+        except (PermissionError, ValueError) as e:  # AuthorizationError is a ValueError
+            gate_failure = f"authorization_denied:{type(e).__name__}:{e}"
+        if link:
+            rows, attested, gate_failure = _run_program(
+                mechanism, tasks, seeds, generation, parent_generation, lambda: ledger.execution_open(link["execution_id"]), pairing)
+        else:
+            rows = fail(gate_failure)
+    else:
+        try:
+            commit = current_commit(evaluator_commit)
+        except PermissionError:
+            commit = evaluator_commit  # no git: the receipt says so and cannot support an adoption
+        rows = [solve_task(t, mechanism, s, pairing) for t in tasks for s in seeds]
     mean_q = sum(r["quality"] for r in rows) / len(rows)
     mean_norm = sum(r["normalized"] for r in rows) / len(rows)
     mean_regret = sum(r["regret"] for r in rows) / len(rows)
@@ -171,20 +357,66 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
     for d in DOMAINS:
         dr = [r for r in rows if r["domain"] == d]
         by_domain[d] = sum(r["quality"] for r in dr) / len(dr) if dr else 0.0
-    return {"mechanism_id": mechanism.get("id"), "mean_quality": mean_q, "mean_normalized": mean_norm,
+    failures = [r for r in rows if r.get("error")]
+    oracle_calls = sum(r["used"] for r in rows)
+    result = {"mechanism_id": mechanism.get("id"), "mean_quality": mean_q, "mean_normalized": mean_norm,
             "mean_regret": mean_regret, "by_domain": by_domain, "n_evals": len(rows),
-            "oracle_calls": sum(r["used"] for r in rows)}
+            "oracle_calls": oracle_calls,
+            "n_failures": len(failures), "failure_reasons": sorted(set(r.get("error") for r in failures))[:10]}
+    if is_program:
+        isolated = bool(attested) and gate_failure is None
+        required, actual = "OS_ISOLATED_UNPRIVILEGED_SECCOMP", "RESTRICTED_SUBPROCESS"
+        if isolated:
+            actual = required
+        controls = {"bwrap_required": True, "bwrap_used": bool(attested), "seccomp_required": True,
+                    "gate_failure": gate_failure,
+                    "attested_runs": [{"receipt_id": a["receipt"]["receipt_id"], "receipt_hash": a["receipt"]["receipt_hash"]}
+                                      for a in attested]}
+    else:
+        required = actual = "VALIDATION_ONLY"  # no untrusted code runs, so no sandbox is needed
+        controls = {"bwrap_required": False, "bwrap_used": False, "seccomp_required": False}
+    execution = {"n_evals": len(rows), "n_failures": len(failures), "oracle_calls": oracle_calls}
+    if link:
+        execution.update(authorization=link, attested_runs=attested)
+    receipt = make_receipt(
+        candidate=mechanism, task_spec=_task_spec_for_auth(tasks, seeds, purpose, pairing), generation=generation,
+        parent_generation=parent_generation, evaluator_commit=commit, worker_commit=commit, policy=policy,
+        required_profile=required, actual_profile=actual, controls=controls, execution=execution,
+        result={"mean_quality": mean_q, "mean_normalized": mean_norm, "mean_regret": mean_regret,
+                "oracle_calls": oracle_calls,
+                "rows": [{"uid": r["uid"], "domain": r["domain"], "quality": r["quality"], **({"failed": True} if r.get("error") else {})}
+                         for r in rows]},
+        rejection_reason=failures[0]["error"] if failures else None)
+    if link:
+        ledger.finish_execution(link["execution_id"], receipt)
+    result["execution_receipt"] = receipt
+    return result
 
-def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, seeds: List[int] = None) -> Dict[str, Any]:
+
+def require_authorized(result: Dict[str, Any]) -> Dict[str, Any]:
+    """A refused program is not a bad program: stop instead of scoring it as a failure."""
+    denied = [r for r in result["failure_reasons"] if str(r).startswith(("authorization_denied", "isolation_gate"))]
+    if denied:
+        raise PermissionError(denied[0])
+    return result
+
+def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, seeds: List[int] = None, use_all_seeds: bool = False,
+                    *, governance: Any = None, generation: Any = None, parent_generation: Any = None) -> Dict[str, Any]:
     """Evaluate an improver policy by how good a mechanism it discovers on a dev suite.
-    This is the metric for second-order improvement."""
+    This is the metric for second-order improvement.
+
+    use_all_seeds=False (default) preserves legacy behavior (seeds[:1]) for
+    reproducibility of prior campaigns. Campaign 3+ should pass use_all_seeds=True
+    to reduce selection noise (a diagnosed bottleneck in campaign 2).
+    """
     from improver.candidate_generation.generator import generate_candidates
     from improver.adaptive_selection.selector import AdaptiveSelector
     from improver.invention_engine.invent import invent_mechanisms
     if seeds is None:
         seeds = [0, 1]
     dev_tasks = make_task_suite(salt, "dev", dev_per_domain, budget=policy.get("eval_budget", 16))
-    sel_seeds = seeds[:1]
+    sel_seeds = list(seeds) if use_all_seeds else seeds[:1]
+    program_receipts = []
     # start from baseline mechanism
     incumbent = {"id": "baseline", "strategy": "epsilon_greedy", "epsilon": 0.3, "ucb_c": 1.0, "prior": 0.5, "warmup": 1, "kind": "param"}
     inc_score = evaluate_mechanism(incumbent, dev_tasks, sel_seeds)["mean_quality"]
@@ -202,7 +434,11 @@ def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, 
     def _eval_cand(cand):
         nonlocal evals, best, best_score
         if evals >= budget: return
-        sc = evaluate_mechanism(cand, dev_tasks, sel_seeds)["mean_quality"]
+        evaluation = require_authorized(evaluate_mechanism(cand, dev_tasks, sel_seeds, governance=governance, policy=policy,
+                                                           generation=generation, parent_generation=parent_generation))
+        sc = evaluation["mean_quality"]
+        if cand.get("kind") == "program":
+            program_receipts.append(evaluation["execution_receipt"]["receipt_hash"])
         evals += 1
         accepted = sc > best_score + float(policy.get("accept_margin", 0.0))
         selector.observe(cand.get("origin","unknown"), sc - best_score)
@@ -222,4 +458,4 @@ def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, 
         produced += n
     return {"policy_id": policy.get("id"), "baseline": inc_score, "best_score": best_score,
             "improvement": best_score - inc_score, "evals": evals, "accepted": sum(1 for h in history if h["accepted"]),
-            "best_mechanism": best, "history": history, "selector_stats": selector.stats()}
+            "best_mechanism": best, "history": history, "selector_stats": selector.stats(), "program_receipts": program_receipts}

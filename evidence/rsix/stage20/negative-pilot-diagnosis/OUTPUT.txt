@@ -1,0 +1,9 @@
+baseline invention_quota 2
+trials whose recorded knobs equal those proposed WITHOUT any credit: 10 of 10
+random: quota proposed mean 6.00 range 0-12; selected [4, 5, 5, 6, 7, 7, 8, 9, 9, 11]
+   screen 0.2397 -> confirm 0.1921 -> shared holdout 0.1659
+guided: quota proposed mean 2.02 range 0-4; selected [2, 2, 2, 2, 2, 2, 2, 2, 3, 3]
+   screen 0.1990 -> confirm 0.1332 -> shared holdout 0.1519
+screen_mean correlation with {'invention_quota': 0.57, 'accept_margin': 0.39, 'selection_ucb_c': 0.28} (20 selected policies)
+confirm_mean correlation with {'invention_quota': 0.57, 'accept_margin': 0.53, 'selection_ucb_c': 0.41} (20 selected policies)
+hold_mean correlation with {'invention_quota': 0.09, 'accept_margin': -0.01, 'selection_ucb_c': -0.24} (20 selected policies)

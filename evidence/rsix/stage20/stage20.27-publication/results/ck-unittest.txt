@@ -1,0 +1,41 @@
+test_F07_quick_verify_sh_edited (test_authenticate.Forgeries.test_F07_quick_verify_sh_edited) ... ok
+test_F08_rerun_statistics (test_authenticate.Forgeries.test_F08_rerun_statistics) ... ok
+test_F09_replication_status (test_authenticate.Forgeries.test_F09_replication_status) ... ok
+test_F11_claims_forged_and_committed (test_authenticate.Forgeries.test_F11_claims_forged_and_committed) ... ok
+test_F13_correction_deleted (test_authenticate.Forgeries.test_F13_correction_deleted) ... ok
+test_F15_invented_generation (test_authenticate.Forgeries.test_F15_invented_generation) ... ok
+test_F15_invented_generation_committed (test_authenticate.Forgeries.test_F15_invented_generation_committed) ... ok
+test_F19_commit_message_forged (test_authenticate.Forgeries.test_F19_commit_message_forged) ... ok
+test_F20_evidence_list_edited (test_authenticate.Forgeries.test_F20_evidence_list_edited) ... ok
+test_F23_protocol_evidence_edited (test_authenticate.Forgeries.test_F23_protocol_evidence_edited) ... ok
+test_F25_code_and_tamper_test_edited (test_authenticate.Forgeries.test_F25_code_and_tamper_test_edited) ... ok
+test_F26_rerun_neutered (test_authenticate.Forgeries.test_F26_rerun_neutered) ... ok
+test_F28_empty_generation_folder (test_authenticate.Forgeries.test_F28_empty_generation_folder) ... ok
+test_F39_nested__git_folder (test_authenticate.Forgeries.test_F39_nested__git_folder) ... ok
+test_F41_quick_verify_sh_replaced (test_authenticate.Forgeries.test_F41_quick_verify_sh_replaced) ... ok
+test_F47_assume-unchanged (test_authenticate.Forgeries.test_F47_assume-unchanged) ... ok
+test_F48_skip-worktree (test_authenticate.Forgeries.test_F48_skip-worktree) ... ok
+test_a_hostile_git_setting_does_not_run (test_authenticate.Forgeries.test_a_hostile_git_setting_does_not_run) ... ok
+test_clean_copy_is_accepted (test_authenticate.Forgeries.test_clean_copy_is_accepted) ... ok
+test_edit_hidden_from_git_status (test_authenticate.Forgeries.test_edit_hidden_from_git_status) ... ok
+test_executable_bit (test_authenticate.Forgeries.test_executable_bit) ... ok
+test_git_replace (test_authenticate.Forgeries.test_git_replace) ... ok
+test_ignored_file_added (test_authenticate.Forgeries.test_ignored_file_added) ... ok
+test_older_version (test_authenticate.Forgeries.test_older_version) ... ok
+test_short_or_wrong_id_is_refused (test_authenticate.Forgeries.test_short_or_wrong_id_is_refused) ... ok
+test_symbolic_link (test_authenticate.Forgeries.test_symbolic_link) ... ok
+test_missing_campaign_authorization_does_not_create_evidence (test_campaign_governance.CampaignGovernanceTests.test_missing_campaign_authorization_does_not_create_evidence) ... ok
+test_policy_forwards_authorization_and_lineage_to_worker_boundary (test_campaign_governance.CampaignGovernanceTests.test_policy_forwards_authorization_and_lineage_to_worker_boundary) ... ok
+test_promotion_requires_verification_then_authorization_of_the_same_evidence (test_campaign_governance.CampaignGovernanceTests.test_promotion_requires_verification_then_authorization_of_the_same_evidence) ... ok
+test_existing_worktree_file_does_not_satisfy_wrong_commit (test_claim_registry.ClaimRegistryTests.test_existing_worktree_file_does_not_satisfy_wrong_commit) ... ok
+test_extra_generation_refuses (test_verify_release.VerifyReleaseTests.test_extra_generation_refuses) ... ok
+test_invalid_numeric_artifacts_refuse (test_verify_release.VerifyReleaseTests.test_invalid_numeric_artifacts_refuse) ... ok
+test_manifest_has_one_well_formed_record_per_path (test_verify_release.VerifyReleaseTests.test_manifest_has_one_well_formed_record_per_path) ... ok
+test_policy_snapshots_must_match_parent_content (test_verify_release.VerifyReleaseTests.test_policy_snapshots_must_match_parent_content) ... ok
+test_public_snapshot_and_pin (test_verify_release.VerifyReleaseTests.test_public_snapshot_and_pin) ... ok
+test_research_policy_budget_schema (test_verify_release.VerifyReleaseTests.test_research_policy_budget_schema) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 11.230s
+
+OK

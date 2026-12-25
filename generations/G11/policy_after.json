@@ -1,0 +1,17 @@
+{
+  "id": "pol_abd23387",
+  "discovery_budget": 24,
+  "eval_budget": 16,
+  "invention_quota": 3,
+  "accept_margin": 0.0023,
+  "selection_ucb_c": 0.4929,
+  "operator_weights": {
+    "mutate_param": 1.0,
+    "crossover": 0.5,
+    "strategy_switch": 1.1115155102096086,
+    "novelty": 0.4,
+    "local_refine": 0.6
+  },
+  "parent": "pol_704f87a5",
+  "origin": "self_modification"
+}

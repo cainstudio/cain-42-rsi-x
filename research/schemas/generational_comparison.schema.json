@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "generational_comparison.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "generation",
+      "mean_quality"
+    ],
+    "properties": {
+      "generation": {
+        "type": "string"
+      },
+      "mean_quality": {
+        "type": "number"
+      },
+      "ci95_lo": {
+        "type": "number"
+      },
+      "ci95_hi": {
+        "type": "number"
+      }
+    }
+  }
+}

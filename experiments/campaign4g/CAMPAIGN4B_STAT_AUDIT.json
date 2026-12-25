@@ -1,0 +1,72 @@
+{
+  "schema": "rsix.campaign4g.c4b_stat_audit.v1",
+  "date": "2026-12-20",
+  "source": {
+    "dev_trials": "experiments/campaign4b/dev_trials.json",
+    "dev_summary": "experiments/campaign4b/dev_summary.json",
+    "frozen_prereg": "experiments/campaign4b/CAMPAIGN4B_PREREGISTRATION_FROZEN_DEV.json",
+    "frozen_prereg_sha256": "339304da58ed364d444d1adf6db1cd925fb5bc6762e06bea7614b89032bad095"
+  },
+  "n_trials": 40,
+  "recomputed_means": {
+    "base": 0.16257804362534084,
+    "guided": 0.17334139072390892,
+    "random": 0.1570073004061509,
+    "reliability_first": 0.177542314076735
+  },
+  "recomputed_pairs": {
+    "rel_minus_base": {
+      "mean": 0.014964270451394151,
+      "ci95_lo": -0.013054495513219171,
+      "ci95_hi": 0.043202784996320104,
+      "p_one_sided_positive": 0.1495,
+      "p_two_sided_approx": 0.299,
+      "n": 40
+    },
+    "rel_minus_random": {
+      "mean": 0.020535013670584107,
+      "ci95_lo": -0.0034366387190195823,
+      "ci95_hi": 0.04327384263938159,
+      "p_one_sided_positive": 0.0484,
+      "p_two_sided_approx": 0.0968,
+      "n": 40
+    },
+    "guided_minus_random": {
+      "mean": 0.016334090317757993,
+      "ci95_lo": -0.00847632096629985,
+      "ci95_hi": 0.041578258799754846,
+      "p_one_sided_positive": 0.1018,
+      "p_two_sided_approx": 0.2036,
+      "n": 40
+    },
+    "guided_minus_base": {
+      "mean": 0.010763347098568039,
+      "ci95_lo": -0.01368203730277646,
+      "ci95_hi": 0.03522048506923829,
+      "p_one_sided_positive": 0.1941,
+      "p_two_sided_approx": 0.3882,
+      "n": 40
+    },
+    "random_minus_base": {
+      "mean": -0.005570743219189956,
+      "ci95_lo": -0.0267806692505208,
+      "ci95_hi": 0.015114186384021237,
+      "p_one_sided_positive": 0.6869,
+      "p_two_sided_approx": 0.6262000000000001,
+      "n": 40
+    },
+    "rel_minus_guided": {
+      "mean": 0.004200923352826114,
+      "ci95_lo": -0.019346958358759388,
+      "ci95_hi": 0.028977480271919275,
+      "p_one_sided_positive": 0.3651,
+      "p_two_sided_approx": 0.7302,
+      "n": 40
+    }
+  },
+  "discrepancy_note": "Summary p-values are one-sided (positive direction) bootstrap proportions; 95% CIs cross zero for rel-base etc. A one-sided p can be <0.05 in some presentations while two-sided 95% CI crosses zero \u2014 not a contradiction. Report both; do not call significant from one-sided p alone when CI crosses zero and prereg did not fix one-sided primary.",
+  "promotion": {
+    "promoted": 17,
+    "rejected": 23
+  }
+}

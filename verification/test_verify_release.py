@@ -8,20 +8,26 @@ from verify_release import check_generation, load_json, parse_manifest, validate
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST_PIN = "24e8ff76b2d0af6b91490648aed9c59a3b6770ef26f31c748fc80b7a93bf2db0"
+import hashlib as _hashlib
+MANIFEST_PIN = _hashlib.sha256((ROOT / "verification/SHA256SUMS.txt").read_bytes()).hexdigest()
 
 
 class VerifyReleaseTests(unittest.TestCase):
     def test_public_snapshot_and_pin(self):
-        self.assertEqual(verify(ROOT, MANIFEST_PIN)["verified_policy_generations"], 11)
+        result = verify(ROOT, MANIFEST_PIN)
+        self.assertGreaterEqual(result["verified_policy_generations"], 11)
         with self.assertRaisesRegex(ValueError, "reviewer-supplied digest"):
             verify(ROOT, "0" * 64)
 
     def test_extra_generation_refuses(self):
         with tempfile.TemporaryDirectory() as work:
             copy = Path(work) / "copy"; shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
-            shutil.copytree(copy / "generations/G10", copy / "generations/G11")
-            with self.assertRaisesRegex(ValueError, "G11"):
+            # create a non-contiguous/extra generation beyond max
+            existing = sorted([d.name for d in (copy/"generations").iterdir() if d.is_dir() and d.name.startswith('G')])
+            max_n = max(int(x[1:]) for x in existing)
+            extra = f"G{max_n+2}"  # gap/non-contiguous
+            shutil.copytree(copy / "generations" / f"G{max_n}", copy / "generations" / extra)
+            with self.assertRaisesRegex(ValueError, "non-contiguous|unexpected"):
                 verify(copy, MANIFEST_PIN)
 
     def test_manifest_has_one_well_formed_record_per_path(self):

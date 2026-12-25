@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "errors": [],
+  "reproduced": {
+    "G0-G5": {
+      "files_written": 118,
+      "identical": 118
+    },
+    "G6-G10": {
+      "files_written": 82,
+      "identical": 82
+    }
+  },
+  "not_regenerated": {
+    "files": 250,
+    "folders": {
+      "experiments/baseline_snapshot": 135,
+      "experiments/higher_order_protocol_2026-12-20": 84,
+      "experiments/higher_order_rerun_2026-12-20": 20,
+      "experiments/ps1_objective_repair": 1,
+      "experiments/second_order_correction_2026-12-23": 5,
+      "inventions/INVENTION_PROVENANCE.md": 1,
+      "reports/ACCEPTANCE_MATRIX.md": 1,
+      "reports/PLATEAU_DIAGNOSIS.md": 1,
+      "reports/PS1_OBJECTIVE_REPAIR_REPORT.md": 1,
+      "results/statistics": 1
+    }
+  }
+}

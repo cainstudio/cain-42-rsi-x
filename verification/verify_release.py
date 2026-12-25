@@ -10,7 +10,7 @@ import re
 
 
 MANIFEST = "verification/SHA256SUMS.txt"
-GENERATION_COUNT = 11
+MIN_GENERATION_COUNT = 11  # G0-G10 required baseline
 SNAPSHOTS = ("lineage", "policy_before", "policy_after", "config", "mechanism")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 
@@ -105,8 +105,31 @@ def verify(root, expected):
     if not hmac.compare_digest(hashlib.sha256(raw).hexdigest(), expected):
         raise ValueError("manifest does not match the reviewer-supplied digest")
     entries = parse_manifest(raw)
+    # Determine generation count from actual present dirs, but require at least G0-G10.
+    listed = {PurePosixPath(n).parts[1] for n in entries if n.startswith("generations/")}
+    present = {p.name for p in (root / "generations").iterdir() if p.is_dir()}
+    gen_names = listed | present
+    gen_nums = []
+    for name in gen_names:
+        if not name.startswith("G") or not name[1:].isdigit():
+            raise ValueError(f"unexpected generation: {name}")
+        gen_nums.append(int(name[1:]))
+    if not gen_nums:
+        raise ValueError("no generations found")
+    generation_count = max(gen_nums) + 1
+    if generation_count < MIN_GENERATION_COUNT:
+        raise ValueError(f"expected at least G0-G{MIN_GENERATION_COUNT-1}")
+    expected_names = {f"G{g}" for g in range(generation_count)}
+    if unexpected := (gen_names - expected_names):
+        raise ValueError(f"unexpected generation: {', '.join(sorted(unexpected))}")
+    # Ensure contiguous 0..N
+    if set(gen_nums) != set(range(generation_count)):
+        raise ValueError(f"non-contiguous generations: {sorted(gen_nums)}")
+
+    # Require manifest coverage for G0-G10 at minimum; also require coverage for any
+    # additional generations that are present (no unverified generation snapshots).
     required = {f"generations/G{g}/{name}.json"
-                for g in range(GENERATION_COUNT) for name in SNAPSHOTS}
+                for g in range(generation_count) for name in SNAPSHOTS}
     if missing := required - entries.keys():
         raise ValueError(f"manifest does not cover required snapshots: {', '.join(sorted(missing))}")
     for name, digest in entries.items():
@@ -114,17 +137,13 @@ def verify(root, expected):
             got = hashlib.file_digest(stream, "sha256").hexdigest()
         if not hmac.compare_digest(got, digest):
             raise ValueError(f"digest mismatch: {name}")
-    listed = {PurePosixPath(n).parts[1] for n in entries if n.startswith("generations/")}
-    present = {p.name for p in (root / "generations").iterdir()}
-    if unexpected := (listed | present) - {f"G{g}" for g in range(GENERATION_COUNT)}:
-        raise ValueError(f"unexpected generation: {', '.join(sorted(unexpected))}")
     preceding = None
-    for g in range(GENERATION_COUNT):
+    for g in range(generation_count):
         loaded = [load_json(regular_file(root, f"generations/G{g}/{name}.json")) for name in SNAPSHOTS]
         check_generation(g, *loaded, preceding)
         preceding = loaded[0], loaded[2]
     return {"ok": True, "manifest_sha256": expected, "verified_entries": len(entries),
-            "verified_policy_generations": GENERATION_COUNT}
+            "verified_policy_generations": generation_count}
 
 
 def main():

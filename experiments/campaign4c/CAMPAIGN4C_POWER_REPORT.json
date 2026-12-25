@@ -1,0 +1,9 @@
+{
+  "schema": "rsix.campaign4c.power.v1",
+  "alpha_one_sided": 0.05,
+  "power": 0.8,
+  "reference_sd": 0.0715,
+  "mde": 0.02,
+  "required_n_paired_trials": 80,
+  "note": "Reused from frozen C4B dev SD; recalculate before confirmatory freeze."
+}

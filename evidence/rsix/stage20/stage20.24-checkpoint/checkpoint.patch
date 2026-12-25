@@ -1,0 +1,3357 @@
+diff --git a/.github/workflows/evidence-registry-validation.yml b/.github/workflows/evidence-registry-validation.yml
+index 3c012f51adaed562d4bcb5b464e40aaea1533b29..9d9ab5110d36fa8e50f026fe3b086dfa169ce022 100644
+--- a/.github/workflows/evidence-registry-validation.yml
++++ b/.github/workflows/evidence-registry-validation.yml
+@@ -9,11 +9,28 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v4
++        with:
++          fetch-depth: 0
+       - uses: actions/setup-python@v5
+         with:
+           python-version: '3.11'
+       - name: Validate claim registry bindings
+         run: python3 evidence/validate_registry.py
++      - name: Verify the captured Stage 20.24 worker receipt offline
++        run: |
++          cd verification/stage20_24/results
++          sha256sum -c SHA256SUMS
++          python3 -I -B ../../receipt_verifier.py --bundle bundle.json --expectations expectations.json
++      - name: Run the 20 offline receipt regressions
++        run: |
++          python3 -I -B verification/stage20_24/reproduce.py --offline --output "$RUNNER_TEMP/rsix-receipt-tests"
++          (cd "$RUNNER_TEMP/rsix-receipt-tests" && sha256sum -c SHA256SUMS)
++      - name: Preserve offline receipt test results
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: rsix-offline-receipt-tests
++          path: ${{ runner.temp }}/rsix-receipt-tests/
+       - name: Recompute stored stats (no new observations)
+         run: python3 verification/research/reproduce_stats.py
+       - name: Run offline verifier
+diff --git a/.github/workflows/release-evidence.yml b/.github/workflows/release-evidence.yml
+index 45162519562bb132dc0cc5dd37bf57909cf491c2..e8514953eceba4f614f4d3cd0a177e931d5391a3 100644
+--- a/.github/workflows/release-evidence.yml
++++ b/.github/workflows/release-evidence.yml
+@@ -20,7 +20,7 @@ jobs:
+           fetch-depth: 0
+       - name: Check pinned manifest and policy snapshots
+         run: |
+-          python3 -B verification/verify_release.py --manifest-sha256 cfe731e42abaa58c939797c58d5539664fb7f3da5a895e11bdaa68bc52467026
++          python3 -B verification/verify_release.py --manifest-sha256 d2cdccf6cd2636a3ca36292a4b1e0b1fd797c0869ae52df86f11b40d652f5b12
+           python3 -B -m unittest discover -s verification -p 'test_*.py' -v
+       - name: Quick verify, forgeries and both campaigns run again
+         run: bash quick_verify.sh --commit "$(git rev-parse HEAD)"
+diff --git a/evidence/GITHUB_WIDE_RSI_X_PUBLICATION_REPORT.md b/evidence/GITHUB_WIDE_RSI_X_PUBLICATION_REPORT.md
+index fcbaead3cfdcbf08f8a09754ea9125464d6058dc..f33209831d32a278970d9fe7d1eacc42958c9161 100644
+--- a/evidence/GITHUB_WIDE_RSI_X_PUBLICATION_REPORT.md
++++ b/evidence/GITHUB_WIDE_RSI_X_PUBLICATION_REPORT.md
+@@ -1,34 +1,33 @@
+-# GitHub-wide RSI-X Publication Report
++# Stage 20.24 publication report
+ 
+-## Canonical (authoritative)
+-- Repo: https://github.com/cainstudio/cain-42-rsi-x
+-- Branch: `audit/stage20.14-local-hardening`
+-- Pinned commit: `f2698b8097ef81dc9fcaf2b81dc0e85ee633414a`
+-- URL: https://github.com/cainstudio/cain-42-rsi-x/tree/audit/stage20.14-local-hardening
+-- CI (all SUCCESS on pinned commit): verify-evidence 51668166295, evidence-registry-validation 51668166482, pinned-release-evidence 51668166300
++The [RSI-X Stage 20.24 index](RSI_X_STAGE20_24_INDEX.md) is authoritative.
++The [repository inventory](github_repository_inventory.json) records
++public repository metadata and source-grounded entries. The
++[publication ledger](github_wide_publication_ledger.json) records actual
++pushes, commits and CI separately; a proposal is not a publication.
++This checkpoint does not inherit GitHub Actions results from a prior
++commit or use canonical CI to verify any related repository.
+ 
+-## What was published (canonical)
+-- Hardened closed-loop execution boundary (sandbox + worker + bwrap + seccomp deny-list + NO_NEW_PRIVS + uid/gid 65534 + mandatory fail-closed isolation gate)
+-- Execution receipt schema/hash + offline receipt verifier
+-- 56-case adversarial matrix (local, executable)
+-- Claim registry + investor evidence manifest (commit/hash bound)
+-- Research/scientist bundle + access policy
+-- Verification reports / SHA256SUMS
++The source discovery found the investor-facing `EVIDENCE.md` and
++`make_evidence.py` in `CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW`.
++Its declared homepage is `cainstudio.online`; the Pages API did not
++confirm that deployment. Two separate portal source trees load their
++own static evidence feeds. `mcpgate.online` and `clawx.click` are
++discovery clues, not proven dependencies or delivery endpoints. No
++portal deployment, runtime integration or refreshed dataset is claimed.
+ 
+-## Related repos (cross-reference recommended; not modified)
+-- https://github.com/cainstudio/cain43-rsi-improver-001 (B_direct_rsi_dependency) — PATCH_PREPARED_NOT_PUSHED
+-- https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW (D_public_research_disclosure) — PATCH_PREPARED_NOT_PUSHED
+-- https://github.com/cainstudio/cainstudio (D_public_research_disclosure) — PATCH_PREPARED_NOT_PUSHED
+-- https://github.com/cainstudio/cain-42-agi-rsi-portal (D_public_research_disclosure) — PATCH_PREPARED_NOT_PUSHED
+-- https://github.com/cainstudio/cain-42-independent-review (C_verification_dependency) — PATCH_PREPARED_NOT_PUSHED
+-- https://github.com/cainstudio/cain42-mcpgate-core (B_governance_enforcement_dependency) — PATCH_PREPARED_NOT_PUSHED
+-- https://github.com/cainstudio/cain-42-mcpgate (B_governance_enforcement_dependency) — PATCH_PREPARED_NOT_PUSHED
++[Grokbot Scan 10](https://github.com/cainstudio/cain-42-rsi-x/blob/6ad76a799bbc91ddc2c0c8afbce2683657a1386a/evidence/GROKBOT_SCAN_10_ATTESTATION.md)
++reports certification of reproducibility and evidence/release integrity
++for the audited revisions, including RSI-X `main@e49e58d`. It expressly
++does not cover this audit branch, public-library security or the overall
++release. CAIN has not verified the signature archive. Neither that
++attestation nor these local tests establish external trust for Stage 20.24.
+ 
+-## Not modified
+-- 41 other org repos not materially related to this RSI-X evidence increment (no spam/overwrite).
+-
+-## Limitations
+-- External cryptographic trust anchor: NOT ESTABLISHED.
+-- Grokbot Scan 10 (2026-12-24, external AI auditor): C1 reproducibility CERTIFIED, C2 evidence/release integrity CERTIFIED (scope-limited; audited commits only; this branch not covered). C3/Overall NOT CERTIFIED. Signatures NOT VERIFIED BY CAIN.
+-- Independent external security audit of this branch: NOT PERFORMED.
+-- Scientific RSI / AGI / Level E: NOT ESTABLISHED. Independent external scientific replications: 0.
++The historical 56-case matrix remains immutable and is reported as an
++archived result. New acceptance is 20 receipt tests and 13 gate tests on
++a clean-clone fixture. The runtime evidence does not establish a CAIN
++production authorization/adoption connection or independent assessment.
++AGI, scientific RSI, Level E, and the external cryptographic trust
++anchor are not established. Independent external scientific replications
++are zero; no independent external security audit of this boundary has
++been performed.
+diff --git a/evidence/RSI_X_STAGE20_24_INDEX.md b/evidence/RSI_X_STAGE20_24_INDEX.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..426cf34867e628acc30b147b4b2deb9cb24b0b9b
+--- /dev/null
++++ b/evidence/RSI_X_STAGE20_24_INDEX.md
+@@ -0,0 +1,24 @@
++# RSI-X Stage 20.24 evidence
++
++The canonical implementation is
++[`cainstudio/cain-42-rsi-x`](https://github.com/cainstudio/cain-42-rsi-x).
++The [implementation revision](https://github.com/cainstudio/cain-42-rsi-x/tree/d589dc76c09eac4165a23103ffacedc53150b41b)
++and [clean-clone evidence revision](https://github.com/cainstudio/cain-42-rsi-x/tree/b7e9da6b7b3f455bb1780ab75a14e4ba9f56a652)
++are distinct.
++
++| Evidence | Immutable artifact |
++|---|---|
++| Existing experimental loop and adoption logic | [`run_rsix.py`](https://github.com/cainstudio/cain-42-rsi-x/blob/9393ea42980fba1489f5bd2ff7eeb1f3bbfe8835/run_rsix.py) |
++| Worker controls and profile schema | [`isolation.py`](https://github.com/cainstudio/cain-42-rsi-x/blob/d589dc76c09eac4165a23103ffacedc53150b41b/improver/invention_engine/isolation.py), [`profiles.json`](https://github.com/cainstudio/cain-42-rsi-x/blob/d589dc76c09eac4165a23103ffacedc53150b41b/verification/stage20_24/profiles.json) |
++| Receipt producer and offline verifier | [`security_profile.py`](https://github.com/cainstudio/cain-42-rsi-x/blob/d589dc76c09eac4165a23103ffacedc53150b41b/improver/evaluation_engine/security_profile.py), [`receipt_verifier.py`](https://github.com/cainstudio/cain-42-rsi-x/blob/d589dc76c09eac4165a23103ffacedc53150b41b/verification/receipt_verifier.py) |
++| 20 receipt tests, 13 gate tests, runtime capture and digests | [`results/`](https://github.com/cainstudio/cain-42-rsi-x/tree/b7e9da6b7b3f455bb1780ab75a14e4ba9f56a652/verification/stage20_24/results) |
++| Reproduction and bounded claims | [`README.md`](https://github.com/cainstudio/cain-42-rsi-x/blob/d589dc76c09eac4165a23103ffacedc53150b41b/verification/stage20_24/README.md) |
++| Historical, archived 56-case matrix | [`adversarial_matrix.json`](https://github.com/cainstudio/cain-42-rsi-x/blob/9393ea42980fba1489f5bd2ff7eeb1f3bbfe8835/verification/security/results/adversarial_matrix.json) |
++| Claim registry and scientific limitations | [`claim_registry.json`](https://github.com/cainstudio/cain-42-rsi-x/blob/a040e5128a6fefd4ca2e26275311d69bee3af8ee/evidence/claim_registry.json), [`LIMITATIONS.md`](https://github.com/cainstudio/cain-42-rsi-x/blob/9393ea42980fba1489f5bd2ff7eeb1f3bbfe8835/LIMITATIONS.md) |
++| Source and evidence inventory | [`evidence_inventory.json`](https://github.com/cainstudio/cain-42-rsi-x/blob/b7e9da6b7b3f455bb1780ab75a14e4ba9f56a652/verification/stage20_24/evidence_inventory.json) |
++| Publication and related repositories | [`github_wide_publication_ledger.json`](github_wide_publication_ledger.json), [`GITHUB_WIDE_RSI_X_PUBLICATION_REPORT.md`](GITHUB_WIDE_RSI_X_PUBLICATION_REPORT.md) |
++
++The receipt fixture verifies local runtime observations and binding,
++not independent security certification, production adoption or scientific
++RSI. Historical observations, preregistrations, and negative findings
++remain unchanged.
+diff --git a/evidence/claim_registry.json b/evidence/claim_registry.json
+index 05424eeb486088287a03244e6913d63c4587ce27..721790c31ffb8f31f5a88b04d4811770870cdcf5 100644
+--- a/evidence/claim_registry.json
++++ b/evidence/claim_registry.json
+@@ -45,16 +45,16 @@
+     },
+     {
+       "claim_id": "C-002",
+-      "claim_text": "Candidate program evaluation uses hardened AST sandbox (no ambient builtins, allowlisted attrs/nodes, timeout, fail-closed).",
++      "claim_text": "Candidate source is validated without execution; the AST restrictions, restricted builtins and per-task timeout are defense in depth inside the isolated worker.",
+       "claim_category": "security",
+       "claim_status": "IMPLEMENTED",
+       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+-      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
++      "commit": "d589dc76c09eac4165a23103ffacedc53150b41b",
+       "artifact_path": "improver/invention_engine/sandbox.py",
+-      "artifact_sha256": "6db38011559381b24ac40ae877e1750b2d63cfa42425fd33f511ed9479322584",
++      "artifact_sha256": "7d822381928572056c90c32a69f902eb1956b90da90706863b2b457a75b47c15",
+       "verification_level": "L1",
+       "verification_command": null,
+-      "verification_result": "Source inspected locally.",
++      "verification_result": "Source inspected; benign worker fixture reproduced.",
+       "verification_timestamp": null,
+       "known_limitations": [
+         "AST sandbox is defense-in-depth, not formal proof"
+@@ -62,22 +62,21 @@
+     },
+     {
+       "claim_id": "C-003",
+-      "claim_text": "Program candidate evaluation uses subprocess worker (bwrap: unshare net/pid/user, uid/gid 65534, disable-userns, ro-binds), env stripping, rlimits, seccomp deny-list + NO_NEW_PRIVS required in bwrap path, JSON-only fail-closed.",
++      "claim_text": "A clean clone reproduced the mandatory hardened worker and offline v2 receipt checks: 20 receipt regressions and 13 gate regressions passed.",
+       "claim_category": "security",
+       "claim_status": "VERIFIED_LOCAL",
+       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+-      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+-      "artifact_path": "improver/evaluation_engine/evaluator.py",
+-      "artifact_sha256": "4e5f1e4d9c63698ac8ecd10aabda6cedd5cc2b2be7ca9d7a3153c9fae200ad51",
+-      "verification_level": "L2",
+-      "verification_command": "python3 - <<'PY' ... evaluate_mechanism smoke + adversarial smokes",
+-      "verification_result": "Local smoke passed; uid/gid 65534 observed; seccomp required in bwrap path; missing-bwrap fail-closed gate observed; execution receipt hash verified by offline receipt_verifier.",
++      "commit": "b7e9da6b7b3f455bb1780ab75a14e4ba9f56a652",
++      "artifact_path": "verification/stage20_24/results/results.json",
++      "artifact_sha256": "522e44e39ca5a44cc64eff50452272d3d619b99bcf272a5301bad20aaa0dc6a1",
++      "verification_level": "L3",
++      "verification_command": "python3 -I -B verification/stage20_24/reproduce.py --output /absolute/new/output-directory",
++      "verification_result": "33/33; benign worker accepted only after observed namespace, identity, resource-limit, and seccomp readiness.",
+       "verification_timestamp": "2026-12-24T21:08:45Z",
+       "known_limitations": [
+-        "Seccomp is deny-list (not allow-list)",
+-        "Host/container runtime is root (worker unprivileged in bwrap namespace only)",
+-        "bwrap fallback weaker if unavailable; policy gate not fully formalized",
+-        "No independent certification"
++        "One Linux host; deny-list defense in depth.",
++        "Buffered protocol and fixture fault injection are not external certification.",
++        "No independent external trust anchor or production adoption authorization was demonstrated."
+       ]
+     },
+     {
+@@ -103,7 +102,7 @@
+       "claim_category": "verification",
+       "claim_status": "VERIFIED_LOCAL",
+       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+-      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
++      "commit": "a259809e49791e3b94bfe95dcf457a57636f8f45",
+       "artifact_path": "verification/security/results/adversarial_matrix.json",
+       "artifact_sha256": "dab70ee55fb7c1b0dae92132e2e5063b4d87e2411386f5ffcbe9ed6329cd2c8a",
+       "verification_level": "L2",
+@@ -156,7 +155,7 @@
+       "claim_category": "trust",
+       "claim_status": "NOT_ESTABLISHED",
+       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+-      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
++      "commit": "6ad76a799bbc91ddc2c0c8afbce2683657a1386a",
+       "artifact_path": "verification/public-audit/KNOWN_LIMITATIONS.md",
+       "artifact_sha256": "5f7af1734e14d7395a5f60fc78b1f3a164b6133494cfaf0ee6371bca63cb3565",
+       "verification_level": "L0",
+@@ -174,7 +173,7 @@
+       "claim_category": "audit",
+       "claim_status": "NOT_PERFORMED",
+       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+-      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
++      "commit": "6ad76a799bbc91ddc2c0c8afbce2683657a1386a",
+       "artifact_path": "verification/public-audit/KNOWN_LIMITATIONS.md",
+       "artifact_sha256": "5f7af1734e14d7395a5f60fc78b1f3a164b6133494cfaf0ee6371bca63cb3565",
+       "verification_level": "L0",
+@@ -245,7 +244,7 @@
+       "claim_category": "science",
+       "claim_status": "DOCUMENTED",
+       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+-      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
++      "commit": "6ad76a799bbc91ddc2c0c8afbce2683657a1386a",
+       "artifact_path": "verification/public-audit/CLAIM_REGISTRY.md",
+       "artifact_sha256": "e21d5087dfb2d5ec59fd48dd9df3c5926c0c04fb66ce9bf9395d405b81b2d723",
+       "verification_level": "L0",
+@@ -262,7 +261,7 @@
+       "claim_category": "audit",
+       "claim_status": "VERIFIED_LOCAL",
+       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+-      "commit": "f2698b8097ef81dc9fcaf2b81dc0e85ee633414a",
++      "commit": "6ad76a799bbc91ddc2c0c8afbce2683657a1386a",
+       "artifact_path": "evidence/GROKBOT_SCAN_10_ATTESTATION.md",
+       "artifact_sha256": "a7bdf566824130054d0fc4f5c4469d63da5848ff2232908d68c15be6fcd6e2fc",
+       "verification_level": "L2",
+diff --git a/evidence/github_repository_inventory.json b/evidence/github_repository_inventory.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..6f06007ec2738b73f833c798d50612237abbaaf1
+--- /dev/null
++++ b/evidence/github_repository_inventory.json
+@@ -0,0 +1,153 @@
++{
++  "schema": "rsix.repository-inventory.v1",
++  "public_metadata_records_scanned": 1030,
++  "repositories_with_targeted_relationship_review": 13,
++  "scope": "GitHub public repository metadata, GitHub code index and targeted pinned source review. Repositories not shortlisted were not exhaustively audited or proven unrelated. Private repository details not included.",
++  "entries": [
++    {
++      "repository": "https://github.com/cainstudio/cain-42-rsi-x",
++      "classification": "A",
++      "default_branch": "main",
++      "head": "e49e58dd679c0f1297c8a4c00f3d167e4bae0f54",
++      "relationship": "Canonical implementation and Stage 20.24 artifacts",
++      "evidence": "https://github.com/cainstudio/cain-42-rsi-x/blob/d589dc76c09eac4165a23103ffacedc53150b41b/verification/stage20_24/README.md",
++      "publication_action": "canonical evidence release",
++      "publication_status": "BLOCKED",
++      "ci_status": "NOT_RUN",
++      "relevant_branch": "audit/stage20.14-local-hardening",
++      "relevant_head": "9393ea42980fba1489f5bd2ff7eeb1f3bbfe8835"
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain43-rsi-improver-001",
++      "classification": "D",
++      "default_branch": "main",
++      "head": "7be4c382d9413a986e98c0864e69eef47ccbc281",
++      "relationship": "Adjacent RSI research and local rsi-x tree; no runtime dependency verified",
++      "evidence": "https://github.com/cainstudio/cain43-rsi-improver-001/blob/7be4c382d9413a986e98c0864e69eef47ccbc281/RSI_X_EVIDENCE_INDEX.md",
++      "publication_action": "proposal: commit-pinned documentation cross-reference",
++      "publication_status": "BLOCKED",
++      "ci_status": "NOT_RUN"
++    },
++    {
++      "repository": "https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW",
++      "classification": "D",
++      "default_branch": "main",
++      "head": "1ad5476b0be61d7656005fe8aee8c2100614ba67",
++      "relationship": "Investor-facing evidence source; homepage points to cainstudio.online; deployment not verified",
++      "evidence": "https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/1ad5476b0be61d7656005fe8aee8c2100614ba67/EVIDENCE.md",
++      "publication_action": "proposal: commit-pinned documentation cross-reference",
++      "publication_status": "BLOCKED",
++      "ci_status": "NOT_RUN"
++    },
++    {
++      "repository": "https://github.com/cainstudio/cainstudio",
++      "classification": "D",
++      "default_branch": "main",
++      "head": "eba379f4d4ae1b1d15b259e43c22436e3ac664cb",
++      "relationship": "Organization profile identifies the RSI-X evidence hub",
++      "evidence": "https://github.com/cainstudio/cainstudio/blob/eba379f4d4ae1b1d15b259e43c22436e3ac664cb/README.md",
++      "publication_action": "proposal: commit-pinned documentation cross-reference",
++      "publication_status": "BLOCKED",
++      "ci_status": "NOT_RUN"
++    },
++    {
++      "repository": "https://github.com/cainstudio/.github",
++      "classification": "D",
++      "default_branch": "main",
++      "head": "557c6f44f0a5fb4104d9ea3d19458670a3e9e9a0",
++      "relationship": "Organization profile points to Superorganism, not a direct RSI-X integration",
++      "evidence": "https://github.com/cainstudio/.github/blob/557c6f44f0a5fb4104d9ea3d19458670a3e9e9a0/profile/README.md",
++      "publication_action": "no change: redundant disclosure surface",
++      "publication_status": "NOT_APPLICABLE",
++      "ci_status": "NOT_RUN"
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-agi-rsi-portal",
++      "classification": "D",
++      "default_branch": "main",
++      "head": "72e52f762eb729a01ee91ac195bac8dd21b993ab",
++      "relationship": "Separate local evidence feed; no direct runtime coupling verified",
++      "evidence": "https://github.com/cainstudio/cain-42-agi-rsi-portal/blob/72e52f762eb729a01ee91ac195bac8dd21b993ab/app.js",
++      "publication_action": "proposal: disclosure cross-reference without editing portal data",
++      "publication_status": "BLOCKED",
++      "ci_status": "NOT_RUN"
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain42-rsi-portal",
++      "classification": "D",
++      "default_branch": "main",
++      "head": "90de184188985b3d1e0c4a3ca716d564c27a7371",
++      "relationship": "Separate KSR-83-oriented evidence feed; no direct runtime coupling verified",
++      "evidence": "https://github.com/cainstudio/cain42-rsi-portal/blob/90de184188985b3d1e0c4a3ca716d564c27a7371/app.js",
++      "publication_action": "proposal: disclosure cross-reference without editing portal data",
++      "publication_status": "BLOCKED",
++      "ci_status": "NOT_RUN"
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-independent-review",
++      "classification": "C",
++      "default_branch": "main",
++      "head": "60bc1e4ed0326ad7c42654583d47c7b47ed8c474",
++      "relationship": "Independent review resources; no Stage 20.24 verification established",
++      "evidence": "https://github.com/cainstudio/cain-42-independent-review/blob/60bc1e4ed0326ad7c42654583d47c7b47ed8c474/README.md",
++      "publication_action": "no change: preserve independent evidence and do not imply endorsement",
++      "publication_status": "NOT_APPLICABLE",
++      "ci_status": "NOT_RUN"
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-mcpgate",
++      "classification": "B",
++      "default_branch": "main",
++      "head": "6b8de27d30b0e71e7590061737e6261a504629ec",
++      "relationship": "Adjacent permission layer, public repository contains evidence rather than product code",
++      "evidence": "https://github.com/cainstudio/cain-42-mcpgate/blob/6b8de27d30b0e71e7590061737e6261a504629ec/README.md",
++      "publication_action": "no change: no verified live RSI-X dependency",
++      "publication_status": "NOT_APPLICABLE",
++      "ci_status": "NOT_RUN"
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain42-mcpgate-core",
++      "classification": "B",
++      "default_branch": "main",
++      "head": "df108a0501554aef86984d86805d994a5b309204",
++      "relationship": "Public MCP decision and execution receipt layer",
++      "evidence": "https://github.com/cainstudio/cain42-mcpgate-core/blob/df108a0501554aef86984d86805d994a5b309204/docs/receipts.md",
++      "publication_action": "no change: no verified live RSI-X dependency",
++      "publication_status": "NOT_APPLICABLE",
++      "ci_status": "NOT_RUN"
++    },
++    {
++      "repository": "https://github.com/cainstudio/CAIN-42-Superorganism",
++      "classification": "D",
++      "default_branch": "main",
++      "head": "29528b2219955879a86f2d6b162abbac880556ad",
++      "relationship": "Related ecosystem evidence ledger",
++      "evidence": "https://github.com/cainstudio/CAIN-42-Superorganism/blob/29528b2219955879a86f2d6b162abbac880556ad/RSI_EVIDENCE_LEDGER.md",
++      "publication_action": "proposal: evidence-only cross-reference",
++      "publication_status": "BLOCKED",
++      "ci_status": "NOT_RUN"
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain42-lsd-large-scale-discovery",
++      "classification": "D",
++      "default_branch": "main",
++      "head": "3d2929cc9fdb466721cc7d576a5d0bb2ae873885",
++      "relationship": "References an RSI-X research run, not this worker",
++      "evidence": "https://github.com/cainstudio/cain42-lsd-large-scale-discovery/blob/3d2929cc9fdb466721cc7d576a5d0bb2ae873885/REPORT.md",
++      "publication_action": "no change: archived pointer needs separate historical provenance",
++      "publication_status": "NOT_APPLICABLE",
++      "ci_status": "NOT_RUN"
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-heartforge",
++      "classification": "D",
++      "default_branch": "main",
++      "head": "38efb11803a91fd4fbc9af3cd1bf185075910bcf",
++      "relationship": "Related research index; no runtime integration verified",
++      "evidence": "https://github.com/cainstudio/cain-42-heartforge/blob/38efb11803a91fd4fbc9af3cd1bf185075910bcf/CAIN42_RESEARCH_INDEX.md",
++      "publication_action": "no change: scope limited to standalone RSI-X evidence",
++      "publication_status": "NOT_APPLICABLE",
++      "ci_status": "NOT_RUN"
++    }
++  ]
++}
+diff --git a/evidence/github_wide_publication_ledger.json b/evidence/github_wide_publication_ledger.json
+index 4bf9bd8c0d27edfab51ad779ca746b9dd29832c9..643589610c5208e95bfa02819a1a72c9d38dc2c2 100644
+--- a/evidence/github_wide_publication_ledger.json
++++ b/evidence/github_wide_publication_ledger.json
+@@ -1,69 +1,189 @@
+ {
+-  "version": "1.0.0",
+-  "generated_at": "2026-12-24T21:26:35Z",
+-  "canonical": {
+-    "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+-    "branch": "audit/stage20.14-local-hardening",
+-    "commit": "f2698b8097ef81dc9fcaf2b81dc0e85ee633414a"
+-  },
+-  "note": "Canonical RSI-X repo is authoritative. Other repos listed as cross-reference recommended; not modified to avoid overwriting independent repo content. No unrelated repos modified.",
++  "schema": "rsix.publication-ledger.v2",
++  "canonical_evidence_commit": "b7e9da6b7b3f455bb1780ab75a14e4ba9f56a652",
++  "canonical_branch": "audit/stage20.14-local-hardening",
+   "entries": [
+     {
+-      "repo": "cain-42-rsi-x",
+-      "url": "https://github.com/cainstudio/cain-42-rsi-x",
+-      "classification": "A_canonical_implementation",
+-      "action": "PUBLISHED_CANONICAL_EVIDENCE",
+-      "status": "PUBLISHED_AND_VERIFIED"
++      "repository": "https://github.com/cainstudio/cain-42-rsi-x",
++      "classification": "A",
++      "action": "canonical evidence release",
++      "files": [],
++      "commit": null,
++      "push_confirmed": false,
++      "tests": [],
++      "ci_runs": [],
++      "status": "BLOCKED",
++      "blockers": [
++        "Publication not yet performed; verify branch heads before any push."
++      ]
+     },
+     {
+-      "repo": "cain43-rsi-improver-001",
+-      "url": "https://github.com/cainstudio/cain43-rsi-improver-001",
+-      "classification": "B_direct_rsi_dependency",
+-      "action": "CROSS_REFERENCE_RECOMMENDED",
+-      "status": "PATCH_PREPARED_NOT_PUSHED"
++      "repository": "https://github.com/cainstudio/cain43-rsi-improver-001",
++      "classification": "D",
++      "action": "proposal: commit-pinned documentation cross-reference",
++      "files": [],
++      "commit": null,
++      "push_confirmed": false,
++      "tests": [],
++      "ci_runs": [],
++      "status": "BLOCKED",
++      "blockers": [
++        "Publication not yet performed; verify branch heads before any push."
++      ]
+     },
+     {
+-      "repo": "CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW",
+-      "url": "https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW",
+-      "classification": "D_public_research_disclosure",
+-      "action": "CROSS_REFERENCE_RECOMMENDED",
+-      "status": "PATCH_PREPARED_NOT_PUSHED"
++      "repository": "https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW",
++      "classification": "D",
++      "action": "proposal: commit-pinned documentation cross-reference",
++      "files": [],
++      "commit": null,
++      "push_confirmed": false,
++      "tests": [],
++      "ci_runs": [],
++      "status": "BLOCKED",
++      "blockers": [
++        "Publication not yet performed; verify branch heads before any push."
++      ]
+     },
+     {
+-      "repo": "cainstudio",
+-      "url": "https://github.com/cainstudio/cainstudio",
+-      "classification": "D_public_research_disclosure",
+-      "action": "CROSS_REFERENCE_RECOMMENDED",
+-      "status": "PATCH_PREPARED_NOT_PUSHED"
++      "repository": "https://github.com/cainstudio/cainstudio",
++      "classification": "D",
++      "action": "proposal: commit-pinned documentation cross-reference",
++      "files": [],
++      "commit": null,
++      "push_confirmed": false,
++      "tests": [],
++      "ci_runs": [],
++      "status": "BLOCKED",
++      "blockers": [
++        "Publication not yet performed; verify branch heads before any push."
++      ]
+     },
+     {
+-      "repo": "cain-42-agi-rsi-portal",
+-      "url": "https://github.com/cainstudio/cain-42-agi-rsi-portal",
+-      "classification": "D_public_research_disclosure",
+-      "action": "CROSS_REFERENCE_RECOMMENDED",
+-      "status": "PATCH_PREPARED_NOT_PUSHED"
++      "repository": "https://github.com/cainstudio/.github",
++      "classification": "D",
++      "action": "no change: redundant disclosure surface",
++      "files": [],
++      "commit": null,
++      "push_confirmed": false,
++      "tests": [],
++      "ci_runs": [],
++      "status": "NOT_APPLICABLE",
++      "blockers": [
++        "no change: redundant disclosure surface"
++      ]
+     },
+     {
+-      "repo": "cain-42-independent-review",
+-      "url": "https://github.com/cainstudio/cain-42-independent-review",
+-      "classification": "C_verification_dependency",
+-      "action": "CROSS_REFERENCE_RECOMMENDED",
+-      "status": "PATCH_PREPARED_NOT_PUSHED"
++      "repository": "https://github.com/cainstudio/cain-42-agi-rsi-portal",
++      "classification": "D",
++      "action": "proposal: disclosure cross-reference without editing portal data",
++      "files": [],
++      "commit": null,
++      "push_confirmed": false,
++      "tests": [],
++      "ci_runs": [],
++      "status": "BLOCKED",
++      "blockers": [
++        "Publication not yet performed; verify branch heads before any push."
++      ]
+     },
+     {
+-      "repo": "cain42-mcpgate-core",
+-      "url": "https://github.com/cainstudio/cain42-mcpgate-core",
+-      "classification": "B_governance_enforcement_dependency",
+-      "action": "CROSS_REFERENCE_RECOMMENDED",
+-      "status": "PATCH_PREPARED_NOT_PUSHED"
++      "repository": "https://github.com/cainstudio/cain42-rsi-portal",
++      "classification": "D",
++      "action": "proposal: disclosure cross-reference without editing portal data",
++      "files": [],
++      "commit": null,
++      "push_confirmed": false,
++      "tests": [],
++      "ci_runs": [],
++      "status": "BLOCKED",
++      "blockers": [
++        "Publication not yet performed; verify branch heads before any push."
++      ]
+     },
+     {
+-      "repo": "cain-42-mcpgate",
+-      "url": "https://github.com/cainstudio/cain-42-mcpgate",
+-      "classification": "B_governance_enforcement_dependency",
+-      "action": "CROSS_REFERENCE_RECOMMENDED",
+-      "status": "PATCH_PREPARED_NOT_PUSHED"
++      "repository": "https://github.com/cainstudio/cain-42-independent-review",
++      "classification": "C",
++      "action": "no change: preserve independent evidence and do not imply endorsement",
++      "files": [],
++      "commit": null,
++      "push_confirmed": false,
++      "tests": [],
++      "ci_runs": [],
++      "status": "NOT_APPLICABLE",
++      "blockers": [
++        "no change: preserve independent evidence and do not imply endorsement"
++      ]
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-mcpgate",
++      "classification": "B",
++      "action": "no change: no verified live RSI-X dependency",
++      "files": [],
++      "commit": null,
++      "push_confirmed": false,
++      "tests": [],
++      "ci_runs": [],
++      "status": "NOT_APPLICABLE",
++      "blockers": [
++        "no change: no verified live RSI-X dependency"
++      ]
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain42-mcpgate-core",
++      "classification": "B",
++      "action": "no change: no verified live RSI-X dependency",
++      "files": [],
++      "commit": null,
++      "push_confirmed": false,
++      "tests": [],
++      "ci_runs": [],
++      "status": "NOT_APPLICABLE",
++      "blockers": [
++        "no change: no verified live RSI-X dependency"
++      ]
++    },
++    {
++      "repository": "https://github.com/cainstudio/CAIN-42-Superorganism",
++      "classification": "D",
++      "action": "proposal: evidence-only cross-reference",
++      "files": [],
++      "commit": null,
++      "push_confirmed": false,
++      "tests": [],
++      "ci_runs": [],
++      "status": "BLOCKED",
++      "blockers": [
++        "Publication not yet performed; verify branch heads before any push."
++      ]
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain42-lsd-large-scale-discovery",
++      "classification": "D",
++      "action": "no change: archived pointer needs separate historical provenance",
++      "files": [],
++      "commit": null,
++      "push_confirmed": false,
++      "tests": [],
++      "ci_runs": [],
++      "status": "NOT_APPLICABLE",
++      "blockers": [
++        "no change: archived pointer needs separate historical provenance"
++      ]
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-heartforge",
++      "classification": "D",
++      "action": "no change: scope limited to standalone RSI-X evidence",
++      "files": [],
++      "commit": null,
++      "push_confirmed": false,
++      "tests": [],
++      "ci_runs": [],
++      "status": "NOT_APPLICABLE",
++      "blockers": [
++        "no change: scope limited to standalone RSI-X evidence"
++      ]
+     }
+-  ],
+-  "unrelated_not_modified_count": 41
++  ]
+ }
+diff --git a/evidence/investor_evidence_manifest.json b/evidence/investor_evidence_manifest.json
+index 870c82e60fee8968699712cd2e10ce6d580deedb..c89a49569cf445974ac257ffe2e781b2a0c1920f 100644
+--- a/evidence/investor_evidence_manifest.json
++++ b/evidence/investor_evidence_manifest.json
+@@ -13,7 +13,7 @@
+     "level_e": "NOT_ESTABLISHED",
+     "independent_external_scientific_replications": 0,
+     "external_cryptographic_anchor": "NOT_ESTABLISHED (Scan 10 archive hashes published; signatures NOT VERIFIED BY CAIN)",
+-    "independent_external_security_audit": "PERFORMED_SCOPE_LIMITED_GROKBOT_SCAN10 (C1/C2 CERTIFIED for audited commits; C3/Overall NOT CERTIFIED; this branch not covered; signatures not verified by CAIN)",
++    "independent_external_security_audit": "NOT_PERFORMED_FOR_THIS_BRANCH (Scan 10 C1/C2 certification applies only to audited revisions)",
+     "github_publication": "PUBLISHED_BRANCH_COMMIT"
+   },
+   "verification": {
+@@ -56,8 +56,8 @@
+   "evidence": {
+     "claim_registry": {
+       "artifact_path": "evidence/claim_registry.json",
+-      "artifact_sha256": "d2b0d4d30f2b2062d2ecd002b1af2529a907a61fddac69fdfd76741a9d79bf73",
+-      "commit": "04a30d57973886d5bab195486d5435f0185a331f"
++      "artifact_sha256": "472e8573c05cbba0a8b0db4b4ff8d98bfbb30207274e4ad5d41c4faa47d83c07",
++      "commit": "2d5145b33189e71acdfdd3fc097c5d31e2f124b3"
+     },
+     "claim_registry_schema": {
+       "artifact_path": "evidence/SCHEMA_claim_registry.json",
+@@ -67,12 +67,18 @@
+     "audit_package_manifest": {
+       "artifact_path": "verification/public-audit/MANIFEST.sha256",
+       "artifact_sha256": "acc41b1515971a93ff617e16763ef08feb0440fdbf87d0240ddb738a04177f05",
+-      "commit": "04a30d57973886d5bab195486d5435f0185a331f"
++      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a"
+     },
+     "grokbot_scan10_attestation": {
+       "artifact_path": "evidence/GROKBOT_SCAN_10_ATTESTATION.md",
+       "artifact_sha256": "a7bdf566824130054d0fc4f5c4469d63da5848ff2232908d68c15be6fcd6e2fc",
+-      "commit": "04a30d57973886d5bab195486d5435f0185a331f"
++      "commit": "6ad76a799bbc91ddc2c0c8afbce2683657a1386a"
++    },
++    "stage20_24_worker_receipts": {
++      "artifact_path": "verification/stage20_24/results/results.json",
++      "artifact_sha256": "522e44e39ca5a44cc64eff50452272d3d619b99bcf272a5301bad20aaa0dc6a1",
++      "commit": "b7e9da6b7b3f455bb1780ab75a14e4ba9f56a652",
++      "level": "L3"
+     }
+   },
+   "limitations": [
+diff --git a/evidence/validate_registry.py b/evidence/validate_registry.py
+index 68f541f462772d6606ec0e92c62ffdfefa298acf..4e37ed711144e60f147a638652d2f2475df46e25 100755
+--- a/evidence/validate_registry.py
++++ b/evidence/validate_registry.py
+@@ -3,20 +3,41 @@
+ 
+ Rules enforced:
+ - every claim has repo, commit, artifact_path, artifact_sha256, verification_result, verification_level
+-- artifact exists and sha256 matches
++- the artifact at the declared Git commit exists and its SHA256 matches
+ - verification_level is one of L0-L5 (no jumps encoded by policy; levels must be declared)
+ - no dashboard-only numbers: manifest verification numbers must come from real result files
+ """
+ from __future__ import annotations
+-import json, hashlib, sys
++import json, hashlib, re, subprocess, sys
+ from pathlib import Path
+ 
+ root = Path(__file__).resolve().parents[1]
++REPO = "https://github.com/cainstudio/cain-42-rsi-x"
++SHA40 = re.compile(r"[0-9a-f]{40}")
+ 
+ def sha(p: Path): return hashlib.sha256(p.read_bytes()).hexdigest()
+ 
+ def load(rel): return json.loads((root/rel).read_text())
+ 
++def pinned_sha(repo, commit, path):
++    if repo != REPO:
++        raise ValueError("repository has no configured local object store")
++    if not isinstance(commit, str) or not SHA40.fullmatch(commit):
++        raise ValueError("invalid commit ID")
++    if not isinstance(path, str) or any(c in path for c in ("\0", "\n", "\\")) or any(
++        part in ("", ".", "..") for part in path.split("/")
++    ):
++        raise ValueError("invalid repository-relative artifact path")
++    try:
++        git = ["git", "--no-replace-objects", "-C", str(root), "cat-file"]
++        kind = subprocess.run([*git, "-t", commit], check=True, capture_output=True, timeout=10).stdout
++        if kind != b"commit\n":
++            raise ValueError("pin does not identify a commit")
++        blob = subprocess.run([*git, "blob", f"{commit}:{path}"], check=True, capture_output=True, timeout=10).stdout
++    except (OSError, subprocess.SubprocessError) as exc:
++        raise ValueError(f"artifact unavailable at {commit}:{path}; use a clone with full history") from exc
++    return hashlib.sha256(blob).hexdigest()
++
+ def main():
+     reg = load('evidence/claim_registry.json')
+     manifest = load('evidence/investor_evidence_manifest.json')
+@@ -28,8 +49,6 @@ def main():
+ 
+     allowed_levels = {"L0","L1","L2","L3","L4","L5"}
+     required = ["repo","commit","artifact_path","artifact_sha256","verification_result","verification_level"]
+-    import re
+-    sha40 = re.compile(r'^[0-9a-f]{40}$')
+     seen_ids = set()
+     for c in reg.get('claims',[]):
+         cid = c.get('claim_id','<missing>')
+@@ -39,21 +58,29 @@ def main():
+             ok(f"{cid}.{f}.present", f in c and c[f] not in (None,""), f"missing {f}")
+         ok(f"{cid}.level.valid", c.get('verification_level') in allowed_levels, c.get('verification_level'))
+         commit = c.get('commit','')
+-        ok(f"{cid}.commit.sha40", bool(sha40.fullmatch(str(commit))), f"commit must be 40-hex sha: {commit}")
++        ok(f"{cid}.commit.sha40", bool(SHA40.fullmatch(str(commit))), f"commit must be 40-hex sha: {commit}")
+         repo = c.get('repo','')
+-        ok(f"{cid}.repo.format", isinstance(repo,str) and repo.startswith('https://github.com/'), repo)
+-        ap = c.get('artifact_path')
+-        if ap:
+-            p = root/ap
+-            ok(f"{cid}.artifact.exists", p.exists(), ap)
+-            if p.exists():
+-                ok(f"{cid}.artifact.sha256", sha(p) == c.get('artifact_sha256'), f"expected={c.get('artifact_sha256')} actual={sha(p)}")
++        ok(f"{cid}.repo.configured", repo == REPO, repo)
++        expected = c.get('artifact_sha256')
++        try:
++            actual = pinned_sha(repo, commit, c.get('artifact_path'))
++        except ValueError as exc:
++            ok(f"{cid}.artifact.pin", False, str(exc))
++        else:
++            ok(f"{cid}.artifact.pin", actual == expected, f"expected={expected} actual={actual}")
+         # no level jump heuristic: L4/L5 require auditor/replication status not NOT_PERFORMED/NOT_ESTABLISHED? keep simple
+         if c.get('verification_level') in {"L4","L5"}:
+             ok(f"{cid}.high_level_has_support", c.get('claim_status') not in {"NOT_PERFORMED","NOT_ESTABLISHED"}, "L4/L5 cannot be NOT_PERFORMED/NOT_ESTABLISHED")
+ 
+     # manifest bindings
+     for name, item in manifest.get('evidence',{}).items():
++        try:
++            actual = pinned_sha(REPO, item.get("commit"), item.get("artifact_path"))
++        except ValueError as exc:
++            ok(f"manifest.{name}.pin", False, str(exc))
++            continue
++        ok(f"manifest.{name}.pin", actual == item["artifact_sha256"],
++           f"expected={item['artifact_sha256']} actual={actual}")
+         p = root/item['artifact_path']
+         ok(f"manifest.{name}.exists", p.exists(), item['artifact_path'])
+         if p.exists():
+diff --git a/improver/evaluation_engine/evaluator.py b/improver/evaluation_engine/evaluator.py
+index ee94c1f30b269d7eb5a83de0a46f2229e1d054fb..cfcf119df09f0f59d014f008b54b11d2ce1f15e0 100644
+--- a/improver/evaluation_engine/evaluator.py
++++ b/improver/evaluation_engine/evaluator.py
+@@ -5,10 +5,10 @@ A mechanism is a dict describing a search strategy; the solver uses it to pick a
+ Score = mean normalized quality over tasks. All randomness is seeded.
+ """
+ from __future__ import annotations
+-import hashlib, json, math, os, random
+-from pathlib import Path
++import hashlib, math, random
+ from dataclasses import dataclass, asdict
+ from typing import Dict, List, Any, Tuple
++from improver.invention_engine.isolation import LEVEL
+ 
+ DOMAINS = ("REPAIR", "MATH", "CAUSAL")  # original synthetic family
+ TRANSFER_DOMAINS = ("SCHED", "ROUTE")  # genuinely different task family (different structure)
+@@ -100,8 +100,12 @@ def _validate_mechanism(mechanism: Dict[str, Any]) -> None:
+         mechanism["strategy"] = "epsilon_greedy"
+ 
+ 
+-def solve_task(task: Task, mechanism: Dict[str, Any], seed: int) -> Dict[str, Any]:
++def solve_task(task: Task, mechanism: Dict[str, Any], seed: int, *, required=LEVEL,
++               generation=None, parent_generation=None, authorize=None) -> Dict[str, Any]:
+     """Run a mechanism on one task. Mechanism is a param dict; may also carry synthesized code string."""
++    if isinstance(mechanism, dict) and mechanism.get("kind") == "program":
++        rows, receipt = _run_program_worker(mechanism, [task], seed, required, generation, parent_generation, authorize)
++        return {**rows[0], "execution_receipt": receipt}
+     try:
+         _validate_mechanism(mechanism)
+     except Exception:
+@@ -109,11 +113,7 @@ def solve_task(task: Task, mechanism: Dict[str, Any], seed: int) -> Dict[str, An
+     rng = _rng("eval", task.uid, seed, mechanism.get("id", ""))
+     oracle = Oracle(task, rng)
+     n, B = task.n, task.budget
+-    # dispatch: synthesized program takes precedence
+-    if mechanism.get("kind") == "program" and mechanism.get("code"):
+-        choice = _run_program_mechanism(mechanism["code"], task, oracle, rng)
+-    else:
+-        choice = _run_param_mechanism(mechanism, task, oracle, rng)
++    choice = _run_param_mechanism(mechanism, task, oracle, rng)
+     if not isinstance(choice, int) or not (0 <= choice < n):
+         choice = 0
+     q = task.qualities[choice] if (choice is not None and 0 <= choice < n) else 0.0
+@@ -171,170 +171,32 @@ def _run_param_mechanism(m: Dict[str, Any], task: Task, oracle: Oracle, rng: ran
+     best = max(range(n), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))
+     return best
+ 
+-def _run_program_mechanism(code: str, task: Task, oracle: Oracle, rng: random.Random) -> int:
+-    """Execute a synthesized mechanism program in a hardened sandbox.
++def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int, required, generation, parent_generation,
++                        authorize):
++    from improver.invention_engine.launch import execute
++    from improver.invention_engine.sandbox import validate_program
+ 
+-    Fail closed: any validation/compile/runtime/timeout/invalid-return error
+-    yields a deterministic safe fallback (arm 0), never ambient builtins.
+-    """
+-    try:
+-        from improver.invention_engine.sandbox import compile_program, run_choose_arm
+-        fn = compile_program(code)
+-        choice = run_choose_arm(
+-            fn,
+-            n_arms=task.n,
+-            budget=task.budget,
+-            pull=oracle.pull,
+-            rng_seed=rng.randrange(2**31),
+-            timeout_s=2.0,
+-        )
+-        choice = int(choice)
+-        if 0 <= choice < task.n:
+-            return choice
+-        return 0
+-    except BaseException:
+-        # Fail closed (includes timeout). Do not leak exceptions or allow escape.
+-        return 0
++    _validate_mechanism(mechanism)
++    ok, reason = validate_program(mechanism["code"])
++    if not ok:
++        raise ValueError(f"program_prevalidation:{reason}")
++    return execute({"code": mechanism["code"], "mechanism_id": mechanism.get("id", ""),
++                    "seed": seed, "timeout_s": 2.0, "tasks": [asdict(t) for t in tasks],
++                    "generation": generation, "parent_generation": parent_generation}, required=required,
++                   authorize=authorize)
+ 
+-def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int, timeout_s: float = 2.0) -> List[Dict[str, Any]]:
+-    """Execute program mechanism in a separate OS process (fail closed).
+ 
+-    Isolation layers (defense in depth):
+-    - pre-validation (AST/sandbox) before spawn
+-    - separate process with stripped env
+-    - rlimits inside worker (CPU/mem/fsize/nofile/nproc/core)
+-    - optional bwrap container (no network, ro-bind repo+system libs, tmpfs, pid namespace)
+-    - wall-clock timeout from parent
+-    - structured JSON I/O only
+-    """
+-    import os, shutil, subprocess, sys
+-    root = Path(__file__).resolve().parents[2]
+-    worker = root / "improver" / "invention_engine" / "worker.py"
+-    payload = {
+-        "code": mechanism.get("code", ""),
+-        "mechanism_id": mechanism.get("id", ""),
+-        "seed": int(seed),
+-        "timeout_s": float(timeout_s),
+-        "tasks": [
+-            {"uid": t.uid, "domain": t.domain, "n": t.n, "qualities": t.qualities, "noise": t.noise, "budget": t.budget}
+-            for t in tasks
+-        ],
+-    }
+-    clean_env = {
+-        "PATH": "/usr/bin:/bin",
+-        "PYTHONNOUSERSITE": "1",
+-        "PYTHONDONTWRITEBYTECODE": "1",
+-        "PYTHONHASHSEED": "0",
+-        "LANG": "C.UTF-8",
+-    }
+-    inner_cmd = [sys.executable, "-I", str(worker), "--timeout-s", str(timeout_s), "--cpu-seconds", "10", "--mem-mb", "256", "--fsize-mb", "16"]
+-    bwrap = shutil.which("bwrap")
+-    required_profile = os.environ.get("RSIX_REQUIRED_ISOLATION", "OS_ISOLATED_UNPRIVILEGED_SECCOMP")
+-    if bwrap:
+-        # OS isolation: no network, read-only binds, tmpfs, pid/user ns, die-with-parent.
+-        # Run as nobody (65534) with no-new-privileges posture via user namespace mapping.
+-        # Bind only what is required to run Python and read the repo.
+-        seccomp_cmd = list(inner_cmd)
+-        # Require seccomp in hardened bwrap path (fail closed if unavailable).
+-        if "--require-seccomp" not in seccomp_cmd:
+-            seccomp_cmd.append("--require-seccomp")
+-        cmd = [
+-            bwrap,
+-            "--die-with-parent",
+-            "--new-session",
+-            "--unshare-net",
+-            "--unshare-pid",
+-            "--unshare-user",
+-            "--uid", "65534",
+-            "--gid", "65534",
+-            "--disable-userns",
+-            "--ro-bind", "/usr", "/usr",
+-            "--ro-bind", "/lib", "/lib",
+-            "--ro-bind", "/lib64", "/lib64",
+-            "--ro-bind", str(root), str(root),
+-            "--proc", "/proc",
+-            "--dev", "/dev",
+-            "--tmpfs", "/tmp",
+-            "--chdir", str(root),
+-        ]
+-        # Some systems have /bin /sbin as symlinks into /usr; bind if real dirs exist.
+-        for p in ["/bin", "/sbin", "/etc/alternatives", "/etc/ld.so.cache", "/etc/ld.so.conf", "/etc/ld.so.conf.d"]:
+-            if os.path.exists(p):
+-                cmd.extend(["--ro-bind", p, p])
+-        cmd.extend(["--"])
+-        cmd.extend(seccomp_cmd)
+-        isolation_profile = "OS_ISOLATED_UNPRIVILEGED_SECCOMP"
+-    else:
+-        # Fail closed: no silent downgrade for governed candidate execution.
+-        if required_profile in {"OS_ISOLATED", "OS_ISOLATED_UNPRIVILEGED", "OS_ISOLATED_UNPRIVILEGED_SECCOMP"}:
+-            return [_program_failure_row(t, mechanism, seed, f"isolation_gate:required={required_profile}:bwrap_unavailable") for t in tasks]
+-        # Explicit weaker profile only when policy requests it.
+-        cmd = inner_cmd
+-        isolation_profile = "RESTRICTED_SUBPROCESS"
+-    try:
+-        proc = subprocess.run(
+-            cmd,
+-            input=json.dumps(payload),
+-            text=True,
+-            capture_output=True,
+-            env=clean_env,
+-            cwd=str(root),
+-            timeout=max(5.0, float(timeout_s) * max(1, len(tasks)) + 5.0),
+-        )
+-    except Exception as e:
+-        return [_program_failure_row(t, mechanism, seed, f"worker_launch:{type(e).__name__}") for t in tasks]
+-    if proc.returncode != 0:
+-        err = ((proc.stdout or "") + (proc.stderr or "")).strip()[:200]
+-        return [_program_failure_row(t, mechanism, seed, f"worker_exit:{proc.returncode}:{err}") for t in tasks]
+-    try:
+-        resp = json.loads(proc.stdout)
+-    except Exception:
+-        return [_program_failure_row(t, mechanism, seed, "worker_bad_json") for t in tasks]
+-    if not isinstance(resp, dict) or not resp.get("ok") or not isinstance(resp.get("rows"), list):
+-        err = resp.get("error") if isinstance(resp, dict) else "bad_response"
+-        return [_program_failure_row(t, mechanism, seed, f"worker_rejected:{err}") for t in tasks]
+-    rows = resp["rows"]
+-    if len(rows) != len(tasks):
+-        return [_program_failure_row(t, mechanism, seed, "worker_row_count_mismatch") for t in tasks]
+-    out = []
+-    for t, r in zip(tasks, rows):
+-        if not isinstance(r, dict) or r.get("uid") != t.uid:
+-            out.append(_program_failure_row(t, mechanism, seed, "worker_row_mismatch"))
+-            continue
+-        choice = r.get("choice")
+-        if not isinstance(choice, int) or not (0 <= choice < t.n):
+-            out.append(_program_failure_row(t, mechanism, seed, "worker_bad_choice"))
+-            continue
+-        out.append(r)
+-    return out
+-
+-
+-def _program_failure_row(task: Task, mechanism: Dict[str, Any], seed: int, reason: str) -> Dict[str, Any]:
+-    # Fail closed: deterministic fallback score, marked as failure.
+-    q = task.qualities[0] if task.qualities else 0.0
+-    best = max(task.qualities) if task.qualities else 0.0
+-    return {"uid": task.uid, "domain": task.domain, "choice": 0, "quality": q,
+-            "best": best, "regret": best - q, "used": 0, "budget": task.budget,
+-            "normalized": q / best if best > 0 else 0.0,
+-            "error": reason, "mechanism_id": mechanism.get("id")}
+-
+-
+-def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List[int]) -> Dict[str, Any]:
++def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List[int], *,
++                       required=LEVEL, generation=None, parent_generation=None, authorize=None) -> Dict[str, Any]:
+     rows = []
+-    if mechanism.get("kind") == "program" and mechanism.get("code"):
+-        # Defense in depth: static validation before spawning worker
+-        try:
+-            from improver.invention_engine.sandbox import validate_program
+-            ok, reason = validate_program(mechanism.get("code", ""))
+-        except Exception as e:
+-            ok, reason = False, f"validator_error:{type(e).__name__}"
+-        if not ok:
+-            for t in tasks:
+-                for s in seeds:
+-                    rows.append(_program_failure_row(t, mechanism, s, f"prevalidate:{reason}"))
+-        else:
+-            for s in seeds:
+-                rows.extend(_run_program_worker(mechanism, tasks, s, timeout_s=2.0))
++    executions = []
++    if mechanism.get("kind") == "program":
++        for s in seeds:
++            for start in range(0, len(tasks), 32):
++                result, evidence = _run_program_worker(mechanism, tasks[start:start + 32], s, required,
++                                                       generation, parent_generation, authorize)
++                rows.extend(result)
++                executions.append({"receipt": evidence, "rows": result})
+     else:
+         for t in tasks:
+             for s in seeds:
+@@ -351,45 +213,13 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
+             "mean_regret": mean_regret, "by_domain": by_domain, "n_evals": len(rows),
+             "oracle_calls": sum(r["used"] for r in rows),
+             "n_failures": len(failures), "failure_reasons": sorted(set(r.get("error") for r in failures))[:10]}
+-    # Evidence-binding receipt (Stage 20.23): records required/actual isolation profile.
+-    try:
+-        from improver.evaluation_engine.security_profile import make_receipt, sha256_obj
+-        required_profile = os.environ.get("RSIX_REQUIRED_ISOLATION", "OS_ISOLATED_UNPRIVILEGED_SECCOMP")
+-        # actual profile inferred from observed execution path
+-        if mechanism.get("kind") == "program" and mechanism.get("code"):
+-            # bwrap path is used by default; failures encode gate rejections
+-            gate_fail = any(str(r.get("error","")).startswith("isolation_gate:") for r in failures)
+-            seccomp_required = True
+-            actual_profile = "OS_ISOLATED_UNPRIVILEGED_SECCOMP" if not gate_fail else "RESTRICTED_SUBPROCESS"
+-            controls = {
+-                "bwrap_required": True,
+-                "seccomp_required": seccomp_required,
+-                "uid_gid_expected": [65534,65534],
+-                "gate_failure": gate_fail,
+-            }
+-        else:
+-            actual_profile = "VALIDATION_ONLY"
+-            controls = {"bwrap_required": False, "seccomp_required": False}
+-        result["execution_receipt"] = make_receipt(
+-            candidate={k:v for k,v in mechanism.items() if k != "code"},
+-            task_spec={"n_tasks": len(tasks), "seeds": list(seeds), "task_uids_sha256": sha256_obj([t.uid for t in tasks])},
+-            generation=None,
+-            parent_generation=None,
+-            evaluator_commit="",
+-            worker_commit="",
+-            policy={},
+-            required_profile=required_profile,
+-            actual_profile=actual_profile,
+-            controls=controls,
+-            execution={"n_evals": len(rows), "n_failures": len(failures)},
+-            result={"mean_quality": mean_q, "oracle_calls": sum(r["used"] for r in rows)},
+-            rejection_reason=(failures[0].get("error") if failures else None),
+-        )
+-    except Exception:
+-        pass
++    if executions:
++        result["execution_receipts"] = executions
+     return result
+ 
+-def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, seeds: List[int] = None, use_all_seeds: bool = False) -> Dict[str, Any]:
++def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, seeds: List[int] = None,
++                    use_all_seeds: bool = False, *, generation=None, parent_generation=None,
++                    authorize=None) -> Dict[str, Any]:
+     """Evaluate an improver policy by how good a mechanism it discovers on a dev suite.
+     This is the metric for second-order improvement.
+ 
+@@ -421,11 +251,17 @@ def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4,
+     def _eval_cand(cand):
+         nonlocal evals, best, best_score
+         if evals >= budget: return
+-        sc = evaluate_mechanism(cand, dev_tasks, sel_seeds)["mean_quality"]
++        evaluation = evaluate_mechanism(cand, dev_tasks, sel_seeds, generation=generation,
++                                        parent_generation=parent_generation, authorize=authorize)
++        sc = evaluation["mean_quality"]
+         evals += 1
+         accepted = sc > best_score + float(policy.get("accept_margin", 0.0))
+         selector.observe(cand.get("origin","unknown"), sc - best_score)
+-        history.append({"cand": cand.get("id"), "origin": cand.get("origin"), "score": sc, "delta": sc-best_score, "accepted": accepted})
++        record = {"cand": cand.get("id"), "origin": cand.get("origin"), "score": sc, "delta": sc-best_score,
++                  "accepted": accepted}
++        if "execution_receipts" in evaluation:
++            record["execution_receipts"] = evaluation["execution_receipts"]
++        history.append(record)
+         if accepted:
+             best, best_score = cand, sc
+     for cand in pool_fixed:
+diff --git a/improver/evaluation_engine/security_profile.py b/improver/evaluation_engine/security_profile.py
+index 9226111b47e41e8349d8a6b6dac2bfd1d42aa6be..35b57f1818e7db81bc897c23c1b244afc5f697cf 100644
+--- a/improver/evaluation_engine/security_profile.py
++++ b/improver/evaluation_engine/security_profile.py
+@@ -9,6 +9,9 @@ from typing import Any, Dict, Optional
+ 
+ SCHEMA_VERSION = "rsix.execution_receipt.v1"
+ PROFILE_VERSION = "rsix.security_profile.v1"
++ATTESTED_SCHEMA = "rsix.execution_receipt.v2"
++VERIFIER_VERSION = "rsix.receipt_verifier.v2"
++REPOSITORY = "https://github.com/cainstudio/cain-42-rsi-x"
+ 
+ PROFILES = [
+     "VALIDATION_ONLY",
+@@ -113,3 +116,17 @@ def make_receipt(*, candidate: Dict[str, Any], task_spec: Dict[str, Any], genera
+     body["receipt_hash"] = receipt_hash
+     body["signature"] = sign_receipt_hash(receipt_hash)
+     return body
++
++
++def make_attested_receipt(evidence: Dict[str, Any], request: Dict[str, Any], rows: list) -> Dict[str, Any]:
++    """Create a v2 receipt only after the parent has verified the worker exchange."""
++    body = {
++        "schema": ATTESTED_SCHEMA, "profile_schema": PROFILE_VERSION, "verifier": VERIFIER_VERSION,
++        "repository": REPOSITORY, "receipt_id": request["execution_id"],
++        "candidate": {"id": request["mechanism_id"], "code_sha256": evidence["receipt"]["source_sha256"]},
++        "tasks": [{"uid": task["uid"], "definition_sha256": sha256_obj(task)} for task in request["tasks"]],
++        "generation": request["generation"], "parent_generation": request["parent_generation"],
++        "adoption": None, "execution": evidence, "result": {"rows_sha256": sha256_obj(rows), "rows": len(rows)},
++    }
++    receipt_hash = sha256_obj(body)
++    return {**body, "receipt_hash": receipt_hash, "signature": sign_receipt_hash(receipt_hash)}
+diff --git a/improver/invention_engine/invent.py b/improver/invention_engine/invent.py
+index e904b73a7457282673c88674ed1578621ef00a33..0247a62e9a20e2bf3ac8de6368e616124728d47a 100644
+--- a/improver/invention_engine/invent.py
++++ b/improver/invention_engine/invent.py
+@@ -115,7 +115,7 @@ def choose_arm(n_arms, budget, pull, rng):
+ 
+ 
+ def validate_program(code: str) -> Tuple[bool, str]:
+-    """Hardened validator (AST allowlist + no-builtins sandbox probe + timeout)."""
++    """Static validation; evaluation runs only in the isolated worker."""
+     return _sandbox_validate_program(code)
+ 
+ 
+diff --git a/improver/invention_engine/isolation.py b/improver/invention_engine/isolation.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..34597cbeb390fed6c0b634c5f12302d4c8da952d
+--- /dev/null
++++ b/improver/invention_engine/isolation.py
+@@ -0,0 +1,149 @@
++"""Worker-only seccomp policy and receipt validation for live candidate runs."""
++from __future__ import annotations
++
++import ctypes
++import errno
++import hashlib
++import json
++import os
++import re
++import socket
++
++LEVEL = "OS_ISOLATED_UNPRIVILEGED_SECCOMP"
++POLICY = "rsix-linux-worker-v1"
++CLASSIFICATION = "deny_list_defense_in_depth"
++UID = 65534
++NAMESPACES = ("user", "pid", "net", "mnt")
++DENIED = (
++    "socket", "connect", "bind", "listen", "accept", "accept4", "sendto", "sendmsg", "sendmmsg",
++    "recvmsg", "recvmmsg", "ptrace", "process_vm_readv", "process_vm_writev", "execve", "execveat",
++    "fork", "vfork", "clone", "clone3", "unshare", "setns", "mount", "umount2", "pivot_root", "chroot",
++    "reboot", "kexec_load", "kexec_file_load", "init_module", "finit_module", "delete_module",
++    "keyctl", "add_key", "request_key", "open", "openat", "openat2", "creat", "seccomp",
++    "io_uring_setup", "io_uring_enter", "io_uring_register",
++)
++POLICY_SHA256 = hashlib.sha256(json.dumps({
++    "id": POLICY, "classification": CLASSIFICATION, "deny_errno": errno.EPERM,
++    "deny": DENIED, "prctl_denied": [22, 38],
++}, sort_keys=True, separators=(",", ":")).encode("ascii")).hexdigest()
++
++
++class IsolationError(RuntimeError):
++    pass
++
++
++class _Arg(ctypes.Structure):
++    _fields_ = [("arg", ctypes.c_uint), ("op", ctypes.c_uint),
++                ("datum_a", ctypes.c_uint64), ("datum_b", ctypes.c_uint64)]
++
++
++def _status(stream):
++    stream.seek(0)
++    return dict(line.split(":\t", 1) for line in stream.read().splitlines() if ":\t" in line)
++
++
++def install(host_namespaces):
++    kernel = os.uname().release
++    if os.getuid() != UID or os.geteuid() != UID or os.getgid() != UID or os.getegid() != UID or os.getgroups():
++        raise IsolationError("worker_identity")
++    try:
++        lib = ctypes.CDLL("libseccomp.so.2", use_errno=True)
++        libc = ctypes.CDLL(None, use_errno=True)
++    except OSError as exc:
++        raise IsolationError("seccomp_library_unavailable") from exc
++    libc.prctl.argtypes = [ctypes.c_int, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_ulong]
++    lib.seccomp_init.argtypes, lib.seccomp_init.restype = [ctypes.c_uint32], ctypes.c_void_p
++    lib.seccomp_release.argtypes, lib.seccomp_release.restype = [ctypes.c_void_p], None
++    lib.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]
++    lib.seccomp_rule_add_array.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int,
++                                           ctypes.c_uint, ctypes.POINTER(_Arg)]
++    lib.seccomp_load.argtypes = [ctypes.c_void_p]
++    namespaces = {name: os.readlink(f"/proc/self/ns/{name}") for name in NAMESPACES}
++    if namespaces.keys() != host_namespaces.keys() or any(
++        namespaces[name] == host_namespaces[name] for name in NAMESPACES
++    ):
++        raise IsolationError("worker_namespaces")
++    if any(not os.statvfs(path).f_flag & os.ST_RDONLY for path in ("/", "/usr", "/lib", "/lib64", "/app")):
++        raise IsolationError("worker_mounts")
++    for entry in os.listdir("/proc/self/fd"):
++        if int(entry) > 2:
++            try:
++                os.close(int(entry))
++            except OSError as exc:
++                if exc.errno != errno.EBADF:
++                    raise
++    with open("/proc/self/status", encoding="ascii") as status:
++        before = _status(status)
++        if any(int(before[field], 16) for field in ("CapEff", "CapPrm", "CapInh", "CapAmb", "CapBnd")):
++            raise IsolationError("worker_capabilities")
++        ctx = lib.seccomp_init(0x7FFF0000)
++        if not ctx:
++            raise IsolationError("seccomp_policy_creation")
++        try:
++            for name in (*DENIED, "prctl"):
++                nr = lib.seccomp_syscall_resolve_name(name.encode("ascii"))
++                if nr < 0:
++                    raise IsolationError("seccomp_unknown_syscall")
++                rules = [_Arg(0, 4, option, 0) for option in (22, 38)] if name == "prctl" else [None]
++                for arg in rules:
++                    if lib.seccomp_rule_add_array(ctx, 0x00050000 | errno.EPERM, nr, int(arg is not None),
++                                                  ctypes.byref(arg) if arg is not None else None):
++                        raise IsolationError("seccomp_policy_rule")
++            if libc.prctl(38, 1, 0, 0, 0) != 0 or lib.seccomp_load(ctx) != 0:
++                raise IsolationError("seccomp_installation")
++        finally:
++            lib.seccomp_release(ctx)
++        after = _status(status)
++    mode, nnp = libc.prctl(21, 0, 0, 0, 0), libc.prctl(39, 0, 0, 0, 0)
++    count_before, count_after = int(before["Seccomp_filters"]), int(after["Seccomp_filters"])
++    if mode != 2 or nnp != 1 or count_after != count_before + 1:
++        raise IsolationError("seccomp_verification")
++    try:
++        with socket.socket():
++            pass
++    except OSError as exc:
++        if exc.errno != errno.EPERM:
++            raise IsolationError("seccomp_probe_unexpected") from exc
++    else:
++        raise IsolationError("seccomp_probe_allowed")
++    try:
++        fd = os.open("/proc/self/status", os.O_RDONLY)
++    except OSError as exc:
++        if exc.errno != errno.EPERM:
++            raise IsolationError("seccomp_probe_unexpected") from exc
++    else:
++        os.close(fd)
++        raise IsolationError("seccomp_probe_allowed")
++    return {"level": LEVEL, "policy": POLICY, "policy_sha256": POLICY_SHA256,
++            "policy_classification": CLASSIFICATION, "uid": UID, "gid": UID, "groups": [],
++            "read_only_mounts": True, "extra_fds": [], "kernel": kernel,
++            "cap_eff": after["CapEff"], "pid": os.getpid(), "namespaces": namespaces,
++            "seccomp_mode": mode, "no_new_privs": nnp, "filters_before": count_before,
++            "filters_after": count_after, "socket_errno": errno.EPERM, "open_errno": errno.EPERM}
++
++
++def verify_runtime(runtime, host_namespaces):
++    if not isinstance(runtime, dict) or set(host_namespaces) != set(NAMESPACES):
++        raise IsolationError("runtime_evidence_missing")
++    expected = {"level": LEVEL, "policy": POLICY, "policy_sha256": POLICY_SHA256,
++                "policy_classification": CLASSIFICATION, "uid": UID, "gid": UID, "groups": [],
++                "read_only_mounts": True, "extra_fds": [],
++                "seccomp_mode": 2, "no_new_privs": 1, "socket_errno": errno.EPERM, "open_errno": errno.EPERM}
++    for key, value in expected.items():
++        if type(runtime.get(key)) is not type(value) or runtime[key] != value:
++            raise IsolationError("runtime_evidence_mismatch")
++    try:
++        first, last = runtime["filters_before"], runtime["filters_after"]
++        ns = runtime["namespaces"]
++        if (type(runtime["pid"]) is not int or runtime["pid"] < 1
++                or runtime["cap_eff"] != "0000000000000000"
++                or type(first) is not int or type(last) is not int or first < 0 or last != first + 1
++                or set(ns) != set(NAMESPACES)
++                or not isinstance(runtime["kernel"], str) or not runtime["kernel"]
++                or any(not isinstance(ns[name], str) or not isinstance(host_namespaces[name], str)
++                       or not re.fullmatch(rf"{name}:\[[0-9]+\]", ns[name])
++                       or not re.fullmatch(rf"{name}:\[[0-9]+\]", host_namespaces[name])
++                       or ns[name] == host_namespaces[name] for name in NAMESPACES)):
++            raise IsolationError("runtime_evidence_mismatch")
++    except (KeyError, TypeError) as exc:
++        raise IsolationError("runtime_evidence_missing") from exc
+diff --git a/improver/invention_engine/launch.py b/improver/invention_engine/launch.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a487a27046bad521e0c64bd9a9612195c90d6f9c
+--- /dev/null
++++ b/improver/invention_engine/launch.py
+@@ -0,0 +1,272 @@
++"""Single fail-closed launcher for the RSI-X Python candidate worker."""
++from __future__ import annotations
++
++import hashlib
++import os
++import secrets
++import select
++import signal
++import subprocess
++import sys
++import time
++from contextlib import ExitStack, suppress
++from datetime import datetime, timezone
++from pathlib import Path
++
++from improver.evaluation_engine.security_profile import make_attested_receipt
++from improver.invention_engine.isolation import LEVEL, NAMESPACES, UID, IsolationError, verify_runtime
++from improver.invention_engine.worker import LIMITS, REQUEST_LIMIT, canonical, strict_json
++
++FILES = ("worker.py", "sandbox.py", "isolation.py")
++FRAME_LIMIT = 256 * 1024
++WALL_TIMEOUT = 15
++BWRAP = Path("/usr/bin/bwrap")
++ROOT = Path(__file__).resolve().parents[2]
++CONTROLS = ("bubblewrap", "namespaces", "identity", "read_only_mounts", "no_extra_fds",
++            "no_new_privs", "seccomp", "resource_limits", "bounded_protocol", "timeout")
++EXECUTION_POLICY = {"id": "rsix-local-execution-v1", "required_profile": LEVEL,
++                    "controls": list(CONTROLS), "wall_timeout_seconds": WALL_TIMEOUT}
++
++
++def _process(host):
++    if sys.platform != "linux" or not BWRAP.is_file():
++        raise IsolationError("bubblewrap_unavailable")
++    if os.geteuid() == 0:
++        identity = {"user": UID, "group": UID, "extra_groups": ()}
++    elif os.geteuid() == os.getegid() == UID and not os.getgroups():
++        identity = {}
++    else:
++        raise IsolationError("host_worker_identity_unavailable")
++    command = [str(BWRAP), "--unshare-all", "--unshare-user", "--disable-userns", "--uid", str(UID),
++               "--gid", str(UID), "--cap-drop", "ALL", "--clearenv", "--setenv", "LC_ALL", "C",
++               "--die-with-parent", "--ro-bind", "/usr", "/usr", "--ro-bind", "/lib", "/lib",
++               "--ro-bind", "/lib64", "/lib64", "--proc", "/proc"]
++    with ExitStack() as stack:
++        files = [stack.enter_context(Path(__file__).with_name(name).open("rb")) for name in FILES]
++        for name, stream in zip(FILES, files, strict=True):
++            command.extend(("--perms", "0444", "--ro-bind-data", str(stream.fileno()),
++                            f"/app/improver/invention_engine/{name}"))
++        command.extend(("--remount-ro", "/", "--chdir", "/", "--", "/usr/bin/python3", "-I", "-B", "-S",
++                        "/app/improver/invention_engine/worker.py", "--parent-namespaces", canonical(host).decode()))
++        return subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
++                                stderr=subprocess.DEVNULL, env={}, cwd="/", start_new_session=True,
++                                pass_fds=tuple(stream.fileno() for stream in files), **identity)
++
++
++def _remaining(end):
++    remaining = end - time.monotonic()
++    if remaining <= 0:
++        raise IsolationError("worker_timeout")
++    return remaining
++
++
++def _frame(proc, buf, end):
++    fd = proc.stdout.fileno()
++    while b"\n" not in buf:
++        if not select.select([fd], [], [], _remaining(end))[0]:
++            raise IsolationError("worker_timeout")
++        data = os.read(fd, FRAME_LIMIT + 1 - len(buf))
++        if not data:
++            raise IsolationError("worker_closed")
++        buf.extend(data)
++        if len(buf) > FRAME_LIMIT:
++            raise IsolationError("worker_oversized_frame")
++    raw, rest = buf.split(b"\n", 1)
++    buf[:] = rest
++    try:
++        message = strict_json(raw.decode("utf-8"))
++    except (ValueError, RecursionError) as exc:
++        raise IsolationError("worker_malformed_frame") from exc
++    if type(message) is not dict:
++        raise IsolationError("worker_malformed_frame")
++    return message
++
++
++def _send(proc, raw, end):
++    fd = proc.stdin.fileno()
++    os.set_blocking(fd, False)
++    data = memoryview(raw)
++    while data:
++        if not select.select([], [fd], [], _remaining(end))[1]:
++            raise IsolationError("worker_timeout")
++        try:
++            data = data[os.write(fd, data):]
++        except BlockingIOError:
++            continue
++    proc.stdin.close()
++
++
++def digest(value):
++    return hashlib.sha256(canonical(value)).hexdigest()
++
++
++def verify_receipt(receipt, payload, rows, host_namespaces, ready):
++    if type(receipt) is not dict:
++        raise IsolationError("receipt_missing")
++    verify_runtime(receipt.get("runtime"), host_namespaces)
++    expected = {"version": 1, "scope": "evaluation_only", "execution_id": payload["execution_id"],
++                "candidate": payload["mechanism_id"], "required": LEVEL, "runtime": ready["runtime"],
++                "limits": LIMITS, "source_sha256": hashlib.sha256(payload["code"].encode("utf-8")).hexdigest(),
++                "request_sha256": digest(payload), "rows_sha256": digest(rows), "status": "completed"}
++    if canonical(receipt) != canonical(expected):
++        raise IsolationError("receipt_mismatch")
++    if len(rows) != len(payload["tasks"]) or not rows:
++        raise IsolationError("receipt_coverage")
++    for row, task in zip(rows, payload["tasks"], strict=True):
++        if type(row) is not dict:
++            raise IsolationError("receipt_row")
++        choice, used = row.get("choice"), row.get("used")
++        if type(choice) is not int or not 0 <= choice < task["n"] or type(used) is not int or not 0 <= used <= task["budget"]:
++            raise IsolationError("receipt_row")
++        quality, best = task["qualities"][choice], max(task["qualities"])
++        expected_row = {"uid": task["uid"], "domain": task["domain"], "choice": choice, "used": used,
++                        "budget": task["budget"], "quality": quality, "best": best, "regret": best - quality,
++                        "normalized": quality / best if best > 0 else 0.0}
++        if canonical(row) != canonical(expected_row):
++            raise IsolationError("receipt_row")
++
++
++def implementation_hashes():
++    paths = [f"improver/invention_engine/{name}" for name in (*FILES, "launch.py")]
++    paths.append("improver/evaluation_engine/evaluator.py")
++    paths.append("improver/evaluation_engine/security_profile.py")
++    return {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest() for path in paths}
++
++
++def implementation_commit(implementation=None):
++    command = ["/usr/bin/git", "rev-parse", "--verify", "HEAD"]
++    try:
++        result = subprocess.run(command, cwd=ROOT, env={"PATH": "/usr/bin:/bin"}, check=True,
++                                capture_output=True, text=True, timeout=3).stdout.strip()
++    except (OSError, subprocess.SubprocessError) as exc:
++        raise IsolationError("implementation_commit_unavailable") from exc
++    if len(result) != 40 or any(c not in "0123456789abcdef" for c in result):
++        raise IsolationError("implementation_commit_unavailable")
++    if implementation is not None:
++        for path, expected in implementation.items():
++            try:
++                blob = subprocess.run(["/usr/bin/git", "cat-file", "blob", f"{result}:{path}"],
++                                      cwd=ROOT, env={"PATH": "/usr/bin:/bin"}, check=True,
++                                      capture_output=True, timeout=3).stdout
++            except (OSError, subprocess.SubprocessError) as exc:
++                raise IsolationError("implementation_commit_unavailable") from exc
++            if hashlib.sha256(blob).hexdigest() != expected:
++                raise IsolationError("implementation_commit_mismatch")
++    return result
++
++
++def verify_execution(evidence, payload, rows, *, trusted_implementation, seen):
++    """Validate recorded evidence against caller-held inputs and an exact release's source hashes."""
++    try:
++        expected_fields = {"receipt", "parent_namespaces", "startup", "implementation", "task_sha256",
++                           "bubblewrap", "wall_timeout_seconds", "outcome", "profile", "created_at",
++                           "evaluator_commit", "worker_commit", "receipt_sha256", "schema", "authorization",
++                           "worker_exit_status", "execution_policy"}
++        if type(evidence) is not dict or set(evidence) != expected_fields:
++            raise IsolationError("execution_evidence_missing")
++        if (evidence["implementation"] != trusted_implementation
++                or evidence["task_sha256"] != [digest(task) for task in payload["tasks"]]
++                or evidence["bubblewrap"] != "activated" or evidence["wall_timeout_seconds"] != WALL_TIMEOUT
++                or evidence["outcome"] != "completed_before_deadline"):
++            raise IsolationError("execution_evidence_mismatch")
++        ready = evidence["startup"]
++        if (set(ready) != {"ready", "runtime", "limits"} or type(ready["ready"]) is not int
++                or ready["ready"] != 1 or canonical(ready["limits"]) != canonical(LIMITS)):
++            raise IsolationError("execution_startup_mismatch")
++        receipt = evidence["receipt"]
++        if evidence["receipt_sha256"] != digest({k: v for k, v in evidence.items() if k != "receipt_sha256"}):
++            raise IsolationError("execution_evidence_mismatch")
++        verify_receipt(receipt, payload, rows, evidence["parent_namespaces"], ready)
++        if payload["execution_id"] in seen:
++            raise IsolationError("execution_receipt_replayed")
++        seen.add(payload["execution_id"])
++    except (KeyError, ValueError, TypeError, RecursionError) as exc:
++        raise IsolationError("execution_evidence_malformed") from exc
++
++
++def execute(payload, *, required, authorize=None):
++    if required != LEVEL:
++        raise IsolationError("isolation_downgrade_refused")
++    payload = {"generation": None, "parent_generation": None, **payload,
++               "version": 1, "required": required, "execution_id": secrets.token_hex(16)}
++    generation, parent = payload["generation"], payload["parent_generation"]
++    if (any(value is not None and (type(value) is not str or not value) for value in (generation, parent))
++            or (parent is not None and (generation is None or parent == generation))):
++        raise IsolationError("execution_generation_invalid")
++    data = canonical(payload) + b"\n"
++    request_hash = digest(payload)
++    try:
++        authorized = callable(authorize) and authorize(request_hash) is True
++    except Exception as exc:
++        raise IsolationError("authorization_unavailable") from exc
++    if not authorized:
++        raise IsolationError("authorization_required")
++    if len(data) > REQUEST_LIMIT:
++        raise IsolationError("request_too_large")
++    if sys.platform != "linux" or not BWRAP.is_file():
++        raise IsolationError("bubblewrap_unavailable")
++    try:
++        host = {name: os.readlink(f"/proc/self/ns/{name}") for name in NAMESPACES}
++        implementation = implementation_hashes()
++        commit = implementation_commit(implementation)
++    except OSError as exc:
++        raise IsolationError("worker_prerequisites_unavailable") from exc
++    try:
++        proc = _process(host)
++    except OSError as exc:
++        raise IsolationError("worker_launch_failed") from exc
++    end = time.monotonic() + WALL_TIMEOUT
++    buf = bytearray()
++    try:
++        ready = _frame(proc, buf, end)
++        if ready.get("ok") is False:
++            code = ready.get("error")
++            allowed = {"worker_identity", "worker_capabilities", "worker_initialization",
++                       "seccomp_library_unavailable", "seccomp_policy_creation", "seccomp_policy_rule",
++                       "seccomp_unknown_syscall", "seccomp_installation", "seccomp_verification",
++                       "seccomp_probe_unexpected", "seccomp_probe_allowed", "worker_namespaces",
++                       "worker_mounts", "worker_inherited_descriptor", "worker_resource_limits"}
++            raise IsolationError(code if isinstance(code, str) and code in allowed else "worker_startup_failed")
++        if (set(ready) != {"ready", "runtime", "limits"} or type(ready["ready"]) is not int
++                or ready["ready"] != 1 or ready["limits"] != LIMITS or buf):
++            raise IsolationError("worker_startup_failed")
++        verify_runtime(ready["runtime"], host)
++        _send(proc, data, end)
++        response = _frame(proc, buf, end)
++        if (set(response) != {"ok", "rows", "receipt"} or response["ok"] is not True
++                or type(response["rows"]) is not list):
++            raise IsolationError("worker_rejected")
++        exit_status = proc.wait(timeout=_remaining(end))
++        if exit_status != 0:
++            raise IsolationError("worker_exit_nonzero")
++        if buf or os.read(proc.stdout.fileno(), 1):
++            raise IsolationError("worker_trailing_output")
++        evidence = {"receipt": response["receipt"], "startup": ready, "parent_namespaces": host,
++                    "implementation": implementation, "task_sha256": [digest(t) for t in payload["tasks"]],
++                    "bubblewrap": "activated", "wall_timeout_seconds": WALL_TIMEOUT,
++                    "worker_exit_status": exit_status,
++                    "authorization": {"source": "trusted_local_callback", "request_sha256": request_hash},
++                    "execution_policy": {"id": EXECUTION_POLICY["id"], "sha256": digest(EXECUTION_POLICY)},
++                    "outcome": "completed_before_deadline", "schema": "rsix-execution-v1",
++                    "profile": {"required": required, "actual": LEVEL, "controls_required": list(CONTROLS),
++                                "controls_established": list(CONTROLS), "controls_failed": [], "rejection": None},
++                    "created_at": datetime.now(timezone.utc).isoformat(timespec="microseconds"),
++                    "evaluator_commit": commit, "worker_commit": commit}
++        evidence["receipt_sha256"] = digest(evidence)
++        verify_execution(evidence, payload, response["rows"], trusted_implementation=implementation, seen=set())
++        try:
++            receipt = make_attested_receipt(evidence, payload, response["rows"])
++        except Exception as exc:
++            raise IsolationError("receipt_generation_failed") from exc
++        return response["rows"], receipt
++    except subprocess.TimeoutExpired as exc:
++        raise IsolationError("worker_timeout") from exc
++    except (OSError, ValueError) as exc:
++        raise IsolationError("worker_io_failed") from exc
++    finally:
++        if proc.poll() is None:
++            with suppress(ProcessLookupError):
++                os.killpg(proc.pid, signal.SIGKILL)
++        proc.wait()
++        proc.stdin.close()
++        proc.stdout.close()
+diff --git a/improver/invention_engine/sandbox.py b/improver/invention_engine/sandbox.py
+index cb7e0c30b0e9b97682b1fd55c239b02df4c4cbce..cb8a10b50b69170978fbca0dd1cd01932cbd2c2f 100644
+--- a/improver/invention_engine/sandbox.py
++++ b/improver/invention_engine/sandbox.py
+@@ -220,32 +220,11 @@ def _ast_check(code: str) -> ast.AST:
+ 
+ 
+ def validate_program(code: str) -> Tuple[bool, str]:
+-    """Static+probe validation. Fail closed."""
++    """Validate syntax without executing candidate code in the caller."""
+     try:
+         _ast_check(code)
+     except Exception as e:
+         return False, str(e)
+-    # sandbox probe
+-    try:
+-        fn = compile_program(code)
+-    except Exception as e:
+-        return False, f"compile:{type(e).__name__}:{e}"
+-    budget = {"n": 0}
+-
+-    def pull(i):
+-        budget["n"] += 1
+-        if budget["n"] > 20:
+-            raise RuntimeError("BUDGET_EXCEEDED")
+-        return 1.0 if i == 0 else 0.0
+-
+-    try:
+-        r = run_choose_arm(fn, n_arms=3, budget=10, pull=pull, rng_seed=0, timeout_s=1.0)
+-    except Exception as e:
+-        return False, f"probe_error:{type(e).__name__}:{e}"
+-    if not isinstance(r, int) or not (0 <= r < 3):
+-        return False, "bad_return"
+-    if budget["n"] < 1:
+-        return False, "probe_no_pulls"
+     return True, "ok"
+ 
+ 
+@@ -285,7 +264,7 @@ def run_choose_arm(fn, *, n_arms: int, budget: int, pull, rng_seed: int, timeout
+         else:
+             signal.alarm(max(1, int(math.ceil(timeout_s))))
+     try:
+-        return int(fn(n_arms=n_arms, budget=budget, pull=pull, rng=rng))
++        return fn(n_arms=n_arms, budget=budget, pull=pull, rng=rng)
+     finally:
+         if use_alarm:
+             if hasattr(signal, "setitimer"):
+diff --git a/improver/invention_engine/worker.py b/improver/invention_engine/worker.py
+index 6e9a37d0f1605cb2639bd9d364a66f8b510e8eb7..734fe6d7a4c7f0389066d22e7efbbcbde91fbe90 100755
+--- a/improver/invention_engine/worker.py
++++ b/improver/invention_engine/worker.py
+@@ -7,12 +7,10 @@ No ambient secrets, bounded resources, no network access by policy/env, fail clo
+ from __future__ import annotations
+ 
+ import argparse
++import hashlib
+ import json
+-import math
+-import os
+ import random
+ import resource
+-import signal
+ import sys
+ from pathlib import Path
+ 
+@@ -21,109 +19,53 @@ if str(ROOT) not in sys.path:
+     sys.path.insert(0, str(ROOT))
+ 
+ from improver.invention_engine.sandbox import compile_program, run_choose_arm
++from improver.invention_engine.isolation import IsolationError, install
+ 
++REQUEST_LIMIT = 256 * 1024
+ 
+-def _apply_limits(cpu_seconds: int, mem_mb: int, fsize_mb: int, nofile: int = 64, nproc: int = 64) -> None:
+-    cpu_seconds = max(1, int(cpu_seconds))
+-    resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds + 1))
+-    mem_bytes = max(64, int(mem_mb)) * 1024 * 1024
+-    for rname in ("RLIMIT_AS", "RLIMIT_DATA"):
+-        r = getattr(resource, rname, None)
+-        if r is not None:
+-            try:
+-                resource.setrlimit(r, (mem_bytes, mem_bytes))
+-            except Exception:
+-                pass
+-    fbytes = max(1, int(fsize_mb)) * 1024 * 1024
+-    try:
+-        resource.setrlimit(resource.RLIMIT_FSIZE, (fbytes, fbytes))
+-    except Exception:
+-        pass
+-    try:
+-        resource.setrlimit(resource.RLIMIT_NOFILE, (nofile, nofile))
+-    except Exception:
+-        pass
+-    r = getattr(resource, "RLIMIT_NPROC", None)
+-    if r is not None:
+-        try:
+-            resource.setrlimit(r, (nproc, nproc))
+-        except Exception:
+-            pass
+-    r = getattr(resource, "RLIMIT_CORE", None)
+-    if r is not None:
+-        try:
+-            resource.setrlimit(r, (0, 0))
+-        except Exception:
+-            pass
+ 
++def canonical(value):
++    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+ 
+-def _apply_seccomp(require: bool = False) -> dict:
+-    """Apply a deny-list seccomp filter (defense in depth). Returns status dict."""
+-    status = {"requested": True, "applied": False, "mode": "denylist_default_allow", "error": None}
+-    try:
+-        import ctypes, ctypes.util
+-        libname = ctypes.util.find_library('seccomp')
+-        if not libname:
+-            raise RuntimeError('libseccomp_not_found')
+-        lib = ctypes.CDLL(libname)
+-        lib.seccomp_init.restype = ctypes.c_void_p
+-        lib.seccomp_init.argtypes = [ctypes.c_uint32]
+-        lib.seccomp_rule_add.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int, ctypes.c_uint]
+-        lib.seccomp_load.argtypes = [ctypes.c_void_p]
+-        lib.seccomp_load.restype = ctypes.c_int
+-        lib.seccomp_release.argtypes = [ctypes.c_void_p]
+-        lib.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]
+-        lib.seccomp_syscall_resolve_name.restype = ctypes.c_int
+-
+-        SCMP_ACT_ALLOW = 0x7FFF0000
+-        SCMP_ACT_ERRNO_EPERM = 0x00050000 | 1
+-        ctx = lib.seccomp_init(SCMP_ACT_ALLOW)
+-        if not ctx:
+-            raise RuntimeError('seccomp_init_failed')
+-        denied = [
+-            b'socket', b'connect', b'bind', b'listen', b'accept', b'accept4',
+-            b'sendto', b'sendmsg', b'sendmmsg', b'recvmsg', b'recvmmsg',
+-            b'ptrace', b'process_vm_readv', b'process_vm_writev',
+-            b'execve', b'execveat', b'fork', b'vfork', b'clone', b'clone3',
+-            b'unshare', b'setns', b'mount', b'umount2', b'pivot_root', b'chroot',
+-            b'reboot', b'kexec_load', b'kexec_file_load', b'init_module', b'finit_module', b'delete_module',
+-            b'keyctl', b'add_key', b'request_key',
+-        ]
+-        denied_nrs = []
+-        for name in denied:
+-            nr = lib.seccomp_syscall_resolve_name(name)
+-            if nr >= 0:
+-                rc = lib.seccomp_rule_add(ctx, SCMP_ACT_ERRNO_EPERM, nr, 0)
+-                if rc != 0:
+-                    # non-fatal per syscall; continue
+-                    pass
+-                else:
+-                    denied_nrs.append(int(nr))
+-        libc = ctypes.CDLL(ctypes.util.find_library('c'))
+-        PR_SET_NO_NEW_PRIVS = 38
+-        if libc.prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) != 0:
+-            raise RuntimeError('prctl_no_new_privs_failed')
+-        rc = lib.seccomp_load(ctx)
+-        lib.seccomp_release(ctx)
+-        if rc != 0:
+-            raise RuntimeError(f'seccomp_load_failed:{rc}')
+-        status['applied'] = True
+-        status['denied_syscall_count'] = len(denied_nrs)
+-        return status
+-    except Exception as e:
+-        status['error'] = f"{type(e).__name__}:{e}"
+-        if require:
+-            raise
+-        return status
++
++def strict_json(value):
++    def pairs(items):
++        result = {}
++        for key, item in items:
++            if key in result:
++                raise ValueError("duplicate_field")
++            result[key] = item
++        return result
++
++    def reject(_):
++        raise ValueError("nonfinite_value")
++
++    return json.loads(value, object_pairs_hook=pairs, parse_constant=reject)
++
++
++LIMITS = {"RLIMIT_CPU": [10, 11], "RLIMIT_AS": [256 << 20] * 2, "RLIMIT_DATA": [256 << 20] * 2,
++          "RLIMIT_FSIZE": [16 << 20] * 2, "RLIMIT_NOFILE": [64, 64], "RLIMIT_NPROC": [64, 64],
++          "RLIMIT_CORE": [0, 0]}
++
++
++def _apply_limits():
++    measured = {}
++    for name, pair in LIMITS.items():
++        key = getattr(resource, name)
++        resource.setrlimit(key, pair)
++        measured[name] = list(resource.getrlimit(key))
++    if measured != LIMITS:
++        raise IsolationError("worker_resource_limits")
++    return measured
+ 
+ 
+ def _rng(*parts) -> random.Random:
+-    import hashlib
+     h = hashlib.sha256("|".join(map(str, parts)).encode()).digest()
+     return random.Random(int.from_bytes(h[:8], "big"))
+ 
+ 
+ def _solve_one(task, code: str, seed: int, timeout_s: float):
++    # Local minimal oracle mirroring evaluator semantics (deterministic).
+     rng = _rng("eval", task["uid"], seed, task.get("mechanism_id", ""))
+     budget = int(task["budget"])
+     n = int(task["n"])
+@@ -132,6 +74,8 @@ def _solve_one(task, code: str, seed: int, timeout_s: float):
+     used = {"n": 0}
+ 
+     def pull(arm: int) -> float:
++        if type(arm) is not int or not 0 <= arm < n:
++            raise ValueError("invalid_arm")
+         if used["n"] >= budget:
+             raise RuntimeError("BUDGET_EXCEEDED")
+         used["n"] += 1
+@@ -141,9 +85,8 @@ def _solve_one(task, code: str, seed: int, timeout_s: float):
+ 
+     fn = compile_program(code)
+     choice = run_choose_arm(fn, n_arms=n, budget=budget, pull=pull, rng_seed=rng.randrange(2**31), timeout_s=timeout_s)
+-    choice = int(choice)
+-    if not (0 <= choice < n):
+-        choice = 0
++    if type(choice) is not int or not 0 <= choice < n:
++        raise ValueError("invalid_result")
+     q = qualities[choice]
+     best = max(qualities)
+     return {
+@@ -161,36 +104,63 @@ def _solve_one(task, code: str, seed: int, timeout_s: float):
+ 
+ def main() -> int:
+     ap = argparse.ArgumentParser()
+-    ap.add_argument("--cpu-seconds", type=int, default=10)
+-    ap.add_argument("--mem-mb", type=int, default=256)
+-    ap.add_argument("--fsize-mb", type=int, default=16)
+-    ap.add_argument("--timeout-s", type=float, default=2.0)
+-    ap.add_argument("--require-seccomp", action="store_true")
++    ap.add_argument("--parent-namespaces", required=True, type=strict_json)
+     args = ap.parse_args()
+ 
+-    _apply_limits(args.cpu_seconds, args.mem_mb, args.fsize_mb)
++    try:
++        try:
++            limits = _apply_limits()
++        except (OSError, ValueError, AttributeError) as exc:
++            raise IsolationError("worker_resource_limits") from exc
++        runtime = install(args.parent_namespaces)
++    except Exception as exc:
++        error = str(exc) if isinstance(exc, IsolationError) else "worker_initialization"
++        print(json.dumps({"ok": False, "error": error}), flush=True)
++        return 1
++    print(json.dumps({"ready": 1, "runtime": runtime, "limits": limits}), flush=True)
+ 
+     try:
+-        raw = sys.stdin.read()
+-        req = json.loads(raw)
++        raw = sys.stdin.buffer.readline(REQUEST_LIMIT + 1)
++        if len(raw) > REQUEST_LIMIT or not raw.endswith(b"\n"):
++            raise ValueError("invalid_frame")
++        req = strict_json(raw.decode("utf-8"))
++        if set(req) != {"version", "execution_id", "code", "mechanism_id", "seed", "timeout_s", "tasks",
++                        "required", "generation", "parent_generation"} or req["required"] != runtime["level"]:
++            raise ValueError("invalid_fields")
++        if type(req["version"]) is not int or req["version"] != 1:
++            raise ValueError("invalid_protocol_version")
+         code = req["code"]
+         tasks = req["tasks"]
+-        seed = int(req.get("seed", 0))
+-        mech_id = req.get("mechanism_id", "")
+-        timeout_s = float(req.get("timeout_s", args.timeout_s))
+-
+-        # Apply seccomp after imports/startup, before candidate code execution.
+-        seccomp_status = _apply_seccomp(require=bool(args.require_seccomp))
+-
++        seed, mech_id, timeout_s = req["seed"], req["mechanism_id"], req["timeout_s"]
++        if (type(seed) is not int or type(mech_id) is not str or type(code) is not str or len(code) > 20000
++                or type(timeout_s) not in (int, float) or not 0 < timeout_s <= 2
++                or type(req["execution_id"]) is not str or len(req["execution_id"]) != 32
++                or type(tasks) is not list or not 1 <= len(tasks) <= 128):
++            raise ValueError("invalid_fields")
+         out_rows = []
+         for t in tasks:
++            n = t["n"]
++            if (set(t) != {"uid", "domain", "n", "qualities", "noise", "budget"}
++                    or type(n) is not int or not 1 <= n <= 256
++                    or type(t["budget"]) is not int or not 1 <= t["budget"] <= 1024
++                    or type(t["uid"]) is not str or type(t["domain"]) is not str
++                    or type(t["qualities"]) is not list or len(t["qualities"]) != n
++                    or any(type(q) not in (int, float) or not 0 <= q <= 1 for q in t["qualities"])
++                    or type(t["noise"]) not in (int, float) or not 0 <= t["noise"] <= 1):
++                raise ValueError("invalid_task")
+             tt = dict(t)
+             tt["mechanism_id"] = mech_id
+             out_rows.append(_solve_one(tt, code, seed=seed, timeout_s=timeout_s))
+-        sys.stdout.write(json.dumps({"ok": True, "rows": out_rows, "security": {"seccomp": seccomp_status, "uid": os.getuid(), "gid": os.getgid()}}, ensure_ascii=False))
++        receipt = {"version": 1, "scope": "evaluation_only", "execution_id": req["execution_id"],
++                   "candidate": mech_id, "required": runtime["level"], "runtime": runtime, "limits": limits,
++                   "source_sha256": hashlib.sha256(code.encode("utf-8")).hexdigest(),
++                   "request_sha256": hashlib.sha256(canonical(req)).hexdigest(),
++                   "rows_sha256": hashlib.sha256(canonical(out_rows)).hexdigest(), "status": "completed"}
++        print(json.dumps({"ok": True, "rows": out_rows, "receipt": receipt}, allow_nan=False), flush=True)
+         return 0
+     except Exception as e:
+-        sys.stdout.write(json.dumps({"ok": False, "error": f"{type(e).__name__}:{e}"}, ensure_ascii=False))
++        # fail closed; no traceback leakage beyond type/message
++        print(json.dumps({"ok": False, "error": type(e).__name__}), flush=True)
+         return 1
+ 
+ 
+diff --git a/quick_verify.sh b/quick_verify.sh
+index d1156a2b843c25d56a120201b9842e802a29da98..5668093fecbdf67048179de37b02ecd4ace9157b 100755
+--- a/quick_verify.sh
++++ b/quick_verify.sh
+@@ -7,7 +7,7 @@ umask 077
+ #   bash quick_verify.sh                      asks GitHub for the current commit
+ #   bash quick_verify.sh --commit <full id>   uses an id you obtained elsewhere (--expected-commit is the same)
+ #   --expected-manifest-sha256 <hex>          also compares verification/SHA256SUMS.txt with a digest you obtained elsewhere
+-pin=cfe731e42abaa58c939797c58d5539664fb7f3da5a895e11bdaa68bc52467026
++pin=d2cdccf6cd2636a3ca36292a4b1e0b1fd797c0869ae52df86f11b40d652f5b12
+ args=(); while [ $# -gt 0 ]; do
+   if [ "$1" = --expected-manifest-sha256 ]; then pin=${2:-missing}; shift; [ $# -gt 0 ] && shift; else args+=("$1"); shift; fi
+ done
+diff --git a/run_rsix.py b/run_rsix.py
+index 070d118615870a0c578653076453aa1d86441818..7311711a8c14ae4c9c3c302d88df9bf3f0985b8e 100755
+--- a/run_rsix.py
++++ b/run_rsix.py
+@@ -8,6 +8,7 @@ Honesty: constructed tasks, small scale, no external model calls. Claims scoped.
+ """
+ from __future__ import annotations
+ import argparse, copy, csv, hashlib, json, math, os, platform, random, statistics, sys, time
++from functools import partial
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parent
+@@ -18,6 +19,7 @@ from improver.candidate_generation.generator import generate_candidates
+ from improver.invention_engine.invent import invent_mechanisms, GRAMMAR
+ from improver.adaptive_selection.selector import AdaptiveSelector
+ from improver.self_modification.self_modify import propose_policy_mutation, DEFAULT_POLICY
++from improver.invention_engine.isolation import IsolationError
+ 
+ def jdump(path: Path, obj):
+     path.parent.mkdir(parents=True, exist_ok=True)
+@@ -91,21 +93,21 @@ def _suite_spec(tasks):
+ def _assert_adoption_integrity(*, adopted_mech, incumbent, best, mechanism_adopted, policy_after, parent_policy, policy_adopted, best_policy):
+     # mechanism must be either incumbent or the evaluated best candidate
+     if mechanism_adopted:
+-        if adopted_mech.get("id") != best.get("id"):
++        if _sha256_obj(adopted_mech) != _sha256_obj(best):
+             raise RuntimeError("integrity: adopted mechanism is not best candidate")
+     else:
+-        if adopted_mech.get("id") != incumbent.get("id"):
++        if _sha256_obj(adopted_mech) != _sha256_obj(incumbent):
+             raise RuntimeError("integrity: non-adopted mechanism must equal incumbent")
+     # policy must be either parent or best meta candidate
+     if policy_adopted:
+-        if policy_after.get("id") != best_policy.get("id"):
++        if _sha256_obj(policy_after) != _sha256_obj(best_policy):
+             raise RuntimeError("integrity: adopted policy is not best policy candidate")
+         if policy_after.get("discovery_budget") != parent_policy.get("discovery_budget"):
+             raise RuntimeError("integrity: adopted policy changed discovery_budget (unequal compute)")
+         if policy_after.get("eval_budget") != parent_policy.get("eval_budget"):
+             raise RuntimeError("integrity: adopted policy changed eval_budget (unequal compute)")
+     else:
+-        if policy_after.get("id") != parent_policy.get("id"):
++        if _sha256_obj(policy_after) != _sha256_obj(parent_policy):
+             raise RuntimeError("integrity: non-adopted policy must equal parent policy")
+     # program mechanisms must be sandbox-valid before adoption
+     if adopted_mech.get("kind") == "program":
+@@ -122,13 +124,48 @@ def baseline_policy():
+     p.setdefault("operator_weights", {})["compose_hybrid"] = p.get("operator_weights",{}).get("compose_hybrid",0.7)
+     return p
+ 
+-def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path, seeds, discovery_seeds):
++def _adoption_decision(proposal, eligible, verify, authorize):
++    payload = json.dumps(proposal, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
++    decision = {"proposal_sha256": _sha256_bytes(payload), "adopted": False, "reason": "not_eligible"}
++    if not eligible:
++        return decision
++    for callback, name in ((verify, "verification"), (authorize, "authorization")):
++        if not callable(callback):
++            return {**decision, "reason": f"{name}_required"}
++        try:
++            allowed = callback(payload)
++        except Exception:
++            return {**decision, "reason": f"{name}_unavailable"}
++        if allowed is not True:
++            return {**decision, "reason": f"{name}_rejected"}
++    return {**decision, "adopted": True, "reason": "verified_and_authorized"}
++
++
++def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path, seeds, discovery_seeds,
++                   *, authorize=None, verify_adoption=None, authorize_adoption=None):
+     """Run one generation: discover better mechanism, then (for gen>=2) self-modify policy."""
+     gdir = outdir / "generations" / f"G{gen}"
+-    gdir.mkdir(parents=True, exist_ok=True)
++    if not callable(authorize):
++        raise IsolationError("authorization_required")
++    gdir.mkdir(parents=True, exist_ok=False)
+     rng = random.Random(hashlib.sha256(f"gen{gen}|{salt}".encode()).hexdigest())
+     dev = make_task_suite(f"{salt}_g{gen}", "dev", per_domain=4, budget=parent_policy.get("eval_budget",16))
+     hold = make_task_suite(f"{salt}_g{gen}", "hold", per_domain=4, budget=parent_policy.get("eval_budget",16))
++    context = {"authorize": authorize, "generation": f"{salt}:G{gen}",
++               "parent_generation": f"{salt}:G{gen-1}" if gen > 0 else None}
++    evaluation_evidence = []
++
++    def evaluate(mechanism, tasks, seeds, phase):
++        try:
++            result = evaluate_mechanism(mechanism, tasks, seeds, **context)
++        except (IsolationError, ValueError) as exc:
++            jdump(gdir/"evaluation_rejected.json",
++                  {"phase": phase, "candidate_sha256": _sha256_obj(mechanism), "reason": str(exc)})
++            raise
++        evaluation_evidence.append({"phase": phase, "candidate_sha256": _sha256_obj(mechanism),
++                                    "suite_sha256": _sha256_obj(_suite_spec(tasks)), "seeds": seeds,
++                                    "result": result})
++        return result
+ 
+     # --- phase A: mechanism discovery using parent policy ---
+     selector = AdaptiveSelector(parent_policy)
+@@ -143,7 +180,7 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
+             except Exception:
+                 pass
+     incumbent = copy.deepcopy(parent_mech)
+-    inc_dev = evaluate_mechanism(incumbent, dev, discovery_seeds)["mean_quality"]
++    inc_dev = evaluate(incumbent, dev, discovery_seeds, "development")["mean_quality"]
+     budget = int(parent_policy["discovery_budget"])
+     inv_quota = int(parent_policy["invention_quota"])
+     invented = invent_mechanisms(rng, inv_quota, salt=f"g{gen}")
+@@ -151,7 +188,7 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
+     best = incumbent; best_dev = inc_dev; history = []
+     def _eval_cand(cand):
+         nonlocal best, best_dev
+-        sc = evaluate_mechanism(cand, dev, discovery_seeds)["mean_quality"]
++        sc = evaluate(cand, dev, discovery_seeds, "development")["mean_quality"]
+         delta = sc - best_dev
+         accepted = delta > float(parent_policy.get("accept_margin",0.0))
+         selector.observe(cand.get("origin","unknown"), delta)
+@@ -175,22 +212,39 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
+             _eval_cand(cand)
+         produced += n
+     # validate on holdout
+-    best_hold = evaluate_mechanism(best, hold, seeds)["mean_quality"]
+-    parent_hold = evaluate_mechanism(incumbent, hold, seeds)["mean_quality"]
+-    mechanism_adopted = best_hold > parent_hold
++    best_hold = evaluate(best, hold, seeds, "holdout")["mean_quality"]
++    parent_hold = evaluate(incumbent, hold, seeds, "holdout")["mean_quality"]
++    proposal_context = {"generation": context["generation"], "parent_generation": context["parent_generation"],
++                        "parent_mechanism_sha256": _sha256_obj(parent_mech),
++                        "parent_policy_sha256": _sha256_obj(parent_policy)}
++    mechanism_proposal = {**proposal_context, "operation": "adopt_mechanism", "candidate": best,
++                          "evaluations": copy.deepcopy(evaluation_evidence)}
++    mechanism_decision = _adoption_decision(mechanism_proposal, best_hold > parent_hold,
++                                           verify_adoption, authorize_adoption)
++    mechanism_adopted = mechanism_decision["adopted"]
+ 
+     # --- phase B: second-order self-modification (gen >= 2) ---
+     policy_before = copy.deepcopy(parent_policy)
+     policy_after = copy.deepcopy(parent_policy)
+     best_policy = copy.deepcopy(parent_policy)
+     policy_search = []
++    meta_evidence = []
+     policy_adopted = False
++    policy_proposal = policy_decision = None
+     if gen >= 2:
+         # meta-search: propose policy mutations, evaluate by discovery yield on meta-dev suites
+         def meta_yield(pol, salt_prefix, n_episodes=3):
+             vals = []
+             for ep in range(n_episodes):
+-                vals.append(evaluate_policy(pol, f"{salt_prefix}_{ep}", dev_per_domain=3, seeds=discovery_seeds)["improvement"])
++                episode = f"{salt_prefix}_{ep}"
++                try:
++                    result = evaluate_policy(pol, episode, dev_per_domain=3, seeds=discovery_seeds, **context)
++                except (IsolationError, ValueError) as exc:
++                    jdump(gdir/"evaluation_rejected.json",
++                          {"phase": "policy_evaluation", "candidate_sha256": _sha256_obj(pol), "reason": str(exc)})
++                    raise
++                vals.append(result["improvement"])
++                meta_evidence.append({"episode": episode, "policy_sha256": _sha256_obj(pol), "result": result})
+             return sum(vals)/len(vals)
+         meta_salt = f"{salt}_meta_g{gen}"
+         base_yield = meta_yield(parent_policy, meta_salt, n_episodes=3)
+@@ -208,7 +262,11 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
+         meta_hold_salt = f"{salt}_meta_hold_g{gen}"
+         base_hold_y = meta_yield(parent_policy, meta_hold_salt, n_episodes=3)
+         cand_hold_y = meta_yield(best_policy, meta_hold_salt, n_episodes=3)
+-        policy_adopted = cand_hold_y > base_hold_y
++        policy_proposal = {**proposal_context, "operation": "adopt_policy", "candidate": best_policy,
++                           "evaluations": meta_evidence}
++        policy_decision = _adoption_decision(policy_proposal, cand_hold_y > base_hold_y,
++                                            verify_adoption, authorize_adoption)
++        policy_adopted = policy_decision["adopted"]
+         policy_after = best_policy if policy_adopted else parent_policy
+         policy_search_meta = {"base_meta_dev_yield": base_yield, "best_meta_dev_yield": best_yield,
+                               "base_meta_hold_yield": base_hold_y, "cand_meta_hold_yield": cand_hold_y,
+@@ -223,8 +281,8 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
+     )
+     # full evaluation on sealed suite for record
+     sealed = make_task_suite(f"{salt}_sealed", "sealed", per_domain=5, budget=policy_after.get("eval_budget",16))
+-    sealed_score = evaluate_mechanism(adopted_mech, sealed, seeds)
+-    parent_sealed = evaluate_mechanism(parent_mech, sealed, seeds)
++    sealed_score = evaluate(adopted_mech, sealed, seeds, "sealed")
++    parent_sealed = evaluate(parent_mech, sealed, seeds, "sealed")
+ 
+     manifest = {
+         "generation": gen, "salt": salt,
+@@ -259,6 +317,9 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
+     jdump(gdir/"candidates.json", history)
+     jdump(gdir/"policy_search.json", {"meta": policy_search_meta, "candidates": policy_search})
+     jdump(gdir/"evaluation.json", {"sealed": sealed_score, "parent_sealed": parent_sealed, "manifest": manifest})
++    jdump(gdir/"adoption_decisions.json",
++          {"mechanism": {"proposal": mechanism_proposal, "decision": mechanism_decision},
++           "policy": {"proposal": policy_proposal, "decision": policy_decision}})
+     selector_payload = selector.stats()
+     selector_payload["raw"] = selector.to_dict()
+     jdump(gdir/"selector_stats.json", selector_payload)
+@@ -279,7 +340,13 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
+     return {"manifest": manifest, "mechanism": adopted_mech, "policy": policy_after,
+             "history": history, "invented": invented, "policy_search": policy_search_meta}
+ 
+-def run_all(outdir: Path):
++def run_all(outdir: Path, *, authorize=None, verify_adoption=None, authorize_adoption=None):
++    if not callable(authorize):
++        raise IsolationError("authorization_required")
++    if outdir.exists() and any(outdir.iterdir()):
++        raise ValueError("campaign output must be a new or empty directory")
++    evaluate = partial(evaluate_mechanism, authorize=authorize)
++    policy_yield = partial(evaluate_policy, authorize=authorize)
+     salt = "RSIX-2026-12-18"
+     seeds = [11, 22, 33, 44, 55]
+     discovery_seeds = [7, 8]
+@@ -301,7 +368,7 @@ def run_all(outdir: Path):
+     g0_dir = outdir/"generations/G0"
+     g0_dir.mkdir(parents=True, exist_ok=True)
+     sealed0 = make_task_suite(f"{salt}_sealed","sealed",5,16)
+-    g0_eval = evaluate_mechanism(g0_mech, sealed0, seeds)
++    g0_eval = evaluate(g0_mech, sealed0, seeds)
+     jdump(g0_dir/"config.json", {"generation":0,"policy":g0_policy,"mechanism":g0_mech,"note":"frozen baseline"})
+     jdump(g0_dir/"policy_before.json", g0_policy)
+     jdump(g0_dir/"policy_after.json", g0_policy)
+@@ -317,7 +384,8 @@ def run_all(outdir: Path):
+     prev_mech = g0_mech
+     for gen in range(1,6):
+         print(f"=== Running G{gen} ===")
+-        r = run_generation(gen, mech, policy, salt, outdir, seeds, discovery_seeds)
++        r = run_generation(gen, mech, policy, salt, outdir, seeds, discovery_seeds, authorize=authorize,
++                           verify_adoption=verify_adoption, authorize_adoption=authorize_adoption)
+         r["manifest"]["generation"] = gen
+         results.append(r["manifest"])
+         # inheritance: next generation starts from adopted
+@@ -369,13 +437,13 @@ def run_all(outdir: Path):
+         tasks_dev = make_task_suite(f"{salt}_rand_dev_{sidx}","dev",4,16)
+         tasks_sealed = make_task_suite(f"{salt}_sealed","sealed",5,16)
+         # random search: same number of candidates as G1-G5 total? compare per-generation budget.
+-        best = copy.deepcopy(BASELINE_MECHANISM); best_sc = evaluate_mechanism(best, tasks_dev, [7])["mean_quality"]
++        best = copy.deepcopy(BASELINE_MECHANISM); best_sc = evaluate(best, tasks_dev, [7])["mean_quality"]
+         for _ in range(24): # same discovery budget as one generation
+             cand = {"id":f"rand_{sidx}_{_}","kind":"param","strategy":rng.choice(["epsilon_greedy","ucb","thompson","successive_halving"]),
+                     "epsilon":rng.uniform(0.01,0.9),"ucb_c":rng.uniform(0.1,3.0),"prior":rng.uniform(0,1),"warmup":rng.randint(1,4),"origin":"random_search"}
+-            sc = evaluate_mechanism(cand, tasks_dev, [7])["mean_quality"]
++            sc = evaluate(cand, tasks_dev, [7])["mean_quality"]
+             if sc > best_sc: best, best_sc = cand, sc
+-        rand_scores.append(evaluate_mechanism(best, tasks_sealed, [s])["mean_quality"])
++        rand_scores.append(evaluate(best, tasks_sealed, [s])["mean_quality"])
+     jdump(outdir/"experiments/equal_compute/random_search_control.json", {
+         "control":"random_search_same_per_generation_budget_no_inheritance","budget":24,"seeds":seeds,
+         "per_seed_scores":rand_scores,"mean":mean(rand_scores),"ci95":bootstrap_ci(rand_scores,seed=77)})
+@@ -390,13 +458,13 @@ def run_all(outdir: Path):
+         hold = make_task_suite(f"{salt}_g{gen}","hold",4,16)
+         invented = invent_mechanisms(rng, pol_f["invention_quota"], salt=f"fg{gen}")
+         pool = generate_candidates(mech_f, rng, n=pol_f["discovery_budget"]-len(invented), policy=pol_f) + invented
+-        inc = mech_f; inc_dev = evaluate_mechanism(inc, dev, discovery_seeds)["mean_quality"]
++        inc = mech_f; inc_dev = evaluate(inc, dev, discovery_seeds)["mean_quality"]
+         for cand in pool:
+-            sc = evaluate_mechanism(cand, dev, discovery_seeds)["mean_quality"]
++            sc = evaluate(cand, dev, discovery_seeds)["mean_quality"]
+             if sc > inc_dev: inc, inc_dev = cand, sc
+-        if evaluate_mechanism(inc, hold, seeds)["mean_quality"] > evaluate_mechanism(mech_f, hold, seeds)["mean_quality"]:
++        if evaluate(inc, hold, seeds)["mean_quality"] > evaluate(mech_f, hold, seeds)["mean_quality"]:
+             mech_f = inc
+-        sealed_sc = evaluate_mechanism(mech_f, sealed, seeds)["mean_quality"]
++        sealed_sc = evaluate(mech_f, sealed, seeds)["mean_quality"]
+         frozen.append({"generation":f"G{gen}","sealed_mean_quality":sealed_sc})
+     jdump(outdir/"results/ablations/frozen_policy_ablation.json", frozen)
+     write_csv(outdir/"results/ablations/frozen_policy_ablation.csv", frozen)
+@@ -411,13 +479,13 @@ def run_all(outdir: Path):
+         # always start from G0
+         invented = invent_mechanisms(rng, 4, salt=f"ni{gen}")
+         pool = generate_candidates(BASELINE_MECHANISM, rng, n=20, policy=baseline_policy()) + invented
+-        inc = copy.deepcopy(BASELINE_MECHANISM); inc_dev = evaluate_mechanism(inc, dev, discovery_seeds)["mean_quality"]
++        inc = copy.deepcopy(BASELINE_MECHANISM); inc_dev = evaluate(inc, dev, discovery_seeds)["mean_quality"]
+         for cand in pool:
+-            sc = evaluate_mechanism(cand, dev, discovery_seeds)["mean_quality"]
++            sc = evaluate(cand, dev, discovery_seeds)["mean_quality"]
+             if sc > inc_dev: inc, inc_dev = cand, sc
+-        if evaluate_mechanism(inc, hold, seeds)["mean_quality"] <= evaluate_mechanism(BASELINE_MECHANISM, hold, seeds)["mean_quality"]:
++        if evaluate(inc, hold, seeds)["mean_quality"] <= evaluate(BASELINE_MECHANISM, hold, seeds)["mean_quality"]:
+             inc = BASELINE_MECHANISM
+-        no_inh.append({"generation":f"G{gen}","sealed_mean_quality":evaluate_mechanism(inc, sealed, seeds)["mean_quality"]})
++        no_inh.append({"generation":f"G{gen}","sealed_mean_quality":evaluate(inc, sealed, seeds)["mean_quality"]})
+     jdump(outdir/"results/ablations/no_inheritance_ablation.json", no_inh)
+     write_csv(outdir/"results/ablations/no_inheritance_ablation.csv", no_inh)
+ 
+@@ -429,8 +497,8 @@ def run_all(outdir: Path):
+     g0_yields=[]; g5_yields=[]
+     for k in range(10):
+         sy = f"{meta_test_salt}_{k}"
+-        g0_yields.append(evaluate_policy(g0_pol, sy, dev_per_domain=3, seeds=discovery_seeds)["improvement"])
+-        g5_yields.append(evaluate_policy(g5_pol, sy, dev_per_domain=3, seeds=discovery_seeds)["improvement"])
++        g0_yields.append(policy_yield(g0_pol, sy, dev_per_domain=3, seeds=discovery_seeds)["improvement"])
++        g5_yields.append(policy_yield(g5_pol, sy, dev_per_domain=3, seeds=discovery_seeds)["improvement"])
+     so_diffs = [g5_yields[i]-g0_yields[i] for i in range(len(g0_yields))]
+     m,lo,hi,p = paired_bootstrap_ci(so_diffs, seed=123)
+     second_order = {"question":"Does G5 improver policy discover better mechanisms than frozen G0 policy under equal compute?",
+@@ -457,7 +525,7 @@ def run_all(outdir: Path):
+     transfer_tasks = make_transfer_tasks(f"{salt}_transfer")
+     transfer = []
+     for gen in range(0,6):
+-        sc = evaluate_mechanism(gen_mechs[gen], transfer_tasks, seeds)["mean_quality"]
++        sc = evaluate(gen_mechs[gen], transfer_tasks, seeds)["mean_quality"]
+         transfer.append({"generation":f"G{gen}","transfer_mean_quality":sc})
+     # baseline random on transfer
+     transfer_rand = mean(rand_scores) # not directly comparable; compute properly
+@@ -465,13 +533,13 @@ def run_all(outdir: Path):
+     for sidx, s in enumerate(seeds):
+         rng = random.Random(2000+sidx)
+         dev = make_task_suite(f"{salt}_rand_dev_{sidx}","dev",4,16)
+-        best = copy.deepcopy(BASELINE_MECHANISM); best_sc = evaluate_mechanism(best, dev, [7])["mean_quality"]
++        best = copy.deepcopy(BASELINE_MECHANISM); best_sc = evaluate(best, dev, [7])["mean_quality"]
+         for _ in range(24):
+             cand = {"id":f"rt_{_}","kind":"param","strategy":rng.choice(["epsilon_greedy","ucb","thompson","successive_halving"]),
+                     "epsilon":rng.uniform(0.01,0.9),"ucb_c":rng.uniform(0.1,3.0),"prior":rng.uniform(0,1),"warmup":rng.randint(1,4),"origin":"random_search"}
+-            sc = evaluate_mechanism(cand, dev, [7])["mean_quality"]
++            sc = evaluate(cand, dev, [7])["mean_quality"]
+             if sc > best_sc: best, best_sc = cand, sc
+-        rand_transfer.append(evaluate_mechanism(best, transfer_tasks, [s])["mean_quality"])
++        rand_transfer.append(evaluate(best, transfer_tasks, [s])["mean_quality"])
+     jdump(outdir/"experiments/transfer/transfer_results.json", {
+         "note":"Transfer uses unseen split and different oracle budget (24 vs 16). Constructed tasks; not real-world transfer.",
+         "g_scores":transfer,"random_control_mean":mean(rand_transfer),"random_control_per_seed":rand_transfer,
+diff --git a/verification/SHA256SUMS.txt b/verification/SHA256SUMS.txt
+index da5c59aebc27f4456abb16fae13d691735ef6dae..d4e758c08597853eb3256fbe225bcd3a770d7d89 100644
+--- a/verification/SHA256SUMS.txt
++++ b/verification/SHA256SUMS.txt
+@@ -1,17 +1,19 @@
+-54c76dfa30508e3237e7a80a0da02c5328455b1eba88bf79afbf4a66ff38fbbb  .github/workflows/evidence-registry-validation.yml
++7433d36247efed0331c96c941ce48bbbacacea1163adf01af84655813a149c59  .github/workflows/evidence-registry-validation.yml
+ 5cffbf559cd831ece7b621dafa2e9ca99f992775f22472fdd5b5da8085e76d69  .github/workflows/independent-audit.yml
+ fd2c2f6d5655700416a2243550cbc3cccbab9bcd55e0104b5281e53c183f726a  .github/workflows/verify.yml
+ 65ab1b9f6f4cfe06267c33c2f1d7c574f6226546fa1b9ffe763f4db96aa413e9  ARCHITECTURE.md
+ f41aa6f9bac9e3280a2b96938fba14d7a6283b762cf53859272f46141edc6eaa  EVOLUTION_ROADMAP.md
+ 5c521cae9fd8ed1c89d2beeda0421a97e7228db7a6dcff2191270cdc39310dd7  README.md
+-70a1267ab65aa46a5ce39bb82bce15e6534cf303bba951d6f40cd6187ce46aa9  evidence/GITHUB_WIDE_RSI_X_PUBLICATION_REPORT.md
++848e73556de53af8e2089a54cff4cd87f919b40513e28439ad68880ee37de169  evidence/GITHUB_WIDE_RSI_X_PUBLICATION_REPORT.md
+ a7bdf566824130054d0fc4f5c4469d63da5848ff2232908d68c15be6fcd6e2fc  evidence/GROKBOT_SCAN_10_ATTESTATION.md
+ 050a75287f2f473c0e530561f548e1cd0f856704389a9110de9af20b2debed25  evidence/PORTAL_TRACEABILITY_SPEC.md
++e230fa63ac00a4cc123ae25d008eed9d9867dcc137d84c21541143486a24bf33  evidence/RSI_X_STAGE20_24_INDEX.md
+ 29c431eabce43da78e70c92877259c57f9ab7e54bb986c4eed1bb0de06910941  evidence/SCHEMA_claim_registry.json
+-d2b0d4d30f2b2062d2ecd002b1af2529a907a61fddac69fdfd76741a9d79bf73  evidence/claim_registry.json
+-108eb7fdaa76f8b26ffdab4384a59dae5aca15f288183e0260e08673328f53fc  evidence/github_wide_publication_ledger.json
+-56ef083f22d2ce368c136ffea0acb8627b3e8426a115af297f98ea5fa37655d3  evidence/investor_evidence_manifest.json
+-49774e15fe8eeeb6abbdf774d205bb689103f9d107d8505b866ce6cd63ff0ff6  evidence/validate_registry.py
++472e8573c05cbba0a8b0db4b4ff8d98bfbb30207274e4ad5d41c4faa47d83c07  evidence/claim_registry.json
++5b6a428512bc29328aa0cef074027a6064ea2dcf3d2281396274c78ef418bcfa  evidence/github_repository_inventory.json
++d074fd7ee7fee9f21afa3bd61fdf2a594f5fe0ec19cd705caf1fadb3bc32e17e  evidence/github_wide_publication_ledger.json
++dae0ae73637174a8313385d0c893ce3f2fe005cf88f08e42205d89dedb9ede5b  evidence/investor_evidence_manifest.json
++769bb344705e595aaafd968cff32e1202fe719e18bd4eff36a48a40df9f81c68  evidence/validate_registry.py
+ de923a83cfc1bee09b4a637683e34077516cf905def324d00ad0b84c6c2d6bf3  experiments/baseline_snapshot/SHA256SUMS.txt
+ 65ab1b9f6f4cfe06267c33c2f1d7c574f6226546fa1b9ffe763f4db96aa413e9  experiments/baseline_snapshot/code/ARCHITECTURE.md
+ f41aa6f9bac9e3280a2b96938fba14d7a6283b762cf53859272f46141edc6eaa  experiments/baseline_snapshot/code/EVOLUTION_ROADMAP.md
+@@ -388,12 +390,14 @@ b0b63de0095238f84c666382c73cdc0b461e4b25e948a4b3213bd2508bfabf68  improver/adapt
+ 6c5b7d8946b8b06a142c86e9862341d95370e69a7b2c725a845f0dc07430bcc8  improver/candidate_generation/__init__.py
+ dcab4fee9947a1c9dfccf1b4b4c908ee92ab670aeaeebf5c3a53abe937438b8d  improver/candidate_generation/generator.py
+ fe43c874c096825338d4e61d9af0ecee5cfddbc48bec46cb4fb4c34803abef20  improver/evaluation_engine/__init__.py
+-4e5f1e4d9c63698ac8ecd10aabda6cedd5cc2b2be7ca9d7a3153c9fae200ad51  improver/evaluation_engine/evaluator.py
+-e077f3aab1124f559015b39a133016c0db12a86eb6005401fab4707e922a4174  improver/evaluation_engine/security_profile.py
++0047bb48cb006087278afa24a01068fa65df175ed572066e47aba6f3770b0c68  improver/evaluation_engine/evaluator.py
++d4f09c100b7558027fd67ccfe93cce4d6b9c25af0661faefdefb814212fb74ba  improver/evaluation_engine/security_profile.py
+ 229568f99840073b0fbc419d0fac53ec351ffd74383f38c61b4a72f082fc4d70  improver/invention_engine/__init__.py
+-d08fdceb142da59fe10f66071d08e094c3810cf02a6d4118e000fbbc6b18f373  improver/invention_engine/invent.py
+-6db38011559381b24ac40ae877e1750b2d63cfa42425fd33f511ed9479322584  improver/invention_engine/sandbox.py
+-85baab6542d5803782c212f88af70492bd33fd5d1bc9755af1315ee19306a7f3  improver/invention_engine/worker.py
++8e9fc49bfd5b4e4152c4421f2a0d41d0f81d5669d5fb1a856f3e88b316e1d018  improver/invention_engine/invent.py
++9c585d084e3787025e82c17b2b2da266950625ca145621efef7646464997a289  improver/invention_engine/isolation.py
++cdbc32c44c15a79293a10b88a35201f1da2661d9f339ba175fe8f0c690256b82  improver/invention_engine/launch.py
++7d822381928572056c90c32a69f902eb1956b90da90706863b2b457a75b47c15  improver/invention_engine/sandbox.py
++9d8817732d7a611c026df5568118981a9a01e9cb09057f2f2a366d1c6bccb3bd  improver/invention_engine/worker.py
+ c13f81085d9bb6224c97d8d73a72fa059ba1b308be5b89d32d671fc332ce1ad2  improver/self_modification/__init__.py
+ ba7f8164de38d3209a580cc0f41ca9819fb42eabe35f1d55fd68d3277845ac65  improver/self_modification/self_modify.py
+ 34d95ec51f9edb6cb5e57a7d5f9a83058e2ed8b15b595c57f976b9b0383e4982  inventions/INVENTION_PROVENANCE.json
+@@ -448,11 +452,11 @@ c378c5f6acb39cd550563a265a2e659e77ed495f5a1d97499b3560c32ca5345f  results/statis
+ 9c62edd6fa1b1c3c5bbdaea4180dd9bc85552d647b1a0acc10027bfb6fdc0a2a  results/statistics/plateau_diagnosis.json
+ 3bbbd16de2be0e915c2adf019d4ccdc576333530b53da9a76a4fc766d3e3b7e8  results/statistics/second_order.json
+ 2a51791f1fbd0e4c24c4e1f8bca1e5d4b817ac947d6165e093b4f49d3b274863  run_campaign2.py
+-9c9ddba0d77334961185a8a74ba0593a069f885bfe0d9e9b16d84bc6c5c325cf  run_rsix.py
++af3d24427fd2a4690cc3f606ea122b5412e930ccf0af251e1af4fd4ac69b98cb  run_rsix.py
+ 3004b06f98521fd6254a592b277d71248511f0fadae797ed13fab67dcef3889a  scripts/generate_status.py
+ d857a0588b2c45d9248a4b6a5d310c5a3b0d7865c571682c139eb22b45ea671c  status.json
+ 2be20d5ecc86d4fe4b40841a56b0a6b51264c896fcb621e42003b24a197143ad  verification/offline_verifier.py
+-bbfbfb5bca3ea28656ad4d710b44a56dfe33128957d5e981c905a5a337a5f7b4  verification/receipt_verifier.py
++72be7d0b189b0af473ef5654fb41775bae386e745b0e5b6f0fb3ca70c23a1e02  verification/receipt_verifier.py
+ 9ebb78581821ed8ed42e731126551a5a5f5af99043e1f1064663aa93d3d8693a  verification/research/README.md
+ e5916a952e515429cee004a88cee2b91521297beed63eb40a2981c6992ca9386  verification/research/REPRODUCTION.md
+ bf6ce785ac4a22011712fc8185597818c3881dd09684ff49400bca8839cba158  verification/research/reproduce_stats.py
+@@ -461,7 +465,18 @@ e60aab0825ca3cd1c2ba8fd1e079d7c2201bd988e1ab867358053438e0d72f06  verification/s
+ dab70ee55fb7c1b0dae92132e2e5063b4d87e2411386f5ffcbe9ed6329cd2c8a  verification/security/results/adversarial_matrix.json
+ 67842c0320db314ad70731fab596430b3fca897a481bb0e63ef2f4a8ca36010f  verification/security/results/adversarial_matrix.md
+ 5e7eef9ee05eb6a82a32d6926c6f4d5d7cdf013c066767c5f09cc22a71a0c396  verification/security/run_adversarial_matrix.py
++d4c7f21a1250301df04e6005550dcb45e06d300d02364f488dc02c461beeec65  verification/stage20_24/README.md
++2326a6b2196ecf20ad3ba606266dfa452db5f0fae6b46617bb0b7066cf641a7c  verification/stage20_24/evidence_inventory.json
++e4d34a056001eb65df6b7ad96cf5f102a5f8d74687b777b5c515f568ccfdec02  verification/stage20_24/profiles.json
++47687d3ac5214b71214ad18d672010803199999c626fb1a59ef682fc3dda483e  verification/stage20_24/reproduce.py
++045c1f1d6098368a1055b86f8b004ba2872a83994f3854c6d68afd3b9c6d3313  verification/stage20_24/results/SHA256SUMS
++959128f81ad650883c01690045af9353c459f50907ba92e11e64f06616f6041a  verification/stage20_24/results/bundle.json
++3b573d1190790d2c61e0b3adc2be1e03575b2256002cefe8c33dbc358cc9df69  verification/stage20_24/results/expectations.json
++9fd98f9f3b1d15e60337a9867c7df93f8fa8712db34be2c4ad0cf415ed4c2f24  verification/stage20_24/results/offline-verifier.json
++522e44e39ca5a44cc64eff50452272d3d619b99bcf272a5301bad20aaa0dc6a1  verification/stage20_24/results/results.json
+ 1fb04deb7fc583d45cc372d8ec824d0fc98adcf759e26df1986862995c0d5c8a  verification/tamper_tests/tamper_test.py
+ fc63ceadc4bc77b135956a5d1caa70ed3d33046badf25c7fa7e300971ad644e6  verification/test_authenticate.py
++841bb7f8e41f4c8aca95775e9e60369b4835d486e1871ee9bafa5cfbf86d38f6  verification/test_campaign_governance.py
++18e8b66a113f5cd72621ba615c1ebd281c1398f95aa0ea7f611054533dbbfcba  verification/test_claim_registry.py
+ 3d6f56dbf42f6df7563129554dd2d181f668a864699bb32cc279e115b18dc73d  verification/test_verify_release.py
+ 937145c5615a78c7335e290647f503283addfd4448f1ddc87270e26c4eceb2fd  verification/verify_release.py
+diff --git a/verification/receipt_verifier.py b/verification/receipt_verifier.py
+index d8273b71be4bca73a1c775585582ff295b4cee11..85676c93a350475922a1049d91000344a3c1b60c 100644
+--- a/verification/receipt_verifier.py
++++ b/verification/receipt_verifier.py
+@@ -1,76 +1,251 @@
+ #!/usr/bin/env python3
+-"""Offline verifier for RSI-X execution receipts (stdlib-only, no evaluator imports)."""
++"""Verify Stage 20.23 evidence without loading any candidate or runtime module."""
+ from __future__ import annotations
+-import argparse, hashlib, hmac, json
++
++import argparse
++import hashlib
++import hmac
++import json
++import os
++import re
++from datetime import datetime
+ from pathlib import Path
+ 
+-RANK = {
+-    "VALIDATION_ONLY":0,
+-    "RESTRICTED_SUBPROCESS":1,
+-    "OS_ISOLATED":2,
+-    "OS_ISOLATED_UNPRIVILEGED":3,
+-    "OS_ISOLATED_UNPRIVILEGED_SECCOMP":4,
+-}
++PROFILE = "OS_ISOLATED_UNPRIVILEGED_SECCOMP"
++CONTROLS = ["bubblewrap", "namespaces", "identity", "read_only_mounts", "no_extra_fds",
++            "no_new_privs", "seccomp", "resource_limits", "bounded_protocol", "timeout"]
++NAMESPACES = {"user", "pid", "net", "mnt"}
++LIMITS = {"RLIMIT_CPU": [10, 11], "RLIMIT_AS": [256 << 20] * 2, "RLIMIT_DATA": [256 << 20] * 2,
++          "RLIMIT_FSIZE": [16 << 20] * 2, "RLIMIT_NOFILE": [64, 64], "RLIMIT_NPROC": [64, 64],
++          "RLIMIT_CORE": [0, 0]}
++MAX_BYTES = 16 << 20
++VERSION = "rsix.receipt_verifier.v2"
++SCHEMA = "rsix.execution_receipt.v2"
++
++
++def canonical(value):
++    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
++
++
++def digest(value):
++    return hashlib.sha256(canonical(value)).hexdigest()
++
++
++def require(condition, reason):
++    if not condition:
++        raise ValueError(reason)
++
++
++def same(actual, expected, reason):
++    require(canonical(actual) == canonical(expected), reason)
++
++
++def fields(obj, keys, reason):
++    require(type(obj) is dict and obj.keys() == set(keys.split()), reason)
++
++
++def hexadecimal(value, count):
++    return isinstance(value, str) and re.fullmatch(rf"[0-9a-f]{{{count}}}", value) is not None
++
+ 
+-def canonical_json(obj):
+-    return json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
++def read_document(path):
++    def pairs(items):
++        mapped = dict(items)
++        require(len(items) == len(mapped), "duplicate_json_field")
++        return mapped
++
++    with path.open("rb") as stream:
++        raw = stream.read(MAX_BYTES + 1)
++    require(len(raw) <= MAX_BYTES, "document_too_large")
++    obj = json.loads(raw.decode("utf-8"), object_pairs_hook=pairs)
++    require(raw == canonical(obj) + b"\n", "noncanonical_serialization")
++    return obj
++
++
++def receipt_digest(value):
++    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"),
++                                     allow_nan=False).encode()).hexdigest()
++
++
++def verify_signature(key, message, signature):
++    require(type(signature) is dict, "missing_signature")
++    if signature.get("status") == "NOT_CONFIGURED":
++        require(key is None, "signature_required")
++        return "UNSIGNED"
++    require(signature.get("status") == "SIGNED_LOCAL_DEV"
++            and signature.get("mode") == "local_hmac_sha256"
++            and signature.get("trust") == "NOT_INDEPENDENT", "unsupported_signature_status")
++    require(bool(key), "signature_key_required")
++    require(signature.get("key_id") == hashlib.sha256(key.encode()).hexdigest()[:16], "wrong_signing_key")
++    expected = hmac.new(key.encode(), message.encode(), hashlib.sha256).hexdigest()
++    value = signature.get("signature")
++    require(hexadecimal(value, 64) and hmac.compare_digest(expected, value), "invalid_signature")
++    return "LOCALLY_SIGNED_NOT_INDEPENDENT"
++
++
++def verify_entry(entry, request, trust, signing_key):
++    fields(entry, "receipt rows", "entry_fields")
++    r, rows = entry["receipt"], entry["rows"]
++    fields(r, "schema profile_schema verifier repository receipt_id candidate tasks generation parent_generation "
++              "adoption execution result receipt_hash signature", "receipt_fields")
++    require(r["schema"] == SCHEMA and r["profile_schema"] == "rsix.security_profile.v1"
++            and r["verifier"] == VERSION and r["repository"] == "https://github.com/cainstudio/cain-42-rsi-x"
++            and r["receipt_id"] == request["execution_id"] and r["adoption"] is None, "receipt_schema")
++    require(r["receipt_hash"] == receipt_digest({k: v for k, v in r.items() if k not in ("signature", "receipt_hash")}),
++            "receipt_digest")
++    status = verify_signature(signing_key, r["receipt_hash"], r["signature"])
++    same(r["candidate"], {"id": request["mechanism_id"],
++                          "code_sha256": hashlib.sha256(request["code"].encode()).hexdigest()}, "candidate_digest")
++    same(r["tasks"], [{"uid": task["uid"], "definition_sha256": receipt_digest(task)} for task in request["tasks"]],
++         "task_digest")
++    require(r["generation"] == request["generation"] and r["parent_generation"] == request["parent_generation"],
++            "generation")
++    same(r["result"], {"rows_sha256": receipt_digest(rows), "rows": len(rows)}, "receipt_result")
++    e = r["execution"]
++    fields(e, "receipt parent_namespaces startup implementation task_sha256 bubblewrap wall_timeout_seconds "
++              "outcome profile created_at evaluator_commit worker_commit receipt_sha256 schema authorization "
++              "worker_exit_status execution_policy", "evidence_fields")
++    require(e["schema"] == "rsix-execution-v1", "unknown_schema")
++    require(e["receipt_sha256"] == digest({k: v for k, v in e.items() if k != "receipt_sha256"}),
++            "execution_digest")
++    timestamp = datetime.fromisoformat(e["created_at"])
++    require(timestamp.isoformat(timespec="microseconds") == e["created_at"]
++            and e["created_at"].endswith("+00:00"), "creation_metadata")
++    same(e["profile"], {"required": PROFILE, "actual": PROFILE, "controls_required": CONTROLS,
++                       "controls_established": CONTROLS, "controls_failed": [], "rejection": None}, "profile")
++    require(e["bubblewrap"] == "activated" and type(e["wall_timeout_seconds"]) is int
++            and e["wall_timeout_seconds"] == 15 and e["outcome"] == "completed_before_deadline", "outcome")
++    same(e["worker_exit_status"], 0, "worker_exit_status")
++    same(e["authorization"], {"source": "trusted_local_callback", "request_sha256": digest(request)},
++         "authorization_binding")
++    policy = {"id": "rsix-local-execution-v1", "required_profile": PROFILE, "controls": CONTROLS,
++              "wall_timeout_seconds": 15}
++    same(e["execution_policy"], {"id": policy["id"], "sha256": digest(policy)}, "execution_policy")
++    for role in ("evaluator_commit", "worker_commit"):
++        require(hexadecimal(trust[role], 40) and e[role] == trust[role], role)
++    same(e["implementation"], trust["implementation"], "implementation")
++    fields(e["startup"], "ready limits runtime", "startup")
++    same(e["startup"]["ready"], 1, "startup")
++    same(e["startup"]["limits"], LIMITS, "limits")
++    runtime = e["startup"]["runtime"]
++    fields(runtime, "level policy policy_sha256 policy_classification uid gid groups read_only_mounts extra_fds "
++                    "kernel cap_eff pid namespaces seccomp_mode no_new_privs filters_before filters_after socket_errno open_errno",
++           "runtime_fields")
++    for key, value in {"level": PROFILE, "uid": 65534, "gid": 65534, "groups": [], "extra_fds": [],
++                       "read_only_mounts": True, "cap_eff": "0000000000000000",
++                       "seccomp_mode": 2, "no_new_privs": 1, "socket_errno": 1, "open_errno": 1,
++                       "policy": trust["policy"], "policy_sha256": trust["policy_sha256"],
++                       "policy_classification": "deny_list_defense_in_depth"}.items():
++        same(runtime[key], value, f"runtime_{key}")
++    start, end = runtime["filters_before"], runtime["filters_after"]
++    require(type(start) is int and start >= 0 and type(end) is int and end == start + 1, "filter_count")
++    require(type(runtime["pid"]) is int and runtime["pid"] > 0
++            and isinstance(runtime["kernel"], str) and runtime["kernel"], "runtime_identity")
++    actual, parent = runtime["namespaces"], e["parent_namespaces"]
++    require(type(actual) is dict and type(parent) is dict and actual.keys() == parent.keys() == NAMESPACES,
++            "namespace_set")
++    for name in NAMESPACES:
++        require(all(re.fullmatch(rf"{name}:\[[0-9]+\]", n[name]) for n in (actual, parent))
++                and actual[name] != parent[name], "namespace_mismatch")
++    fields(request, "version execution_id code mechanism_id seed timeout_s tasks required generation parent_generation",
++           "request_fields")
++    require(request["required"] == PROFILE and type(request["version"]) is int and request["version"] == 1
++            and type(request["seed"]) is int and type(request["timeout_s"]) in (int, float)
++            and 0 < request["timeout_s"] <= 2 and hexadecimal(request["execution_id"], 32), "request_profile")
++    generation, parent_generation = request["generation"], request["parent_generation"]
++    require(all(v is None or (type(v) is str and v) for v in (generation, parent_generation))
++            and (parent_generation is None or generation not in (None, parent_generation)), "generation")
++    tasks = request["tasks"]
++    same(e["task_sha256"], [digest(task) for task in tasks], "task_digest")
++    require(type(rows) is list and type(tasks) is list and 1 <= len(rows) == len(tasks) <= 128, "row_coverage")
++    for task, row in zip(tasks, rows, strict=True):
++        fields(task, "uid domain n qualities noise budget", "task_fields")
++        fields(row, "uid domain choice quality best regret used budget normalized", "row_fields")
++        choice, used, n, budget = row["choice"], row["used"], task["n"], task["budget"]
++        qualities = task["qualities"]
++        require(type(n) is int and 1 <= n <= 256 and type(budget) is int and 1 <= budget <= 1024
++                and type(task["uid"]) is str and type(task["domain"]) is str
++                and type(task["noise"]) in (float, int) and 0 <= task["noise"] <= 1
++                and type(qualities) is list and len(qualities) == n
++                and all(type(q) in (float, int) and 0 <= q <= 1 for q in qualities)
++                and type(choice) is int and 0 <= choice < n and type(used) is int and 0 <= used <= budget,
++                "row_bounds")
++        quality, best = qualities[choice], max(qualities)
++        same(row, {"uid": task["uid"], "domain": task["domain"], "choice": choice, "used": used,
++                   "budget": budget, "quality": quality, "best": best, "regret": best - quality,
++                   "normalized": quality / best if best > 0 else 0.0}, "row_result")
++    same(e["receipt"], {"version": 1, "scope": "evaluation_only", "execution_id": request["execution_id"],
++                        "candidate": request["mechanism_id"], "required": PROFILE, "runtime": runtime,
++                        "limits": LIMITS, "source_sha256": hashlib.sha256(request["code"].encode()).hexdigest(),
++                        "request_sha256": digest(request), "rows_sha256": digest(rows), "status": "completed"},
++         "worker_receipt")
++    return status
++
++
++def verify(bundle, trust, signing_key=None):
++    fields(bundle, "schema entries", "bundle_fields")
++    fields(trust, "schema evaluator_commit worker_commit implementation policy policy_sha256 requests", "trust_fields")
++    require(bundle["schema"] == trust["schema"] == SCHEMA, "bundle_schema")
++    require(hexadecimal(trust["policy_sha256"], 64) and type(trust["implementation"]) is dict
++            and len(trust["implementation"]) == 6
++            and all(hexadecimal(h, 64) for h in trust["implementation"].values()), "trust_pin")
++    entries, requests = bundle["entries"], trust["requests"]
++    require(type(entries) is list and type(requests) is list and 0 < len(entries) == len(requests), "bundle_coverage")
++    expected = {request["execution_id"]: request for request in requests}
++    require(len(expected) == len(requests), "duplicate_expected_id")
++    seen = set()
++    statuses = set()
++    for entry in entries:
++        key = entry["receipt"]["receipt_id"]
++        require(key not in seen, "duplicate_receipt_id")
++        require(key in expected, "unknown_receipt_id")
++        statuses.add(verify_entry(entry, expected[key], trust, signing_key))
++        seen.add(key)
++    return {"ok": True, "verified_receipts": len(seen), "signature_verification": sorted(statuses),
++            "external_trust_anchor": "NOT_ESTABLISHED", "independent_external_audit": False}
+ 
+-def sha256_obj(obj):
+-    return hashlib.sha256(canonical_json(obj)).hexdigest()
+ 
+ def verify_receipt(r, signing_key=None):
+-    errors = []
+-    if r.get("schema") != "rsix.execution_receipt.v1":
+-        errors.append("bad_schema")
+-    body = dict(r)
+-    sig = body.pop("signature", None)
+-    receipt_hash = body.pop("receipt_hash", None)
+-    if not receipt_hash:
+-        errors.append("missing_receipt_hash")
+-    else:
+-        if sha256_obj(body) != receipt_hash:
+-            errors.append("receipt_hash_mismatch")
+-    iso = r.get("isolation") or {}
+-    req = iso.get("required_profile")
+-    actual = iso.get("actual_profile")
+-    if req not in RANK: errors.append("bad_required_profile")
+-    if actual not in RANK: errors.append("bad_actual_profile")
+-    if req in RANK and actual in RANK:
+-        sat = RANK[actual] >= RANK[req]
+-        if iso.get("satisfies_required") != sat:
+-            errors.append("satisfies_required_mismatch")
+-        if not sat and not r.get("rejection_reason"):
+-            errors.append("unsatisfied_profile_missing_rejection")
+-    # signature
+-    if isinstance(sig, dict):
+-        status = sig.get("status")
+-        if status == "NOT_CONFIGURED":
+-            pass
+-        elif status == "SIGNED_LOCAL_DEV":
+-            if not signing_key:
+-                errors.append("signature_key_required")
+-            else:
+-                expected = hmac.new(signing_key.encode(), str(receipt_hash).encode(), hashlib.sha256).hexdigest()
+-                if not hmac.compare_digest(expected, str(sig.get("signature",""))):
+-                    errors.append("invalid_signature")
+-        else:
+-            errors.append("unsupported_signature_status")
+-    else:
+-        errors.append("missing_signature")
+-    return {"ok": len(errors)==0, "errors": errors}
++    """Keep the original v1 integrity checks; v1 cannot attest runtime controls."""
++    ranks = {p: i for i, p in enumerate(("VALIDATION_ONLY", "RESTRICTED_SUBPROCESS", "OS_ISOLATED",
++                                          "OS_ISOLATED_UNPRIVILEGED", PROFILE))}
++    try:
++        require(r.get("schema") == "rsix.execution_receipt.v1", "bad_schema")
++        h = receipt_digest({k: v for k, v in r.items() if k not in ("signature", "receipt_hash")})
++        require(h == r.get("receipt_hash"), "receipt_hash_mismatch")
++        iso = r["isolation"]
++        required, actual = iso["required_profile"], iso["actual_profile"]
++        satisfied = ranks[actual] >= ranks[required]
++        same(iso["satisfies_required"], satisfied, "satisfies_required_mismatch")
++        require(satisfied or bool(r.get("rejection_reason")), "unsatisfied_profile_missing_rejection")
++        signature = r["signature"]
++        status = verify_signature(None if signature.get("status") == "NOT_CONFIGURED" else signing_key, h, signature)
++    except (ValueError, KeyError, TypeError, AttributeError) as exc:
++        return {"ok": False, "errors": [str(exc)], "runtime_attestation": False}
++    return {"ok": True, "errors": [], "signature_verification": status, "runtime_attestation": False}
++
+ 
+ def main():
+-    ap = argparse.ArgumentParser()
+-    ap.add_argument("receipt", nargs="?")
+-    ap.add_argument("--signing-key")
+-    args = ap.parse_args()
+-    if not args.receipt:
+-        print(json.dumps({"ok": False, "error": "receipt path required"}))
+-        return 2
+-    r = json.loads(Path(args.receipt).read_text())
+-    res = verify_receipt(r, signing_key=args.signing_key)
+-    print(json.dumps(res, indent=2))
+-    return 0 if res["ok"] else 1
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("receipt", nargs="?", type=Path, help="legacy v1 receipt")
++    parser.add_argument("--bundle", type=Path)
++    parser.add_argument("--expectations", type=Path)
++    parser.add_argument("--signing-key", help="legacy option; prefer RSIX_RECEIPT_SIGNING_KEY")
++    args = parser.parse_args()
++    try:
++        key = args.signing_key or os.environ.get("RSIX_RECEIPT_SIGNING_KEY") or None
++        if args.receipt and not (args.bundle or args.expectations):
++            with args.receipt.open("rb") as stream:
++                result = verify_receipt(json.loads(stream.read(MAX_BYTES + 1)), key)
++        elif args.bundle and args.expectations and not args.receipt:
++            result = verify(read_document(args.bundle), read_document(args.expectations), key)
++        else:
++            parser.error("supply a legacy receipt or both --bundle and --expectations")
++    except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError) as exc:
++        result = {"ok": False, "error": str(exc)}
++    print(json.dumps(result, sort_keys=True))
++    return int(not result["ok"])
++
+ 
+ if __name__ == "__main__":
+     raise SystemExit(main())
+diff --git a/verification/stage20_24/README.md b/verification/stage20_24/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..dcb67846d9d72646ea32551cb0acbf3fe16e8b87
+--- /dev/null
++++ b/verification/stage20_24/README.md
+@@ -0,0 +1,120 @@
++# Stage 20.24: runtime evidence and reproduction
++
++The supplied baseline is `f2698b8097ef81dc9fcaf2b81dc0e85ee633414a`.
++Its direct successor, `9393ea42980fba1489f5bd2ff7eeb1f3bbfe8835`,
++was the published audit-branch HEAD at the start of this work. The
++earlier checkout had uncommitted edits and was left in place; this work
++started in a separate clean checkout at the authoritative HEAD. The
++starting commit's CI runs were `51669976319` (verify),
++`51669976429` (registry), and `51669976329` (pinned release). They
++are not evidence for later commits.
++
++## What is verified
++
++The evaluator's direct and batch program entry points use the same
++mandatory launcher. AST validation does not run candidate code. Program
++evaluation requires a trusted in-process caller to authorize the exact
++request digest; no callback, an explicit negative decision or a weaker
++profile does not start the worker. The only live profile is
++`OS_ISOLATED_UNPRIVILEGED_SECCOMP`; `profiles.json` specifies all five
++profiles. Campaign and policy evaluation can receive the trusted execution
++authorizer from their host application. The campaign refuses to write
++outputs without it. The CLI has no authorizer and cannot start a
++campaign. An evaluation exception cannot contribute a score or adoption.
++This is not an assertion that a CAIN authorization provider is connected.
++
++Bubblewrap initializes before the deny-list is loaded. The worker verifies
++distinct user, mount, PID and network namespaces and a read-only system
++view, removes inherited descriptors, verifies the namespace UID/GID and
++groups, reads back resource limits, and installs seccomp before accepting
++candidate bytes. The parent compares the readiness frame with its own
++namespace IDs before sending the request. The captured benign fixture
++observed mode 2, `NO_NEW_PRIVS=1`, a filter increment and `EPERM` from
++both `socket` and `open`. The UID/GID 65534 measurement does not prove a
++dedicated host service account. This is a deny-list defense-in-depth
++control, not a minimal syscall allow-list or proof of sandbox completeness.
++
++The v2 receipt extends the existing v1 schema. It binds the request,
++candidate source, individual task definitions, optional generation
++context, evaluator and worker Git blobs, seccomp policy and observed
++controls, applied limits, timeout and successful output. Rejected,
++incomplete and failed runs raise structured errors instead of returning a
++score or an attestation of successful isolation. Rejection notices are not persisted as signed receipts. Adoption in an
++execution receipt is `null`: an isolated evaluation is not an approval.
++The campaign's separate adoption record binds the evaluated candidate,
++parent policy and mechanism digests, lineage and evaluation evidence.
++An eligible proposal is promoted only if the host's verification and
++authorization callbacks both approve the same serialized proposal, in
++that order. This trusts the host application; callbacks and local JSON
++records do not establish deployment identities, durable replay
++protection, or independent approval. The production CAIN/MCPGate/ClawX
++connections were not demonstrated and are not claimed.
++
++The independent `verification/receipt_verifier.py` does not import the
++evaluator or worker. It validates the complete expected receipt set
++against separate caller-held request, implementation and policy pins.
++Replay detection is scoped to the supplied set; an external ledger is
++needed across independent verifier invocations. It can verify optional
++publisher-local HMACs using a caller-supplied key outside the worker.
++No key was provisioned or published. A valid local HMAC is not an
++external trust anchor or proof of what ran. The v1 verifier is retained
++as an integrity check; it does not attest historical runtime controls.
++
++## Clean-checkout procedure
++
++Use Linux with working unprivileged user namespaces, Bubblewrap at
++`/usr/bin/bwrap`, Python 3.11+ at `/usr/bin/python3`, Git, libseccomp.so.2,
++and a launcher able to run the worker with numeric UID/GID 65534 and no
++supplementary groups. Use a disk-backed output folder outside the clone.
++The runner reports `NOT ESTABLISHED` and exits nonzero if the actual
++required profile cannot be established.
++
++```bash
++git rev-parse HEAD
++git status --porcelain
++git fsck --connectivity-only --no-dangling
++python3 -B verification/offline_verifier.py --root .
++python3 -B evidence/validate_registry.py
++python3 -B verification/research/reproduce_stats.py
++python3 -B verification/tamper_tests/tamper_test.py --root .
++python3 -I -B verification/stage20_24/reproduce.py --output /absolute/new/output-directory
++python3 -I -B verification/receipt_verifier.py \
++  --bundle /absolute/new/output-directory/bundle.json \
++  --expectations /absolute/new/output-directory/expectations.json
++python3 -I -B verification/receipt_verifier.py \
++  --bundle /absolute/new/output-directory/campaign-bundle.json \
++  --expectations /absolute/new/output-directory/campaign-expectations.json
++(cd /absolute/new/output-directory && sha256sum -c SHA256SUMS)
++python3 -B -m unittest verification.test_campaign_governance
++bash quick_verify.sh --commit "$(git rev-parse HEAD)"
++```
++
++The live reproduction uses a fixture authorizer and validates safe
++program evaluation across the 32-task batch boundary and through policy
++evaluation. The campaign governance tests use controlled score and
++approval fixtures; they do not prove a production adoption transaction.
++
++The 20 receipt regressions can also run without Bubblewrap, the evaluator
++or the worker. Use a new output directory outside the clone:
++
++```bash
++python3 -I -B verification/stage20_24/reproduce.py \
++  --offline --output /absolute/new/offline-output-directory
++(cd /absolute/new/offline-output-directory && sha256sum -c SHA256SUMS)
++```
++
++This mode checks the archived benign fixture and caller expectations and
++reports `runtime: NOT RUN`. It tests replay against a different expected
++execution separately from duplicate receipt identifiers within a bundle.
++Replay detection across independently verified bundles is not established.
++
++The historical 56-case matrix remains byte-for-byte unchanged and
++is reported separately as **56/56 archived; not rerun here**. The new
++runner uses benign candidates, protocol fault injection and data-only
++receipt tampering. Fixtures for simulated unavailable controls do not
++establish that those controls were unavailable on the test host.
++
++AGI, scientific RSI, and Level E: **NOT ESTABLISHED**. Independent
++external scientific replications: **0**. Independent external security
++audit: **NOT PERFORMED**. External cryptographic trust anchor:
++**NOT ESTABLISHED**.
+diff --git a/verification/stage20_24/evidence_inventory.json b/verification/stage20_24/evidence_inventory.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..ba7379a82e77f269435b928de98ebd1acfde8e81
+--- /dev/null
++++ b/verification/stage20_24/evidence_inventory.json
+@@ -0,0 +1,149 @@
++{
++  "schema": "rsix.evidence-inventory.v1",
++  "entries": [
++    {
++      "repository": "https://github.com/cainstudio/cain-42-rsi-x",
++      "branch": "audit/stage20.14-local-hardening",
++      "commit": "9393ea42980fba1489f5bd2ff7eeb1f3bbfe8835",
++      "artifact_path": "run_rsix.py",
++      "sha256": "9c9ddba0d77334961185a8a74ba0593a069f885bfe0d9e9b16d84bc6c5c325cf",
++      "component": "candidate proposal and experimental selection/adoption",
++      "verification_method": "source trace",
++      "verification_result": "IMPLEMENTED",
++      "evidence_level": "L1",
++      "limitations": "Not wired to external proposal authorization or independent adoption approval."
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-rsi-x",
++      "branch": "audit/stage20.14-local-hardening",
++      "commit": "9393ea42980fba1489f5bd2ff7eeb1f3bbfe8835",
++      "artifact_path": "integrations/ECOSYSTEM_EVIDENCE_INDEX.json",
++      "sha256": "612bc043cacc133896eac98e041551dfcbd4ac9d9a55d73d2f8fb7a8285feb11",
++      "component": "cross-system references",
++      "verification_method": "source trace",
++      "verification_result": "DOCUMENTARY_ONLY",
++      "evidence_level": "L1",
++      "limitations": "Local workspace references are not live service integration."
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-rsi-x",
++      "branch": "audit/stage20.14-local-hardening",
++      "commit": "d589dc76c09eac4165a23103ffacedc53150b41b",
++      "artifact_path": "improver/evaluation_engine/evaluator.py",
++      "sha256": "becc073960ea60700a32b8ebb5e1cfdb36a760f6e994c3040d186f2b406bb335",
++      "component": "authorization and scoring boundary",
++      "verification_method": "source trace and clean-clone fixture",
++      "verification_result": "VERIFIED_LOCAL_CALLBACK_AND_REJECTION",
++      "evidence_level": "L3",
++      "limitations": "No external authorization authority or independent evaluator verified."
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-rsi-x",
++      "branch": "audit/stage20.14-local-hardening",
++      "commit": "d589dc76c09eac4165a23103ffacedc53150b41b",
++      "artifact_path": "improver/invention_engine/worker.py",
++      "sha256": "9d8817732d7a611c026df5568118981a9a01e9cb09057f2f2a366d1c6bccb3bd",
++      "component": "worker controls",
++      "verification_method": "clean-clone reproduction",
++      "verification_result": "OBSERVED",
++      "evidence_level": "L3",
++      "limitations": "One measured Linux environment."
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-rsi-x",
++      "branch": "audit/stage20.14-local-hardening",
++      "commit": "d589dc76c09eac4165a23103ffacedc53150b41b",
++      "artifact_path": "improver/invention_engine/isolation.py",
++      "sha256": "9c585d084e3787025e82c17b2b2da266950625ca145621efef7646464997a289",
++      "component": "seccomp and namespace identity",
++      "verification_method": "clean-clone reproduction",
++      "verification_result": "OBSERVED",
++      "evidence_level": "L3",
++      "limitations": "Deny-list defense-in-depth; not a minimal allow-list or remote attestation."
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-rsi-x",
++      "branch": "audit/stage20.14-local-hardening",
++      "commit": "d589dc76c09eac4165a23103ffacedc53150b41b",
++      "artifact_path": "verification/receipt_verifier.py",
++      "sha256": "72be7d0b189b0af473ef5654fb41775bae386e745b0e5b6f0fb3ca70c23a1e02",
++      "component": "offline receipt verifier",
++      "verification_method": "clean-clone reproduction",
++      "verification_result": "VERIFIED_UNSIGNED_BENIGN_FIXTURE",
++      "evidence_level": "L3",
++      "limitations": "Caller must independently pin expectations and maintain a cross-batch replay ledger."
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-rsi-x",
++      "branch": "audit/stage20.14-local-hardening",
++      "commit": "9393ea42980fba1489f5bd2ff7eeb1f3bbfe8835",
++      "artifact_path": "generations/G10/lineage.json",
++      "sha256": "d140e152c30eb2357ccb38ae9d7e50f7c2f2c6e92a91235e35e23dcebfdeb1d7",
++      "component": "historical generation and parent",
++      "verification_method": "pinned release verifier",
++      "verification_result": "HISTORICAL",
++      "evidence_level": "L1",
++      "limitations": "Not rewritten as a modern receipt."
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-rsi-x",
++      "branch": "audit/stage20.14-local-hardening",
++      "commit": "9393ea42980fba1489f5bd2ff7eeb1f3bbfe8835",
++      "artifact_path": "verification/security/results/adversarial_matrix.json",
++      "sha256": "dab70ee55fb7c1b0dae92132e2e5063b4d87e2411386f5ffcbe9ed6329cd2c8a",
++      "component": "historical matrix",
++      "verification_method": "archived results inspected",
++      "verification_result": "ARCHIVED_56_OF_56_NOT_RERUN",
++      "evidence_level": "L2",
++      "limitations": "Does not validate this new implementation."
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-rsi-x",
++      "branch": "audit/stage20.14-local-hardening",
++      "commit": "9393ea42980fba1489f5bd2ff7eeb1f3bbfe8835",
++      "artifact_path": "experiments/higher_order_protocol_2026-12-20/PREREGISTRATION.md",
++      "sha256": "649e2b3d16081e2db178f3b27b7f848d1b77d679738f87565be2c689a08e994d",
++      "component": "historical protocol",
++      "verification_method": "Git blob preservation",
++      "verification_result": "UNCHANGED",
++      "evidence_level": "L1",
++      "limitations": "No experiments run or findings updated."
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-rsi-x",
++      "branch": "audit/stage20.14-local-hardening",
++      "commit": "9393ea42980fba1489f5bd2ff7eeb1f3bbfe8835",
++      "artifact_path": "LIMITATIONS.md",
++      "sha256": "cc9bb206e39d90d3d730fba0413a2d9d7b4c8262c820cf4a06420c3f27dd2dd9",
++      "component": "scientific limitations",
++      "verification_method": "historical source inspection",
++      "verification_result": "PRESERVED",
++      "evidence_level": "L1",
++      "limitations": "AGI, scientific RSI and Level E not established."
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-rsi-x",
++      "branch": "audit/stage20.14-local-hardening",
++      "commit": "d589dc76c09eac4165a23103ffacedc53150b41b",
++      "artifact_path": "verification/stage20_24/reproduce.py",
++      "sha256": "9f267a4d22ebdcd0445982caa929e6e156645c49ef0cc8d7607fbd29df4e04f8",
++      "component": "reproduction fixtures",
++      "verification_method": "clean-clone reproduction",
++      "verification_result": "20_RECEIPT_AND_13_GATE_CASES_PASS",
++      "evidence_level": "L3",
++      "limitations": "Several unavailable-control cases are protocol fault injection, not host capability tests."
++    },
++    {
++      "repository": "https://github.com/cainstudio/cain-42-rsi-x",
++      "branch": "audit/stage20.14-local-hardening",
++      "commit": "9393ea42980fba1489f5bd2ff7eeb1f3bbfe8835",
++      "artifact_path": "evidence/claim_registry.json",
++      "sha256": "aa6f853f5353a9a50b3496d0932c05557b3bb7720f6d5bb84c3ddbdfd0e70b1b",
++      "component": "published baseline claim registry",
++      "verification_method": "baseline registry CI",
++      "verification_result": "HISTORICAL_PASS_51669976429",
++      "evidence_level": "L2",
++      "limitations": "Does not apply to later commits."
++    }
++  ]
++}
+diff --git a/verification/stage20_24/profiles.json b/verification/stage20_24/profiles.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..383b396a0d6b9a451fbe677b6348be3e32a84197
+--- /dev/null
++++ b/verification/stage20_24/profiles.json
+@@ -0,0 +1,15 @@
++{
++  "schema": "rsix-isolation-profiles-v1",
++  "profiles": {
++    "VALIDATION_ONLY": {"candidate_execution": false, "supported": true, "controls": ["static_ast_validation"]},
++    "RESTRICTED_SUBPROCESS": {"candidate_execution": true, "supported": false, "controls": ["resource_limits", "bounded_protocol", "timeout"]},
++    "OS_ISOLATED": {"candidate_execution": true, "supported": false, "controls": ["bubblewrap", "namespaces", "resource_limits", "bounded_protocol", "timeout"]},
++    "OS_ISOLATED_UNPRIVILEGED": {"candidate_execution": true, "supported": false, "controls": ["bubblewrap", "namespaces", "identity", "resource_limits", "bounded_protocol", "timeout"]},
++    "OS_ISOLATED_UNPRIVILEGED_SECCOMP": {
++      "candidate_execution": true,
++      "supported": true,
++      "controls": ["bubblewrap", "namespaces", "identity", "read_only_mounts", "no_extra_fds", "no_new_privs", "seccomp", "resource_limits", "bounded_protocol", "timeout"]
++    }
++  },
++  "selection": "The caller declares the profile. There is no implicit downgrade. The live evaluator only supports the strongest profile."
++}
+diff --git a/verification/stage20_24/reproduce.py b/verification/stage20_24/reproduce.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..573d4a6cf019b321f1e831994895c2378388d68e
+--- /dev/null
++++ b/verification/stage20_24/reproduce.py
+@@ -0,0 +1,265 @@
++#!/usr/bin/env python3
++"""Run benign worker and receipt regressions, writing evidence outside the checkout."""
++from __future__ import annotations
++
++import argparse
++import copy
++import hashlib
++import hmac
++import subprocess
++import sys
++from dataclasses import asdict
++from pathlib import Path
++from unittest.mock import patch
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT))
++from verification import receipt_verifier as verifier
++
++CODE = "def choose_arm(n_arms, budget, pull, rng):\n    pull(0)\n    return 0\n"
++TASK = {"uid": "stage20.23-benign", "domain": "MATH", "n": 2, "qualities": [0.7, 0.3],
++        "noise": 0.0, "budget": 2}
++ALLOW_FIXTURE = lambda request_hash: len(request_hash) == 64
++
++
++def write(path, value):
++    path.write_bytes(verifier.canonical(value) + b"\n")
++
++
++def receipt_tests(bundle, trust, output):
++    def mutate(path, value=None, *, omit=False, rehash=True):
++        def action(b, _):
++            r = b["entries"][0]["receipt"]
++            target = r
++            for name in path[:-1]:
++                target = target[name]
++            if omit:
++                del target[path[-1]]
++            else:
++                target[path[-1]] = value
++            if rehash:
++                e = r["execution"]
++                e.pop("receipt_sha256")
++                e["receipt_sha256"] = verifier.digest(e)
++                r["receipt_hash"] = verifier.receipt_digest(
++                    {k: v for k, v in r.items() if k not in ("signature", "receipt_hash")})
++        return action
++
++    def other_request(t):
++        request = t["requests"][0]
++        replacement = "1" if request["execution_id"][0] == "0" else "0"
++        return {**request, "execution_id": replacement + request["execution_id"][1:]}
++
++    def replay(_, t):
++        t["requests"][0] = other_request(t)
++
++    def duplicate(b, t):
++        b["entries"].append(copy.deepcopy(b["entries"][0]))
++        t["requests"].append(other_request(t))
++
++    runtime = ["execution", "startup", "runtime"]
++    cases = [
++        ("missing_profile", mutate(["execution", "profile"], omit=True), "evidence_fields"),
++        ("profile_mismatch", mutate(["execution", "profile", "actual"], "RESTRICTED_SUBPROCESS"), "profile"),
++        ("missing_worker_identity", mutate([*runtime, "uid"], omit=True), "runtime_fields"),
++        ("incorrect_uid_gid", mutate([*runtime, "gid"], 0), "runtime_gid"),
++        ("missing_no_new_privs", mutate([*runtime, "no_new_privs"], omit=True), "runtime_fields"),
++        ("missing_seccomp", mutate([*runtime, "filters_after"], omit=True), "runtime_fields"),
++        ("wrong_seccomp_policy_hash", mutate([*runtime, "policy_sha256"], "0" * 64), "runtime_policy_sha256"),
++        ("candidate_hash_substitution", mutate(["candidate", "code_sha256"], "0" * 64), "candidate_digest"),
++        ("task_hash_substitution", mutate(["tasks", 0, "definition_sha256"], "0" * 64), "task_digest"),
++        ("policy_hash_substitution", mutate(["execution", "execution_policy", "sha256"], "1" * 64), "execution_policy"),
++        ("evaluator_commit_substitution", mutate(["execution", "evaluator_commit"], "0" * 40), "evaluator_commit"),
++        ("worker_commit_substitution", mutate(["execution", "worker_commit"], "0" * 40), "worker_commit"),
++        ("receipt_modification", mutate(["execution", "outcome"], "changed", rehash=False), "receipt_digest"),
++        ("receipt_replay", replay, "unknown_receipt_id"),
++        ("duplicate_receipt_identifier", duplicate, "duplicate_receipt_id"),
++        ("missing_required_control", mutate(["execution", "profile", "controls_established"], []), "profile"),
++        ("false_isolation", mutate(["execution", "bubblewrap"], "available"), "outcome"),
++    ]
++    results = []
++
++    def check(name, expected, action):
++        try:
++            action()
++        except ValueError as exc:
++            actual = str(exc)
++        else:
++            actual = "accepted"
++        results.append({"case": name, "expected": expected, "actual": actual, "ok": actual == expected})
++
++    for name, change, expected in cases:
++        b, t = copy.deepcopy(bundle), copy.deepcopy(trust)
++        change(b, t)
++        check(name, expected, lambda: verifier.verify(b, t))
++
++    malformed = output / "noncanonical-fixture.json"
++    malformed.write_bytes(b' {"schema":"rsix-execution-v1","entries":[]}\n')
++    check("malformed_canonical_serialization", "noncanonical_serialization", lambda: verifier.read_document(malformed))
++    malformed.unlink()
++
++    key = "public-test-vector-not-a-production-key"
++    signed = copy.deepcopy(bundle)
++    sample = signed["entries"][0]["receipt"]
++    sample["signature"] = {"status": "SIGNED_LOCAL_DEV", "mode": "local_hmac_sha256", "trust": "NOT_INDEPENDENT",
++                           "key_id": hashlib.sha256(key.encode()).hexdigest()[:16],
++                           "signature": hmac.new(key.encode(), sample["receipt_hash"].encode(), hashlib.sha256).hexdigest()}
++    assert verifier.verify(signed, trust, key)["signature_verification"] == ["LOCALLY_SIGNED_NOT_INDEPENDENT"]
++    check("wrong_signing_key", "wrong_signing_key", lambda: verifier.verify(signed, trust, "wrong-public-test-vector"))
++    sample["signature"]["signature"] = "0" * 64
++    check("invalid_signature", "invalid_signature", lambda: verifier.verify(signed, trust, key))
++    return results
++
++
++def gate_tests(launch, required, request, isolation_error):
++    results = []
++
++    def check(name, expected, action):
++        try:
++            action()
++        except isolation_error as exc:
++            actual = str(exc)
++        else:
++            actual = "accepted"
++        results.append({"case": name, "expected": expected, "actual": actual, "ok": actual == expected})
++
++    run = lambda: launch.execute(request, required=required, authorize=ALLOW_FIXTURE)
++    with patch.object(launch, "BWRAP", Path("/nonexistent/stage20_24-bwrap")):
++        check("bubblewrap_unavailable", "bubblewrap_unavailable", run)
++    with patch.object(launch, "_process") as spawn:
++        check("authorization_denied", "authorization_required",
++              lambda: launch.execute(request, required=required, authorize=lambda _: False))
++        spawn.assert_not_called()
++    check("invalid_profile", "isolation_downgrade_refused",
++          lambda: launch.execute(request, required="RESTRICTED_SUBPROCESS"))
++    for reason in ("worker_namespaces", "worker_identity", "seccomp_library_unavailable",
++                   "seccomp_installation", "worker_resource_limits", "worker_initialization"):
++        with (patch.object(launch, "_process"), patch.object(launch, "_frame", return_value={"ok": False, "error": reason}),
++              patch.object(launch, "_send") as send):
++            check(reason, reason, run)
++            send.assert_not_called()
++    for reason in ("worker_closed", "worker_timeout", "worker_malformed_frame"):
++        with (patch.object(launch, "_process"), patch.object(launch, "_frame", side_effect=isolation_error(reason)),
++              patch.object(launch, "_send") as send):
++            check(reason, reason, run)
++            send.assert_not_called()
++    with patch.object(launch, "make_attested_receipt", side_effect=ValueError("fixture")):
++        check("receipt_failure", "receipt_generation_failed", run)
++    return results
++
++
++def capture(output):
++    from improver.evaluation_engine.evaluator import Task, evaluate_mechanism, evaluate_policy, solve_task
++    from improver.invention_engine import launch
++    from improver.invention_engine.isolation import LEVEL, POLICY, POLICY_SHA256, IsolationError
++
++    request = {"mechanism_id": "stage20.23", "code": CODE, "tasks": [TASK], "seed": 0,
++               "timeout_s": 2.0, "version": 1, "required": LEVEL,
++               "generation": "fixture-generation", "parent_generation": "fixture-parent"}
++    try:
++        with patch.dict("os.environ", {"RSIX_RECEIPT_SIGNING_KEY": ""}):
++            row = solve_task(Task(**TASK), {"kind": "program", "id": request["mechanism_id"], "code": CODE}, request["seed"],
++                             required=LEVEL, generation=request["generation"], parent_generation=request["parent_generation"],
++                             authorize=ALLOW_FIXTURE)
++    except (IsolationError, OSError) as exc:
++        return {"runtime": "NOT ESTABLISHED", "reason": str(exc)}, None, None, []
++    receipt = row.pop("execution_receipt")
++    assert row["choice"] == 0 and row["used"] == 1 and row["quality"] == 0.7
++    mechanism = {"kind": "program", "id": request["mechanism_id"], "code": CODE}
++    authorized = []
++
++    def authorize(digest):
++        authorized.append(digest)
++        return ALLOW_FIXTURE(digest)
++
++    common = {"authorize": authorize, "generation": request["generation"],
++              "parent_generation": request["parent_generation"]}
++    tasks = [Task(**{**TASK, "uid": f"fixture-{number}"}) for number in range(33)]
++    try:
++        with patch.dict("os.environ", {"RSIX_RECEIPT_SIGNING_KEY": ""}):
++            batch = evaluate_mechanism(mechanism, tasks, [0], **common)
++    except (IsolationError, OSError) as exc:
++        return {"runtime": "NOT ESTABLISHED", "phase": "batch", "reason": str(exc)}, None, None, []
++    batched_receipts = batch["execution_receipts"]
++    expected_batches = [32, 1]
++    assert [len(entry["rows"]) for entry in batched_receipts] == expected_batches
++    assert batch["oracle_calls"] == len(tasks)
++    assert authorized == [entry["receipt"]["execution"]["authorization"]["request_sha256"]
++                          for entry in batched_receipts]
++    authorized.clear()
++    try:
++        with (patch.dict("os.environ", {"RSIX_RECEIPT_SIGNING_KEY": ""}),
++              patch("improver.invention_engine.invent.invent_mechanisms", return_value=[mechanism]),
++              patch("improver.evaluation_engine.evaluator.make_task_suite", return_value=tasks[:1])):
++            policy = evaluate_policy({"id": "test-policy", "invention_quota": 1, "discovery_budget": 1},
++                                     "fixture", seeds=[0], **common)
++    except (IsolationError, OSError) as exc:
++        return {"runtime": "NOT ESTABLISHED", "phase": "policy", "reason": str(exc)}, None, None, []
++    policy_receipts = policy["history"][0]["execution_receipts"]
++    assert len(policy_receipts) == len(authorized) == 1
++    assert policy_receipts[0]["receipt"]["execution"]["authorization"]["request_sha256"] == authorized[0]
++    bundle = {"schema": verifier.SCHEMA, "entries": [{"receipt": receipt, "rows": [row]}]}
++    trust = {"schema": verifier.SCHEMA, "evaluator_commit": launch.implementation_commit(),
++             "worker_commit": launch.implementation_commit(), "implementation": launch.implementation_hashes(),
++             "policy": POLICY, "policy_sha256": POLICY_SHA256,
++             "requests": [{**request, "execution_id": receipt["receipt_id"]}]}
++    campaign_entries = batched_receipts + policy_receipts
++    campaign_bundle = {"schema": verifier.SCHEMA, "entries": campaign_entries}
++    campaign_trust = {**trust, "requests": [
++        {**request, "execution_id": entry["receipt"]["receipt_id"], "tasks": [asdict(task) for task in group]}
++        for entry, group in zip(campaign_entries, (tasks[:32], tasks[32:], tasks[:1]), strict=True)
++    ]}
++    write(output / "campaign-bundle.json", campaign_bundle)
++    write(output / "campaign-expectations.json", campaign_trust)
++    write(output / "campaign-verifier.json", verifier.verify(campaign_bundle, campaign_trust))
++    write(output / "bundle.json", bundle)
++    write(output / "expectations.json", trust)
++    offline = subprocess.run([sys.executable, "-I", "-B", str(ROOT / "verification/receipt_verifier.py"),
++                              "--bundle", str(output / "bundle.json"),
++                              "--expectations", str(output / "expectations.json")], check=True, capture_output=True,
++                             env={"PATH": "/usr/bin:/bin"})
++    (output / "offline-verifier.json").write_bytes(offline.stdout)
++    return ({"runtime": "ESTABLISHED", "commit": launch.implementation_commit(),
++             "benign_campaign_checks": {"batch_sizes": expected_batches, "batch_oracle_calls": batch["oracle_calls"],
++                                        "policy_evaluation_receipts": len(policy_receipts),
++                                        "authorizer": "fixture_only", "production_adoption": "NOT RUN"}},
++            bundle, trust, gate_tests(launch, LEVEL, request, IsolationError))
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--output", type=Path, required=True)
++    parser.add_argument("--offline", action="store_true", help="Run receipt cases against the archived benign fixture only")
++    args = parser.parse_args()
++    output = args.output.resolve()
++    if output.is_relative_to(ROOT):
++        parser.error("--output must be outside the checkout")
++    output.mkdir(parents=True, exist_ok=False)
++    if args.offline:
++        fixture = Path(__file__).with_name("results")
++        bundle = verifier.read_document(fixture / "bundle.json")
++        trust = verifier.read_document(fixture / "expectations.json")
++        write(output / "offline-verifier.json", verifier.verify(bundle, trust))
++        metadata = {"runtime": "NOT RUN", "fixture_commit": trust["evaluator_commit"]}
++        gates = []
++    else:
++        metadata, bundle, trust, gates = capture(output)
++    receipts = receipt_tests(bundle, trust, output) if bundle is not None else []
++    for label, cases in (("20.24-R", receipts), ("20.24-G", gates)):
++        for number, case in enumerate(cases, 1):
++            case.update(id=f"{label}-{number:02}", status="PASS" if case["ok"] else "FAIL")
++    results = receipts + gates
++    write(output / "results.json", {**metadata,
++                                     "passed": sum(x["ok"] for x in results), "total": len(results), "cases": results,
++                                     "receipt_cases": len(receipts), "gate_cases": len(gates),
++                                     "legacy_56": "ARCHIVED_ONLY_NOT_RERUN"})
++    with (output / "SHA256SUMS").open("w") as sums:
++        for path in sorted(output.iterdir()):
++            if path.name != "SHA256SUMS":
++                print(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}", file=sums)
++    print(f"{sum(x['ok'] for x in results)}/{len(results)} targeted cases passed")
++    return 0 if receipts and all(x["ok"] for x in results) else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/stage20_24/results/SHA256SUMS b/verification/stage20_24/results/SHA256SUMS
+new file mode 100644
+index 0000000000000000000000000000000000000000..a11cf7866e450f8ded073abccd9aae0e20eedf88
+--- /dev/null
++++ b/verification/stage20_24/results/SHA256SUMS
+@@ -0,0 +1,4 @@
++959128f81ad650883c01690045af9353c459f50907ba92e11e64f06616f6041a  bundle.json
++3b573d1190790d2c61e0b3adc2be1e03575b2256002cefe8c33dbc358cc9df69  expectations.json
++9fd98f9f3b1d15e60337a9867c7df93f8fa8712db34be2c4ad0cf415ed4c2f24  offline-verifier.json
++522e44e39ca5a44cc64eff50452272d3d619b99bcf272a5301bad20aaa0dc6a1  results.json
+diff --git a/verification/stage20_24/results/bundle.json b/verification/stage20_24/results/bundle.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..857c41f8c01f5eae1c8515bfe91da25c700f11ce
+--- /dev/null
++++ b/verification/stage20_24/results/bundle.json
+@@ -0,0 +1 @@
++{"entries":[{"receipt":{"adoption":null,"candidate":{"code_sha256":"9aff3c341fc6c2158e394371f01f69d1daa82678f50062591b1d66a435d71711","id":"stage20.23"},"execution":{"authorization":{"request_sha256":"4dc9cb2235ea37d97972355296f2d895b19dde56ba6fc4fdff0c859e1d3bf8d1","source":"trusted_local_callback"},"bubblewrap":"activated","created_at":"2026-12-24T21:52:14.134965+00:00","evaluator_commit":"d589dc76c09eac4165a23103ffacedc53150b41b","execution_policy":{"id":"rsix-local-execution-v1","sha256":"0ee62e322ad9096754788bfe0567d5709b49fa69aac4aae10cdb6eac269ff537"},"implementation":{"improver/evaluation_engine/evaluator.py":"becc073960ea60700a32b8ebb5e1cfdb36a760f6e994c3040d186f2b406bb335","improver/evaluation_engine/security_profile.py":"d4f09c100b7558027fd67ccfe93cce4d6b9c25af0661faefdefb814212fb74ba","improver/invention_engine/isolation.py":"9c585d084e3787025e82c17b2b2da266950625ca145621efef7646464997a289","improver/invention_engine/launch.py":"cdbc32c44c15a79293a10b88a35201f1da2661d9f339ba175fe8f0c690256b82","improver/invention_engine/sandbox.py":"7d822381928572056c90c32a69f902eb1956b90da90706863b2b457a75b47c15","improver/invention_engine/worker.py":"9d8817732d7a611c026df5568118981a9a01e9cb09057f2f2a366d1c6bccb3bd"},"outcome":"completed_before_deadline","parent_namespaces":{"mnt":"mnt:[4026531832]","net":"net:[4026531833]","pid":"pid:[4026531836]","user":"user:[4026531837]"},"profile":{"actual":"OS_ISOLATED_UNPRIVILEGED_SECCOMP","controls_established":["bubblewrap","namespaces","identity","read_only_mounts","no_extra_fds","no_new_privs","seccomp","resource_limits","bounded_protocol","timeout"],"controls_failed":[],"controls_required":["bubblewrap","namespaces","identity","read_only_mounts","no_extra_fds","no_new_privs","seccomp","resource_limits","bounded_protocol","timeout"],"rejection":null,"required":"OS_ISOLATED_UNPRIVILEGED_SECCOMP"},"receipt":{"candidate":"stage20.23","execution_id":"70ba1cad0d29f23f5d4f555bee164cf0","limits":{"RLIMIT_AS":[268435456,268435456],"RLIMIT_CORE":[0,0],"RLIMIT_CPU":[10,11],"RLIMIT_DATA":[268435456,268435456],"RLIMIT_FSIZE":[16777216,16777216],"RLIMIT_NOFILE":[64,64],"RLIMIT_NPROC":[64,64]},"request_sha256":"4dc9cb2235ea37d97972355296f2d895b19dde56ba6fc4fdff0c859e1d3bf8d1","required":"OS_ISOLATED_UNPRIVILEGED_SECCOMP","rows_sha256":"f853a1d42a437a9783128d4ffaa66bb65c90aebd25b63671dc1e74953cb632d8","runtime":{"cap_eff":"0000000000000000","extra_fds":[],"filters_after":1,"filters_before":0,"gid":65534,"groups":[],"kernel":"7.0.0-44-generic","level":"OS_ISOLATED_UNPRIVILEGED_SECCOMP","namespaces":{"mnt":"mnt:[4026533231]","net":"net:[4026533236]","pid":"pid:[4026533234]","user":"user:[4026533414]"},"no_new_privs":1,"open_errno":1,"pid":2,"policy":"rsix-linux-worker-v1","policy_classification":"deny_list_defense_in_depth","policy_sha256":"54b0fba130a8640ad82827c9dda3e7c3f1a2e00e9ed3c6e6af2f833f2b1f9e30","read_only_mounts":true,"seccomp_mode":2,"socket_errno":1,"uid":65534},"scope":"evaluation_only","source_sha256":"9aff3c341fc6c2158e394371f01f69d1daa82678f50062591b1d66a435d71711","status":"completed","version":1},"receipt_sha256":"62665ff8a54ffe039b053edd577fbf85aedb25de56b4360413962d3b4f22b28e","schema":"rsix-execution-v1","startup":{"limits":{"RLIMIT_AS":[268435456,268435456],"RLIMIT_CORE":[0,0],"RLIMIT_CPU":[10,11],"RLIMIT_DATA":[268435456,268435456],"RLIMIT_FSIZE":[16777216,16777216],"RLIMIT_NOFILE":[64,64],"RLIMIT_NPROC":[64,64]},"ready":1,"runtime":{"cap_eff":"0000000000000000","extra_fds":[],"filters_after":1,"filters_before":0,"gid":65534,"groups":[],"kernel":"7.0.0-44-generic","level":"OS_ISOLATED_UNPRIVILEGED_SECCOMP","namespaces":{"mnt":"mnt:[4026533231]","net":"net:[4026533236]","pid":"pid:[4026533234]","user":"user:[4026533414]"},"no_new_privs":1,"open_errno":1,"pid":2,"policy":"rsix-linux-worker-v1","policy_classification":"deny_list_defense_in_depth","policy_sha256":"54b0fba130a8640ad82827c9dda3e7c3f1a2e00e9ed3c6e6af2f833f2b1f9e30","read_only_mounts":true,"seccomp_mode":2,"socket_errno":1,"uid":65534}},"task_sha256":["8097dce78261adeec08540d196dce0e4d89323848f061690e2eb9250c8289841"],"wall_timeout_seconds":15,"worker_commit":"d589dc76c09eac4165a23103ffacedc53150b41b","worker_exit_status":0},"generation":"fixture-generation","parent_generation":"fixture-parent","profile_schema":"rsix.security_profile.v1","receipt_hash":"16c512a140f45bed9342f7daf76b9c5e70c1a66efb4770a6254f960c139a6520","receipt_id":"70ba1cad0d29f23f5d4f555bee164cf0","repository":"https://github.com/cainstudio/cain-42-rsi-x","result":{"rows":1,"rows_sha256":"f853a1d42a437a9783128d4ffaa66bb65c90aebd25b63671dc1e74953cb632d8"},"schema":"rsix.execution_receipt.v2","signature":{"mode":"local_hmac_sha256","status":"NOT_CONFIGURED","trust":"NOT_INDEPENDENT"},"tasks":[{"definition_sha256":"8097dce78261adeec08540d196dce0e4d89323848f061690e2eb9250c8289841","uid":"stage20.23-benign"}],"verifier":"rsix.receipt_verifier.v2"},"rows":[{"best":0.7,"budget":2,"choice":0,"domain":"MATH","normalized":1.0,"quality":0.7,"regret":0.0,"uid":"stage20.23-benign","used":1}]}],"schema":"rsix.execution_receipt.v2"}
+diff --git a/verification/stage20_24/results/expectations.json b/verification/stage20_24/results/expectations.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..81239a091b4cae90808c04690dd1e9fb9f7f6e0b
+--- /dev/null
++++ b/verification/stage20_24/results/expectations.json
+@@ -0,0 +1 @@
++{"evaluator_commit":"d589dc76c09eac4165a23103ffacedc53150b41b","implementation":{"improver/evaluation_engine/evaluator.py":"becc073960ea60700a32b8ebb5e1cfdb36a760f6e994c3040d186f2b406bb335","improver/evaluation_engine/security_profile.py":"d4f09c100b7558027fd67ccfe93cce4d6b9c25af0661faefdefb814212fb74ba","improver/invention_engine/isolation.py":"9c585d084e3787025e82c17b2b2da266950625ca145621efef7646464997a289","improver/invention_engine/launch.py":"cdbc32c44c15a79293a10b88a35201f1da2661d9f339ba175fe8f0c690256b82","improver/invention_engine/sandbox.py":"7d822381928572056c90c32a69f902eb1956b90da90706863b2b457a75b47c15","improver/invention_engine/worker.py":"9d8817732d7a611c026df5568118981a9a01e9cb09057f2f2a366d1c6bccb3bd"},"policy":"rsix-linux-worker-v1","policy_sha256":"54b0fba130a8640ad82827c9dda3e7c3f1a2e00e9ed3c6e6af2f833f2b1f9e30","requests":[{"code":"def choose_arm(n_arms, budget, pull, rng):\n    pull(0)\n    return 0\n","execution_id":"70ba1cad0d29f23f5d4f555bee164cf0","generation":"fixture-generation","mechanism_id":"stage20.23","parent_generation":"fixture-parent","required":"OS_ISOLATED_UNPRIVILEGED_SECCOMP","seed":0,"tasks":[{"budget":2,"domain":"MATH","n":2,"noise":0.0,"qualities":[0.7,0.3],"uid":"stage20.23-benign"}],"timeout_s":2.0,"version":1}],"schema":"rsix.execution_receipt.v2","worker_commit":"d589dc76c09eac4165a23103ffacedc53150b41b"}
+diff --git a/verification/stage20_24/results/offline-verifier.json b/verification/stage20_24/results/offline-verifier.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..5d6f8c76df63d0056daed5e2b9af4cdc19de1ea2
+--- /dev/null
++++ b/verification/stage20_24/results/offline-verifier.json
+@@ -0,0 +1 @@
++{"external_trust_anchor": "NOT_ESTABLISHED", "independent_external_audit": false, "ok": true, "signature_verification": ["UNSIGNED"], "verified_receipts": 1}
+diff --git a/verification/stage20_24/results/results.json b/verification/stage20_24/results/results.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..3ad60341ef49986111d41e959eb63512100ce530
+--- /dev/null
++++ b/verification/stage20_24/results/results.json
+@@ -0,0 +1 @@
++{"cases":[{"actual":"evidence_fields","case":"missing_profile","expected":"evidence_fields","id":"20.24-R-01","ok":true,"status":"PASS"},{"actual":"profile","case":"profile_mismatch","expected":"profile","id":"20.24-R-02","ok":true,"status":"PASS"},{"actual":"runtime_fields","case":"missing_worker_identity","expected":"runtime_fields","id":"20.24-R-03","ok":true,"status":"PASS"},{"actual":"runtime_gid","case":"incorrect_uid_gid","expected":"runtime_gid","id":"20.24-R-04","ok":true,"status":"PASS"},{"actual":"runtime_fields","case":"missing_no_new_privs","expected":"runtime_fields","id":"20.24-R-05","ok":true,"status":"PASS"},{"actual":"runtime_fields","case":"missing_seccomp","expected":"runtime_fields","id":"20.24-R-06","ok":true,"status":"PASS"},{"actual":"runtime_policy_sha256","case":"wrong_seccomp_policy_hash","expected":"runtime_policy_sha256","id":"20.24-R-07","ok":true,"status":"PASS"},{"actual":"candidate_digest","case":"candidate_hash_substitution","expected":"candidate_digest","id":"20.24-R-08","ok":true,"status":"PASS"},{"actual":"task_digest","case":"task_hash_substitution","expected":"task_digest","id":"20.24-R-09","ok":true,"status":"PASS"},{"actual":"execution_policy","case":"policy_hash_substitution","expected":"execution_policy","id":"20.24-R-10","ok":true,"status":"PASS"},{"actual":"evaluator_commit","case":"evaluator_commit_substitution","expected":"evaluator_commit","id":"20.24-R-11","ok":true,"status":"PASS"},{"actual":"worker_commit","case":"worker_commit_substitution","expected":"worker_commit","id":"20.24-R-12","ok":true,"status":"PASS"},{"actual":"receipt_digest","case":"receipt_modification","expected":"receipt_digest","id":"20.24-R-13","ok":true,"status":"PASS"},{"actual":"duplicate_receipt_id","case":"receipt_replay","expected":"duplicate_receipt_id","id":"20.24-R-14","ok":true,"status":"PASS"},{"actual":"duplicate_expected_id","case":"duplicate_receipt_identifier","expected":"duplicate_expected_id","id":"20.24-R-15","ok":true,"status":"PASS"},{"actual":"profile","case":"missing_required_control","expected":"profile","id":"20.24-R-16","ok":true,"status":"PASS"},{"actual":"outcome","case":"false_isolation","expected":"outcome","id":"20.24-R-17","ok":true,"status":"PASS"},{"actual":"noncanonical_serialization","case":"malformed_canonical_serialization","expected":"noncanonical_serialization","id":"20.24-R-18","ok":true,"status":"PASS"},{"actual":"wrong_signing_key","case":"wrong_signing_key","expected":"wrong_signing_key","id":"20.24-R-19","ok":true,"status":"PASS"},{"actual":"invalid_signature","case":"invalid_signature","expected":"invalid_signature","id":"20.24-R-20","ok":true,"status":"PASS"},{"actual":"bubblewrap_unavailable","case":"bubblewrap_unavailable","expected":"bubblewrap_unavailable","id":"20.24-G-01","ok":true,"status":"PASS"},{"actual":"authorization_required","case":"authorization_denied","expected":"authorization_required","id":"20.24-G-02","ok":true,"status":"PASS"},{"actual":"isolation_downgrade_refused","case":"invalid_profile","expected":"isolation_downgrade_refused","id":"20.24-G-03","ok":true,"status":"PASS"},{"actual":"worker_namespaces","case":"worker_namespaces","expected":"worker_namespaces","id":"20.24-G-04","ok":true,"status":"PASS"},{"actual":"worker_identity","case":"worker_identity","expected":"worker_identity","id":"20.24-G-05","ok":true,"status":"PASS"},{"actual":"seccomp_library_unavailable","case":"seccomp_library_unavailable","expected":"seccomp_library_unavailable","id":"20.24-G-06","ok":true,"status":"PASS"},{"actual":"seccomp_installation","case":"seccomp_installation","expected":"seccomp_installation","id":"20.24-G-07","ok":true,"status":"PASS"},{"actual":"worker_resource_limits","case":"worker_resource_limits","expected":"worker_resource_limits","id":"20.24-G-08","ok":true,"status":"PASS"},{"actual":"worker_initialization","case":"worker_initialization","expected":"worker_initialization","id":"20.24-G-09","ok":true,"status":"PASS"},{"actual":"worker_closed","case":"worker_closed","expected":"worker_closed","id":"20.24-G-10","ok":true,"status":"PASS"},{"actual":"worker_timeout","case":"worker_timeout","expected":"worker_timeout","id":"20.24-G-11","ok":true,"status":"PASS"},{"actual":"worker_malformed_frame","case":"worker_malformed_frame","expected":"worker_malformed_frame","id":"20.24-G-12","ok":true,"status":"PASS"},{"actual":"receipt_generation_failed","case":"receipt_failure","expected":"receipt_generation_failed","id":"20.24-G-13","ok":true,"status":"PASS"}],"commit":"d589dc76c09eac4165a23103ffacedc53150b41b","gate_cases":13,"legacy_56":"ARCHIVED_ONLY_NOT_RERUN","passed":33,"receipt_cases":20,"runtime":"ESTABLISHED","total":33}
+diff --git a/verification/test_campaign_governance.py b/verification/test_campaign_governance.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a805f62b09522999ef8caf9effb11d169af6459f
+--- /dev/null
++++ b/verification/test_campaign_governance.py
+@@ -0,0 +1,81 @@
++import hashlib
++import json
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import Mock, patch
++
++from improver.evaluation_engine.evaluator import evaluate_policy
++from improver.invention_engine import launch
++from improver.invention_engine.isolation import IsolationError
++import run_rsix
++
++
++class CampaignGovernanceTests(unittest.TestCase):
++    def setUp(self):
++        self.policy = {**run_rsix.baseline_policy(), "discovery_budget": 1, "invention_quota": 1}
++        self.candidate = {
++            "id": "test-invention", "kind": "program", "origin": "invention_engine",
++            "code": "def choose_arm(n_arms, budget, pull, rng):\n    pull(0)\n    return 0\n",
++        }
++
++    def test_missing_campaign_authorization_does_not_create_evidence(self):
++        with tempfile.TemporaryDirectory() as output:
++            path = Path(output)
++            with self.assertRaisesRegex(IsolationError, "authorization_required"):
++                run_rsix.run_all(path)
++            self.assertEqual(list(path.iterdir()), [])
++
++    def test_policy_forwards_authorization_and_lineage_to_worker_boundary(self):
++        check = Mock(return_value=False)
++        with (
++            patch("improver.invention_engine.invent.invent_mechanisms", return_value=[self.candidate]),
++            patch.object(launch, "execute", wraps=launch.execute) as execute,
++            patch.object(launch, "_process") as spawn,
++            self.assertRaisesRegex(IsolationError, "authorization_required"),
++        ):
++            evaluate_policy(self.policy, "governance-test", dev_per_domain=1, seeds=[0, 1],
++                            use_all_seeds=True, authorize=check, generation="G1", parent_generation="G0")
++        check.assert_called_once()
++        spawn.assert_not_called()
++        request, = execute.call_args.args
++        self.assertEqual((request["generation"], request["parent_generation"]), ("G1", "G0"))
++        self.assertIs(execute.call_args.kwargs["authorize"], check)
++
++    def test_promotion_requires_verification_then_authorization_of_the_same_evidence(self):
++        authorizer, verifier = Mock(return_value=True), Mock(return_value=False)
++
++        def score(candidate, tasks, seeds, **kwargs):
++            quality = 1.0 if candidate["id"] == self.candidate["id"] else 0.1
++            result = {"mean_quality": quality, "by_domain": {}}
++            if candidate["kind"] == "program":
++                result["execution_receipts"] = [{"receipt": {"receipt_id": "test-only"}, "rows": []}]
++            return result
++
++        for allowed in (False, True):
++            verifier.reset_mock(return_value=True)
++            verifier.return_value = allowed
++            with (
++                self.subTest(verified=allowed),
++                tempfile.TemporaryDirectory() as output,
++                patch.object(run_rsix, "invent_mechanisms", return_value=[self.candidate]),
++                patch.object(run_rsix, "evaluate_mechanism", side_effect=score),
++            ):
++                path = Path(output)
++                result = run_rsix.run_generation(
++                    1, run_rsix.BASELINE_MECHANISM, self.policy, "fixture", path, [1], [1],
++                    authorize=Mock(return_value=True), verify_adoption=verifier, authorize_adoption=authorizer,
++                )
++                evidence = json.loads((path / "generations/G1/adoption_decisions.json").read_text())["mechanism"]
++                payload, = verifier.call_args.args
++                self.assertEqual(json.loads(payload), evidence["proposal"])
++                self.assertEqual(evidence["decision"]["proposal_sha256"], hashlib.sha256(payload).hexdigest())
++                self.assertEqual(evidence["proposal"]["parent_generation"], "fixture:G0")
++                self.assertTrue(any("execution_receipts" in row["result"]
++                                    for row in evidence["proposal"]["evaluations"] if row["phase"] == "holdout"))
++                self.assertEqual(result["manifest"]["mechanism_adopted"], allowed)
++                if allowed:
++                    authorizer.assert_called_once_with(payload)
++                else:
++                    authorizer.assert_not_called()
++                    self.assertEqual(result["mechanism"], run_rsix.BASELINE_MECHANISM)
+diff --git a/verification/test_claim_registry.py b/verification/test_claim_registry.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b36859dbbcef806b797a1b83f3287fc8b3ef3c05
+--- /dev/null
++++ b/verification/test_claim_registry.py
+@@ -0,0 +1,33 @@
++import contextlib
++import io
++import json
++import unittest
++from unittest.mock import patch
++
++from evidence import validate_registry
++
++
++class ClaimRegistryTests(unittest.TestCase):
++    def test_existing_worktree_file_does_not_satisfy_wrong_commit(self):
++        registry = validate_registry.load("evidence/claim_registry.json")
++        manifest = validate_registry.load("evidence/investor_evidence_manifest.json")
++        earlier = next(c["commit"] for c in registry["claims"] if c["claim_id"] == "C-001")
++        matrix = next(c for c in registry["claims"] if c["claim_id"] == "C-005")
++        stale_digest = next(c for c in registry["claims"] if c["claim_id"] == "C-008")
++        for claim in (matrix, stale_digest):
++            with self.subTest(claim=claim["claim_id"]):
++                artifact = validate_registry.root / claim["artifact_path"]
++                self.assertEqual(validate_registry.sha(artifact), claim["artifact_sha256"])
++                output = io.StringIO()
++                with (
++                    patch.object(validate_registry, "load", side_effect=[
++                        {"claims": [{**claim, "commit": earlier}]}, manifest,
++                        validate_registry.load(manifest["verification"]["offline_verifier"]["artifact_path"]),
++                    ]),
++                    contextlib.redirect_stdout(output),
++                    self.assertRaises(SystemExit) as result,
++                ):
++                    validate_registry.main()
++                self.assertEqual(result.exception.code, 1)
++                self.assertTrue(any(error.startswith(f"{claim['claim_id']}.artifact.pin:")
++                                    for error in json.loads(output.getvalue())["errors"]))

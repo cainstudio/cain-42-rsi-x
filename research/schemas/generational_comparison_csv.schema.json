@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "generational_comparison_csv.schema.json",
+  "type": "string",
+  "description": "CSV with generation,mean_quality,ci95_lo,ci95_hi,n_seeds"
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "rsix.campaign3.prereg.v1",
+  "date": "2026-12-20",
+  "salt": "RSIX-C3-2026-12-20",
+  "purpose": "Test whether cross-generation selector inheritance + program mutation/crossover + two-stage finalist holdout re-ranking breaks the post-G1 plateau under equal budget.",
+  "changes_vs_c2": [
+    "inherited decayed selector stats across generations",
+    "elite program archive passed into invention v2 (AST mutation/crossover)",
+    "two-stage finalist selection: top-K dev candidates re-ranked on holdout (full seeds) before adoption"
+  ],
+  "fixed_budgets": {
+    "discovery_budget_per_generation": 24,
+    "eval_budget": 16,
+    "meta_policy_candidates": 8,
+    "meta_episodes_dev": 3,
+    "meta_episodes_hold": 3
+  },
+  "primary": "G11-G15 sealed mean quality on original sealed suite vs G10 and G0; any adoption beyond G10.",
+  "secondary": "second-order confirmatory G0 vs best G10-G15 policy (20 episodes, equal budget); cross-domain transfer SCHED/ROUTE.",
+  "decision_rule": "Improvement supported only if sealed delta > 0 with non-overlapping directional evidence and no fabricated claims; second-order supported only if CI lower bound > 0.",
+  "honesty": "Synthetic only; no AGI/full RSI claim; human-authored operators/grammar/evaluator."
+}

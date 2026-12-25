@@ -1,0 +1,1032 @@
+{
+ "0": {
+  "exam": {
+   "quality": [
+    0.6448182515040625,
+    0.7576238430323541,
+    0.7576238430323541,
+    0.7644172486350972,
+    0.7644172486350972,
+    0.7644172486350972,
+    0.7798178287302625
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6448182515040625,
+     0.7576238430323541
+    ],
+    [
+     3,
+     0.7576238430323541,
+     0.7644172486350972
+    ],
+    [
+     6,
+     0.7644172486350972,
+     0.7798178287302625
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [0.0] * n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 3\n        eps = 0.278 / (1.5206 + 0.421 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.6665)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -2, pulls[i]))"
+  },
+  "small gate": {
+   "quality": [
+    0.6448182515040625,
+    0.7576238430323541,
+    0.7576238430323541,
+    0.7576238430323541,
+    0.7820892376271906,
+    0.7820892376271906,
+    0.7820892376271906
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6448182515040625,
+     0.7576238430323541
+    ],
+    [
+     4,
+     0.7576238430323541,
+     0.7820892376271906
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [0.0] * n_arms\n    t = 2\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.542 / (1.0 + 0.338 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.76)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -1, pulls[i]))"
+  }
+ },
+ "1": {
+  "exam": {
+   "quality": [
+    0.6490382269381322,
+    0.7792797869596619,
+    0.7792797869596619,
+    0.7792797869596619,
+    0.7792797869596619,
+    0.7792797869596619,
+    0.7792797869596619
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6490382269381322,
+     0.7792797869596619
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.222 / (1.0 + 0.327 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.648))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  },
+  "small gate": {
+   "quality": [
+    0.6490382269381322,
+    0.7792797869596619,
+    0.7792797869596619,
+    0.7792797869596619,
+    0.7792797869596619,
+    0.7792797869596619,
+    0.7792797869596619
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6490382269381322,
+     0.7792797869596619
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.222 / (1.0 + 0.327 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.648))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  }
+ },
+ "2": {
+  "exam": {
+   "quality": [
+    0.6394910435383802,
+    0.762678291608487,
+    0.762678291608487,
+    0.762678291608487,
+    0.762678291608487,
+    0.762678291608487,
+    0.762678291608487
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6394910435383802,
+     0.762678291608487
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.672 / (1.0 + 0.325 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.623))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  },
+  "small gate": {
+   "quality": [
+    0.6394910435383802,
+    0.762678291608487,
+    0.762678291608487,
+    0.762678291608487,
+    0.762678291608487,
+    0.762678291608487,
+    0.762678291608487
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6394910435383802,
+     0.762678291608487
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.672 / (1.0 + 0.325 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.623))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  }
+ },
+ "3": {
+  "exam": {
+   "quality": [
+    0.6451971909765751,
+    0.7829711500914823,
+    0.7829711500914823,
+    0.7829711500914823,
+    0.7829711500914823,
+    0.7829711500914823,
+    0.7829711500914823
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6451971909765751,
+     0.7829711500914823
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [-0.048] * n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 2\n        eps = 0.5188 / (1.0243 + 0.374 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.6725)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -1, pulls[i]))"
+  },
+  "small gate": {
+   "quality": [
+    0.6451971909765751,
+    0.7829711500914823,
+    0.7829711500914823,
+    0.7829711500914823,
+    0.7829711500914823,
+    0.7829711500914823,
+    0.7829711500914823
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6451971909765751,
+     0.7829711500914823
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [-0.048] * n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 2\n        eps = 0.5188 / (1.0243 + 0.374 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.6725)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -1, pulls[i]))"
+  }
+ },
+ "4": {
+  "exam": {
+   "quality": [
+    0.6473694930018901,
+    0.7669110671801672,
+    0.7669110671801672,
+    0.7809806243188594,
+    0.7809806243188594,
+    0.7809806243188594,
+    0.7809806243188594
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6473694930018901,
+     0.7669110671801672
+    ],
+    [
+     3,
+     0.7669110671801672,
+     0.7809806243188594
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [-0.1044] * n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.5584 / (1.1549 + 0.296 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.7489)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -1, pulls[i]))"
+  },
+  "small gate": {
+   "quality": [
+    0.6473694930018901,
+    0.7669110671801672,
+    0.7669110671801672,
+    0.7669110671801672,
+    0.7669110671801672,
+    0.7669110671801672,
+    0.7669110671801672
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6473694930018901,
+     0.7669110671801672
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [-0.0264] * n_arms\n    t = 2\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.4673 / (1.0 + 0.296 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.5852)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -2, pulls[i]))"
+  }
+ },
+ "5": {
+  "exam": {
+   "quality": [
+    0.635898105077529,
+    0.7458959989929925,
+    0.7458959989929925,
+    0.7644772721516514,
+    0.7795115578583467,
+    0.7795115578583467,
+    0.7705089232587904
+   ],
+   "adoptions": [
+    [
+     1,
+     0.635898105077529,
+     0.7458959989929925
+    ],
+    [
+     3,
+     0.7458959989929925,
+     0.7644772721516514
+    ],
+    [
+     4,
+     0.7644772721516514,
+     0.7795115578583467
+    ],
+    [
+     6,
+     0.7795115578583467,
+     0.7705089232587904
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [-0.1182] * n_arms\n    t = 2\n    while sum(pulls) < budget:\n        t += 2\n        eps = 0.7272 / (0.931 + 0.403 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.6243)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -1, pulls[i]))"
+  },
+  "small gate": {
+   "quality": [
+    0.635898105077529,
+    0.7458959989929925,
+    0.7458959989929925,
+    0.7458959989929925,
+    0.7458959989929925,
+    0.7458959989929925,
+    0.7458959989929925
+   ],
+   "adoptions": [
+    [
+     1,
+     0.635898105077529,
+     0.7458959989929925
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.803 / (1.0 + 0.403 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.518))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  }
+ },
+ "6": {
+  "exam": {
+   "quality": [
+    0.6334999999774464,
+    0.7730887826432847,
+    0.7730887826432847,
+    0.7730887826432847,
+    0.7730887826432847,
+    0.7730887826432847,
+    0.7730887826432847
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6334999999774464,
+     0.7730887826432847
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    tau = 0.052\n    while sum(pulls) < budget:\n        means = [(wins[i]/pulls[i] if pulls[i] else 0.638) for i in range(n_arms)]\n        mx = max(means)\n        exps = [math.exp((m-mx)/max(0.01,tau)) for m in means]\n        s = sum(exps); probs = [e/s for e in exps]\n        r = rng.random(); acc=0.0; i=n_arms-1\n        for j,p in enumerate(probs):\n            acc += p\n            if r <= acc: i=j; break\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  },
+  "small gate": {
+   "quality": [
+    0.6334999999774464,
+    0.7730887826432847,
+    0.7730887826432847,
+    0.7730887826432847,
+    0.7730887826432847,
+    0.7730887826432847,
+    0.7730887826432847
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6334999999774464,
+     0.7730887826432847
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    tau = 0.052\n    while sum(pulls) < budget:\n        means = [(wins[i]/pulls[i] if pulls[i] else 0.638) for i in range(n_arms)]\n        mx = max(means)\n        exps = [math.exp((m-mx)/max(0.01,tau)) for m in means]\n        s = sum(exps); probs = [e/s for e in exps]\n        r = rng.random(); acc=0.0; i=n_arms-1\n        for j,p in enumerate(probs):\n            acc += p\n            if r <= acc: i=j; break\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  }
+ },
+ "7": {
+  "exam": {
+   "quality": [
+    0.644660552674294,
+    0.7566382051685487,
+    0.7566382051685487,
+    0.7566382051685487,
+    0.7566382051685487,
+    0.7566382051685487,
+    0.7566382051685487
+   ],
+   "adoptions": [
+    [
+     1,
+     0.644660552674294,
+     0.7566382051685487
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [0.0] * n_arms\n    t = 1\n    while sum(pulls) < budget:\n        t += 2\n        eps = 0.4651 / (0.9601 + 0.494 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.589)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -1, pulls[i]))"
+  },
+  "small gate": {
+   "quality": [
+    0.644660552674294,
+    0.7566382051685487,
+    0.7566382051685487,
+    0.7566382051685487,
+    0.7566382051685487,
+    0.7566382051685487,
+    0.7566382051685487
+   ],
+   "adoptions": [
+    [
+     1,
+     0.644660552674294,
+     0.7566382051685487
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [0.0] * n_arms\n    t = 1\n    while sum(pulls) < budget:\n        t += 2\n        eps = 0.4651 / (0.9601 + 0.494 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.589)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -1, pulls[i]))"
+  }
+ },
+ "8": {
+  "exam": {
+   "quality": [
+    0.6371168940754758,
+    0.7792651977646162,
+    0.7792651977646162,
+    0.7792651977646162,
+    0.7792651977646162,
+    0.7792651977646162,
+    0.7792651977646162
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6371168940754758,
+     0.7792651977646162
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.465 / (1.0 + 0.405 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.636))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  },
+  "small gate": {
+   "quality": [
+    0.6371168940754758,
+    0.7792651977646162,
+    0.7792651977646162,
+    0.7792651977646162,
+    0.7792651977646162,
+    0.7792651977646162,
+    0.7792651977646162
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6371168940754758,
+     0.7792651977646162
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.465 / (1.0 + 0.405 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.636))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  }
+ },
+ "9": {
+  "exam": {
+   "quality": [
+    0.638330271246758,
+    0.7959452718684425,
+    0.7959452718684425,
+    0.7959452718684425,
+    0.7959452718684425,
+    0.7959452718684425,
+    0.7959452718684425
+   ],
+   "adoptions": [
+    [
+     1,
+     0.638330271246758,
+     0.7959452718684425
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.381 / (1.0 + 0.435 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.735))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  },
+  "small gate": {
+   "quality": [
+    0.638330271246758,
+    0.7959452718684425,
+    0.7959452718684425,
+    0.7959452718684425,
+    0.7959452718684425,
+    0.7959452718684425,
+    0.7959452718684425
+   ],
+   "adoptions": [
+    [
+     1,
+     0.638330271246758,
+     0.7959452718684425
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.381 / (1.0 + 0.435 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.735))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  }
+ },
+ "10": {
+  "exam": {
+   "quality": [
+    0.6295869135113189,
+    0.7601839507000279,
+    0.7601839507000279,
+    0.7601839507000279,
+    0.7601839507000279,
+    0.7601839507000279,
+    0.7601839507000279
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6295869135113189,
+     0.7601839507000279
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.44 / (1.0 + 0.278 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.636))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  },
+  "small gate": {
+   "quality": [
+    0.6295869135113189,
+    0.7601839507000279,
+    0.7601839507000279,
+    0.7601839507000279,
+    0.7601839507000279,
+    0.7601839507000279,
+    0.7601839507000279
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6295869135113189,
+     0.7601839507000279
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.44 / (1.0 + 0.278 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.636))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  }
+ },
+ "11": {
+  "exam": {
+   "quality": [
+    0.6274796939559174,
+    0.7569703656366257,
+    0.7569703656366257,
+    0.7770188939085059,
+    0.7728055737078805,
+    0.7728055737078805,
+    0.7728055737078805
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6274796939559174,
+     0.7569703656366257
+    ],
+    [
+     3,
+     0.7569703656366257,
+     0.7770188939085059
+    ],
+    [
+     4,
+     0.7770188939085059,
+     0.7728055737078805
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [0.0] * n_arms\n    t = 1\n    while sum(pulls) < budget:\n        t += 4\n        eps = 0.3532 / (0.826 + 0.2499 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.7608)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -3, pulls[i]))"
+  },
+  "small gate": {
+   "quality": [
+    0.6274796939559174,
+    0.7569703656366257,
+    0.7569703656366257,
+    0.7569703656366257,
+    0.7569703656366257,
+    0.7730980590708687,
+    0.7730980590708687
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6274796939559174,
+     0.7569703656366257
+    ],
+    [
+     5,
+     0.7569703656366257,
+     0.7730980590708687
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [-0.1668] * n_arms\n    t = 2\n    while sum(pulls) < budget:\n        t += 4\n        eps = 0.5845 / (0.996 + 0.3367 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.7465)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -3, pulls[i]))"
+  }
+ },
+ "12": {
+  "exam": {
+   "quality": [
+    0.6365131481369215,
+    0.7803272683896569,
+    0.7803272683896569,
+    0.7803272683896569,
+    0.7803272683896569,
+    0.7803272683896569,
+    0.7803272683896569
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6365131481369215,
+     0.7803272683896569
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.838 / (1.0 + 0.49 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.774))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  },
+  "small gate": {
+   "quality": [
+    0.6365131481369215,
+    0.7803272683896569,
+    0.7803272683896569,
+    0.7803272683896569,
+    0.7803272683896569,
+    0.7803272683896569,
+    0.7803272683896569
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6365131481369215,
+     0.7803272683896569
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.838 / (1.0 + 0.49 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.774))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  }
+ },
+ "13": {
+  "exam": {
+   "quality": [
+    0.6500504009247935,
+    0.7942350668656045,
+    0.7942350668656045,
+    0.7942350668656045,
+    0.7942350668656045,
+    0.7942350668656045,
+    0.7942350668656045
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6500504009247935,
+     0.7942350668656045
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.543 / (1.0 + 0.375 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.704))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  },
+  "small gate": {
+   "quality": [
+    0.6500504009247935,
+    0.7942350668656045,
+    0.7942350668656045,
+    0.7942350668656045,
+    0.7942350668656045,
+    0.7942350668656045,
+    0.7942350668656045
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6500504009247935,
+     0.7942350668656045
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.543 / (1.0 + 0.375 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.704))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  }
+ },
+ "14": {
+  "exam": {
+   "quality": [
+    0.6401661980039198,
+    0.78497610511396,
+    0.78497610511396,
+    0.78497610511396,
+    0.78497610511396,
+    0.78497610511396,
+    0.78497610511396
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6401661980039198,
+     0.78497610511396
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [-0.0349] * n_arms\n    t = 1\n    while sum(pulls) < budget:\n        t += 3\n        eps = 0.834 / (1.0 + 0.2299 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.731)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -1, pulls[i]))"
+  },
+  "small gate": {
+   "quality": [
+    0.6401661980039198,
+    0.78497610511396,
+    0.78497610511396,
+    0.78497610511396,
+    0.78497610511396,
+    0.78497610511396,
+    0.78497610511396
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6401661980039198,
+     0.78497610511396
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [-0.0349] * n_arms\n    t = 1\n    while sum(pulls) < budget:\n        t += 3\n        eps = 0.834 / (1.0 + 0.2299 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.731)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -1, pulls[i]))"
+  }
+ },
+ "15": {
+  "exam": {
+   "quality": [
+    0.6487632132186051,
+    0.7596898576954741,
+    0.7596898576954741,
+    0.7596898576954741,
+    0.7596898576954741,
+    0.7932044650090856,
+    0.7932044650090856
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6487632132186051,
+     0.7596898576954741
+    ],
+    [
+     5,
+     0.7596898576954741,
+     0.7932044650090856
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.523 / (1.0 + 0.487 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.715))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  },
+  "small gate": {
+   "quality": [
+    0.6487632132186051,
+    0.7596898576954741,
+    0.7596898576954741,
+    0.7596898576954741,
+    0.7596898576954741,
+    0.7596898576954741,
+    0.7596898576954741
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6487632132186051,
+     0.7596898576954741
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [0.0932] * n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.862 / (1.0 + 0.206 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.592)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -1, pulls[i]))"
+  }
+ },
+ "16": {
+  "exam": {
+   "quality": [
+    0.6264873685231932,
+    0.7648531416055064,
+    0.7648531416055064,
+    0.7648531416055064,
+    0.7648531416055064,
+    0.7648531416055064,
+    0.7648531416055064
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6264873685231932,
+     0.7648531416055064
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.264 / (1.0 + 0.087 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.601))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  },
+  "small gate": {
+   "quality": [
+    0.6264873685231932,
+    0.7648531416055064,
+    0.7648531416055064,
+    0.7648531416055064,
+    0.7648531416055064,
+    0.7648531416055064,
+    0.7648531416055064
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6264873685231932,
+     0.7648531416055064
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.264 / (1.0 + 0.087 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.601))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  }
+ },
+ "17": {
+  "exam": {
+   "quality": [
+    0.6525976652416461,
+    0.7754194394749878,
+    0.7754194394749878,
+    0.7754194394749878,
+    0.7754194394749878,
+    0.7754194394749878,
+    0.7754194394749878
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6525976652416461,
+     0.7754194394749878
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [-0.0508] * n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.465 / (1.0 + 0.179 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.768)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -1, pulls[i]))"
+  },
+  "small gate": {
+   "quality": [
+    0.6525976652416461,
+    0.7754194394749878,
+    0.7754194394749878,
+    0.7754194394749878,
+    0.7754194394749878,
+    0.7754194394749878,
+    0.7754194394749878
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6525976652416461,
+     0.7754194394749878
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [-0.0508] * n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.465 / (1.0 + 0.179 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.768)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -1, pulls[i]))"
+  }
+ },
+ "18": {
+  "exam": {
+   "quality": [
+    0.647311415267372,
+    0.7912312011062732,
+    0.7912312011062732,
+    0.7912312011062732,
+    0.7912312011062732,
+    0.7912312011062732,
+    0.7912312011062732
+   ],
+   "adoptions": [
+    [
+     1,
+     0.647311415267372,
+     0.7912312011062732
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.305 / (1.0 + 0.412 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.723))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  },
+  "small gate": {
+   "quality": [
+    0.647311415267372,
+    0.7912312011062732,
+    0.7912312011062732,
+    0.7912312011062732,
+    0.7912312011062732,
+    0.7912312011062732,
+    0.7912312011062732
+   ],
+   "adoptions": [
+    [
+     1,
+     0.647311415267372,
+     0.7912312011062732
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.305 / (1.0 + 0.412 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.723))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  }
+ },
+ "19": {
+  "exam": {
+   "quality": [
+    0.6319114401471306,
+    0.7656358695798016,
+    0.7656358695798016,
+    0.7656358695798016,
+    0.7656358695798016,
+    0.7656358695798016,
+    0.7656358695798016
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6319114401471306,
+     0.7656358695798016
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.723 / (1.0 + 0.279 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.77))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  },
+  "small gate": {
+   "quality": [
+    0.6319114401471306,
+    0.6319114401471306,
+    0.7740879342357069,
+    0.7740879342357069,
+    0.7740879342357069,
+    0.7740879342357069,
+    0.7740879342357069
+   ],
+   "adoptions": [
+    [
+     2,
+     0.6319114401471306,
+     0.7740879342357069
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [0.0] * n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.625 / (0.963 + 0.3692 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.677)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -1, pulls[i]))"
+  }
+ },
+ "20": {
+  "exam": {
+   "quality": [
+    0.6424863966206564,
+    0.7483862724862426,
+    0.7703802499055477,
+    0.7703802499055477,
+    0.7703802499055477,
+    0.7703802499055477,
+    0.7870866335630143
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6424863966206564,
+     0.7483862724862426
+    ],
+    [
+     2,
+     0.7483862724862426,
+     0.7703802499055477
+    ],
+    [
+     6,
+     0.7703802499055477,
+     0.7870866335630143
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [0.0527] * n_arms\n    t = 1\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.245 / (1.1249 + 0.362 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.838)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -1, pulls[i]))"
+  },
+  "small gate": {
+   "quality": [
+    0.6424863966206564,
+    0.6424863966206564,
+    0.7543279588709403,
+    0.7543279588709403,
+    0.7543279588709403,
+    0.7543279588709403,
+    0.7543279588709403
+   ],
+   "adoptions": [
+    [
+     2,
+     0.6424863966206564,
+     0.7543279588709403
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [0.0] * n_arms\n    t = 1\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.5691 / (1.0 + 0.149 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.584)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -2, pulls[i]))"
+  }
+ },
+ "21": {
+  "exam": {
+   "quality": [
+    0.6375785612909586,
+    0.7862129772272132,
+    0.7862129772272132,
+    0.7862129772272132,
+    0.7862129772272132,
+    0.7862129772272132,
+    0.7862129772272132
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6375785612909586,
+     0.7862129772272132
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.324 / (1.0 + 0.328 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.754))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  },
+  "small gate": {
+   "quality": [
+    0.6375785612909586,
+    0.7862129772272132,
+    0.7862129772272132,
+    0.7862129772272132,
+    0.7862129772272132,
+    0.7862129772272132,
+    0.7862129772272132
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6375785612909586,
+     0.7862129772272132
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.324 / (1.0 + 0.328 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.754))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  }
+ },
+ "22": {
+  "exam": {
+   "quality": [
+    0.6395638698256881,
+    0.7733425874795744,
+    0.7733425874795744,
+    0.7859703143984896,
+    0.7859703143984896,
+    0.7859703143984896,
+    0.7859703143984896
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6395638698256881,
+     0.7733425874795744
+    ],
+    [
+     3,
+     0.7733425874795744,
+     0.7859703143984896
+    ]
+   ],
+   "program": "def choose_arm(n_arms, budget, pull, rng):\n    pulls = [0] * n_arms\n    wins = [0.0] * n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 3\n        eps = 0.844 / (1.0 + 0.304 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: wins[j] / pulls[j] if pulls[j] else 0.7832)\n        o = pull(i)\n        pulls[i] += 1\n        wins[i] += o\n    return max(range(n_arms), key=lambda i: (wins[i] / pulls[i] if pulls[i] else -1, pulls[i]))"
+  },
+  "small gate": {
+   "quality": [
+    0.6395638698256881,
+    0.7733425874795744,
+    0.7733425874795744,
+    0.7733425874795744,
+    0.7733425874795744,
+    0.7733425874795744,
+    0.7733425874795744
+   ],
+   "adoptions": [
+    [
+     1,
+     0.6395638698256881,
+     0.7733425874795744
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.844 / (1.0 + 0.304 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.678))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  }
+ },
+ "23": {
+  "exam": {
+   "quality": [
+    0.6255228879963439,
+    0.6255228879963439,
+    0.6255228879963439,
+    0.7844271588710152,
+    0.7844271588710152,
+    0.7844271588710152,
+    0.7844271588710152
+   ],
+   "adoptions": [
+    [
+     3,
+     0.6255228879963439,
+     0.7844271588710152
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.243 / (1.0 + 0.198 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.705))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  },
+  "small gate": {
+   "quality": [
+    0.6255228879963439,
+    0.6255228879963439,
+    0.6255228879963439,
+    0.7844271588710152,
+    0.7844271588710152,
+    0.7844271588710152,
+    0.7844271588710152
+   ],
+   "adoptions": [
+    [
+     3,
+     0.6255228879963439,
+     0.7844271588710152
+    ]
+   ],
+   "program": "\ndef choose_arm(n_arms, budget, pull, rng):\n    pulls = [0]*n_arms; wins = [0.0]*n_arms\n    t = 0\n    while sum(pulls) < budget:\n        t += 1\n        eps = 0.243 / (1.0 + 0.198 * t)\n        if rng.random() < eps:\n            i = rng.randrange(n_arms)\n        else:\n            i = max(range(n_arms), key=lambda j: (wins[j]/pulls[j] if pulls[j] else 0.705))\n        o = pull(i); pulls[i]+=1; wins[i]+=o\n    return max(range(n_arms), key=lambda i: (wins[i]/pulls[i] if pulls[i] else -1, pulls[i]))\n"
+  }
+ }
+}

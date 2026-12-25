@@ -1,0 +1,262 @@
+test_F07_quick_verify_sh_edited (test_authenticate.Forgeries.test_F07_quick_verify_sh_edited) ... ok
+test_F08_rerun_statistics (test_authenticate.Forgeries.test_F08_rerun_statistics) ... ok
+test_F09_replication_status (test_authenticate.Forgeries.test_F09_replication_status) ... error: unable to write file second_scan_evidence/companion-tests/cain42-gate/pytest.log
+error: unable to write file second_scan_evidence/companion-tests/cain42-gate/result.xml
+error: unable to write file second_scan_evidence/companion-tests/cain42-keystone/pytest.command
+error: unable to write file second_scan_evidence/companion-tests/cain42-keystone/pytest.exit
+error: unable to write file second_scan_evidence/companion-tests/cain42-keystone/pytest.log
+error: unable to write file second_scan_evidence/companion-tests/cain42-keystone/result.xml
+error: unable to write file second_scan_evidence/companion-tests/cain42-mcpgate-core/pytest.command
+error: unable to write file second_scan_evidence/companion-tests/cain42-mcpgate-core/pytest.exit
+error: unable to write file second_scan_evidence/companion-tests/cain42-mcpgate-core/pytest.log
+error: unable to write file second_scan_evidence/companion-tests/cain42-mcpgate-core/result.xml
+error: unable to write file second_scan_evidence/companion-tests/cain42-prompt-firewall-core/pytest.command
+error: unable to write file second_scan_evidence/companion-tests/cain42-prompt-firewall-core/pytest.exit
+error: unable to write file second_scan_evidence/companion-tests/cain42-prompt-firewall-core/pytest.log
+error: unable to write file second_scan_evidence/companion-tests/cain42-prompt-firewall-core/result.xml
+error: unable to write file second_scan_evidence/compounding-source-archive-final.exit
+error: unable to write file second_scan_evidence/compounding-source-archive-final.log
+error: unable to write file second_scan_evidence/final-rsi/ci-inventory.exit
+error: unable to write file second_scan_evidence/final-rsi/ci-inventory.log
+error: unable to write file second_scan_evidence/final-rsi/generated-status.exit
+error: unable to write file second_scan_evidence/final-rsi/generated-status.log
+error: unable to write file second_scan_evidence/final-rsi/quick.exit
+error: unable to write file second_scan_evidence/final-rsi/quick.log
+error: unable to write file second_scan_evidence/final-rsi/unit.exit
+error: unable to write file second_scan_evidence/final-rsi/unit.log
+error: unable to write file second_scan_evidence/historical-finding-status.tsv
+error: unable to write file second_scan_evidence/public-companions.log
+error: unable to write file second_scan_evidence/public-rsi-refs.log
+error: unable to write file second_scan_evidence/quick-raw/independent_recompute_protocol.out
+error: unable to write file second_scan_evidence/quick-raw/offline_verifier.out
+error: unable to write file second_scan_evidence/quick-raw/pinned_release.out
+error: unable to write file second_scan_evidence/quick-raw/tamper_test.out
+error: unable to write file second_scan_evidence/raw-evidence-sha256.tsv
+error: unable to write file second_scan_evidence/rse3-grid.exit
+error: unable to write file second_scan_evidence/rse3-grid.json
+error: unable to write file second_scan_evidence/rse3-offline-final.exit
+error: unable to write file second_scan_evidence/rse3-offline-final.log
+error: unable to write file second_scan_evidence/stage25.65-local.log
+error: unable to write file second_scan_evidence/superorganism-v7.check.log
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was checked out with 'git status'
+and retry with 'git restore --source=HEAD :/'
+
+ERROR
+test_F11_claims_forged_and_committed (test_authenticate.Forgeries.test_F11_claims_forged_and_committed) ... ok
+test_F13_correction_deleted (test_authenticate.Forgeries.test_F13_correction_deleted) ... ok
+test_F15_invented_generation (test_authenticate.Forgeries.test_F15_invented_generation) ... ok
+test_F15_invented_generation_committed (test_authenticate.Forgeries.test_F15_invented_generation_committed) ... error: copy-fd: write returned: No space left on deERROR
+test_F19_commit_message_forged (test_authenticate.Forgeries.test_F19_commit_message_forged) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_F20_evidence_list_edited (test_authenticate.Forgeries.test_F20_evidence_list_edited) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_F23_protocol_evidence_edited (test_authenticate.Forgeries.test_F23_protocol_evidence_edited) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_F25_code_and_tamper_test_edited (test_authenticate.Forgeries.test_F25_code_and_tamper_test_edited) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_F26_rerun_neutered (test_authenticate.Forgeries.test_F26_rerun_neutered) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_F28_empty_generation_folder (test_authenticate.Forgeries.test_F28_empty_generation_folder) ... error: failed to write new configuration file <tmp>
+fatal: could not set 'core.repositoryformatversion' to '0'
+ERROR
+test_F39_nested__git_folder (test_authenticate.Forgeries.test_F39_nested__git_folder) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_F41_quick_verify_sh_replaced (test_authenticate.Forgeries.test_F41_quick_verify_sh_replaced) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_F47_assume-unchanged (test_authenticate.Forgeries.test_F47_assume-unchanged) ... error: failed to write new configuration file <tmp>
+fatal: could not set 'remote.origin.url' to '<tmp>/ck'
+ERROR
+test_F48_skip-worktree (test_authenticate.Forgeries.test_F48_skip-worktree) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_a_hostile_git_setting_does_not_run (test_authenticate.Forgeries.test_a_hostile_git_setting_does_not_run) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_clean_copy_is_accepted (test_authenticate.Forgeries.test_clean_copy_is_accepted) ... ok
+test_edit_hidden_from_git_status (test_authenticate.Forgeries.test_edit_hidden_from_git_status) ... ok
+test_executable_bit (test_authenticate.Forgeries.test_executable_bit) ... ok
+test_git_replace (test_authenticate.Forgeries.test_git_replace) ... ok
+test_ignored_file_added (test_authenticate.Forgeries.test_ignored_file_added) ... ok
+test_older_version (test_authenticate.Forgeries.test_older_version) ... ok
+test_short_or_wrong_id_is_refused (test_authenticate.Forgeries.test_short_or_wrong_id_is_refused) ... ok
+test_symbolic_link (test_authenticate.Forgeries.test_symbolic_link) ... ok
+test_missing_campaign_authorization_does_not_create_evidence (test_campaign_governance.CampaignGovernanceTests.test_missing_campaign_authorization_does_not_create_evidence) ... ok
+test_policy_forwards_authorization_and_lineage_to_worker_boundary (test_campaign_governance.CampaignGovernanceTests.test_policy_forwards_authorization_and_lineage_to_worker_boundary) ... ok
+test_promotion_requires_verification_then_authorization_of_the_same_evidence (test_campaign_governance.CampaignGovernanceTests.test_promotion_requires_verification_then_authorization_of_the_same_evidence) ... ok
+test_existing_worktree_file_does_not_satisfy_wrong_commit (test_claim_registry.ClaimRegistryTests.test_existing_worktree_file_does_not_satisfy_wrong_commit) ... ok
+test_extra_generation_refuses (test_verify_release.VerifyReleaseTests.test_extra_generation_refuses) ... ok
+test_invalid_numeric_artifacts_refuse (test_verify_release.VerifyReleaseTests.test_invalid_numeric_artifacts_refuse) ... ok
+test_manifest_has_one_well_formed_record_per_path (test_verify_release.VerifyReleaseTests.test_manifest_has_one_well_formed_record_per_path) ... ok
+test_policy_snapshots_must_match_parent_content (test_verify_release.VerifyReleaseTests.test_policy_snapshots_must_match_parent_content) ... ok
+test_public_snapshot_and_pin (test_verify_release.VerifyReleaseTests.test_public_snapshot_and_pin) ... ok
+test_research_policy_budget_schema (test_verify_release.VerifyReleaseTests.test_research_policy_budget_schema) ... ok
+
+======================================================================
+ERROR: test_F09_replication_status (test_authenticate.Forgeries.test_F09_replication_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/ck/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/ck', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F15_invented_generation_committed (test_authenticate.Forgeries.test_F15_invented_generation_committed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/ck/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/ck', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F19_commit_message_forged (test_authenticate.Forgeries.test_F19_commit_message_forged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/ck/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/ck', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F20_evidence_list_edited (test_authenticate.Forgeries.test_F20_evidence_list_edited)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/ck/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/ck', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F23_protocol_evidence_edited (test_authenticate.Forgeries.test_F23_protocol_evidence_edited)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/ck/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/ck', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F25_code_and_tamper_test_edited (test_authenticate.Forgeries.test_F25_code_and_tamper_test_edited)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/ck/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/ck', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F26_rerun_neutered (test_authenticate.Forgeries.test_F26_rerun_neutered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/ck/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/ck', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F28_empty_generation_folder (test_authenticate.Forgeries.test_F28_empty_generation_folder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/ck/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/ck', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F39_nested__git_folder (test_authenticate.Forgeries.test_F39_nested__git_folder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/ck/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/ck', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F41_quick_verify_sh_replaced (test_authenticate.Forgeries.test_F41_quick_verify_sh_replaced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/ck/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/ck', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F47_assume-unchanged (test_authenticate.Forgeries.test_F47_assume-unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/ck/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/ck', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F48_skip-worktree (test_authenticate.Forgeries.test_F48_skip-worktree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/ck/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/ck', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_a_hostile_git_setting_does_not_run (test_authenticate.Forgeries.test_a_hostile_git_setting_does_not_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/ck/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/ck', '<tmp>']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 36 tests in 8.035s
+
+FAILED (errors=13)

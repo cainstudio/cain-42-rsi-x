@@ -1,0 +1,6 @@
+exam        quality G0..G6: [0.6396, 0.7653, 0.7662, 0.7758, 0.7763, 0.7777, 0.7787]
+exam        adoptions: 36 | after G1: 13 of which lower quality: 2
+small gate  quality G0..G6: [0.6396, 0.7553, 0.7659, 0.7725, 0.7735, 0.7742, 0.7742]
+small gate  adoptions: 26 | after G1: 5 of which lower quality: 0
+PRIMARY exam minus frozen at G6: +0.0134 [-0.0007, +0.0274] -> NOT SHOWN
+secondary exam minus small gate at G6: +0.0044 [-0.0002, +0.0091]

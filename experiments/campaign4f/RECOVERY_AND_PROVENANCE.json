@@ -1,0 +1,56 @@
+{
+  "schema": "rsix.campaign4f.provenance.v1",
+  "generated_at": "2026-12-20",
+  "workspace": "/root/RSI-X",
+  "git_repos": {
+    "/tmp/opencode/cain-42-rsi-x": {
+      "branch": "campaign4c-instrumented-discovery-2026-12-20",
+      "head": "505ebe36f1368ed622ebf473afc97eea879ff1fb",
+      "remote": "https://github.com/cainstudio/cain-42-rsi-x.git"
+    }
+  },
+  "public_baseline": {
+    "branch": "campaign4b-dev-evidence-2026-12-20",
+    "commit": "9ae1ccd0048c58e809d1d6edb5be5c08b837cb8d",
+    "parent": "ff76188",
+    "verified": "git ls-remote + clean clone"
+  },
+  "reported_commits": {
+    "9ae1ccd0048c58e809d1d6edb5be5c08b837cb8d": "FOUND remote campaign4b-dev-evidence-2026-12-20",
+    "ff76188": "REPORTED as parent (not separately verified in this run)",
+    "a2635dc...": "FOUND as previous local/remote c4c branch head before fixes (now superseded by 505ebe3)",
+    "8b1a7c6": "FOUND as c4d publication commit before SHA256SUMS fix",
+    "60183b1": "NOT FOUND on remote"
+  },
+  "classification": [
+    {
+      "artifact": "campaign4b-dev-evidence-2026-12-20@9ae1ccd",
+      "class": "PUBLIC_AND_VERIFIED"
+    },
+    {
+      "artifact": "campaign4c-instrumented-discovery-2026-12-20@505ebe3",
+      "class": "PUBLIC_AND_VERIFIED"
+    },
+    {
+      "artifact": "campaign3 verifier/repro",
+      "class": "LOCAL_AND_HASH_VERIFIED"
+    },
+    {
+      "artifact": "campaign4b frozen dev N=20 prereg hash 339304da",
+      "class": "LOCAL_AND_HASH_VERIFIED"
+    },
+    {
+      "artifact": "c4d controller/graph/verifier",
+      "class": "LOCAL_AND_VERIFIED_SAME_OPERATOR"
+    },
+    {
+      "artifact": "independent external replication",
+      "class": "NOT_TESTED"
+    },
+    {
+      "artifact": "confirmatory execution",
+      "class": "BLOCKED"
+    }
+  ],
+  "note": "Same-operator clean-checkout reproduction is not independent external replication."
+}

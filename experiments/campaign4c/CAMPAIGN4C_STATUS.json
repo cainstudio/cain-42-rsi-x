@@ -1,0 +1,28 @@
+{
+  "schema": "rsix.campaign4c.status.v1",
+  "date_utc": "2026-12-20",
+  "status": "DEV_COMPLETE",
+  "decision": "REDESIGN_REQUIRED",
+  "AGI": "NOT_ESTABLISHED",
+  "RSI": "EXPERIMENTAL",
+  "BOUNDED_RSI": "NOT_ESTABLISHED",
+  "RECURSIVE_IMPROVEMENT": "NOT_ESTABLISHED",
+  "SECOND_ORDER_RSI": "NOT_ESTABLISHED",
+  "INDEPENDENT_EXTERNAL_REPLICATION": 0,
+  "notes": "Instrumented dev run in progress; no confirmatory execution.",
+  "summary": {
+    "pde_minus_rps_fresh_delta_mean": -0.018092727375522387,
+    "pde_minus_rps_fresh_ci95": [
+      -0.03063278424403966,
+      0.0019798119828419378
+    ],
+    "pde_vs_g0_fresh_delta_mean": 0.018287092848816015,
+    "rps_vs_g0_fresh_delta_mean": 0.0363798202243384,
+    "pde_beats_baseline_rate": 1.0,
+    "rps_beats_baseline_rate": 1.0,
+    "pde_beats_rps_rate": 0.25,
+    "mean_pde_shrinkage": 0.024185216601857247,
+    "mean_rps_shrinkage": 0.061109739812021155,
+    "n_trials": 4
+  }
+}

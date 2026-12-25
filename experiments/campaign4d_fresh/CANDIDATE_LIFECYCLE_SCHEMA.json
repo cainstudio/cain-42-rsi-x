@@ -1,0 +1,6 @@
+{
+  "schema": "rsix.candidate_lifecycle.v1",
+  "states": ["DISCOVERED","SCREENED","SELECTED","REJECTED","FRESHLY_EVALUATED","PROMOTED","NOT_PROMOTED","INHERITED","NOT_INHERITED"],
+  "required_fields": ["candidate_id","parent_id","policy","generation","discovery_mechanism","hypothesis","config_hash","screening_score","screening_uncertainty","fresh_score","compute_consumed","selection_decision","rejection_reason","screen_to_fresh_shrinkage","promotion_outcome","false_promotion","transfer_outcome","inheritance_decision"],
+  "false_promotion_definition": {"numerator":"candidates promoted by screening that fail frozen fresh-evaluation promotion criteria","denominator":"candidates actually promoted and freshly evaluated","report":["numerator","denominator","uncertainty_interval","missing_observations"]}
+}

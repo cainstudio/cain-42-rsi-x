@@ -1,0 +1,107 @@
+{
+  "schema": "rsix.campaign4b.power.v1",
+  "note": "Approximate normal power for paired one-sided test. NOT a guarantee; real design should use pilot variance and pre-registered effect.",
+  "observed_campaign4_dev_delta_sd": 0.05747948039663082,
+  "observed_campaign4_dev_delta_mean": 0.047433333333333334,
+  "scenarios": [
+    {
+      "sd_source": "campaign3_episode_sd_0.069",
+      "sd": 0.069,
+      "target_effect": 0.01,
+      "alpha_one_sided": 0.05,
+      "power": 0.8,
+      "n_paired_trials": 295
+    },
+    {
+      "sd_source": "campaign3_episode_sd_0.069",
+      "sd": 0.069,
+      "target_effect": 0.02,
+      "alpha_one_sided": 0.05,
+      "power": 0.8,
+      "n_paired_trials": 74
+    },
+    {
+      "sd_source": "campaign3_episode_sd_0.069",
+      "sd": 0.069,
+      "target_effect": 0.03,
+      "alpha_one_sided": 0.05,
+      "power": 0.8,
+      "n_paired_trials": 33
+    },
+    {
+      "sd_source": "campaign3_episode_sd_0.069",
+      "sd": 0.069,
+      "target_effect": 0.05,
+      "alpha_one_sided": 0.05,
+      "power": 0.8,
+      "n_paired_trials": 12
+    },
+    {
+      "sd_source": "campaign3_episode_sd_0.075",
+      "sd": 0.075,
+      "target_effect": 0.01,
+      "alpha_one_sided": 0.05,
+      "power": 0.8,
+      "n_paired_trials": 348
+    },
+    {
+      "sd_source": "campaign3_episode_sd_0.075",
+      "sd": 0.075,
+      "target_effect": 0.02,
+      "alpha_one_sided": 0.05,
+      "power": 0.8,
+      "n_paired_trials": 87
+    },
+    {
+      "sd_source": "campaign3_episode_sd_0.075",
+      "sd": 0.075,
+      "target_effect": 0.03,
+      "alpha_one_sided": 0.05,
+      "power": 0.8,
+      "n_paired_trials": 39
+    },
+    {
+      "sd_source": "campaign3_episode_sd_0.075",
+      "sd": 0.075,
+      "target_effect": 0.05,
+      "alpha_one_sided": 0.05,
+      "power": 0.8,
+      "n_paired_trials": 14
+    },
+    {
+      "sd_source": "campaign4_dev_trial_sd_observed",
+      "sd": 0.05747948039663082,
+      "target_effect": 0.01,
+      "alpha_one_sided": 0.05,
+      "power": 0.8,
+      "n_paired_trials": 205
+    },
+    {
+      "sd_source": "campaign4_dev_trial_sd_observed",
+      "sd": 0.05747948039663082,
+      "target_effect": 0.02,
+      "alpha_one_sided": 0.05,
+      "power": 0.8,
+      "n_paired_trials": 52
+    },
+    {
+      "sd_source": "campaign4_dev_trial_sd_observed",
+      "sd": 0.05747948039663082,
+      "target_effect": 0.03,
+      "alpha_one_sided": 0.05,
+      "power": 0.8,
+      "n_paired_trials": 23
+    },
+    {
+      "sd_source": "campaign4_dev_trial_sd_observed",
+      "sd": 0.05747948039663082,
+      "target_effect": 0.05,
+      "alpha_one_sided": 0.05,
+      "power": 0.8,
+      "n_paired_trials": 9
+    }
+  ],
+  "recommended_dev_minimum": 20,
+  "recommended_confirmatory": 76,
+  "honesty": "N=6 dev pilot is underpowered; confirmatory requires power-justified N and frozen prereg."
+}

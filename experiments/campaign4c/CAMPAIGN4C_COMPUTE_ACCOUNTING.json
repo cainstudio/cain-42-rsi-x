@@ -1,0 +1,10 @@
+{
+  "schema": "rsix.campaign4c.compute.v1",
+  "n_trials": 5,
+  "n_candidates": 8,
+  "episodes_per_candidate": 2,
+  "confirm_episodes": 2,
+  "total_episode_evals_per_method_per_trial": 18,
+  "methods": 4,
+  "total_episode_evals_approx": 360
+}

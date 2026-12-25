@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | default: site.description | escape }}">
+{% if page.noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ page.url | absolute_url }}">{% endif %}
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:type" content="{% if page.url == '/' %}website{% else %}article{% endif %}">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="https://opengraph.githubassets.com/1/cainstudio/cain-42-rsi-x">
+<meta property="og:image:alt" content="The cainstudio/cain-42-rsi-x repository on GitHub">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+{% unless page.noindex %}<script type="application/ld+json">
+{% if page.url == '/' %}{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":{{ '/#site' | absolute_url | jsonify }},"name":{{ site.title | jsonify }},"alternateName":["RSI-X","CAIN-42"],"url":{{ '/' | absolute_url | jsonify }},"description":{{ site.description | jsonify }},"inLanguage":"en"},
+{"@type":"SoftwareSourceCode","name":"CAIN-42 RSI-X","description":{{ page.description | jsonify }},"codeRepository":{{ site.repo_url | jsonify }},"programmingLanguage":"Python","url":{{ '/' | absolute_url | jsonify }},"creativeWorkStatus":"Experimental"}]}
+{% else %}{"@context":"https://schema.org","@type":"TechArticle","headline":{{ page.heading | default: page.title | jsonify }},"description":{{ page.description | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"inLanguage":"en","dateModified":"2026-12-25","isPartOf":{"@id":{{ '/#site' | absolute_url | jsonify }}},"about":{"@type":"SoftwareSourceCode","name":"CAIN-42 RSI-X","codeRepository":{{ site.repo_url | jsonify }}}}
+{% endif %}</script>{% endunless %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="{{ '/' | relative_url }}">CAIN-42 <b>RSI-X</b></a><span class="tag">{{ site.tagline }}</span><a class="gh" href="{{ site.repo_url }}">Source on GitHub</a></header>
+<p class="status"><b>Status:</b> experimental. AGI: not established. Scientific RSI: not established. Level E: not established. Independent external scientific replications: 0.</p>
+<div class="wrap">
+<nav aria-label="Documentation"><details open><summary>Contents</summary>
+{% for g in site.data.nav %}<h2>{{ g.group }}</h2><ul>{% for p in g.pages %}<li><a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a></li>{% endfor %}</ul>{% endfor %}
+</details></nav>
+<script>if(matchMedia('(max-width:52rem)').matches)document.querySelector('nav details').open=false</script>
+<main id="main">
+{{ content }}
+</main>
+</div>
+<footer><p>CAIN-42 RSI-X: Governed AI Research and Experimental Recursive Self-Improvement System, by <a href="https://github.com/cainstudio">FIRME AI / CAIN Studio</a>. Found an error? <a href="{{ site.repo_url }}/issues">Open an issue</a>. <a href="{{ site.repo_url }}/blob/docs/rsix-public-site/docs/{{ page.path }}">Page source</a>.</p></footer>
+</body>
+</html>

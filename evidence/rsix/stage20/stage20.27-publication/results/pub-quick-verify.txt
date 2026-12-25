@@ -1,0 +1,13 @@
+{"authentic": true, "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97", "source": "given by the reviewer", "tree": "6a6782cb0af55eb0c4762ca2302871b925edfceb"}
+CAIN-42 RSI-X QUICK VERIFY
+repo=<clone>
+commit=304c6e0bbe0bea6692cedfe88f7a54e5c2112a97
+python=Python 3.14.4
+logs=<tmp>/cain-quick-verify.jEWj7o8D
+elapsed_ms=4723
+FAIL  pinned_release rc=1 (130ms) see <tmp>/cain-quick-verify.jEWj7o8D/pinned_release.out
+PASS  offline_verifier (225ms)
+PASS  tamper_test (3645ms)
+PASS  independent_recompute_protocol (624ms)
+summary: PASS=3 FAIL=1 NOT_RUN=0
+VERDICT=FAIL

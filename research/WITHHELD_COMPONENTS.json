@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "id": "W-001",
+      "component": "Private signing keys / trust-anchor private material",
+      "exists": "UNKNOWN/NOT CONFIGURED",
+      "inspected": false,
+      "tested": false,
+      "outputs_available": false,
+      "reason": "Secrets must not be published; no authorized signing identity configured in this environment.",
+      "claims_impacted": ["C-008"],
+      "independent_verification_possible": "Only after authorized public-key-signed attestation is published.",
+      "material_limitation": true
+    },
+    {
+      "id": "W-002",
+      "component": "Confidential/non-public engine or infrastructure internals not included in this working copy",
+      "exists": "POSSIBLE",
+      "inspected": false,
+      "tested": false,
+      "outputs_available": false,
+      "reason": "Not present in this public package; do not fabricate.",
+      "claims_impacted": [],
+      "independent_verification_possible": "Source-level verification limited to published artifacts only.",
+      "material_limitation": true
+    }
+  ]
+}

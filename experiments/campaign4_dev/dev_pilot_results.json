@@ -1,0 +1,415 @@
+{
+  "schema": "rsix.campaign4.dev_pilot.v1",
+  "date": "2026-12-20",
+  "status": "DEVELOPMENT_PILOT_ONLY_NOT_CONFIRMATORY",
+  "salt": "RSIX-C4-DEV-2026-12-20",
+  "seeds": [
+    7,
+    8
+  ],
+  "use_all_seeds": true,
+  "n_trials": 10,
+  "n_candidates": 8,
+  "episodes_per_candidate": 2,
+  "confirm_episodes": 2,
+  "total_episode_evals_per_method_per_trial": 18,
+  "policy_space": "c4.policy_space.v1",
+  "methods": [
+    "random_search_uniform",
+    "guided_successive_halving_uncertainty_knobcredit_diversity"
+  ],
+  "confirm_delta_guided_minus_random": {
+    "mean": -0.05894222932416464,
+    "sd": 0.05419892790075425,
+    "ci95_lo": -0.0887057793380123,
+    "ci95_hi": -0.023020100001113104,
+    "p_one_sided": 0.99925,
+    "win_rate": 0.1
+  },
+  "holdout_delta_guided_minus_random": {
+    "mean": -0.014055678228731858,
+    "sd": 0.045522276183346616,
+    "ci95_lo": -0.043596901608263,
+    "ci95_hi": 0.01181160814409991,
+    "p_one_sided": 0.849,
+    "win_rate": 0.3
+  },
+  "random_confirm_mean": 0.19212245496724317,
+  "guided_confirm_mean": 0.13318022564307852,
+  "random_hold_mean": 0.16590918828290763,
+  "guided_hold_mean": 0.15185351005417577,
+  "decision_rule_dev": "Credible advantage requires positive mean delta and CI not dominated by noise; if absent, redesign before confirmatory.",
+  "verdict": "NO_CREDIBLE_ADVANTAGE_REDESIGN",
+  "trials": [
+    {
+      "trial": 0,
+      "random": {
+        "selected": "rand_c4",
+        "screen_mean": 0.22707413014920627,
+        "confirm_mean": 0.21074836011139686,
+        "hold_mean": 0.2076517091373858,
+        "hold_ys": [
+          0.19463185382122278,
+          0.2206715644535488
+        ],
+        "total_episode_evals": 18
+      },
+      "guided": {
+        "selected": "guided_c7",
+        "screen_mean": 0.20159356110435256,
+        "confirm_mean": 0.17085207228536858,
+        "hold_mean": 0.11180286800654632,
+        "hold_ys": [
+          0.10585579834434139,
+          0.11774993766875125
+        ],
+        "total_episode_evals": 18,
+        "n_candidates_evaluated": 8,
+        "knob_credits": {
+          "op:crossover": 0.17148105300661984,
+          "selection_ucb_c": 0.12207205332370372,
+          "op:compose_hybrid": 0.02366615371214731,
+          "op:local_refine": 0.201205569766291,
+          "op:novelty": 0.14413353495548337,
+          "invention_quota": 0.1209673826082086,
+          "accept_margin": 0.20159356110435256
+        }
+      },
+      "delta_confirm_guided_minus_random": -0.039896287826028276,
+      "delta_hold_guided_minus_random": -0.09584884113083947
+    },
+    {
+      "trial": 1,
+      "random": {
+        "selected": "rand_c5",
+        "screen_mean": 0.19414679770003732,
+        "confirm_mean": 0.10319525815878428,
+        "hold_mean": 0.16994663682808503,
+        "hold_ys": [
+          0.1689924145836454,
+          0.17090085907252467
+        ],
+        "total_episode_evals": 18
+      },
+      "guided": {
+        "selected": "guided_c5",
+        "screen_mean": 0.16602601810441253,
+        "confirm_mean": 0.1756801147159567,
+        "hold_mean": 0.14798927948942497,
+        "hold_ys": [
+          0.11120309030904058,
+          0.18477546866980937
+        ],
+        "total_episode_evals": 18,
+        "n_candidates_evaluated": 8,
+        "knob_credits": {
+          "op:novelty": 0.13585404617889157,
+          "accept_margin": 0.14772073244690495,
+          "op:compose_hybrid": 0.08224637265950036,
+          "op:local_refine": 0.08224637265950036,
+          "op:strategy_switch": 0.1321485449947603,
+          "selection_ucb_c": 0.16602601810441253,
+          "op:mutate_param": 0.16602601810441253,
+          "op:crossover": 0.09697435140411886
+        }
+      },
+      "delta_confirm_guided_minus_random": 0.07248485655717243,
+      "delta_hold_guided_minus_random": -0.021957357338660055
+    },
+    {
+      "trial": 2,
+      "random": {
+        "selected": "rand_c2",
+        "screen_mean": 0.2271054446256711,
+        "confirm_mean": 0.17888177504793784,
+        "hold_mean": 0.22443242105013195,
+        "hold_ys": [
+          0.27084100792142785,
+          0.17802383417883605
+        ],
+        "total_episode_evals": 18
+      },
+      "guided": {
+        "selected": "guided_c6",
+        "screen_mean": 0.21950370348229353,
+        "confirm_mean": 0.11505952821552307,
+        "hold_mean": 0.16736920459664748,
+        "hold_ys": [
+          0.15879436237153816,
+          0.1759440468217568
+        ],
+        "total_episode_evals": 18,
+        "n_candidates_evaluated": 8,
+        "knob_credits": {
+          "op:local_refine": 0.11289946540935067,
+          "accept_margin": 0.07693436190652628,
+          "op:mutate_param": 0.1228067157717839,
+          "selection_ucb_c": 0.0,
+          "op:compose_hybrid": 0.17502646539271804,
+          "op:crossover": 0.20777481097987227
+        }
+      },
+      "delta_confirm_guided_minus_random": -0.06382224683241478,
+      "delta_hold_guided_minus_random": -0.05706321645348447
+    },
+    {
+      "trial": 3,
+      "random": {
+        "selected": "rand_c6",
+        "screen_mean": 0.24773956291321514,
+        "confirm_mean": 0.205619679558627,
+        "hold_mean": 0.16584316891365436,
+        "hold_ys": [
+          0.21425042210363787,
+          0.11743591572367085
+        ],
+        "total_episode_evals": 18
+      },
+      "guided": {
+        "selected": "guided_c0",
+        "screen_mean": 0.15724843564289281,
+        "confirm_mean": 0.10571463572435458,
+        "hold_mean": 0.1553135236915842,
+        "hold_ys": [
+          0.19524926362262862,
+          0.11537778376053975
+        ],
+        "total_episode_evals": 18,
+        "n_candidates_evaluated": 8,
+        "knob_credits": {
+          "op:compose_hybrid": 0.15724843564289281,
+          "op:mutate_param": 0.15322836767742687,
+          "op:crossover": 0.12521459056701534,
+          "accept_margin": 0.13695283015601595,
+          "op:novelty": 0.12905807453341517,
+          "op:local_refine": 0.13099960237467245
+        }
+      },
+      "delta_confirm_guided_minus_random": -0.09990504383427243,
+      "delta_hold_guided_minus_random": -0.010529645222070172
+    },
+    {
+      "trial": 4,
+      "random": {
+        "selected": "rand_c4",
+        "screen_mean": 0.24967076018746326,
+        "confirm_mean": 0.20334710398388905,
+        "hold_mean": 0.10686593518136969,
+        "hold_ys": [
+          0.0,
+          0.21373187036273938
+        ],
+        "total_episode_evals": 18
+      },
+      "guided": {
+        "selected": "guided_c7",
+        "screen_mean": 0.2284883249501572,
+        "confirm_mean": 0.11092802000961666,
+        "hold_mean": 0.13328357782934766,
+        "hold_ys": [
+          0.0756004825005282,
+          0.19096667315816712
+        ],
+        "total_episode_evals": 18,
+        "n_candidates_evaluated": 8,
+        "knob_credits": {
+          "op:crossover": 0.0,
+          "op:local_refine": 0.14348867124522507,
+          "op:compose_hybrid": 0.11578147004824346,
+          "accept_margin": 0.1498792581868862,
+          "op:strategy_switch": 0.11070086485284891,
+          "invention_quota": 0.19168576874731819,
+          "op:mutate_param": 0.15734314304074293,
+          "op:novelty": 0.14444576535229553
+        }
+      },
+      "delta_confirm_guided_minus_random": -0.0924190839742724,
+      "delta_hold_guided_minus_random": 0.026417642647977968
+    },
+    {
+      "trial": 5,
+      "random": {
+        "selected": "rand_c6",
+        "screen_mean": 0.22784744606928223,
+        "confirm_mean": 0.2348805045414137,
+        "hold_mean": 0.07394412982528623,
+        "hold_ys": [
+          0.0,
+          0.14788825965057245
+        ],
+        "total_episode_evals": 18
+      },
+      "guided": {
+        "selected": "guided_c3",
+        "screen_mean": 0.21214853051499952,
+        "confirm_mean": 0.10393568027928096,
+        "hold_mean": 0.12619064590925685,
+        "hold_ys": [
+          0.044434604245591425,
+          0.20794668757292228
+        ],
+        "total_episode_evals": 18,
+        "n_candidates_evaluated": 8,
+        "knob_credits": {
+          "op:mutate_param": 0.09323222570356038,
+          "op:crossover": 0.1921285213283374,
+          "op:novelty": 0.17790844016533824,
+          "op:strategy_switch": 0.17198990114368226,
+          "op:local_refine": 0.18985442651144444,
+          "invention_quota": 0.21214853051499952,
+          "op:compose_hybrid": 0.14682938966182751
+        }
+      },
+      "delta_confirm_guided_minus_random": -0.13094482426213275,
+      "delta_hold_guided_minus_random": 0.05224651608397063
+    },
+    {
+      "trial": 6,
+      "random": {
+        "selected": "rand_c7",
+        "screen_mean": 0.2849223496768722,
+        "confirm_mean": 0.12121255176298623,
+        "hold_mean": 0.21709065953235848,
+        "hold_ys": [
+          0.2466056630301237,
+          0.18757565603459325
+        ],
+        "total_episode_evals": 18
+      },
+      "guided": {
+        "selected": "guided_c3",
+        "screen_mean": 0.16980166986480671,
+        "confirm_mean": 0.07621643134991413,
+        "hold_mean": 0.21685773091441765,
+        "hold_ys": [
+          0.264738563426763,
+          0.1689768984020723
+        ],
+        "total_episode_evals": 18,
+        "n_candidates_evaluated": 8,
+        "knob_credits": {
+          "op:compose_hybrid": 0.05105166692624852,
+          "op:strategy_switch": 0.09002225501889956,
+          "invention_quota": 0.119868285649994,
+          "op:mutate_param": 0.16980166986480671,
+          "accept_margin": 0.11631867507714706,
+          "op:crossover": 0.12681117626265548,
+          "op:local_refine": 0.10344917291877909
+        }
+      },
+      "delta_confirm_guided_minus_random": -0.044996120413072105,
+      "delta_hold_guided_minus_random": -0.00023292861794083075
+    },
+    {
+      "trial": 7,
+      "random": {
+        "selected": "rand_c3",
+        "screen_mean": 0.25166455586380476,
+        "confirm_mean": 0.21031660801323468,
+        "hold_mean": 0.0988444829226563,
+        "hold_ys": [
+          0.10549707994462254,
+          0.09219188590069005
+        ],
+        "total_episode_evals": 18
+      },
+      "guided": {
+        "selected": "guided_c0",
+        "screen_mean": 0.24361157155782606,
+        "confirm_mean": 0.11491655240547669,
+        "hold_mean": 0.09609499590938364,
+        "hold_ys": [
+          0.1036334001302478,
+          0.08855659168851948
+        ],
+        "total_episode_evals": 18,
+        "n_candidates_evaluated": 8,
+        "knob_credits": {
+          "selection_ucb_c": 0.22333669873942735,
+          "op:strategy_switch": 0.24361157155782606,
+          "invention_quota": 0.18358407540416066,
+          "op:mutate_param": 0.21120871078471115,
+          "op:novelty": 0.16211709743725017,
+          "op:crossover": 0.11071613887729403,
+          "op:compose_hybrid": 0.18446718170373816
+        }
+      },
+      "delta_confirm_guided_minus_random": -0.095400055607758,
+      "delta_hold_guided_minus_random": -0.0027494870132726557
+    },
+    {
+      "trial": 8,
+      "random": {
+        "selected": "rand_c3",
+        "screen_mean": 0.2672450458873287,
+        "confirm_mean": 0.2502801933607781,
+        "hold_mean": 0.15421344654499586,
+        "hold_ys": [
+          0.12476988313114229,
+          0.18365700995884943
+        ],
+        "total_episode_evals": 18
+      },
+      "guided": {
+        "selected": "guided_c3",
+        "screen_mean": 0.19166600886627966,
+        "confirm_mean": 0.23413143987623555,
+        "hold_mean": 0.19241948513976753,
+        "hold_ys": [
+          0.10479206087160281,
+          0.28004690940793225
+        ],
+        "total_episode_evals": 18,
+        "n_candidates_evaluated": 8,
+        "knob_credits": {
+          "op:compose_hybrid": 0.19506049197986997,
+          "op:strategy_switch": 0.1926358611844483,
+          "invention_quota": 0.1013595094153949,
+          "op:mutate_param": 0.12356869369807592,
+          "accept_margin": 0.10189157152583157,
+          "op:local_refine": 0.055684059295273286,
+          "selection_ucb_c": 0.10182635629127346
+        }
+      },
+      "delta_confirm_guided_minus_random": -0.01614875348454256,
+      "delta_hold_guided_minus_random": 0.038206038594771674
+    },
+    {
+      "trial": 9,
+      "random": {
+        "selected": "rand_c7",
+        "screen_mean": 0.2199117050497126,
+        "confirm_mean": 0.20274251513338376,
+        "hold_mean": 0.24025929289315262,
+        "hold_ys": [
+          0.19393284283228313,
+          0.2865857429540221
+        ],
+        "total_episode_evals": 18
+      },
+      "guided": {
+        "selected": "guided_c5",
+        "screen_mean": 0.1995547199555309,
+        "confirm_mean": 0.12436778156905823,
+        "hold_mean": 0.17121378905538143,
+        "hold_ys": [
+          0.1373318807676735,
+          0.20509569734308936
+        ],
+        "total_episode_evals": 18,
+        "n_candidates_evaluated": 8,
+        "knob_credits": {
+          "op:novelty": 0.1568335912047543,
+          "op:compose_hybrid": 0.1249040024670014,
+          "op:crossover": 0.10718819663541551,
+          "selection_ucb_c": 0.1355392627308416,
+          "op:strategy_switch": 0.19251249881742066,
+          "accept_margin": 0.17928198531955894,
+          "op:local_refine": 0.1995547199555309
+        }
+      },
+      "delta_confirm_guided_minus_random": -0.07837473356432553,
+      "delta_hold_guided_minus_random": -0.0690455038377712
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+- group: Start here
+  pages:
+    - {title: Overview, url: /}
+    - {title: What is CAIN-42 RSI-X?, url: /what-is-rsi-x/}
+    - {title: GitHub repository guide, url: /github-repository/}
+- group: How it works
+  pages:
+    - {title: Recursive self-improvement, url: /recursive-self-improvement/}
+    - {title: Architecture, url: /architecture/}
+    - {title: Candidates and evaluation, url: /candidates-and-evaluation/}
+    - {title: Governance and authorization, url: /governed-ai-self-improvement/}
+    - {title: Execution security, url: /execution-security/}
+    - {title: Receipts and verification, url: /receipts-and-verification/}
+- group: Evidence
+  pages:
+    - {title: Public evidence center, url: /evidence/}
+    - {title: Experiments and results, url: /experiments/}
+    - {title: Reproducibility, url: /reproducibility/}
+    - {title: Stage history, url: /stage-history/}
+- group: Scrutiny
+  pages:
+    - {title: Limitations, url: /limitations/}
+    - {title: Independent review guide, url: /independent-review/}
+    - {title: FAQ and glossary, url: /faq/}

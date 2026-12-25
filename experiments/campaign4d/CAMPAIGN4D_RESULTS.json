@@ -1,0 +1,17 @@
+{
+  "schema": "rsix.campaign4d.results.v1",
+  "date": "2026-12-20",
+  "recovery": {
+    "inventory_items": 36
+  },
+  "evidence_graph": {
+    "nodes": 9
+  },
+  "controller": {
+    "implemented": true,
+    "fail_closed": true
+  },
+  "c4c_readiness": "PARTIAL",
+  "confirmatory": "BLOCKED_NOT_READY",
+  "best_next_experiment": "power-sized preregistered matched-budget dev study with transfer gate and validated promotion gate; no confirmatory without authorization"
+}

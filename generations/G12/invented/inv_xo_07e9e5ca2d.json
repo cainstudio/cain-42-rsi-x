@@ -1,0 +1,32 @@
+{
+  "id": "inv_xo_07e9e5ca2d",
+  "kind": "program",
+  "origin": "invention_crossover",
+  "template": "crossover",
+  "params": {
+    "parents": [
+      "inv_e9aeaa4853",
+      "inv_e9aeaa4853"
+    ]
+  },
+  "validated": true,
+  "validation": "ok",
+  "provenance": {
+    "generator": "invention_engine.v2_crossover",
+    "parents": [
+      "inv_e9aeaa4853",
+      "inv_e9aeaa4853"
+    ],
+    "salt": "c3g12",
+    "human_authored": [
+      "grammar_templates",
+      "validator",
+      "evaluator",
+      "crossover_operator"
+    ],
+    "machine_authored": [
+      "ast_statement_crossover",
+      "parent_selection"
+    ]
+  }
+}
