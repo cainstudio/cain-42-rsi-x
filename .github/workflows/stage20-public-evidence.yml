@@ -30,8 +30,14 @@ jobs:
         run: |
           git worktree add -q "$RUNNER_TEMP/stage20.26" 304c6e0bbe0bea6692cedfe88f7a54e5c2112a97
           python3 -B evidence/rsix/stage20/stage20.26-authorization-ledger/known_defect_probes.py --root "$RUNNER_TEMP/stage20.26"
-      - name: Recorded Stage 20.31 ledger
-        run: python3 -B verification/ledger_verifier.py evidence/rsix/stage20/stage20.31-adoption-transaction/race-run-ledger.json.gz
+      - name: Recorded Stage 20.31 and 20.32 ledgers
+        run: |
+          python3 -B verification/ledger_verifier.py evidence/rsix/stage20/stage20.31-adoption-transaction/race-run-ledger.json.gz
+          python3 -B verification/ledger_verifier.py evidence/rsix/stage20/stage20.32-measurable-improvement/paired-run-ledger.json.gz
+      - name: Stage 20.32 comparison, verdict recomputed from the stored lineages
+        run: |
+          cd evidence/rsix/stage20/stage20.32-measurable-improvement
+          python3 -B analyze.py lineages.json | diff - RESULT.txt
 
   governed-loop:
     # The real worker and the real loop. A missing sandbox is a failure here, not a skip.
@@ -46,12 +52,12 @@ jobs:
           sudo git config --system --add safe.directory "$PWD"
       - name: Transaction, process, crash, entry-point and real-loop tests
         run: sudo RSIX_REQUIRE_SANDBOX=1 /usr/bin/python3 -B -m pytest -v -p no:cacheprovider tests/authorization tests/governance tests/receipts tests/isolation tests/adversarial
-      - name: Complete governed runs with both engines, and their ledgers checked offline
+      - name: Complete governed runs with all engines, and their ledgers checked offline
         run: |
-          for engine in legacy race; do
+          for engine in legacy race paired; do
             ( sudo /usr/bin/python3 -B run_rsix.py run --approver local-dev --engine $engine --out "$RUNNER_TEMP/$engine" > "$RUNNER_TEMP/$engine.txt" 2>&1; echo "exit $?" >> "$RUNNER_TEMP/$engine.txt" ) &
           done; wait
-          for engine in legacy race; do
+          for engine in legacy race paired; do
             cat "$RUNNER_TEMP/$engine.txt"; tail -n1 "$RUNNER_TEMP/$engine.txt" | grep -qx "exit 0"
             python3 -B verification/ledger_verifier.py "$RUNNER_TEMP/$engine/governance/ledger_export.json"
           done

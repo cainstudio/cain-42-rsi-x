@@ -74,11 +74,12 @@ def test_dropped_published_artifact(repo):
     assert "covers_published_changes" in validate(repo)
 
 
-def test_dropped_stage20_31_code(repo):
+@pytest.mark.parametrize("stage", ["20.31", "20.32"])
+def test_dropped_stage_code(repo, stage):
     def drop(d):
-        d["artifacts"].remove(next(a for a in d["artifacts"] if a["path"] == "run_rsix.py" and a["increment"] == "20.31")); d["artifact_count"] -= 1
+        d["artifacts"].remove(next(a for a in d["artifacts"] if a["path"] == "run_rsix.py" and a["increment"] == stage)); d["artifact_count"] -= 1
     edit(repo, drop)
-    assert "covers_stage20_31_code" in validate(repo)
+    assert f"covers_stage{stage.replace('.', '_')}_code" in validate(repo)
 
 
 @pytest.mark.parametrize("name,change,expected", [
