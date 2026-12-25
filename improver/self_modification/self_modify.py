@@ -67,4 +67,5 @@ def propose_policy_mutation(parent: Dict[str,Any], rng: random.Random, n: int = 
     return out
 
 def apply_policy(base: Dict[str,Any], patch: Dict[str,Any]) -> Dict[str,Any]:
+    require()
     p = copy.deepcopy(base); p.update(patch); return p

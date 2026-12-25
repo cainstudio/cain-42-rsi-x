@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sha = lambda n: hashlib.sha256((ROOT / n).read_bytes()).hexdigest()
 SUMS, WIDE, PINS = "verification/SHA256SUMS.txt", "EVIDENCE_MANIFEST.sha256", ("quick_verify.sh", ".github/workflows/release-evidence.yml", ".github/workflows/stage20-36-2-authorization.yml", "verification/test_verify_release.py")
 NEW = [*sorted(p.relative_to(ROOT).as_posix() for d in ("governance", "improver/governance") for p in (ROOT / d).rglob("*") if p.is_file() and "__pycache__" not in p.parts),
-       *(f"scripts/{n}.py" for n in ("campaign_run", "campaign_witness", "sign_campaign", "update_allowed_checks", "update_pins")), "verification/campaign_receipt_verifier.py", "verification/name_invariance.py"]
+       *(f"scripts/{n}.py" for n in ("campaign_run", "campaign_witness", "check_execution_paths", "list_execution_paths", "sign_campaign", "update_allowed_checks", "update_pins")), "verification/campaign_receipt_verifier.py", "verification/name_invariance.py"]
 
 
 def refresh(name, new=()):

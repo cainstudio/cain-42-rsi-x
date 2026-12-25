@@ -21,6 +21,7 @@ def _cid(prefix: str, rng: random.Random) -> str:
 def _clamp(x, lo, hi): return max(lo, min(hi, x))
 
 def mutate_param(inc: Dict[str,Any], rng: random.Random) -> Dict[str,Any]:
+    require()
     m = copy.deepcopy(inc)
     m["id"] = _cid("mut", rng); m["origin"] = "mutate_param"; m["parent"] = inc.get("id")
     key = rng.choice(["epsilon","ucb_c","prior","warmup"])
@@ -32,6 +33,7 @@ def mutate_param(inc: Dict[str,Any], rng: random.Random) -> Dict[str,Any]:
     return m
 
 def crossover(inc: Dict[str,Any], other: Dict[str,Any], rng: random.Random) -> Dict[str,Any]:
+    require()
     m = copy.deepcopy(inc)
     m["id"] = _cid("xover", rng); m["origin"] = "crossover"; m["parent"] = inc.get("id")
     for k in ["epsilon","ucb_c","prior","warmup","strategy"]:
@@ -40,6 +42,7 @@ def crossover(inc: Dict[str,Any], other: Dict[str,Any], rng: random.Random) -> D
     return m
 
 def strategy_switch(inc: Dict[str,Any], rng: random.Random) -> Dict[str,Any]:
+    require()
     m = copy.deepcopy(inc)
     m["id"] = _cid("switch", rng); m["origin"] = "strategy_switch"; m["parent"] = inc.get("id")
     choices = [s for s in STRATEGIES if s != inc.get("strategy")]
@@ -52,6 +55,7 @@ def strategy_switch(inc: Dict[str,Any], rng: random.Random) -> Dict[str,Any]:
     return m
 
 def novelty(rng: random.Random) -> Dict[str,Any]:
+    require()
     return {"id": _cid("nov", rng), "origin": "novelty", "kind": "param",
             "strategy": rng.choice(STRATEGIES),
             "epsilon": round(rng.uniform(0.01,0.8),3),
@@ -60,6 +64,7 @@ def novelty(rng: random.Random) -> Dict[str,Any]:
             "warmup": rng.randint(1,4)}
 
 def local_refine(inc: Dict[str,Any], rng: random.Random) -> Dict[str,Any]:
+    require()
     m = copy.deepcopy(inc)
     m["id"] = _cid("ref", rng); m["origin"] = "local_refine"; m["parent"] = inc.get("id")
     # small nudge to all numeric params
@@ -70,6 +75,7 @@ def local_refine(inc: Dict[str,Any], rng: random.Random) -> Dict[str,Any]:
 
 def compose_hybrid(inc: Dict[str,Any], other: Dict[str,Any], rng: random.Random) -> Dict[str,Any]:
     """Compose two mechanisms into a hybrid param mechanism (structural composition)."""
+    require()
     m = copy.deepcopy(inc)
     m["id"] = _cid("hyb", rng); m["origin"] = "compose_hybrid"; m["parents"] = [inc.get("id"), other.get("id")]
     m["kind"] = "param"

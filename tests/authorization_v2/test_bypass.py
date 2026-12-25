@@ -8,7 +8,10 @@ IMPORT = "import sys; sys.path.insert(0, '.')\nimport random\nfrom improver.eval
 MECH, TASKS = "{'id': 'x', 'kind': 'param'}", "E.make_task_suite('x', 'dev', 1)"
 CALLS = {"evaluate_mechanism": f"E.evaluate_mechanism({MECH}, {TASKS}, [1])", "evaluate_policy": "E.evaluate_policy({'id': 'x'}, 'x')", "evaluate_policy, neutral": "E.evaluate_policy({'id': 'x'}, 'x', naming=E.NEUTRAL)", "solve_task": f"E.solve_task({TASKS}[0], {MECH}, 1)",
          "Oracle": f"E.Oracle({TASKS}[0], random.Random(1))", "_run_param_mechanism": f"E._run_param_mechanism({MECH}, {TASKS}[0], None, random.Random(1))", "_run_program_mechanism": f"E._run_program_mechanism('def choose_arm(**k): return 0', {TASKS}[0], None, random.Random(1))",
-         "generate_candidates": f"from improver.candidate_generation.generator import generate_candidates; generate_candidates({MECH}, random.Random(1), 2, {{}})", "invent_mechanisms": "from improver.invention_engine.invent import invent_mechanisms; invent_mechanisms(random.Random(1), 1)",
+         "generate_candidates": f"from improver.candidate_generation.generator import generate_candidates; generate_candidates({MECH}, random.Random(1), 2, {{}})", 
+         **{f"operator {n}": f"from improver.candidate_generation import generator as X; X.{n}({x}random.Random(1))" for n, x in {"mutate_param": MECH + ", ", "crossover": f"{MECH}, {MECH}, ", "strategy_switch": MECH + ", ", "novelty": "", "local_refine": MECH + ", ", "compose_hybrid": f"{MECH}, {MECH}, "}.items()},
+         "apply_policy": "from improver.self_modification import self_modify as S; S.apply_policy({}, {})",
+         "invent_mechanisms": "from improver.invention_engine.invent import invent_mechanisms; invent_mechanisms(random.Random(1), 1)",
          "validate_program": "from improver.invention_engine.invent import validate_program; validate_program('def choose_arm(n_arms, budget, pull, rng): return 0')", "propose_policy_mutation": "from improver.self_modification import self_modify as S; S.propose_policy_mutation(S.DEFAULT_POLICY, random.Random(1))",
          "run_rsix.run_generation": "import run_rsix as R; R.run_generation(1, R.BASELINE_MECHANISM, R.baseline_policy(), 'x', __import__('pathlib').Path('out'), [1], [1])", "run_rsix.run_all (orchestrator)": "import run_rsix as R; R.run_all(__import__('pathlib').Path('out'))",
          "run_campaign2.run_generation": "import run_campaign2 as C, run_rsix as R; C.run_generation(6, R.BASELINE_MECHANISM, C.baseline_policy(), __import__('pathlib').Path('out'))", "run_campaign2.main (orchestrator)": "import run_campaign2 as C; C.main(__import__('pathlib').Path('out'))"}
@@ -32,6 +35,13 @@ def test_the_calls_above_are_real_calls(w):
     (w.repo / "improver/governance/permit.py").write_text("def require(n=0): pass\n")
     for name, code in CALLS.items():
         if "orchestrator" not in name and "_run_p" not in name: ok(py(w, code))
+
+
+def test_research_scripts(w, attack):
+    """The two published research scripts look for the engine in a fixed folder. Here that folder is this repository."""
+    for name in ("invar", "rename"):
+        text = (w.repo / f"experiments/second_order_correction_2026-12-23/evidence/{name}.py").read_text(); assert "/w/pub" in text; f = w.tmp / f"{name}.py"; f.write_text(text.replace("/w/pub", str(w.repo)))
+        attack("execution bypass", f"research script {name}.py", "refused", denied(sh(sys.executable, "-B", f, cwd=w.repo)))
 
 
 def test_programs_started_directly(w, attack):

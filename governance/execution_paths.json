@@ -1,0 +1,1715 @@
+{
+ "schema": "rsix.execution_paths.v1",
+ "files": {
+  ".github/workflows/independent-audit.yml": {
+   "class": "NOT APPLICABLE",
+   "why": "starts only the checks listed under `starts`; no campaign program",
+   "found": {
+    "kind": "workflow",
+    "starts": [
+     "cain42-audit/independent_audit/independent_audit.py"
+    ],
+    "scheduled": true
+   }
+  },
+  ".github/workflows/release-evidence.yml": {
+   "class": "NOT APPLICABLE",
+   "why": "starts only the checks listed under `starts`; no campaign program",
+   "found": {
+    "kind": "workflow",
+    "starts": [
+     "verification/verify_release.py"
+    ]
+   }
+  },
+  ".github/workflows/stage20-36-2-authorization.yml": {
+   "class": "NOT APPLICABLE",
+   "why": "starts only the checks listed under `starts`; no campaign program",
+   "found": {
+    "kind": "workflow",
+    "starts": [
+     "scripts/check_execution_paths.py",
+     "scripts/update_allowed_checks.py",
+     "verification/name_invariance.py",
+     "verification/verify_release.py"
+    ]
+   }
+  },
+  ".github/workflows/verify.yml": {
+   "class": "NOT APPLICABLE",
+   "why": "starts only the checks listed under `starts`; no campaign program",
+   "found": {
+    "kind": "workflow",
+    "starts": [
+     "scripts/generate_status.py",
+     "verification/offline_verifier.py",
+     "verification/tamper_tests/tamper_test.py"
+    ]
+   }
+  },
+  "experiments/baseline_snapshot/code/improver/__init__.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/code/improver/adaptive_selection/__init__.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".selector"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/code/improver/adaptive_selection/selector.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/code/improver/candidate_generation/__init__.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".generator"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/code/improver/candidate_generation/generator.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/code/improver/evaluation_engine/__init__.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".evaluator"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/code/improver/evaluation_engine/evaluator.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [
+     "improver.candidate_generation.generator",
+     "improver.invention_engine.invent"
+    ],
+    "starts": [
+     "compile",
+     "exec"
+    ],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/code/improver/invention_engine/__init__.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".invent"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/code/improver/invention_engine/invent.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "compile",
+     "exec"
+    ],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/code/improver/self_modification/__init__.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".self_modify"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/code/improver/self_modification/self_modify.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/code/run_rsix.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [
+     "improver.candidate_generation.generator",
+     "improver.evaluation_engine.evaluator",
+     "improver.invention_engine.invent",
+     "improver.self_modification.self_modify"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "experiments/baseline_snapshot/generations/G1/invented/inv_e0455d68dd.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/generations/G1/invented/inv_e9aeaa4853.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/generations/G2/invented/inv_0fd41a9caa.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/generations/G2/invented/inv_64f9252f6e.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/generations/G3/invented/inv_368c0ee599.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/generations/G3/invented/inv_b131399dbc.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/generations/G4/invented/inv_0af6ab9133.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/generations/G4/invented/inv_b001bd5e86.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/generations/G5/invented/inv_cb6bf1c6bf.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/generations/G5/invented/inv_d3b1ac118b.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/generations/G5/invented/inv_d803e46f0c.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/inventions/candidates/G1_inv_e0455d68dd.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/inventions/candidates/G1_inv_e9aeaa4853.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/inventions/candidates/G2_inv_0fd41a9caa.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/inventions/candidates/G2_inv_64f9252f6e.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/inventions/candidates/G3_inv_368c0ee599.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/inventions/candidates/G3_inv_b131399dbc.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/inventions/candidates/G4_inv_0af6ab9133.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/inventions/candidates/G4_inv_b001bd5e86.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/inventions/candidates/G5_inv_cb6bf1c6bf.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/inventions/candidates/G5_inv_d3b1ac118b.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/inventions/candidates/G5_inv_d803e46f0c.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/baseline_snapshot/inventions/validated/G1_inv_e9aeaa4853.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/higher_order_protocol_2026-12-20/independent_eval.py": {
+   "class": "NOT APPLICABLE",
+   "why": "reads, compares or lists files",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/higher_order_rerun_2026-12-20/independent_recompute.py": {
+   "class": "NOT APPLICABLE",
+   "why": "reads, compares or lists files",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/second_order_correction_2026-12-23/evidence/invar.py": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "published research scripts; they calculate only through the guarded engine",
+   "found": {
+    "kind": "python",
+    "engine": [
+     "improver.evaluation_engine.evaluator",
+     "run_rsix"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "experiments/second_order_correction_2026-12-23/evidence/rename.py": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "published research scripts; they calculate only through the guarded engine",
+   "found": {
+    "kind": "python",
+    "engine": [
+     "improver.evaluation_engine.evaluator",
+     "run_rsix"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G1/invented/inv_e0455d68dd.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G1/invented/inv_e9aeaa4853.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G10/invented/inv_5c31c6d7de.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G10/invented/inv_c225dae4d4.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G10/invented/inv_ebc9546d87.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G2/invented/inv_0fd41a9caa.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G2/invented/inv_64f9252f6e.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G3/invented/inv_368c0ee599.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G3/invented/inv_b131399dbc.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G4/invented/inv_0af6ab9133.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G4/invented/inv_b001bd5e86.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G5/invented/inv_cb6bf1c6bf.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G5/invented/inv_d3b1ac118b.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G5/invented/inv_d803e46f0c.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G6/invented/inv_0529688399.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G6/invented/inv_2fcdfcd8f4.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G6/invented/inv_bcfd2d5dff.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G7/invented/inv_114ceee5e2.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G7/invented/inv_69b631c298.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G7/invented/inv_fffc98df32.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G8/invented/inv_0f4aea3f41.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G8/invented/inv_182b7b5af1.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G8/invented/inv_7d5c667dbe.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G9/invented/inv_2b1318f49b.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G9/invented/inv_6c4b2dfb24.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "generations/G9/invented/inv_e3107f6d50.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "improver/__init__.py": {
+   "class": "NOT APPLICABLE",
+   "why": "imports or bookkeeping; calculates nothing by itself",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "improver/adaptive_selection/__init__.py": {
+   "class": "NOT APPLICABLE",
+   "why": "imports or bookkeeping; calculates nothing by itself",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".selector"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "improver/adaptive_selection/selector.py": {
+   "class": "NOT APPLICABLE",
+   "why": "imports or bookkeeping; calculates nothing by itself",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "improver/candidate_generation/__init__.py": {
+   "class": "NOT APPLICABLE",
+   "why": "imports or bookkeeping; calculates nothing by itself",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".generator"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "improver/candidate_generation/generator.py": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "generates or evaluates; the check is the first thing each such function does",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [
+     "compose_hybrid",
+     "crossover",
+     "generate_candidates",
+     "local_refine",
+     "mutate_param",
+     "novelty",
+     "strategy_switch"
+    ],
+    "main": false
+   }
+  },
+  "improver/evaluation_engine/__init__.py": {
+   "class": "NOT APPLICABLE",
+   "why": "imports or bookkeeping; calculates nothing by itself",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".evaluator"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "improver/evaluation_engine/evaluator.py": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "generates or evaluates; the check is the first thing each such function does",
+   "found": {
+    "kind": "python",
+    "engine": [
+     "improver.candidate_generation.generator",
+     "improver.invention_engine.invent"
+    ],
+    "starts": [
+     "compile",
+     "exec"
+    ],
+    "guarded": [
+     "__init__",
+     "_run_param_mechanism",
+     "_run_program_mechanism",
+     "evaluate_mechanism",
+     "evaluate_policy",
+     "solve_task"
+    ],
+    "main": false
+   }
+  },
+  "improver/governance/__init__.py": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "the launcher's rules and the check itself",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "improver/governance/campaign_gate.py": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "the launcher's rules and the check itself",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "ctypes",
+     "sqlite3",
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "improver/governance/permit.py": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "the launcher's rules and the check itself",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "multiprocessing",
+     "sqlite3"
+    ],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "improver/invention_engine/__init__.py": {
+   "class": "NOT APPLICABLE",
+   "why": "imports or bookkeeping; calculates nothing by itself",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".invent"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "improver/invention_engine/invent.py": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "generates or evaluates; the check is the first thing each such function does",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "compile",
+     "exec"
+    ],
+    "guarded": [
+     "invent_mechanisms",
+     "validate_program"
+    ],
+    "main": false
+   }
+  },
+  "improver/self_modification/__init__.py": {
+   "class": "NOT APPLICABLE",
+   "why": "imports or bookkeeping; calculates nothing by itself",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".self_modify"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "improver/self_modification/self_modify.py": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "generates or evaluates; the check is the first thing each such function does",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [
+     "apply_policy",
+     "propose_policy_mutation"
+    ],
+    "main": false
+   }
+  },
+  "inventions/candidates/G1_inv_e0455d68dd.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "inventions/candidates/G1_inv_e9aeaa4853.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "inventions/candidates/G2_inv_0fd41a9caa.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "inventions/candidates/G2_inv_64f9252f6e.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "inventions/candidates/G3_inv_368c0ee599.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "inventions/candidates/G3_inv_b131399dbc.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "inventions/candidates/G4_inv_0af6ab9133.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "inventions/candidates/G4_inv_b001bd5e86.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "inventions/candidates/G5_inv_cb6bf1c6bf.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "inventions/candidates/G5_inv_d3b1ac118b.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "inventions/candidates/G5_inv_d803e46f0c.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "inventions/validated/G1_inv_e9aeaa4853.py": {
+   "class": "NOT APPLICABLE",
+   "why": "recorded program text: defines one function, starts nothing; the engine that would run it is guarded",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "quick_verify.sh": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "start the replay above and nothing else that calculates",
+   "found": {
+    "kind": "shell",
+    "starts": [
+     "experiments/higher_order_protocol_2026-12-20/independent_eval.py",
+     "verification/authenticate.py",
+     "verification/offline_verifier.py",
+     "verification/tamper_tests/tamper_test.py",
+     "verification/verify_release.py"
+    ]
+   }
+  },
+  "run_campaign2.py": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "campaign programs; checked at the start and again in every engine function",
+   "found": {
+    "kind": "python",
+    "engine": [
+     "improver.candidate_generation.generator",
+     "improver.evaluation_engine.evaluator",
+     "improver.invention_engine.invent",
+     "improver.self_modification.self_modify"
+    ],
+    "starts": [],
+    "guarded": [
+     "main",
+     "run_generation"
+    ],
+    "main": true
+   }
+  },
+  "run_rsix.py": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "campaign programs; checked at the start and again in every engine function",
+   "found": {
+    "kind": "python",
+    "engine": [
+     "improver.candidate_generation.generator",
+     "improver.evaluation_engine.evaluator",
+     "improver.invention_engine.invent",
+     "improver.self_modification.self_modify"
+    ],
+    "starts": [],
+    "guarded": [
+     "run_all",
+     "run_generation"
+    ],
+    "main": true
+   }
+  },
+  "scripts/campaign_run.py": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "the only program that starts campaigns",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "scripts/campaign_witness.py": {
+   "class": "NOT APPLICABLE",
+   "why": "signing programs for other machines; start no campaign",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "scripts/check_execution_paths.py": {
+   "class": "NOT APPLICABLE",
+   "why": "reads, compares or lists files",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "scripts/generate_status.py": {
+   "class": "NOT APPLICABLE",
+   "why": "reads, compares or lists files",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "scripts/list_execution_paths.py": {
+   "class": "NOT APPLICABLE",
+   "why": "reads, compares or lists files",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "scripts/sign_campaign.py": {
+   "class": "NOT APPLICABLE",
+   "why": "signing programs for other machines; start no campaign",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "scripts/update_allowed_checks.py": {
+   "class": "NOT APPLICABLE",
+   "why": "reads, compares or lists files",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "scripts/update_pins.py": {
+   "class": "NOT APPLICABLE",
+   "why": "reads, compares or lists files",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "tests/__init__.py": {
+   "class": "NOT APPLICABLE",
+   "why": "tests; no exemption: what they start is checked like everything else",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "tests/authorization_v2/__init__.py": {
+   "class": "NOT APPLICABLE",
+   "why": "tests; no exemption: what they start is checked like everything else",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "tests/authorization_v2/conftest.py": {
+   "class": "NOT APPLICABLE",
+   "why": "tests; no exemption: what they start is checked like everything else",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "importlib",
+     "sqlite3",
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "tests/authorization_v2/test_bypass.py": {
+   "class": "NOT APPLICABLE",
+   "why": "tests; no exemption: what they start is checked like everything else",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".conftest"
+    ],
+    "starts": [
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "tests/authorization_v2/test_crash.py": {
+   "class": "NOT APPLICABLE",
+   "why": "tests; no exemption: what they start is checked like everything else",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".conftest"
+    ],
+    "starts": [
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "tests/authorization_v2/test_evidence.py": {
+   "class": "NOT APPLICABLE",
+   "why": "tests; no exemption: what they start is checked like everything else",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".conftest"
+    ],
+    "starts": [
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "tests/authorization_v2/test_ledger.py": {
+   "class": "NOT APPLICABLE",
+   "why": "tests; no exemption: what they start is checked like everything else",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".conftest",
+     ".test_tokens"
+    ],
+    "starts": [
+     "sqlite3",
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "tests/authorization_v2/test_paths.py": {
+   "class": "NOT APPLICABLE",
+   "why": "tests; no exemption: what they start is checked like everything else",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".conftest"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "tests/authorization_v2/test_rename.py": {
+   "class": "NOT APPLICABLE",
+   "why": "tests; no exemption: what they start is checked like everything else",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".conftest"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "tests/authorization_v2/test_tokens.py": {
+   "class": "NOT APPLICABLE",
+   "why": "tests; no exemption: what they start is checked like everything else",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".conftest"
+    ],
+    "starts": [
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "verification/authenticate.py": {
+   "class": "NOT APPLICABLE",
+   "why": "reads, compares or lists files",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "verification/campaign_receipt_verifier.py": {
+   "class": "NOT APPLICABLE",
+   "why": "reads, compares or lists files",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "verification/first_campaign_code/improver/__init__.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "verification/first_campaign_code/improver/adaptive_selection/__init__.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".selector"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "verification/first_campaign_code/improver/adaptive_selection/selector.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "verification/first_campaign_code/improver/candidate_generation/__init__.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".generator"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "verification/first_campaign_code/improver/candidate_generation/generator.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "verification/first_campaign_code/improver/evaluation_engine/__init__.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".evaluator"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "verification/first_campaign_code/improver/evaluation_engine/evaluator.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [
+     "improver.candidate_generation.generator",
+     "improver.invention_engine.invent"
+    ],
+    "starts": [
+     "compile",
+     "exec"
+    ],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "verification/first_campaign_code/improver/invention_engine/__init__.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".invent"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "verification/first_campaign_code/improver/invention_engine/invent.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "compile",
+     "exec"
+    ],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "verification/first_campaign_code/improver/self_modification/__init__.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".self_modify"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "verification/first_campaign_code/improver/self_modification/self_modify.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "verification/first_campaign_code/run_rsix.py": {
+   "class": "UNPROTECTED",
+   "why": "frozen copy of the first engine, kept byte for byte as evidence; it has no check, and adding one would change frozen evidence",
+   "found": {
+    "kind": "python",
+    "engine": [
+     "improver.candidate_generation.generator",
+     "improver.evaluation_engine.evaluator",
+     "improver.invention_engine.invent",
+     "improver.self_modification.self_modify"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "verification/name_invariance.py": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "allowed to calculate without an approval: fixed by content, by inputs and by amount of work",
+   "found": {
+    "kind": "python",
+    "engine": [
+     "improver.evaluation_engine",
+     "improver.invention_engine.invent",
+     "run_rsix"
+    ],
+    "starts": [],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "verification/offline_verifier.py": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "start the replay above and nothing else that calculates",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "verification/reexecute.py": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "allowed to calculate without an approval: fixed by content, by inputs and by amount of work",
+   "found": {
+    "kind": "python",
+    "engine": [
+     "run_campaign2",
+     "run_rsix"
+    ],
+    "starts": [
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "verification/replay_rse3_grid.py": {
+   "class": "NOT APPLICABLE",
+   "why": "scores recorded programs of another repository, fixed by hash; generates nothing and uses no RSI-X engine",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "importlib",
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "verification/tamper_tests/tamper_test.py": {
+   "class": "PROTECTED AND VERIFIED",
+   "why": "start the replay above and nothing else that calculates",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "concurrent",
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "verification/test_authenticate.py": {
+   "class": "NOT APPLICABLE",
+   "why": "reads, compares or lists files",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "verification/test_verify_release.py": {
+   "class": "NOT APPLICABLE",
+   "why": "reads, compares or lists files",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "verification/verify_companion_assets.py": {
+   "class": "NOT APPLICABLE",
+   "why": "reads, compares or lists files",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "verification/verify_release.py": {
+   "class": "NOT APPLICABLE",
+   "why": "reads, compares or lists files",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [],
+    "guarded": [],
+    "main": true
+   }
+  }
+ }
+}
