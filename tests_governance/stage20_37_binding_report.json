@@ -1,0 +1,43 @@
+{
+  "total": 5,
+  "passed": 5,
+  "failed": 0,
+  "all_passed": true,
+  "results": [
+    {
+      "test": "deny_run_campaign2_default_no_receipt",
+      "expected": "blocked",
+      "actual": "blocked",
+      "passed": true,
+      "evidence": "BLOCKED [run_campaign2 (legacy unguarded campaign)]: NO AUTHORIZATION -> NO EXECUTION. Provide a verified campaign receipt via RSIX_AUTH_RECEIPT=<path>. (Legacy non-confirmatory dev override requires explicit RSIX_ALLOW_UNGUARDED_LEGACY=1 and is NOT governed authorization.)\n"
+    },
+    {
+      "test": "deny_run_rsix_default_no_receipt",
+      "expected": "blocked",
+      "actual": "blocked",
+      "passed": true,
+      "evidence": "BLOCKED [run_rsix.run_all (legacy unguarded generation loop)]: NO AUTHORIZATION -> NO EXECUTION. Provide a verified campaign receipt via RSIX_AUTH_RECEIPT=<path>. (Legacy non-confirmatory dev override requires explicit RSIX_ALLOW_UNGUARDED_LEGACY=1 and is NOT governed authorization.)\n"
+    },
+    {
+      "test": "deny_legacy_override_for_confirmatory",
+      "expected": "blocked",
+      "actual": "blocked",
+      "passed": true,
+      "evidence": "BLOCKED [x]: legacy override forbidden for action_type=confirmatory_so2_run\n"
+    },
+    {
+      "test": "deny_replay_nonce_across_process_restart",
+      "expected": "deny",
+      "actual": "denied",
+      "passed": true,
+      "evidence": "DENY: receipt nonce already used (replay)"
+    },
+    {
+      "test": "legacy_override_dev_only_warns",
+      "expected": "allowed_with_warning",
+      "actual": "allowed_with_warning",
+      "passed": true,
+      "evidence": "{'mode': 'legacy_override_unguarded', 'warning': 'NOT_AUTHORIZED'}\nWARNING: UNGUARDED LEGACY OVERRIDE USED for x (action_type=dev_run). This is NOT a CAIN-42 authorized governed execution.\n"
+    }
+  ]
+}

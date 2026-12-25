@@ -36,7 +36,31 @@ class ExecutionGateway:
         self.trusted_governor_pubkeys = dict(trusted_governor_pubkeys)
         self.ledger = ledger
         self.revocations_path = Path(revocations_path)
-        self._used_receipt_nonces: set = set()
+        self.nonces_path = Path(revocations_path).with_name("used_nonces.json")
+        self._used_receipt_nonces: set = set(self._load_used_nonces())
+
+    def _load_used_nonces(self) -> list:
+        if not self.nonces_path.exists():
+            # best-effort: recover from ledger so nonce replay protection survives process restart
+            nonces = []
+            for e in getattr(self.ledger, "entries", []):
+                if e.get("event_type") in ("EXECUTION_STARTED", "EXECUTION_DENIED"):
+                    body = e.get("body") or {}
+                    # no nonce stored historically; keep empty
+            return []
+        try:
+            data = json.loads(self.nonces_path.read_text())
+            return list(data.get("used_nonces", []))
+        except Exception:
+            raise AuthorizationError("DENY: nonce state unreadable (fail closed)")
+
+    def _persist_nonce(self, nonce: str) -> None:
+        used = set(self._load_used_nonces())
+        used.add(nonce)
+        self.nonces_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self.nonces_path.with_suffix(".tmp")
+        tmp.write_text(json.dumps({"used_nonces": sorted(used)}, indent=2) + "\n")
+        tmp.replace(self.nonces_path)
 
     def _load_revocations(self) -> set:
         if not self.revocations_path.exists():
@@ -104,9 +128,14 @@ class ExecutionGateway:
         if receipt["receipt_id"] in revoked:
             return False, "DENY: receipt revoked"
 
-        # Replay (nonce)
+        # Replay (nonce) - in-memory + durable
         if receipt["nonce"] in self._used_receipt_nonces:
             return False, "DENY: receipt nonce already used (replay)"
+        try:
+            if receipt["nonce"] in set(self._load_used_nonces()):
+                return False, "DENY: receipt nonce already used (replay durable)"
+        except Exception:
+            return False, "DENY: nonce state unreadable (fail closed)"
 
         # Exact scope binding
         if receipt.get("action") != action:
@@ -139,8 +168,15 @@ class ExecutionGateway:
             }, actor=self.gateway_id, ref=f"exec-denied:{receipt.get('receipt_id') if isinstance(receipt, dict) else 'none'}")
             raise AuthorizationError(reason)
 
-        # Mark nonce used before execution to prevent replay race
+        # Mark nonce used before execution to prevent replay race (durable + in-memory)
+        if receipt["nonce"] in self._used_receipt_nonces or receipt["nonce"] in set(self._load_used_nonces()):
+            self.ledger.append("EXECUTION_DENIED", {
+                "receipt_id": receipt["receipt_id"], "action": action, "target": target,
+                "payload_hash": receipt.get("payload_hash"), "reason": "DENY: receipt nonce already used (replay durable check)",
+            }, actor=self.gateway_id, ref=f"exec-denied:{receipt['receipt_id']}")
+            raise AuthorizationError("DENY: receipt nonce already used (replay durable check)")
         self._used_receipt_nonces.add(receipt["nonce"])
+        self._persist_nonce(receipt["nonce"])
 
         limits = receipt.get("resource_limits") or {}
         max_runtime = int(limits.get("max_runtime_seconds", 300))

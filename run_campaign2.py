@@ -20,13 +20,12 @@ from improver.adaptive_selection.selector import AdaptiveSelector
 from improver.self_modification.self_modify import propose_policy_mutation, DEFAULT_POLICY
 
 def _rsix_guard():
-    try:
-        from governance.guard import require_governance_context
-        require_governance_context('run_campaign2 (legacy unguarded campaign)')
-    except SystemExit:
-        raise
-    except Exception:
-        pass
+    from governance.guard import require_governance_context
+    require_governance_context(
+        'run_campaign2 (legacy unguarded campaign)',
+        action_type='dev_run',
+        entrypoint='run_campaign2.py',
+    )
 
 def jdump(p,o): p.parent.mkdir(parents=True,exist_ok=True); p.write_text(json.dumps(o,indent=2,ensure_ascii=False)+"\n")
 def jload(p): return json.loads(p.read_text())
@@ -136,6 +135,7 @@ def run_generation(gen, parent_mech, parent_policy, outdir: Path):
 
 
 def main(outdir: Path):
+    _rsix_guard()
     # prereg
     jdump(outdir/'experiments/campaign2/preregistration_campaign2.json',{
         "schema":"rsix.campaign2.prereg.v1","date":"2026-12-18","salt":SALT,

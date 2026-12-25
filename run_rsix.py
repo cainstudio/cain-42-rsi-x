@@ -213,7 +213,11 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
 
 def run_all(outdir: Path):
     from governance.guard import require_governance_context
-    require_governance_context("run_rsix.run_all (legacy unguarded generation loop)")
+    require_governance_context(
+        "run_rsix.run_all (legacy unguarded generation loop)",
+        action_type='dev_run',
+        entrypoint='run_rsix.py',
+    )
     salt = "RSIX-2026-12-18"
     seeds = [11, 22, 33, 44, 55]
     discovery_seeds = [7, 8]
