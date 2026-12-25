@@ -123,7 +123,7 @@ def baseline_policy():
     return p
 
 def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path, seeds, discovery_seeds,
-                   *, auth_ledger=None, adoption_authorization=None, enforce_adoption_authorization=None):
+                   *, auth_ledger=None, adoption_authorization=None, adoption_ledger=None, enforce_adoption_authorization=None):
     """Run one generation: discover better mechanism, then (for gen>=2) self-modify policy."""
     gdir = outdir / "generations" / f"G{gen}"
     gdir.mkdir(parents=True, exist_ok=True)
@@ -264,26 +264,30 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
 
     adopted_mech = best if mechanism_adopted else incumbent
 
-    # Stage 20.26/20.28: adoption authorization enforcement (local durable ledger).
+    # Stage 20.26/20.28/20.31: adoption authorization + durable adoption binding.
     # Default: follow RSIX_ENFORCE_AUTHORIZATION (fail-closed by default).
     enforce_adopt = enforce_adoption_authorization
     if enforce_adopt is None:
         env = os.environ.get("RSIX_ENFORCE_ADOPTION_AUTHORIZATION")
         if env is None:
             env = os.environ.get("RSIX_ENFORCE_AUTHORIZATION", "1")
-        enforce_adopt = env == "1" or bool(auth_ledger)
+        enforce_adopt = env == "1" or bool(auth_ledger) or bool(adoption_ledger)
     if enforce_adopt and (mechanism_adopted or policy_adopted):
-        from improver.governance.authorization import AuthorizationLedger, consume_adoption_authorization
+        from improver.governance.authorization import AuthorizationLedger, consume_adoption_authorization, AdoptionLedger
         from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes
         if auth_ledger is None or adoption_authorization is None:
             raise RuntimeError("adoption_denied:missing_adoption_authorization")
+        if adoption_ledger is None:
+            raise RuntimeError("adoption_denied:missing_adoption_ledger")
         ledger = auth_ledger if isinstance(auth_ledger, AuthorizationLedger) else AuthorizationLedger(auth_ledger)
+        aledger = adoption_ledger if isinstance(adoption_ledger, AdoptionLedger) else AdoptionLedger(adoption_ledger)
         task_spec = {"n_tasks": len(dev) + len(hold), "dev_uids_sha256": sha256_obj([t.uid for t in dev]), "hold_uids_sha256": sha256_obj([t.uid for t in hold]), "seeds": list(seeds)}
+        cand_hash = sha256_bytes((adopted_mech.get("code") or "").encode()) if adopted_mech.get("kind") == "program" else sha256_obj({k:v for k,v in adopted_mech.items() if k!="code"})
         consume_adoption_authorization(
             ledger=ledger,
             authorization=adoption_authorization,
             candidate_id=str(adopted_mech.get("id")),
-            candidate_code_sha256=sha256_bytes((adopted_mech.get("code") or "").encode()) if adopted_mech.get("kind") == "program" else sha256_obj({k:v for k,v in adopted_mech.items() if k!="code"}),
+            candidate_code_sha256=cand_hash,
             task_spec_sha256=sha256_obj(task_spec),
             policy_sha256=sha256_obj(policy_after),
             repo=os.environ.get("RSIX_REPO", "cainstudio/cain-42-rsi-x"),
@@ -292,6 +296,18 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
             parent_generation=gen-1 if gen > 0 else None,
             execution_id=f"adopt-g{gen}-{adopted_mech.get('id')}",
             consumed_by="run_rsix.run_generation",
+        )
+        aledger.commit_adoption(
+            adoption_id=f"adoption-g{gen}-{adopted_mech.get('id')}-{sha256_obj(task_spec)[:16]}",
+            receipt_hash=sha256_obj({"candidate":adopted_mech.get("id"),"task_spec_sha256":sha256_obj(task_spec),"policy_sha256":sha256_obj(policy_after),"generation":gen,"parent_generation":gen-1 if gen>0 else None}),
+            authorization_id=str(adoption_authorization.get("authorization_id")),
+            candidate_id=str(adopted_mech.get("id")),
+            candidate_code_sha256=cand_hash,
+            task_spec_sha256=sha256_obj(task_spec),
+            policy_sha256=sha256_obj(policy_after),
+            generation=gen,
+            parent_generation=gen-1 if gen > 0 else None,
+            decision={"mechanism_adopted": mechanism_adopted, "policy_adopted": policy_adopted, "adopted_mechanism_id": adopted_mech.get("id"), "policy_after_id": policy_after.get("id")},
         )
 
     _assert_adoption_integrity(
