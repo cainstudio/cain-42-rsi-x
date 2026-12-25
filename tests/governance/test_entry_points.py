@@ -172,5 +172,8 @@ def test_production_adoption_needs_the_pinned_key(tmp_path, key, monkeypatch):
     assert any("not signed" in e for e in verify(export)["errors"])
     with pytest.raises(gov.ApprovalDenied):  # used once; the same request needs a new signature
         approver.approve(gov.ADOPT, scope, prop)
+    with pytest.raises(gov.AuthorizationError, match="production_needs_expected_head"):
+        gov.AuthorizationLedger(tmp_path / "p.db", approver_public_key=public.read_text())
+    assert gov.AuthorizationLedger(tmp_path / "p.db", expected_head=ledger.head).mode == gov.PRODUCTION
     with pytest.raises(gov.AuthorizationError, match="approver_key_mismatch"):
         gov.AuthorizationLedger(tmp_path / "p.db", approver_public_key="another key")

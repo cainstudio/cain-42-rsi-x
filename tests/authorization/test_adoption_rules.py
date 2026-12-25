@@ -154,6 +154,22 @@ def test_approval_works_in_one_ledger_only(tmp_path):
         two.register(auth)
 
 
+def test_older_copy_put_back_is_noticed(tmp_path):
+    """The used approval is unused in the old copy. Without a known head nothing can notice; with one it is refused."""
+    ledger, digest, auth = lc.pending(tmp_path / "l.db"); old = ledger.path.read_bytes()
+    commit(ledger, digest, auth); head = ledger.head
+    assert gov.AuthorizationLedger(ledger.path, expected_head=head).incumbent("MECHANISM")["version"] == 1
+    ledger.path.write_bytes(old)
+    with pytest.raises(gov.AuthorizationError, match="ledger_rolled_back"):  # a process that saw the newer history
+        commit(ledger, digest, auth)
+    with pytest.raises(gov.AuthorizationError, match="ledger_rolled_back"):  # a new process that was told the head
+        gov.AuthorizationLedger(ledger.path, expected_head=head)
+    ledger.path.unlink()
+    with pytest.raises(gov.AuthorizationError, match="ledger_rolled_back"):  # the file removed
+        gov.AuthorizationLedger(ledger.path, expected_head=head)
+    assert not ledger.path.exists() or not ledger.path.stat().st_size
+
+
 def test_caller_cannot_choose_the_clock(ledger):
     prop = lc.proposal(ledger); digest = ledger.propose_adoption(prop, commit=lc.COMMIT)
     old = lc.approve(ledger, digest, prop, now=int(time.time()) - 90000)

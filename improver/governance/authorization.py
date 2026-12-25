@@ -12,8 +12,9 @@
 
 The database refuses other transitions itself, through constraints and triggers, also for plain SQL and for REPLACE.
 Someone who can write the file can still drop the triggers or replace the file; compare the history head with a copy
-kept elsewhere to notice that. That is also the only way to notice an older copy of the file put back, in which used
-approvals are unused again. The adoption rule for mechanisms is fixed when the ledger is created, and so is a random
+kept elsewhere to notice that. An older copy of the file put back, in which used approvals are unused again, is
+noticed by every process that has seen a newer history, and when the ledger is reopened with `expected_head`. A
+production ledger is not reopened without it. The adoption rule for mechanisms is fixed when the ledger is created, and so is a random
 ledger id: an approval signed for one ledger is refused by every other. When two proposals compete for the same parent, the first to commit wins and the other becomes REJECTED:stale_parent.
 
 What this gives: each approval is consumed at most once and each adoption is committed at most once, also with
@@ -294,12 +295,14 @@ class AuthorizationLedger:
     """Open or create a ledger. `approver_public_key` (PEM text) makes a new ledger a production ledger."""
 
     def __init__(self, path: str | Path, *, approver_public_key: Optional[str] = None,
-                 mechanism_rule: Optional[str] = None):
+                 mechanism_rule: Optional[str] = None, expected_head: Optional[str] = None):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.head = expected_head  # newest history entry known to this process; every transaction must still find it
         wants_production = production_requested() or approver_public_key is not None
         with self._tx("open") as conn:
             version = conn.execute("PRAGMA user_version").fetchone()[0]
+            existed = version != 0
             if version == 0:
                 _require(not conn.execute("SELECT count(*) FROM sqlite_master").fetchone()[0], "ledger_schema_unsupported")
                 _require(approver_public_key or not wants_production, "production_needs_approver_public_key")
@@ -321,6 +324,7 @@ class AuthorizationLedger:
         _require(self.mode in (LOCAL, PRODUCTION), "ledger_corrupt:mode")
         _require(self.mode == PRODUCTION or not wants_production, "local_ledger_refused_in_production")
         _require(approver_public_key in (None, self.public_key), "approver_key_mismatch")
+        _require(expected_head or not existed or self.mode != PRODUCTION, "production_needs_expected_head")
 
     # --- storage -------------------------------------------------------------------------------------------------
     @contextmanager
@@ -335,9 +339,15 @@ class AuthorizationLedger:
             conn.execute("PRAGMA synchronous=FULL")
             conn.execute("PRAGMA foreign_keys=ON")
             conn.execute("BEGIN IMMEDIATE")
+            if self.head is not None:  # an older copy of the file put back does not contain it
+                known = conn.execute("SELECT count(*) FROM sqlite_master WHERE name='events'").fetchone()[0] and conn.execute(
+                    "SELECT 1 FROM events WHERE hash=?", (self.head,)).fetchone()
+                _require(known, "ledger_rolled_back")
             yield conn
+            last = conn.execute("SELECT hash FROM events ORDER BY seq DESC LIMIT 1").fetchone()
             self.fault(f"before:{label}")
             conn.execute("COMMIT")
+            self.head = last["hash"]
             self.fault(f"after:{label}")
         except sqlite3.IntegrityError as exc:
             raise AuthorizationError(f"ledger_constraint:{exc}") from exc

@@ -178,6 +178,7 @@ def adopt(governance, *, kind, candidate, parent, eligible, **binding):
         ledger.reject_adoption(digest, reason="not_approved", actor="run_rsix")
         return {"kind": kind, "status": "NOT_APPROVED", "adopted": False, "reason": str(exc), "proposal": proposal}
     committed = ledger.commit_adoption(digest, approval, repo=_repo(), commit=commit)
+    print(f"ADOPTED {kind} version {committed['version']}, ledger head {committed['transaction_id']}")
     return {"kind": kind, **committed, "adopted": True, "proposal": proposal}
 
 
@@ -851,12 +852,13 @@ Evaluates final inherited mechanism on unseen transfer split (different budget) 
 - Richer invention grammar learned from failures.
 """)
 
+    finish(outdir, governance.ledger)
     return comparison, g5_vs_g0, second_order
 
-def finish(outdir: Path):
+def finish(outdir: Path, ledger):
     """Write the ledger as plain JSON next to the results, so it can be checked without this program."""
-    ledger = AuthorizationLedger(outdir / "governance" / "ledger.sqlite3")
     jdump(outdir / "governance" / "ledger_export.json", ledger.export())
+    print("Ledger head, keep it somewhere else:", ledger.head)
     print("Check it with: python3 verification/ledger_verifier.py", outdir / "governance" / "ledger_export.json")
 
 
@@ -868,19 +870,19 @@ if __name__ == "__main__":
                     help="who approves each program run and adoption; there is no default")
     ap.add_argument("--engine", choices=list(RULE_OF_ENGINE), default="legacy")
     ap.add_argument("--salt", default="RSIX-2026-12-18")
+    ap.add_argument("--expected-head", help="recover: a history hash printed earlier; required for a production ledger")
     args = ap.parse_args()
     out = Path(args.out).resolve()
     if args.cmd == "recover":
         if not (out / "governance" / "ledger.sqlite3").is_file():
             raise SystemExit("no ledger in that folder")
-        ledger = AuthorizationLedger(out / "governance" / "ledger.sqlite3")
+        ledger = AuthorizationLedger(out / "governance" / "ledger.sqlite3", expected_head=args.expected_head)
         print(json.dumps({**ledger.recover(), "incumbents": {k: ledger.incumbent(k) for k in
                                                              ("MECHANISM", "POLICY", "SEARCH_MEMORY")}}, indent=2))
-        finish(out)
+        finish(out, ledger)
     else:
         try:
             run_all(out, args.approver, args.engine, args.salt)
         except (AuthorizationError, PermissionError) as exc:
             raise SystemExit(f"STOPPED: {exc}")
-        finish(out)
         print("DONE")
