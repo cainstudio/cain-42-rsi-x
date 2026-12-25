@@ -16,5 +16,7 @@ Dated records are left as they were published. The registries in use are correct
 | `evidence/validate_registry.py` | Accepted any 40 hexadecimal characters as a commit | Now reads the file at the cited commit |
 | `GOVERNANCE_MODEL.md`, `SECURITY_CONTROLS.md`, `SECURITY_THREAT_MODEL.md`, `LIMITATIONS.md` | Say that no authorization object or replay ledger exists | Updated for Stage 20.26 |
 | Published text on Stage 20.26 | Calls automatic approval an explicit opt-in | `run_generation` issues its own approvals by default |
+| `STAGE20_30_FINAL_REPORT.md` | Names `96d2dab` as Stage 20.29; that commit does not exist | Stage 20.29 is `7ee676c03791923e71e8970815bcec493a7cf25b` |
+| Same report and `STAGE20_30_ENTRYPOINT_INVENTORY.md` | Describe the adoption hook as working in the real path | A default run stopped at that hook until Stage 20.31; see [the present inventory](STAGE20_31_ENTRYPOINT_INVENTORY.md) |
 
 `EVIDENCE_MANIFEST.sha256` belongs to the audited `main` release and does not describe this branch.

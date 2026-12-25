@@ -1,0 +1,24 @@
+legacy mean quality G0..G6 [0.4577, 0.5368, 0.5719, 0.5902, 0.5945, 0.6068, 0.6087] sd at G6 0.0247 min 0.550 max 0.658
+   adoptions 51 of which lowered fresh quality 15 | lineages with 2+ adoptions that raised it 10 | no adoption 0 | adoptions per generation [20, 9, 6, 3, 8, 5] | mean s per lineage 212
+race mean quality G0..G6 [0.4577, 0.6093, 0.6093, 0.6137, 0.6136, 0.6174, 0.6176] sd at G6 0.0244 min 0.571 max 0.685
+   adoptions 28 of which lowered fresh quality 2 | lineages with 2+ adoptions that raised it 2 | no adoption 0 | adoptions per generation [23, 0, 1, 1, 1, 2] | mean s per lineage 111
+race - legacy at G1 0.0725 [0.0380, 0.1070]
+race - legacy at G2 0.0374 [0.0037, 0.0710]
+race - legacy at G3 0.0234 [-0.0001, 0.0470]
+race - legacy at G6 0.0089 [-0.0017, 0.0195]
+legacy G6-G1 0.0718 [0.0369, 0.1068]
+race G6-G1 0.0083 [-0.0080, 0.0246]
+K 1 [('REPAIR', 0.5887, 0.6329), ('MATH', 0.5499, 0.5727), ('CAUSAL', 0.6083, 0.6645)] average planned 0.5823 simulated 0.6234 se 0.0021
+K 2 [('REPAIR', 0.6045, 0.6476), ('MATH', 0.5642, 0.5905), ('CAUSAL', 0.6242, 0.6798)] average planned 0.5977 simulated 0.6393 se 0.0021
+
+real	0m10.071s
+user	0m0.240s
+sys	0m0.044s
+K 3 [('REPAIR', 0.6048, 0.65), ('MATH', 0.5645, 0.5935), ('CAUSAL', 0.6244, 0.68)] average planned 0.5979 simulated 0.6412 se 0.0021
+
+real	0m10.747s
+user	0m0.240s
+sys	0m0.049s
+37
+
+[exited with code 0]

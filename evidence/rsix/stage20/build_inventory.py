@@ -2,15 +2,16 @@
 """Write evidence_inventory.json. evidence/validate_registry.py checks it; this only builds it.
 
 Committed artifacts are pinned to the commit that last changed them in 4bdea26..304c6e0 and hashed
-from that commit's Git blob. Files new in this release are hashed from the working tree.
+from that commit's Git blob. The code of Stage 20.31 is pinned the same way to STAGE31. Files in this folder are hashed from the working tree.
 """
-import hashlib, json, subprocess
+import hashlib, json, re, subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BASE, HEAD = "4bdea264adc3bfad0a2e7b965a0b6d9e672cc1a1", "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97"
 CHECKPOINT = "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+STAGE31 = "57a5494bcf9365dc47fb82fb58c5367a61edd589"  # the code that the Stage 20.31 evidence was recorded with
 STAGE25 = "a7b7138c70857d086fcf5979dae78f4119251309"
 CI = {"304c6e0bbe0bea6692cedfe88f7a54e5c2112a97": {"rsix-hardening-tests": 51716166171,
       "evidence-registry-validation": 51716166118, "verify-evidence": 51716166016}}
@@ -79,6 +80,27 @@ def committed():
         yield entry
 
 
+def increment(name):
+    found = re.match(r"(?:STAGE20_|stage20\.)(\d\d)", name)
+    return f"20.{found[1]}" if found else "20.27"
+
+
+def stage31():
+    """Code, tests and tools changed since Stage 20.26, as they were when the evidence was recorded."""
+    for path in git("diff", "--name-only", "--diff-filter=AM", HEAD, STAGE31, "--", "improver", "run_rsix.py", "scripts", "tests",
+                    "verification/ledger_verifier.py", "verification/receipt_verifier.py", ".github").decode().split():
+        category = kind(path)
+        limits = ["Development runs approve themselves"] if path.endswith("authorization.py") and category == "source" else []
+        limits += ["Opt-in; not shown to end better than the default engine"] if "/improvement_engine/" in path else []
+        yield {"path": path, "type": category, "sha256": sha(git("cat-file", "blob", f"{STAGE31}:{path}")), "commit": STAGE31,
+               "increment": "20.31", "source": "branch stage20.31-durable-adoption-transaction",
+               "evidence_date": git("show", "-s", "--format=%cI", STAGE31).decode().strip(),
+               "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+               "verification_result": "PASS", "publication_status": "PUBLISHED",
+               "classification": ["PUBLISHED", "VERIFIED LOCALLY"] + (["IMPLEMENTED", "TESTED"] if category == "source" else []),
+               "claim": f"Stage 20.31 {category}", "limitations": limits}
+
+
 def released():
     for path in sorted(p for p in HERE.rglob("*") if p.is_file() and "__pycache__" not in p.parts):
         name = path.relative_to(HERE).as_posix()
@@ -87,7 +109,7 @@ def released():
         checkpoint = name.startswith("stage20.24-checkpoint/")
         entry = {"path": path.relative_to(ROOT).as_posix(),
                  "type": "raw result" if "/raw/" in name or "/results/" in name else {".bundle": "git bundle", ".patch": "patch", ".py": "tool", ".json": "raw result"}.get(path.suffix, "document"),
-                 "sha256": sha(path.read_bytes()), "commit": None, "increment": "20.24" if checkpoint else "20.27",
+                 "sha256": sha(path.read_bytes()), "commit": None, "increment": "20.24" if checkpoint else increment(name),
                  "source": "bundle rsix-stage20-24-governance.bundle and its session results" if checkpoint else "this release",
                  "evidence_date": None, "verification_method": "File hashed by evidence/validate_registry.py",
                  "verification_result": "PASS", "publication_status": "PRESERVED, NOT INTEGRATED" if checkpoint else "PUBLISHED",
@@ -109,7 +131,7 @@ changed = [{"status": s, "path": p, "blob": git("rev-parse", f"{CHECKPOINT}:{p}"
 published = set(git("diff", "--name-only", BASE, HEAD).decode().split())
 for item in changed:
     item["also_changed_on_published_branch"] = item["path"] in published
-artifacts = [*committed(), *released()]
+artifacts = [*committed(), *stage31(), *released()]
 document = {
     "schema": "rsix.stage20_evidence_inventory.v1", "repository": "https://github.com/cainstudio/cain-42-rsi-x",
     "published_range": {"base": BASE, "head": HEAD, "stage20_25_code": STAGE25},

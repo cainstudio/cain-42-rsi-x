@@ -13,14 +13,14 @@ CAIN-42 RSI-X is an experimental, governed AI recursive-improvement research sys
 
 | | |
 |---|---|
-| Current increment | Stage 20.26, commit [`304c6e0`](https://github.com/cainstudio/cain-42-rsi-x/tree/304c6e0bbe0bea6692cedfe88f7a54e5c2112a97), branch `rsix-max-evolution-2026-12-25` |
-| This branch | Stage 20.27 evidence release: publishes and corrects evidence. The program itself is unchanged from `304c6e0` |
-| Known regressions | At `304c6e0` a default full run stops with an error, and the search for better policies refuses every invented program. [Both are demonstrated here](evidence/rsix/stage20/stage20.26-authorization-ledger/README.md) |
+| Current increment | [Stage 20.31](evidence/rsix/stage20/STAGE20_31_FINAL_REPORT.md), branch `stage20.31-durable-adoption-transaction`: one durable transaction from verified receipt to adopted state, tested with competing and killed processes |
+| Fixed since Stage 20.26 | A normal run finishes again, runs repeat exactly, and a program cannot run without a registered approval |
+| Main weakness | The synthetic tasks are nearly exhausted, so further improvement can hardly be measured ([what comes next](evidence/rsix/stage20/STAGE20_31_IMPROVEMENT_LEDGER.md)) |
 | External audit of `main` | On December 24, 2026, Grokbot, an external AI auditor, certified CAIN-42 for reproducibility and for evidence integrity, for the sixth audit in a row. Library security and the overall release are **not certified**. The audit covers commit `e49e58dd` on `main`, **not this branch** ([record](evidence/GROKBOT_SCAN_10_ATTESTATION.md)) |
 
 ## Architecture
 
-The principle is **NO AUTHORIZATION → NO EXECUTION**. The intended system is: agent proposes → CAIN decides → MCPGate enforces → worker executes → independent verifier checks → ClawX preserves evidence. Solid boxes below exist in this repository; dashed boxes do not yet.
+The principle is **NO AUTHORIZATION → NO EXECUTION → NO UNAUTHORIZED ADOPTION**. The intended system is: agent proposes → CAIN decides → MCPGate enforces → worker executes → independent verifier checks → ClawX preserves evidence. Solid boxes below exist in this repository; dashed boxes do not yet.
 
 ```mermaid
 flowchart LR
@@ -28,7 +28,8 @@ flowchart LR
   A --> W[Isolated worker]
   W --> S[Score and holdout check]
   S --> R[Hashed receipt]
-  S --> D[Adopt or reject]
+  R --> K[Separate receipt check]
+  K --> D[Approve adoption, then commit or reject]
   D -->|next generation| P
   C[CAIN decides]:::todo -.-> A
   M[MCPGate enforces]:::todo -.-> W
@@ -42,19 +43,20 @@ flowchart LR
 | Discovery and candidate generation | [`generator.py`](improver/candidate_generation/generator.py), [`invent.py`](improver/invention_engine/invent.py) | Implemented |
 | Evaluation | [`evaluator.py`](improver/evaluation_engine/evaluator.py) | Implemented, synthetic tasks |
 | Selection | [`selector.py`](improver/adaptive_selection/selector.py) | Implemented |
-| Authorization | [`authorization.py`](improver/governance/authorization.py) | Local development only, with known gaps |
+| Authorization | [`authorization.py`](improver/governance/authorization.py) | Implemented: one local ledger. In development the program approves itself; production needs a signature by a pinned key |
 | Isolated execution | [`sandbox.py`](improver/invention_engine/sandbox.py), [`worker.py`](improver/invention_engine/worker.py) | Implemented on Linux, with a system-call deny-list |
-| Receipts and their verifier | [`security_profile.py`](improver/evaluation_engine/security_profile.py), [`receipt_verifier.py`](verification/receipt_verifier.py) | Implemented, unsigned by default |
-| Adoption | [`run_rsix.py`](run_rsix.py) | Implemented; its authorization is off by default |
-| Improving the search policy | [`self_modify.py`](improver/self_modification/self_modify.py) | Implemented; affected by a regression at `304c6e0` |
+| Receipts and their verifier | [`security_profile.py`](improver/evaluation_engine/security_profile.py), [`receipt_verifier.py`](verification/receipt_verifier.py) | Implemented, unsigned by default. [`ledger_verifier.py`](verification/ledger_verifier.py) checks a whole run |
+| Adoption | [`run_rsix.py`](run_rsix.py) | Implemented: own approval, one transaction, [crash-tested](evidence/rsix/stage20/STAGE20_31_PROCESS_AND_CRASH_MATRIX.md) |
+| Improving the search policy | [`self_modify.py`](improver/self_modification/self_modify.py) | Implemented; no evidence that it improves the search |
 | CAIN decision service, MCPGate, ClawX | none | **Not integrated** |
 
 ## What it can do
 
 - **Invent and vary strategies.** Six operators change parameters, and a grammar composes new small programs.
 - **Run untrusted candidates in isolation.** A syntax allow-list, then a separate process under Bubblewrap with no network, an unprivileged user, resource limits and a seccomp deny-list. If Bubblewrap is missing, the run is refused.
-- **Approve one execution at a time.** A durable SQLite ledger binds an approval to the candidate, task, policy, repository, commit and generation, and accepts it once.
-- **Leave checkable evidence.** Every evaluation makes a receipt with hashes that a separate program recalculates. At `304c6e0`, that program accepts receipts of invented programs and wrongly refuses those of parameter candidates.
+- **Approve one execution at a time.** A durable SQLite ledger binds an approval to the candidate, tasks, policy, repository, commit, generation and ledger, and accepts it once.
+- **Adopt only with verified evidence.** An adoption needs two checked receipts that show a gain, plus its own approval. All of it is committed together or not at all.
+- **Leave checkable evidence.** Every evaluation makes a receipt with hashes that a separate program recalculates.
 
 ## Evidence
 
@@ -62,23 +64,31 @@ Start at the **[Public Evidence Center](evidence/rsix/README.md)**.
 
 | Stage | What is there | State |
 |---|---|---|
+| [20.31](evidence/rsix/stage20/STAGE20_31_FINAL_REPORT.md) | Adoption transaction, crash matrix, two complete run ledgers, engine comparison | This branch |
 | [20.26](evidence/rsix/stage20/stage20.26-authorization-ledger/README.md) | Authorization ledger, execution gate, replay protection, and ten demonstrated gaps | Published in `304c6e0` |
 | [20.25](evidence/rsix/stage20/stage20.25-receipt-provenance/README.md) | Receipt provenance, verifier, sandbox and governance tests, threat model | Published in `a7b7138` |
-| [20.24](evidence/rsix/stage20/stage20.24-checkpoint/README.md) | Original governance checkpoint `d021ae5`: bundle, patch, raw results | **Preserved historical checkpoint. NOT INTEGRATED** |
+| [20.24](evidence/rsix/stage20/stage20.24-checkpoint/README.md) | Original governance checkpoint `d021ae5`: bundle, patch, raw results | **Preserved historical checkpoint, not merged**; [decision for each file](evidence/rsix/stage20/STAGE20_31_CHECKPOINT_RECONCILIATION.md) |
 
 [Release document](evidence/rsix/stage20/PUBLIC_EVIDENCE_RELEASE.md) · [Inventory with SHA-256 and commit for every file](evidence/rsix/stage20/evidence_inventory.json) · [Corrections](evidence/rsix/stage20/ERRATA.md) · [Claim registry](evidence/claim_registry.json)
 
 ## Reproduce
 
-**Check this release** (Linux, Python 3.12 or newer, Git, about one minute):
+**Check this release** (Linux, Python 3.12 or newer, Git, about three minutes; the sandbox tests also need root and Bubblewrap, and are skipped without them):
 
 ```bash
-git clone -b stage20.27-verified-evidence-release https://github.com/cainstudio/cain-42-rsi-x
+git clone -b stage20.31-durable-adoption-transaction https://github.com/cainstudio/cain-42-rsi-x
 cd cain-42-rsi-x
 python3 -m pip install pytest==9.1.1
 python3 -B evidence/validate_registry.py
 python3 -B -m pytest -q -p no:cacheprovider tests
 bash quick_verify.sh --commit "$(git rev-parse HEAD)"
+```
+
+**Run the loop yourself** (as root, about four minutes, in a new folder):
+
+```bash
+python3 -B run_rsix.py run --approver local-dev --out /tmp/rsix-run
+python3 -B verification/ledger_verifier.py /tmp/rsix-run/governance/ledger_export.json
 ```
 
 **Rerun the published experiments** (from `main`, the audited commit; about 30 seconds). It deletes the outputs from a working copy, runs both campaigns again and compares every file byte for byte:
@@ -98,6 +108,8 @@ Use a full clone, because pins are checked against their commits. Passing shows 
 | Can that gain be trusted? | Not yet. [A later analysis](https://github.com/cainstudio/cain-42-rsi-x/tree/campaign-governed-rsi-stage11-2026-12-21/experiments/stage_11) found that scores depend on a candidate's name, so it must be measured again |
 | Did the improver get better at improving? | **Not supported.** +0.00525 [-0.0206, 0.0309] over 30 episodes, and [the earlier results do not support it either](experiments/second_order_correction_2026-12-23/README.md) |
 | Did a larger preregistered test show it? | **No.** Stage 13 met [3 of 9 criteria](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage13-2026-12-21/experiments/stage_13/evidence/main_1fe732d/REPORT.md); inheritance did not raise the rate of improvement |
+| Does the new search engine end better? | **Not shown.** +0.0089 [-0.0017, 0.0195] over 24 lineages. It is faster at first: +0.0725 [0.0380, 0.1070] after one generation ([comparison](evidence/rsix/stage20/stage20.31-adoption-transaction/engine-comparison/README.md)) |
+| Is there room left on these tasks? | Hardly. A hand-written planner reaches 0.641, the engines 0.609 and 0.618 (exploratory) |
 | Why does improvement stop? | [Stage 14](https://github.com/cainstudio/cain-42-rsi-x/blob/campaign-governed-rsi-stage14-2026-12-21/experiments/stage_14/STAGE_14_DIAGNOSTIC_REPORT.md): after the first gain, a genuine improvement per generation fell from 0.47 to 0.003 (exploratory) |
 
 These are different things, and only the first two have any support here: a working loop, a measured gain, a reproducible advantage, an improver that improves, gains that carry over generations, governed adoption, and independently replicated scientific RSI.
@@ -105,10 +117,11 @@ These are different things, and only the first two have any support here: a work
 ## Limits
 
 - **Synthetic tasks only.** Nothing here shows a gain on real problems.
-- **Governance is local.** The program issues its own approvals. No independent approver exists, and ten gaps are demonstrated.
-- **Not atomic, not crash-tested.** Receipts are not bound to adoption in one transaction. Concurrent processes and crash recovery are not tested for this ledger.
+- **Governance is local.** In the published runs the program approved itself. Production mode needs an outside signature, but no complete run with an outside approver exists.
+- **Not exactly-once.** A worker killed before its receipt leaves an unknown outcome, and the ledger says so. A stopped run is not resumed.
+- **The ledger file is not protected from its owner.** Whoever can write it can replace it or put back an older copy.
 - **No trust anchor.** Receipts are unsigned by default. A hash shows that something changed, not who made it.
-- **The sandbox is one layer.** Its system-call filter is a deny-list, nothing attests the host or kernel, and one probe of a candidate runs outside the isolated worker.
+- **The sandbox is one layer.** Its system-call filter is a deny-list, nothing attests the host or kernel.
 
 More: [limitations](LIMITATIONS.md) · [threat model](SECURITY_THREAT_MODEL.md) · [controls](SECURITY_CONTROLS.md) · [governance](GOVERNANCE_MODEL.md)
 

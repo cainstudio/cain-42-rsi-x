@@ -42,6 +42,23 @@ python3 verification/receipt_verifier.py /tmp/receipt.json     # receipt_hash_mi
 unset RSIX_LOCAL_DEV_AUTOAUTH RSIX_LOCAL_AUTH_LEDGER RSIX_COMMIT
 ```
 
+## Stage 20.31
+
+Needs Linux, root, Bubblewrap, libseccomp and a clean clone. The sandbox tests are skipped without root unless `RSIX_REQUIRE_SANDBOX=1` makes that a failure.
+
+```bash
+git clone -b stage20.31-durable-adoption-transaction https://github.com/cainstudio/cain-42-rsi-x && cd cain-42-rsi-x
+RSIX_REQUIRE_SANDBOX=1 python3 -B -m pytest -q -p no:cacheprovider tests
+D=evidence/rsix/stage20/stage20.31-adoption-transaction
+python3 -B verification/ledger_verifier.py $D/legacy-run-ledger.json.gz     # recorded runs
+python3 -B verification/ledger_verifier.py $D/race-run-ledger.json.gz
+python3 -B run_rsix.py run --approver local-dev --out /tmp/rsix-run         # a new run, about 4 minutes
+python3 -B verification/ledger_verifier.py /tmp/rsix-run/governance/ledger_export.json
+python3 -B run_rsix.py recover --approver local-dev --out /tmp/rsix-run     # safe at any time
+```
+
+Where to attack: approve something without the key in production, use one approval twice, adopt with a receipt of something else, kill a run and find a state that `recover` does not explain, or change an exported ledger so that the verifier still accepts it.
+
 ## 3. Inspect the checkpoint
 
 ```bash
@@ -53,6 +70,8 @@ git merge-base --is-ancestor review/stage20.24 HEAD || echo "not integrated"
 ```
 
 ## 4. Run the loop
+
+This section is about the older commit `304c6e0`; check it out first. For the present code see [Stage 20.31](#stage-2031).
 
 At `304c6e0` a default run stops at the first invented program. With this workaround it finishes in about a minute. **Never use `--out .`: it overwrites the frozen evidence.**
 

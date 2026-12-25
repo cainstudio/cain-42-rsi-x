@@ -1,6 +1,6 @@
 # Stage 20.24 governance checkpoint: PRESERVED, NOT INTEGRATED
 
-Commit `d021ae5093d4d2aaa34885798abf5e8d5661ae46` was developed next to the published branch and never merged into it. It is kept here so that the work can be read, rerun and, later, reconciled. Nothing on the published branch runs it.
+Commit `d021ae5093d4d2aaa34885798abf5e8d5661ae46` was developed next to the published branch and never merged into it. It is kept here so that the work can be read, rerun and, later, reconciled. It was never merged. Since Stage 20.31, parts of it are used after a [decision for each file](../STAGE20_31_CHECKPOINT_RECONCILIATION.md).
 
 | Item | Value |
 |---|---|

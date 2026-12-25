@@ -1,5 +1,8 @@
 # RSI-X Governance Model (actual vs target)
 
+## Since Stage 20.31
+Execution and adoption each need their own registered one-time approval in one durable ledger. Adoption is one transaction bound to two verified receipts. [Specification](evidence/rsix/stage20/STAGE20_31_TRANSACTION_SPEC.md) · [entry points](evidence/rsix/stage20/STAGE20_31_ENTRYPOINT_INVENTORY.md). The controls below still apply as well.
+
 ## Actual implemented governance (this repo)
 The current system is a local research harness with **local adoption invariants**, not a CAIN-authorized MCPGate-governed production loop.
 
@@ -19,11 +22,11 @@ The directive's target loop is:
 |---|---|---|
 | Agent proposal identity object | PARTIAL | candidate IDs/hashes exist; no signed proposal actor |
 | CAIN governance service | NOT IMPLEMENTED | no CAIN component in repo |
-| Authorization object / one-time approvals | PARTIAL, local development only (since Stage 20.26) | `improver/governance/authorization.py`; [known gaps](evidence/rsix/stage20/stage20.26-authorization-ledger/README.md) |
+| Authorization object / one-time approvals | IMPLEMENTED locally; self-approved in development, signed by a pinned key in production | `improver/governance/authorization.py` |
 | MCPGate enforcement | NOT IMPLEMENTED | no MCPGate integration point |
 | Isolated execution | IMPLEMENTED (local) | bwrap+seccomp+rlimits+AST sandbox; host limits disclosed |
 | Independent verification | PARTIAL | offline verifier + receipt verifier; same-repo verifier, not external |
-| Governed adoption/rejection | PARTIAL (local invariants) | no external authorizer; local holdout/meta rules only |
+| Governed adoption/rejection | IMPLEMENTED locally (Stage 20.31), no external authorizer yet | one transaction, `commit_adoption` |
 | Generational lineage | IMPLEMENTED (experiment artifacts) | G0-G5 lineage manifests in evidence bundle |
 | Receipt creation | IMPLEMENTED | hash-bound receipts + verifier; local-dev signature only |
 | CLAWX evidence preservation | NOT IMPLEMENTED | no CLAWX integration in repo |

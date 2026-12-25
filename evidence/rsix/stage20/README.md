@@ -5,9 +5,17 @@
 | [PUBLIC_EVIDENCE_RELEASE.md](PUBLIC_EVIDENCE_RELEASE.md) | What was built, what was checked, what is not established |
 | [INDEPENDENT_REVIEW_GUIDE.md](INDEPENDENT_REVIEW_GUIDE.md) | Commands to repeat the checks, and where to attack |
 | [evidence_inventory.json](evidence_inventory.json) | Every artifact with SHA-256, commit, check, result and limits |
+| **[STAGE20_31_FINAL_REPORT.md](STAGE20_31_FINAL_REPORT.md)** | **Current increment: result, guarantees, limits** |
+| [STAGE20_31_TRANSACTION_SPEC.md](STAGE20_31_TRANSACTION_SPEC.md) | States, transaction, recovery |
+| [STAGE20_31_PROCESS_AND_CRASH_MATRIX.md](STAGE20_31_PROCESS_AND_CRASH_MATRIX.md) | Measured results of competing and killed processes |
+| [STAGE20_31_ENTRYPOINT_INVENTORY.md](STAGE20_31_ENTRYPOINT_INVENTORY.md) | Every way to execute or adopt |
+| [STAGE20_31_CHECKPOINT_RECONCILIATION.md](STAGE20_31_CHECKPOINT_RECONCILIATION.md) | Decision for each checkpoint file |
+| [STAGE20_31_IMPROVEMENT_LEDGER.md](STAGE20_31_IMPROVEMENT_LEDGER.md) | Done, weak, risky, next |
+| [stage20.31-adoption-transaction/](stage20.31-adoption-transaction) | Two complete run ledgers, raw matrix, engine comparison |
+| [Stage 20.28](STAGE20_28_CHECKPOINT_RECONCILIATION.md) and [Stage 20.30](STAGE20_30_FINAL_REPORT.md) records | As published; superseded by Stage 20.31 where they differ |
 | [ERRATA.md](ERRATA.md) | Errors in earlier published records, and their corrections |
-| [STAGE20_27_PUBLICATION_REPORT.md](STAGE20_27_PUBLICATION_REPORT.md) | This publication: branch, commits, CI |
-| [stage20.24-checkpoint/](stage20.24-checkpoint/README.md) | Preserved historical checkpoint, **NOT INTEGRATED** |
+| [STAGE20_27_PUBLICATION_REPORT.md](STAGE20_27_PUBLICATION_REPORT.md) | Stage 20.27: branch, commit, CI |
+| [stage20.24-checkpoint/](stage20.24-checkpoint/README.md) | Preserved historical checkpoint, **NOT MERGED**; parts were taken over in Stage 20.31 |
 | [stage20.25-receipt-provenance/](stage20.25-receipt-provenance/README.md) | Receipt provenance |
 | [stage20.26-authorization-ledger/](stage20.26-authorization-ledger/README.md) | Local authorization ledger and its known gaps |
 | [stage20.27-publication/results/](stage20.27-publication/results) | Logs of the checks behind this release, failures included |

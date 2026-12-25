@@ -28,7 +28,11 @@ This document describes the **actual** threat model for the existing RSI-X resea
 | Receipt tampering / field substitution | canonical SHA256 hash binding + verifier recomputation | IMPLEMENTED/TESTED |
 | False isolation claim in receipt | verifier checks profile satisfaction + controls consistency | IMPLEMENTED/TESTED |
 | Replay/duplicate receipt acceptance as new truth | receipt_id/hash recorded; a local ledger refuses duplicates since Stage 20.26; no global one | PARTIAL (detection primitives only) |
-| Self-authorization / unauthorized adoption | no CAIN/MCPGate authorization service exists in this codebase; the local Stage 20.26 ledger lets the runner approve itself; run_rsix enforces local adoption invariants only | OPEN (major gap vs directive target) |
+| Self-authorization / unauthorized adoption | separate one-time approvals for execution and adoption; signed by a pinned key in production | IMPLEMENTED/TESTED locally; development mode approves itself; no CAIN/MCPGate service |
+| Crash or competing processes during adoption | one transaction, compare-and-swap on the parent, recovery | IMPLEMENTED/TESTED ([matrix](evidence/rsix/stage20/STAGE20_31_PROCESS_AND_CRASH_MATRIX.md)) |
+| Ledger file replaced, or an older copy put back | compare the history head with a copy kept elsewhere | PARTIAL: detection only, and only with that copy |
+| Candidate learns the answers | answers stay in the parent process | IMPLEMENTED/TESTED |
+| Program code in the same Python process bypasses the ledger | none possible inside one process; the ledger refuses the result | ACCEPTED LIMIT |
 | Evaluator compromise | verifier checks evidence hashes; no independent signed attestation/trust anchor | PARTIAL |
 | Host/kernel compromise | out of scope | NOT MITIGATED |
 
