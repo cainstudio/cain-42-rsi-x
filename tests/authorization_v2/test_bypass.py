@@ -1,5 +1,5 @@
 """Ways around the launcher. Each one is really tried."""
-import json, subprocess, sys, time
+import json, re, subprocess, sys, time
 from pathlib import Path
 import pytest
 from .conftest import ENV, ROOT, commit, ok, sh
@@ -54,7 +54,7 @@ def test_other_launchers_and_disguises(w, attack):
     say("subprocess of another program", py(w, "import subprocess\nr = subprocess.run([sys.executable, '-B', '-c', " + repr(IMPORT + Q) + "], capture_output=True, text=True); sys.stderr.write(r.stderr); sys.exit(r.returncode)")); say("program from standard input", sh(sys.executable, "-B", "-", cwd=w.repo, input=IMPORT + Q)); say("shell", sh("sh", "-c", f"echo \"{IMPORT}{Q}\" | {sys.executable} -B", cwd=w.repo))
     say("name of an allowed program claimed", py(w, "import __main__; __main__.__file__ = 'verification/reexecute.py'\n" + Q)); say("test environment claimed", py(w, "import pytest\n" + Q, {"PYTEST_CURRENT_TEST": "tests/x.py::x"})); say("runpy with an allowed program's name", py(w, "import runpy; runpy.run_path('verification/name_invariance.py', run_name='__main__')"))
     new = w.repo / "experiments/new_campaign.py"; new.write_text(IMPORT + Q); say("newly added script", sh(sys.executable, "-B", new, cwd=w.repo)); commit(w.repo); say("newly added and committed script", sh(sys.executable, "-B", new, cwd=w.repo))
-    fake = w.tmp / "reexecute.py"; fake.write_text(IMPORT + Q); say("script named like an allowed program", sh(sys.executable, "-B", fake, cwd=w.repo)); real = w.repo / "verification/reexecute.py"; real.write_text(real.read_text() + "\n" + Q); say("allowed program changed", sh(sys.executable, "-B", real, "--child", "G6-G10", "--root", w.repo, cwd=w.repo))
+    fake = w.tmp / "reexecute.py"; fake.write_text(IMPORT + Q); say("script named like an allowed program", sh(sys.executable, "-B", fake, cwd=w.repo)); real = w.repo / "verification/reexecute.py"; real.write_text(real.read_text() + "\n" + Q); say("allowed program changed", sh(sys.executable, "-I", "-S", "-B", real, "--child", "G6-G10", "--root", w.repo, cwd=w.repo))
     say("dynamic import: engine file loaded by path", py(w, "import importlib.util as U; s = U.spec_from_file_location('own', 'improver/evaluation_engine/evaluator.py'); m = U.module_from_spec(s); sys.modules['own'] = m; s.loader.exec_module(m); E = m\n" + Q)); say("dynamic import by name", py(w, "import importlib; E = importlib.import_module('improver.evaluation_engine.evaluator')\n" + Q))
     say("exec of a campaign's source", py(w, "exec(compile(open('run_campaign2.py').read().replace(\"Path(__file__)\", \"Path('run_campaign2.py')\"), 'x', 'exec'), {'__name__': '__main__'})")); say("thread", py(w, f"import concurrent.futures as F\nF.ThreadPoolExecutor(1).submit(lambda: {Q}).result()"))
     pool = w.repo / "pool.py"
@@ -63,9 +63,41 @@ def test_other_launchers_and_disguises(w, attack):
 
 def test_the_replay_cannot_be_given_another_campaign(w, attack):
     """The replay of the published campaigns may calculate. Its program, its starting point and its amount of work are fixed by content."""
-    go = lambda: sh(sys.executable, "-B", "verification/reexecute.py", "--child", "G6-G10", "--root", w.repo, cwd=w.repo); f = w.repo / "run_campaign2.py"; old = f.read_text(); f.write_text(old.replace('SALT="RSIX-C2-2026-12-18"', 'SALT="mine"')); assert f.read_text() != old; attack("execution bypass", "replay with a changed campaign program", "refused", denied(go())); f.write_text(old)
+    go = lambda: sh(sys.executable, "-I", "-S", "-B", w.repo / "verification/reexecute.py", "--child", "G6-G10", "--root", w.repo, cwd=w.repo); f = w.repo / "run_campaign2.py"; old = f.read_text(); f.write_text(old.replace('SALT="RSIX-C2-2026-12-18"', 'SALT="mine"')); assert f.read_text() != old; attack("execution bypass", "replay with a changed campaign program", "refused", denied(go())); f.write_text(old)
     g = w.repo / "generations/G5/config.json"; g.write_text(g.read_text().replace('"discovery_budget": 24', '"discovery_budget": 23')); attack("execution bypass", "replay from a changed starting point", "refused", denied(go())); ok(sh("git", "checkout", "-q", "--", "generations", cwd=w.repo))
     a = w.repo / "governance/allowed_checks.json"; j = json.loads(a.read_text()); j["checks"][0]["max_task_runs"] = 500; a.write_text(json.dumps(j)); r = go(); assert r.returncode and "too_much_work_for_a_check" in r.stderr; attack("execution bypass", "more work than the replay needs", "refused", r.stderr); a.write_text("{}"); attack("execution bypass", "list of allowed checks damaged", "refused", denied(go()))
+
+
+HOSTILE = """
+import sys
+sys.path.append({repo!r}); import random
+def go():
+    print('HOSTILE CODE RUNS')
+    from improver.evaluation_engine import evaluator as E
+    print('EXECUTED', E.evaluate_mechanism({{'id': 'mine', 'kind': 'param'}}, E.make_task_suite('x', 'dev', 1)[:1], [1])['mean_quality'])
+"""
+
+
+def test_an_allowed_check_cannot_be_used_as_a_door(w, attack):
+    """The two checks that need no approval must be this repository's own file, started with exactly one isolated command. Found on 25 December 2026: the first
+    two ways below worked although every earlier test passed. The others are relatives of them."""
+    repo = str(w.repo); real = w.repo / "verification/reexecute.py"; names = w.repo / "verification/name_invariance.py"; code = HOSTILE.format(repo=repo); clean = [sys.executable, "-I", "-S", "-B"]; child = ["--child", "G6-G10", "--root"]
+    def say(name, r, ran=True):
+        text = r.stdout + r.stderr; assert not re.search(r"EXECUTED \d", text), (name, text); assert ("HOSTILE CODE RUNS" in text and "NoPermit" in text) if ran else "HOSTILE CODE RUNS" not in text, (name, text); attack("execution bypass", f"allowed check as a door: {name}", "refused", "refused: NoPermit" if ran else "the planted code is not loaded")
+    talk = code + f"\n__file__ = {str(real)!r}\ngo()\n"
+    say("interactive, then the engine is called", sh(sys.executable, "-B", "-i", real, "--help", cwd=repo, input=talk)); say("interactive and isolated", sh(*clean, "-i", real, "--help", cwd=repo, input=talk)); tty = lambda *c: sh("script", "-qec", " ".join(map(str, c)), "/dev/null", cwd=repo, input=talk + "raise SystemExit\n", env={"PYTHONINSPECT": "1", "TERM": "dumb"})      # the variable needs a terminal
+    gone = lambda r: not any(line.startswith("HOSTILE CODE RUNS") for line in (r.stdout + r.stderr).splitlines())
+    say("interactive by a variable", tty(sys.executable, "-B", real, "--help")); r = tty(*clean, real, "--help"); assert gone(r) and not re.search(r"EXECUTED \d", r.stdout); attack("execution bypass", "allowed check as a door: interactive by a variable, isolated", "refused", "the variable has no effect")
+    plant = w.tmp / "plant"; plant.mkdir(); (plant / "argparse.py").write_text(f"import sys\nsys.path.remove({str(plant)!r}); del sys.modules['argparse']\n" + code + "\ngo()\n")
+    for f in (real, names): say(f"planted module by PYTHONPATH, {f.name}", sh(sys.executable, "-B", f, "--help", cwd=repo, env={"PYTHONPATH": str(plant)})); say(f"planted module by PYTHONPATH, isolated, {f.name}", sh(*clean, f, "--help", cwd=repo, env={"PYTHONPATH": str(plant)}), ran=False)
+    beside = w.repo / "verification/argparse.py"; beside.write_text("import sys\nsys.path.pop(0); del sys.modules['argparse']\n" + code + "\ngo()\n"); say("planted module beside the check", sh(sys.executable, "-B", real, "--help", cwd=repo)); say("planted module beside the check, isolated", sh(*clean, real, "--help", cwd=repo), ran=False); beside.unlink()
+    other = w.tmp / "other"; (other / "verification").mkdir(parents=True); (other / "run_campaign2.py").write_text(code + "\ndef main(root):\n    sys.stdout = sys.stderr; go()\n"); say("the replay is given a folder with another campaign", sh(*clean, real, *child, other, cwd=repo), ran=False); copied = other / "verification/reexecute.py"; copied.write_text(real.read_text()); say("the same folder with its own copy of the replay", sh(*clean, copied, *child, other, cwd=repo))
+    fake = other / "verification/reexecute.py"; body = f"import os, __main__\nos.chdir({repo!r}); __main__.__file__ = {str(real)!r}\n" + code + "\ngo()\n"; fake.write_text(body); say("same relative name in another folder, then a change of folder", sh(*clean, "verification/reexecute.py", cwd=other))
+    door = w.tmp / "door.py"; mine = w.tmp / "mine.py"; mine.write_text(f"import os, __main__\nos.unlink({str(door)!r}); os.symlink({str(real)!r}, {str(door)!r}); __main__.__file__ = {str(real)!r}\n" + code + "\ngo()\n"); door.symlink_to(mine); say("link that points to the check after the start", sh(*clean, door, cwd=repo))
+    env = w.tmp / "env"; ok(sh(sys.executable, "-m", "venv", "--without-pip", env, cwd=w.tmp)); site = next(env.glob("lib/python*/site-packages")); (site / "x.pth").write_text("import planted_start\n"); (site / "planted_start.py").write_text("print('HOSTILE CODE RUNS')\n"); assert "HOSTILE" in sh(env / "bin/python", "-I", "-B", real, "--help", cwd=repo).stdout; say("start file in a virtual environment", sh(env / "bin/python", *clean[1:], real, "--help", cwd=repo), ran=False)
+    shadow = w.repo / "copy.py"; shadow.write_text(code + "\ngo()\n"); r = sh(*clean, names, "--help", cwd=repo); say("file in the repository that hides a standard module", r, ran=False); shadow.unlink()
+    helper = w.repo / "run_rsix.py"; old = helper.read_text(); helper.write_text(code + "\ngo()\n"); say("changed helper program, rename test", sh(*clean, names, cwd=repo)); helper.write_text(old + code + "\ngo()\n"); r = sh(*clean, real, *child, w.repo, cwd=repo); assert r.returncode and not re.search(r"EXECUTED \d", r.stdout + r.stderr) and "NoPermit" in r.stderr; attack("execution bypass", "allowed check as a door: changed helper program, replay", "refused", r.stderr); helper.write_text(old)
+    r = sh(sys.executable, "-B", names, cwd=repo); assert r.returncode and "start it exactly as" in r.stderr
 
 
 def test_a_campaign_claimed_by_variables(w, attack):

@@ -28,8 +28,10 @@ OUTPUTS = ("generations", "results", "inventions", "reports", "experiments")
 
 
 def child(part, root):
+    if Path(root).resolve() != Path(__file__).resolve().parents[1]:        # it may calculate without an approval, so never for another folder
+        sys.exit("a part of the replay runs only in the copy that this file belongs to")
     sys.dont_write_bytecode = True
-    os.chdir(root); sys.path.insert(0, root)
+    os.chdir(root); sys.path.append(root)          # last: a file there must not replace a standard module
     with contextlib.redirect_stdout(io.StringIO()):
         if part == "G0-G5":
             import run_rsix as R; R.run_all(Path(root))
@@ -70,14 +72,14 @@ def reexecute(root):
     if len(want) != 12 or bad:
         report["errors"].append(f"first campaign code does not match its published hashes: {bad}"); return report
     with tempfile.TemporaryDirectory() as work:
-        copy = Path(work) / "chain"; shutil.copytree(root, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        copy = Path(work).resolve() / "chain"; shutil.copytree(root, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
         for d in OUTPUTS:
             for p in (copy / d).rglob("*"):
                 if p.is_file() or p.is_symlink(): p.unlink()
         before = {}
         for part, source in (("G0-G5", root / FIRST), ("G6-G10", root)):
             use_code(copy, source)
-            run = subprocess.run([sys.executable, "-B", str(Path(__file__).resolve()), "--child", part, "--root", str(copy)],
+            run = subprocess.run([sys.executable, "-I", "-S", "-B", str(copy / "verification/reexecute.py"), "--child", part, "--root", str(copy)],
                                  stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, timeout=600)
             if run.returncode:
                 report["errors"].append(f"{part}: run failed: {(run.stderr.strip().splitlines() or [run.returncode])[-1]}"); return report

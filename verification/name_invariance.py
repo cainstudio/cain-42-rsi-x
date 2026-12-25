@@ -14,11 +14,13 @@ problem), different policies and mechanisms get different values, and the tasks 
 
 It says nothing about selection bias, the winner's curse, or whether an improvement is real. It changes no published result: the published
 measurement stays the default. Exit code 0 only if everything holds. `--raw FILE` writes every score.
+
+    python3 -I -S -B "$PWD/verification/name_invariance.py"          only this way: without an approval, no other start is accepted
 """
 import argparse, hashlib, json, platform, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.append(str(ROOT))          # last: a file there must not replace a standard module
 from improver.evaluation_engine import evaluator as E
 from improver.invention_engine.invent import GRAMMAR
 from run_rsix import BASELINE_MECHANISM, baseline_policy

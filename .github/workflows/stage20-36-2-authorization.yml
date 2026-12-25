@@ -22,10 +22,10 @@ jobs:
         run: |
           python3 -B scripts/check_execution_paths.py
           python3 -B scripts/update_allowed_checks.py --check
-          python3 -B verification/name_invariance.py --raw "$RUNNER_TEMP/rename.json"
+          python3 -I -S -B "$PWD/verification/name_invariance.py" --raw "$RUNNER_TEMP/rename.json"
       - name: Pinned release files and earlier forgery tests
         run: |
-          python3 -B verification/verify_release.py --manifest-sha256 436eea7fe823bfca59cda65ba4233535580b4f5250879c2281e605540340476e
+          python3 -B verification/verify_release.py --manifest-sha256 959e6a8b2dbd70b381abc14828c87be5926ea1128100f2375eb7e5c3dd33d29f
           python3 -B -m unittest discover -s verification -p 'test_*.py' -v
       - name: Published campaigns repeated byte for byte, and evidence forgeries
         run: bash quick_verify.sh --commit "$(git rev-parse HEAD)"

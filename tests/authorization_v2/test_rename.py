@@ -10,11 +10,11 @@ TRICKS = {"mechanism name back in the seed": (EVAL, NAMED, '_rng(NEUTRAL, "eval"
           "published measurement made neutral too": (EVAL, "    if naming:\n        policy = without_name(policy)", "    naming = NEUTRAL\n    if naming:\n        policy = without_name(policy)")}
 
 
-def go(w): r = sh(sys.executable, "-B", "verification/name_invariance.py", cwd=w.repo); return r, json.loads(r.stdout) if r.stdout.strip() else {}
+def go(w): r = sh(sys.executable, "-I", "-S", "-B", w.repo / "verification/name_invariance.py", cwd=w.repo); return r, json.loads(r.stdout) if r.stdout.strip() else {}
 
 
 def test_exact_zero(w, attack):
-    raw = w.tmp / "raw.json"; r = sh(sys.executable, "-B", "verification/name_invariance.py", "--raw", raw, cwd=w.repo); out = json.loads(ok(r)); rows = json.loads(raw.read_text())["rows"]; neutral = [x for x in rows if x["measurement"] != "published"]
+    raw = w.tmp / "raw.json"; r = sh(sys.executable, "-I", "-S", "-B", w.repo / "verification/name_invariance.py", "--raw", raw, cwd=w.repo); out = json.loads(ok(r)); rows = json.loads(raw.read_text())["rows"]; neutral = [x for x in rows if x["measurement"] != "published"]
     assert out["rename_delta"] == 0.0 and out["cases"] == out["expected_cases"] == len(neutral) == 176 and all(x["original"] == x["renamed"] for x in neutral) and out["published_measurement_policy_delta"] > .01; attack("rename", "176 renamings, compared bit for bit", "rename_delta == 0.0", out["rename_delta"])
 
 

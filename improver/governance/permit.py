@@ -5,11 +5,12 @@ Every function of the engine that generates or evaluates starts with `require()`
   1. This process belongs to a campaign that scripts/campaign_run.py started. A variable only says where to look. The ledger is read again, its
      history is checked, the approver's signature is checked with the key in governance/trust.json, the start must still be open, the launcher
      must be alive and above this process, and the running program must be the approved one.
-  2. The started file is, by its SHA-256, one of the checks in governance/allowed_checks.json: the replay of the two published campaigns and the
-     rename test. The files they depend on are fixed there too, and so is the largest amount of work.
+  2. The process is one of the two checks in governance/allowed_checks.json: the replay of the two published campaigns and the rename test. It must be
+     this repository's own file, with the SHA-256 given there, started with exactly `python -I -S -B <full path>`: not interactive, no variables, no
+     start files, no planted modules. The files the checks depend on are fixed there too, and so is the largest amount of work.
 
 There is no variable, argument or test setting that turns this off. Not covered: code that changes these files, replaces this module in memory or
-brings an engine of its own. Such a run has no receipt that verification/campaign_receipt_verifier.py accepts.
+brings an engine, a Python or a system library of its own. Such a run has no receipt that verification/campaign_receipt_verifier.py accepts.
 """
 from __future__ import annotations
 import fcntl, hashlib, json, multiprocessing, os, sqlite3, sys
@@ -101,15 +102,18 @@ def _campaign():
 
 
 def _allowed_check():
-    path = program(); sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+    """The words of the start are compared as the kernel has them. Nothing is resolved: a relative name or a link could mean another file by now."""
+    path = program(); sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest(); hint = ""
     try:
-        mine = sha(path) if path else None
+        words = Path("/proc/self/cmdline").read_bytes().decode().split("\0")[1:5]
         for check in json.loads((ROOT / "governance/allowed_checks.json").read_text())["checks"]:
-            if check["sha256"] == mine and all(sha(ROOT / n) == h for n, h in check["needs"].items()):
+            mine = ROOT / check["program"]
+            if path == mine and words != ["-I", "-S", "-B", str(mine)]: hint = f": start it exactly as: python3 -I -S -B {mine}"
+            elif path == mine and sha(mine) == check["sha256"] and all(sha(ROOT / n) == h for n, h in check["needs"].items()):
                 return {"limit": check["max_task_runs"], "used": 0}
     except (OSError, ValueError, KeyError, TypeError):
         pass
-    raise NoPermit(f"no_campaign_without_authorization:{path.name if path else 'no program file'}: start campaigns with scripts/campaign_run.py")
+    raise NoPermit(f"no_campaign_without_authorization:{path.name if path else 'no program file'}{hint}: start campaigns with scripts/campaign_run.py")
 
 
 def _find():

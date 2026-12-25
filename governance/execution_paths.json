@@ -28,9 +28,9 @@
    "found": {
     "kind": "workflow",
     "starts": [
+     "PWD/verification/name_invariance.py",
      "scripts/check_execution_paths.py",
      "scripts/update_allowed_checks.py",
-     "verification/name_invariance.py",
      "verification/verify_release.py"
     ]
    }
