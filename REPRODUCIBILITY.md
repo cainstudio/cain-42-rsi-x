@@ -32,8 +32,10 @@ Expected: JSON reports with `"ok": true`.
 
 Baseline pipeline (G0-G5 + reports/stats):
 ```bash
-python3 run_rsix.py run --out .
+python3 -B run_rsix.py run --approver local-dev --out /tmp/rsix-run   # a new folder; never the checkout
+python3 -B verification/ledger_verifier.py /tmp/rsix-run/governance/ledger_export.json
 ```
+Since Stage 20.31 this needs Linux, root, Bubblewrap, libseccomp and a clean commit, and there is no default approver. `local-dev` means that the program approves itself. The published G0 to G5 numbers come from the first campaign's code: use `verification/reexecute.py`.
 
 Campaign 2 (G6-G10 + second-order/transfer/compounding campaign artifacts):
 ```bash

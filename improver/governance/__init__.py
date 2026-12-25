@@ -1,10 +1,13 @@
 from .authorization import (
+    ApprovalDenied,
     AuthorizationError,
     AuthorizationLedger,
-    ReceiptReplayError,
+    LocalDevApprover,
     ReceiptLedger,
-    issue_authorization,
-    validate_authorization,
+    ReceiptReplayError,
+    SignedApprover,
     authorization_hash,
-    consume_adoption_authorization,
+    issue_authorization,
+    make_proposal,
+    validate_authorization,
 )

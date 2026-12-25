@@ -9,9 +9,9 @@ sys.path.insert(0, str(ROOT))
 
 from improver.evaluation_engine.evaluator import evaluate_mechanism, make_task_suite, _task_spec_for_auth
 from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes
+from tests import lifecycle
 from improver.governance.authorization import (
     AuthorizationLedger, AuthorizationError, issue_authorization, validate_authorization,
-    consume_adoption_authorization,
 )
 
 
@@ -105,7 +105,7 @@ def test_expired_authorization_rejected(monkeypatch, tmp_path):
                        candidate_code_sha256=sha256_bytes(mech['code'].encode()),
                        task_spec_sha256=sha256_obj(_task_spec_for_auth(tasks,seeds)),
                        policy_sha256=sha256_obj({}), repo="cainstudio/cain-42-rsi-x", commit="deadbeef",
-                       generation=None, parent_generation=None, execution_id="x", consumed_by="test", now=2000)
+                       generation=None, parent_generation=None, execution_id="x", consumed_by="test")
 
 
 def test_candidate_substitution_rejected(tmp_path):
@@ -184,14 +184,15 @@ def test_execution_auth_cannot_be_used_for_adoption(tmp_path):
     auth = _mk_auth(mech=mech, tasks=tasks, seeds=seeds, action="EXECUTE_PROGRAM_CANDIDATE")
     ledger = AuthorizationLedger(tmp_path/"auth.db")
     ledger.register(auth)
-    with pytest.raises(AuthorizationError):
-        consume_adoption_authorization(
-            ledger=ledger, authorization=auth,
-            candidate_id=mech['id'], candidate_code_sha256=sha256_bytes(mech['code'].encode()),
-            task_spec_sha256=sha256_obj(_task_spec_for_auth(tasks,seeds)), policy_sha256=sha256_obj({}),
-            repo="cainstudio/cain-42-rsi-x", commit="deadbeef", generation=1, parent_generation=0,
-            execution_id="adopt-1",
-        )
+    # Stage 20.31: adoption goes through propose_adoption and commit_adoption only
+    ledger, digest, _ = lifecycle.pending(tmp_path / "adoption.db")
+    ledger.register(auth)
+    with pytest.raises(AuthorizationError, match="action_mismatch"):
+        ledger.commit_adoption(digest, auth, repo=lifecycle.REPO, commit=lifecycle.COMMIT)
+    assert ledger.incumbent("MECHANISM")["version"] == 0
+    adoption = _mk_auth(mech=mech, tasks=tasks, seeds=seeds, action="ADOPT_CANDIDATE")
+    with pytest.raises(AuthorizationError, match="adoption_requires_commit_adoption"):
+        ledger.begin_execution(adoption, execution_id="x", action="ADOPT_CANDIDATE", **adoption["scope"])
 
 
 def test_revoked_authorization_rejected(tmp_path):
@@ -208,3 +209,13 @@ def test_revoked_authorization_rejected(tmp_path):
                        task_spec_sha256=sha256_obj(_task_spec_for_auth(tasks,seeds)),
                        policy_sha256=sha256_obj({}), repo="cainstudio/cain-42-rsi-x", commit="deadbeef",
                        generation=None, parent_generation=None, execution_id="x", consumed_by="test")
+
+
+def test_production_mode_rejects_local_dev_autoauth(monkeypatch, tmp_path):
+    monkeypatch.setenv("RSIX_ENFORCE_AUTHORIZATION", "1")
+    monkeypatch.setenv("RSIX_PRODUCTION_MODE", "1")
+    monkeypatch.setenv("RSIX_LOCAL_DEV_AUTOAUTH", "1")
+    mech = _program_mech()
+    tasks = make_task_suite("auth-prod", "dev", per_domain=1, budget=8)
+    res = evaluate_mechanism(mech, tasks, seeds=[1], evaluator_commit="deadbeef")
+    assert any("production_mode_rejects_local_dev_autoauth" in str(e) for e in res.get("failure_reasons", []))

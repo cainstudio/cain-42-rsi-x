@@ -7,12 +7,10 @@ No ambient secrets, bounded resources, no network access by policy/env, fail clo
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
-import math
-import os
-import random
+import random  # noqa: F401  loaded before seccomp blocks opening files; run_choose_arm needs it
 import resource
-import signal
 import sys
 from pathlib import Path
 
@@ -21,176 +19,120 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from improver.invention_engine.sandbox import compile_program, run_choose_arm
+from improver.invention_engine.isolation import IsolationError, install
+
+REQUEST_LIMIT = 256 * 1024
 
 
-def _apply_limits(cpu_seconds: int, mem_mb: int, fsize_mb: int, nofile: int = 64, nproc: int = 64) -> None:
-    cpu_seconds = max(1, int(cpu_seconds))
-    resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds + 1))
-    mem_bytes = max(64, int(mem_mb)) * 1024 * 1024
-    for rname in ("RLIMIT_AS", "RLIMIT_DATA"):
-        r = getattr(resource, rname, None)
-        if r is not None:
-            try:
-                resource.setrlimit(r, (mem_bytes, mem_bytes))
-            except Exception:
-                pass
-    fbytes = max(1, int(fsize_mb)) * 1024 * 1024
-    try:
-        resource.setrlimit(resource.RLIMIT_FSIZE, (fbytes, fbytes))
-    except Exception:
-        pass
-    try:
-        resource.setrlimit(resource.RLIMIT_NOFILE, (nofile, nofile))
-    except Exception:
-        pass
-    r = getattr(resource, "RLIMIT_NPROC", None)
-    if r is not None:
-        try:
-            resource.setrlimit(r, (nproc, nproc))
-        except Exception:
-            pass
-    r = getattr(resource, "RLIMIT_CORE", None)
-    if r is not None:
-        try:
-            resource.setrlimit(r, (0, 0))
-        except Exception:
-            pass
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
 
 
-def _apply_seccomp(require: bool = False) -> dict:
-    """Apply a deny-list seccomp filter (defense in depth). Returns status dict."""
-    status = {"requested": True, "applied": False, "mode": "denylist_default_allow", "error": None}
-    try:
-        import ctypes, ctypes.util
-        libname = ctypes.util.find_library('seccomp')
-        if not libname:
-            raise RuntimeError('libseccomp_not_found')
-        lib = ctypes.CDLL(libname)
-        lib.seccomp_init.restype = ctypes.c_void_p
-        lib.seccomp_init.argtypes = [ctypes.c_uint32]
-        lib.seccomp_rule_add.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int, ctypes.c_uint]
-        lib.seccomp_load.argtypes = [ctypes.c_void_p]
-        lib.seccomp_load.restype = ctypes.c_int
-        lib.seccomp_release.argtypes = [ctypes.c_void_p]
-        lib.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]
-        lib.seccomp_syscall_resolve_name.restype = ctypes.c_int
+def strict_json(value):
+    def pairs(items):
+        result = {}
+        for key, item in items:
+            if key in result:
+                raise ValueError("duplicate_field")
+            result[key] = item
+        return result
 
-        SCMP_ACT_ALLOW = 0x7FFF0000
-        SCMP_ACT_ERRNO_EPERM = 0x00050000 | 1
-        ctx = lib.seccomp_init(SCMP_ACT_ALLOW)
-        if not ctx:
-            raise RuntimeError('seccomp_init_failed')
-        denied = [
-            b'socket', b'connect', b'bind', b'listen', b'accept', b'accept4',
-            b'sendto', b'sendmsg', b'sendmmsg', b'recvmsg', b'recvmmsg',
-            b'ptrace', b'process_vm_readv', b'process_vm_writev',
-            b'execve', b'execveat', b'fork', b'vfork', b'clone', b'clone3',
-            b'unshare', b'setns', b'mount', b'umount2', b'pivot_root', b'chroot',
-            b'reboot', b'kexec_load', b'kexec_file_load', b'init_module', b'finit_module', b'delete_module',
-            b'keyctl', b'add_key', b'request_key',
-        ]
-        denied_nrs = []
-        for name in denied:
-            nr = lib.seccomp_syscall_resolve_name(name)
-            if nr >= 0:
-                rc = lib.seccomp_rule_add(ctx, SCMP_ACT_ERRNO_EPERM, nr, 0)
-                if rc != 0:
-                    # non-fatal per syscall; continue
-                    pass
-                else:
-                    denied_nrs.append(int(nr))
-        libc = ctypes.CDLL(ctypes.util.find_library('c'))
-        PR_SET_NO_NEW_PRIVS = 38
-        if libc.prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) != 0:
-            raise RuntimeError('prctl_no_new_privs_failed')
-        rc = lib.seccomp_load(ctx)
-        lib.seccomp_release(ctx)
-        if rc != 0:
-            raise RuntimeError(f'seccomp_load_failed:{rc}')
-        status['applied'] = True
-        status['denied_syscall_count'] = len(denied_nrs)
-        return status
-    except Exception as e:
-        status['error'] = f"{type(e).__name__}:{e}"
-        if require:
-            raise
-        return status
+    def reject(_):
+        raise ValueError("nonfinite_value")
+
+    return json.loads(value, object_pairs_hook=pairs, parse_constant=reject)
 
 
-def _rng(*parts) -> random.Random:
-    import hashlib
-    h = hashlib.sha256("|".join(map(str, parts)).encode()).digest()
-    return random.Random(int.from_bytes(h[:8], "big"))
+LIMITS = {"RLIMIT_CPU": [10, 11], "RLIMIT_AS": [256 << 20] * 2, "RLIMIT_DATA": [256 << 20] * 2,
+          "RLIMIT_FSIZE": [16 << 20] * 2, "RLIMIT_NOFILE": [64, 64], "RLIMIT_NPROC": [64, 64],
+          "RLIMIT_CORE": [0, 0]}
 
 
-def _solve_one(task, code: str, seed: int, timeout_s: float):
-    rng = _rng("eval", task["uid"], seed, task.get("mechanism_id", ""))
-    budget = int(task["budget"])
-    n = int(task["n"])
-    qualities = list(task["qualities"])
-    noise = float(task["noise"])
-    used = {"n": 0}
+def _apply_limits():
+    measured = {}
+    for name, pair in LIMITS.items():
+        key = getattr(resource, name)
+        resource.setrlimit(key, pair)
+        measured[name] = list(resource.getrlimit(key))
+    if measured != LIMITS:
+        raise IsolationError("worker_resource_limits")
+    return measured
 
-    def pull(arm: int) -> float:
-        if used["n"] >= budget:
+
+def _ask(message):
+    """Send one line to the parent and read one line back."""
+    print(json.dumps(message, allow_nan=False), flush=True)
+    return strict_json(sys.stdin.buffer.readline(4096).decode("utf-8"))
+
+
+def _solve_one(index, task, code, timeout_s):
+    """Run the candidate on one task. The parent holds the task's values; this process only sees pull results."""
+    n, budget, used = task["n"], task["budget"], 0
+
+    def pull(arm):
+        nonlocal used
+        if type(arm) is not int or not 0 <= arm < n:
+            raise ValueError("invalid_arm")
+        if used >= budget:
             raise RuntimeError("BUDGET_EXCEEDED")
-        used["n"] += 1
-        q = qualities[int(arm)]
-        p = min(1.0, max(0.0, q + rng.uniform(-noise, noise) * 0.3))
-        return 1.0 if rng.random() < p else 0.0
+        used += 1
+        return float(_ask({"task": index, "pull": arm})["reward"])
 
-    fn = compile_program(code)
-    choice = run_choose_arm(fn, n_arms=n, budget=budget, pull=pull, rng_seed=rng.randrange(2**31), timeout_s=timeout_s)
-    choice = int(choice)
-    if not (0 <= choice < n):
-        choice = 0
-    q = qualities[choice]
-    best = max(qualities)
-    return {
-        "uid": task["uid"],
-        "domain": task["domain"],
-        "choice": choice,
-        "quality": q,
-        "best": best,
-        "regret": best - q,
-        "used": used["n"],
-        "budget": budget,
-        "normalized": q / best if best > 0 else 0.0,
-    }
+    choice = run_choose_arm(compile_program(code), n_arms=n, budget=budget, pull=pull, rng_seed=task["rng_seed"],
+                            timeout_s=timeout_s)
+    if type(choice) is not int or not 0 <= choice < n:
+        raise ValueError("invalid_result")
+    return choice
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cpu-seconds", type=int, default=10)
-    ap.add_argument("--mem-mb", type=int, default=256)
-    ap.add_argument("--fsize-mb", type=int, default=16)
-    ap.add_argument("--timeout-s", type=float, default=2.0)
-    ap.add_argument("--require-seccomp", action="store_true")
+    ap.add_argument("--parent-namespaces", required=True, type=strict_json)
     args = ap.parse_args()
 
-    _apply_limits(args.cpu_seconds, args.mem_mb, args.fsize_mb)
+    try:
+        try:
+            limits = _apply_limits()
+        except (OSError, ValueError, AttributeError) as exc:
+            raise IsolationError("worker_resource_limits") from exc
+        runtime = install(args.parent_namespaces)
+    except Exception as exc:
+        error = str(exc) if isinstance(exc, IsolationError) else "worker_initialization"
+        print(json.dumps({"ok": False, "error": error}), flush=True)
+        return 1
+    print(json.dumps({"ready": 1, "runtime": runtime, "limits": limits}), flush=True)
 
     try:
-        raw = sys.stdin.read()
-        req = json.loads(raw)
-        code = req["code"]
-        tasks = req["tasks"]
-        seed = int(req.get("seed", 0))
-        mech_id = req.get("mechanism_id", "")
-        timeout_s = float(req.get("timeout_s", args.timeout_s))
-
-        # Apply seccomp after imports/startup, before candidate code execution.
-        seccomp_status = _apply_seccomp(require=bool(args.require_seccomp))
-
-        out_rows = []
-        for t in tasks:
-            tt = dict(t)
-            tt["mechanism_id"] = mech_id
-            out_rows.append(_solve_one(tt, code, seed=seed, timeout_s=timeout_s))
-        sys.stdout.write(json.dumps({"ok": True, "rows": out_rows, "security": {"seccomp": seccomp_status, "uid": os.getuid(), "gid": os.getgid()}}, ensure_ascii=False))
+        raw = sys.stdin.buffer.readline(REQUEST_LIMIT + 1)
+        if len(raw) > REQUEST_LIMIT or not raw.endswith(b"\n"):
+            raise ValueError("invalid_frame")
+        req = strict_json(raw.decode("utf-8"))
+        if set(req) != {"version", "execution_id", "code", "timeout_s", "tasks", "required"} or req["required"] != runtime["level"]:
+            raise ValueError("invalid_fields")
+        if type(req["version"]) is not int or req["version"] != 2:
+            raise ValueError("invalid_protocol_version")
+        code, tasks, timeout_s = req["code"], req["tasks"], req["timeout_s"]
+        if (type(code) is not str or len(code) > 20000
+                or type(timeout_s) not in (int, float) or not 0 < timeout_s <= 2
+                or type(req["execution_id"]) is not str or len(req["execution_id"]) != 32
+                or type(tasks) is not list or not 1 <= len(tasks) <= 128):
+            raise ValueError("invalid_fields")
+        choices = []
+        for index, t in enumerate(tasks):
+            if (set(t) != {"n", "budget", "rng_seed"} or type(t["n"]) is not int or not 1 <= t["n"] <= 256
+                    or type(t["budget"]) is not int or not 1 <= t["budget"] <= 1024 or type(t["rng_seed"]) is not int):
+                raise ValueError("invalid_task")
+            choices.append(_solve_one(index, t, code, timeout_s))
+        receipt = {"version": 2, "scope": "evaluation_only", "execution_id": req["execution_id"],
+                   "required": runtime["level"], "runtime": runtime, "limits": limits,
+                   "source_sha256": hashlib.sha256(code.encode("utf-8")).hexdigest(),
+                   "request_sha256": hashlib.sha256(canonical(req)).hexdigest(),
+                   "choices_sha256": hashlib.sha256(canonical(choices)).hexdigest(), "status": "completed"}
+        print(json.dumps({"ok": True, "choices": choices, "receipt": receipt}, allow_nan=False), flush=True)
         return 0
     except Exception as e:
-        sys.stdout.write(json.dumps({"ok": False, "error": f"{type(e).__name__}:{e}"}, ensure_ascii=False))
+        # fail closed; no traceback leakage beyond type/message
+        print(json.dumps({"ok": False, "error": type(e).__name__}), flush=True)
         return 1
 
 

@@ -115,7 +115,7 @@ def choose_arm(n_arms, budget, pull, rng):
 
 
 def validate_program(code: str) -> Tuple[bool, str]:
-    """Hardened validator (AST allowlist + no-builtins sandbox probe + timeout)."""
+    """Static validation; evaluation runs only in the isolated worker."""
     return _sandbox_validate_program(code)
 
 

@@ -1,0 +1,19 @@
+title: CAIN-42 RSI-X
+tagline: Building the Governance Infrastructure for Recursive Self-Improvement
+description: Governed AI Research and Experimental Recursive Self-Improvement System. Architecture, authorization, evidence, reproducible checks and open limitations.
+url: https://cainstudio.github.io
+baseurl: /cain-42-rsi-x
+lang: en
+repo_url: https://github.com/cainstudio/cain-42-rsi-x
+markdown: kramdown
+kramdown:
+  input: GFM
+plugins:
+  - jekyll-sitemap
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
+defaults:
+  - scope: {path: ""}
+    values: {layout: default}

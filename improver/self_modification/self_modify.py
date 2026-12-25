@@ -36,7 +36,8 @@ def _cid(rng: random.Random) -> str:
 
 def clamp(v, lo, hi): return max(lo, min(hi, v))
 
-ALLOWED_OPERATOR_KEYS = {"mutate_param","crossover","strategy_switch","novelty","local_refine","compose_hybrid"}
+# In a fixed order: a set here made policy mutations depend on the hash seed of the process (Stage 20.14 to 20.30).
+ALLOWED_OPERATOR_KEYS = tuple(DEFAULT_POLICY["operator_weights"])
 
 
 def normalize_policy(policy: Dict[str,Any]) -> Dict[str,Any]:

@@ -61,12 +61,12 @@ def test_compile_and_run_valid_program():
     assert calls["n"] >= 1
 
 
-def test_rejects_infinite_loop_by_timeout_or_limit():
-    # validate_program probes with timeout; this should fail validation (probe timeout/error)
-    code = """def choose_arm(n_arms, budget, pull, rng):
+def test_validation_never_runs_the_candidate():
+    # Stage 20.31 (from the Stage 20.24 checkpoint): validation is static. An endless loop passes it and is stopped
+    # by the isolated worker instead; see tests/governance/test_real_loop.py::test_endless_candidate_is_stopped.
+    ok, _ = validate_program("""def choose_arm(n_arms, budget, pull, rng):
     while True:
         pass
     return 0
-"""
-    ok, reason = validate_program(code)
-    assert not ok
+""")
+    assert ok

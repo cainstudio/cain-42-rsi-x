@@ -1,0 +1,4 @@
+title: "CAIN-42 RSI-X"
+description: "CAIN-42 RSI-X is an experimental, governed AI recursive-improvement research system focused on candidate discovery, evaluation, controlled execution, authorization, evidence integrity, and reproducible verification."
+theme: jekyll-theme-cayman
+markdown: kramdown

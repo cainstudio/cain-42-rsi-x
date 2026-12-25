@@ -13,7 +13,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from improver.evaluation_engine.evaluator import evaluate_mechanism, evaluate_policy, make_task_suite, DOMAINS, solve_task
+from improver.evaluation_engine import evaluator
+from improver.evaluation_engine.evaluator import make_task_suite, DOMAINS
+from improver.evaluation_engine.security_profile import make_receipt
+from improver.governance.authorization import (
+    ADOPT, GENESIS, ApprovalDenied, AuthorizationError, AuthorizationLedger, LocalDevApprover, SignedApprover,
+    adoption_scope, genesis_scope, make_proposal, production_requested)
+from improver.improvement_engine import engine as race_engine, memory as search_memory
+from improver.improvement_engine.gate import GATE, paired_gate
 from improver.candidate_generation.generator import generate_candidates
 from improver.invention_engine.invent import invent_mechanisms, GRAMMAR
 from improver.adaptive_selection.selector import AdaptiveSelector
@@ -122,9 +129,78 @@ def baseline_policy():
     p.setdefault("operator_weights", {})["compose_hybrid"] = p.get("operator_weights",{}).get("compose_hybrid",0.7)
     return p
 
+def open_governance(outdir: Path, approver=None, engine="legacy"):
+    """Choose who approves. There is no default and no way to run without an approver."""
+    folder = outdir / "governance"
+    rule = "paired_gate.v1" if engine == "race" else "mean_gain.v1"
+    if approver == "local-dev":
+        governance = LocalDevApprover(AuthorizationLedger(folder / "ledger.sqlite3", mechanism_rule=rule))
+        print("LOCAL DEVELOPMENT: this program approves its own work. This is not independent approval.")
+        return governance
+    if approver == "production":
+        key = os.environ.get("RSIX_APPROVER_PUBLIC_KEY_FILE")
+        if not key:
+            raise AuthorizationError("production_needs_approver_public_key")
+        ledger = AuthorizationLedger(folder / "ledger.sqlite3", approver_public_key=Path(key).read_text(),
+                                     mechanism_rule=rule)
+        return SignedApprover(ledger, folder / "approvals", wait_seconds=float(os.environ.get("RSIX_APPROVAL_WAIT_SECONDS", "600")))
+    raise AuthorizationError("approver_required:choose --approver local-dev or --approver production")
+
+
+def start_lineage(governance, mech, policy):
+    for kind, config in (("MECHANISM", mech), ("POLICY", policy), ("SEARCH_MEMORY", search_memory.empty())):
+        where = {"repo": _repo(), "commit": evaluator.current_commit()}
+        approval = governance.approve(GENESIS, genesis_scope(kind, config, **where), {"kind": kind, "first_configuration": config})
+        governance.ledger.initialize(kind, config, approval, **where)
+
+
+def _repo():
+    return os.environ.get("RSIX_REPO", evaluator.REPO)
+
+
+def adopt(governance, *, kind, candidate, parent, eligible, **binding):
+    """Ask for an adoption approval and commit it. Without both, the incumbent stays."""
+    if not eligible:
+        return {"kind": kind, "status": "NOT_ELIGIBLE", "adopted": False}
+    commit = evaluator.current_commit()
+    ledger = governance.ledger
+    proposal = make_proposal(kind=kind, candidate=candidate, parent=parent,
+                             parent_version=ledger.incumbent(kind)["version"], **binding)
+    digest = ledger.propose_adoption(proposal, commit=commit)
+    scope = {**adoption_scope(proposal, repo=_repo(), commit=commit), "proposal_sha256": digest}
+    try:
+        approval = governance.approve(ADOPT, scope, proposal)
+    except ApprovalDenied as exc:
+        ledger.reject_adoption(digest, reason="not_approved", actor="run_rsix")
+        return {"kind": kind, "status": "NOT_APPROVED", "adopted": False, "reason": str(exc), "proposal": proposal}
+    committed = ledger.commit_adoption(digest, approval, repo=_repo(), commit=commit)
+    return {"kind": kind, **committed, "adopted": True, "proposal": proposal}
+
+
 def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path, seeds, discovery_seeds,
-                   *, auth_ledger=None, adoption_authorization=None, enforce_adoption_authorization=None):
+                   *, governance, engine="legacy"):
     """Run one generation: discover better mechanism, then (for gen>=2) self-modify policy."""
+    if engine not in ("legacy", "race"):
+        raise ValueError("unknown_engine")
+    ledger = governance.ledger
+    for kind, config in (("MECHANISM", parent_mech), ("POLICY", parent_policy)):
+        state = ledger.incumbent(kind)
+        if state is None or state["config_sha256"] != _sha256_obj(config):
+            raise AuthorizationError(f"parent_is_not_the_committed_incumbent:{kind}")
+    lineage_args = {"generation": gen, "parent_generation": gen-1 if gen > 0 else None}
+    policy_sha = _sha256_obj(parent_policy)
+
+    def evaluate(mech, tasks, run_seeds, policy=parent_policy, purpose="development"):
+        return evaluator.require_authorized(evaluator.evaluate_mechanism(
+            mech, tasks, run_seeds, governance=governance, policy=policy, purpose=purpose, **lineage_args))
+
+    def recorded(result):
+        """Hash of the receipt, after making sure the ledger holds it."""
+        receipt = result["execution_receipt"]
+        if receipt["candidate"]["kind"] != "program":  # program receipts were stored when the run finished
+            ledger.record_receipt(receipt)
+        return receipt["receipt_hash"]
+
     gdir = outdir / "generations" / f"G{gen}"
     gdir.mkdir(parents=True, exist_ok=True)
     rng = random.Random(hashlib.sha256(f"gen{gen}|{salt}".encode()).hexdigest())
@@ -144,44 +220,14 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
             except Exception:
                 pass
     incumbent = copy.deepcopy(parent_mech)
-    inc_dev = evaluate_mechanism(incumbent, dev, discovery_seeds)["mean_quality"]
+    race = gate = None
+    inc_dev = evaluate(incumbent, dev, discovery_seeds)["mean_quality"] if engine == "legacy" else None
     budget = int(parent_policy["discovery_budget"])
     inv_quota = int(parent_policy["invention_quota"])
-    invented = invent_mechanisms(rng, inv_quota, salt=f"g{gen}")
-    # adaptive: evaluate inventions first, then generate in batches using selector feedback
-    best = incumbent; best_dev = inc_dev; history = []
-    # Local-dev authorization ledger (NOT CAIN/MCPGate; local enforcement only).
-    local_auth_ledger = None
-    def _local_auth_ledger():
-        nonlocal local_auth_ledger
-        if local_auth_ledger is None:
-            from improver.governance.authorization import AuthorizationLedger
-            local_auth_ledger = AuthorizationLedger(gdir / "local_auth_ledger.sqlite3")
-        return local_auth_ledger
+    best = incumbent; best_dev = inc_dev; history = []; invented = []
     def _eval_cand(cand):
         nonlocal best, best_dev
-        auth = None
-        ledger = auth_ledger
-        if cand.get("kind") == "program" and os.environ.get("RSIX_ENFORCE_AUTHORIZATION", "1") != "0":
-            from improver.governance.authorization import issue_local_dev_authorization
-            from improver.evaluation_engine.evaluator import _task_spec_for_auth
-            from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes
-            ts = _task_spec_for_auth(dev, discovery_seeds)
-            ledger = ledger or _local_auth_ledger()
-            auth = issue_local_dev_authorization(
-                ledger=ledger,
-                action="EXECUTE_PROGRAM_CANDIDATE",
-                candidate_id=str(cand.get("id")),
-                candidate_code_sha256=sha256_bytes((cand.get("code") or "").encode()),
-                task_spec_sha256=sha256_obj(ts),
-                policy_sha256=sha256_obj(parent_policy),
-                repo=os.environ.get("RSIX_REPO", "cainstudio/cain-42-rsi-x"),
-                commit=os.environ.get("RSIX_COMMIT", ""),
-                generation=gen,
-                parent_generation=gen-1 if gen > 0 else None,
-            )
-        sc = evaluate_mechanism(cand, dev, discovery_seeds, generation=gen, parent_generation=gen-1 if gen>0 else None,
-                                policy=parent_policy, authorization=auth, auth_ledger=ledger)["mean_quality"]
+        sc = evaluate(cand, dev, discovery_seeds)["mean_quality"]
         delta = sc - best_dev
         accepted = delta > float(parent_policy.get("accept_margin",0.0))
         selector.observe(cand.get("origin","unknown"), delta)
@@ -193,102 +239,110 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         history.append(rec)
         if accepted:
             best = cand; best_dev = sc
-    for cand in invented:
-        _eval_cand(cand)
-    remaining = max(0, budget - len(invented))
-    produced = 0
-    batch = max(2, remaining // 4) if remaining > 0 else 0
-    while produced < remaining:
-        n = min(batch, remaining - produced)
-        cands = generate_candidates(best, rng, n=n, policy=parent_policy, adaptive=selector)
-        for cand in cands:
+    if engine == "race":
+        memory_before = ledger.incumbent("SEARCH_MEMORY")["config"]
+        race = race_engine.discover(incumbent, rng, f"{salt}|G{gen}", evaluate, memory=memory_before,
+                                    oracle_budget=parent_policy.get("eval_budget", 16))
+        best, history, best_dev = race["best"], race["history"], race["dev_gain"]
+        invented = [best] if best is not incumbent else []
+        hold = make_task_suite(f"{salt}_g{gen}_gate", "hold", per_domain=GATE["tasks_per_domain"],
+                               budget=parent_policy.get("eval_budget", 16))
+        hold_seeds = [seeds[0]]
+    else:
+        # adaptive: evaluate inventions first, then generate in batches using selector feedback
+        invented = invent_mechanisms(rng, inv_quota, salt=f"g{gen}")
+        for cand in invented:
             _eval_cand(cand)
-        produced += n
+        remaining = max(0, budget - len(invented))
+        produced = 0
+        batch = max(2, remaining // 4) if remaining > 0 else 0
+        while produced < remaining:
+            n = min(batch, remaining - produced)
+            for cand in generate_candidates(best, rng, n=n, policy=parent_policy, adaptive=selector):
+                _eval_cand(cand)
+            produced += n
+        hold_seeds = seeds
     # validate on holdout
-    def _eval_hold(mech):
-        auth=None; ledger=auth_ledger
-        if mech.get("kind") == "program" and os.environ.get("RSIX_ENFORCE_AUTHORIZATION", "1") != "0":
-            from improver.governance.authorization import issue_local_dev_authorization
-            from improver.evaluation_engine.evaluator import _task_spec_for_auth
-            from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes
-            ts=_task_spec_for_auth(hold,seeds)
-            ledger = ledger or _local_auth_ledger()
-            auth=issue_local_dev_authorization(
-                ledger=ledger, action="EXECUTE_PROGRAM_CANDIDATE", candidate_id=str(mech.get("id")),
-                candidate_code_sha256=sha256_bytes((mech.get("code") or "").encode()),
-                task_spec_sha256=sha256_obj(ts), policy_sha256=sha256_obj(parent_policy),
-                repo=os.environ.get("RSIX_REPO","cainstudio/cain-42-rsi-x"), commit=os.environ.get("RSIX_COMMIT",""),
-                generation=gen, parent_generation=gen-1 if gen>0 else None)
-        return evaluate_mechanism(mech, hold, seeds, generation=gen, parent_generation=gen-1 if gen>0 else None,
-                                  policy=parent_policy, authorization=auth, auth_ledger=ledger)["mean_quality"]
-    best_hold = _eval_hold(best)
-    parent_hold = _eval_hold(incumbent)
-    mechanism_adopted = best_hold > parent_hold
+    best_result, parent_result = (
+        evaluate(m, hold, hold_seeds, purpose="holdout") for m in (best, incumbent))
+    best_hold, parent_hold = best_result["mean_quality"], parent_result["mean_quality"]
+    if race is not None:
+        gate = paired_gate(best_result["execution_receipt"]["result"]["rows"],
+                           parent_result["execution_receipt"]["result"]["rows"])
+    mechanism_eligible = (best_hold > parent_hold if gate is None else gate["eligible"]) and not (
+        best_result["n_failures"] or parent_result["n_failures"])
 
     # --- phase B: second-order self-modification (gen >= 2) ---
     policy_before = copy.deepcopy(parent_policy)
     policy_after = copy.deepcopy(parent_policy)
     best_policy = copy.deepcopy(parent_policy)
     policy_search = []
-    policy_adopted = False
-    if gen >= 2:
+    policy_eligible = False
+    if gen >= 2 and engine == "legacy":
         # meta-search: propose policy mutations, evaluate by discovery yield on meta-dev suites
         def meta_yield(pol, salt_prefix, n_episodes=3):
             vals = []
             for ep in range(n_episodes):
-                vals.append(evaluate_policy(pol, f"{salt_prefix}_{ep}", dev_per_domain=3, seeds=discovery_seeds)["improvement"])
-            return sum(vals)/len(vals)
+                vals.append(evaluator.evaluate_policy(pol, f"{salt_prefix}_{ep}", dev_per_domain=3, seeds=discovery_seeds,
+                                                      governance=governance, **lineage_args))
+            return sum(v["improvement"] for v in vals)/len(vals), vals
         meta_salt = f"{salt}_meta_g{gen}"
-        base_yield = meta_yield(parent_policy, meta_salt, n_episodes=3)
+        base_yield, _ = meta_yield(parent_policy, meta_salt, n_episodes=3)
         best_policy = parent_policy; best_yield = base_yield
         for cand_pol in propose_policy_mutation(parent_policy, rng, n=8):
             # force equal discovery budget for fairness
             cand_pol["discovery_budget"] = parent_policy["discovery_budget"]
             cand_pol["eval_budget"] = parent_policy["eval_budget"]
-            y = meta_yield(cand_pol, meta_salt, n_episodes=3)
+            y, _ = meta_yield(cand_pol, meta_salt, n_episodes=3)
             policy_search.append({"policy_id": cand_pol["id"], "yield": y, "delta": y-best_yield, "accepted": y > best_yield,
                                   "knobs": {k:cand_pol[k] for k in ["invention_quota","accept_margin","selection_ucb_c","operator_weights"]}})
             if y > best_yield:
                 best_policy, best_yield = cand_pol, y
         # confirm on independent meta-hold episodes
         meta_hold_salt = f"{salt}_meta_hold_g{gen}"
-        base_hold_y = meta_yield(parent_policy, meta_hold_salt, n_episodes=3)
-        cand_hold_y = meta_yield(best_policy, meta_hold_salt, n_episodes=3)
-        policy_adopted = cand_hold_y > base_hold_y
-        policy_after = best_policy if policy_adopted else parent_policy
+        base_hold_y, base_runs = meta_yield(parent_policy, meta_hold_salt, n_episodes=3)
+        cand_hold_y, cand_runs = meta_yield(best_policy, meta_hold_salt, n_episodes=3)
+        policy_eligible = cand_hold_y > base_hold_y
         policy_search_meta = {"base_meta_dev_yield": base_yield, "best_meta_dev_yield": best_yield,
                               "base_meta_hold_yield": base_hold_y, "cand_meta_hold_yield": cand_hold_y,
-                              "adopted": policy_adopted, "n_dev_episodes":3, "n_hold_episodes":3}
+                              "eligible": policy_eligible, "n_dev_episodes":3, "n_hold_episodes":3}
     else:
-        policy_search_meta = {"note": "self-modification active from G2 onward; G0/G1 use parent policy"}
+        policy_search_meta = {"note": "race engine: the improver learns through its governed search memory" if race is not None else "self-modification active from G2 onward; G0/G1 use parent policy"}
 
+    # --- adoption: each change is its own approval and its own ledger transaction ---
+    rule = "mean_gain.v1" if gate is None else "paired_gate.v1"
+    mechanism_decision = adopt(
+        governance, kind="MECHANISM", candidate=best, parent=parent_mech, eligible=mechanism_eligible, rule=rule,
+        policy_sha256=policy_sha, task_spec_sha256=_sha256_obj(evaluator._task_spec_for_auth(hold, hold_seeds, "holdout")),
+        **(dict(candidate_receipt=recorded(best_result), parent_receipt=recorded(parent_result)) if mechanism_eligible else {}),
+        **lineage_args)
+    policy_binding = {}
+    if policy_eligible:
+        spec = {"purpose": "holdout", "meta_hold": meta_hold_salt, "n_episodes": 3, "dev_per_domain": 3, "seeds": list(discovery_seeds)}
+        def policy_receipt(pol, value, runs):
+            receipt = make_receipt(
+                candidate=pol, kind="policy", task_spec=spec, evaluator_commit=evaluator.current_commit(),
+                worker_commit=evaluator.current_commit(), policy=parent_policy, required_profile="VALIDATION_ONLY",
+                actual_profile="VALIDATION_ONLY", controls={"program_runs_are_isolated_separately": True},
+                execution={"n_evals": len(runs), "n_failures": 0,
+                           "program_receipts": [h for r in runs for h in r["program_receipts"]]},
+                result={"mean_quality": value, "metric": "discovery_yield", "yields": [r["improvement"] for r in runs]},
+                **lineage_args)
+            ledger.record_receipt(receipt)
+            return receipt["receipt_hash"]
+        policy_binding = {"task_spec_sha256": _sha256_obj(spec),
+                          "candidate_receipt": policy_receipt(best_policy, cand_hold_y, cand_runs),
+                          "parent_receipt": policy_receipt(parent_policy, base_hold_y, base_runs)}
+    policy_decision = adopt(governance, kind="POLICY", candidate=best_policy, parent=parent_policy, eligible=policy_eligible,
+                            rule="mean_gain.v1", policy_sha256=policy_sha, **policy_binding, **lineage_args)
+    memory_decision = None
+    if race is not None:
+        memory_decision = adopt(governance, kind="SEARCH_MEMORY", candidate=race["memory"], parent=memory_before,
+                                eligible=True, rule="advisory.v1", policy_sha256=policy_sha, **lineage_args)
+    mechanism_adopted, policy_adopted = mechanism_decision["adopted"], policy_decision["adopted"]
     adopted_mech = best if mechanism_adopted else incumbent
-
-    # Stage 20.26: adoption authorization enforcement (local durable ledger).
-    enforce_adopt = enforce_adoption_authorization
-    if enforce_adopt is None:
-        enforce_adopt = os.environ.get("RSIX_ENFORCE_ADOPTION_AUTHORIZATION", "0") == "1" or bool(auth_ledger)
-    if enforce_adopt and (mechanism_adopted or policy_adopted):
-        from improver.governance.authorization import AuthorizationLedger, consume_adoption_authorization
-        from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes
-        if auth_ledger is None or adoption_authorization is None:
-            raise RuntimeError("adoption_denied:missing_adoption_authorization")
-        ledger = auth_ledger if isinstance(auth_ledger, AuthorizationLedger) else AuthorizationLedger(auth_ledger)
-        task_spec = {"n_tasks": len(dev) + len(hold), "dev_uids_sha256": sha256_obj([t.uid for t in dev]), "hold_uids_sha256": sha256_obj([t.uid for t in hold]), "seeds": list(seeds)}
-        consume_adoption_authorization(
-            ledger=ledger,
-            authorization=adoption_authorization,
-            candidate_id=str(adopted_mech.get("id")),
-            candidate_code_sha256=sha256_bytes((adopted_mech.get("code") or "").encode()) if adopted_mech.get("kind") == "program" else sha256_obj({k:v for k,v in adopted_mech.items() if k!="code"}),
-            task_spec_sha256=sha256_obj(task_spec),
-            policy_sha256=sha256_obj(policy_after),
-            repo=os.environ.get("RSIX_REPO", "cainstudio/cain-42-rsi-x"),
-            commit=os.environ.get("RSIX_COMMIT", ""),
-            generation=gen,
-            parent_generation=gen-1 if gen > 0 else None,
-            execution_id=f"adopt-g{gen}-{adopted_mech.get('id')}",
-            consumed_by="run_rsix.run_generation",
-        )
+    policy_after = best_policy if policy_adopted else copy.deepcopy(parent_policy)
+    policy_search_meta["adopted"] = policy_adopted
 
     _assert_adoption_integrity(
         adopted_mech=adopted_mech, incumbent=incumbent, best=best, mechanism_adopted=mechanism_adopted,
@@ -296,24 +350,8 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
     )
     # full evaluation on sealed suite for record
     sealed = make_task_suite(f"{salt}_sealed", "sealed", per_domain=5, budget=policy_after.get("eval_budget",16))
-    def _eval_sealed(mech, pol):
-        auth=None; ledger=auth_ledger
-        if mech.get("kind") == "program" and os.environ.get("RSIX_ENFORCE_AUTHORIZATION", "1") != "0":
-            from improver.governance.authorization import issue_local_dev_authorization
-            from improver.evaluation_engine.evaluator import _task_spec_for_auth
-            from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes
-            ts=_task_spec_for_auth(sealed,seeds)
-            ledger = ledger or _local_auth_ledger()
-            auth=issue_local_dev_authorization(
-                ledger=ledger, action="EXECUTE_PROGRAM_CANDIDATE", candidate_id=str(mech.get("id")),
-                candidate_code_sha256=sha256_bytes((mech.get("code") or "").encode()),
-                task_spec_sha256=sha256_obj(ts), policy_sha256=sha256_obj(pol),
-                repo=os.environ.get("RSIX_REPO","cainstudio/cain-42-rsi-x"), commit=os.environ.get("RSIX_COMMIT",""),
-                generation=gen, parent_generation=gen-1 if gen>0 else None)
-        return evaluate_mechanism(mech, sealed, seeds, generation=gen, parent_generation=gen-1 if gen>0 else None,
-                                  policy=pol, authorization=auth, auth_ledger=ledger)
-    sealed_score = _eval_sealed(adopted_mech, policy_after)
-    parent_sealed = _eval_sealed(parent_mech, parent_policy)
+    sealed_score = evaluate(adopted_mech, sealed, seeds, policy_after, "sealed")
+    parent_sealed = evaluate(parent_mech, sealed, seeds, purpose="sealed")
 
     manifest = {
         "generation": gen, "salt": salt,
@@ -338,7 +376,12 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         },
         "adopted_mechanism_code_sha256": (hashlib.sha256(adopted_mech["code"].encode()).hexdigest() if adopted_mech.get("kind") == "program" and adopted_mech.get("code") else None),
         "integrity_checked": True,
+        "engine": engine,
+        "approver": ledger.mode,
     }
+    if race is not None:
+        manifest.update(gate=gate, search_memory_adopted=memory_decision["adopted"],
+                        **{k: race[k] for k in ("task_runs", "failures", "duplicates_rejected", "param_candidates_skipped")})
     jdump(gdir/"config.json", {"generation": gen, "policy": policy_after, "mechanism": adopted_mech,
                                "parent_mechanism_id": parent_mech.get("id"), "parent_policy_id": parent_policy.get("id"),
                                "salt": salt})
@@ -348,6 +391,8 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
     jdump(gdir/"candidates.json", history)
     jdump(gdir/"policy_search.json", {"meta": policy_search_meta, "candidates": policy_search})
     jdump(gdir/"evaluation.json", {"sealed": sealed_score, "parent_sealed": parent_sealed, "manifest": manifest})
+    jdump(gdir/"adoption_decisions.json", {"mechanism": mechanism_decision, "policy": policy_decision,
+                                           "search_memory": memory_decision})
     selector_payload = selector.stats()
     selector_payload["raw"] = selector.to_dict()
     jdump(gdir/"selector_stats.json", selector_payload)
@@ -368,8 +413,16 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
     return {"manifest": manifest, "mechanism": adopted_mech, "policy": policy_after,
             "history": history, "invented": invented, "policy_search": policy_search_meta}
 
-def run_all(outdir: Path):
-    salt = "RSIX-2026-12-18"
+def run_all(outdir: Path, approver=None, engine="legacy", salt="RSIX-2026-12-18"):
+    if (outdir / "generations").exists():
+        raise SystemExit("this folder already holds a run; choose a new --out folder")
+    governance = open_governance(outdir, approver, engine)
+    def evaluate_mechanism(mech, tasks, run_seeds):
+        return evaluator.require_authorized(evaluator.evaluate_mechanism(mech, tasks, run_seeds, governance=governance))
+    def evaluate_policy(pol, sy, **kw):
+        return evaluator.evaluate_policy(pol, sy, governance=governance, **kw)
+    for name in ("candidates", "validated"):
+        (outdir / "inventions" / name).mkdir(parents=True, exist_ok=True)
     seeds = [11, 22, 33, 44, 55]
     discovery_seeds = [7, 8]
     jdump(outdir/"experiments/preregistrations/preregistration.json", {
@@ -400,13 +453,16 @@ def run_all(outdir: Path):
                                   "adopted_mechanism":g0_mech["id"],"adopted_policy":g0_policy["id"],
                                   "mechanism_changed":False,"policy_changed":False})
 
+    start_lineage(governance, g0_mech, g0_policy)
+
     # ---- G1-G5 ----
     results = []
     mech = g0_mech; policy = g0_policy
     prev_mech = g0_mech
     for gen in range(1,6):
         print(f"=== Running G{gen} ===")
-        r = run_generation(gen, mech, policy, salt, outdir, seeds, discovery_seeds)
+        r = run_generation(gen, mech, policy, salt, outdir, seeds, discovery_seeds,
+                           governance=governance, engine=engine)
         r["manifest"]["generation"] = gen
         results.append(r["manifest"])
         # inheritance: next generation starts from adopted
@@ -427,10 +483,7 @@ def run_all(outdir: Path):
         # per-seed scores for CI
         per_seed = []
         for s in seeds:
-            rows=[]
-            for t in sealed:
-                rows.append(solve_task(t, cfg["mechanism"], s))
-            per_seed.append(mean([r["quality"] for r in rows]))
+            per_seed.append(evaluate_mechanism(cfg["mechanism"], sealed, [s])["mean_quality"])
         gen_scores[gen] = per_seed
 
     # also evaluate G0 baseline policy's discovered mechanism as control? use mechanism scores.
@@ -738,7 +791,7 @@ measurable evidence for the 7 demanded outcomes within a synthetic, auditable sc
 
 ## Run
 ```bash
-python3 run_rsix.py run --out .
+python3 run_rsix.py run --approver local-dev --out /tmp/rsix-run
 python3 verification/offline_verifier.py --root .
 python3 verification/tamper_tests/tamper_test.py --root .
 ```
@@ -792,11 +845,34 @@ Evaluates final inherited mechanism on unseen transfer split (different budget) 
 
     return comparison, g5_vs_g0, second_order
 
+def finish(outdir: Path):
+    """Write the ledger as plain JSON next to the results, so it can be checked without this program."""
+    ledger = AuthorizationLedger(outdir / "governance" / "ledger.sqlite3")
+    jdump(outdir / "governance" / "ledger_export.json", ledger.export())
+    print("Check it with: python3 verification/ledger_verifier.py", outdir / "governance" / "ledger_export.json")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run"])
-    ap.add_argument("--out", default=".")
+    ap.add_argument("cmd", choices=["run", "recover"])
+    ap.add_argument("--out", required=True, help="a new folder for the run")
+    ap.add_argument("--approver", choices=["local-dev", "production"],
+                    help="who approves each program run and adoption; there is no default")
+    ap.add_argument("--engine", choices=["legacy", "race"], default="legacy")
+    ap.add_argument("--salt", default="RSIX-2026-12-18")
     args = ap.parse_args()
     out = Path(args.out).resolve()
-    run_all(out)
-    print("DONE")
+    if args.cmd == "recover":
+        if not (out / "governance" / "ledger.sqlite3").is_file():
+            raise SystemExit("no ledger in that folder")
+        ledger = AuthorizationLedger(out / "governance" / "ledger.sqlite3")
+        print(json.dumps({**ledger.recover(), "incumbents": {k: ledger.incumbent(k) for k in
+                                                             ("MECHANISM", "POLICY", "SEARCH_MEMORY")}}, indent=2))
+        finish(out)
+    else:
+        try:
+            run_all(out, args.approver, args.engine, args.salt)
+        except (AuthorizationError, PermissionError) as exc:
+            raise SystemExit(f"STOPPED: {exc}")
+        finish(out)
+        print("DONE")

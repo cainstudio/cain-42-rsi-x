@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline verifier for RSI-X execution receipts (stdlib-only, no evaluator imports)."""
 from __future__ import annotations
-import argparse, hashlib, hmac, json
+import argparse, hashlib, hmac, json, math, os
 from pathlib import Path
 
 RANK = {
@@ -55,7 +55,7 @@ def verify_receipt(r, signing_key=None):
             errors.append(f"missing:candidate.{k}")
     if cand.get("kind") == "program" and not cand.get("code_sha256"):
         errors.append("missing:candidate.code_sha256_for_program")
-    if cand.get("kind") not in (None, "program", "param"):
+    if cand.get("kind") not in ("program", "param", "policy"):
         errors.append("bad_candidate_kind")
     # mechanism hash consistency if mechanism body is provided (optional)
     mech_body = r.get("candidate_mechanism")
@@ -112,9 +112,45 @@ def verify_receipt(r, signing_key=None):
         if sha256_obj(result) != r.get("result_sha256"):
             errors.append("result_hash_mismatch")
 
+    # the headline number must follow from the listed rows (or, for a policy, from the listed yields)
+    listed = None
+    if isinstance(result, dict):
+        listed = result.get("yields") if cand.get("kind") == "policy" else result.get("rows")
+    if listed is not None:
+        try:
+            values = listed if cand.get("kind") == "policy" else [row["quality"] for row in listed]
+            task_spec = r["task"]
+            if cand.get("kind") == "policy":
+                if len(values) != task_spec["n_episodes"]:
+                    errors.append("rows_do_not_cover_all_tasks")
+            else:  # every task once per seed, so a bad result cannot be left out
+                uids = [row["uid"] for row in listed]
+                distinct = list(dict.fromkeys(uids))
+                if (len(distinct) != task_spec["n_tasks"] or sha256_obj(distinct) != task_spec["task_uids_sha256"]
+                        or not task_spec["seeds"] or any(uids.count(u) != len(task_spec["seeds"]) for u in distinct)):
+                    errors.append("rows_do_not_cover_all_tasks")
+            if not values or not math.isclose(sum(values) / len(values), result["mean_quality"], rel_tol=0, abs_tol=1e-12):
+                errors.append("mean_quality_does_not_follow_from_rows")
+            counts = r.get("execution") or {}
+            if counts.get("n_evals") != len(values):
+                errors.append("n_evals_does_not_match_rows")
+            if cand.get("kind") != "policy" and counts.get("n_failures") != sum(row.get("failed") is True for row in listed):
+                errors.append("n_failures_does_not_match_rows")
+        except (KeyError, TypeError, AttributeError):
+            errors.append("bad_rows")
+
     execution = r.get("execution")
     if not isinstance(execution, dict):
         errors.append("execution_not_object")
+    elif cand.get("kind") == "program" and not r.get("rejection_reason"):
+        # a program that ran needs a hardened profile, an approval and attested worker runs
+        if req != "OS_ISOLATED_UNPRIVILEGED_SECCOMP":
+            errors.append("program_profile_not_required")
+        controls = iso.get("controls") if isinstance(iso.get("controls"), dict) else {}
+        if not controls.get("attested_runs"):
+            errors.append("missing:attested_runs")
+        if not isinstance(execution.get("authorization"), dict) or not execution["authorization"].get("authorization_id"):
+            errors.append("missing:execution.authorization")
 
     # signature
     if isinstance(sig, dict):
@@ -139,12 +175,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("receipt", nargs="?")
     ap.add_argument("--signing-key")
+    ap.add_argument("--signing-key-env", help="name of an environment variable that holds the key")
     args = ap.parse_args()
     if not args.receipt:
         print(json.dumps({"ok": False, "error": "receipt path required"}))
         return 2
     r = json.loads(Path(args.receipt).read_text())
-    res = verify_receipt(r, signing_key=args.signing_key)
+    res = verify_receipt(r, signing_key=args.signing_key or os.environ.get(args.signing_key_env or ""))
     print(json.dumps(res, indent=2))
     return 0 if res["ok"] else 1
 

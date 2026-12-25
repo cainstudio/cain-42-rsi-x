@@ -11,6 +11,8 @@ from typing import Any, Dict, Optional
 
 SCHEMA_VERSION = "rsix.execution_receipt.v1"
 PROFILE_VERSION = "rsix.security_profile.v1"
+ATTESTED_SCHEMA = "rsix.worker_run.v3"  # v2: Stage 20.24, whose worker held the task values
+REPOSITORY = "https://github.com/cainstudio/cain-42-rsi-x"
 
 PROFILES = [
     "VALIDATION_ONLY",
@@ -95,14 +97,14 @@ def make_receipt(*, candidate: Dict[str, Any], task_spec: Dict[str, Any], genera
                  evaluator_commit: str = "", worker_commit: str = "", policy: Dict[str, Any], required_profile: str,
                  actual_profile: str, controls: Dict[str, Any], execution: Dict[str, Any], result: Dict[str, Any],
                  rejection_reason: Optional[str] = None, repo_root: Optional[Path] = None,
-                 created_at: Optional[str] = None) -> Dict[str, Any]:
+                 created_at: Optional[str] = None, kind: Optional[str] = None) -> Dict[str, Any]:
     """Build a hash-bound execution receipt.
 
     Backward compatible with v1 schema. Additive fields improve provenance.
     This is NOT an external trust anchor and NOT a governance authorization record.
     """
     code = candidate.get("code") or ""
-    cand_body = {k: v for k, v in candidate.items() if k != "code"}
+    cand_body = {k: v for k, v in candidate.items() if k != "code" or candidate.get("kind") != "program"}
     evaluator_commit = evaluator_commit or _git_commit(repo_root)
     worker_commit = worker_commit or evaluator_commit
     created = created_at or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -120,7 +122,7 @@ def make_receipt(*, candidate: Dict[str, Any], task_spec: Dict[str, Any], genera
         "created_at": created,
         "candidate": {
             "id": candidate.get("id"),
-            "kind": candidate.get("kind"),
+            "kind": kind or candidate.get("kind"),
             "origin": candidate.get("origin"),
             "code_sha256": sha256_bytes(code.encode()) if candidate.get("kind") == "program" else None,
             "mechanism_sha256": sha256_obj(cand_body),
@@ -154,3 +156,17 @@ def make_receipt(*, candidate: Dict[str, Any], task_spec: Dict[str, Any], genera
     body["receipt_hash"] = receipt_hash
     body["signature"] = sign_receipt_hash(receipt_hash)
     return body
+
+
+def make_attested_receipt(evidence: Dict[str, Any], request: Dict[str, Any], rows: list) -> Dict[str, Any]:
+    """Create a receipt for one worker run, only after the parent has verified the worker exchange."""
+    body = {
+        "schema": ATTESTED_SCHEMA, "profile_schema": PROFILE_VERSION, 
+        "repository": REPOSITORY, "receipt_id": request["execution_id"],
+        "candidate": {"id": request["mechanism_id"], "code_sha256": evidence["receipt"]["source_sha256"]},
+        "tasks": [{"uid": task["uid"], "definition_sha256": sha256_obj(task)} for task in request["tasks"]],
+        "generation": request["generation"], "parent_generation": request["parent_generation"],
+        "adoption": None, "execution": evidence, "result": {"rows_sha256": sha256_obj(rows), "rows": len(rows)},
+    }
+    receipt_hash = sha256_obj(body)
+    return {**body, "receipt_hash": receipt_hash, "signature": sign_receipt_hash(receipt_hash)}

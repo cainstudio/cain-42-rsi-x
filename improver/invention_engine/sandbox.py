@@ -220,32 +220,11 @@ def _ast_check(code: str) -> ast.AST:
 
 
 def validate_program(code: str) -> Tuple[bool, str]:
-    """Static+probe validation. Fail closed."""
+    """Validate syntax without executing candidate code in the caller."""
     try:
         _ast_check(code)
     except Exception as e:
         return False, str(e)
-    # sandbox probe
-    try:
-        fn = compile_program(code)
-    except Exception as e:
-        return False, f"compile:{type(e).__name__}:{e}"
-    budget = {"n": 0}
-
-    def pull(i):
-        budget["n"] += 1
-        if budget["n"] > 20:
-            raise RuntimeError("BUDGET_EXCEEDED")
-        return 1.0 if i == 0 else 0.0
-
-    try:
-        r = run_choose_arm(fn, n_arms=3, budget=10, pull=pull, rng_seed=0, timeout_s=1.0)
-    except Exception as e:
-        return False, f"probe_error:{type(e).__name__}:{e}"
-    if not isinstance(r, int) or not (0 <= r < 3):
-        return False, "bad_return"
-    if budget["n"] < 1:
-        return False, "probe_no_pulls"
     return True, "ok"
 
 
@@ -285,7 +264,7 @@ def run_choose_arm(fn, *, n_arms: int, budget: int, pull, rng_seed: int, timeout
         else:
             signal.alarm(max(1, int(math.ceil(timeout_s))))
     try:
-        return int(fn(n_arms=n_arms, budget=budget, pull=pull, rng=rng))
+        return fn(n_arms=n_arms, budget=budget, pull=pull, rng=rng)
     finally:
         if use_alarm:
             if hasattr(signal, "setitimer"):
