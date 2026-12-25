@@ -14,10 +14,14 @@ All numbers are recomputed from the raw rows by `results.py`; its output is [RES
 | Does it grow over generations? | seen families: +0.0041 after generation 1, +0.0178 after generation 5, then flat | It rises, then stops |
 | Is it better than simply computing more? | against the original with 2x compute: seen -0.0084 [-0.0131, -0.0037], held-out -0.0051 [-0.0092, -0.0009], harder -0.0007 [-0.0070, +0.0057]; below 4x everywhere | **No.** Learning is worth less than doubling the compute |
 | Does the learned structure matter? | the same changes attached to other settings: seen +0.0047 [-0.0065, +0.0159] | It seems so |
+| Does it survive a strict check? | corrected for 18 comparisons: seen [+0.0075, +0.0297], held-out [+0.0047, +0.0244], harder [+0.0140, +0.0440]; all 40 generations learned again with identical results ([audit](audit-explore-A.json)) | Yes, against the original with the same compute |
 | Are learned improvers also better at finding *improvers*? | value of their finds minus those of the original: +0.0077 [+0.0036, +0.0118] | First sign of second-order improvement, not a confirmation |
 | ... better than blind proposals at that? | +0.0027 [-0.0025, +0.0078] | **Not shown.** This is the control that matters most |
+| Does recursion help, each adopted improver finding the next? | after 6 generations, against a fixed improver that does all the searching: +0.0040 [+0.0001, +0.0080], 10 lineages | It passed its preset criterion, but only just. In the generations before, and on seen and held-out tasks taken alone, the interval includes 0 |
 
 So: task performance improved. The ability to find better improvers looks improved against the original but not against blind search. That each generation improves this ability further is not shown.
+
+The recursion run was checked for false ancestry, missing or reordered generations and reversion to the first improver: no error. 36 of its 60 recursive searches were steered by a learned improver, the others came before the first adoption, and 4 of 4 repeated lineages were identical ([audit](explore-recursion-audit.json)). It is being repeated with 16 new lineages and all control arms; the rule for that run was committed before it started (`recursion_arms.py`), and its result will be published whatever it is.
 
 ## The governed run
 
@@ -40,7 +44,7 @@ From the top of the repository:
     python3 -B verification/replay_meta.py evidence/rsix/stage20/stage20.33-meta-learning/meta-run-ledger.json.gz
     python3 -B -m pytest tests/governance tests/native
 
-`campaign.py`, `self_application.py` and `reexamine_trial.py` produced the raw rows; each states its design at the top. `recursion.py` and `recursion_arms.py` are experiments whose results are not in this release.
+`campaign.py`, `self_application.py` and `reexamine_trial.py` produced the raw rows; each states its design at the top. `recursion.py` and `audit_recursion.py` belong to the recursion result.
 
 ## Limits
 

@@ -4,24 +4,28 @@
  "governed_run_commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
  "files": {
   "DISCLOSURE.json": {
-   "sha256": "b045c50fc1a5d3146424e41320a1288eb3027ebf1d4e45b246060c896eb9b5c2",
-   "bytes": 1353
+   "sha256": "ddfb822d12b71ae239be7935e12a62a5d107013631ac1460d9064a98d5f06293",
+   "bytes": 1471
   },
   "GENERATIONAL_LINEAGE.json": {
    "sha256": "8b2a2f25f619566cd6ce1abbdbfca93bb7287e9fe190f1f082897e2f8e659f12",
    "bytes": 5085
   },
   "README.md": {
-   "sha256": "dc05bdf4ef70ddd421ec9e6a10a756ffd454db616743edd6e362d54caa677c20",
-   "bytes": 5163
+   "sha256": "ef03523f45c69726c578f3c115ac7d14b14f89b86206bf4ee89861c24fe04327",
+   "bytes": 6271
   },
   "RESULTS.txt": {
-   "sha256": "3f3be67f2ff95175b97cff0f0a98db4fe4335ba2a9ae21bc5ce1379336767fc3",
-   "bytes": 6958
+   "sha256": "bd18e9c54434876a8a374ca56a8ef9886061584d91b37f74ec6b4676e367c44a",
+   "bytes": 8032
   },
   "analyze.py": {
    "sha256": "30a55f353d95724b592d3a22011be1ec9812ca5e4706e4a387a7ff27983e1780",
    "bytes": 1657
+  },
+  "audit-explore-A.json": {
+   "sha256": "54b75d08eb0504bafd0d38162ad1df867439e215eb86411e3a061ff4a99d0118",
+   "bytes": 11794
   },
   "audit_explore_A.py": {
    "sha256": "7ca8f07ee006082f1c5e91b24deb8b33f2e387825c4ae1b7963d9daecf505090",
@@ -46,6 +50,14 @@
   "explore-A.json": {
    "sha256": "9a624c5b11163e9b991fcedcee4f35fe9dc7e74db97f318644222daacc7004f2",
    "bytes": 68022
+  },
+  "explore-recursion-audit.json": {
+   "sha256": "135f9e849a76be50f47aa19cad166bc9f402bf397379cce79770d778079398b2",
+   "bytes": 51681
+  },
+  "explore-recursion.json": {
+   "sha256": "3ff6d0725a54876b23d9dc0aca2933f275a14d4e772ab1daf01cee17dc913ac3",
+   "bytes": 75401
   },
   "explore-self.json": {
    "sha256": "c0e2a4a5dd755b010a366cc0aeb868ddadd9a0efb91c9fce4edb53a65ca1654f",
@@ -76,8 +88,8 @@
    "bytes": 6379
   },
   "recursion_arms.py": {
-   "sha256": "528fbc7edac1ae6fc837db709bcaebc7bd06e19ef4e0f07b24c1fd5d65b0ca58",
-   "bytes": 12301
+   "sha256": "2ee599bdb5ebc0d9705b2894d750a503b631484dae12df4e5ebab2562f2d850f",
+   "bytes": 12829
   },
   "reexamine_trial.py": {
    "sha256": "ffbfd6520804611e376e42395670b492837c1be7b33da2b9154f61aece928538",
