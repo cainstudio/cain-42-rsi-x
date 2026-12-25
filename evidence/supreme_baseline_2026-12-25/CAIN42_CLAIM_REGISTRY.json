@@ -1,0 +1,155 @@
+{
+  "schema": "cain42.claim_registry.v1",
+  "date": "2026-12-25",
+  "scope": "Supreme program planning artifact. Statuses reflect evidence available in this local workspace audit only; they do not replace Scan 10 certification records.",
+  "claims": [
+    {
+      "claim_id": "C-001",
+      "wording": "CAIN-42 (audited commits, Scan 10) was certified by Grokbot, an external AI auditor, for reproducibility and evidence integrity on 2026-12-24, for the sixth audit in a row.",
+      "category": "EXTERNAL_AUDIT_RESULT",
+      "status": "VERIFIED_EXPERIMENTAL_RESULT",
+      "evidence_refs": [
+        "/root/cain42_evidence/CERTIFICATION.json",
+        "/root/cain42_evidence/CERTIFICATION.md",
+        "https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/main/CERTIFICATION.json"
+      ],
+      "verification_command": "cat /root/cain42_evidence/CERTIFICATION.json",
+      "last_verified_commit_or_scope": "cain-42-rsi-x main e49e58dd679c0f1297c8a4c00f3d167e4bae0f54 (Scan 10 scope)",
+      "independent_reviewer_status": "Grokbot external AI auditor (per record). CAIN has not checked signatures itself (archive not received as of 2026-12-24).",
+      "limitations": "Covers only audited commits; not C3 library security; not Overall; not branch audit/stage20.14-local-hardening.",
+      "revalidation_condition": "Any claim beyond audited scope, new commits, or changed evidence requires revalidation."
+    },
+    {
+      "claim_id": "C-002",
+      "wording": "CAIN-42 Scan 10: C1 reproducibility and C2 evidence/release integrity are CERTIFIED; A1/A2/A3 PASS.",
+      "category": "EXTERNAL_AUDIT_RESULT",
+      "status": "VERIFIED_EXPERIMENTAL_RESULT",
+      "evidence_refs": ["/root/cain42_evidence/CERTIFICATION.json"],
+      "verification_command": "jq '.c1_reproducibility,.c2_evidence_release_integrity,.overall' /root/cain42_evidence/CERTIFICATION.json",
+      "last_verified_commit_or_scope": "e49e58dd679c0f1297c8a4c00f3d167e4bae0f54",
+      "independent_reviewer_status": "Grokbot external AI auditor (per record).",
+      "limitations": "Does not imply C3, Overall, security certification, or independent scientific replication.",
+      "revalidation_condition": "Re-audit required for new commits/scope."
+    },
+    {
+      "claim_id": "C-003",
+      "wording": "CAIN-42 Scan 10: C3 library security and Overall are NOT CERTIFIED (125 open firewall cases); A4/A5 QUALIFIED.",
+      "category": "SECURITY_LIMITATION",
+      "status": "VERIFIED_EXPERIMENTAL_RESULT",
+      "evidence_refs": ["/root/cain42_evidence/CERTIFICATION.json"],
+      "verification_command": "jq '.c3_library_security,.overall,.a4_root_cause_repro,.a5_fix_or_neutralize' /root/cain42_evidence/CERTIFICATION.json",
+      "last_verified_commit_or_scope": "e49e58dd679c0f1297c8a4c00f3d167e4bae0f54",
+      "independent_reviewer_status": "Grokbot external AI auditor (per record).",
+      "limitations": "Open C3 risk remains; do not claim security certified.",
+      "revalidation_condition": "Resolved only by evidence showing C3 cases fixed/neutralized and re-audited."
+    },
+    {
+      "claim_id": "C-004",
+      "wording": "The public RSI-X baseline (e49e58dd) contains runnable RSI harness scripts (run_rsix.py, run_campaign2.py) and G0-G10 evidence artifacts.",
+      "category": "VERIFIED_SOFTWARE_PROPERTY",
+      "status": "VERIFIED_SOFTWARE_PROPERTY",
+      "evidence_refs": ["/root/cain42_audit3/cain-42-rsi-x/run_rsix.py", "/root/cain42_audit3/cain-42-rsi-x/run_campaign2.py", "/root/cain42_audit3/cain-42-rsi-x/generations", "/root/cain42_audit3/cain-42-rsi-x/CURRENT_STATUS.md"],
+      "verification_command": "cd /root/cain42_audit3/cain-42-rsi-x && ls run_rsix.py run_campaign2.py generations/G0 generations/G10",
+      "last_verified_commit_or_scope": "e49e58dd (local read-only inspection)",
+      "independent_reviewer_status": "Not independently reproduced in this session.",
+      "limitations": "Runnable presence is not proof of correctness, safety, or independent reproduction.",
+      "revalidation_condition": "Re-verify on target commit."
+    },
+    {
+      "claim_id": "C-005",
+      "wording": "The public RSI-X baseline (e49e58dd) does not contain governance enforcement code (no governance/ package, no receipt/signing/ledger/gateway modules).",
+      "category": "VERIFIED_SOFTWARE_PROPERTY",
+      "status": "VERIFIED_SOFTWARE_PROPERTY",
+      "evidence_refs": ["/root/cain42_audit3/cain-42-rsi-x (ls governance missing)"],
+      "verification_command": "cd /root/cain42_audit3/cain-42-rsi-x && test ! -d governance && echo NO_GOVERNANCE_DIR",
+      "last_verified_commit_or_scope": "e49e58dd",
+      "independent_reviewer_status": "Local inspection only.",
+      "limitations": "Other branches/repos may contain governance code; this claim is baseline-commit specific.",
+      "revalidation_condition": "Re-verify per commit."
+    },
+    {
+      "claim_id": "C-006",
+      "wording": "A later local RSI-X worktree (4f4, 1057006) contains governance primitives including Ed25519 receipt signing/verification, trust store, hash-chained ledger, checkpoint anchor, execution-state tracking, and runner/operation guards.",
+      "category": "VERIFIED_SOFTWARE_PROPERTY",
+      "status": "PARTIALLY_VERIFIED",
+      "evidence_refs": ["/root/cain-42-rsi-x-4f4/governance/gateway.py", "/root/cain-42-rsi-x-4f4/governance/signing.py", "/root/cain-42-rsi-x-4f4/governance/receipt.py", "/root/cain-42-rsi-x-4f4/governance/ledger.py", "/root/cain-42-rsi-x-4f4/governance/checkpoint.py"],
+      "verification_command": "cd /root/cain-42-rsi-x-4f4 && ls governance/*.py",
+      "last_verified_commit_or_scope": "1057006f4bf1237e9fd7ea38a3d9f41a52fc9763 (dirty worktree; untracked experiments/campaign4f10/)",
+      "independent_reviewer_status": "Local static inspection only; tests not executed.",
+      "limitations": "Not the named Stage 20.36 commit; not e49e58dd; dirty worktree; no dynamic/adversarial execution performed in this session; no independent audit.",
+      "revalidation_condition": "Pin clean commit, run tests/adversarial suite, independent review."
+    },
+    {
+      "claim_id": "C-007",
+      "wording": "Stage 20.36 commit cf4a0939f42989f3794db5679469b085311b6363 (reported) is not locally inspectable in this workspace (object missing/unreadable); branch stage20.36-mechanical-governance-enforcement not found.",
+      "category": "BASELINE_DISCREPANCY",
+      "status": "VERIFIED_SOFTWARE_PROPERTY",
+      "evidence_refs": ["local git cat-file/branch inspection in /root/cain-42-rsi-x-4f4"],
+      "verification_command": "cd /root/cain-42-rsi-x-4f4 && git rev-parse --verify cf4a0939f42989f3794db5679469b085311b6363 && git cat-file -t cf4a0939f42989f3794db5679469b085311b6363 || true",
+      "last_verified_commit_or_scope": "local workspace 2026-12-25",
+      "independent_reviewer_status": "Local observation only.",
+      "limitations": "Object may exist in remote not fully fetched/available; this is a local-workspace verifiability finding.",
+      "revalidation_condition": "Fetch/verify object and branch from canonical remote with hashes."
+    },
+    {
+      "claim_id": "C-008",
+      "wording": "The RSI-X second-order improvement result is inconclusive (delta +0.00525, 95% CI [-0.02055, +0.03087], one-sided p=0.332).",
+      "category": "VERIFIED_EXPERIMENTAL_RESULT",
+      "status": "VERIFIED_EXPERIMENTAL_RESULT",
+      "evidence_refs": ["/root/cain42_audit3/cain-42-rsi-x/CURRENT_STATUS.md", "/root/cain42_audit3/cain-42-rsi-x/experiments/campaign2/second_order_campaign2.json"],
+      "verification_command": "cd /root/cain42_audit3/cain-42-rsi-x && python3 -c \"import json; d=json.load(open('experiments/campaign2/second_order_campaign2.json')); print(d['delta_mean'], d['ci95_lo'], d['ci95_hi'], d['p_one_sided'], d['conclusion'])\"",
+      "last_verified_commit_or_scope": "e49e58dd",
+      "independent_reviewer_status": "No independent external replication.",
+      "limitations": "Synthetic domains only; small scale; no independent replication.",
+      "revalidation_condition": "Only superseded by preregistered, independently reproduced stronger evidence."
+    },
+    {
+      "claim_id": "C-009",
+      "wording": "AGI is established for CAIN-42.",
+      "category": "CAPABILITY_CLAIM",
+      "status": "NOT_ESTABLISHED",
+      "evidence_refs": ["/root/cain42_evidence/CERTIFICATION.json", "/root/cain42_audit3/cain-42-rsi-x/CURRENT_STATUS.md"],
+      "verification_command": "jq '.explicit_non_claims' /root/cain42_evidence/CERTIFICATION.json",
+      "last_verified_commit_or_scope": "Scan 10 / e49e58dd",
+      "independent_reviewer_status": "N/A",
+      "limitations": "Explicit non-claim.",
+      "revalidation_condition": "Would require extraordinary new evidence; not supported."
+    },
+    {
+      "claim_id": "C-010",
+      "wording": "Full RSI / sustained compounding / Level E is established for CAIN-42 RSI-X.",
+      "category": "CAPABILITY_CLAIM",
+      "status": "NOT_ESTABLISHED",
+      "evidence_refs": ["/root/cain42_audit3/cain-42-rsi-x/CURRENT_STATUS.md", "/root/cain42_audit3/cain-42-rsi-x/LIMITATIONS.md", "/root/cain42_evidence/CERTIFICATION.json"],
+      "verification_command": "cd /root/cain42_audit3/cain-42-rsi-x && grep -n \"FULL RSI: NOT ESTABLISHED\\|No sustained compounding\" CURRENT_STATUS.md",
+      "last_verified_commit_or_scope": "e49e58dd",
+      "independent_reviewer_status": "N/A",
+      "limitations": "G1 jump then plateau; no statistically supported second-order improvement; no independent replication.",
+      "revalidation_condition": "Prereqistered causal/compounding evidence + independent replication."
+    },
+    {
+      "claim_id": "C-011",
+      "wording": "Independent external replications of CAIN-42 RSI-X claims exist.",
+      "category": "REPLICATION_CLAIM",
+      "status": "NOT_ESTABLISHED",
+      "evidence_refs": ["/root/cain42_audit3/cain-42-rsi-x/EXTERNAL_REPLICATION_STATUS.json", "/root/cain42_evidence/CERTIFICATION.json"],
+      "verification_command": "cd /root/cain42_audit3/cain-42-rsi-x && cat EXTERNAL_REPLICATION_STATUS.json",
+      "last_verified_commit_or_scope": "e49e58dd / Scan 10",
+      "independent_reviewer_status": "None documented.",
+      "limitations": "Scientific replications: 0.",
+      "revalidation_condition": "Independent operator/environment reproduces specified results and evidence chain."
+    },
+    {
+      "claim_id": "C-012",
+      "wording": "The 4f4 governance implementation makes CAIN-42 mechanically governed / cryptographically verifiable / independently audited in production.",
+      "category": "GOVERNANCE_MATURITY",
+      "status": "UNVERIFIED",
+      "evidence_refs": ["/root/cain-42-rsi-x-4f4/governance/", "/tmp/opencode/cain42_supreme/CAIN42_SUPREME_BASELINE_AUDIT.md"],
+      "verification_command": "cd /root/cain-42-rsi-x-4f4 && python -m pytest -q tests/governance  # NOT RUN in this session",
+      "last_verified_commit_or_scope": "1057006 (dirty worktree) - static inspection only",
+      "independent_reviewer_status": "No independent audit in this session.",
+      "limitations": "Code presence != enforcement in production; tests not executed; no separate-host trust; no external witness; no key custody evidence; dirty worktree.",
+      "revalidation_condition": "Clean commit, passing adversarial tests, dynamic bypass review, independent external audit, trust-boundary evidence."
+    }
+  ]
+}
