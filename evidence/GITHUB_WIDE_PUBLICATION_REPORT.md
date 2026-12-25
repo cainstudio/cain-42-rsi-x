@@ -8,6 +8,7 @@
 - Supplied baseline: `f2698b8097ef81dc9fcaf2b81dc0e85ee633414a` (branch `audit/stage20.14-local-hardening`)
 - Verified working baseline (remote branch HEAD at inspection): `4bdea264c1eb0a4d283949f3e1f0c8db1fcb2a7e`
 - Working branch: `rsix-max-evolution-2026-12-25`
+- Increment commit: `a7b7138c70857d086fcf5979dae78f4119251309` (push/CI pending at report time)
 
 ## What was implemented/tested in this increment
 - Hardened execution receipt provenance (candidate/task/policy/result hashes, isolation controls, environment, commit best-effort).

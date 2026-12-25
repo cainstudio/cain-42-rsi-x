@@ -10,9 +10,9 @@
       "repository": "cainstudio/cain-42-rsi-x",
       "starting_commit": "4bdea264c1eb0a4d283949f3e1f0c8db1fcb2a7e",
       "branch": "rsix-max-evolution-2026-12-25",
-      "ending_commit": "PENDING_COMMIT",
-      "pushed": false,
-      "ci_runs": [],
+      "ending_commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+      "pushed": "pending",
+      "ci_runs": "pending",
       "notes": "Receipt/verifier hardening, isolation-gate and governance tests, security/governance docs. Push/CI to be recorded after publish."
     }
   ],
