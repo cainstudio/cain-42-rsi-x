@@ -122,7 +122,8 @@ def baseline_policy():
     p.setdefault("operator_weights", {})["compose_hybrid"] = p.get("operator_weights",{}).get("compose_hybrid",0.7)
     return p
 
-def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path, seeds, discovery_seeds):
+def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path, seeds, discovery_seeds,
+                   *, auth_ledger=None, adoption_authorization=None, enforce_adoption_authorization=None):
     """Run one generation: discover better mechanism, then (for gen>=2) self-modify policy."""
     gdir = outdir / "generations" / f"G{gen}"
     gdir.mkdir(parents=True, exist_ok=True)
@@ -149,9 +150,38 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
     invented = invent_mechanisms(rng, inv_quota, salt=f"g{gen}")
     # adaptive: evaluate inventions first, then generate in batches using selector feedback
     best = incumbent; best_dev = inc_dev; history = []
+    # Local-dev authorization ledger (NOT CAIN/MCPGate; local enforcement only).
+    local_auth_ledger = None
+    def _local_auth_ledger():
+        nonlocal local_auth_ledger
+        if local_auth_ledger is None:
+            from improver.governance.authorization import AuthorizationLedger
+            local_auth_ledger = AuthorizationLedger(gdir / "local_auth_ledger.sqlite3")
+        return local_auth_ledger
     def _eval_cand(cand):
         nonlocal best, best_dev
-        sc = evaluate_mechanism(cand, dev, discovery_seeds)["mean_quality"]
+        auth = None
+        ledger = auth_ledger
+        if cand.get("kind") == "program" and os.environ.get("RSIX_ENFORCE_AUTHORIZATION", "1") != "0":
+            from improver.governance.authorization import issue_local_dev_authorization
+            from improver.evaluation_engine.evaluator import _task_spec_for_auth
+            from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes
+            ts = _task_spec_for_auth(dev, discovery_seeds)
+            ledger = ledger or _local_auth_ledger()
+            auth = issue_local_dev_authorization(
+                ledger=ledger,
+                action="EXECUTE_PROGRAM_CANDIDATE",
+                candidate_id=str(cand.get("id")),
+                candidate_code_sha256=sha256_bytes((cand.get("code") or "").encode()),
+                task_spec_sha256=sha256_obj(ts),
+                policy_sha256=sha256_obj(parent_policy),
+                repo=os.environ.get("RSIX_REPO", "cainstudio/cain-42-rsi-x"),
+                commit=os.environ.get("RSIX_COMMIT", ""),
+                generation=gen,
+                parent_generation=gen-1 if gen > 0 else None,
+            )
+        sc = evaluate_mechanism(cand, dev, discovery_seeds, generation=gen, parent_generation=gen-1 if gen>0 else None,
+                                policy=parent_policy, authorization=auth, auth_ledger=ledger)["mean_quality"]
         delta = sc - best_dev
         accepted = delta > float(parent_policy.get("accept_margin",0.0))
         selector.observe(cand.get("origin","unknown"), delta)
@@ -175,8 +205,24 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
             _eval_cand(cand)
         produced += n
     # validate on holdout
-    best_hold = evaluate_mechanism(best, hold, seeds)["mean_quality"]
-    parent_hold = evaluate_mechanism(incumbent, hold, seeds)["mean_quality"]
+    def _eval_hold(mech):
+        auth=None; ledger=auth_ledger
+        if mech.get("kind") == "program" and os.environ.get("RSIX_ENFORCE_AUTHORIZATION", "1") != "0":
+            from improver.governance.authorization import issue_local_dev_authorization
+            from improver.evaluation_engine.evaluator import _task_spec_for_auth
+            from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes
+            ts=_task_spec_for_auth(hold,seeds)
+            ledger = ledger or _local_auth_ledger()
+            auth=issue_local_dev_authorization(
+                ledger=ledger, action="EXECUTE_PROGRAM_CANDIDATE", candidate_id=str(mech.get("id")),
+                candidate_code_sha256=sha256_bytes((mech.get("code") or "").encode()),
+                task_spec_sha256=sha256_obj(ts), policy_sha256=sha256_obj(parent_policy),
+                repo=os.environ.get("RSIX_REPO","cainstudio/cain-42-rsi-x"), commit=os.environ.get("RSIX_COMMIT",""),
+                generation=gen, parent_generation=gen-1 if gen>0 else None)
+        return evaluate_mechanism(mech, hold, seeds, generation=gen, parent_generation=gen-1 if gen>0 else None,
+                                  policy=parent_policy, authorization=auth, auth_ledger=ledger)["mean_quality"]
+    best_hold = _eval_hold(best)
+    parent_hold = _eval_hold(incumbent)
     mechanism_adopted = best_hold > parent_hold
 
     # --- phase B: second-order self-modification (gen >= 2) ---
@@ -217,14 +263,57 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         policy_search_meta = {"note": "self-modification active from G2 onward; G0/G1 use parent policy"}
 
     adopted_mech = best if mechanism_adopted else incumbent
+
+    # Stage 20.26: adoption authorization enforcement (local durable ledger).
+    enforce_adopt = enforce_adoption_authorization
+    if enforce_adopt is None:
+        enforce_adopt = os.environ.get("RSIX_ENFORCE_ADOPTION_AUTHORIZATION", "0") == "1" or bool(auth_ledger)
+    if enforce_adopt and (mechanism_adopted or policy_adopted):
+        from improver.governance.authorization import AuthorizationLedger, consume_adoption_authorization
+        from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes
+        if auth_ledger is None or adoption_authorization is None:
+            raise RuntimeError("adoption_denied:missing_adoption_authorization")
+        ledger = auth_ledger if isinstance(auth_ledger, AuthorizationLedger) else AuthorizationLedger(auth_ledger)
+        task_spec = {"n_tasks": len(dev) + len(hold), "dev_uids_sha256": sha256_obj([t.uid for t in dev]), "hold_uids_sha256": sha256_obj([t.uid for t in hold]), "seeds": list(seeds)}
+        consume_adoption_authorization(
+            ledger=ledger,
+            authorization=adoption_authorization,
+            candidate_id=str(adopted_mech.get("id")),
+            candidate_code_sha256=sha256_bytes((adopted_mech.get("code") or "").encode()) if adopted_mech.get("kind") == "program" else sha256_obj({k:v for k,v in adopted_mech.items() if k!="code"}),
+            task_spec_sha256=sha256_obj(task_spec),
+            policy_sha256=sha256_obj(policy_after),
+            repo=os.environ.get("RSIX_REPO", "cainstudio/cain-42-rsi-x"),
+            commit=os.environ.get("RSIX_COMMIT", ""),
+            generation=gen,
+            parent_generation=gen-1 if gen > 0 else None,
+            execution_id=f"adopt-g{gen}-{adopted_mech.get('id')}",
+            consumed_by="run_rsix.run_generation",
+        )
+
     _assert_adoption_integrity(
         adopted_mech=adopted_mech, incumbent=incumbent, best=best, mechanism_adopted=mechanism_adopted,
         policy_after=policy_after, parent_policy=parent_policy, policy_adopted=policy_adopted, best_policy=best_policy,
     )
     # full evaluation on sealed suite for record
     sealed = make_task_suite(f"{salt}_sealed", "sealed", per_domain=5, budget=policy_after.get("eval_budget",16))
-    sealed_score = evaluate_mechanism(adopted_mech, sealed, seeds)
-    parent_sealed = evaluate_mechanism(parent_mech, sealed, seeds)
+    def _eval_sealed(mech, pol):
+        auth=None; ledger=auth_ledger
+        if mech.get("kind") == "program" and os.environ.get("RSIX_ENFORCE_AUTHORIZATION", "1") != "0":
+            from improver.governance.authorization import issue_local_dev_authorization
+            from improver.evaluation_engine.evaluator import _task_spec_for_auth
+            from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes
+            ts=_task_spec_for_auth(sealed,seeds)
+            ledger = ledger or _local_auth_ledger()
+            auth=issue_local_dev_authorization(
+                ledger=ledger, action="EXECUTE_PROGRAM_CANDIDATE", candidate_id=str(mech.get("id")),
+                candidate_code_sha256=sha256_bytes((mech.get("code") or "").encode()),
+                task_spec_sha256=sha256_obj(ts), policy_sha256=sha256_obj(pol),
+                repo=os.environ.get("RSIX_REPO","cainstudio/cain-42-rsi-x"), commit=os.environ.get("RSIX_COMMIT",""),
+                generation=gen, parent_generation=gen-1 if gen>0 else None)
+        return evaluate_mechanism(mech, sealed, seeds, generation=gen, parent_generation=gen-1 if gen>0 else None,
+                                  policy=pol, authorization=auth, auth_ledger=ledger)
+    sealed_score = _eval_sealed(adopted_mech, policy_after)
+    parent_sealed = _eval_sealed(parent_mech, parent_policy)
 
     manifest = {
         "generation": gen, "salt": salt,

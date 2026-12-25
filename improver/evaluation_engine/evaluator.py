@@ -5,7 +5,7 @@ A mechanism is a dict describing a search strategy; the solver uses it to pick a
 Score = mean normalized quality over tasks. All randomness is seeded.
 """
 from __future__ import annotations
-import hashlib, json, math, os, random
+import hashlib, json, math, os, random, time
 from pathlib import Path
 from dataclasses import dataclass, asdict
 from typing import Dict, List, Any, Tuple
@@ -329,38 +329,123 @@ def _program_failure_row(task: Task, mechanism: Dict[str, Any], seed: int, reaso
             "error": reason, "mechanism_id": mechanism.get("id")}
 
 
+def _task_spec_for_auth(tasks: List[Task], seeds: List[int]) -> Dict[str, Any]:
+    from improver.evaluation_engine.security_profile import sha256_obj
+    return {
+        "n_tasks": len(tasks),
+        "seeds": list(seeds),
+        "task_uids_sha256": sha256_obj([t.uid for t in tasks]),
+        "task_domains": sorted(set(t.domain for t in tasks)),
+    }
+
+
+def _require_program_authorization(*, mechanism: Dict[str, Any], tasks: List[Task], seeds: List[int],
+                                   generation: Any, parent_generation: Any, policy: Dict[str, Any],
+                                   evaluator_commit: str, authorization: Optional[Dict[str, Any]],
+                                   auth_ledger: Any) -> Dict[str, Any]:
+    """Consume execution authorization for untrusted program candidate. Fail closed."""
+    from improver.governance.authorization import AuthorizationLedger, validate_authorization
+    from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes
+
+    if authorization is None or auth_ledger is None:
+        raise PermissionError("missing_execution_authorization")
+    ledger = auth_ledger if isinstance(auth_ledger, AuthorizationLedger) else AuthorizationLedger(auth_ledger)
+    task_spec = _task_spec_for_auth(tasks, seeds)
+    code = mechanism.get("code") or ""
+    cand_hash = sha256_bytes(code.encode())
+    pol_hash = sha256_obj(policy or {})
+    repo = os.environ.get("RSIX_REPO", "cainstudio/cain-42-rsi-x")
+    commit = evaluator_commit or os.environ.get("RSIX_COMMIT", "")
+    # bind to exact candidate/task/policy/generation
+    exec_id = "exec-" + sha256_obj({"cand": mechanism.get("id"), "task": task_spec, "seeds": list(seeds), "gen": generation, "ts": time.time_ns()})[:24]
+    ledger.consume(
+        authorization,
+        action="EXECUTE_PROGRAM_CANDIDATE",
+        candidate_id=str(mechanism.get("id")),
+        candidate_code_sha256=cand_hash,
+        task_spec_sha256=sha256_obj(task_spec),
+        policy_sha256=pol_hash,
+        repo=repo,
+        commit=commit,
+        generation=generation,
+        parent_generation=parent_generation,
+        execution_id=exec_id,
+        consumed_by="evaluator.evaluate_mechanism",
+    )
+    return {"execution_id": exec_id, "task_spec_sha256": sha256_obj(task_spec), "policy_sha256": pol_hash}
+
+
 def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List[int],
                        *, generation: Any = None, parent_generation: Any = None,
-                       policy: Optional[Dict[str, Any]] = None, evaluator_commit: str = "") -> Dict[str, Any]:
+                       policy: Optional[Dict[str, Any]] = None, evaluator_commit: str = "",
+                       authorization: Optional[Dict[str, Any]] = None, auth_ledger: Any = None) -> Dict[str, Any]:
     rows = []
     worker_security = {}
     bwrap_used = False
     gate_failure = None
+    auth_context = None
     if mechanism.get("kind") == "program" and mechanism.get("code"):
+        # Stage 20.26: NO AUTHORIZATION -> NO EXECUTION (program path)
+        enforce = os.environ.get("RSIX_ENFORCE_AUTHORIZATION", "1") != "0"
+        if enforce:
+            try:
+                # Explicit local-dev auto-issue path (NOT CAIN/MCPGate). Disabled by default.
+                if (authorization is None or auth_ledger is None) and os.environ.get("RSIX_LOCAL_DEV_AUTOAUTH") == "1":
+                    from improver.governance.authorization import AuthorizationLedger, issue_local_dev_authorization
+                    from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes
+                    ledger_path = os.environ.get("RSIX_LOCAL_AUTH_LEDGER") or str(Path(".rsix_local_auth.sqlite3"))
+                    auth_ledger = AuthorizationLedger(ledger_path)
+                    ts = _task_spec_for_auth(tasks, seeds)
+                    authorization = issue_local_dev_authorization(
+                        ledger=auth_ledger,
+                        action="EXECUTE_PROGRAM_CANDIDATE",
+                        candidate_id=str(mechanism.get("id")),
+                        candidate_code_sha256=sha256_bytes((mechanism.get("code") or "").encode()),
+                        task_spec_sha256=sha256_obj(ts),
+                        policy_sha256=sha256_obj(policy or {}),
+                        repo=os.environ.get("RSIX_REPO", "cainstudio/cain-42-rsi-x"),
+                        commit=evaluator_commit or os.environ.get("RSIX_COMMIT", ""),
+                        generation=generation,
+                        parent_generation=parent_generation,
+                    )
+                auth_context = _require_program_authorization(
+                    mechanism=mechanism, tasks=tasks, seeds=seeds,
+                    generation=generation, parent_generation=parent_generation,
+                    policy=policy or {}, evaluator_commit=evaluator_commit,
+                    authorization=authorization, auth_ledger=auth_ledger,
+                )
+            except Exception as e:
+                reason = f"authorization_denied:{type(e).__name__}:{e}"
+                for t in tasks:
+                    for s in seeds:
+                        rows.append(_program_failure_row(t, mechanism, s, reason))
+                gate_failure = reason
+                # fall through to receipt construction below
         # Defense in depth: static validation before spawning worker
-        try:
-            from improver.invention_engine.sandbox import validate_program
-            ok, reason = validate_program(mechanism.get("code", ""))
-        except Exception as e:
-            ok, reason = False, f"validator_error:{type(e).__name__}"
-        if not ok:
-            for t in tasks:
+        if not rows:
+            try:
+                from improver.invention_engine.sandbox import validate_program
+                ok, reason = validate_program(mechanism.get("code", ""))
+            except Exception as e:
+                ok, reason = False, f"validator_error:{type(e).__name__}"
+            if not ok:
+                for t in tasks:
+                    for s in seeds:
+                        rows.append(_program_failure_row(t, mechanism, s, f"prevalidate:{reason}"))
+                gate_failure = gate_failure or f"prevalidate:{reason}"
+            else:
                 for s in seeds:
-                    rows.append(_program_failure_row(t, mechanism, s, f"prevalidate:{reason}"))
-            gate_failure = f"prevalidate:{reason}"
-        else:
-            for s in seeds:
-                wr = _run_program_worker(mechanism, tasks, s, timeout_s=2.0)
-                # Backward-compatible: accept legacy list return
-                if isinstance(wr, list):
-                    rows.extend(wr)
-                else:
-                    rows.extend(wr.get("rows", []))
-                    # keep last non-empty security info
-                    if wr.get("security"):
-                        worker_security = wr.get("security")
-                    bwrap_used = bwrap_used or bool(wr.get("bwrap_used"))
-                    gate_failure = gate_failure or wr.get("gate_failure")
+                    wr = _run_program_worker(mechanism, tasks, s, timeout_s=2.0)
+                    # Backward-compatible: accept legacy list return
+                    if isinstance(wr, list):
+                        rows.extend(wr)
+                    else:
+                        rows.extend(wr.get("rows", []))
+                        # keep last non-empty security info
+                        if wr.get("security"):
+                            worker_security = wr.get("security")
+                        bwrap_used = bwrap_used or bool(wr.get("bwrap_used"))
+                        gate_failure = gate_failure or wr.get("gate_failure")
     else:
         for t in tasks:
             for s in seeds:
@@ -407,10 +492,13 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
         else:
             actual_profile = "VALIDATION_ONLY"
             controls = {"bwrap_required": False, "bwrap_used": False, "seccomp_required": False}
+        task_spec = _task_spec_for_auth(tasks, seeds)
+        exec_meta = {"n_evals": len(rows), "n_failures": len(failures), "oracle_calls": sum(r["used"] for r in rows)}
+        if auth_context:
+            exec_meta["authorization"] = auth_context
         result["execution_receipt"] = make_receipt(
             candidate=mechanism,
-            task_spec={"n_tasks": len(tasks), "seeds": list(seeds), "task_uids_sha256": sha256_obj([t.uid for t in tasks]),
-                       "task_domains": sorted(set(t.domain for t in tasks))},
+            task_spec=task_spec,
             generation=generation,
             parent_generation=parent_generation,
             evaluator_commit=evaluator_commit,
@@ -419,7 +507,7 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
             required_profile=required_profile,
             actual_profile=actual_profile,
             controls=controls,
-            execution={"n_evals": len(rows), "n_failures": len(failures), "oracle_calls": sum(r["used"] for r in rows)},
+            execution=exec_meta,
             result={"mean_quality": mean_q, "mean_normalized": mean_norm, "mean_regret": mean_regret, "oracle_calls": sum(r["used"] for r in rows)},
             rejection_reason=(failures[0].get("error") if failures else None),
         )
