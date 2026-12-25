@@ -110,8 +110,15 @@ def check_stage20(ok):
             else:
                 error = pin_error(a["commit"], path, a["sha256"])
                 ok(f"{name}.pin", error is None, error)
+        # each range counts only pins inside it: a later pin of the same file must not hide a missing earlier one
+        older = {c for c in {c for _, c in seen if c} if is_ancestor(c, head)}
         published = set(git("diff", "--name-only", base, head).decode().split())
-        ok("stage20.covers_published_changes", published <= {p for p, c in seen if c}, sorted(published - {p for p, c in seen if c}))
+        pinned = {p for p, c in seen if c in older}
+        ok("stage20.covers_published_changes", published <= pinned, sorted(published - pinned))
+        code = inv["stage20_31_code"]
+        changed = set(git("diff", "--name-only", "--diff-filter=AM", head, code["commit"], "--", *code["paths"]).decode().split())
+        pinned = {p for p, c in seen if c == code["commit"]}
+        ok("stage20.covers_stage20_31_code", changed <= pinned, sorted(changed - pinned))
         skip = {f"{STAGE20}/evidence_inventory.json", f"{STAGE20}/STAGE20_27_PUBLICATION_REPORT.md"}
         files = {p.relative_to(root).as_posix() for p in (root/STAGE20).rglob("*") if p.is_file() and "__pycache__" not in p.parts}
         ok("stage20.covers_release_files", files - skip == {p for p, c in seen if c is None}, sorted((files - skip) ^ {p for p, c in seen if c is None}))

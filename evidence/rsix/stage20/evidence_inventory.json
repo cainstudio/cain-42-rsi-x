@@ -6,6 +6,18 @@
   "head": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
   "stage20_25_code": "a7b7138c70857d086fcf5979dae78f4119251309"
  },
+ "stage20_31_code": {
+  "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+  "paths": [
+   "improver",
+   "run_rsix.py",
+   "scripts",
+   "tests",
+   "verification/ledger_verifier.py",
+   "verification/receipt_verifier.py",
+   ".github"
+  ]
+ },
  "checkpoint": {
   "commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46",
   "base": "4bdea264adc3bfad0a2e7b965a0b6d9e672cc1a1",
@@ -217,7 +229,7 @@
   "independent_scientific_replications": 0,
   "independent_security_audit_of_this_increment": "NOT PERFORMED"
  },
- "artifact_count": 90,
+ "artifact_count": 155,
  "artifacts": [
   {
    "path": ".github/workflows/rsix-hardening-tests.yml",
@@ -966,9 +978,661 @@
    }
   },
   {
+   "path": ".github/workflows/evidence-registry-validation.yml",
+   "type": "workflow",
+   "sha256": "ad1cafcb9737f2e6c083874d7f27091bf899c9ec05ca0b89b3ee1001ff2c0137",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 workflow",
+   "limitations": []
+  },
+  {
+   "path": ".github/workflows/release-evidence.yml",
+   "type": "workflow",
+   "sha256": "bfd635999b15ba222ab14ed55c3f1a2a7e22a649a4bff9db8ef474f5d2cfc2e7",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 workflow",
+   "limitations": []
+  },
+  {
+   "path": ".github/workflows/stage20-public-evidence.yml",
+   "type": "workflow",
+   "sha256": "902144a9cbca63e128e4a1df85c8c119c0ba2f193866dbec0e872ae568ce045e",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 workflow",
+   "limitations": []
+  },
+  {
+   "path": "improver/evaluation_engine/evaluator.py",
+   "type": "source",
+   "sha256": "2d04528712d09ea24e171344b1dd65fc4e61bedff345966755e3ba29572b8096",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.31 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/evaluation_engine/security_profile.py",
+   "type": "source",
+   "sha256": "78d31c76e0fb726bb517517ff57f7931b7cadd603ff40d12456199cc3c54e20d",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.31 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/governance/__init__.py",
+   "type": "source",
+   "sha256": "3f83097e25d3e48ab4abcca77f3a8bb5151d341659ffbe14f431b601a3352167",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.31 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/governance/authorization.py",
+   "type": "source",
+   "sha256": "363bbb7d516cf8b5a39fd7a604fc356ce87bb74d2d1f285e846d50b4a23c8e73",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.31 source",
+   "limitations": [
+    "Development runs approve themselves"
+   ]
+  },
+  {
+   "path": "improver/improvement_engine/__init__.py",
+   "type": "source",
+   "sha256": "340cbb17cb81a2ab8e002dffffc5354ff3e7bc6ebef99af0f420efb74160b86a",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.31 source",
+   "limitations": [
+    "Opt-in; not shown to end better than the default engine"
+   ]
+  },
+  {
+   "path": "improver/improvement_engine/engine.py",
+   "type": "source",
+   "sha256": "3090222a7a22ce54ec8587190366e66c2431f064e09efd659a80702847e6b321",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.31 source",
+   "limitations": [
+    "Opt-in; not shown to end better than the default engine"
+   ]
+  },
+  {
+   "path": "improver/improvement_engine/gate.py",
+   "type": "source",
+   "sha256": "7c3f54ff3219182b1b558ee29a6a63df174b7e6b468a60157679bb4c66f142da",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.31 source",
+   "limitations": [
+    "Opt-in; not shown to end better than the default engine"
+   ]
+  },
+  {
+   "path": "improver/improvement_engine/memory.py",
+   "type": "source",
+   "sha256": "fe5086a329d6c4f820fdd4f100fef2f448b9745b40f965c9c51f53e9061de74b",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.31 source",
+   "limitations": [
+    "Opt-in; not shown to end better than the default engine"
+   ]
+  },
+  {
+   "path": "improver/invention_engine/invent.py",
+   "type": "source",
+   "sha256": "8e9fc49bfd5b4e4152c4421f2a0d41d0f81d5669d5fb1a856f3e88b316e1d018",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.31 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/invention_engine/isolation.py",
+   "type": "source",
+   "sha256": "9c585d084e3787025e82c17b2b2da266950625ca145621efef7646464997a289",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.31 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/invention_engine/launch.py",
+   "type": "source",
+   "sha256": "ba50c65a29e2813f7b821daff0622e6d920fd9f112583fd6750c40c11ddc01a3",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.31 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/invention_engine/sandbox.py",
+   "type": "source",
+   "sha256": "7d822381928572056c90c32a69f902eb1956b90da90706863b2b457a75b47c15",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.31 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/invention_engine/worker.py",
+   "type": "source",
+   "sha256": "b2de4f3f58b2be8e30690310741b66b7c3ae19d0bca6153bfaea643638993351",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.31 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/self_modification/self_modify.py",
+   "type": "source",
+   "sha256": "6662781026d353d9f2bad5c3dff2ed2a2140d0a6a47fb9142c10ff8c5b5d235e",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.31 source",
+   "limitations": []
+  },
+  {
+   "path": "run_rsix.py",
+   "type": "source",
+   "sha256": "f326068c2e166741d366c5d60c01f55d924e6f7576213e4ab5e2a8a5e2e3ae0c",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.31 source",
+   "limitations": []
+  },
+  {
+   "path": "scripts/sign_approval.py",
+   "type": "data",
+   "sha256": "0f7db4ea28a029944819d321369d95217003c8c90c76b14325d9c410852c019b",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 data",
+   "limitations": []
+  },
+  {
+   "path": "tests/adversarial/test_sandbox.py",
+   "type": "test",
+   "sha256": "1645ec26b2c3e64eae870483c53b79b60431aab3cbef30397aced053e93bed26",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/authorization/test_adoption_processes.py",
+   "type": "test",
+   "sha256": "28ddee607f3cdb2cb59b62f4b0875c69ff0d1905c06026f96c5ae5c4fa7bba98",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/authorization/test_adoption_rules.py",
+   "type": "test",
+   "sha256": "1f002cb337303da2d86c046a39da0cd3c35c4859e1d33877b5f624271f80745d",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/authorization/test_authorization.py",
+   "type": "test",
+   "sha256": "8aba485a205eaed58640c7b3a1f6f881b0b2cb4b2ef259f3a1a63ef35d6cd21a",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/authorization/test_process_concurrency.py",
+   "type": "test",
+   "sha256": "dd5c367f815faca6b3821b1834f66fb418b3abd743f9854ac6312bfbd50c2b78",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/authorization/test_process_recovery.py",
+   "type": "test",
+   "sha256": "283cb28352ce17d381e7678157f13eb51def91e27c277c33d98e4794244346aa",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/conftest.py",
+   "type": "test",
+   "sha256": "51b322935d66ce2b92fba05fd7c57104bbea224e83b44dfd3c33bf49944bcc95",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/evidence/__init__.py",
+   "type": "test",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/evidence/test_stage20_inventory.py",
+   "type": "test",
+   "sha256": "87f6042dde28d26bcfa588b9443e2754ee4ea2438f8046b190e0cabeab7bae90",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/governance/test_entry_points.py",
+   "type": "test",
+   "sha256": "7c5654f34586f40012e95af4571ebdd12cb70a628aaa62426a3e88fa97837a82",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/governance/test_real_loop.py",
+   "type": "test",
+   "sha256": "8602beaa795451dc708cd84870f2e6f10b38d651217c764ac994b8b1fbe62e9f",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/governance/test_reproducible_search.py",
+   "type": "test",
+   "sha256": "e69bb3bf00698f608a2d19d4b394e448bfecf79fe48a1c0eb38b6bcfed036fef",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/lifecycle.py",
+   "type": "test",
+   "sha256": "7056fbc229be47af37f626674b59fefce354966313ea8dc75ccb04d7cd501028",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 test",
+   "limitations": []
+  },
+  {
+   "path": "verification/ledger_verifier.py",
+   "type": "verifier",
+   "sha256": "72b3341ab65b59f5b2625237a4a5d7164c97322331124154075f06652e2057d7",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 verifier",
+   "limitations": []
+  },
+  {
+   "path": "verification/receipt_verifier.py",
+   "type": "verifier",
+   "sha256": "364de05a2fb13d7c9e6217b7ee305a576988c951de3a2d6cac84b69a54198beb",
+   "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+   "increment": "20.31",
+   "source": "branch stage20.31-durable-adoption-transaction",
+   "evidence_date": "2026-12-25T04:24:28Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.31 verifier",
+   "limitations": []
+  },
+  {
    "path": "evidence/rsix/stage20/ERRATA.md",
    "type": "document",
-   "sha256": "9f0f98a9ee92ce0fb40b8d7cbd448689ccde924032ca70cc6347870ba7c89c82",
+   "sha256": "9b40d8adbf89de6c031d2fc99f98a551c1747aff5c56ba07823a00bc829e9307",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
@@ -985,7 +1649,7 @@
   {
    "path": "evidence/rsix/stage20/INDEPENDENT_REVIEW_GUIDE.md",
    "type": "document",
-   "sha256": "e4fb388a825d2a66b7527fab689b979b299ee9d7107d76ab7d69dddc31d4217d",
+   "sha256": "a512f0bb0f203fdb88c18be338748d1021294fa2b634038dd55cd38eecaa012b",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
@@ -1019,7 +1683,7 @@
   {
    "path": "evidence/rsix/stage20/README.md",
    "type": "document",
-   "sha256": "6560f64377d1570171ee637f96f2c3b30440d92b54ad5fe809e3d50028e1bd75",
+   "sha256": "a7540d2f39a419fa64ae2af2032c94a12c720db7d198d97a8ec2a36159445715",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
@@ -1034,9 +1698,162 @@
    "limitations": []
   },
   {
+   "path": "evidence/rsix/stage20/STAGE20_28_CHECKPOINT_RECONCILIATION.md",
+   "type": "document",
+   "sha256": "4df0cebe995595ca1339006b8e44207b3f77f7059c103c7d4e8cbc6b992565f6",
+   "commit": null,
+   "increment": "20.28",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/STAGE20_30_ENTRYPOINT_INVENTORY.md",
+   "type": "document",
+   "sha256": "690a069de69148e1ea4d9030a8088e904483f21f7b87423e94397af1d1747baa",
+   "commit": null,
+   "increment": "20.30",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/STAGE20_30_FINAL_REPORT.md",
+   "type": "document",
+   "sha256": "842a04b6149d63cdcec52d52d0f0274adc7f3d7943c2b1f0528796a04392381a",
+   "commit": null,
+   "increment": "20.30",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/STAGE20_31_CHECKPOINT_RECONCILIATION.md",
+   "type": "document",
+   "sha256": "27c4ae4fb447694a00420164be6e2cb75ddab97448914ca681c65c9f8cad909a",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/STAGE20_31_ENTRYPOINT_INVENTORY.md",
+   "type": "document",
+   "sha256": "e2e8bb5c0ccd5537007ac9c36cbc0ee71a2fdc303e93e04bdcad60c38a3a4d73",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/STAGE20_31_FINAL_REPORT.md",
+   "type": "document",
+   "sha256": "d2410e52e1fbf66dd0725bc12480d012071952e008b4bbbd77691ca473e9a08c",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/STAGE20_31_IMPROVEMENT_LEDGER.md",
+   "type": "document",
+   "sha256": "197999b1d17a8bcaaa0a309cb1d38c47ff6b2d87e28db6a316f6579a55c33cda",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/STAGE20_31_PROCESS_AND_CRASH_MATRIX.md",
+   "type": "document",
+   "sha256": "e14ba32204cadc58f2c55b52137f9f44edf8b973d95df62456a145f9153ae858",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/STAGE20_31_TRANSACTION_SPEC.md",
+   "type": "document",
+   "sha256": "d8c434e817bcd10f866a0ef01745210e3648cfe34acf6a0dc9bd28262e079b6b",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
    "path": "evidence/rsix/stage20/build_inventory.py",
    "type": "tool",
-   "sha256": "7620001355a8da1c1f0bc47f0220fd29b296fe50bc09f279004d6cc552631249",
+   "sha256": "58330a6e2a2c71d8296abdec56ff0d5d4c877fbbfe7eeca6cd4bfd76fa8ae93c",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
@@ -1053,7 +1870,7 @@
   {
    "path": "evidence/rsix/stage20/stage20.24-checkpoint/README.md",
    "type": "document",
-   "sha256": "368850dd48bec9a297e0cd23b00c142f82b8df2c88b71f374eae6c74f4cce5d7",
+   "sha256": "90fe7f96388ec2fabdc8504f0a517370256a2ee6914dc6ecdcbd14f7906dd691",
    "commit": null,
    "increment": "20.24",
    "source": "bundle rsix-stage20-24-governance.bundle and its session results",
@@ -1574,7 +2391,7 @@
    "type": "document",
    "sha256": "bb76eedf014a925a57745e76f445f59817d5dbfad1cbcc85617c230980e353c9",
    "commit": null,
-   "increment": "20.27",
+   "increment": "20.25",
    "source": "this release",
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
@@ -1591,7 +2408,7 @@
    "type": "document",
    "sha256": "cb627374944c8dc18e3f09a3bc4197e1ba8403993d8758ea873e66242d1915c7",
    "commit": null,
-   "increment": "20.27",
+   "increment": "20.26",
    "source": "this release",
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
@@ -1608,7 +2425,7 @@
    "type": "raw result",
    "sha256": "ed2d9c4343bb4c48de91cea439c83eae27b584f97b1660f3eb6de7c744a918e4",
    "commit": null,
-   "increment": "20.27",
+   "increment": "20.26",
    "source": "this release",
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
@@ -1625,7 +2442,7 @@
    "type": "tool",
    "sha256": "e12091586582d2549d12e52ee691e968d5162de989ba64d4babbf24285775538",
    "commit": null,
-   "increment": "20.27",
+   "increment": "20.26",
    "source": "this release",
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",
@@ -1995,6 +2812,380 @@
    "sha256": "4cc4f134c74b1a5ec07c23276853ecb416cb1309e61c0842b2993f040de5761c",
    "commit": null,
    "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.29-docs/_config.yml",
+   "type": "document",
+   "sha256": "134878adad29bb60327dada9e5a9c279a536eb912625461c3b3c2a176ce6c0d6",
+   "commit": null,
+   "increment": "20.29",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.29-docs/architecture.md",
+   "type": "document",
+   "sha256": "5535362c43ecf7abaee50d87b111443f69ebf7a07e389f4d5b72553f9cd9e2a1",
+   "commit": null,
+   "increment": "20.29",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.29-docs/evidence-and-reproducibility.md",
+   "type": "document",
+   "sha256": "3f188327efdf4cedcdf1db7e9d48afd51c3a2dfcc8b43e020d2032fd12607367",
+   "commit": null,
+   "increment": "20.29",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.29-docs/faq.md",
+   "type": "document",
+   "sha256": "0cae051433c7c3cb98e08c4b40751e2e817dcf5dff802ef8c60a3a9176821edf",
+   "commit": null,
+   "increment": "20.29",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.29-docs/governance-and-authorization.md",
+   "type": "document",
+   "sha256": "d6ec00109fd66afe93d5f909a3a9fbc1ea6678c2d6a668b5b088bf19af626154",
+   "commit": null,
+   "increment": "20.29",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.29-docs/index.md",
+   "type": "document",
+   "sha256": "f86dc579f8e0d212e48075fe5f42250f5ae0a9d8453fd1f9e51c70f408b655aa",
+   "commit": null,
+   "increment": "20.29",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.29-docs/limitations.md",
+   "type": "document",
+   "sha256": "2a1362a3068fa49bfc184f5f7e7ed902d1e189eb0bc18f8eb6de1326bc6faedf",
+   "commit": null,
+   "increment": "20.29",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.29-docs/robots.txt",
+   "type": "document",
+   "sha256": "7bbe0cd69fc493761383b32bbae3628ae139ea2a6150f35f8dafc2552a179f9d",
+   "commit": null,
+   "increment": "20.29",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.29-docs/sitemap.xml",
+   "type": "document",
+   "sha256": "1cac6b9d124b83d2975b23bd962da84ae6d11d5b0055dc0e4da63ec19b88ffc8",
+   "commit": null,
+   "increment": "20.29",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.31-adoption-transaction/engine-comparison/PLAN.md",
+   "type": "document",
+   "sha256": "b5d9a47410dddd011c9d5fe915aeaa1d8cc6c45e5bc0c955335153450a93b657",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.31-adoption-transaction/engine-comparison/README.md",
+   "type": "document",
+   "sha256": "f97a3978c577905bac4b3d40d165e11e803cf894ba26311c7f9253222d937650",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.31-adoption-transaction/engine-comparison/SHA256SUMS",
+   "type": "document",
+   "sha256": "0cf5e66c1d68df5d0452202eaab007c43c5d3728dc04646ae5aa28e1795d00ef",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.31-adoption-transaction/engine-comparison/analyze.py",
+   "type": "tool",
+   "sha256": "904524c1a7549ebbfe85362f86d3b2ce7b51c58b03229d3bd27341e045382b54",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.31-adoption-transaction/engine-comparison/ceiling.py",
+   "type": "tool",
+   "sha256": "bde2a85e9fb9c2135e42b77954a490d4467418f913fe3bdbccb52c1130f6b599",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.31-adoption-transaction/engine-comparison/ceiling2.py",
+   "type": "tool",
+   "sha256": "dd898d6b5f8afa50e6f1b00497c806641dbd5f587777e07f88e6dbab573fd126",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.31-adoption-transaction/engine-comparison/lineages.json",
+   "type": "raw result",
+   "sha256": "77076073c2c25c2029969c57286d5246c1c1dae224433f661f26e91ef12dd3d4",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.31-adoption-transaction/engine-comparison/lineages.py",
+   "type": "tool",
+   "sha256": "68e75504e808e8edb9fb30f2c24cf6aa0142335b242e81cd8be041197d701cb1",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.31-adoption-transaction/engine-comparison/output.txt",
+   "type": "document",
+   "sha256": "70e6be1b2cfc120c3594029c936b7c02403ed8fe95373c16714c9bc312dd4af6",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.31-adoption-transaction/engine-comparison/power.py",
+   "type": "tool",
+   "sha256": "d4f2a778e3befcca223d9c47ee64b4dd400f962b6fba7dc3beddc3741a6fbf00",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.31-adoption-transaction/legacy-run-ledger.json.gz",
+   "type": "document",
+   "sha256": "31d9f3eb559c3f6caf4997cdda667d8be4df1a6cf2ffec1225cd26463917840d",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.31-adoption-transaction/process-and-crash-matrix.jsonl",
+   "type": "document",
+   "sha256": "f88c43eac8eaed2c909dddbb8b4ea4dc8f5c29ab666f3959cc1693e25298b205",
+   "commit": null,
+   "increment": "20.31",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.31-adoption-transaction/race-run-ledger.json.gz",
+   "type": "document",
+   "sha256": "5ef986ae9cfdc96dc7c31b9833a5a2839a748b4921ecbc9da032b6fb24b72ced",
+   "commit": null,
+   "increment": "20.31",
    "source": "this release",
    "evidence_date": null,
    "verification_method": "File hashed by evidence/validate_registry.py",

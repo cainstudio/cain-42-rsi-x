@@ -12,6 +12,7 @@ ROOT = HERE.parents[2]
 BASE, HEAD = "4bdea264adc3bfad0a2e7b965a0b6d9e672cc1a1", "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97"
 CHECKPOINT = "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
 STAGE31 = "57a5494bcf9365dc47fb82fb58c5367a61edd589"  # the code that the Stage 20.31 evidence was recorded with
+STAGE31_PATHS = ["improver", "run_rsix.py", "scripts", "tests", "verification/ledger_verifier.py", "verification/receipt_verifier.py", ".github"]
 STAGE25 = "a7b7138c70857d086fcf5979dae78f4119251309"
 CI = {"304c6e0bbe0bea6692cedfe88f7a54e5c2112a97": {"rsix-hardening-tests": 51716166171,
       "evidence-registry-validation": 51716166118, "verify-evidence": 51716166016}}
@@ -87,8 +88,7 @@ def increment(name):
 
 def stage31():
     """Code, tests and tools changed since Stage 20.26, as they were when the evidence was recorded."""
-    for path in git("diff", "--name-only", "--diff-filter=AM", HEAD, STAGE31, "--", "improver", "run_rsix.py", "scripts", "tests",
-                    "verification/ledger_verifier.py", "verification/receipt_verifier.py", ".github").decode().split():
+    for path in git("diff", "--name-only", "--diff-filter=AM", HEAD, STAGE31, "--", *STAGE31_PATHS).decode().split():
         category = kind(path)
         limits = ["Development runs approve themselves"] if path.endswith("authorization.py") and category == "source" else []
         limits += ["Opt-in; not shown to end better than the default engine"] if "/improvement_engine/" in path else []
@@ -135,6 +135,7 @@ artifacts = [*committed(), *stage31(), *released()]
 document = {
     "schema": "rsix.stage20_evidence_inventory.v1", "repository": "https://github.com/cainstudio/cain-42-rsi-x",
     "published_range": {"base": BASE, "head": HEAD, "stage20_25_code": STAGE25},
+    "stage20_31_code": {"commit": STAGE31, "paths": STAGE31_PATHS},
     "checkpoint": {"commit": CHECKPOINT, "base": BASE, "integrated": False,
                    "bundle": "evidence/rsix/stage20/stage20.24-checkpoint/rsix-stage20-24-governance.bundle",
                    "patch": "evidence/rsix/stage20/stage20.24-checkpoint/checkpoint.patch",

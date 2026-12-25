@@ -31,9 +31,9 @@
       "claim_category": "implementation",
       "claim_status": "IMPLEMENTED",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-      "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+      "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
       "artifact_path": "run_rsix.py",
-      "artifact_sha256": "73adae1390c4a497736ad37e73efc73a96fcd3eb07a620da20631eb135f71e98",
+      "artifact_sha256": "f326068c2e166741d366c5d60c01f55d924e6f7576213e4ab5e2a8a5e2e3ae0c",
       "verification_level": "L1",
       "verification_command": null,
       "verification_result": "Source inspected locally; loop code present. | Stage 20.26: run_generation wired to local-dev auth ledger for program-candidate execution/adoption hook (local only).",
@@ -50,9 +50,9 @@
       "claim_category": "security",
       "claim_status": "IMPLEMENTED",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
       "artifact_path": "improver/invention_engine/sandbox.py",
-      "artifact_sha256": "6db38011559381b24ac40ae877e1750b2d63cfa42425fd33f511ed9479322584",
+      "artifact_sha256": "7d822381928572056c90c32a69f902eb1956b90da90706863b2b457a75b47c15",
       "verification_level": "L1",
       "verification_command": null,
       "verification_result": "Source inspected locally.",
@@ -67,21 +67,20 @@
       "claim_category": "security",
       "claim_status": "VERIFIED_LOCAL",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-      "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+      "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
       "artifact_path": "improver/evaluation_engine/evaluator.py",
-      "artifact_sha256": "190dea1086c0acb959b750a232f3bcb90751f3150ce3fbfe74355ef292d7853e",
+      "artifact_sha256": "2d04528712d09ea24e171344b1dd65fc4e61bedff345966755e3ba29572b8096",
       "verification_level": "L2",
       "verification_command": "python3 - <<'PY' ... evaluate_mechanism smoke + adversarial smokes",
-      "verification_result": "Local smoke passed; uid/gid 65534 observed; seccomp required in bwrap path; missing-bwrap fail-closed gate observed; execution receipt hash verified by offline receipt_verifier. | 2026-12-25 increment: evaluator now plumbs worker security metadata into execution receipt; isolation-gate fail-closed test added (tests/isolation/test_isolation_gate.py); pytest 20 passed. | Stage 20.26: program execution now requires consumed local authorization object (fail-closed); adoption path supports authorization enforcement hook; 33 pytest tests pass.",
+      "verification_result": "Local smoke passed; uid/gid 65534 observed; seccomp required in bwrap path; missing-bwrap fail-closed gate observed; execution receipt hash verified by offline receipt_verifier. | 2026-12-25 increment: evaluator now plumbs worker security metadata into execution receipt; isolation-gate fail-closed test added (tests/isolation/test_isolation_gate.py); pytest 20 passed. | Stage 20.26: program execution now requires consumed local authorization object (fail-closed); adoption path supports authorization enforcement hook; 33 pytest tests pass. | Stage 20.31: no execution without a registered one-time approval, and no setting that turns this off; attested worker runs; the worker never receives the task answers.",
       "verification_timestamp": "2026-12-25T00:00:00Z",
       "known_limitations": [
         "Seccomp is deny-list (not allow-list)",
         "Host/container runtime is root (worker unprivileged in bwrap namespace only)",
-        "bwrap fallback weaker if unavailable; policy gate not fully formalized",
         "No independent certification",
         "Receipt now binds worker security metadata; still no external trust anchor / no CAIN-MCPGate governance",
-        "Local authorization ledger is local-dev enforcement only (not CAIN governance, not MCPGate, not external trust anchor); auto-issue mode is explicit opt-in for research harness.",
-        "Stage 20.27: 'requires a consumed authorization' holds only for callers that use the gate as intended. Ten demonstrated gaps are listed in evidence/rsix/stage20/stage20.26-authorization-ledger/README.md."
+        "In development the program approves itself; no CAIN, MCPGate or external trust anchor",
+        "Code in the same Python process can call the sandbox launcher directly; the ledger refuses the result"
       ],
       "correction": "Stage 20.27: commit corrected from 7cc90e422f457809d90f412ef5923f671a800ec0, which does not exist."
     },
@@ -286,6 +285,62 @@
         "No 'fully certified' / 'fully verified' / 'security certified' / 'independently replicated'"
       ],
       "correction": "Stage 20.27: commit corrected from f2698b8097ef81dc9fcaf2b81dc0e85ee633414a, which does not contain this version of the artifact."
+    },
+    {
+      "claim_id": "C-015",
+      "claim_text": "An adoption consumes its approval, uses two verified receipts and replaces the configuration in one SQLite transaction on the path run_generation uses.",
+      "claim_category": "governance",
+      "claim_status": "IMPLEMENTED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "57a5494bcf9365dc47fb82fb58c5367a61edd589",
+      "artifact_path": "improver/governance/authorization.py",
+      "artifact_sha256": "363bbb7d516cf8b5a39fd7a604fc356ce87bb74d2d1f285e846d50b4a23c8e73",
+      "verification_level": "L2",
+      "verification_command": "python3 -B -m pytest -q tests/authorization tests/governance",
+      "verification_result": "Tests passed locally; both recorded runs verify offline.",
+      "verification_timestamp": "2026-12-25T04:29:08Z",
+      "known_limitations": [
+        "Development runs approve themselves",
+        "No exactly-once execution",
+        "Whoever can write the ledger file can replace it"
+      ]
+    },
+    {
+      "claim_id": "C-016",
+      "claim_text": "In 8 cases with competing processes and 14 with killed processes, no adoption was committed twice, partly or without approval.",
+      "claim_category": "governance",
+      "claim_status": "TESTED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "7e33db11a0222fb4ef9ac0d8c792c2cbc95184aa",
+      "artifact_path": "evidence/rsix/stage20/stage20.31-adoption-transaction/process-and-crash-matrix.jsonl",
+      "artifact_sha256": "f88c43eac8eaed2c909dddbb8b4ea4dc8f5c29ab666f3959cc1693e25298b205",
+      "verification_level": "L2",
+      "verification_command": "python3 -B -m pytest -q tests/authorization/test_adoption_processes.py",
+      "verification_result": "All cases behaved as specified.",
+      "verification_timestamp": "2026-12-25T04:29:08Z",
+      "known_limitations": [
+        "One Linux host",
+        "Only the tested points"
+      ]
+    },
+    {
+      "claim_id": "C-017",
+      "claim_text": "The race engine ends better than the existing engine.",
+      "claim_category": "scientific",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "7e33db11a0222fb4ef9ac0d8c792c2cbc95184aa",
+      "artifact_path": "evidence/rsix/stage20/stage20.31-adoption-transaction/engine-comparison/README.md",
+      "artifact_sha256": "f97a3978c577905bac4b3d40d165e11e803cf894ba26311c7f9253222d937650",
+      "verification_level": "L2",
+      "verification_command": "see the folder",
+      "verification_result": "Difference +0.0089, 95% interval [-0.0017, 0.0195], 24 lineages: not shown.",
+      "verification_timestamp": "2026-12-25T04:29:08Z",
+      "known_limitations": [
+        "Run by the project itself",
+        "Hash seed was not fixed",
+        "Compute was not equal"
+      ]
     }
   ]
 }

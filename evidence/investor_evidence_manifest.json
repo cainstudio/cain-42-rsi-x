@@ -56,7 +56,7 @@
   "evidence": {
     "claim_registry": {
       "artifact_path": "evidence/claim_registry.json",
-      "artifact_sha256": "415c2972a08c2f224d2b25c77aac1dc9636ece1cff5f137dc0fe58a2c4b44a56",
+      "artifact_sha256": "c73c4fb35f778bae4fcf9bc5a6260f2d819ce3f3b6c6fa5ba1d60a70be8315aa",
       "commit": "SAME_COMMIT"
     },
     "claim_registry_schema": {

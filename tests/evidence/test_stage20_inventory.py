@@ -74,6 +74,13 @@ def test_dropped_published_artifact(repo):
     assert "covers_published_changes" in validate(repo)
 
 
+def test_dropped_stage20_31_code(repo):
+    def drop(d):
+        d["artifacts"].remove(next(a for a in d["artifacts"] if a["path"] == "run_rsix.py" and a["increment"] == "20.31")); d["artifact_count"] -= 1
+    edit(repo, drop)
+    assert "covers_stage20_31_code" in validate(repo)
+
+
 @pytest.mark.parametrize("name,change,expected", [
     ("digest", lambda a: a.update(sha256="0" * 64), ".pin"),
     ("commit that does not exist", lambda a: a.update(commit="a" * 40), "does not exist"),
