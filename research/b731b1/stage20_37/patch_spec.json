@@ -1,0 +1,33 @@
+{
+  "schema": "rsix.stage20_37.patch_spec.v1",
+  "date": "2026-12-25",
+  "status": "DRAFT_NOT_APPLIED",
+  "source_commit": "db1ed59be0bcd354fc8a334caa2c382a80d37433",
+  "branch": "research/b731b1",
+  "changes_proposed": [
+    "governance/guard.py: fail-closed by default; require verified receipt",
+    "governance/campaign_receipt.py: new receipt schema+verification (commit/protocol/manifest/action/nonce/expiry)",
+    "governance/gateway.py: campaign preflight + durable nonce + execution receipt",
+    "run_campaign2.py: call hardened guard at main() (currently unused _rsix_guard)",
+    "run_rsix.py: upgrade guard call to hardened receipt-bound check",
+    "governance/protected_entrypoints.json: registry",
+    "tests_governance: T1-T14 adversarial/bypass tests"
+  ],
+  "blocks_bypasses": [
+    "B-01",
+    "B-02",
+    "B-03",
+    "B-04(partial)",
+    "B-07",
+    "B-08"
+  ],
+  "requires_os_isolation_for": [
+    "B-04",
+    "B-05",
+    "B-06",
+    "B-09"
+  ],
+  "authorization_required_to_apply": true,
+  "authorization_required_to_run_campaigns": true,
+  "no_code_changes_applied": true
+}

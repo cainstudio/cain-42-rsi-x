@@ -1,0 +1,228 @@
+{
+  "schema": "rsix.stage20_35.power_audit.v1",
+  "generated_at_utc": "2026-12-25T00:00:00Z",
+  "generator": "stage20_35 read-only reanalysis (no campaigns run)",
+  "source_artifacts": {
+    "campaign2_confirmatory": "experiments/campaign2/second_order_campaign2.json",
+    "campaign2_prereg": "experiments/campaign2/preregistration_campaign2.json",
+    "g0_vs_g5_pilot": "experiments/second_order/g0_vs_g5_policy_yield.json",
+    "so2_prereg": "research/b731b1/so2/PREREGISTRATION.md",
+    "compounding": "experiments/campaign2/compounding_g0_g10.json"
+  },
+  "observed_confirmatory": {
+    "n_episodes_paired": 30,
+    "selected_policy": "G7",
+    "baseline_policy": "G0 (frozen)",
+    "metric": "discovery_yield = evaluate_policy().improvement (best dev-score gain over incumbent on dev suite, in-sample selection seed)",
+    "metric_note": "In-sample metric: best mechanism selected on same dev tasks/seed used for scoring. SO2 prereg (dev) reports in-sample/validated correlation ~0.15-0.21 and in-sample yield ~0.19 vs validated ~0.06.",
+    "g0_mean": 0.1881836575543732,
+    "g0_sd": 0.09189963316455975,
+    "selected_mean": 0.19343042164821392,
+    "selected_sd": 0.08264295007898584,
+    "diff_mean": 0.005246764093840739,
+    "diff_sd": 0.074029561555097,
+    "diff_se": 0.013515886928647951,
+    "diff_min": -0.17568170046240894,
+    "diff_max": 0.15240634381225715,
+    "z_normal_approx": 0.3881923636635213,
+    "p_one_sided_normal_approx": 0.3489368419317853,
+    "p_two_sided_normal_approx": 0.6978736838635706,
+    "ci95_bootstrap_reproduced": {
+      "lo": -0.021325285508979625,
+      "hi": 0.030829747060949188,
+      "B": 20000,
+      "seed": 20261218,
+      "method": "percentile bootstrap of paired mean diff"
+    },
+    "ci95_reported_in_artifact": {
+      "lo": -0.020551194497611,
+      "hi": 0.030868443427457436
+    },
+    "p_one_sided_reported": 0.332,
+    "verdict_per_prereg": "INCONCLUSIVE/NOT SUPPORTED (CI lower bound not > 0)"
+  },
+  "power_audit": {
+    "alpha_one_sided": 0.05,
+    "alpha_two_sided": 0.05,
+    "sd_diff_used": 0.074029561555097,
+    "note": "Normal-approximation power for paired mean difference; uses observed SD of paired differences (post-hoc). Reported as diagnostic, not as confirmatory evidence.",
+    "mde_absolute": {
+      "power_0_80_one_sided": 0.033608604436776,
+      "power_0_90_one_sided": 0.03955559468538109,
+      "power_0_80_two_sided": 0.037866108819300096,
+      "power_0_90_two_sided": 0.0438130990679052
+    },
+    "mde_relative_to_g0_mean": {
+      "power_0_80_one_sided": 0.17859470303400407,
+      "power_0_90_one_sided": 0.21019675778143498
+    },
+    "n_required_for_observed_effect": {
+      "effect": 0.005246764093840739,
+      "power_0_80_one_sided": 1231,
+      "power_0_90_one_sided": 1706,
+      "power_0_80_two_sided": 1563
+    },
+    "n_required_for_candidate_meaningful_effects": {
+      "1pct_relative": {
+        "effect_absolute": 0.001881836575543732,
+        "effect_relative_to_g0": 0.01,
+        "n_80_one_sided": 9569,
+        "n_90_one_sided": 13255
+      },
+      "5pct_relative": {
+        "effect_absolute": 0.00940918287771866,
+        "effect_relative_to_g0": 0.05,
+        "n_80_one_sided": 383,
+        "n_90_one_sided": 531
+      },
+      "10pct_relative": {
+        "effect_absolute": 0.01881836575543732,
+        "effect_relative_to_g0": 0.1,
+        "n_80_one_sided": 96,
+        "n_90_one_sided": 133
+      },
+      "20pct_relative": {
+        "effect_absolute": 0.03763673151087464,
+        "effect_relative_to_g0": 0.2,
+        "n_80_one_sided": 24,
+        "n_90_one_sided": 34
+      },
+      "absolute_0.01": {
+        "effect_absolute": 0.01,
+        "effect_relative_to_g0": 0.053139577208560905,
+        "n_80_one_sided": 339,
+        "n_90_one_sided": 470
+      },
+      "absolute_0.02": {
+        "effect_absolute": 0.02,
+        "effect_relative_to_g0": 0.10627915441712181,
+        "n_80_one_sided": 85,
+        "n_90_one_sided": 118
+      },
+      "absolute_0.03": {
+        "effect_absolute": 0.03,
+        "effect_relative_to_g0": 0.1594187316256827,
+        "n_80_one_sided": 38,
+        "n_90_one_sided": 53
+      },
+      "absolute_0.05": {
+        "effect_absolute": 0.05,
+        "effect_relative_to_g0": 0.26569788604280453,
+        "n_80_one_sided": 14,
+        "n_90_one_sided": 19
+      }
+    }
+  },
+  "meaningful_effect_candidates": [
+    {
+      "label": "1pct_relative",
+      "effect_absolute": 0.001881836575543732,
+      "relative": 0.01
+    },
+    {
+      "label": "5pct_relative",
+      "effect_absolute": 0.00940918287771866,
+      "relative": 0.05
+    },
+    {
+      "label": "10pct_relative",
+      "effect_absolute": 0.01881836575543732,
+      "relative": 0.1
+    },
+    {
+      "label": "20pct_relative",
+      "effect_absolute": 0.03763673151087464,
+      "relative": 0.2
+    },
+    {
+      "label": "absolute_0.01",
+      "effect_absolute": 0.01,
+      "relative": 0.053139577208560905
+    },
+    {
+      "label": "absolute_0.02",
+      "effect_absolute": 0.02,
+      "relative": 0.10627915441712181
+    },
+    {
+      "label": "absolute_0.03",
+      "effect_absolute": 0.03,
+      "relative": 0.1594187316256827
+    },
+    {
+      "label": "absolute_0.05",
+      "effect_absolute": 0.05,
+      "relative": 0.26569788604280453
+    }
+  ],
+  "plateau_evidence": {
+    "means_by_generation": [
+      [
+        "G0",
+        0.4583977367476354
+      ],
+      [
+        "G1",
+        0.5648257647895928
+      ],
+      [
+        "G2",
+        0.5648257647895928
+      ],
+      [
+        "G3",
+        0.5648257647895928
+      ],
+      [
+        "G4",
+        0.5648257647895928
+      ],
+      [
+        "G5",
+        0.5648257647895928
+      ],
+      [
+        "G6",
+        0.5648257647895928
+      ],
+      [
+        "G7",
+        0.5648257647895928
+      ],
+      [
+        "G8",
+        0.5648257647895928
+      ],
+      [
+        "G9",
+        0.5648257647895928
+      ],
+      [
+        "G10",
+        0.5723060408708907
+      ]
+    ],
+    "g0": 0.4583977367476354,
+    "g1": 0.5648257647895928,
+    "g9": 0.5648257647895928,
+    "g10": 0.5723060408708907,
+    "delta_g0_g1": 0.10642802804195739,
+    "delta_g1_g9": 0.0,
+    "delta_g9_g10": 0.007480276081297865,
+    "delta_g0_g10": 0.11390830412325526,
+    "interpretation": "Large G0->G1 jump (+0.1064), then exact plateau G1-G9 (+0.0000), small G10 uptick (+0.0075). Consistent with search/policy representation saturation or evaluation ceiling; NOT proof of sustained compounding."
+  },
+  "limitations": [
+    "Raw per-episode data is only the 30 paired yields stored in campaign2 JSON; no per-task/per-seed trace beyond that.",
+    "Power uses observed SD (post-hoc) and normal approximation; bootstrap CI is reproduced deterministically but original bootstrap seed not recorded.",
+    "No new campaigns run; no missing data manufactured.",
+    "Metric validity (in-sample yield) is a separate issue from power."
+  ],
+  "pilot_g0_vs_g5": {
+    "n": 10,
+    "delta_mean": 0.009782302091828076,
+    "sd_diff": 0.0706288163762843,
+    "mde_80_one_sided": 0.05553769582393886,
+    "verdict": "INCONCLUSIVE/NOT SUPPORTED in this run"
+  }
+}

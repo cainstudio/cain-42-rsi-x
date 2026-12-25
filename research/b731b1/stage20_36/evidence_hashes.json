@@ -1,0 +1,15 @@
+{
+  "CURRENT_STATUS.md": "bc67a6d8b46fe541cf0d538e19944341b811a1cf0b38af1195bf650e4349a578",
+  "governance/gateway.py": "b9db038a8c0a12217a2cab1719fef51061da9864a3c0a6cb6a559942b46a0e12",
+  "governance/guard.py": "0561e2f52f2e5bcfad755788e6d8402adccd74408999c7d27247de32f7f00a43",
+  "governance/governed_runner.py": "70be853170e2332f59cf4417f00c952f707f4159a03dc5918742bfcc8af0f64f",
+  "governance/policy.py": "6ea3edaaea64d7a82f1f8d8a1e1e28b6e1d2cabda11e04b40562aa99c7c12e0d",
+  "governance/ledger.py": "437dbdbde11fc6809edc31ace48605ffbebfb5a7fcd8614c4625107c3a9bdb65",
+  "run_rsix.py": "fe214f00256aa947d1f2b0717754598e3b10f984d19902132d452a95bf76c026",
+  "run_campaign2.py": "49fc68162ec266d82577720a12d450bed249163d7d28ea55ac19ff39259db9d8",
+  "experiments/campaign2/second_order_campaign2.json": "3219cab9999d9cbb3c75e8d2268a9ce6e3d33decbe5e5c8db1436fb61d8e2cd2",
+  "experiments/campaign2/compounding_g0_g10.json": "c14b6064e2e669278582d2adba5326756c0a44631e874e0d45e662b9eb7497b2",
+  "experiments/governed_campaign/governed_run_summary.json": "0ae7f8479011c9ddb581a6e06357101af9873baae5a6d22d862ee129aadb9a9a",
+  "experiments/governed_campaign/audit_ledger.jsonl": "83786787d1788847377bb26b63f2b69f18f63fae4c97e70266424727d28c504d",
+  "tests_governance/adversarial_test_report.json": "2ced35a5c832e67669bde5059d8008cb7496becc6164fe33cf177416a8d44334"
+}
