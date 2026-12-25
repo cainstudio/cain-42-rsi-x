@@ -15,6 +15,7 @@ STAGE31 = "57a5494bcf9365dc47fb82fb58c5367a61edd589"  # the code that the Stage 
 STAGE32 = "fdf821c2fb501ab89f402a7a66018e18825ad4fc"  # the same for Stage 20.32
 STAGE33 = "018b838d93b1bc8a569a5650709c82c4ffce461e"  # the same for Stage 20.33
 STAGE33M = "924d12365ad2414279fbfdb1b22a7f03b216a760"  # the same for the second level of Stage 20.33
+STAGE34 = "47b9823833a966d2fb9a6a9c01261df12affda37"  # repaired checkers and the prepared campaign, Stage 20.34
 PUBLIC31 = "f705ae6093588496b66907ed7602a4f9b06dc6b3"
 PUSHED32 = True  # the owner authorised this push on 2026-12-25
 STAGE31_PATHS = ["improver", "run_rsix.py", "scripts", "tests", "verification/ledger_verifier.py", "verification/receipt_verifier.py", ".github"]
@@ -145,7 +146,8 @@ for item in changed:
 artifacts = [*committed(), *code_of(HEAD, STAGE31, "20.31", "stage20.31-durable-adoption-transaction"),
              *code_of(STAGE31, STAGE32, "20.32", "stage20.32-measurable-improvement", PUSHED32),
              *code_of(STAGE32, STAGE33, "20.33", "stage20.33-adaptive-improver"),
-             *code_of(STAGE33, STAGE33M, "20.33", "stage20.33-meta-learning"), *released()]
+             *code_of(STAGE33, STAGE33M, "20.33", "stage20.33-meta-learning"),
+             *code_of(STAGE33M, STAGE34, "20.34", "stage20.33-meta-learning"), *released()]
 document = {
     "schema": "rsix.stage20_evidence_inventory.v1", "repository": "https://github.com/cainstudio/cain-42-rsi-x",
     "published_range": {"base": BASE, "head": HEAD, "stage20_25_code": STAGE25},
@@ -153,6 +155,7 @@ document = {
     "stage20_32_code": {"commit": STAGE32, "paths": STAGE31_PATHS},
     "stage20_33_code": {"commit": STAGE33, "paths": STAGE31_PATHS},
     "stage20_33m_code": {"commit": STAGE33M, "paths": STAGE31_PATHS},
+    "stage20_34_code": {"commit": STAGE34, "paths": STAGE31_PATHS},
     "checkpoint": {"commit": CHECKPOINT, "base": BASE, "integrated": False,
                    "bundle": "evidence/rsix/stage20/stage20.24-checkpoint/rsix-stage20-24-governance.bundle",
                    "patch": "evidence/rsix/stage20/stage20.24-checkpoint/checkpoint.patch",

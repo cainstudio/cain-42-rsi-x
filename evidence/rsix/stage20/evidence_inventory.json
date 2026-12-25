@@ -54,6 +54,18 @@
    ".github"
   ]
  },
+ "stage20_34_code": {
+  "commit": "47b9823833a966d2fb9a6a9c01261df12affda37",
+  "paths": [
+   "improver",
+   "run_rsix.py",
+   "scripts",
+   "tests",
+   "verification/ledger_verifier.py",
+   "verification/receipt_verifier.py",
+   ".github"
+  ]
+ },
  "checkpoint": {
   "commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46",
   "base": "4bdea264adc3bfad0a2e7b965a0b6d9e672cc1a1",
@@ -265,7 +277,7 @@
   "independent_scientific_replications": 0,
   "independent_security_audit_of_this_increment": "NOT PERFORMED"
  },
- "artifact_count": 305,
+ "artifact_count": 316,
  "artifacts": [
   {
    "path": ".github/workflows/rsix-hardening-tests.yml",
@@ -2808,6 +2820,96 @@
    "limitations": []
   },
   {
+   "path": ".github/workflows/release-evidence.yml",
+   "type": "workflow",
+   "sha256": "17ebb870200355edf38814f380e16c16b630ad4d81dfbc4dfb29582512882eea",
+   "commit": "47b9823833a966d2fb9a6a9c01261df12affda37",
+   "increment": "20.34",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T14:27:43Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.34 workflow",
+   "limitations": []
+  },
+  {
+   "path": "tests/governance/test_campaigns.py",
+   "type": "test",
+   "sha256": "64512f4819cc91e4af91e48a676e837c990ea062cf88f33ee074a9606e38719c",
+   "commit": "47b9823833a966d2fb9a6a9c01261df12affda37",
+   "increment": "20.34",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T14:27:43Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.34 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/receipts/test_execution_receipts.py",
+   "type": "test",
+   "sha256": "18d1ed1b51557350c2d3ae385fda4ab4707ca27ce95ddbf87076555fa8d15bd1",
+   "commit": "47b9823833a966d2fb9a6a9c01261df12affda37",
+   "increment": "20.34",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T14:27:43Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.34 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/receipts/test_receipt_replay.py",
+   "type": "test",
+   "sha256": "5ada1f80de16dd1f638f1e3d472110ff509d214da4513c2f661c7076c7199a48",
+   "commit": "47b9823833a966d2fb9a6a9c01261df12affda37",
+   "increment": "20.34",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T14:27:43Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.34 test",
+   "limitations": []
+  },
+  {
+   "path": "verification/receipt_verifier.py",
+   "type": "verifier",
+   "sha256": "b85fd8f0c446d1ee168c2043ecbc9f04bbdde359bce09ea6aefb203ef6dd3588",
+   "commit": "47b9823833a966d2fb9a6a9c01261df12affda37",
+   "increment": "20.34",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T14:27:43Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.34 verifier",
+   "limitations": []
+  },
+  {
    "path": "evidence/rsix/stage20/ERRATA.md",
    "type": "document",
    "sha256": "9b40d8adbf89de6c031d2fc99f98a551c1747aff5c56ba07823a00bc829e9307",
@@ -3082,7 +3184,7 @@
   {
    "path": "evidence/rsix/stage20/build_inventory.py",
    "type": "tool",
-   "sha256": "b702f6b21efa67a43d6e03407c9b20b8be2aa9593ccc5ec94a8f1d0d54065f60",
+   "sha256": "a094b5283ba424c637e5e2513d95e48c286b509e0fb0ce34ff287afd527a97c3",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
@@ -5211,7 +5313,7 @@
   {
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/DISCLOSURE.json",
    "type": "raw result",
-   "sha256": "ddfb822d12b71ae239be7935e12a62a5d107013631ac1460d9064a98d5f06293",
+   "sha256": "3a318a14e0ef3b4c7a4ccadedc90f44af19c406c8c307e5bff4519fe1805b2b3",
    "commit": null,
    "increment": "20.33",
    "source": "this release",
@@ -5228,7 +5330,7 @@
   {
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/EVIDENCE_MANIFEST.json",
    "type": "raw result",
-   "sha256": "ebcb45dba4d01487ded64a88c7b2941032ee8c89ebbbc415f94f25fb2a11aa43",
+   "sha256": "ca3b344f024a9f16786a1c02dc36122b3bc40ce371a7df27a364363cfacf6045",
    "commit": null,
    "increment": "20.33",
    "source": "this release",
@@ -5260,9 +5362,43 @@
    "limitations": []
   },
   {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/GOVERNANCE_ASSESSMENT.md",
+   "type": "document",
+   "sha256": "0e6a223c9a3604c02673d17e3dc0cbe98a1289c8a13a9484b8209cced7a88b93",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/NEXT_RESEARCH.md",
+   "type": "document",
+   "sha256": "fa25606f9fcbcd85a991f9dab58c31c89f47fb85b7003f924316e2c5c4e2885e",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/README.md",
    "type": "document",
-   "sha256": "ef03523f45c69726c578f3c115ac7d14b14f89b86206bf4ee89861c24fe04327",
+   "sha256": "b265f674daaba9a159c35553aa33af923cb55623bfd3b469245dbc99005a4c82",
    "commit": null,
    "increment": "20.33",
    "source": "this release",
@@ -5296,7 +5432,7 @@
   {
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/SHA256SUMS.txt",
    "type": "document",
-   "sha256": "bd5ef55e8e0d2433926492082b1e4b41a343dc5363da1aa06690e77c678e98de",
+   "sha256": "1dcf2e213b39679988e4a7e0ff80a06eaac371cda6efaff5688feb1d1f22697e",
    "commit": null,
    "increment": "20.33",
    "source": "this release",
@@ -5379,6 +5515,23 @@
    "limitations": []
   },
   {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/benchmark.py",
+   "type": "tool",
+   "sha256": "22702915d6b1fa86a8f6f45d13c7e5630664a27a49ca2fa89f7e564c5ba4e1d3",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/build_manifest.py",
    "type": "tool",
    "sha256": "7f6a1ffe9763b43f78729b64cb21155debddb7f565824e9da8d2c5e90d93b29a",
@@ -5399,6 +5552,57 @@
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/campaign.py",
    "type": "tool",
    "sha256": "56bccc385f993be401b92da7587302ab5cddf4bdff7cd0902c6fa85e935a12bf",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/confirm-nine.draft.json",
+   "type": "raw result",
+   "sha256": "50225e79f9e4255475e2721103b736cd32b101504e27715fca4cf9bb7d3f0b06",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/decide.py",
+   "type": "tool",
+   "sha256": "17ea0f21fb843742680647e7cff419a0cd087753c3a3b5e0039e2ea38ea710a2",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/example-refused.draft.json",
+   "type": "raw result",
+   "sha256": "6539dbfa30c6a87c0aa7631f8d2d4bd5d68b59de19c00cec688d7d5ad93c7598",
    "commit": null,
    "increment": "20.33",
    "source": "this release",
@@ -5500,7 +5704,7 @@
   {
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/manager.py",
    "type": "tool",
-   "sha256": "1cd43e55e872cd8217932e089c48b67069007bf19e235d1c40ce24178044d3aa",
+   "sha256": "5a05b96b96dc4ef451a0f388fa458ef3960134f6e69ec85a7edcf95b61b66076",
    "commit": null,
    "increment": "20.33",
    "source": "this release",
@@ -5551,7 +5755,7 @@
   {
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/player_equivalence.py",
    "type": "tool",
-   "sha256": "b7981c7c65dfcb2cb0c27702074def8f14c22c1bea75ca68705aef5c8caf2c77",
+   "sha256": "f738c4fac7995921d9b08ddada6d48f1f30b629bede304a7f8d6c2f282d4046d",
    "commit": null,
    "increment": "20.33",
    "source": "this release",
@@ -5670,7 +5874,7 @@
   {
    "path": "evidence/rsix/stage20/stage20.33-meta-learning/stats.py",
    "type": "tool",
-   "sha256": "531bf0019caf073968d95498b5e5f83a2275407cf29b5a1a39193837e8b870d7",
+   "sha256": "8c3090bdb31739f6b9214bb63020f734eaef7132bb34e004515fc8a211dd523d",
    "commit": null,
    "increment": "20.33",
    "source": "this release",

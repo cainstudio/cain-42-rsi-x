@@ -119,7 +119,7 @@
         "Not independent security certification",
         "No seccomp/unprivileged worker identity"
       ],
-      "correction": "Stage 20.27: commit corrected from 04a30d57973886d5bab195486d5435f0185a331f, which does not contain this version of the artifact."
+      "correction": "Stage 20.27: commit corrected from 04a30d57973886d5bab195486d5435f0185a331f, which does not contain this version of the artifact. Stage 20.34: this is the result recorded on 24 December. Later changes to the program made parts of the matrix empty: protocol cases and most runtime cases no longer reached the worker. The repaired matrix proves that it does; see verification/security/results/2026-12-25-repaired."
     },
     {
       "claim_id": "C-006",
