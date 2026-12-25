@@ -264,10 +264,14 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
 
     adopted_mech = best if mechanism_adopted else incumbent
 
-    # Stage 20.26: adoption authorization enforcement (local durable ledger).
+    # Stage 20.26/20.28: adoption authorization enforcement (local durable ledger).
+    # Default: follow RSIX_ENFORCE_AUTHORIZATION (fail-closed by default).
     enforce_adopt = enforce_adoption_authorization
     if enforce_adopt is None:
-        enforce_adopt = os.environ.get("RSIX_ENFORCE_ADOPTION_AUTHORIZATION", "0") == "1" or bool(auth_ledger)
+        env = os.environ.get("RSIX_ENFORCE_ADOPTION_AUTHORIZATION")
+        if env is None:
+            env = os.environ.get("RSIX_ENFORCE_AUTHORIZATION", "1")
+        enforce_adopt = env == "1" or bool(auth_ledger)
     if enforce_adopt and (mechanism_adopted or policy_adopted):
         from improver.governance.authorization import AuthorizationLedger, consume_adoption_authorization
         from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes
