@@ -336,6 +336,7 @@ def main():
 
     OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else globals()['OUT']
     OUT.mkdir(parents=True, exist_ok=True)
+    results = json.loads(json.dumps(results).replace(str(ROOT), '<repository>').replace(tempfile.gettempdir(), '<tmp>')); summary['results'] = results
     (OUT/'adversarial_matrix.json').write_text(json.dumps(summary, indent=2)+'\n')
     # markdown
     lines = ['# Adversarial Matrix Results','','| ID | Category | Threat | Result | Actual |','|---|---|---|---|---|']
