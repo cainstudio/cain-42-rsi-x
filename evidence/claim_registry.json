@@ -66,18 +66,19 @@
       "claim_category": "security",
       "claim_status": "VERIFIED_LOCAL",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
       "artifact_path": "improver/evaluation_engine/evaluator.py",
-      "artifact_sha256": "4e5f1e4d9c63698ac8ecd10aabda6cedd5cc2b2be7ca9d7a3153c9fae200ad51",
+      "artifact_sha256": "50d1688145107275d2ee5c60537f6cefe9834c6961bf226e9347a374a145db33",
       "verification_level": "L2",
       "verification_command": "python3 - <<'PY' ... evaluate_mechanism smoke + adversarial smokes",
-      "verification_result": "Local smoke passed; uid/gid 65534 observed; seccomp required in bwrap path; missing-bwrap fail-closed gate observed; execution receipt hash verified by offline receipt_verifier.",
-      "verification_timestamp": "2026-12-24T21:08:45Z",
+      "verification_result": "Local smoke passed; uid/gid 65534 observed; seccomp required in bwrap path; missing-bwrap fail-closed gate observed; execution receipt hash verified by offline receipt_verifier. | 2026-12-25 increment: evaluator now plumbs worker security metadata into execution receipt; isolation-gate fail-closed test added (tests/isolation/test_isolation_gate.py); pytest 20 passed.",
+      "verification_timestamp": "2026-12-25T00:00:00Z",
       "known_limitations": [
         "Seccomp is deny-list (not allow-list)",
         "Host/container runtime is root (worker unprivileged in bwrap namespace only)",
         "bwrap fallback weaker if unavailable; policy gate not fully formalized",
-        "No independent certification"
+        "No independent certification",
+        "Receipt now binds worker security metadata; still no external trust anchor / no CAIN-MCPGate governance"
       ]
     },
     {
@@ -179,7 +180,7 @@
       "artifact_sha256": "5f7af1734e14d7395a5f60fc78b1f3a164b6133494cfaf0ee6371bca63cb3565",
       "verification_level": "L0",
       "verification_command": null,
-      "verification_result": "NOT PERFORMED for this branch. Grokbot Scan 10 (2026-12-24) audited cain-42-rsi-x main@e49e58dd (C1/C2 CERTIFIED, C3 NOT CERTIFIED, Overall NOT CERTIFIED) \u2014 see C-014; this branch not covered.",
+      "verification_result": "NOT PERFORMED for this branch. Grokbot Scan 10 (2026-12-24) audited cain-42-rsi-x main@e49e58dd (C1/C2 CERTIFIED, C3 NOT CERTIFIED, Overall NOT CERTIFIED) — see C-014; this branch not covered.",
       "verification_timestamp": "2026-12-24T22:00:48Z",
       "known_limitations": [
         "This branch not covered by Scan 10",
