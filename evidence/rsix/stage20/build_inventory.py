@@ -2,7 +2,7 @@
 """Write evidence_inventory.json. evidence/validate_registry.py checks it; this only builds it.
 
 Committed artifacts are pinned to the commit that last changed them in 4bdea26..304c6e0 and hashed
-from that commit's Git blob. The code of Stages 20.31 to 20.33 is pinned the same way to STAGE31, STAGE32 and STAGE33. Files in this folder are hashed from the working tree.
+from that commit's Git blob. The code of Stages 20.31 to 20.33 is pinned the same way to STAGE31, STAGE32, STAGE33 and STAGE33M. Files in this folder are hashed from the working tree.
 """
 import hashlib, json, re, subprocess
 from pathlib import Path
@@ -14,6 +14,7 @@ CHECKPOINT = "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
 STAGE31 = "57a5494bcf9365dc47fb82fb58c5367a61edd589"  # the code that the Stage 20.31 evidence was recorded with
 STAGE32 = "fdf821c2fb501ab89f402a7a66018e18825ad4fc"  # the same for Stage 20.32
 STAGE33 = "018b838d93b1bc8a569a5650709c82c4ffce461e"  # the same for Stage 20.33
+STAGE33M = "924d12365ad2414279fbfdb1b22a7f03b216a760"  # the same for the second level of Stage 20.33
 PUBLIC31 = "f705ae6093588496b66907ed7602a4f9b06dc6b3"
 PUSHED32 = True  # the owner authorised this push on 2026-12-25
 STAGE31_PATHS = ["improver", "run_rsix.py", "scripts", "tests", "verification/ledger_verifier.py", "verification/receipt_verifier.py", ".github"]
@@ -143,13 +144,15 @@ for item in changed:
     item["also_changed_on_published_branch"] = item["path"] in published
 artifacts = [*committed(), *code_of(HEAD, STAGE31, "20.31", "stage20.31-durable-adoption-transaction"),
              *code_of(STAGE31, STAGE32, "20.32", "stage20.32-measurable-improvement", PUSHED32),
-             *code_of(STAGE32, STAGE33, "20.33", "stage20.33-adaptive-improver"), *released()]
+             *code_of(STAGE32, STAGE33, "20.33", "stage20.33-adaptive-improver"),
+             *code_of(STAGE33, STAGE33M, "20.33", "stage20.33-meta-learning"), *released()]
 document = {
     "schema": "rsix.stage20_evidence_inventory.v1", "repository": "https://github.com/cainstudio/cain-42-rsi-x",
     "published_range": {"base": BASE, "head": HEAD, "stage20_25_code": STAGE25},
     "stage20_31_code": {"commit": STAGE31, "paths": STAGE31_PATHS},
     "stage20_32_code": {"commit": STAGE32, "paths": STAGE31_PATHS},
     "stage20_33_code": {"commit": STAGE33, "paths": STAGE31_PATHS},
+    "stage20_33m_code": {"commit": STAGE33M, "paths": STAGE31_PATHS},
     "checkpoint": {"commit": CHECKPOINT, "base": BASE, "integrated": False,
                    "bundle": "evidence/rsix/stage20/stage20.24-checkpoint/rsix-stage20-24-governance.bundle",
                    "patch": "evidence/rsix/stage20/stage20.24-checkpoint/checkpoint.patch",

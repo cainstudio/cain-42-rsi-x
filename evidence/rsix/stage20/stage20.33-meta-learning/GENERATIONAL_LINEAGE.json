@@ -1,0 +1,189 @@
+{
+ "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+ "approvals_signed": 15,
+ "independent_approval": false,
+ "ledger_verifier": {
+  "ok": true,
+  "errors": [],
+  "mode": "production",
+  "ledger_id": "b9a1cb64a2804fd2b5ad272be52787c0",
+  "head": "a0e52e805c956113b9658f1d541b17aa0047139ce791b01bbf3c847c2005c0e2",
+  "events": 46,
+  "executions": {},
+  "receipts": 4,
+  "adoptions": {
+   "COMMITTED": 7
+  },
+  "independent_approval": false,
+  "not_checked": [
+   "whole-file replacement or an older copy put back, without an external head",
+   "who holds the approver key",
+   "who runs the witness",
+   "scientific meaning of the scores"
+  ]
+ },
+ "replay": {
+  "ok": true,
+  "errors": [],
+  "generations": [
+   {
+    "generation": 1,
+    "found": true,
+    "adopted": true,
+    "policy_sha256": "2c2097062e4b201d24c7558e8d3296a7e6b4817bea53d60e47a5db6b5fceb6c0"
+   },
+   {
+    "generation": 2,
+    "found": true,
+    "adopted": false,
+    "policy_sha256": "eeca434d120d355438d162216a831883943e7257ff98648e8da1dfb0d4bb1516"
+   },
+   {
+    "generation": 3,
+    "found": true,
+    "adopted": false,
+    "policy_sha256": "25e6f4fcfd58fa9ca9a23ba28bfa5e925219274b446254e3620b5d8cc53d76df"
+   },
+   {
+    "generation": 4,
+    "found": true,
+    "adopted": true,
+    "policy_sha256": "df8b740293a8e5db4e281f5e5235bf7c7d2ed3a7887111f61b4fc31532272a49"
+   },
+   {
+    "generation": 5,
+    "found": true,
+    "adopted": false,
+    "policy_sha256": "8461ef13bbba3d78e36129bc3d30a079be277c20eb975696c57c1235394f49e7"
+   }
+  ],
+  "exam_searches_repeated": 720
+ },
+ "witness": {
+  "ok": true,
+  "entries": 20,
+  "head": "008f81df501d1fd88dbd07e21bb04f26cd136cb3783d2218fcc50b6525f4b58b",
+  "ledgers": 1,
+  "exams": 5,
+  "adoptions": 7,
+  "checkpoints": 8
+ },
+ "table": [
+  {
+   "generation": "G0",
+   "sealed_quality": 0.9237186791886767,
+   "adopted": true
+  },
+  {
+   "generation": "G1",
+   "sealed_quality": 0.9340406407841012,
+   "adopted": true,
+   "gate": {
+    "gate_sha256": "7b73b719cb63cda5e8900998b4a3c5fd2b41fe6c74a9ac666fe7b07e62ba40d1",
+    "eligible": true,
+    "attempt": 1,
+    "z": 1.9599639845400536,
+    "n_tasks": 180,
+    "mean_diff": 0.008164128194657776,
+    "se": 0.002221443892403774,
+    "lower_bound": 0.003810178171869908,
+    "domain_diffs": {
+     "JOBS": 0.006117822245987214,
+     "LINK": 0.0021582507011316606,
+     "PACK": 0.01621631163685445
+    },
+    "reason": "eligible"
+   },
+   "search_knowledge_adopted": true
+  },
+  {
+   "generation": "G2",
+   "sealed_quality": 0.9340406407841012,
+   "adopted": false,
+   "gate": {
+    "gate_sha256": "7b73b719cb63cda5e8900998b4a3c5fd2b41fe6c74a9ac666fe7b07e62ba40d1",
+    "eligible": false,
+    "attempt": 1,
+    "z": 1.9599639845400536,
+    "n_tasks": 180,
+    "mean_diff": 0.001058958773990602,
+    "se": 0.0025489716783947125,
+    "lower_bound": -0.003936933913275647,
+    "domain_diffs": {
+     "JOBS": -0.003142301458919494,
+     "LINK": 0.005557744638006303,
+     "PACK": 0.0007614331428849966
+    },
+    "reason": "improvement_not_distinguishable_from_noise"
+   },
+   "search_knowledge_adopted": true
+  },
+  {
+   "generation": "G3",
+   "sealed_quality": 0.9340406407841012,
+   "adopted": false,
+   "gate": {
+    "gate_sha256": "7b73b719cb63cda5e8900998b4a3c5fd2b41fe6c74a9ac666fe7b07e62ba40d1",
+    "eligible": false,
+    "attempt": 2,
+    "z": 2.3939797998185104,
+    "n_tasks": 180,
+    "mean_diff": 0.0017926538921098523,
+    "se": 0.0021373265072766744,
+    "lower_bound": -0.0033240625919271566,
+    "domain_diffs": {
+     "JOBS": 0.003424064367608911,
+     "LINK": 0.0014953434642874723,
+     "PACK": 0.00045855384443317383
+    },
+    "reason": "improvement_not_distinguishable_from_noise"
+   },
+   "search_knowledge_adopted": true
+  },
+  {
+   "generation": "G4",
+   "sealed_quality": 0.9363066967089522,
+   "adopted": true,
+   "gate": {
+    "gate_sha256": "7b73b719cb63cda5e8900998b4a3c5fd2b41fe6c74a9ac666fe7b07e62ba40d1",
+    "eligible": true,
+    "attempt": 3,
+    "z": 2.638257273476751,
+    "n_tasks": 180,
+    "mean_diff": 0.007605630613169078,
+    "se": 0.002860772146309064,
+    "lower_bound": 5.8177690409494734e-05,
+    "domain_diffs": {
+     "JOBS": 0.019196991773392645,
+     "LINK": 0.0015481109544310293,
+     "PACK": 0.0020717891116835605
+    },
+    "reason": "eligible"
+   },
+   "search_knowledge_adopted": true
+  },
+  {
+   "generation": "G5",
+   "sealed_quality": 0.9363066967089522,
+   "adopted": false,
+   "gate": {
+    "gate_sha256": "7b73b719cb63cda5e8900998b4a3c5fd2b41fe6c74a9ac666fe7b07e62ba40d1",
+    "eligible": false,
+    "attempt": 1,
+    "z": 1.9599639845400536,
+    "n_tasks": 180,
+    "mean_diff": -0.0020242199147041157,
+    "se": 0.001692403442300067,
+    "lower_bound": -0.005341269708923858,
+    "domain_diffs": {
+     "JOBS": 0.0011359193584354148,
+     "LINK": -0.005923290319832542,
+     "PACK": -0.0012852887827152196
+    },
+    "reason": "improvement_not_distinguishable_from_noise"
+   },
+   "search_knowledge_adopted": true
+  }
+ ],
+ "note": "One lineage of search policies. Each score is the mean quality found from the same start solver with equal compute."
+}

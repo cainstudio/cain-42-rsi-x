@@ -115,7 +115,7 @@ def check_stage20(ok):
         published = set(git("diff", "--name-only", base, head).decode().split())
         pinned = {p for p, c in seen if c in older}
         ok("stage20.covers_published_changes", published <= pinned, sorted(published - pinned))
-        for stage, start in (("stage20_31_code", head), ("stage20_32_code", inv["stage20_31_code"]["commit"]), ("stage20_33_code", inv["stage20_32_code"]["commit"])):
+        for stage, start in (("stage20_31_code", head), ("stage20_32_code", inv["stage20_31_code"]["commit"]), ("stage20_33_code", inv["stage20_32_code"]["commit"]), ("stage20_33m_code", inv["stage20_33_code"]["commit"])):
             code = inv[stage]
             changed = set(git("diff", "--name-only", "--diff-filter=AM", start, code["commit"], "--", *code["paths"]).decode().split())
             pinned = {p for p, c in seen if c == code["commit"]}
