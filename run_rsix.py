@@ -163,6 +163,10 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         auth = None
         ledger = auth_ledger
         if cand.get("kind") == "program" and os.environ.get("RSIX_ENFORCE_AUTHORIZATION", "1") != "0":
+            if os.environ.get("RSIX_PRODUCTION_MODE") == "1" and os.environ.get("RSIX_LOCAL_DEV_AUTOAUTH") != "1":
+                raise RuntimeError("production_mode_requires_explicit_authorization")
+            if os.environ.get("RSIX_PRODUCTION_MODE") == "1" and os.environ.get("RSIX_LOCAL_DEV_AUTOAUTH") == "1":
+                raise RuntimeError("production_mode_rejects_local_dev_autoauth")
             from improver.governance.authorization import issue_local_dev_authorization
             from improver.evaluation_engine.evaluator import _task_spec_for_auth
             from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes
@@ -208,6 +212,10 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
     def _eval_hold(mech):
         auth=None; ledger=auth_ledger
         if mech.get("kind") == "program" and os.environ.get("RSIX_ENFORCE_AUTHORIZATION", "1") != "0":
+            if os.environ.get("RSIX_PRODUCTION_MODE") == "1" and os.environ.get("RSIX_LOCAL_DEV_AUTOAUTH") != "1":
+                raise RuntimeError("production_mode_requires_explicit_authorization")
+            if os.environ.get("RSIX_PRODUCTION_MODE") == "1" and os.environ.get("RSIX_LOCAL_DEV_AUTOAUTH") == "1":
+                raise RuntimeError("production_mode_rejects_local_dev_autoauth")
             from improver.governance.authorization import issue_local_dev_authorization
             from improver.evaluation_engine.evaluator import _task_spec_for_auth
             from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes
@@ -353,6 +361,10 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
     def _eval_sealed(mech, pol):
         auth=None; ledger=auth_ledger
         if mech.get("kind") == "program" and os.environ.get("RSIX_ENFORCE_AUTHORIZATION", "1") != "0":
+            if os.environ.get("RSIX_PRODUCTION_MODE") == "1" and os.environ.get("RSIX_LOCAL_DEV_AUTOAUTH") != "1":
+                raise RuntimeError("production_mode_requires_explicit_authorization")
+            if os.environ.get("RSIX_PRODUCTION_MODE") == "1" and os.environ.get("RSIX_LOCAL_DEV_AUTOAUTH") == "1":
+                raise RuntimeError("production_mode_rejects_local_dev_autoauth")
             from improver.governance.authorization import issue_local_dev_authorization
             from improver.evaluation_engine.evaluator import _task_spec_for_auth
             from improver.evaluation_engine.security_profile import sha256_obj, sha256_bytes

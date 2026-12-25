@@ -33,7 +33,7 @@
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
       "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
       "artifact_path": "run_rsix.py",
-      "artifact_sha256": "342506023caf3cd5b15827ff232424da2200df81d3e95d117970836ced2a98eb",
+      "artifact_sha256": "a2aa624a1a4bbe4afbaad036bea0f44bda763e661fcd96d66ea5040694ece9a2",
       "verification_level": "L1",
       "verification_command": null,
       "verification_result": "Source inspected locally; loop code present. | Stage 20.26: run_generation wired to local-dev auth ledger for program-candidate execution/adoption hook (local only). | Stage 20.28: adoption auth default follows execution enforcement (fail-closed by default); process-level concurrent consume test added. | Stage 20.31: run_generation wires AdoptionLedger commit into real adoption path (fail-closed when enforced). | Stage 20.31: run_generation uses single-DB commit_verified_adoption with full hash-bound adoption receipt.",
