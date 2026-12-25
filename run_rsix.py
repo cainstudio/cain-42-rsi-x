@@ -287,7 +287,9 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
     best_result, parent_result = (
         evaluate(m, hold, hold_seeds, purpose="holdout", pairing=gate_pairing) for m in (best, incumbent))
     best_hold, parent_hold = best_result["mean_quality"], parent_result["mean_quality"]
-    if race is not None:
+    if race is not None and engine != "race" and exam is None:
+        gate = {"eligible": False, "reason": "no_candidate_beat_the_parent_in_development"}  # nothing was examined
+    elif race is not None:
         gate = paired_gate(best_result["execution_receipt"]["result"]["rows"],
                            parent_result["execution_receipt"]["result"]["rows"], gate_rule, exam["attempt"] if exam else 1)
     mechanism_eligible = (best_hold > parent_hold if gate is None else gate["eligible"]) and not (
