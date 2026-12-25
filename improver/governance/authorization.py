@@ -362,6 +362,77 @@ class AuthorizationLedger:
                          (authorization_id, "REVOKE", "OK", f"{actor}:{reason}", now_i))
             conn.commit()
 
+    def _ensure_adoptions_table(self, conn) -> None:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS adoptions (
+                adoption_id TEXT PRIMARY KEY,
+                receipt_hash TEXT NOT NULL UNIQUE,
+                authorization_id TEXT NOT NULL UNIQUE,
+                candidate_id TEXT NOT NULL,
+                candidate_code_sha256 TEXT NOT NULL,
+                task_spec_sha256 TEXT NOT NULL,
+                policy_sha256 TEXT NOT NULL,
+                generation TEXT,
+                parent_generation TEXT,
+                status TEXT NOT NULL,
+                committed_at INTEGER NOT NULL,
+                payload_json TEXT NOT NULL
+            )
+        """)
+
+    def commit_verified_adoption(self, *, adoption_authorization: Dict[str, Any], receipt: Dict[str, Any],
+                                 candidate_id: str, candidate_code_sha256: str, task_spec_sha256: str,
+                                 policy_sha256: str, generation: Any, parent_generation: Any,
+                                 repo: str, commit: str, decision: Dict[str, Any]) -> Dict[str, Any]:
+        """Single-DB atomic: verify consumed adoption auth + verified receipt, then record adoption."""
+        if not isinstance(receipt, dict):
+            raise AdoptionError("receipt_not_object")
+        receipt_hash = receipt.get("receipt_hash")
+        if not isinstance(receipt_hash, str) or len(receipt_hash) != 64:
+            raise AdoptionError("bad_receipt_hash")
+        body = dict(receipt); body.pop("signature", None); claimed = body.pop("receipt_hash", None)
+        if claimed != receipt_hash or _sha256(body) != receipt_hash:
+            raise AdoptionError("receipt_hash_mismatch")
+        cand = receipt.get("candidate") or {}
+        task = receipt.get("task") or {}
+        pol = receipt.get("policy") or {}
+        if cand.get("id") != candidate_id: raise AdoptionError("receipt_candidate_mismatch")
+        if cand.get("code_sha256") and cand.get("code_sha256") != candidate_code_sha256: raise AdoptionError("receipt_code_hash_mismatch")
+        if task.get("task_spec_sha256") and task.get("task_spec_sha256") != task_spec_sha256: raise AdoptionError("receipt_task_mismatch")
+        if pol.get("sha256") and pol.get("sha256") != policy_sha256: raise AdoptionError("receipt_policy_mismatch")
+        if receipt.get("generation") != generation or receipt.get("parent_generation") != parent_generation: raise AdoptionError("receipt_generation_mismatch")
+        auth = _validate_shape(adoption_authorization)
+        if auth.get("action") != "ADOPT_CANDIDATE": raise AdoptionError("wrong_action")
+        scope = auth.get("scope") or {}
+        checks = {"candidate_id":candidate_id,"candidate_code_sha256":candidate_code_sha256,"task_spec_sha256":task_spec_sha256,
+                  "policy_sha256":policy_sha256,"repo":repo,"commit":commit,"generation":generation,"parent_generation":parent_generation}
+        for k,v in checks.items():
+            if scope.get(k) != v: raise AdoptionError(f"scope_mismatch:{k}")
+        now_i = _now()
+        adoption_id = "adoption-" + _sha256({"auth":auth["authorization_id"],"receipt":receipt_hash,"cand":candidate_id,"gen":generation,"parent":parent_generation})[:24]
+        with self._conn() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            self._ensure_adoptions_table(conn)
+            row = conn.execute("SELECT status, auth_hash FROM authorizations WHERE authorization_id=?", (auth["authorization_id"],)).fetchone()
+            if row is None:
+                conn.rollback(); raise AdoptionError("authorization_not_registered")
+            if row["auth_hash"] != auth["authorization_hash"]:
+                conn.rollback(); raise AdoptionError("auth_hash_mismatch")
+            if row["status"] != "CONSUMED":
+                conn.rollback(); raise AdoptionError(f"authorization_not_consumed:{row['status']}")
+            try:
+                conn.execute("""INSERT INTO adoptions
+                    (adoption_id,receipt_hash,authorization_id,candidate_id,candidate_code_sha256,task_spec_sha256,policy_sha256,generation,parent_generation,status,committed_at,payload_json)
+                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    (adoption_id, receipt_hash, auth["authorization_id"], candidate_id, candidate_code_sha256, task_spec_sha256, policy_sha256,
+                     json.dumps(generation), json.dumps(parent_generation), "ADOPTION_COMMITTED", now_i, json.dumps(decision, sort_keys=True, default=str)))
+                conn.execute("INSERT INTO transitions (authorization_id, transition, status, detail, ts) VALUES (?,?,?,?,?)",
+                             (auth["authorization_id"], "ADOPTION_COMMIT", "OK", adoption_id, now_i))
+                conn.commit()
+            except sqlite3.IntegrityError as e:
+                conn.rollback(); raise AdoptionError(f"duplicate_or_conflict:{e}") from e
+        return {"adoption_id": adoption_id, "status": "ADOPTION_COMMITTED", "receipt_hash": receipt_hash}
+
 
 def consume_adoption_authorization(
     *,

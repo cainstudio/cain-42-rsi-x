@@ -297,18 +297,50 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
             execution_id=f"adopt-g{gen}-{adopted_mech.get('id')}",
             consumed_by="run_rsix.run_generation",
         )
-        aledger.commit_adoption(
-            adoption_id=f"adoption-g{gen}-{adopted_mech.get('id')}-{sha256_obj(task_spec)[:16]}",
-            receipt_hash=sha256_obj({"candidate":adopted_mech.get("id"),"task_spec_sha256":sha256_obj(task_spec),"policy_sha256":sha256_obj(policy_after),"generation":gen,"parent_generation":gen-1 if gen>0 else None}),
-            authorization_id=str(adoption_authorization.get("authorization_id")),
-            candidate_id=str(adopted_mech.get("id")),
-            candidate_code_sha256=cand_hash,
-            task_spec_sha256=sha256_obj(task_spec),
-            policy_sha256=sha256_obj(policy_after),
+        # Build a verifiable adoption receipt binding (full content hash-bound).
+        adoption_receipt = make_receipt(
+            candidate={k:v for k,v in adopted_mech.items() if k != "code"} | ({"code": adopted_mech.get("code","")} if adopted_mech.get("kind")=="program" else {}),
+            task_spec=task_spec,
             generation=gen,
             parent_generation=gen-1 if gen > 0 else None,
-            decision={"mechanism_adopted": mechanism_adopted, "policy_adopted": policy_adopted, "adopted_mechanism_id": adopted_mech.get("id"), "policy_after_id": policy_after.get("id")},
+            evaluator_commit=os.environ.get("RSIX_COMMIT", ""),
+            worker_commit=os.environ.get("RSIX_COMMIT", ""),
+            policy=policy_after,
+            required_profile="VALIDATION_ONLY",
+            actual_profile="VALIDATION_ONLY",
+            controls={"adoption_path":"run_generation","holdout_passed":bool(mechanism_adopted or policy_adopted)},
+            execution={"adoption_id":f"adopt-g{gen}-{adopted_mech.get('id')}", "n_evals": None},
+            result={"mechanism_adopted": mechanism_adopted, "policy_adopted": policy_adopted, "adopted_mechanism_id": adopted_mech.get("id")},
+            rejection_reason=None,
         )
+        # Prefer single-DB atomic commit when using same AuthorizationLedger DB.
+        if isinstance(ledger, AuthorizationLedger) and hasattr(ledger, "commit_verified_adoption"):
+            ledger.commit_verified_adoption(
+                adoption_authorization=adoption_authorization,
+                receipt=adoption_receipt,
+                candidate_id=str(adopted_mech.get("id")),
+                candidate_code_sha256=cand_hash,
+                task_spec_sha256=sha256_obj(task_spec),
+                policy_sha256=sha256_obj(policy_after),
+                generation=gen,
+                parent_generation=gen-1 if gen > 0 else None,
+                repo=os.environ.get("RSIX_REPO", "cainstudio/cain-42-rsi-x"),
+                commit=os.environ.get("RSIX_COMMIT", ""),
+                decision={"mechanism_adopted": mechanism_adopted, "policy_adopted": policy_adopted, "adopted_mechanism_id": adopted_mech.get("id"), "policy_after_id": policy_after.get("id")},
+            )
+        else:
+            aledger.commit_adoption(
+                adoption_id=f"adoption-g{gen}-{adopted_mech.get('id')}-{sha256_obj(task_spec)[:16]}",
+                receipt_hash=adoption_receipt["receipt_hash"],
+                authorization_id=str(adoption_authorization.get("authorization_id")),
+                candidate_id=str(adopted_mech.get("id")),
+                candidate_code_sha256=cand_hash,
+                task_spec_sha256=sha256_obj(task_spec),
+                policy_sha256=sha256_obj(policy_after),
+                generation=gen,
+                parent_generation=gen-1 if gen > 0 else None,
+                decision={"mechanism_adopted": mechanism_adopted, "policy_adopted": policy_adopted, "adopted_mechanism_id": adopted_mech.get("id"), "policy_after_id": policy_after.get("id")},
+            )
 
     _assert_adoption_integrity(
         adopted_mech=adopted_mech, incumbent=incumbent, best=best, mechanism_adopted=mechanism_adopted,
