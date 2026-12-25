@@ -1,6 +1,9 @@
 import json, os
 import pytest
 
+# Child processes too: leftover bytecode makes quick_verify.sh report extra files in the checkout.
+os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+
 
 @pytest.fixture
 def matrix(request):
