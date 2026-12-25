@@ -17,7 +17,9 @@ GATE = {"id": "paired-task-gate-v1", "tasks_per_domain": 20, "min_tasks": 30, "z
 GATE_V2 = {"id": "paired-exam-gate-v2", "domains": ["REPAIR", "MATH", "CAUSAL"], "tasks_per_domain": 240, "pulls": 32,
            "seeds": [0], "alpha": 0.05, "spending": "alpha/(n*(n+1))", "max_domain_loss": 0.05, "unit": "task",
            "seeds_per_task": 1, "pairing": "paired.v1"}
-GATES = {"paired_gate.v1": GATE, "paired_gate.v2": GATE_V2}
+# Stage 20.33: the same exam on the new families. Tasks have no noise and one seed; the solver is data, not a program.
+GATE_V3 = {**GATE_V2, "id": "paired-exam-gate-v3", "domains": ["PACK", "JOBS", "LINK"], "tasks_per_domain": 150, "pulls": 1}
+GATES = {"paired_gate.v1": GATE, "paired_gate.v2": GATE_V2, "paired_gate.v3": GATE_V3}
 
 
 def gate_hash(gate):

@@ -62,24 +62,23 @@ class SearchPolicy(Part):
 
 @dataclass(frozen=True)
 class OperatorEffectiveness(Part):
-    """Per kind of change: how much of it was tried and how much it gained. Per feature: how much changing it mattered."""
+    """Per kind of change: how much of it was tried and how much it gained. Per feature: how much it was tried."""
     tried: Tuple[float, ...] = (0.0,) * len(OPERATORS)
     gained: Tuple[float, ...] = (0.0,) * len(OPERATORS)
     feature_seen: Tuple[float, ...] = (0.0,) * D
-    feature_effect: Tuple[float, ...] = (0.0,) * D     # sums of absolute effects, so no direction is stored
     def __post_init__(self):
-        for name, size in (("tried", len(OPERATORS)), ("gained", len(OPERATORS)), ("feature_seen", D), ("feature_effect", D)):
+        for name, size in (("tried", len(OPERATORS)), ("gained", len(OPERATORS)), ("feature_seen", D)):
             _numbers(getattr(self, name), size, 0, 1e9, name)
 
 
 @dataclass(frozen=True)
 class Uncertainty(Part):
-    """Sums of squared effects, from which the spread of each estimate follows."""
+    """Per feature: squared effects of changing it, and how much of that is measurement noise. No direction is stored."""
     feature_square: Tuple[float, ...] = (0.0,) * D
-    noise_sum: float = 0.0
-    noise_count: float = 0.0
+    feature_noise: Tuple[float, ...] = (0.0,) * D
     def __post_init__(self):
-        _numbers(self.feature_square, D, 0, 1e9, "feature_square"); _numbers((self.noise_sum, self.noise_count), 2, 0, 1e9, "noise")
+        for name in ("feature_square", "feature_noise"):
+            _numbers(getattr(self, name), D, 0, 1e9, name)
 
 
 @dataclass(frozen=True)
@@ -94,12 +93,12 @@ class SearchExperience(Part):
 @dataclass(frozen=True)
 class ResourceAllocation(Part):
     """Task runs. The total is the engine's limit, not something that can be learned."""
-    total: int = 600
+    total: int = 330
     first_look: int = 6
     second_look: int = 18
     batch: int = 8
     def __post_init__(self):
-        if (self.total, self.first_look, self.second_look, self.batch) != (600, 6, 18, 8):
+        if (self.total, self.first_look, self.second_look, self.batch) != (330, 6, 18, 8):
             raise ValueError("bad_state:allocation")
 
 
@@ -147,8 +146,8 @@ class Knowledge:
         rng.shuffle(f); rng.shuffle(o)
         e, u = self.effectiveness, self.uncertainty
         return Knowledge(self.strategy, self.policy, OperatorEffectiveness(
-            tuple(e.tried[i] for i in o), tuple(e.gained[i] for i in o), tuple(e.feature_seen[i] for i in f),
-            tuple(e.feature_effect[i] for i in f)), Uncertainty(tuple(u.feature_square[i] for i in f), u.noise_sum, u.noise_count),
+            tuple(e.tried[i] for i in o), tuple(e.gained[i] for i in o), tuple(e.feature_seen[i] for i in f)),
+            Uncertainty(tuple(u.feature_square[i] for i in f), tuple(u.feature_noise[i] for i in f)),
             self.experience, self.allocation)
 
 

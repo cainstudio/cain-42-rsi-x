@@ -15,7 +15,7 @@ from improver.adaptive_improver.families import FAMILIES, make_item_task, play, 
 
 make_item_task = lru_cache(maxsize=4000)(make_item_task)   # the arms of a pair share their tasks
 DONORS = ("PACK", "JOBS")          # knowledge is never learned on LINK
-GENERATIONS, FRESH = 4, 150
+GENERATIONS, FRESH = 12, 150
 ARMS = ("frozen", "empty", "learned", "shuffled", "random", "solver_only")
 
 

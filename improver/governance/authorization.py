@@ -51,7 +51,8 @@ EXECUTE, ADOPT, GENESIS = "EXECUTE_PROGRAM_CANDIDATE", "ADOPT_CANDIDATE", "SET_F
 EXAM = "OPEN_EXAM"
 ACTIONS = {EXECUTE, ADOPT, GENESIS, EXAM}
 EXAM_RULE = "paired_gate.v2"
-RULES = ("mean_gain.v1", "paired_gate.v1", "paired_gate.v2")
+EXAM_RULES = ("paired_gate.v2", "paired_gate.v3")   # v3: the Stage 20.33 task families
+RULES = ("mean_gain.v1", "paired_gate.v1", *EXAM_RULES)
 STATUSES = {"ISSUED", "CONSUMED", "REVOKED", "EXPIRED"}
 PROPOSAL_FIELDS = {"schema", "kind", "candidate", "candidate_sha256", "parent_sha256", "parent_version", "generation",
                    "parent_generation", "policy_sha256", "task_spec_sha256", "rule", "candidate_receipt", "parent_receipt"}
@@ -299,9 +300,10 @@ class AuthorizationLedger:
     """Open or create a ledger. `approver_public_key` (PEM text) makes a new ledger a production ledger."""
 
     def __init__(self, path: str | Path, *, approver_public_key: Optional[str] = None,
-                 mechanism_rule: Optional[str] = None, expected_head: Optional[str] = None):
+                 mechanism_rule: Optional[str] = None, expected_head: Optional[str] = None, witness: Any = None):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.witness = witness  # see governance/witness.py; without one the head must be kept elsewhere by hand
         self.head = expected_head  # newest history entry known to this process; every transaction must still find it
         wants_production = production_requested() or approver_public_key is not None
         with self._tx("open") as conn:
@@ -310,14 +312,17 @@ class AuthorizationLedger:
             if version == 0:
                 _require(not conn.execute("SELECT count(*) FROM sqlite_master").fetchone()[0], "ledger_schema_unsupported")
                 _require(approver_public_key or not wants_production, "production_needs_approver_public_key")
+                _require(witness or not wants_production or mechanism_rule != "paired_gate.v3", "production_rule_needs_witness")
                 for statement in DDL:
                     conn.execute(statement)
                 conn.execute(f"PRAGMA user_version={LEDGER_VERSION}")
                 mode = PRODUCTION if wants_production else LOCAL
                 ledger_id = uuid.uuid4().hex
                 conn.executemany("INSERT INTO meta VALUES (?,?)", [("ledger_id", ledger_id), ("mode", mode), ("approver_public_key", approver_public_key or ""),
-                                                                    ("mechanism_rule", mechanism_rule or RULES[0])])
-                self._event(conn, "CREATE", ledger_id=ledger_id, mode=mode, mechanism_rule=mechanism_rule or RULES[0], approver_key_sha256=hashlib.sha256((approver_public_key or "").encode()).hexdigest())
+                                                                    ("mechanism_rule", mechanism_rule or RULES[0]),
+                                                                    *([("witness_public_key", witness.public_key)] if witness else [])])
+                self._event(conn, "CREATE", ledger_id=ledger_id, mode=mode, mechanism_rule=mechanism_rule or RULES[0], approver_key_sha256=hashlib.sha256((approver_public_key or "").encode()).hexdigest(),
+                            **({"witness_key_sha256": hashlib.sha256(witness.public_key.encode()).hexdigest()} if witness else {}))
             else:
                 _require(version == LEDGER_VERSION, "ledger_schema_unsupported")
             meta = {r["key"]: r["value"] for r in conn.execute("SELECT * FROM meta")}
@@ -328,8 +333,33 @@ class AuthorizationLedger:
         _require(self.mode in (LOCAL, PRODUCTION), "ledger_corrupt:mode")
         _require(self.mode == PRODUCTION or not wants_production, "local_ledger_refused_in_production")
         _require(approver_public_key in (None, self.public_key), "approver_key_mismatch")
-        _require(expected_head or not existed or self.mode != PRODUCTION, "production_needs_expected_head")
+        _require((meta.get("witness_public_key") or None) == (witness.public_key if witness else None), "witness_missing_or_changed")
+        if witness and existed:  # the history must contain what the witness saw last
+            latest = witness.latest(self.ledger_id)
+            with self._tx("witnessed") as conn:
+                _require(conn.execute("SELECT 1 FROM events WHERE seq=? AND hash=?", (latest["seq"], latest["head"])).fetchone(), "ledger_rolled_back")
+        elif witness:
+            self._ask_witness("checkpoint")
+        _require(expected_head or witness or not existed or self.mode != PRODUCTION, "production_needs_expected_head")
 
+    def _ask_witness(self, ask: str, **details: Any) -> Dict[str, Any]:
+        """Show the witness every event it has not seen and get its signed entry for the history as it is now."""
+        try:
+            since = self.witness.latest(self.ledger_id)["seq"]
+        except AuthorizationError as exc:
+            _require(str(exc) == "witness_refused:unknown_ledger", str(exc))
+            since = 0
+        with self._tx() as conn:
+            events = [dict(e) for e in conn.execute("SELECT * FROM events WHERE seq>? ORDER BY seq", (since,))]
+            last = conn.execute("SELECT seq, hash FROM events ORDER BY seq DESC LIMIT 1").fetchone()
+        return self.witness.ask(ask, ledger_id=self.ledger_id, events=events, seq=last["seq"], head=last["hash"], **details)
+
+    def _witnessed_now(self, conn, entry: Dict[str, Any], kind: str, **details: Any) -> None:
+        """Inside the transaction: the entry is genuine, about this step, and about the newest event."""
+        self.witness.verify(entry)
+        _require(entry["kind"] == kind and entry["ledger_id"] == self.ledger_id and all(entry.get(k) == v for k, v in details.items()), "witness_entry_mismatch")
+        last = conn.execute("SELECT hash FROM events ORDER BY seq DESC LIMIT 1").fetchone()
+        _require(entry["head"] == last["hash"], "witness_entry_not_current")
     # --- storage -------------------------------------------------------------------------------------------------
     @contextmanager
     def _tx(self, label: str = "read"):
@@ -575,21 +605,34 @@ class AuthorizationLedger:
         In production the seed follows from the approver's signature, so this program can neither foresee nor redraw
         it. In a local ledger it comes from this machine: someone who controls the process could redraw it.
         """
-        _require(self.rules["MECHANISM"] == EXAM_RULE, "rule_has_no_exam")
+        _require(self.rules["MECHANISM"] in EXAM_RULES, "rule_has_no_exam")
         candidate = json.loads(_canon(candidate))
         _require(scope.get("candidate_code_sha256") == _sha256(candidate), "candidate_hash_mismatch")
         a = validate_authorization(auth, action=EXAM, **scope)
+        ticket, now = None, self.incumbent("MECHANISM")
+        if self.witness and now:  # asked before anything is drawn, so an exam that is started and hidden still counts
+            asked = {"candidate_sha256": _sha256(candidate), "parent_sha256": now["config_sha256"], "parent_version": now["version"],
+                     "approval_sha256": a["authorization_hash"]}
+            ticket = self._ask_witness("exam", **asked)
         with self._tx("exam") as conn:
             self._stored_auth(conn, a)
             current = conn.execute("SELECT * FROM incumbents WHERE kind='MECHANISM'").fetchone()
             _require(current, "no_incumbent")
             earlier = self._exams(conn, current["version"])
             _require(all(e["candidate_sha256"] != _sha256(candidate) for e in earlier), "exam_already_opened")
+            if self.witness:
+                self._witnessed_now(conn, ticket, "exam", **asked)
+                _require(ticket["attempt"] > len(earlier) and current["version"] == asked["parent_version"], "witness_entry_mismatch")
             self._set_status(conn, a["authorization_id"], "CONSUMED")
             seed = (hashlib.sha256((a["authorization_hash"] + a["signature"]).encode()).hexdigest()
                     if self.mode == PRODUCTION else secrets.token_hex(32))
-            exam = {"seed": seed, "attempt": len(earlier) + 1, "candidate_sha256": _sha256(candidate),
-                    "parent_version": current["version"], "parent_sha256": current["config_sha256"], "rule": EXAM_RULE}
+            exam = {"seed": seed, "attempt": ticket["attempt"] if ticket else len(earlier) + 1, "candidate_sha256": _sha256(candidate),
+                    "parent_version": current["version"], "parent_sha256": current["config_sha256"], "rule": self.rules["MECHANISM"]}
+            if ticket:  # neither the approver nor the witness can choose the seed alone
+                exam["seed"] = hashlib.sha256((seed + ticket["draw"]).encode()).hexdigest()
+                exam["ticket"] = ticket
+                if self.mode != PRODUCTION:
+                    exam["local_draw"] = seed
             self._event(conn, "EXAM", authorization=a["authorization_hash"], **exam)
         return exam
 
@@ -682,7 +725,16 @@ class AuthorizationLedger:
         A refusal changes nothing except a REFUSED line in the history. A stale proposal also becomes REJECTED.
         """
         try:
+            entry = None
+            if self.witness:
+                with self._tx() as conn:
+                    row, proposal = self._load_proposal(conn, digest)
+                _require(row["state"] == "PENDING", f"adoption_not_pending:{row['state']}")
+                asked = {"proposal_sha256": digest, "config_kind": proposal["kind"], "parent_version": proposal["parent_version"]}
+                entry = self._ask_witness("adoption", **asked)
             with self._tx("adopt") as conn:
+                if self.witness:
+                    self._witnessed_now(conn, entry, "adoption", **asked)
                 row, proposal = self._load_proposal(conn, digest)
                 _require(row["state"] == "PENDING", f"adoption_not_pending:{row['state']}")
                 a = validate_authorization(auth, action=ADOPT, proposal_sha256=digest,
@@ -700,13 +752,15 @@ class AuthorizationLedger:
                              (version, proposal["candidate_sha256"], _canon(proposal["candidate"]).decode(), proposal["kind"]))
                 transaction = self._event(conn, "ADOPT", authorization=a["authorization_hash"], nonce=a["nonce"], proposal=digest,
                                           kind=proposal["kind"], version=version, parent_sha256=proposal["parent_sha256"],
-                                          config_sha256=proposal["candidate_sha256"])
+                                          config_sha256=proposal["candidate_sha256"], **({"witness": entry} if entry else {}))
         except AuthorizationError as exc:
             with self._tx("refuse") as conn:
                 self._event(conn, "REFUSED", proposal=str(digest)[:64], reason=str(exc)[:200])
                 if str(exc) == "stale_parent":
                     self._reject(conn, digest, "stale_parent", "commit_adoption")
             raise
+        if self.witness:  # the new state is outside this machine before anything is built on it
+            self._ask_witness("checkpoint")
         return {"status": "COMMITTED", "proposal_sha256": digest, "version": version, "transaction_id": transaction,
                 "authorization_id": a["authorization_id"]}
 
@@ -748,6 +802,10 @@ def exam_tasks(exam: Dict[str, Any]) -> tuple:
     from improver.evaluation_engine.evaluator import _task_spec_for_auth, make_task
     from improver.improvement_engine.gate import GATES
     gate = GATES[exam["rule"]]
+    if exam["rule"] == "paired_gate.v3":  # every task has its own variant, so nothing can be tuned to one variant
+        from improver.adaptive_improver.families import make_item_task
+        tasks = [make_item_task(d, f"{exam['seed']}/{i}", "exam", i) for d in gate["domains"] for i in range(gate["tasks_per_domain"])]
+        return tasks, list(gate["seeds"]), _sha256(_task_spec_for_auth(tasks, gate["seeds"], "holdout", gate["pairing"]))
     tasks = [make_task(d, exam["seed"], "exam", i, gate["pulls"]) for d in gate["domains"] for i in range(gate["tasks_per_domain"])]
     return tasks, list(gate["seeds"]), _sha256(_task_spec_for_auth(tasks, gate["seeds"], "holdout", gate["pairing"]))
 
@@ -803,7 +861,7 @@ def check_evidence(proposal, incumbent, receipts, commit, exam=None) -> None:
         gate = GATES[proposal["rule"]]
         for name, r in receipts.items():
             _require(r["task"].get("pairing") == gate.get("pairing"), f"wrong_pairing:{name}")
-        if proposal["rule"] == EXAM_RULE:
+        if proposal["rule"] in EXAM_RULES:
             _require(exam, "no_exam_for_this_candidate")
             _require(exam_tasks(exam)[2] == proposal["task_spec_sha256"], "tasks_are_not_the_exam")
         verdict = paired_gate(new.get("rows") or [], old.get("rows") or [], gate, exam["attempt"] if exam else 1)

@@ -65,7 +65,7 @@ def check_program_receipt(r, scope, where, say):
         say(f"{where}: result differs from worker rows")
 
 
-GATES = {"paired_gate.v1": (20, 0.10, None), "paired_gate.v2": (240, 0.05, "paired.v1")}  # tasks per domain, allowed domain loss, pairing
+GATES = {"paired_gate.v1": (20, 0.10, None), "paired_gate.v2": (240, 0.05, "paired.v1"), "paired_gate.v3": (150, 0.05, "paired.v1")}  # tasks per domain, allowed domain loss, pairing
 FAMILIES = {"REPAIR": (24, 0.25), "MATH": (32, 0.35), "CAUSAL": (20, 0.30)}  # arms, noise
 
 
@@ -87,6 +87,75 @@ def exam_spec(seed):
                       "task_contents_sha256": sha(tasks), "task_domains": sorted(FAMILIES)})
 
 
+def item_exam_spec(seed):
+    """The Stage 20.33 exam from its seed, again written separately, with other methods for the exact optimum."""
+    stream = lambda *parts: random.Random(int.from_bytes(hashlib.sha256("|".join(map(str, parts)).encode()).digest()[:8], "big"))
+    tasks = []
+    for domain in ("PACK", "JOBS", "LINK"):
+        for i in range(150):
+            name, r = f"{seed}/{i}", stream("variant", domain, f"{seed}/{i}")
+            u, tight, tight_b, corr, density = r.uniform, 1, 1, 0.0, 0
+            if domain == "LINK":
+                n, spread, density = r.randint(16, 19), u(.15, .7), u(.25, .5)
+            elif domain == "PACK":
+                n, tight, tight_b, corr, spread = r.randint(14, 17), u(.15, .4), u(.15, .4), u(-.5, .8), u(.3, .8)
+            else:
+                n, tight, corr, spread = r.randint(14, 18), u(.25, .55), u(-.6, .8), u(.3, .9)
+            r = stream("item-task", domain, name, "exam", i)
+            a, b = [r.randint(2, 20) for _ in range(n)], [r.randint(2, 20) for _ in range(n)]
+            v = [round(math.exp(spread * (corr * (x - 11) / 6 + math.sqrt(1 - corr ** 2) * r.gauss(0, 1) * .8)) * 10, 3) for x in a]
+            t = {"uid": hashlib.sha256(f"{domain}|{name}|exam|{i}".encode()).hexdigest()[:16], "domain": domain, "values": v, "cost_a": a,
+                 "cost_b": b, "due": [10 ** 6] * n, "links": [], "limit_a": 10 ** 6, "limit_b": 10 ** 6}
+            if domain == "PACK":
+                t["limit_a"], t["limit_b"] = int(tight * sum(a)), int(tight_b * sum(b))
+                states = {(0, 0): 0.0}  # keep only states that no other state beats in both costs and value
+                for k in range(n):
+                    for (x, y), value in list(states.items()):
+                        key = (x + a[k], y + b[k])
+                        if key[0] <= t["limit_a"] and key[1] <= t["limit_b"]:
+                            states[key] = max(states.get(key, 0.0), value + v[k])
+                top = max(states.values())
+            elif domain == "JOBS":
+                horizon = tight * sum(a) * 1.6
+                t["due"] = [max(c, int(r.uniform(.2, 1.0) * horizon)) for c in a]
+                order, memo = sorted(range(n), key=lambda k: t["due"][k]), {}
+                def jobs(k, clock):
+                    if k == n:
+                        return 0.0
+                    if (k, clock) not in memo:
+                        j, end = order[k], clock + a[order[k]]
+                        memo[k, clock] = max(jobs(k + 1, clock), v[j] + jobs(k + 1, end) if end <= t["due"][j] else 0.0)
+                    return memo[k, clock]
+                top = jobs(0, 0)
+            else:
+                t["links"] = [[x, y] for x in range(n) for y in range(x) if r.random() < density]
+                near, memo = [1 << k for k in range(n)], {0: 0.0}
+                for x, y in t["links"]:
+                    near[x] |= 1 << y; near[y] |= 1 << x
+                def free(left):
+                    if left not in memo:
+                        k = left.bit_length() - 1
+                        memo[left] = max(v[k] + free(left & ~near[k]), free(left & ~(1 << k)))
+                    return memo[left]
+                top = free((1 << n) - 1)
+            tasks.append({**t, "optimum": round(top, 6)})
+    return tasks
+
+
+def item_spec_hash(tasks):
+    return sha({"pairing": "paired.v1", "n_tasks": len(tasks), "seeds": [0], "task_uids_sha256": sha([t["uid"] for t in tasks]),
+                "purpose": "holdout", "task_contents_sha256": sha(tasks), "task_domains": ["JOBS", "LINK", "PACK"]})
+
+
+def witness_entry_ok(public_key, entry):
+    body = json.dumps(without(entry, "signature"), sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+    with tempfile.TemporaryDirectory() as tmp:
+        key, message, signature = (Path(tmp) / n for n in ("key", "message", "signature"))
+        key.write_text(public_key); message.write_bytes(body); signature.write_bytes(bytes.fromhex(entry["signature"]))
+        return subprocess.run(["openssl", "pkeyutl", "-verify", "-pubin", "-inkey", str(key), "-rawin", "-in", str(message),
+                               "-sigfile", str(signature)], capture_output=True, timeout=10).returncode == 0
+
+
 def gate_problem(rule, new, old, attempt=1):
     """The paired gate, written again here so that it is checked without the program's own code."""
     size, loss, pairing = GATES[rule]
@@ -98,7 +167,7 @@ def gate_problem(rule, new, old, attempt=1):
     by_domain = {}
     for x, y in zip(a, b):
         by_domain.setdefault(x["domain"], []).append(x["quality"] - y["quality"])
-    if set(by_domain) != set(FAMILIES) or any(len(v) != size for v in by_domain.values()):
+    if set(by_domain) != ({"PACK", "JOBS", "LINK"} if rule == "paired_gate.v3" else set(FAMILIES)) or any(len(v) != size for v in by_domain.values()):
         return "wrong number of tasks"
     every = [d for v in by_domain.values() for d in v]
     mean = sum(every) / len(every)
@@ -130,8 +199,9 @@ def verify(export, expected_head=None):
         meta = {m["key"]: m["value"] for m in export["meta"]}
         created = of("CREATE")
         key_hash = hashlib.sha256(meta.get("approver_public_key", "").encode()).hexdigest()
-        if len(created) != 1 or created[0]["mode"] != meta.get("mode") or not meta.get("ledger_id") or created[0]["ledger_id"] != meta["ledger_id"] or created[0]["mechanism_rule"] != meta.get("mechanism_rule") or created[0]["approver_key_sha256"] != key_hash:
-            say("ledger id, mode, rule or approver key changed")
+        if len(created) != 1 or created[0]["mode"] != meta.get("mode") or not meta.get("ledger_id") or created[0]["ledger_id"] != meta["ledger_id"] or created[0]["mechanism_rule"] != meta.get("mechanism_rule") or created[0]["approver_key_sha256"] != key_hash or created[0].get("witness_key_sha256") != (
+                hashlib.sha256(meta["witness_public_key"].encode()).hexdigest() if "witness_public_key" in meta else None):
+            say("ledger id, mode, rule, approver key or witness key changed")
 
         auths = {}
         for row in export["authorizations"]:
@@ -221,11 +291,23 @@ def verify(export, expected_head=None):
             a = next((a for _, a in auths.values() if a["authorization_hash"] == e["authorization"]), None)
             if not a or a["action"] != "OPEN_EXAM" or a["scope"]["candidate_code_sha256"] != e["candidate_sha256"]:
                 say(f"{where}: no matching approval")
-            elif meta["mode"] == "production" and e["seed"] != hashlib.sha256((a["authorization_hash"] + a["signature"]).encode()).hexdigest():
-                say(f"{where}: seed does not follow from the approver's signature")
+            else:
+                draw = hashlib.sha256((a["authorization_hash"] + a["signature"]).encode()).hexdigest() if meta["mode"] == "production" else e.get("local_draw")
+                if "witness_public_key" in meta:
+                    t = e.get("ticket") or {}
+                    if not t or not witness_entry_ok(meta["witness_public_key"], t) or t["kind"] != "exam" or any(t[k] != v for k, v in {
+                            "ledger_id": meta["ledger_id"], "candidate_sha256": e["candidate_sha256"], "parent_sha256": e["parent_sha256"],
+                            "parent_version": e["parent_version"], "approval_sha256": e["authorization"], "attempt": e["attempt"],
+                            "head": export["events"][e["seq"] - 1]["prev"]}.items()):
+                        say(f"{where}: no valid ticket of the witness")
+                    elif e["seed"] != hashlib.sha256((draw + t["draw"]).encode()).hexdigest():
+                        say(f"{where}: seed does not follow from approval and witness")
+                elif meta["mode"] == "production" and e["seed"] != draw:
+                    say(f"{where}: seed does not follow from the approver's signature")
             if e["parent_version"] != max(versions) or e["parent_sha256"] != versions[max(versions)]:
                 say(f"{where}: wrong parent")
-            if key in exams or e["attempt"] != 1 + sum(v == e["parent_version"] for v, _ in exams):
+            counted = 1 + sum(v == e["parent_version"] for v, _ in exams)  # the witness may know of exams that are missing here
+            if key in exams or (e["attempt"] < counted if "witness_public_key" in meta else e["attempt"] != counted):
                 say(f"{where}: attempts not counted correctly")
             exams[key] = e
         for e in of("ADOPT"):
@@ -233,6 +315,11 @@ def verify(export, expected_head=None):
             if not row:
                 continue
             p, (_, a) = json.loads(row["proposal_json"]), auths[row["authorization_id"]]
+            if "witness_public_key" in meta:
+                w = e.get("witness") or {}
+                if not w or not witness_entry_ok(meta["witness_public_key"], w) or (w["kind"], w["ledger_id"], w["proposal_sha256"], w["parent_version"], w["head"]) != (
+                        "adoption", meta["ledger_id"], e["proposal"], p["parent_version"], export["events"][e["seq"] - 1]["prev"]):
+                    say(f"{where}: no valid certificate of the witness")
             s = a["scope"]
             if sha(p) != row["proposal_sha256"] or sha(p["candidate"]) != p["candidate_sha256"]:
                 say(f"{where}: proposal changed")
@@ -265,8 +352,9 @@ def verify(export, expected_head=None):
             if not pair[0]["result"]["mean_quality"] > pair[1]["result"]["mean_quality"]:
                 say(f"{where}: receipts show no gain")
             exam = exams.get((p["parent_version"], p["candidate_sha256"]))
-            if p["rule"] == "paired_gate.v2":
-                uids, spec = exam_spec(exam["seed"]) if exam else (None, None)
+            if p["rule"] in ("paired_gate.v2", "paired_gate.v3"):
+                uids, spec = (None, None) if not exam else exam_spec(exam["seed"]) if p["rule"] == "paired_gate.v2" else (
+                    lambda tasks: ([t["uid"] for t in tasks], item_spec_hash(tasks)))(item_exam_spec(exam["seed"]))
                 if not exam or p["task_spec_sha256"] != spec or any([x["uid"] for x in r["result"]["rows"]] != uids for r in pair):
                     say(f"{where}: its tasks are not the exam drawn for it")
             if p["rule"] in GATES and (problem := gate_problem(p["rule"], *pair, exam["attempt"] if exam else 1)):

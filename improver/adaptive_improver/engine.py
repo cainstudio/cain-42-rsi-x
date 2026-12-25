@@ -21,23 +21,21 @@ def solver_of(weights) -> dict:
 
 
 def _importance(k: S.Knowledge):
-    """Per feature: average absolute effect of changing it, pulled to the overall average while little is known."""
-    e = k.effectiveness
+    """Per feature: size of the effect of changing it, free of noise on average, pulled to the mean while little is known."""
+    e, u = k.effectiveness, k.uncertainty
+    net = [max(sq - ns, 0.0) for sq, ns in zip(u.feature_square, u.feature_noise)]
     seen = sum(e.feature_seen)
-    average = sum(e.feature_effect) / seen if seen else 1.0
-    return [(x + PRIOR * average) / (n + PRIOR) for x, n in zip(e.feature_effect, e.feature_seen)]
+    average = sum(net) / seen if seen else 1.0
+    return [(x + PRIOR * average) / (n + PRIOR) for x, n in zip(net, e.feature_seen)]
 
 
 def feature_weights(k: S.Knowledge):
     """Chance of changing each feature: optimistic importance (more for uncertain ones), with a fixed exploring share."""
-    e, u, value = k.effectiveness, k.uncertainty, _importance(k)
-    top = []
-    for i, v in enumerate(value):
-        n = e.feature_seen[i]
-        spread = math.sqrt(max(u.feature_square[i] / n - (e.feature_effect[i] / n) ** 2, 0.0)) if n > 1 else v
-        top.append(max(v + spread / math.sqrt(n + PRIOR), 1e-9) ** 2)
+    e, value = k.effectiveness, _importance(k)
+    middle = sum(value) / len(value)
+    top = [v + middle / math.sqrt(n + PRIOR) for v, n in zip(value, e.feature_seen)]
     total = sum(top)
-    return [k.policy.explore / D + (1 - k.policy.explore) * t / total for t in top]
+    return [k.policy.explore / D + (1 - k.policy.explore) * (t / total if total > 0 else 1 / D) for t in top]
 
 
 def operator_weights(k: S.Knowledge):
@@ -82,16 +80,16 @@ def _learn(k: S.Knowledge, seen):
     """seen: [(operator, step, mean difference to the parent on shared tasks, squared error of that mean)]."""
     e, u = k.effectiveness, k.uncertainty
     tried, gained = list(e.tried), list(e.gained)
-    count, effect, square = list(e.feature_seen), list(e.feature_effect), list(u.feature_square)
-    for op, step, diff, _ in seen:
+    count, square, noise = list(e.feature_seen), list(u.feature_square), list(u.feature_noise)
+    for op, step, diff, error2 in seen:
         tried[op] += 1; gained[op] += max(diff, 0.0)
         size = sum(x * x for x in step)
         for i, x in enumerate(step):
             if x and size and S.OPERATORS[op] != "blend":
                 share = x * x / size                     # credit in proportion to the part this feature had in the change
-                count[i] += share; effect[i] += share * abs(diff); square[i] += share * diff * diff
-    return S.Knowledge(k.strategy, k.policy, S.OperatorEffectiveness(tuple(tried), tuple(gained), tuple(count), tuple(effect)),
-                       S.Uncertainty(tuple(square), u.noise_sum + sum(s[3] for s in seen), u.noise_count + len(seen)),
+                count[i] += share; square[i] += share * diff * diff; noise[i] += share * error2
+    return S.Knowledge(k.strategy, k.policy, S.OperatorEffectiveness(tuple(tried), tuple(gained), tuple(count)),
+                       S.Uncertainty(tuple(square), tuple(noise)),
                        S.SearchExperience(k.experience.generations, k.experience.candidates + len(seen)), k.allocation)
 
 
@@ -100,8 +98,8 @@ def discounted(k: S.Knowledge) -> S.Knowledge:
     e, u = k.effectiveness, k.uncertainty
     f = min(1.0, k.policy.trust / max(sum(e.tried), 1e-9))
     cut = lambda xs: tuple(x * f for x in xs)
-    return S.Knowledge(k.strategy, k.policy, S.OperatorEffectiveness(cut(e.tried), cut(e.gained), cut(e.feature_seen), cut(e.feature_effect)),
-                       S.Uncertainty(cut(u.feature_square), u.noise_sum * f, u.noise_count * f), k.experience, k.allocation)
+    return S.Knowledge(k.strategy, k.policy, S.OperatorEffectiveness(cut(e.tried), cut(e.gained), cut(e.feature_seen)),
+                       S.Uncertainty(cut(u.feature_square), cut(u.feature_noise)), k.experience, k.allocation)
 
 
 def search(start, tasks, rng, measure, knowledge=None, learner="adaptive"):

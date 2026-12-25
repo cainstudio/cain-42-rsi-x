@@ -146,6 +146,11 @@ def solve_task(task: Task, mechanism: Dict[str, Any], seed: int, pairing: Option
     """Run a parameter mechanism on one task. Programs are refused: they need evaluate_mechanism and an approval."""
     if isinstance(mechanism, dict) and mechanism.get("kind") == "program":
         raise PermissionError("program_requires_authorized_evaluation")
+    if hasattr(task, "optimum"):  # Stage 20.33 families; a solver that is not a valid list of weights is refused, not replaced
+        from improver.adaptive_improver.families import play
+        share = play(task, mechanism)
+        return {"uid": task.uid, "domain": task.domain, "choice": None, "quality": share, "best": 1.0, "regret": 1.0 - share,
+                "used": 1, "budget": 1, "normalized": share}
     try:
         _validate_mechanism(mechanism)
     except Exception:
