@@ -31,6 +31,7 @@ def _auth_for(mech, tasks, seeds, *, generation=None, parent_generation=None, po
 
 
 def test_program_rejected_when_bwrap_missing_and_hardened_required(monkeypatch, tmp_path):
+    monkeypatch.setenv("RSIX_AUTHORITY", "local-development")
     # Simulate missing bwrap while hardened profile is required.
     monkeypatch.setenv("RSIX_REQUIRED_ISOLATION", "OS_ISOLATED_UNPRIVILEGED_SECCOMP")
     monkeypatch.setenv("RSIX_REPO", "cainstudio/cain-42-rsi-x")

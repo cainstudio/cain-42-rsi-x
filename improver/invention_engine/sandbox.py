@@ -219,12 +219,19 @@ def _ast_check(code: str) -> ast.AST:
     return tree
 
 
-def validate_program(code: str) -> Tuple[bool, str]:
-    """Static+probe validation. Fail closed."""
+def validate_program_static(code: str) -> Tuple[bool, str]:
     try:
         _ast_check(code)
     except Exception as e:
         return False, str(e)
+    return True, "ok"
+
+
+def validate_program(code: str) -> Tuple[bool, str]:
+    """Local probe for trusted fixtures; not used by candidate discovery."""
+    ok, reason = validate_program_static(code)
+    if not ok:
+        return ok, reason
     # sandbox probe
     try:
         fn = compile_program(code)

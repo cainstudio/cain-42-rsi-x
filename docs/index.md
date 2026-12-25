@@ -22,18 +22,20 @@ It is **not** a claim of AGI, open-ended autonomous scientific RSI, or productio
 - Hash-bound execution receipts (v1) with provenance fields and standalone receipt verifier.
 - Local durable authorization object + SQLite single-use ledger (nonce/ID uniqueness, expiry/revocation, atomic consume, restart persistence) and fail-closed `NO AUTHORIZATION -> NO EXECUTION` gate for program-candidate execution path.
 - Receipt replay/duplicate ledger (local) and process-level concurrent consume test.
+- Receipt-bound local adoption with a separate approval, atomic SQLite commitment, and process-kill recovery tests.
 - Offline verifier, tamper tests, claim registry, SHA256 manifests, CI workflows.
 
 ## What is not established
 - No CAIN governance service integration, no MCPGate enforcement, no ClawX evidence-preservation integration.
 - No independent approver identity / external trust anchor (local-dev HMAC/local issuer only).
 - No strict seccomp allow-list; no host/kernel attestation; bwrap is not a formal host-proof boundary.
-- No receipt-to-adoption atomic binding proof; no full crash-recovery/concurrency proof.
+- No atomicity across external worker execution and the adoption database; no full production recovery guarantee.
 - No independent security audit. No scientific replication.
 
 ## Read next
 - [Architecture](architecture.md)
 - [Governance & Authorization](governance-and-authorization.md)
+- [Receipt-bound adoption and recovery](adoption-transaction.md)
 - [Evidence & Reproducibility](evidence-and-reproducibility.md)
 - [Limitations](limitations.md)
 - [FAQ](faq.md)

@@ -47,7 +47,12 @@ def _load_json(p: Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
+    ap.add_argument("--adoption-ledger", type=Path)
+    ap.add_argument("--run-id")
+    ap.add_argument("--generation", type=int)
     args = ap.parse_args()
+    if args.adoption_ledger is not None and (not args.run_id or args.generation is None):
+        ap.error("--adoption-ledger requires --run-id and --generation")
     root = Path(args.root).resolve()
     errors = []; checks = []
 
@@ -161,15 +166,15 @@ def main():
     sandbox_ok = True
     sandbox_errs = []
     try:
-        sys.path.insert(0, str(root))
-        from improver.invention_engine.sandbox import validate_program
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from improver.invention_engine.sandbox import validate_program_static
         for g in range(6):
             inv_dir = root/f"generations/G{g}/invented"
             if not inv_dir.is_dir():
                 continue
             for p in inv_dir.glob("*.py"):
                 code = p.read_text()
-                okv, reason = validate_program(code)
+                okv, reason = validate_program_static(code)
                 if not okv:
                     sandbox_ok = False
                     sandbox_errs.append(f"{p.relative_to(root)}:{reason}")
@@ -182,14 +187,14 @@ def main():
                 if rec.get("code_sha256") and rec["code_sha256"] != ch:
                     sandbox_ok = False
                     sandbox_errs.append(f"{p.name}:code_sha256_mismatch")
-                okv, reason = validate_program(code)
+                okv, reason = validate_program_static(code)
                 if not okv:
                     sandbox_ok = False
                     sandbox_errs.append(f"{p.name}:{reason}")
     except Exception as e:
         sandbox_ok = False
         sandbox_errs.append(f"sandbox_check_error:{e}")
-    ok("invented_programs_sandbox_valid", sandbox_ok, "; ".join(sandbox_errs[:10]))
+    ok("invented_programs_static_validation", sandbox_ok, "; ".join(sandbox_errs[:10]))
 
     # prereg exists
     prereg = _load_json(root/"experiments/preregistrations/preregistration.json")
@@ -211,6 +216,15 @@ def main():
     # transfer
     tr = _load_json(root/"experiments/transfer/transfer_results.json")
     ok("transfer_has_6_gens", len(tr.get("g_scores",[])) == 6)
+
+    if args.adoption_ledger is not None:
+        from improver.governance.authorization import AuthorizationLedger
+        try:
+            ledger = AuthorizationLedger.open_readonly(args.adoption_ledger)
+            proposal = ledger.committed_adoption(args.run_id, args.generation)
+            ok("verified_adoption", proposal is not None, "No committed adoption for the requested slot")
+        except Exception as exc:
+            ok("verified_adoption", False, type(exc).__name__)
 
     print(json.dumps({"ok": len(errors)==0, "n_checks": len(checks), "n_errors": len(errors), "errors": errors}, indent=2))
     return 0 if not errors else 1

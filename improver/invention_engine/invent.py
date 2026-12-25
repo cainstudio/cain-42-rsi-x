@@ -12,7 +12,7 @@ from __future__ import annotations
 import ast, hashlib, random, math
 from typing import Dict, Any, List, Tuple
 
-from improver.invention_engine.sandbox import validate_program as _sandbox_validate_program
+from improver.invention_engine.sandbox import validate_program_static
 
 # Grammar: program skeletons with holes. Each produces a pure function:
 #   choose_arm(n_arms, budget, pull, rng) -> int
@@ -115,8 +115,8 @@ def choose_arm(n_arms, budget, pull, rng):
 
 
 def validate_program(code: str) -> Tuple[bool, str]:
-    """Hardened validator (AST allowlist + no-builtins sandbox probe + timeout)."""
-    return _sandbox_validate_program(code)
+    """Screen candidate source without running it during discovery."""
+    return validate_program_static(code)
 
 
 def _sample_params(template: str, rng: random.Random) -> Dict[str, Any]:

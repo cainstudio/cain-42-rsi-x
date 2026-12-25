@@ -54,6 +54,8 @@ def test_missing_authorization_fails_closed(monkeypatch, tmp_path):
 
 
 def test_valid_authorization_allows_execution_and_is_consumed(monkeypatch, tmp_path):
+    monkeypatch.setenv("RSIX_AUTHORITY", "local-development")
+    monkeypatch.setattr("shutil.which", lambda name: None)
     monkeypatch.setenv("RSIX_ENFORCE_AUTHORIZATION", "1")
     monkeypatch.setenv("RSIX_REPO", "cainstudio/cain-42-rsi-x")
     monkeypatch.setenv("RSIX_COMMIT", "deadbeef")
@@ -73,6 +75,8 @@ def test_valid_authorization_allows_execution_and_is_consumed(monkeypatch, tmp_p
 
 
 def test_reused_authorization_rejected(monkeypatch, tmp_path):
+    monkeypatch.setenv("RSIX_AUTHORITY", "local-development")
+    monkeypatch.setattr("shutil.which", lambda name: None)
     monkeypatch.setenv("RSIX_ENFORCE_AUTHORIZATION", "1")
     monkeypatch.setenv("RSIX_REPO", "cainstudio/cain-42-rsi-x")
     monkeypatch.setenv("RSIX_COMMIT", "deadbeef")

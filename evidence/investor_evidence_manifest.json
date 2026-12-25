@@ -48,7 +48,7 @@
       "cases_total": 56,
       "artifact_path": "verification/security/results/adversarial_matrix.json",
       "artifact_sha256": "dab70ee55fb7c1b0dae92132e2e5063b4d87e2411386f5ffcbe9ed6329cd2c8a",
-      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "commit": "a259809e49791e3b94bfe95dcf457a57636f8f45",
       "level": "L2",
       "note": "Local executable matrix; not independent certification"
     }
@@ -57,7 +57,7 @@
     "claim_registry": {
       "artifact_path": "evidence/claim_registry.json",
       "artifact_sha256": "c8789be5a42597bc07ad86d62fe592f9f31e2bf762cc910eddb321ba4dadd1a9",
-      "commit": "PENDING_STAGE20_26"
+      "commit": "ef13f17f393451ff49a1d6808c930670494ffbdd"
     },
     "claim_registry_schema": {
       "artifact_path": "evidence/SCHEMA_claim_registry.json",
@@ -72,7 +72,7 @@
     "grokbot_scan10_attestation": {
       "artifact_path": "evidence/GROKBOT_SCAN_10_ATTESTATION.md",
       "artifact_sha256": "a7bdf566824130054d0fc4f5c4469d63da5848ff2232908d68c15be6fcd6e2fc",
-      "commit": "04a30d57973886d5bab195486d5435f0185a331f"
+      "commit": "6ad76a799bbc91ddc2c0c8afbce2683657a1386a"
     }
   },
   "limitations": [

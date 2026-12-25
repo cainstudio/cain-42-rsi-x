@@ -49,6 +49,14 @@ def _require(cond: bool, msg: str) -> None:
         raise AuthorizationError(msg)
 
 
+def require_local_development() -> None:
+    if os.environ.get("RSIX_PRODUCTION_MODE") == "1":
+        _require(os.environ.get("RSIX_LOCAL_DEV_AUTOAUTH") != "1", "production_mode_rejects_local_dev_autoauth")
+        raise AuthorizationError("no_trusted_production_authority")
+    _require(os.environ.get("RSIX_AUTHORITY") == "local-development",
+             "no_trusted_production_authority")
+
+
 def _validate_shape(auth: Dict[str, Any]) -> Dict[str, Any]:
     _require(isinstance(auth, dict), "authorization_not_object")
     required = [
@@ -170,12 +178,23 @@ def validate_authorization(
 class AuthorizationLedger:
     def __init__(self, path: str | Path):
         self.path = Path(path)
+        self._readonly = False
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._init_db()
 
+    @classmethod
+    def open_readonly(cls, path):
+        ledger = cls.__new__(cls)
+        ledger.path = Path(path).resolve(strict=True)
+        ledger._readonly = True
+        return ledger
+
     def _conn(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(str(self.path), timeout=10, isolation_level=None)
+        target = self.path.as_uri() + "?mode=ro" if self._readonly else str(self.path)
+        conn = sqlite3.connect(target, uri=self._readonly, timeout=10, isolation_level=None)
         conn.row_factory = sqlite3.Row
+        if self._readonly:
+            return conn
         conn.execute("PRAGMA journal_mode=WAL")
         conn.execute("PRAGMA synchronous=FULL")
         conn.execute("PRAGMA foreign_keys=ON")
@@ -184,6 +203,27 @@ class AuthorizationLedger:
     def _init_db(self) -> None:
         with self._conn() as conn:
             conn.execute("BEGIN IMMEDIATE")
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS verified_executions (
+                    execution_id TEXT PRIMARY KEY, authorization_id TEXT NOT NULL UNIQUE,
+                    receipt_id TEXT NOT NULL UNIQUE, receipt_hash TEXT NOT NULL UNIQUE,
+                    receipt_json TEXT NOT NULL, persisted_at INTEGER NOT NULL,
+                    verified_at INTEGER, verifier_sha256 TEXT,
+                    CHECK ((verified_at IS NULL) = (verifier_sha256 IS NULL)),
+                    FOREIGN KEY (authorization_id) REFERENCES consumption(authorization_id)
+                )
+            """)
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS committed_adoptions (
+                    run_id TEXT NOT NULL, generation INTEGER NOT NULL,
+                    proposal_sha256 TEXT NOT NULL UNIQUE, receipt_id TEXT NOT NULL UNIQUE,
+                    authorization_id TEXT NOT NULL UNIQUE, proposal_json TEXT NOT NULL,
+                    committed_at INTEGER NOT NULL,
+                    PRIMARY KEY (run_id, generation),
+                    FOREIGN KEY (receipt_id) REFERENCES verified_executions(receipt_id),
+                    FOREIGN KEY (authorization_id) REFERENCES consumption(authorization_id)
+                )
+            """)
             conn.execute(
                 """
                 CREATE TABLE IF NOT EXISTS authorizations (
@@ -279,33 +319,27 @@ class AuthorizationLedger:
         consumed_by: str,
         now: Optional[int] = None,
     ) -> Dict[str, Any]:
-        # validate shape/binding before transaction
-        a = validate_authorization(
+        _require(action != "ADOPT_CANDIDATE", "adoption_requires_verified_proposal")
+        return self._consume(
             auth, action=action, candidate_id=candidate_id, candidate_code_sha256=candidate_code_sha256,
             task_spec_sha256=task_spec_sha256, policy_sha256=policy_sha256, repo=repo, commit=commit,
-            generation=generation, parent_generation=parent_generation, now=now,
+            generation=generation, parent_generation=parent_generation, execution_id=execution_id,
+            consumed_by=consumed_by, now=now,
         )
-        now_i = _now() if now is None else int(now)
+
+    def _consume(self, auth, *, action, execution_id, consumed_by, now=None, adoption=None, **scope):
+        # validate shape/binding before transaction
+        a = validate_authorization(
+            auth, action=action, now=now, **scope,
+        )
         with self._conn() as conn:
             conn.execute("BEGIN IMMEDIATE")
-            row = conn.execute("SELECT status, auth_hash, nonce, expires_at FROM authorizations WHERE authorization_id=?", (a["authorization_id"],)).fetchone()
-            if row is None:
-                # register-then-consume atomically if caller presented a valid unregistered auth
-                try:
-                    conn.execute(
-                        """INSERT INTO authorizations
-                        (authorization_id, nonce, action, status, issued_by, issued_at, expires_at, scope_json, auth_hash, auth_json, created_at)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-                        (
-                            a["authorization_id"], a["nonce"], a["action"], "ISSUED", a["issued_by"],
-                            a["issued_at"], a["expires_at"], json.dumps(a["scope"], sort_keys=True),
-                            a["authorization_hash"], json.dumps(a, sort_keys=True), now_i,
-                        ),
-                    )
-                except sqlite3.IntegrityError as e:
-                    conn.rollback()
-                    raise AuthorizationError(f"authorization_not_unique:{e}") from e
-                row = conn.execute("SELECT status, auth_hash, nonce, expires_at FROM authorizations WHERE authorization_id=?", (a["authorization_id"],)).fetchone()
+            now_i = _now() if now is None else int(now)
+            row = conn.execute("SELECT * FROM authorizations WHERE authorization_id=?", (a["authorization_id"],)).fetchone()
+            _require(row is not None, "authorization_not_registered")
+            _require(json.loads(row["auth_json"]) == a and json.loads(row["scope_json"]) == scope
+                     and all(row[key] == a[key] for key in ("action", "issued_by", "issued_at", "expires_at")),
+                     "authorization_record_mismatch")
             # Recheck under transaction
             if row["auth_hash"] != a["authorization_hash"]:
                 conn.execute("INSERT INTO transitions (authorization_id, transition, status, detail, ts) VALUES (?,?,?,?,?)",
@@ -340,11 +374,184 @@ class AuthorizationLedger:
                     raise AuthorizationError("consume_conflict")
                 conn.execute("INSERT INTO transitions (authorization_id, transition, status, detail, ts) VALUES (?,?,?,?,?)",
                              (a["authorization_id"], "CONSUME", "OK", execution_id, now_i))
+                if adoption is not None:
+                    self._commit_verified_adoption(conn, a, adoption)
                 conn.commit()
             except sqlite3.IntegrityError as e:
                 conn.rollback()
                 raise AuthorizationError(f"already_consumed:{e}") from e
         return {"authorization_id": a["authorization_id"], "status": "CONSUMED", "execution_id": execution_id, "consumed_at": now_i}
+
+    @staticmethod
+    def _verify_execution(conn, receipt):
+        from verification import receipt_verifier
+
+        result = receipt_verifier.verify_receipt(receipt, signing_key=os.environ.get("RSIX_RECEIPT_SIGNING_KEY"))
+        isolation = receipt["isolation"]
+        controls = isolation["controls"]
+        _require(result["ok"] and not receipt.get("rejection_reason")
+                 and isolation["satisfies_required"] is True
+                 and isolation["required_profile"] == isolation["actual_profile"] == "OS_ISOLATED_UNPRIVILEGED_SECCOMP"
+                 and controls["bwrap_used"] is True and controls["seccomp"]["applied"] is True
+                 and controls["worker_uid"] == controls["worker_gid"] == 65534
+                 and receipt["execution"]["n_failures"] == 0
+                 and receipt["execution"]["n_evals"] == receipt["task"]["n_tasks"] * len(receipt["task"]["seeds"])
+                 and receipt["execution"]["n_evals"] > 0, "execution_not_verified")
+        ctx = receipt["execution"]["authorization"]
+        row = conn.execute("""
+            SELECT a.*, c.execution_id, c.transition, c.result_status
+            FROM authorizations a JOIN consumption c USING (authorization_id)
+            WHERE a.authorization_id=?
+        """, (ctx["authorization_id"],)).fetchone()
+        _require(row is not None, "execution_record_missing")
+        auth = _validate_shape(json.loads(row["auth_json"]))
+        _require(row["status"] == row["result_status"] == "CONSUMED"
+                 and row["action"] == row["transition"] == auth["action"] == "EXECUTE_PROGRAM_CANDIDATE"
+                 and row["execution_id"] == ctx["execution_id"]
+                 and row["nonce"] == auth["nonce"] == ctx["nonce"]
+                 and row["auth_hash"] == auth["authorization_hash"] == ctx["authorization_hash"],
+                 "execution_authorization_mismatch")
+        scope = {
+            "candidate_id": receipt["candidate"]["id"],
+            "candidate_code_sha256": receipt["candidate"]["code_sha256"],
+            "task_spec_sha256": receipt["task"]["task_spec_sha256"],
+            "policy_sha256": receipt["policy"]["sha256"],
+            "repo": ctx["repo"], "commit": receipt["evaluator_commit"],
+            "generation": receipt["generation"], "parent_generation": receipt["parent_generation"],
+        }
+        _require(scope == auth["scope"] == json.loads(row["scope_json"]), "execution_scope_mismatch")
+        return hashlib.sha256(Path(receipt_verifier.__file__).read_bytes()).hexdigest()
+
+    def _persist_execution_receipt(self, receipt):
+        require_local_development()
+        ctx = receipt["execution"]["authorization"]
+        with self._conn() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute("SELECT execution_id, transition FROM consumption WHERE authorization_id=?",
+                               (ctx["authorization_id"],)).fetchone()
+            _require(row is not None and row["execution_id"] == ctx["execution_id"]
+                     and row["transition"] == "EXECUTE_PROGRAM_CANDIDATE", "execution_record_missing")
+            conn.execute("INSERT INTO verified_executions VALUES (?, ?, ?, ?, ?, ?, NULL, NULL)", (
+                ctx["execution_id"], ctx["authorization_id"], receipt["receipt_id"],
+                receipt["receipt_hash"], _canon(receipt).decode(), _now()))
+            conn.commit()
+
+    def verify_persisted_execution(self, receipt_id):
+        require_local_development()
+        with self._conn() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute("SELECT * FROM verified_executions WHERE receipt_id=?", (receipt_id,)).fetchone()
+            _require(row is not None, "execution_receipt_missing")
+            receipt = json.loads(row["receipt_json"])
+            verifier = self._verify_execution(conn, receipt)
+            self._match_verified_execution(conn, row, receipt, verifier=verifier, pending=True)
+            if row["verified_at"] is None:
+                conn.execute("UPDATE verified_executions SET verified_at=?, verifier_sha256=? WHERE receipt_id=?",
+                             (_now(), verifier, receipt_id))
+            conn.commit()
+
+    def execution_state(self, authorization_id):
+        with self._conn() as conn:
+            auth = conn.execute("SELECT status, action FROM authorizations WHERE authorization_id=?",
+                                (authorization_id,)).fetchone()
+            _require(auth is not None and auth["action"] == "EXECUTE_PROGRAM_CANDIDATE",
+                     "execution_record_missing")
+            if auth["status"] != "CONSUMED":
+                return auth["status"]
+            row = conn.execute("SELECT * FROM verified_executions WHERE authorization_id=?",
+                               (authorization_id,)).fetchone()
+            if row is None:
+                return "OUTCOME_UNKNOWN"
+            receipt = json.loads(row["receipt_json"])
+            if row["verified_at"] is None and row["verifier_sha256"] is None:
+                return "RECEIPT_PERSISTED"
+            self._match_verified_execution(conn, row, receipt)
+            return "VERIFIED"
+
+    def _match_verified_execution(self, conn, row, receipt, *, verifier=None, pending=False):
+        verifier = verifier or self._verify_execution(conn, receipt)
+        verified = row["verified_at"] is not None and row["verifier_sha256"] == verifier
+        _require(row is not None and row["receipt_hash"] == receipt["receipt_hash"]
+                 and row["receipt_id"] == receipt["receipt_id"]
+                 and row["execution_id"] == receipt["execution"]["authorization"]["execution_id"]
+                 and row["authorization_id"] == receipt["execution"]["authorization"]["authorization_id"]
+                 and (verified or (pending and row["verified_at"] is None and row["verifier_sha256"] is None)),
+                 "verified_execution_record_mismatch")
+
+    def commit_adoption(self, authorization, proposal):
+        require_local_development()
+        digest = _sha256(proposal)
+        mechanism, policy = proposal["mechanism"], proposal["policy"]
+        return self._consume(
+            authorization, action="ADOPT_CANDIDATE", execution_id=digest, consumed_by="commit_adoption",
+            candidate_id=mechanism["id"], candidate_code_sha256=hashlib.sha256(mechanism["code"].encode()).hexdigest(),
+            task_spec_sha256=digest, policy_sha256=_sha256(policy), repo=proposal["repo"], commit=proposal["commit"],
+            generation=proposal["generation"], parent_generation=proposal["parent_generation"], adoption=proposal,
+        )
+
+    def _check_adoption_binding(self, conn, auth, proposal):
+        row = conn.execute("SELECT * FROM verified_executions WHERE receipt_id=?",
+                           (proposal["receipt_id"],)).fetchone()
+        _require(row is not None, "verified_execution_record_missing")
+        receipt = json.loads(row["receipt_json"])
+        self._match_verified_execution(conn, row, receipt)
+        scope = auth["scope"]
+        mechanism = proposal["mechanism"]
+        _require(proposal["schema"] == "rsix.adoption_proposal.v1" and bool(proposal["run_id"])
+                 and type(proposal["generation"]) is int and proposal["generation"] >= 0
+                 and proposal["parent_generation"] == (proposal["generation"] - 1 if proposal["generation"] else None)
+                 and proposal["configuration_sha256"] == _sha256({"mechanism": mechanism, "policy": proposal["policy"]})
+                 and receipt["receipt_hash"] == proposal["receipt_hash"]
+                 and receipt["candidate"]["kind"] == mechanism["kind"] == "program"
+                 and receipt["candidate"]["id"] == scope["candidate_id"]
+                 and receipt["candidate"]["code_sha256"] == scope["candidate_code_sha256"]
+                 and receipt["candidate"]["mechanism_sha256"] == _sha256({k: v for k, v in mechanism.items() if k != "code"})
+                 and receipt["policy"]["sha256"] == scope["policy_sha256"]
+                 and receipt["task"]["task_spec_sha256"] == proposal["evaluation_scope_sha256"]
+                 and receipt["execution"]["authorization"]["repo"] == scope["repo"]
+                 and receipt["evaluator_commit"] == receipt["worker_commit"] == scope["commit"]
+                 and receipt["generation"] == scope["generation"]
+                 and receipt["parent_generation"] == scope["parent_generation"], "adoption_receipt_mismatch")
+
+    def _commit_verified_adoption(self, conn, auth, proposal):
+        self._check_adoption_binding(conn, auth, proposal)
+        prev = conn.execute("""
+            SELECT generation, proposal_json, proposal_sha256 FROM committed_adoptions
+            WHERE run_id=? ORDER BY generation DESC LIMIT 1
+        """, (proposal["run_id"],)).fetchone()
+        if prev is not None:
+            previous = json.loads(prev["proposal_json"])
+            _require(prev["generation"] < proposal["generation"], "adoption_generation_not_advancing")
+            _require(_sha256(previous) == prev["proposal_sha256"]
+                     and previous["configuration_sha256"] == proposal["previous_configuration_sha256"],
+                     "previous_configuration_mismatch")
+        _require(isinstance(proposal["previous_configuration_sha256"], str)
+                 and len(proposal["previous_configuration_sha256"]) == 64, "previous_configuration_missing")
+        conn.execute("INSERT INTO committed_adoptions VALUES (?, ?, ?, ?, ?, ?, ?)", (
+            proposal["run_id"], proposal["generation"], auth["scope"]["task_spec_sha256"], proposal["receipt_id"],
+            auth["authorization_id"], _canon(proposal).decode(), _now()))
+
+    def committed_adoption(self, run_id, generation):
+        with self._conn() as conn:
+            conn.execute("BEGIN")
+            row = conn.execute("""
+                SELECT d.*, a.auth_json, a.auth_hash, a.status, a.nonce, c.execution_id, c.transition
+                FROM committed_adoptions d LEFT JOIN authorizations a USING (authorization_id)
+                LEFT JOIN consumption c USING (authorization_id)
+                WHERE d.run_id=? AND d.generation=?
+            """, (run_id, generation)).fetchone()
+            if row is None:
+                return None
+            proposal = json.loads(row["proposal_json"])
+            auth = _validate_shape(json.loads(row["auth_json"]))
+            _require(_sha256(proposal) == row["proposal_sha256"] == row["execution_id"] == auth["scope"]["task_spec_sha256"]
+                     and auth["authorization_id"] == row["authorization_id"]
+                     and auth["authorization_hash"] == row["auth_hash"] and auth["nonce"] == row["nonce"]
+                     and auth["action"] == row["transition"] == "ADOPT_CANDIDATE" and row["status"] == "CONSUMED"
+                     and proposal["run_id"] == run_id and proposal["generation"] == generation
+                     and proposal["receipt_id"] == row["receipt_id"], "adoption_record_mismatch")
+            self._check_adoption_binding(conn, auth, proposal)
+            return proposal
 
     def mark_revoked(self, authorization_id: str, *, reason: str, actor: str) -> None:
         now_i = _now()
@@ -516,6 +723,7 @@ def issue_local_dev_authorization(
 
     WARNING: local-dev issuer only. Not CAIN governance. Not MCPGate. Not independent approval.
     """
+    require_local_development()
     auth = issue_authorization(
         issued_by=issued_by,
         action=action,
@@ -533,73 +741,5 @@ def issue_local_dev_authorization(
     return auth
 
 
-class AdoptionError(ValueError):
-    pass
-
-
-class AdoptionLedger:
-    """Durable receipt-to-adoption binding ledger (local)."""
-
-    def __init__(self, path: str | Path):
-        self.path = Path(path)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self._init_db()
-
-    def _conn(self):
-        conn = sqlite3.connect(str(self.path), timeout=10, isolation_level=None)
-        conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA journal_mode=WAL")
-        conn.execute("PRAGMA synchronous=FULL")
-        return conn
-
-    def _init_db(self):
-        with self._conn() as conn:
-            conn.execute("BEGIN IMMEDIATE")
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS adoptions (
-                    adoption_id TEXT PRIMARY KEY,
-                    receipt_hash TEXT NOT NULL UNIQUE,
-                    authorization_id TEXT NOT NULL UNIQUE,
-                    candidate_id TEXT NOT NULL,
-                    candidate_code_sha256 TEXT NOT NULL,
-                    task_spec_sha256 TEXT NOT NULL,
-                    policy_sha256 TEXT NOT NULL,
-                    generation TEXT,
-                    parent_generation TEXT,
-                    status TEXT NOT NULL,
-                    committed_at INTEGER NOT NULL,
-                    payload_json TEXT NOT NULL
-                )
-            """)
-            conn.commit()
-
-    def commit_adoption(self, *, adoption_id: str, receipt_hash: str, authorization_id: str,
-                        candidate_id: str, candidate_code_sha256: str, task_spec_sha256: str,
-                        policy_sha256: str, generation: Any, parent_generation: Any,
-                        decision: Dict[str, Any]) -> Dict[str, Any]:
-        for k,v in [("adoption_id",adoption_id),("receipt_hash",receipt_hash),("authorization_id",authorization_id),
-                    ("candidate_id",candidate_id),("candidate_code_sha256",candidate_code_sha256),
-                    ("task_spec_sha256",task_spec_sha256),("policy_sha256",policy_sha256)]:
-            if not isinstance(v,str) or not v:
-                raise AdoptionError(f"bad:{k}")
-        if not isinstance(decision, dict):
-            raise AdoptionError("bad_decision")
-        row = (adoption_id, receipt_hash, authorization_id, candidate_id, candidate_code_sha256,
-               task_spec_sha256, policy_sha256, json.dumps(generation), json.dumps(parent_generation),
-               "ADOPTION_COMMITTED", _now(), json.dumps(decision, sort_keys=True, default=str))
-        with self._conn() as conn:
-            conn.execute("BEGIN IMMEDIATE")
-            try:
-                conn.execute("""INSERT INTO adoptions
-                    (adoption_id,receipt_hash,authorization_id,candidate_id,candidate_code_sha256,task_spec_sha256,policy_sha256,generation,parent_generation,status,committed_at,payload_json)
-                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""", row)
-                conn.commit()
-            except sqlite3.IntegrityError as e:
-                conn.rollback()
-                raise AdoptionError(f"duplicate_or_conflict:{e}") from e
-        return {"adoption_id": adoption_id, "status": "ADOPTION_COMMITTED", "receipt_hash": receipt_hash}
-
-    def get_by_receipt(self, receipt_hash: str):
-        with self._conn() as conn:
-            row = conn.execute("SELECT * FROM adoptions WHERE receipt_hash=?", (receipt_hash,)).fetchone()
-            return dict(row) if row else None
+AdoptionError = AuthorizationError
+AdoptionLedger = AuthorizationLedger

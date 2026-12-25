@@ -168,6 +168,9 @@ def main() -> int:
     ap.add_argument("--require-seccomp", action="store_true")
     args = ap.parse_args()
 
+    if not args.require_seccomp or (os.getuid(), os.getgid()) != (65534, 65534):
+        sys.stdout.write(json.dumps({"ok": False, "error": "worker_requires_isolated_launch"}))
+        return 1
     _apply_limits(args.cpu_seconds, args.mem_mb, args.fsize_mb)
 
     try:
