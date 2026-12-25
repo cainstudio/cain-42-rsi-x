@@ -163,6 +163,7 @@ def test_freezing_and_asking_are_not_permission_and_nobody_approves_themselves(t
 
 
 def test_the_command_line_runs_nothing_without_approval(tmp_path, key, monkeypatch, capsys):
+    monkeypatch.setattr(manager, "real_commit", lambda: COMMIT)        # its own check is tested below, so that this test also works on uncommitted files
     called = []; monkeypatch.setattr(manager.M, "lineage", lambda job: called.append(job)); monkeypatch.setattr(manager, "ProcessPoolExecutor", lambda *a: called.append(a))
     (tmp_path / "d.json").write_text(json.dumps(protocol())); go = lambda *a: manager.main(["--folder", str(tmp_path / "c"), *map(str, a)])
     assert go("run", "explore-t") == 2 and go("freeze", tmp_path / "d.json") == 0
