@@ -10,6 +10,7 @@ Operators (each a real, distinct search move):
 from __future__ import annotations
 import copy, random, hashlib
 from typing import Dict, Any, List
+from improver.governance.permit import require
 
 STRATEGIES = ["epsilon_greedy", "ucb", "thompson", "successive_halving"]
 OPERATORS = ["mutate_param", "crossover", "strategy_switch", "novelty", "local_refine", "compose_hybrid"]
@@ -82,6 +83,7 @@ def compose_hybrid(inc: Dict[str,Any], other: Dict[str,Any], rng: random.Random)
     return m
 
 def generate_candidates(incumbent: Dict[str,Any], rng: random.Random, n: int, policy: Dict[str,Any], adaptive=None) -> List[Dict[str,Any]]:
+    require()
     weights = dict(policy.get("operator_weights", {op:1.0 for op in OPERATORS}))
     ops = list(weights.keys())
     # include a small archive for crossover

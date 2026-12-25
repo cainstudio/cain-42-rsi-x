@@ -18,6 +18,7 @@ from improver.candidate_generation.generator import generate_candidates
 from improver.invention_engine.invent import invent_mechanisms, GRAMMAR
 from improver.adaptive_selection.selector import AdaptiveSelector
 from improver.self_modification.self_modify import propose_policy_mutation, DEFAULT_POLICY
+from improver.governance.permit import require
 
 def jdump(path: Path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -79,6 +80,7 @@ def baseline_policy():
     return p
 
 def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path, seeds, discovery_seeds):
+    require()
     """Run one generation: discover better mechanism, then (for gen>=2) self-modify policy."""
     gdir = outdir / "generations" / f"G{gen}"
     gdir.mkdir(parents=True, exist_ok=True)
@@ -212,6 +214,7 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
             "history": history, "invented": invented, "policy_search": policy_search_meta}
 
 def run_all(outdir: Path):
+    require()
     salt = "RSIX-2026-12-18"
     seeds = [11, 22, 33, 44, 55]
     discovery_seeds = [7, 8]

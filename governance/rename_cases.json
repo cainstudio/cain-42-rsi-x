@@ -1,0 +1,9 @@
+{
+ "schema": "rsix.rename_cases.v1",
+ "note": "The names, task names and the policy g0 were fixed before the first run of verification/name_invariance.py. The policy with 40 looks was added after an attack test showed that with 16 looks the check could not see a dependence on the order of fields. No case may be removed to obtain a pass.",
+ "policies": {"g0": {}, "g0 with 40 looks and no programs": {"eval_budget": 40, "invention_quota": 0}},
+ "settings": {"dev_per_domain": 3, "seeds": [7, 8]},
+ "salts": ["rename-test/a", "rename-test/b", "rename-test/c"],
+ "policy_names": ["", "x", "policy_g0", "policy_g1", "pol_3f247f3d", "r30_0", "r30_1", "r30_2", "best", "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz", "0", "-1", "None", "null", "name with spaces", "pol|icy|g0", "\u00e4\u00f6\u00fc", "\u6539\u5584", "a\nb", "'; DROP TABLE x"],
+ "mechanism_names": ["", "x", "baseline", "inv_b", "0", "best", "a|b", "\u6539\u5584"]
+}

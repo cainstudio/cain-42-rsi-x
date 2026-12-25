@@ -9,6 +9,7 @@ This is deliberately modest and measurable: it changes the improver, not just th
 from __future__ import annotations
 import copy, hashlib, random
 from typing import Dict, Any, List
+from improver.governance.permit import require
 
 POLICY_BOUNDS = {
     "discovery_budget": (8, 60),
@@ -37,6 +38,7 @@ def _cid(rng: random.Random) -> str:
 def clamp(v, lo, hi): return max(lo, min(hi, v))
 
 def propose_policy_mutation(parent: Dict[str,Any], rng: random.Random, n: int = 6) -> List[Dict[str,Any]]:
+    require()
     out = []
     for _ in range(n):
         p = copy.deepcopy(parent)

@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib, math, random
 from dataclasses import dataclass, asdict
 from typing import Dict, List, Any, Tuple
+from improver.governance.permit import require
 
 DOMAINS = ("REPAIR", "MATH", "CAUSAL")  # original synthetic family
 TRANSFER_DOMAINS = ("SCHED", "ROUTE")  # genuinely different task family (different structure)
@@ -65,6 +66,7 @@ def make_task_suite(salt: str, split: str, per_domain: int, budget: int = 16) ->
 
 class Oracle:
     def __init__(self, task: Task, rng: random.Random):
+        require()
         self.task = task
         self.rng = rng
         self.used = 0
@@ -81,9 +83,17 @@ class Oracle:
         self.cache.setdefault(arm, []).append(obs)
         return obs
 
-def solve_task(task: Task, mechanism: Dict[str, Any], seed: int) -> Dict[str, Any]:
-    """Run a mechanism on one task. Mechanism is a param dict; may also carry synthesized code string."""
-    rng = _rng("eval", task.uid, seed, mechanism.get("id",""))
+NEUTRAL = "name-neutral.v1"
+
+def solve_task(task: Task, mechanism: Dict[str, Any], seed: int, naming: str = None) -> Dict[str, Any]:
+    """Run a mechanism on one task. Mechanism is a param dict; may also carry synthesized code string.
+
+    naming=None (default) is the measurement of all published campaigns: the mechanism's id is part of the random seed.
+    naming=NEUTRAL leaves the id out, so a name cannot change a score. See verification/name_invariance.py."""
+    require(1)
+    if naming not in (None, NEUTRAL):
+        raise ValueError("unknown_naming")
+    rng = _rng(NEUTRAL, "eval", task.uid, seed) if naming else _rng("eval", task.uid, seed, mechanism.get("id",""))
     oracle = Oracle(task, rng)
     n, B = task.n, task.budget
     # dispatch: synthesized program takes precedence
@@ -99,6 +109,7 @@ def solve_task(task: Task, mechanism: Dict[str, Any], seed: int) -> Dict[str, An
             "normalized": q / best if best > 0 else 0.0}
 
 def _run_param_mechanism(m: Dict[str, Any], task: Task, oracle: Oracle, rng: random.Random) -> int:
+    require()
     n, B = task.n, task.budget
     strat = m.get("strategy", "epsilon_greedy")
     eps = float(m.get("epsilon", 0.2))
@@ -148,6 +159,7 @@ def _run_param_mechanism(m: Dict[str, Any], task: Task, oracle: Oracle, rng: ran
 
 def _run_program_mechanism(code: str, task: Task, oracle: Oracle, rng: random.Random) -> int:
     """Execute a synthesized mechanism program in a restricted namespace."""
+    require()
     ns = {"math": math, "range": range, "len": len, "max": max, "min": min, "sum": sum, "sorted": sorted, "list": list, "enumerate": enumerate}
     loc: Dict[str, Any] = {}
     try:
@@ -159,11 +171,12 @@ def _run_program_mechanism(code: str, task: Task, oracle: Oracle, rng: random.Ra
     except Exception:
         return rng.randrange(task.n)
 
-def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List[int]) -> Dict[str, Any]:
+def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List[int], naming: str = None) -> Dict[str, Any]:
+    require()
     rows = []
     for t in tasks:
         for s in seeds:
-            rows.append(solve_task(t, mechanism, s))
+            rows.append(solve_task(t, mechanism, s, naming))
     mean_q = sum(r["quality"] for r in rows) / len(rows)
     mean_norm = sum(r["normalized"] for r in rows) / len(rows)
     mean_regret = sum(r["regret"] for r in rows) / len(rows)
@@ -175,9 +188,25 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
             "mean_regret": mean_regret, "by_domain": by_domain, "n_evals": len(rows),
             "oracle_calls": sum(r["used"] for r in rows)}
 
-def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, seeds: List[int] = None) -> Dict[str, Any]:
+POLICY_NUMBERS = {"eval_budget": 16, "discovery_budget": 24, "invention_quota": 4, "accept_margin": 0.0, "selection_ucb_c": 0.5}
+
+def without_name(policy: Dict[str, Any]) -> Dict[str, Any]:
+    """Everything of a policy that this evaluation reads, in one fixed order; its id and unread fields are left out."""
+    from improver.candidate_generation.generator import OPERATORS
+    given = policy.get("operator_weights", {o: 1.0 for o in OPERATORS})
+    return {**{k: type(v)(policy.get(k, v)) for k, v in POLICY_NUMBERS.items()}, "operator_weights": {o: float(given[o]) for o in OPERATORS if o in given}}
+
+def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, seeds: List[int] = None, naming: str = None) -> Dict[str, Any]:
     """Evaluate an improver policy by how good a mechanism it discovers on a dev suite.
-    This is the metric for second-order improvement."""
+    This is the metric for second-order improvement.
+
+    naming=None (default) is the published measurement, unchanged: the policy's id is part of the random seed.
+    naming=NEUTRAL gives another measurement in which the policy's id, fields that nothing reads and the order of fields have no effect."""
+    require()
+    if naming not in (None, NEUTRAL):
+        raise ValueError("unknown_naming")
+    if naming:
+        policy = without_name(policy)
     from improver.candidate_generation.generator import generate_candidates
     from improver.adaptive_selection.selector import AdaptiveSelector
     from improver.invention_engine.invent import invent_mechanisms
@@ -187,9 +216,9 @@ def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, 
     sel_seeds = seeds[:1]
     # start from baseline mechanism
     incumbent = {"id": "baseline", "strategy": "epsilon_greedy", "epsilon": 0.3, "ucb_c": 1.0, "prior": 0.5, "warmup": 1, "kind": "param"}
-    inc_score = evaluate_mechanism(incumbent, dev_tasks, sel_seeds)["mean_quality"]
+    inc_score = evaluate_mechanism(incumbent, dev_tasks, sel_seeds, naming)["mean_quality"]
     selector = AdaptiveSelector(policy)
-    rng = _rng("policy", salt, policy.get("id",""))
+    rng = _rng(NEUTRAL, "policy", salt) if naming else _rng("policy", salt, policy.get("id",""))
     budget = int(policy.get("discovery_budget", 24))  # number of candidate evaluations
     inventions = int(policy.get("invention_quota", 4))
     best = incumbent; best_score = inc_score; history = []
@@ -202,7 +231,7 @@ def evaluate_policy(policy: Dict[str, Any], salt: str, dev_per_domain: int = 4, 
     def _eval_cand(cand):
         nonlocal evals, best, best_score
         if evals >= budget: return
-        sc = evaluate_mechanism(cand, dev_tasks, sel_seeds)["mean_quality"]
+        sc = evaluate_mechanism(cand, dev_tasks, sel_seeds, naming)["mean_quality"]
         evals += 1
         accepted = sc > best_score + float(policy.get("accept_margin", 0.0))
         selector.observe(cand.get("origin","unknown"), sc - best_score)

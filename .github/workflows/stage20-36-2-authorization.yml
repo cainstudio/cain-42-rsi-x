@@ -1,0 +1,51 @@
+name: stage20-36-2-authorization
+
+on:
+  push:
+    branches: ["research/stage20-36-2-**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Allowed checks are the reviewed ones, and the rename test holds
+        run: |
+          python3 -B scripts/update_allowed_checks.py --check
+          python3 -B verification/name_invariance.py --raw "$RUNNER_TEMP/rename.json"
+      - name: Pinned release files and earlier forgery tests
+        run: |
+          python3 -B verification/verify_release.py --manifest-sha256 d0e2f869eccb52ac1e1813a9db75faaebc726635b57ab34b66467dca6db186db
+          python3 -B -m unittest discover -s verification -p 'test_*.py' -v
+      - name: Published campaigns repeated byte for byte, and evidence forgeries
+        run: bash quick_verify.sh --commit "$(git rev-parse HEAD)"
+      - name: Nothing in the checkout changed
+        run: test -z "$(git status --porcelain)"
+
+  attacks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [tokens, bypass, ledger, crash, evidence, rename]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 -m pip install pytest==9.1.1
+      - name: Attack tests, none may be skipped
+        run: |
+          RSIX_ATTACK_LOG="$RUNNER_TEMP/attacks.jsonl" python3 -B -m pytest -v -p no:cacheprovider tests/authorization_v2/test_${{ matrix.part }}.py | tee "$RUNNER_TEMP/out.txt"
+          ! grep -E "[0-9]+ (skipped|xfailed|deselected)" "$RUNNER_TEMP/out.txt"
+          cat "$RUNNER_TEMP/attacks.jsonl"

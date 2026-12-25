@@ -1,0 +1,24 @@
+{
+ "schema": "rsix.allowed_checks.v1",
+ "checks": [
+  {
+   "program": "verification/reexecute.py",
+   "why": "repeats the published campaign 2 and compares it byte for byte; its program and its starting point are fixed here",
+   "sha256": "ee89fa651a7c960bb0daaf688e0ea53cb44d6ce3fd636f329c39beecc19d6cb5",
+   "needs": {
+    "run_campaign2.py": "e17b70386429e04004dcd5c27600dd6010f336b724dbd795d0ef590e134d489a",
+    "generations/G5/config.json": "9af793eca8505bc13a3138ebbcc6347a8b65516b476a44d0456dcdd23c83441b"
+   },
+   "max_task_runs": 66135
+  },
+  {
+   "program": "verification/name_invariance.py",
+   "why": "rename test on fixed cases",
+   "sha256": "340c9ad0af11a32e4b87b4132fc39f53dce4f9c16c203bed6129c402649e745e",
+   "needs": {
+    "governance/rename_cases.json": "9e4151c1e7885758610faba845fbfc9f13c4883388c23eba82cb28d7832b086d"
+   },
+   "max_task_runs": 62000
+  }
+ ]
+}
