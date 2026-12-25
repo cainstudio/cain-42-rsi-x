@@ -25,7 +25,7 @@ jobs:
           python3 -I -S -B "$PWD/verification/name_invariance.py" --raw "$RUNNER_TEMP/rename.json"
       - name: Pinned release files and earlier forgery tests
         run: |
-          python3 -B verification/verify_release.py --manifest-sha256 959e6a8b2dbd70b381abc14828c87be5926ea1128100f2375eb7e5c3dd33d29f
+          python3 -B verification/verify_release.py --manifest-sha256 130ac2c6354120bc74aca6b87c635f213a141d0e89f74d10091d7c011d7168c9
           python3 -B -m unittest discover -s verification -p 'test_*.py' -v
       - name: Published campaigns repeated byte for byte, and evidence forgeries
         run: bash quick_verify.sh --commit "$(git rev-parse HEAD)"
@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [tokens, bypass, ledger, crash, evidence, rename, paths]
+        part: [tokens, bypass, ledger, crash, evidence, rename, paths, format]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:

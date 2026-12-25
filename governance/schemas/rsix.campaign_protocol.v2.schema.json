@@ -50,6 +50,7 @@
      "maxItems": 50,
      "items": {
       "type": "string",
+      "pattern": "^[^\\u0000]+$",
       "maxLength": 1000
      }
     }

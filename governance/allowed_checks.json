@@ -17,7 +17,7 @@
     "improver/evaluation_engine/__init__.py": "fe43c874c096825338d4e61d9af0ecee5cfddbc48bec46cb4fb4c34803abef20",
     "improver/evaluation_engine/evaluator.py": "9b8b0204c85a5384b13fba0b3d98716b621311c7de5073911205f78047a008b6",
     "improver/governance/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "improver/governance/campaign_gate.py": "47597775e725c08e2e48eee45ddf7eec52f8834efdd2e778a1fc7a2e1cb85b84",
+    "improver/governance/campaign_gate.py": "400f09b2a79c25b9b5849e7f54d8043d8400faac609bc36778f4e97777506f8c",
     "improver/governance/permit.py": "56dcce6e422ee947f7574ee179af1bc2b349ce02b152023429a0af411aa7df20",
     "improver/invention_engine/__init__.py": "229568f99840073b0fbc419d0fac53ec351ffd74383f38c61b4a72f082fc4d70",
     "improver/invention_engine/invent.py": "27b1f50232a3465f2c77bdc8bad0fed7c27443ad9615288fcad3f98b159b23ef",

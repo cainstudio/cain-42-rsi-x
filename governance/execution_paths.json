@@ -1249,6 +1249,20 @@
     "main": true
    }
   },
+  "scripts/test_the_tests.py": {
+   "class": "NOT APPLICABLE",
+   "why": "reads, compares or lists files",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "compile",
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": true
+   }
+  },
   "scripts/update_allowed_checks.py": {
    "class": "NOT APPLICABLE",
    "why": "reads, compares or lists files",
@@ -1349,6 +1363,20 @@
     "starts": [
      "subprocess"
     ],
+    "guarded": [],
+    "main": false
+   }
+  },
+  "tests/authorization_v2/test_format.py": {
+   "class": "NOT APPLICABLE",
+   "why": "tests; no exemption: what they start is checked like everything else",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".conftest",
+     ".test_tokens"
+    ],
+    "starts": [],
     "guarded": [],
     "main": false
    }
