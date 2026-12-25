@@ -1,6 +1,6 @@
 # What should be tried next, and in what order
 
-The improver tunes 18 settings of nine fixed ways to change a solver. Gains stop after about five generations, doubling the compute still gives more, and blind search for policies comes close. More tuning of the same 18 settings is unlikely to change that. Judged by value for the main question, whether it can clearly fail, cost, and risk:
+The improver tunes 18 settings of nine fixed ways to change a solver. Gains stop after about five generations, doubling the compute still gives more, and blind search for policies comes close. The repeat of the recursion run points the same way: a learned improver did not steer better than the original one, or than one with its settings mixed up. More tuning of the same 18 settings is unlikely to change that. Judged by value for the main question, whether it can clearly fail, cost, and risk:
 
 | Order | Experiment | It fails if | Cost | Security |
 |---|---|---|---|---|
@@ -11,4 +11,4 @@ The improver tunes 18 settings of nine fixed ways to change a solver. Gains stop
 | 5 | Noticing a plateau and leaving it: restart, widen, or stop | Restarting does not beat going on, at equal compute | Low; the records for a first look exist | None |
 | 6 | Transfer: start on new families with knowledge from old ones | Transferred start is not better than an empty and a scrambled one | Medium, needs its own campaign | Knowledge format must stay strict |
 
-**Recommendation:** 1, then 2. Experiment 1 says whether there is anything to build on. Experiment 2 is the first one in which the improver could find something its authors did not list. The rest waits.
+**Recommendation:** 1, then 2. After the failed repeat a clear yes in experiment 1 is less likely; it still decides the question. Experiment 1 says whether there is anything to build on. Experiment 2 is the first one in which the improver could find something its authors did not list. The rest waits.

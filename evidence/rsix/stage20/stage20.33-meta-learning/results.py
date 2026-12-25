@@ -54,3 +54,4 @@ def recursion():
 
 if __name__ == "__main__":
     tests(); self_application(); trial(); governed(); recursion()
+    print("\n6. THE RECURSION RUN REPEATED WITH ALL CONTROL ARMS (exploratory), 16 new lineages. Recomputed by check_arms.py"); __import__("check_arms").report()

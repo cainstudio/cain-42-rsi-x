@@ -18,10 +18,29 @@ All numbers are recomputed from the raw rows by `results.py`; its output is [RES
 | Are learned improvers also better at finding *improvers*? | value of their finds minus those of the original: +0.0077 [+0.0036, +0.0118] | First sign of second-order improvement, not a confirmation |
 | ... better than blind proposals at that? | +0.0027 [-0.0025, +0.0078] | **Not shown.** This is the control that matters most |
 | Does recursion help, each adopted improver finding the next? | after 6 generations, against a fixed improver that does all the searching: +0.0040 [+0.0001, +0.0080], 10 lineages | It passed its preset criterion, but only just. In the generations before, and on seen and held-out tasks taken alone, the interval includes 0 |
+| **Does that repeat** with 16 new lineages and all control arms? | recursive minus fixed +0.0018 [-0.0008, +0.0044] | **No.** The rule set before the run asked for a whole interval above 0 |
 
-So: task performance improved. The ability to find better improvers looks improved against the original but not against blind search. That each generation improves this ability further is not shown.
+So: task performance improved. The ability to find better improvers looks improved against the original but not against blind search. That recursion adds anything over a fixed improver is not shown: the first run was just above 0, the larger repeat was not.
 
-The recursion run was checked for false ancestry, missing or reordered generations and reversion to the first improver: no error. 36 of its 60 recursive searches were steered by a learned improver, the others came before the first adoption, and 4 of 4 repeated lineages were identical ([audit](explore-recursion-audit.json)). It is being repeated with 16 new lineages and all control arms; the rule for that run was committed before it started (`recursion_arms.py`), and its result will be published whatever it is.
+The recursion run was checked for false ancestry, missing or reordered generations and reversion to the first improver: no error. 36 of its 60 recursive searches were steered by a learned improver, the others came before the first adoption, and 4 of 4 repeated lineages were identical ([audit](explore-recursion-audit.json)). 
+
+## The repeat of the recursion run: not confirmed
+
+16 new lineages, 6 generations, 6 arms, the same compute for each. The rule was committed before the start (`recursion_arms.py`). Raw rows: [explore-arms.json](explore-arms.json). [check_arms.py](check_arms.py) recomputes everything below without the experiment's own code. Plain 95% intervals, as the rule says.
+
+| Recursive minus | Better solvers, after generation 6 | |
+|---|---|---|
+| fixed improver | +0.0018 [-0.0008, +0.0044] | **rule not met** |
+| random proposals | +0.0056 [+0.0025, +0.0087] | rule met |
+| no inheritance | +0.0049 [+0.0013, +0.0086] | |
+| frozen parent | +0.0045 [+0.0005, +0.0086] | |
+| scrambled settings | +0.0021 [-0.0016, +0.0057] | not shown |
+| original with 2x compute | -0.0029 [-0.0047, -0.0011] | worse |
+| original with 4x compute | -0.0151 [-0.0172, -0.0130] | worse |
+
+At finding better improvers, the last recursive generation beats the original (+0.0047 [+0.0021, +0.0073]), but not blind proposals (+0.0012 [-0.0019, +0.0042], rule not met) and not the fixed improver (+0.0027 [-0.0004, +0.0059]).
+
+What this says: starting from the policy adopted last helps. That the *learned* improver steers the search better than the original one is not shown, and settings in the wrong places did about as well. Corrected for five comparisons, only the gain over random proposals stays above 0. The lineages of this run were not repeated a second time.
 
 ## The governed run
 
@@ -45,7 +64,7 @@ From the top of the repository:
     python3 -B verification/replay_meta.py evidence/rsix/stage20/stage20.33-meta-learning/meta-run-ledger.json.gz
     python3 -B -m pytest tests/governance tests/native
 
-`campaign.py`, `self_application.py` and `reexamine_trial.py` produced the raw rows; each states its design at the top. `recursion.py` and `audit_recursion.py` belong to the recursion result.
+`campaign.py`, `self_application.py` and `reexamine_trial.py` produced the raw rows; each states its design at the top. `recursion.py` and `audit_recursion.py` belong to the recursion result, `recursion_arms.py` and `check_arms.py` to its repeat.
 
 ## Limits
 
