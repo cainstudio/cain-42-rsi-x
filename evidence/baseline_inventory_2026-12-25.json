@@ -1,0 +1,24 @@
+{
+  "schema": "rsix.baseline_inventory.v1",
+  "recorded_at_utc": "2026-12-25T00:00:00Z",
+  "canonical_repository": "https://github.com/cainstudio/cain-42-rsi-x",
+  "supplied_baseline_commit": "f2698b8097ef81dc9fcaf2b81dc0e85ee633414a",
+  "working_branch_requested": "audit/stage20.14-local-hardening",
+  "actual_remote_branch_head": "4bdea264c1eb0a4d283949f3e1f0c8db1fcb2a7e",
+  "baseline_transition": "Supplied baseline f2698b8 is an ancestor present in audit/stage20.14-local-hardening; remote branch HEAD was 4bdea26 at inspection time, so work used 4bdea26 as verified working baseline (documented transition).",
+  "working_copy": {
+    "path": "/tmp/opencode/rsix-evolve",
+    "branch": "rsix-max-evolution-2026-12-25",
+    "base_commit": "4bdea264c1eb0a4d283949f3e1f0c8db1fcb2a7e"
+  },
+  "observed_ci_baseline": {
+    "verify-evidence": "51668166295",
+    "evidence-registry-validation": "51668166482",
+    "pinned-release-evidence": "51668166300"
+  },
+  "notes": [
+    "No tests/ directory existed at baseline; new targeted tests added in this increment.",
+    "Existing offline verifier and tamper tests pass after checksum update for modified files.",
+    "No CAIN governance/MCPGate/ClawX runtime components found in this repository; gaps documented."
+  ]
+}

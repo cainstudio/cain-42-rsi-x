@@ -196,7 +196,7 @@ def _run_program_mechanism(code: str, task: Task, oracle: Oracle, rng: random.Ra
         # Fail closed (includes timeout). Do not leak exceptions or allow escape.
         return 0
 
-def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int, timeout_s: float = 2.0) -> List[Dict[str, Any]]:
+def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int, timeout_s: float = 2.0) -> Dict[str, Any]:
     """Execute program mechanism in a separate OS process (fail closed).
 
     Isolation layers (defense in depth):
@@ -206,6 +206,8 @@ def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int,
     - optional bwrap container (no network, ro-bind repo+system libs, tmpfs, pid namespace)
     - wall-clock timeout from parent
     - structured JSON I/O only
+
+    Returns {"rows":[...], "security":{...}, "isolation_profile": "...", "bwrap_used": bool}.
     """
     import os, shutil, subprocess, sys
     root = Path(__file__).resolve().parents[2]
@@ -230,6 +232,7 @@ def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int,
     inner_cmd = [sys.executable, "-I", str(worker), "--timeout-s", str(timeout_s), "--cpu-seconds", "10", "--mem-mb", "256", "--fsize-mb", "16"]
     bwrap = shutil.which("bwrap")
     required_profile = os.environ.get("RSIX_REQUIRED_ISOLATION", "OS_ISOLATED_UNPRIVILEGED_SECCOMP")
+    bwrap_used = False
     if bwrap:
         # OS isolation: no network, read-only binds, tmpfs, pid/user ns, die-with-parent.
         # Run as nobody (65534) with no-new-privileges posture via user namespace mapping.
@@ -264,13 +267,20 @@ def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int,
         cmd.extend(["--"])
         cmd.extend(seccomp_cmd)
         isolation_profile = "OS_ISOLATED_UNPRIVILEGED_SECCOMP"
+        bwrap_used = True
     else:
         # Fail closed: no silent downgrade for governed candidate execution.
         if required_profile in {"OS_ISOLATED", "OS_ISOLATED_UNPRIVILEGED", "OS_ISOLATED_UNPRIVILEGED_SECCOMP"}:
-            return [_program_failure_row(t, mechanism, seed, f"isolation_gate:required={required_profile}:bwrap_unavailable") for t in tasks]
+            rows = [_program_failure_row(t, mechanism, seed, f"isolation_gate:required={required_profile}:bwrap_unavailable") for t in tasks]
+            return {"rows": rows, "security": {}, "isolation_profile": "RESTRICTED_SUBPROCESS", "bwrap_used": False, "gate_failure": f"required={required_profile}:bwrap_unavailable"}
         # Explicit weaker profile only when policy requests it.
         cmd = inner_cmd
         isolation_profile = "RESTRICTED_SUBPROCESS"
+
+    def _fail(reason, security=None):
+        rows = [_program_failure_row(t, mechanism, seed, reason) for t in tasks]
+        return {"rows": rows, "security": security or {}, "isolation_profile": isolation_profile, "bwrap_used": bwrap_used, "gate_failure": reason}
+
     try:
         proc = subprocess.run(
             cmd,
@@ -282,20 +292,20 @@ def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int,
             timeout=max(5.0, float(timeout_s) * max(1, len(tasks)) + 5.0),
         )
     except Exception as e:
-        return [_program_failure_row(t, mechanism, seed, f"worker_launch:{type(e).__name__}") for t in tasks]
+        return _fail(f"worker_launch:{type(e).__name__}")
     if proc.returncode != 0:
         err = ((proc.stdout or "") + (proc.stderr or "")).strip()[:200]
-        return [_program_failure_row(t, mechanism, seed, f"worker_exit:{proc.returncode}:{err}") for t in tasks]
+        return _fail(f"worker_exit:{proc.returncode}:{err}")
     try:
         resp = json.loads(proc.stdout)
     except Exception:
-        return [_program_failure_row(t, mechanism, seed, "worker_bad_json") for t in tasks]
+        return _fail("worker_bad_json")
     if not isinstance(resp, dict) or not resp.get("ok") or not isinstance(resp.get("rows"), list):
         err = resp.get("error") if isinstance(resp, dict) else "bad_response"
-        return [_program_failure_row(t, mechanism, seed, f"worker_rejected:{err}") for t in tasks]
+        return _fail(f"worker_rejected:{err}", security=(resp.get("security") if isinstance(resp, dict) else None))
     rows = resp["rows"]
     if len(rows) != len(tasks):
-        return [_program_failure_row(t, mechanism, seed, "worker_row_count_mismatch") for t in tasks]
+        return _fail("worker_row_count_mismatch", security=resp.get("security"))
     out = []
     for t, r in zip(tasks, rows):
         if not isinstance(r, dict) or r.get("uid") != t.uid:
@@ -306,7 +316,7 @@ def _run_program_worker(mechanism: Dict[str, Any], tasks: List[Task], seed: int,
             out.append(_program_failure_row(t, mechanism, seed, "worker_bad_choice"))
             continue
         out.append(r)
-    return out
+    return {"rows": out, "security": resp.get("security") or {}, "isolation_profile": isolation_profile, "bwrap_used": bwrap_used, "gate_failure": None}
 
 
 def _program_failure_row(task: Task, mechanism: Dict[str, Any], seed: int, reason: str) -> Dict[str, Any]:
@@ -319,8 +329,13 @@ def _program_failure_row(task: Task, mechanism: Dict[str, Any], seed: int, reaso
             "error": reason, "mechanism_id": mechanism.get("id")}
 
 
-def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List[int]) -> Dict[str, Any]:
+def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List[int],
+                       *, generation: Any = None, parent_generation: Any = None,
+                       policy: Optional[Dict[str, Any]] = None, evaluator_commit: str = "") -> Dict[str, Any]:
     rows = []
+    worker_security = {}
+    bwrap_used = False
+    gate_failure = None
     if mechanism.get("kind") == "program" and mechanism.get("code"):
         # Defense in depth: static validation before spawning worker
         try:
@@ -332,9 +347,20 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
             for t in tasks:
                 for s in seeds:
                     rows.append(_program_failure_row(t, mechanism, s, f"prevalidate:{reason}"))
+            gate_failure = f"prevalidate:{reason}"
         else:
             for s in seeds:
-                rows.extend(_run_program_worker(mechanism, tasks, s, timeout_s=2.0))
+                wr = _run_program_worker(mechanism, tasks, s, timeout_s=2.0)
+                # Backward-compatible: accept legacy list return
+                if isinstance(wr, list):
+                    rows.extend(wr)
+                else:
+                    rows.extend(wr.get("rows", []))
+                    # keep last non-empty security info
+                    if wr.get("security"):
+                        worker_security = wr.get("security")
+                    bwrap_used = bwrap_used or bool(wr.get("bwrap_used"))
+                    gate_failure = gate_failure or wr.get("gate_failure")
     else:
         for t in tasks:
             for s in seeds:
@@ -351,38 +377,50 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
             "mean_regret": mean_regret, "by_domain": by_domain, "n_evals": len(rows),
             "oracle_calls": sum(r["used"] for r in rows),
             "n_failures": len(failures), "failure_reasons": sorted(set(r.get("error") for r in failures))[:10]}
-    # Evidence-binding receipt (Stage 20.23): records required/actual isolation profile.
+    # Evidence-binding receipt (Stage 20.23+): records required/actual isolation profile and real provenance.
     try:
         from improver.evaluation_engine.security_profile import make_receipt, sha256_obj
         required_profile = os.environ.get("RSIX_REQUIRED_ISOLATION", "OS_ISOLATED_UNPRIVILEGED_SECCOMP")
-        # actual profile inferred from observed execution path
         if mechanism.get("kind") == "program" and mechanism.get("code"):
-            # bwrap path is used by default; failures encode gate rejections
-            gate_fail = any(str(r.get("error","")).startswith("isolation_gate:") for r in failures)
-            seccomp_required = True
-            actual_profile = "OS_ISOLATED_UNPRIVILEGED_SECCOMP" if not gate_fail else "RESTRICTED_SUBPROCESS"
+            gate_fail = any(str(r.get("error", "")).startswith("isolation_gate:") for r in failures) or bool(gate_failure)
+            seccomp = (worker_security or {}).get("seccomp") or {}
+            seccomp_applied = bool(seccomp.get("applied")) if seccomp else False
+            if gate_fail:
+                actual_profile = "RESTRICTED_SUBPROCESS"
+            elif bwrap_used and seccomp_applied:
+                # worker runs as uid/gid 65534 under bwrap when bwrap_used
+                actual_profile = "OS_ISOLATED_UNPRIVILEGED_SECCOMP"
+            elif bwrap_used:
+                actual_profile = "OS_ISOLATED_UNPRIVILEGED"
+            else:
+                actual_profile = "RESTRICTED_SUBPROCESS"
             controls = {
-                "bwrap_required": True,
-                "seccomp_required": seccomp_required,
-                "uid_gid_expected": [65534,65534],
-                "gate_failure": gate_fail,
+                "bwrap_required": required_profile in {"OS_ISOLATED", "OS_ISOLATED_UNPRIVILEGED", "OS_ISOLATED_UNPRIVILEGED_SECCOMP"},
+                "bwrap_used": bwrap_used,
+                "seccomp_required": True,
+                "seccomp": seccomp,
+                "worker_uid": (worker_security or {}).get("uid"),
+                "worker_gid": (worker_security or {}).get("gid"),
+                "uid_gid_expected": [65534, 65534],
+                "gate_failure": gate_failure,
             }
         else:
             actual_profile = "VALIDATION_ONLY"
-            controls = {"bwrap_required": False, "seccomp_required": False}
+            controls = {"bwrap_required": False, "bwrap_used": False, "seccomp_required": False}
         result["execution_receipt"] = make_receipt(
-            candidate={k:v for k,v in mechanism.items() if k != "code"},
-            task_spec={"n_tasks": len(tasks), "seeds": list(seeds), "task_uids_sha256": sha256_obj([t.uid for t in tasks])},
-            generation=None,
-            parent_generation=None,
-            evaluator_commit="",
-            worker_commit="",
-            policy={},
+            candidate=mechanism,
+            task_spec={"n_tasks": len(tasks), "seeds": list(seeds), "task_uids_sha256": sha256_obj([t.uid for t in tasks]),
+                       "task_domains": sorted(set(t.domain for t in tasks))},
+            generation=generation,
+            parent_generation=parent_generation,
+            evaluator_commit=evaluator_commit,
+            worker_commit=evaluator_commit,
+            policy=policy or {},
             required_profile=required_profile,
             actual_profile=actual_profile,
             controls=controls,
-            execution={"n_evals": len(rows), "n_failures": len(failures)},
-            result={"mean_quality": mean_q, "oracle_calls": sum(r["used"] for r in rows)},
+            execution={"n_evals": len(rows), "n_failures": len(failures), "oracle_calls": sum(r["used"] for r in rows)},
+            result={"mean_quality": mean_q, "mean_normalized": mean_norm, "mean_regret": mean_regret, "oracle_calls": sum(r["used"] for r in rows)},
             rejection_reason=(failures[0].get("error") if failures else None),
         )
     except Exception:

@@ -1,9 +1,11 @@
 """Security profile / execution receipt helpers (stdlib-only).
 
 Profiles are evidence-derived, not configuration-claimed.
+Receipts are hash-bound evidence objects; signature is local-dev HMAC only when
+an explicit key is provided (NOT an external trust anchor).
 """
 from __future__ import annotations
-import hashlib, hmac, json, os, time
+import hashlib, hmac, json, os, platform, sys, time, uuid
 from pathlib import Path
 from typing import Any, Dict, Optional
 
@@ -18,11 +20,11 @@ PROFILES = [
     "OS_ISOLATED_UNPRIVILEGED_SECCOMP",
 ]
 
-RANK = {p:i for i,p in enumerate(PROFILES)}
+RANK = {p: i for i, p in enumerate(PROFILES)}
 
 
 def canonical_json(obj: Any) -> bytes:
-    return json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+    return json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":"), default=str).encode()
 
 
 def sha256_bytes(b: bytes) -> str:
@@ -76,37 +78,76 @@ def verify_signature(receipt_hash: str, sig_obj: Dict[str, Any], key: Optional[s
     return {"ok": ok, "status": "VERIFIED" if ok else "INVALID"}
 
 
+def _git_commit(repo_root: Optional[Path] = None) -> str:
+    """Best-effort git commit capture; returns '' when unavailable."""
+    try:
+        import subprocess
+        root = str(repo_root or Path(__file__).resolve().parents[2])
+        r = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, timeout=2)
+        if r.returncode == 0:
+            return r.stdout.strip()
+    except Exception:
+        pass
+    return ""
+
+
 def make_receipt(*, candidate: Dict[str, Any], task_spec: Dict[str, Any], generation: Any, parent_generation: Any,
-                 evaluator_commit: str, worker_commit: str, policy: Dict[str, Any], required_profile: str,
+                 evaluator_commit: str = "", worker_commit: str = "", policy: Dict[str, Any], required_profile: str,
                  actual_profile: str, controls: Dict[str, Any], execution: Dict[str, Any], result: Dict[str, Any],
-                 rejection_reason: Optional[str] = None) -> Dict[str, Any]:
+                 rejection_reason: Optional[str] = None, repo_root: Optional[Path] = None,
+                 created_at: Optional[str] = None) -> Dict[str, Any]:
+    """Build a hash-bound execution receipt.
+
+    Backward compatible with v1 schema. Additive fields improve provenance.
+    This is NOT an external trust anchor and NOT a governance authorization record.
+    """
+    code = candidate.get("code") or ""
+    cand_body = {k: v for k, v in candidate.items() if k != "code"}
+    evaluator_commit = evaluator_commit or _git_commit(repo_root)
+    worker_commit = worker_commit or evaluator_commit
+    created = created_at or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    env = {
+        "python": sys.version.split()[0],
+        "platform": platform.platform(),
+        "pid": os.getpid(),
+        "uid": os.getuid() if hasattr(os, "getuid") else None,
+        "gid": os.getgid() if hasattr(os, "getgid") else None,
+    }
     body = {
         "schema": SCHEMA_VERSION,
         "profile_schema": PROFILE_VERSION,
-        "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "receipt_id": uuid.uuid4().hex,
+        "created_at": created,
         "candidate": {
             "id": candidate.get("id"),
             "kind": candidate.get("kind"),
-            "code_sha256": sha256_bytes((candidate.get("code") or "").encode()) if candidate.get("kind") == "program" else None,
-            "mechanism_sha256": sha256_obj({k:v for k,v in candidate.items() if k != "code"}),
+            "origin": candidate.get("origin"),
+            "code_sha256": sha256_bytes(code.encode()) if candidate.get("kind") == "program" else None,
+            "mechanism_sha256": sha256_obj(cand_body),
         },
-        "task": task_spec,
+        "task": {
+            **task_spec,
+            "task_spec_sha256": sha256_obj(task_spec),
+        },
         "generation": generation,
         "parent_generation": parent_generation,
         "evaluator_commit": evaluator_commit,
         "worker_commit": worker_commit,
         "policy": {
-            "id": policy.get("id"),
-            "sha256": sha256_obj(policy),
+            "id": policy.get("id") if isinstance(policy, dict) else None,
+            "sha256": sha256_obj(policy) if isinstance(policy, dict) else None,
         },
         "isolation": {
             "required_profile": required_profile,
             "actual_profile": actual_profile,
             "satisfies_required": profile_satisfies(actual_profile, required_profile),
             "controls": controls,
+            "controls_sha256": sha256_obj(controls),
         },
         "execution": execution,
         "result": result,
+        "result_sha256": sha256_obj(result),
+        "environment": env,
         "rejection_reason": rejection_reason,
     }
     receipt_hash = sha256_obj(body)

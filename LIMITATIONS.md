@@ -7,3 +7,9 @@
 5. **No claim of AGI or full RSI.** Evidence supports only a scoped claim: in this harness, G5 outperforms G0 on the preregistered sealed metric under equal per-generation discovery budget, and the improver policy was modified with measured effect.
 6. **Transfer is narrow.** Transfer uses a different budget/split within the same synthetic family, not cross-domain real-world transfer.
 7. **Compute honesty.** Discovery budget was fixed per generation (24 candidates). Policy self-mod used fixed 6 candidates and equal budget. Controls use same budgets.
+
+8. **Governance is local-only.** This repo does not implement CAIN governance services, MCPGate enforcement, one-time authorization tokens, or CLAWX evidence preservation. Adoption is enforced by local code invariants (`run_rsix.py`), not by an external authorizer.
+9. **Isolation is defense-in-depth, not a formal proof.** Candidate execution uses AST validation, restricted builtins, subprocess rlimits, bwrap namespaces, and a seccomp deny-list. It is not a strict allow-list, not kernel-attested, and not a claim of host-level compromise resistance.
+10. **Receipt signatures are not external trust anchors.** HMAC signatures are only produced when `RSIX_RECEIPT_SIGNING_KEY` is explicitly provided and are marked NOT_INDEPENDENT/local-dev. No external key management or independent attestation is implemented.
+11. **Verification is not independent third-party audit.** The receipt/offline verifiers are in-repo tools. Passing them shows internal consistency/tamper detection for covered artifacts, not independent scientific replication.
+12. **No claim of AGI / scientific RSI / Level E.** This increment improves engineering evidence and hardening; it does not establish AGI, scientific RSI, or Level E.
