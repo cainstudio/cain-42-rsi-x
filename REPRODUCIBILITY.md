@@ -39,8 +39,9 @@ Since Stage 20.31 this needs Linux, root, Bubblewrap, libseccomp and a clean com
 
 Campaign 2 (G6-G10 + second-order/transfer/compounding campaign artifacts):
 ```bash
-python3 run_campaign2.py
+python3 -B run_campaign2.py      # refused without a signed approval, see improver/governance/entry.py
 ```
+To repeat the published numbers no approval is needed: check out `main` and run `python3 -B verification/reexecute.py`. It works on a copy and compares every file. On this branch only G0 to G5 can be repeated that way, because programs need an approval since Stage 20.31.
 
 **Warning:** `run_campaign2.py` mutates campaign artifacts/reports. Do not rerun it merely to "confirm publication". For publication verification, use the offline verifier and tamper tests.
 

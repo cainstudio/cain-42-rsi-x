@@ -52,7 +52,11 @@ Each is an automatic test that runs in CI on every push.
 
 - An approval names a commit, but the campaign manager did not notice changed program files. It now refuses to start if any program differs from the commit.
 
+- Experiment scripts could start without any approval. Every script under `experiments/`, `evidence/` and `run_campaign*.py` that loads the package is now refused unless a signed approval names exactly this script, its arguments, the commit and the state of the ledger. Each approval works once; the receipt holds the exit code and the hash of every file written in the repository. Programs that only read or repeat stored results stay free. The owner approved this change on 25 December 2026, for the branch of pull request 12. Tests use the real start command: `test_script_approval.py`.
+
 ## Known and not fixed
 
-- **Only the campaign manager and the governed loop ask for approval.** The exploratory programs in this folder and the oldest campaign scripts can be started without one. Their results adopted nothing, but "no authorization, no execution" does not hold for them. Closing this changes the governance rules and waits for the owner.
+- **Results of Stage 20.33 made before this check have no recorded approval** (explore-A, recursion, self-application, explore-arms). They adopted nothing. No approval is written for them afterwards.
+- Six frozen files are outside the check for scripts, each with its reason in `improver/governance/entry.py` (`NOT_COVERED`). Two of them, from Campaigns 4B and 4C, can still start work on a machine that has their old package folder. Both did so once while this check was being tested; one was stopped, the other wrote its stored result again, byte for byte.
+- The check stops ordinary starts. It does not stop the administrator of the machine, who can change it or call the functions from other code.
 - The early selector `improver/adaptive_selection/selector.py` rounds counts but not rewards when it passes on old evidence, which pulls inherited averages down. It belongs to the published first campaigns, whose results must stay repeatable, so it is recorded here and not changed. The engines of Stage 20.33 do not use it.
