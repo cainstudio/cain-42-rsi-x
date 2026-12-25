@@ -65,6 +65,31 @@ def check_program_receipt(r, scope, where, say):
         say(f"{where}: result differs from worker rows")
 
 
+GATES = {"paired_gate.v1": (20, 0.10, None), "paired_gate.v2": (240, 0.05, "paired.v1")}  # tasks per domain, allowed domain loss, pairing
+
+
+def gate_problem(rule, new, old):
+    """The paired gate, written again here so that it is checked without the program's own code."""
+    size, loss, pairing = GATES[rule]
+    a, b = new["result"]["rows"], old["result"]["rows"]
+    if [x["uid"] for x in a] != [x["uid"] for x in b] or len({x["uid"] for x in a}) != len(a):
+        return "tasks are not paired"
+    if new["task"].get("pairing") != pairing or old["task"].get("pairing") != pairing:
+        return "wrong pairing"
+    by_domain = {}
+    for x, y in zip(a, b):
+        by_domain.setdefault(x["domain"], []).append(x["quality"] - y["quality"])
+    if any(len(v) != size for v in by_domain.values()):
+        return "wrong number of tasks"
+    every = [d for v in by_domain.values() for d in v]
+    mean = sum(every) / len(every)
+    error = math.sqrt(sum((d - mean) ** 2 for d in every) / (len(every) - 1) / len(every))
+    if not mean - 1.645 * error > 0:
+        return "gain is not distinguishable from noise"
+    if min(sum(v) / len(v) for v in by_domain.values()) < -loss:
+        return "too large a loss in one domain"
+
+
 def verify(export, expected_head=None):
     errors = []
     say = errors.append
@@ -202,6 +227,8 @@ def verify(export, expected_head=None):
                 say(f"{where}: candidate_receipt is about another candidate")
             if not pair[0]["result"]["mean_quality"] > pair[1]["result"]["mean_quality"]:
                 say(f"{where}: receipts show no gain")
+            if p["rule"] in GATES and gate_problem(p["rule"], *pair):
+                say(f"{where}: {gate_problem(p['rule'], *pair)}")
         if len(used) != len(set(used)):
             say("a receipt supports two adoptions")
         final = {r["kind"]: (r["version"], r["config_sha256"]) for r in export["incumbents"]}
@@ -212,7 +239,7 @@ def verify(export, expected_head=None):
                 "executions": {s: states.count(s) for s in sorted(set(states))}, "receipts": len(receipts),
                 "adoptions": {s: list(final_states.values()).count(s) for s in sorted(set(final_states.values()))}, "independent_approval": False,
                 "not_checked": ["whole-file replacement or an older copy put back, without an external head", "who holds the approver key",
-                                "the paired gate's own arithmetic", "scientific meaning of the scores"]}
+                                "scientific meaning of the scores"]}
     except (KeyError, TypeError, ValueError, AttributeError, IndexError, OSError, subprocess.SubprocessError) as exc:
         return {"ok": False, "errors": [*errors, f"malformed:{type(exc).__name__}:{exc}"]}
 

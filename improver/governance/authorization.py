@@ -46,7 +46,7 @@ PROPOSAL_SCHEMA = "rsix.adoption_proposal.v1"
 LEDGER_VERSION = 6
 EXECUTE, ADOPT, GENESIS = "EXECUTE_PROGRAM_CANDIDATE", "ADOPT_CANDIDATE", "SET_FIRST_CONFIGURATION"
 ACTIONS = {EXECUTE, ADOPT, GENESIS}
-RULES = ("mean_gain.v1", "paired_gate.v1")
+RULES = ("mean_gain.v1", "paired_gate.v1", "paired_gate.v2")
 STATUSES = {"ISSUED", "CONSUMED", "REVOKED", "EXPIRED"}
 PROPOSAL_FIELDS = {"schema", "kind", "candidate", "candidate_sha256", "parent_sha256", "parent_version", "generation",
                    "parent_generation", "policy_sha256", "task_spec_sha256", "rule", "candidate_receipt", "parent_receipt"}
@@ -736,9 +736,12 @@ def check_evidence(proposal, incumbent, receipts, commit) -> None:
         _require(not r["execution"].get("n_failures") and not r["rejection_reason"], f"failed_evaluation:{name}")
         _require(math.isfinite(r["result"]["mean_quality"]), f"nonfinite_result:{name}")
     new, old = receipts["candidate_receipt"]["result"], receipts["parent_receipt"]["result"]
-    if proposal["rule"] == "paired_gate.v1":
-        from improver.improvement_engine.gate import paired_gate
-        verdict = paired_gate(new.get("rows") or [], old.get("rows") or [])
+    if proposal["rule"].startswith("paired_gate."):
+        from improver.improvement_engine.gate import GATES, paired_gate
+        gate = GATES[proposal["rule"]]
+        for name, r in receipts.items():
+            _require(r["task"].get("pairing") == gate.get("pairing"), f"wrong_pairing:{name}")
+        verdict = paired_gate(new.get("rows") or [], old.get("rows") or [], gate)
         _require(verdict["eligible"], f"gain_not_shown:{verdict['reason']}")
     else:
         _require(new["mean_quality"] > old["mean_quality"], "gain_not_shown:mean")

@@ -82,6 +82,48 @@ class Oracle:
         self.cache.setdefault(arm, []).append(obs)
         return obs
 
+    def real(self, arm: int) -> int:
+        """The hidden arm behind the number that a mechanism uses."""
+        return arm
+
+
+PAIRED = "paired.v1"
+
+
+class PairedOracle(Oracle):
+    """Common random numbers for comparing mechanisms on one task.
+
+    The k-th pull of a hidden arm gives the same reward to every mechanism, and the j-th arm that a mechanism touches
+    is the same hidden arm for every mechanism. Each mechanism still sees a uniformly shuffled task with independent
+    rewards, so its expected score is unchanged; only the noise of a difference shrinks. Arms are renamed as they are
+    touched, so a program cannot choose which hidden arm comes next.
+    """
+    def __init__(self, task: Task, seed: int):
+        super().__init__(task, None)
+        self.seed, self.names, self.pulls = seed, {}, {}
+        self.order = list(range(task.n))
+        _rng(PAIRED, "order", task.uid, seed).shuffle(self.order)
+
+    def real(self, arm: int) -> int:
+        return self.order[self.names.setdefault(arm, len(self.names))]
+
+    def pull(self, arm: int) -> float:
+        hidden = self.real(arm)
+        self.pulls[hidden] = self.pulls.get(hidden, 0) + 1
+        self.rng = _rng(PAIRED, "reward", self.task.uid, self.seed, hidden, self.pulls[hidden])
+        return super().pull(hidden)
+
+
+def make_oracle(task: Task, seed: int, mechanism_id: str, pairing: Optional[str] = None):
+    """(oracle, the mechanism's own random stream)."""
+    if pairing is None:  # Stage 20.31 and earlier: one stream per mechanism id
+        rng = _rng("eval", task.uid, seed, mechanism_id)
+        return Oracle(task, rng), rng
+    if pairing != PAIRED:
+        raise ValueError(f"unknown_pairing:{pairing}")
+    return PairedOracle(task, seed), _rng(PAIRED, "solver", task.uid, seed)
+
+
 def _validate_mechanism(mechanism: Dict[str, Any]) -> None:
     if not isinstance(mechanism, dict):
         raise TypeError("mechanism_must_be_dict")
@@ -100,7 +142,7 @@ def _validate_mechanism(mechanism: Dict[str, Any]) -> None:
         mechanism["strategy"] = "epsilon_greedy"
 
 
-def solve_task(task: Task, mechanism: Dict[str, Any], seed: int) -> Dict[str, Any]:
+def solve_task(task: Task, mechanism: Dict[str, Any], seed: int, pairing: Optional[str] = None) -> Dict[str, Any]:
     """Run a parameter mechanism on one task. Programs are refused: they need evaluate_mechanism and an approval."""
     if isinstance(mechanism, dict) and mechanism.get("kind") == "program":
         raise PermissionError("program_requires_authorized_evaluation")
@@ -108,13 +150,13 @@ def solve_task(task: Task, mechanism: Dict[str, Any], seed: int) -> Dict[str, An
         _validate_mechanism(mechanism)
     except Exception:
         mechanism = {"id": "invalid", "kind": "param", "strategy": "epsilon_greedy", "epsilon": 0.3, "ucb_c": 1.0, "prior": 0.5, "warmup": 1}
-    rng = _rng("eval", task.uid, seed, mechanism.get("id", ""))
-    oracle = Oracle(task, rng)
+    oracle, rng = make_oracle(task, seed, mechanism.get("id", ""), pairing)
     n, B = task.n, task.budget
     choice = _run_param_mechanism(mechanism, task, oracle, rng)
     if not isinstance(choice, int) or not (0 <= choice < n):
         choice = 0
-    q = task.qualities[choice] if (choice is not None and 0 <= choice < n) else 0.0
+    choice = oracle.real(choice)
+    q = task.qualities[choice]
     best = max(task.qualities)
     regret = best - q
     return {"uid": task.uid, "domain": task.domain, "choice": choice, "quality": q,
@@ -170,7 +212,7 @@ def _run_param_mechanism(m: Dict[str, Any], task: Task, oracle: Oracle, rng: ran
     return best
 
 def _run_program(mechanism: Dict[str, Any], tasks: List[Task], seeds: List[int], generation: Any,
-                 parent_generation: Any, still_open) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], str]:
+                 parent_generation: Any, still_open, pairing: Optional[str] = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], str]:
     """Run an approved program in the isolated worker, 32 tasks at a time. Any problem gives marked failure rows."""
     from improver.invention_engine.isolation import IsolationError, LEVEL
     from improver.invention_engine.launch import execute
@@ -187,7 +229,7 @@ def _run_program(mechanism: Dict[str, Any], tasks: List[Task], seeds: List[int],
                 result, receipt = execute(
                     {"code": mechanism["code"], "mechanism_id": str(mechanism.get("id", "")), "seed": int(seed),
                      "timeout_s": 2.0, "tasks": [asdict(t) for t in batch], "generation": label(generation),
-                     "parent_generation": label(parent_generation)},
+                     "parent_generation": label(parent_generation), **({"pairing": pairing} if pairing else {})},
                     required=LEVEL, authorize=lambda request_sha256: still_open())  # asked again before every worker
                 rows.extend(result); attested.append({"receipt": receipt, "rows": result})
             except (IsolationError, ValueError) as exc:
@@ -206,9 +248,11 @@ def _program_failure_row(task: Task, mechanism: Dict[str, Any], seed: int, reaso
             "error": reason, "mechanism_id": mechanism.get("id")}
 
 
-def _task_spec_for_auth(tasks: List[Task], seeds: List[int], purpose: str = "development") -> Dict[str, Any]:
+def _task_spec_for_auth(tasks: List[Task], seeds: List[int], purpose: str = "development",
+                        pairing: Optional[str] = None) -> Dict[str, Any]:
     from improver.evaluation_engine.security_profile import sha256_obj
     return {
+        **({"pairing": pairing} if pairing else {}),  # absent in receipts of independent runs, as before
         "n_tasks": len(tasks),
         "seeds": list(seeds),
         "task_uids_sha256": sha256_obj([t.uid for t in tasks]),
@@ -234,10 +278,10 @@ def current_commit(given: str = "") -> str:
     return actual
 
 
-def execution_scope(mechanism, tasks, seeds, *, purpose="development", generation, parent_generation, policy, commit) -> Dict[str, Any]:
+def execution_scope(mechanism, tasks, seeds, *, purpose="development", pairing=None, generation, parent_generation, policy, commit) -> Dict[str, Any]:
     from improver.evaluation_engine.security_profile import sha256_bytes, sha256_obj
     return {"candidate_id": str(mechanism.get("id")), "candidate_code_sha256": sha256_bytes((mechanism.get("code") or "").encode()),
-            "task_spec_sha256": sha256_obj(_task_spec_for_auth(tasks, seeds, purpose)), "policy_sha256": sha256_obj(policy or {}),
+            "task_spec_sha256": sha256_obj(_task_spec_for_auth(tasks, seeds, purpose, pairing)), "policy_sha256": sha256_obj(policy or {}),
             "repo": os.environ.get("RSIX_REPO", REPO), "commit": commit, "generation": generation,
             "parent_generation": parent_generation}
 
@@ -253,13 +297,16 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
                        *, generation: Any = None, parent_generation: Any = None,
                        policy: Optional[Dict[str, Any]] = None, evaluator_commit: str = "",
                        authorization: Optional[Dict[str, Any]] = None, auth_ledger: Any = None,
-                       governance: Any = None, purpose: str = "development") -> Dict[str, Any]:
+                       governance: Any = None, purpose: str = "development",
+                       pairing: Optional[str] = None) -> Dict[str, Any]:
     """Score a mechanism. NO AUTHORIZATION -> NO EXECUTION: a program needs `governance` (an approver) or a
     registered `authorization` with its `auth_ledger`. There is no setting that turns this off."""
     from improver.evaluation_engine.security_profile import make_receipt
     from improver.governance.authorization import AuthorizationLedger, EXECUTE
     mechanism = dict(mechanism)
     is_program = mechanism.get("kind") == "program"  # any other kind only ever runs our own parameter solver
+    if pairing not in (None, PAIRED):
+        raise ValueError(f"unknown_pairing:{pairing}")
     policy = policy or {}
     rows: List[Dict[str, Any]] = []
     attested, gate_failure, link, ledger, commit = [], None, None, None, evaluator_commit
@@ -269,7 +316,7 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
             if governance is None and authorization is None and os.environ.get("RSIX_LOCAL_DEV_AUTOAUTH") == "1":
                 governance = _local_dev_governance()
             commit = current_commit(evaluator_commit)
-            scope = execution_scope(mechanism, tasks, seeds, purpose=purpose, generation=generation, parent_generation=parent_generation,
+            scope = execution_scope(mechanism, tasks, seeds, purpose=purpose, pairing=pairing, generation=generation, parent_generation=parent_generation,
                                     policy=policy, commit=commit)
             from improver.invention_engine.sandbox import validate_program
             valid, reason = validate_program(mechanism.get("code", ""))  # syntax only, nothing runs
@@ -289,7 +336,7 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
             gate_failure = f"authorization_denied:{type(e).__name__}:{e}"
         if link:
             rows, attested, gate_failure = _run_program(
-                mechanism, tasks, seeds, generation, parent_generation, lambda: ledger.execution_open(link["execution_id"]))
+                mechanism, tasks, seeds, generation, parent_generation, lambda: ledger.execution_open(link["execution_id"]), pairing)
         else:
             rows = fail(gate_failure)
     else:
@@ -297,7 +344,7 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
             commit = current_commit(evaluator_commit)
         except PermissionError:
             commit = evaluator_commit  # no git: the receipt says so and cannot support an adoption
-        rows = [solve_task(t, mechanism, s) for t in tasks for s in seeds]
+        rows = [solve_task(t, mechanism, s, pairing) for t in tasks for s in seeds]
     mean_q = sum(r["quality"] for r in rows) / len(rows)
     mean_norm = sum(r["normalized"] for r in rows) / len(rows)
     mean_regret = sum(r["regret"] for r in rows) / len(rows)
@@ -327,7 +374,7 @@ def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List
     if link:
         execution.update(authorization=link, attested_runs=attested)
     receipt = make_receipt(
-        candidate=mechanism, task_spec=_task_spec_for_auth(tasks, seeds, purpose), generation=generation,
+        candidate=mechanism, task_spec=_task_spec_for_auth(tasks, seeds, purpose, pairing), generation=generation,
         parent_generation=parent_generation, evaluator_commit=commit, worker_commit=commit, policy=policy,
         required_profile=required, actual_profile=actual, controls=controls, execution=execution,
         result={"mean_quality": mean_q, "mean_normalized": mean_norm, "mean_regret": mean_regret,

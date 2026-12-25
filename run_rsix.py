@@ -20,7 +20,7 @@ from improver.governance.authorization import (
     ADOPT, GENESIS, ApprovalDenied, AuthorizationError, AuthorizationLedger, LocalDevApprover, SignedApprover,
     adoption_scope, genesis_scope, make_proposal, production_requested)
 from improver.improvement_engine import engine as race_engine, memory as search_memory
-from improver.improvement_engine.gate import GATE, paired_gate
+from improver.improvement_engine.gate import GATES, paired_gate
 from improver.candidate_generation.generator import generate_candidates
 from improver.invention_engine.invent import invent_mechanisms, GRAMMAR
 from improver.adaptive_selection.selector import AdaptiveSelector
@@ -129,10 +129,14 @@ def baseline_policy():
     p.setdefault("operator_weights", {})["compose_hybrid"] = p.get("operator_weights",{}).get("compose_hybrid",0.7)
     return p
 
+# engine -> the acceptance rule that its ledger is created with
+RULE_OF_ENGINE = {"legacy": "mean_gain.v1", "race": "paired_gate.v1", "paired": "paired_gate.v2"}
+
+
 def open_governance(outdir: Path, approver=None, engine="legacy"):
     """Choose who approves. There is no default and no way to run without an approver."""
     folder = outdir / "governance"
-    rule = "paired_gate.v1" if engine == "race" else "mean_gain.v1"
+    rule = RULE_OF_ENGINE[engine]
     if approver == "local-dev":
         governance = LocalDevApprover(AuthorizationLedger(folder / "ledger.sqlite3", mechanism_rule=rule))
         print("LOCAL DEVELOPMENT: this program approves its own work. This is not independent approval.")
@@ -180,7 +184,7 @@ def adopt(governance, *, kind, candidate, parent, eligible, **binding):
 def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path, seeds, discovery_seeds,
                    *, governance, engine="legacy"):
     """Run one generation: discover better mechanism, then (for gen>=2) self-modify policy."""
-    if engine not in ("legacy", "race"):
+    if engine not in RULE_OF_ENGINE:
         raise ValueError("unknown_engine")
     ledger = governance.ledger
     for kind, config in (("MECHANISM", parent_mech), ("POLICY", parent_policy)):
@@ -190,9 +194,9 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
     lineage_args = {"generation": gen, "parent_generation": gen-1 if gen > 0 else None}
     policy_sha = _sha256_obj(parent_policy)
 
-    def evaluate(mech, tasks, run_seeds, policy=parent_policy, purpose="development"):
+    def evaluate(mech, tasks, run_seeds, policy=parent_policy, purpose="development", pairing=None):
         return evaluator.require_authorized(evaluator.evaluate_mechanism(
-            mech, tasks, run_seeds, governance=governance, policy=policy, purpose=purpose, **lineage_args))
+            mech, tasks, run_seeds, governance=governance, policy=policy, purpose=purpose, pairing=pairing, **lineage_args))
 
     def recorded(result):
         """Hash of the receipt, after making sure the ledger holds it."""
@@ -239,13 +243,17 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         history.append(rec)
         if accepted:
             best = cand; best_dev = sc
-    if engine == "race":
+    gate_pairing = None
+    if engine != "legacy":
+        gate_rule = GATES[RULE_OF_ENGINE[engine]]
+        gate_pairing = gate_rule.get("pairing")
         memory_before = ledger.incumbent("SEARCH_MEMORY")["config"]
-        race = race_engine.discover(incumbent, rng, f"{salt}|G{gen}", evaluate, memory=memory_before,
+        race = race_engine.discover(incumbent, rng, f"{salt}|G{gen}",
+                                    lambda m, tasks, s: evaluate(m, tasks, s, pairing=gate_pairing), memory=memory_before,
                                     oracle_budget=parent_policy.get("eval_budget", 16))
         best, history, best_dev = race["best"], race["history"], race["dev_gain"]
         invented = [best] if best is not incumbent else []
-        hold = make_task_suite(f"{salt}_g{gen}_gate", "hold", per_domain=GATE["tasks_per_domain"],
+        hold = make_task_suite(f"{salt}_g{gen}_gate", "hold", per_domain=gate_rule["tasks_per_domain"],
                                budget=parent_policy.get("eval_budget", 16))
         hold_seeds = [seeds[0]]
     else:
@@ -264,11 +272,11 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         hold_seeds = seeds
     # validate on holdout
     best_result, parent_result = (
-        evaluate(m, hold, hold_seeds, purpose="holdout") for m in (best, incumbent))
+        evaluate(m, hold, hold_seeds, purpose="holdout", pairing=gate_pairing) for m in (best, incumbent))
     best_hold, parent_hold = best_result["mean_quality"], parent_result["mean_quality"]
     if race is not None:
         gate = paired_gate(best_result["execution_receipt"]["result"]["rows"],
-                           parent_result["execution_receipt"]["result"]["rows"])
+                           parent_result["execution_receipt"]["result"]["rows"], gate_rule)
     mechanism_eligible = (best_hold > parent_hold if gate is None else gate["eligible"]) and not (
         best_result["n_failures"] or parent_result["n_failures"])
 
@@ -310,10 +318,10 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
         policy_search_meta = {"note": "race engine: the improver learns through its governed search memory" if race is not None else "self-modification active from G2 onward; G0/G1 use parent policy"}
 
     # --- adoption: each change is its own approval and its own ledger transaction ---
-    rule = "mean_gain.v1" if gate is None else "paired_gate.v1"
+    rule = RULE_OF_ENGINE[engine]
     mechanism_decision = adopt(
         governance, kind="MECHANISM", candidate=best, parent=parent_mech, eligible=mechanism_eligible, rule=rule,
-        policy_sha256=policy_sha, task_spec_sha256=_sha256_obj(evaluator._task_spec_for_auth(hold, hold_seeds, "holdout")),
+        policy_sha256=policy_sha, task_spec_sha256=_sha256_obj(evaluator._task_spec_for_auth(hold, hold_seeds, "holdout", gate_pairing)),
         **(dict(candidate_receipt=recorded(best_result), parent_receipt=recorded(parent_result)) if mechanism_eligible else {}),
         **lineage_args)
     policy_binding = {}
@@ -858,7 +866,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", required=True, help="a new folder for the run")
     ap.add_argument("--approver", choices=["local-dev", "production"],
                     help="who approves each program run and adoption; there is no default")
-    ap.add_argument("--engine", choices=["legacy", "race"], default="legacy")
+    ap.add_argument("--engine", choices=list(RULE_OF_ENGINE), default="legacy")
     ap.add_argument("--salt", default="RSIX-2026-12-18")
     args = ap.parse_args()
     out = Path(args.out).resolve()

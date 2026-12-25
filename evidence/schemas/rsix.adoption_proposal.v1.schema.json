@@ -73,6 +73,7 @@
       "enum": [
         "mean_gain.v1",
         "paired_gate.v1",
+        "paired_gate.v2",
         "advisory.v1"
       ]
     },

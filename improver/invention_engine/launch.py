@@ -108,12 +108,12 @@ def worker_request(payload, seeds):
 
 def _oracles(payload):
     """The hidden task values and their noise stay in this process."""
-    from improver.evaluation_engine.evaluator import Oracle, Task, _rng
+    from improver.evaluation_engine.evaluator import Task, make_oracle
     oracles, seeds = [], []
     for task in payload["tasks"]:
-        rng = _rng("eval", task["uid"], payload["seed"], payload["mechanism_id"])
+        oracle, rng = make_oracle(Task(**task), payload["seed"], payload["mechanism_id"], payload.get("pairing"))
         seeds.append(rng.randrange(2**31))  # drawn first, so results equal those of earlier stages
-        oracles.append(Oracle(Task(**task), rng))
+        oracles.append(oracle)
     return oracles, seeds
 
 
@@ -139,6 +139,7 @@ def _rows(payload, oracles, choices):
     for task, oracle, choice in zip(payload["tasks"], oracles, choices, strict=True):
         if type(choice) is not int or not 0 <= choice < task["n"]:
             raise IsolationError("receipt_row")
+        choice = oracle.real(choice)
         quality, best = task["qualities"][choice], max(task["qualities"])
         rows.append({"uid": task["uid"], "domain": task["domain"], "choice": choice, "quality": quality, "best": best,
                      "regret": best - quality, "used": oracle.used, "budget": task["budget"],

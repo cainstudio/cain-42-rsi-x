@@ -166,7 +166,7 @@ def make_attested_receipt(evidence: Dict[str, Any], request: Dict[str, Any], row
         "candidate": {"id": request["mechanism_id"], "code_sha256": evidence["receipt"]["source_sha256"]},
         "tasks": [{"uid": task["uid"], "definition_sha256": sha256_obj(task)} for task in request["tasks"]],
         "generation": request["generation"], "parent_generation": request["parent_generation"],
-        "adoption": None, "execution": evidence, "result": {"rows_sha256": sha256_obj(rows), "rows": len(rows)},
+        "adoption": None, "execution": evidence, **({"pairing": request["pairing"]} if request.get("pairing") else {}), "result": {"rows_sha256": sha256_obj(rows), "rows": len(rows)},
     }
     receipt_hash = sha256_obj(body)
     return {**body, "receipt_hash": receipt_hash, "signature": sign_receipt_hash(receipt_hash)}

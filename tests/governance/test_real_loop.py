@@ -72,7 +72,7 @@ def test_parent_enforces_budget_and_protocol():
                 launch._serve(None, None, None, oracles)
 
 
-@pytest.mark.parametrize("engine", ["legacy", "race"])
+@pytest.mark.parametrize("engine", ["legacy", "race", "paired"])
 def test_small_loop_runs_to_the_end(tmp_path, engine):
     """Two generations of the real loop, with policy search, all approvals and all adoptions."""
     governance = run_rsix.open_governance(tmp_path, "local-dev", engine)
