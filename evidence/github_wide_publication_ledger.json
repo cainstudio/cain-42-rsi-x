@@ -6,7 +6,45 @@
     "branch": "audit/stage20.14-local-hardening",
     "commit": "f2698b8097ef81dc9fcaf2b81dc0e85ee633414a"
   },
-  "note": "Canonical RSI-X repo is authoritative. Other repos listed as cross-reference recommended; not modified to avoid overwriting independent repo content. No unrelated repos modified.",
+  "note": "The original canonical and entries fields are historical. The checkpoint below records the narrower registry repair, not Stage 20.24 runtime or cross-repository acceptance.",
+  "registry_integrity_checkpoint": {
+    "repository": "https://github.com/cainstudio/cain-42-rsi-x",
+    "classification": "A_canonical_implementation",
+    "branch": "audit/stage20.14-local-hardening",
+    "starting_commit": "4bdea264adc3bfad0a2e7b965a0b6d9e672cc1a1",
+    "commit": "440b384c96a8bfe867ce6b7e99dad90ab7be37c1",
+    "action": "Verify claim and investor evidence hashes against their declared Git revisions",
+    "files": [
+      ".github/workflows/evidence-registry-validation.yml",
+      ".github/workflows/release-evidence.yml",
+      "evidence/claim_registry.json",
+      "evidence/investor_evidence_manifest.json",
+      "evidence/validate_registry.py",
+      "quick_verify.sh",
+      "verification/SHA256SUMS.txt",
+      "verification/test_claim_registry.py"
+    ],
+    "push_confirmed": true,
+    "tests": [
+      {"command": "python3 -B evidence/validate_registry.py", "result": "168 checks, 0 errors"},
+      {"command": "python3 -B -m unittest verification.test_claim_registry", "result": "PASS"},
+      {"command": "bash quick_verify.sh --commit 440b384c96a8bfe867ce6b7e99dad90ab7be37c1", "result": "4 PASS, 0 FAIL"}
+    ],
+    "ci_runs": [
+      {"name": "verify-evidence", "id": 51713179471, "conclusion": "success", "url": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51713179471"},
+      {"name": "evidence-registry-validation", "id": 51713179452, "conclusion": "success", "url": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51713179452"},
+      {"name": "pinned-release-evidence", "id": 51713179505, "conclusion": "success", "url": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51713179505"}
+    ],
+    "status": "PUBLISHED_AND_VERIFIED",
+    "stage_20_24_status": "BLOCKED",
+    "blockers": [
+      "No verified production authorization adapter on the ordinary campaign path.",
+      "No separately verified adoption authorization bound to the exact candidate, parent, policy and execution evidence.",
+      "No exact-release runtime and adoption acceptance from a fresh clone.",
+      "No complete source-verified repository inventory or related repository publication."
+    ],
+    "related_repository_pushes": 0
+  },
   "entries": [
     {
       "repo": "cain-42-rsi-x",

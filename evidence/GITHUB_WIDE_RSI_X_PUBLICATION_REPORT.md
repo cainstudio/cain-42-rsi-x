@@ -1,5 +1,27 @@
 # GitHub-wide RSI-X Publication Report
 
+## Registry integrity checkpoint
+
+The canonical audit branch published [registry repair `440b384`](https://github.com/cainstudio/cain-42-rsi-x/tree/440b384c96a8bfe867ce6b7e99dad90ab7be37c1).
+From a full-history clone checked out at that revision, run
+`python3 -B evidence/validate_registry.py` and
+`python3 -B -m unittest verification.test_claim_registry`.
+The registry now checks each digest against the artifact at its declared
+commit. All 168 checks passed, and the regression rejects a stale commit
+even when the working-tree file matches. Exact workflow runs:
+[verify-evidence](https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51713179471),
+[registry](https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51713179452),
+[pinned release](https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51713179505).
+These runs cover the registry repair, not this later ledger update.
+
+This checkpoint does not verify production authorization, independently
+approved adoption, or an exact-release runtime reproduction. Those remain
+open. No related repository was updated. The historical 56-case matrix
+was preserved byte-for-byte, not rerun. The historical snapshot below
+is not a current repository census or a confirmed patch inventory.
+
+## Historical snapshot
+
 ## Canonical (authoritative)
 - Repo: https://github.com/cainstudio/cain-42-rsi-x
 - Branch: `audit/stage20.14-local-hardening`
