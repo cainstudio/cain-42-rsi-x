@@ -1,8 +1,8 @@
 # Adversarial tests
 
-Stage 20.36.2 · baseline `e49e58dd679c0f1297c8a4c00f3d167e4bae0f54` · implementation `aacf91a1585aee2f42bc1750e243d4d96e952820` · 2026-12-25
+Stage 20.36.2 · baseline `e49e58dd679c0f1297c8a4c00f3d167e4bae0f54` · implementation `f59667d18ef52b843b17d60951a1cfb74e225eb1` · 2026-12-25
 
-114 tests passed, 0 failed, 0 skipped, on a clean clone of the implementation commit. 221 attack results were recorded while the attacks ran: 28 authorization, 35 binding substitution, 1 control, 31 evidence, 62 execution bypass, 4 known limit, 44 persistence, 16 rename. Four of them are known limits, where the attack **succeeds** and the test shows it.
+114 tests passed, 0 failed, 0 skipped, locally on a clean clone of `aacf91a1585aee2f42bc1750e243d4d96e952820`, and again in CI on the implementation commit. 221 attack results were recorded while the attacks ran: 28 authorization, 35 binding substitution, 1 control, 31 evidence, 62 execution bypass, 4 known limit, 44 persistence, 16 rename. Four of them are known limits, where the attack **succeeds** and the test shows it.
 
 Each test works in a real clone with real processes and with test keys that are created for the run and thrown away. `test_the_calls_above_are_real_calls` removes the check and shows that the same calls then work, so the refusals come from the check.
 

@@ -1,6 +1,6 @@
 # Security of the authorization
 
-Stage 20.36.2 · baseline `e49e58dd679c0f1297c8a4c00f3d167e4bae0f54` · implementation `aacf91a1585aee2f42bc1750e243d4d96e952820` · 2026-12-25
+Stage 20.36.2 · baseline `e49e58dd679c0f1297c8a4c00f3d167e4bae0f54` · implementation `f59667d18ef52b843b17d60951a1cfb74e225eb1` · 2026-12-25
 
 63 attack results on approvals and on what they are bound to. All were refused, and none used up the valid approval. In the race tests exactly one start won.
 

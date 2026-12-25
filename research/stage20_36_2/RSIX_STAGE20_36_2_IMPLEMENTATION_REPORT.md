@@ -1,8 +1,8 @@
 # Implementation report
 
-Stage 20.36.2 路 baseline `e49e58dd679c0f1297c8a4c00f3d167e4bae0f54` 路 implementation `aacf91a1585aee2f42bc1750e243d4d96e952820` 路 2026-12-25
+Stage 20.36.2 路 baseline `e49e58dd679c0f1297c8a4c00f3d167e4bae0f54` 路 implementation `f59667d18ef52b843b17d60951a1cfb74e225eb1` 路 2026-12-25
 
-**Status: PARTIAL.** Starting a campaign without an approval is refused on every path that was attacked in the current engine. Two things keep the stage from being complete: the CI has not run on this commit, and 24 files of two frozen copies of the first engine have no check.
+**Status: PARTIAL.** Starting a campaign without an approval is refused on every path that was attacked in the current engine. The CI passes on the implementation commit. One known way to calculate without approval stays open: 24 files of two frozen copies of the first engine have no check. The task was to remove every such way, so the stage is not called closed.
 
 ## What was built
 
@@ -16,7 +16,9 @@ Stage 20.36.2 路 baseline `e49e58dd679c0f1297c8a4c00f3d167e4bae0f54` 路 implemen
 
 The repository trusts nobody yet: `governance/trust.json` has no approver and no witness, so no campaign can start. This was not changed.
 
-## Results on the implementation commit (clean clone, this machine)
+## Results
+
+Local, on a clean clone of `aacf91a1585aee2f42bc1750e243d4d96e952820`. The implementation commit differs from it only in the CI workflow and these reports.
 
 | Check | Result |
 |---|---|
@@ -25,7 +27,7 @@ The repository trusts nobody yet: `governance/trust.json` has no approver and no
 | `quick_verify.sh`: published campaigns repeated and compared, forgeries, recompute | 4 of 4 passed |
 | Inventory, list of allowed checks, rename test | passed |
 | Checkout unchanged afterwards | yes |
-| CI | **not run**: the branch has not been pushed |
+| CI on the implementation commit | passed: 8 of 8 jobs in run 51811268790, 114 tests and 221 attack results; and run 51811268800 |
 
 The default behaviour of the engine did not change: the published campaigns G0鈥揋10 still repeat byte for byte.
 
@@ -43,7 +45,7 @@ The default behaviour of the engine did not change: the published campaigns G0鈥
 | G-09 change of code by the same user | detected at the launcher, not preventable; see the threat model |
 | G-10 fields of the receipt | closed |
 | G-11 single use | closed on one machine; rollback needs the witness |
-| G-12 CI | written, **not run** |
+| G-12 CI | runs and passes on the implementation commit |
 | G-13 rename_delta | closed: defined and enforced |
 | G-14 separate machines | **open**: not implemented |
 
@@ -59,15 +61,16 @@ The default behaviour of the engine did not change: the published campaigns G0鈥
 | 6 | Mandatory attacks | yes |
 | 7 | Verifier checks the evidence | yes |
 | 8 | Rename test defined and enforced | yes |
-| 9 | CI on the exact commit | **no** |
+| 9 | CI on the exact commit | yes: runs 51811268790 and 51811268800 |
 | 10 | No path of unknown class | yes |
 | 11 | Limits written down | yes |
 | 12 | Frozen evidence and protected property untouched | yes |
 
-Criterion 9 is the blocker. The 24 UNPROTECTED files are classified and shown to be open; they are not hidden behind criterion 2.
+Every line is met in its own words. The status is PARTIAL all the same: the 24 UNPROTECTED files are a known path without a check, and criterion 2 speaks only of protected paths.
 
 ## Corrections made on the way
 
+- **The first CI run proved nothing for the attack tests.** Run 51810880008 on `aacf91a1585aee2f42bc1750e243d4d96e952820` was green, but the step passed the test output through `tee` and could not fail. This was shown with a stand-in that fails: the old step ended with 0, the corrected one with 1. The corrected step also fails on skipped tests, and each job reports its number of passed tests. Only the run on `f59667d18ef52b843b17d60951a1cfb74e225eb1` counts.
 - The rename test first used control policies of which one could not behave differently at 16 looks. The control was replaced. An attack test then showed that the check could not see a dependence on the order of fields; a second policy with 40 looks was added (116 cases became 176). No case was removed.
 - A damaged page in the ledger file was first accepted when it hit an unused index. The ledger now runs a full integrity check, and the test damages every page.
 - Six operators and `apply_policy` could be called directly after the first commit. The inventory scan found it.
@@ -77,7 +80,7 @@ Criterion 9 is the blocker. The 24 UNPROTECTED files are classified and shown to
 ## Repeat it
 
 ```
-git checkout aacf91a1585aee2f42bc1750e243d4d96e952820
+git checkout f59667d18ef52b843b17d60951a1cfb74e225eb1
 python3 -m pip install pytest==9.1.1
 python3 -B -m pytest -v -p no:cacheprovider tests/authorization_v2      # needs Linux, git, openssl 3
 python3 -B scripts/check_execution_paths.py

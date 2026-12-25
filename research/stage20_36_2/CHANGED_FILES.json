@@ -1,6 +1,6 @@
 {
  "baseline": "e49e58dd679c0f1297c8a4c00f3d167e4bae0f54",
- "implementation": "aacf91a1585aee2f42bc1750e243d4d96e952820",
+ "implementation": "f59667d18ef52b843b17d60951a1cfb74e225eb1",
  "files": [
   {
    "change": "changed",
@@ -10,7 +10,7 @@
   {
    "change": "added",
    "file": ".github/workflows/stage20-36-2-authorization.yml",
-   "sha256": "a9edc7b48fb8c8dc0de48932c3dea1c68cdfadd3aa5903d43e1c59f782deb930"
+   "sha256": "72c11f2bb43768702aef374a78c356b8c74022d9d160b6d550bf5783d08d3661"
   },
   {
    "change": "changed",
