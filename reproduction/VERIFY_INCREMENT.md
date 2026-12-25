@@ -10,7 +10,7 @@
 git clone https://github.com/cainstudio/cain-42-rsi-x
 cd cain-42-rsi-x
 git checkout <commit>
-python3 -m pytest -q tests/receipts tests/adversarial tests/isolation tests/governance
+python3 -m pytest -q tests   # needs a full clone, not --depth 1
 python3 verification/receipt_verifier.py --help  # CLI smoke (optional)
 python3 verification/offline_verifier.py --root .
 python3 verification/tamper_tests/tamper_test.py --root .

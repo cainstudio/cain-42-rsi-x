@@ -23,4 +23,4 @@
 - No kernel attestation / host attestation.
 - No external key management / trust anchor.
 - No CAIN authorization service / MCPGate enforcement in this codebase.
-- No global replay ledger for receipt IDs.
+- No global replay ledger for receipt IDs. Since Stage 20.26 a local ledger refuses duplicate receipts and reused authorizations, with [known gaps](evidence/rsix/stage20/stage20.26-authorization-ledger/README.md).

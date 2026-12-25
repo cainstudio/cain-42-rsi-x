@@ -1,24 +1,77 @@
-# Independent Review Guide (Stage 20)
+# Independent review guide
 
-## What changed / where
-- Stage 20.25 (a7b7138, 10ec920, 7cc90e4): receipt provenance + verifier + tests/docs. See `PUBLIC_EVIDENCE_RELEASE.md`.
-- Stage 20.26 (304c6e0): local durable authorization ledger + fail-closed program execution gate + adoption hook + receipt replay ledger + tests. See `PUBLIC_EVIDENCE_RELEASE.md`.
-- Stage 20.24 checkpoint (d021ae5): **preserved only, not integrated**. See `stage20.24-checkpoint/`.
+You need Linux, Git and Python 3.12 or newer. Nothing asks for an account. The checks take about a minute; if `/tmp` is small, set `TMPDIR` to a folder with 1 GB free.
 
-## How to verify
-1. Clone and checkout the exact commit/branch.
-2. Run pytest/offline verifier/tamper tests/registry validator (commands in `STAGE20_27_PUBLICATION_REPORT.md`).
-3. Verify checkpoint bundle: `git bundle verify evidence/rsix/stage20/stage20.24-checkpoint/rsix-stage20-24-governance.bundle` and compare SHA256.
-4. Inspect `evidence_manifest.json` hashes against files.
-5. Confirm CI run IDs/URLs match the exact commit.
+## 1. Get the files
 
-## What can be challenged
-- Does `evaluate_mechanism` actually fail closed without valid auth for program candidates? (see `tests/authorization/test_authorization.py`, `tests/isolation/test_isolation_gate.py`)
-- Can an auth be reused/replayed/substituted? (ledger tests)
-- Are receipts hash-bound and tamper-detected? (receipt tests + `verification/receipt_verifier.py`)
-- Is the checkpoint integrated? (No — check git ancestry; only bundle/patch published.)
+```bash
+git clone https://github.com/cainstudio/cain-42-rsi-x && cd cain-42-rsi-x
+git checkout stage20.27-verified-evidence-release
+git rev-parse HEAD            # compare with the branch page on GitHub
+python3 -m pip install pytest==9.1.1
+```
 
-## What is local-only / not established
-- Local-dev issuer/SQLite ledger is not independent approval, not CAIN governance, not MCPGate, not external trust anchor.
-- No receipt-to-adoption atomic binding; no process-level concurrency/crash recovery proof; no strict seccomp allow-list; no host attestation.
-- No independent audit; no scientific replication. AGI/Scientific RSI/Level E NOT ESTABLISHED.
+Do not use `--depth 1`: the checks read older commits.
+
+## 2. Repeat the checks
+
+| Command | What it shows | Expected |
+|---|---|---|
+| `python3 -B evidence/validate_registry.py` | Hashes, commits, claims, checkpoint bundle and patch | `"ok": true` |
+| `python3 -B -m pytest -q tests` | Receipts, sandbox, authorization, ledger persistence, forged evidence | all pass |
+| `python3 -B -m pytest -q tests/authorization` | Only authorization and restart | all pass |
+| `python3 -B verification/offline_verifier.py --root .` | Published research records are consistent | `"ok": true` |
+| `python3 -B verification/tamper_tests/tamper_test.py --root .` | Changes to those records are noticed | `"ok": true` |
+| `bash quick_verify.sh --commit "$(git rev-parse HEAD)"` | Files equal the commit, plus the checks above | `VERDICT=PASS` |
+| `python3 -B evidence/rsix/stage20/stage20.26-authorization-ledger/known_defect_probes.py --root .` | The known gaps are real | nine times `PRESENT` |
+
+Check one receipt yourself:
+
+```bash
+python3 - <<'PY' > /tmp/receipt.json
+import json
+from improver.evaluation_engine.evaluator import evaluate_mechanism, make_task_suite
+r = evaluate_mechanism({"id": "demo", "kind": "param"}, make_task_suite("demo", "dev", 1), [0])
+print(json.dumps(r["execution_receipt"]))
+PY
+python3 verification/receipt_verifier.py /tmp/receipt.json     # "ok": true
+sed -i 's/"n_failures": 0/"n_failures": 1/' /tmp/receipt.json
+python3 verification/receipt_verifier.py /tmp/receipt.json     # receipt_hash_mismatch
+```
+
+## 3. Inspect the checkpoint
+
+```bash
+B=evidence/rsix/stage20/stage20.24-checkpoint/rsix-stage20-24-governance.bundle
+sha256sum "$B"      # e6f7f69eee318a74f8f86cb71fdd443f56c248836aa7eb1f3a9a718d00c43d83
+git bundle verify "$B"
+git fetch "$B" stage20.24-governance-checkpoint:refs/heads/review/stage20.24
+git merge-base --is-ancestor review/stage20.24 HEAD || echo "not integrated"
+```
+
+## 4. Run the loop
+
+At `304c6e0` a default run stops at the first invented program. With this workaround it finishes in about a minute. **Never use `--out .`: it overwrites the frozen evidence.**
+
+```bash
+OUT=$(mktemp -d); mkdir -p "$OUT"/inventions/{candidates,validated}
+RSIX_COMMIT=$(git rev-parse HEAD) python3 -B run_rsix.py run --out "$OUT"
+```
+
+Its results are not comparable with the published G0 to G5, because the policy search refuses invented programs in this version. To reproduce the published numbers, use `main`:
+
+```bash
+git checkout e49e58dd679c0f1297c8a4c00f3d167e4bae0f54
+python3 -B verification/reexecute.py
+```
+
+## 5. Where to attack
+
+- Get a program to run without a valid approval, in a way that the nine probes do not cover.
+- Make `consume` accept one approval twice, from two processes at once.
+- Kill the program between consumption and the receipt, and find out what the ledger says.
+- Escape the worker. The [threat model](../../../SECURITY_THREAT_MODEL.md) lists what is assumed.
+- Change an artifact, a commit or a claim so that `validate_registry.py` still passes.
+- Find a sentence that says more than its evidence.
+
+These checks cannot show that the authors told the truth, that the host was honest, or that recursive self-improvement works.

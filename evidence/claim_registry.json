@@ -2,7 +2,7 @@
   "registry_version": "1.0.0",
   "generated_at": "2026-12-24T22:00:48Z",
   "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-  "branch": "audit/stage20.14-local-hardening",
+  "branch": "stage20.27-verified-evidence-release",
   "default_commit": "04a30d57973886d5bab195486d5435f0185a331f",
   "rules": {
     "required_fields": [
@@ -31,7 +31,7 @@
       "claim_category": "implementation",
       "claim_status": "IMPLEMENTED",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-      "commit": "7cc90e422f457809d90f412ef5923f671a800ec0",
+      "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
       "artifact_path": "run_rsix.py",
       "artifact_sha256": "73adae1390c4a497736ad37e73efc73a96fcd3eb07a620da20631eb135f71e98",
       "verification_level": "L1",
@@ -41,7 +41,8 @@
       "known_limitations": [
         "Not independent certification",
         "Scientific RSI not established"
-      ]
+      ],
+      "correction": "Stage 20.27: commit corrected from 7cc90e422f457809d90f412ef5923f671a800ec0, which does not exist."
     },
     {
       "claim_id": "C-002",
@@ -66,7 +67,7 @@
       "claim_category": "security",
       "claim_status": "VERIFIED_LOCAL",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-      "commit": "7cc90e422f457809d90f412ef5923f671a800ec0",
+      "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
       "artifact_path": "improver/evaluation_engine/evaluator.py",
       "artifact_sha256": "190dea1086c0acb959b750a232f3bcb90751f3150ce3fbfe74355ef292d7853e",
       "verification_level": "L2",
@@ -79,8 +80,10 @@
         "bwrap fallback weaker if unavailable; policy gate not fully formalized",
         "No independent certification",
         "Receipt now binds worker security metadata; still no external trust anchor / no CAIN-MCPGate governance",
-        "Local authorization ledger is local-dev enforcement only (not CAIN governance, not MCPGate, not external trust anchor); auto-issue mode is explicit opt-in for research harness."
-      ]
+        "Local authorization ledger is local-dev enforcement only (not CAIN governance, not MCPGate, not external trust anchor); auto-issue mode is explicit opt-in for research harness.",
+        "Stage 20.27: 'requires a consumed authorization' holds only for callers that use the gate as intended. Nine demonstrated gaps are listed in evidence/rsix/stage20/stage20.26-authorization-ledger/README.md."
+      ],
+      "correction": "Stage 20.27: commit corrected from 7cc90e422f457809d90f412ef5923f671a800ec0, which does not exist."
     },
     {
       "claim_id": "C-004",
@@ -105,7 +108,7 @@
       "claim_category": "verification",
       "claim_status": "VERIFIED_LOCAL",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "commit": "a259809e49791e3b94bfe95dcf457a57636f8f45",
       "artifact_path": "verification/security/results/adversarial_matrix.json",
       "artifact_sha256": "dab70ee55fb7c1b0dae92132e2e5063b4d87e2411386f5ffcbe9ed6329cd2c8a",
       "verification_level": "L2",
@@ -116,7 +119,8 @@
         "Local matrix only",
         "Not independent security certification",
         "No seccomp/unprivileged worker identity"
-      ]
+      ],
+      "correction": "Stage 20.27: commit corrected from 04a30d57973886d5bab195486d5435f0185a331f, which does not contain this version of the artifact."
     },
     {
       "claim_id": "C-006",
@@ -158,7 +162,7 @@
       "claim_category": "trust",
       "claim_status": "NOT_ESTABLISHED",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "commit": "6ad76a799bbc91ddc2c0c8afbce2683657a1386a",
       "artifact_path": "verification/public-audit/KNOWN_LIMITATIONS.md",
       "artifact_sha256": "5f7af1734e14d7395a5f60fc78b1f3a164b6133494cfaf0ee6371bca63cb3565",
       "verification_level": "L0",
@@ -168,7 +172,8 @@
       "known_limitations": [
         "No authorized signing identity/attestation configured in this repo",
         "Grokbot Scan 10 signatures NOT VERIFIED BY CAIN (archive not received as of 2026-12-24)"
-      ]
+      ],
+      "correction": "Stage 20.27: commit corrected from 04a30d57973886d5bab195486d5435f0185a331f, which does not contain this version of the artifact."
     },
     {
       "claim_id": "C-009",
@@ -176,7 +181,7 @@
       "claim_category": "audit",
       "claim_status": "NOT_PERFORMED",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "commit": "6ad76a799bbc91ddc2c0c8afbce2683657a1386a",
       "artifact_path": "verification/public-audit/KNOWN_LIMITATIONS.md",
       "artifact_sha256": "5f7af1734e14d7395a5f60fc78b1f3a164b6133494cfaf0ee6371bca63cb3565",
       "verification_level": "L0",
@@ -186,7 +191,8 @@
       "known_limitations": [
         "This branch not covered by Scan 10",
         "No independent external security audit report for this branch"
-      ]
+      ],
+      "correction": "Stage 20.27: commit corrected from 04a30d57973886d5bab195486d5435f0185a331f, which does not contain this version of the artifact."
     },
     {
       "claim_id": "C-010",
@@ -194,9 +200,9 @@
       "claim_category": "science",
       "claim_status": "NOT_ESTABLISHED",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-      "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
       "artifact_path": "README.md",
-      "artifact_sha256": "f5e8c1bc764801e9c67bc0acfde6739664dd093c7cf130376813e13b6b00e6dd",
+      "artifact_sha256": "5c521cae9fd8ed1c89d2beeda0421a97e7228db7a6dcff2191270cdc39310dd7",
       "verification_level": "L0",
       "verification_command": null,
       "verification_result": "NOT ESTABLISHED",
@@ -213,9 +219,9 @@
       "claim_category": "science",
       "claim_status": "NOT_ESTABLISHED",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-      "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
       "artifact_path": "README.md",
-      "artifact_sha256": "f5e8c1bc764801e9c67bc0acfde6739664dd093c7cf130376813e13b6b00e6dd",
+      "artifact_sha256": "5c521cae9fd8ed1c89d2beeda0421a97e7228db7a6dcff2191270cdc39310dd7",
       "verification_level": "L0",
       "verification_command": null,
       "verification_result": "NOT ESTABLISHED",
@@ -230,9 +236,9 @@
       "claim_category": "science",
       "claim_status": "NOT_ESTABLISHED",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-      "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
       "artifact_path": "README.md",
-      "artifact_sha256": "f5e8c1bc764801e9c67bc0acfde6739664dd093c7cf130376813e13b6b00e6dd",
+      "artifact_sha256": "5c521cae9fd8ed1c89d2beeda0421a97e7228db7a6dcff2191270cdc39310dd7",
       "verification_level": "L0",
       "verification_command": null,
       "verification_result": "NOT ESTABLISHED",
@@ -247,7 +253,7 @@
       "claim_category": "science",
       "claim_status": "DOCUMENTED",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-      "commit": "04a30d57973886d5bab195486d5435f0185a331f",
+      "commit": "6ad76a799bbc91ddc2c0c8afbce2683657a1386a",
       "artifact_path": "verification/public-audit/CLAIM_REGISTRY.md",
       "artifact_sha256": "e21d5087dfb2d5ec59fd48dd9df3c5926c0c04fb66ce9bf9395d405b81b2d723",
       "verification_level": "L0",
@@ -256,7 +262,8 @@
       "verification_timestamp": null,
       "known_limitations": [
         "No independent external scientific replications"
-      ]
+      ],
+      "correction": "Stage 20.27: commit corrected from 04a30d57973886d5bab195486d5435f0185a331f, which does not contain this version of the artifact."
     },
     {
       "claim_id": "C-014",
@@ -264,7 +271,7 @@
       "claim_category": "audit",
       "claim_status": "VERIFIED_LOCAL",
       "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-      "commit": "f2698b8097ef81dc9fcaf2b81dc0e85ee633414a",
+      "commit": "6ad76a799bbc91ddc2c0c8afbce2683657a1386a",
       "artifact_path": "evidence/GROKBOT_SCAN_10_ATTESTATION.md",
       "artifact_sha256": "a7bdf566824130054d0fc4f5c4469d63da5848ff2232908d68c15be6fcd6e2fc",
       "verification_level": "L2",
@@ -277,7 +284,8 @@
         "Signatures NOT VERIFIED BY CAIN (archive not received as of 2026-12-24)",
         "Not independent external scientific replication",
         "No 'fully certified' / 'fully verified' / 'security certified' / 'independently replicated'"
-      ]
+      ],
+      "correction": "Stage 20.27: commit corrected from f2698b8097ef81dc9fcaf2b81dc0e85ee633414a, which does not contain this version of the artifact."
     }
   ]
 }

@@ -1,0 +1,30 @@
+name: stage20-public-evidence
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest==9.1.1
+      - name: Evidence registry and Stage 20 inventory
+        run: python3 -B evidence/validate_registry.py
+      - name: All tests, with the authorization ledger and evidence forgeries
+        run: python3 -B -m pytest -v -p no:cacheprovider tests
+      - name: Quick verify, with the pinned manifest
+        run: bash quick_verify.sh --commit "$(git rev-parse HEAD)"
+      - name: Known gaps in the Stage 20.26 gate (reported, not hidden)
+        run: python3 -B evidence/rsix/stage20/stage20.26-authorization-ledger/known_defect_probes.py --root .

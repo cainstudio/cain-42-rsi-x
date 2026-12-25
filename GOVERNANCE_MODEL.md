@@ -19,7 +19,7 @@ The directive's target loop is:
 |---|---|---|
 | Agent proposal identity object | PARTIAL | candidate IDs/hashes exist; no signed proposal actor |
 | CAIN governance service | NOT IMPLEMENTED | no CAIN component in repo |
-| Authorization object / one-time approvals | NOT IMPLEMENTED | no approval ledger/token |
+| Authorization object / one-time approvals | PARTIAL, local development only (since Stage 20.26) | `improver/governance/authorization.py`; [known gaps](evidence/rsix/stage20/stage20.26-authorization-ledger/README.md) |
 | MCPGate enforcement | NOT IMPLEMENTED | no MCPGate integration point |
 | Isolated execution | IMPLEMENTED (local) | bwrap+seccomp+rlimits+AST sandbox; host limits disclosed |
 | Independent verification | PARTIAL | offline verifier + receipt verifier; same-repo verifier, not external |

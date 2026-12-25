@@ -1,0 +1,463 @@
+test_F07_quick_verify_sh_edited (test_authenticate.Forgeries.test_F07_quick_verify_sh_edited) ... Note: switching to '304c6e0bbe0bea6692cedfe88f7a54e5c2112a97'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+ok
+test_F08_rerun_statistics (test_authenticate.Forgeries.test_F08_rerun_statistics) ... Note: switching to '304c6e0bbe0bea6692cedfe88f7a54e5c2112a97'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+ok
+test_F09_replication_status (test_authenticate.Forgeries.test_F09_replication_status) ... Note: switching to '304c6e0bbe0bea6692cedfe88f7a54e5c2112a97'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+ok
+test_F11_claims_forged_and_committed (test_authenticate.Forgeries.test_F11_claims_forged_and_committed) ... Note: switching to '304c6e0bbe0bea6692cedfe88f7a54e5c2112a97'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+ok
+test_F13_correction_deleted (test_authenticate.Forgeries.test_F13_correction_deleted) ... Note: switching to '304c6e0bbe0bea6692cedfe88f7a54e5c2112a97'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+ok
+test_F15_invented_generation (test_authenticate.Forgeries.test_F15_invented_generation) ... Note: switching to '304c6e0bbe0bea6692cedfe88f7a54e5c2112a97'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+error: unable to write file generatiofatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was checked out with 'git status'
+and retry with 'git restore --source=HEAD :/'
+
+ERROR
+test_F15_invented_generation_committed (test_authenticate.Forgeries.test_F15_invented_generation_committed) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_F19_commit_message_forged (test_authenticate.Forgeries.test_F19_commit_message_forged) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_F20_evidence_list_edited (test_authenticate.Forgeries.test_F20_evidence_list_edited) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_F23_protocol_evidence_edited (test_authenticate.Forgeries.test_F23_protocol_evidence_edited) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_F25_code_and_tamper_test_edited (test_authenticate.Forgeries.test_F25_code_and_tamper_test_edited) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_F26_rerun_neutered (test_authenticate.Forgeries.test_F26_rerun_neutered) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_F28_empty_generation_folder (test_authenticate.Forgeries.test_F28_empty_generation_folder) ... error: copy-fd: write returned: No space left on device
+fatal: cannot copy '/usr/share/git-core/templates/hooks/applypatch-msg.sample' to '<tmp>': No space left on device
+ERROR
+test_F39_nested__git_folder (test_authenticate.Forgeries.test_F39_nested__git_folder) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_F41_quick_verify_sh_replaced (test_authenticate.Forgeries.test_F41_quick_verify_sh_replaced) ... error: failed to write new configuration file <tmp>
+fatal: could not set 'core.repositoryformatversion' to '0'
+ERROR
+test_F47_assume-unchanged (test_authenticate.Forgeries.test_F47_assume-unchanged) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_F48_skip-worktree (test_authenticate.Forgeries.test_F48_skip-worktree) ... error: copy-fd: write returned: No space left on device
+fatal: failed to copy file to '<tmp>': No space left on device
+ERROR
+test_a_hostile_git_setting_does_not_run (test_authenticate.Forgeries.test_a_hostile_git_setting_does_not_run) ... Note: switching to '304c6e0bbe0bea6692cedfe88f7a54e5c2112a97'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+ok
+test_clean_copy_is_accepted (test_authenticate.Forgeries.test_clean_copy_is_accepted) ... Note: switching to '304c6e0bbe0bea6692cedfe88f7a54e5c2112a97'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+ok
+test_edit_hidden_from_git_status (test_authenticate.Forgeries.test_edit_hidden_from_git_status) ... Note: switching to '304c6e0bbe0bea6692cedfe88f7a54e5c2112a97'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+ok
+test_executable_bit (test_authenticate.Forgeries.test_executable_bit) ... Note: switching to '304c6e0bbe0bea6692cedfe88f7a54e5c2112a97'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+ok
+test_git_replace (test_authenticate.Forgeries.test_git_replace) ... Note: switching to '304c6e0bbe0bea6692cedfe88f7a54e5c2112a97'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+ok
+test_ignored_file_added (test_authenticate.Forgeries.test_ignored_file_added) ... Note: switching to '304c6e0bbe0bea6692cedfe88f7a54e5c2112a97'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+ok
+test_older_version (test_authenticate.Forgeries.test_older_version) ... Note: switching to '304c6e0bbe0bea6692cedfe88f7a54e5c2112a97'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+ok
+test_short_or_wrong_id_is_refused (test_authenticate.Forgeries.test_short_or_wrong_id_is_refused) ... Note: switching to '304c6e0bbe0bea6692cedfe88f7a54e5c2112a97'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+ok
+test_symbolic_link (test_authenticate.Forgeries.test_symbolic_link) ... Note: switching to '304c6e0bbe0bea6692cedfe88f7a54e5c2112a97'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+ok
+test_extra_generation_refuses (test_verify_release.VerifyReleaseTests.test_extra_generation_refuses) ... ok
+test_invalid_numeric_artifacts_refuse (test_verify_release.VerifyReleaseTests.test_invalid_numeric_artifacts_refuse) ... ok
+test_manifest_has_one_well_formed_record_per_path (test_verify_release.VerifyReleaseTests.test_manifest_has_one_well_formed_record_per_path) ... ok
+test_policy_snapshots_must_match_parent_content (test_verify_release.VerifyReleaseTests.test_policy_snapshots_must_match_parent_content) ... ok
+test_public_snapshot_and_pin (test_verify_release.VerifyReleaseTests.test_public_snapshot_and_pin) ... ok
+test_research_policy_budget_schema (test_verify_release.VerifyReleaseTests.test_research_policy_budget_schema) ... ok
+
+======================================================================
+ERROR: test_F15_invented_generation (test_authenticate.Forgeries.test_F15_invented_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/pub/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/pub', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F15_invented_generation_committed (test_authenticate.Forgeries.test_F15_invented_generation_committed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/pub/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/pub', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F19_commit_message_forged (test_authenticate.Forgeries.test_F19_commit_message_forged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/pub/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/pub', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F20_evidence_list_edited (test_authenticate.Forgeries.test_F20_evidence_list_edited)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/pub/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/pub', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F23_protocol_evidence_edited (test_authenticate.Forgeries.test_F23_protocol_evidence_edited)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/pub/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/pub', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F25_code_and_tamper_test_edited (test_authenticate.Forgeries.test_F25_code_and_tamper_test_edited)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/pub/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/pub', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F26_rerun_neutered (test_authenticate.Forgeries.test_F26_rerun_neutered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/pub/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/pub', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F28_empty_generation_folder (test_authenticate.Forgeries.test_F28_empty_generation_folder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/pub/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/pub', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F39_nested__git_folder (test_authenticate.Forgeries.test_F39_nested__git_folder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/pub/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/pub', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F41_quick_verify_sh_replaced (test_authenticate.Forgeries.test_F41_quick_verify_sh_replaced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/pub/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/pub', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F47_assume-unchanged (test_authenticate.Forgeries.test_F47_assume-unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/pub/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/pub', '<tmp>']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_F48_skip-worktree (test_authenticate.Forgeries.test_F48_skip-worktree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/pub/verification/test_authenticate.py", line 63, in setUp
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(self.r)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '-q', '--no-hardlinks', '<tmp>/pub', '<tmp>']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 32 tests in 8.113s
+
+FAILED (errors=12)

@@ -1,5 +1,5 @@
 diff --git a/.github/workflows/evidence-registry-validation.yml b/.github/workflows/evidence-registry-validation.yml
-index 3c012f5..9d9ab51 100644
+index 3c012f51adaed562d4bcb5b464e40aaea1533b29..9d9ab5110d36fa8e50f026fe3b086dfa169ce022 100644
 --- a/.github/workflows/evidence-registry-validation.yml
 +++ b/.github/workflows/evidence-registry-validation.yml
 @@ -9,11 +9,28 @@ jobs:
@@ -32,7 +32,7 @@ index 3c012f5..9d9ab51 100644
          run: python3 verification/research/reproduce_stats.py
        - name: Run offline verifier
 diff --git a/.github/workflows/release-evidence.yml b/.github/workflows/release-evidence.yml
-index 4516251..e851495 100644
+index 45162519562bb132dc0cc5dd37bf57909cf491c2..e8514953eceba4f614f4d3cd0a177e931d5391a3 100644
 --- a/.github/workflows/release-evidence.yml
 +++ b/.github/workflows/release-evidence.yml
 @@ -20,7 +20,7 @@ jobs:
@@ -45,7 +45,7 @@ index 4516251..e851495 100644
        - name: Quick verify, forgeries and both campaigns run again
          run: bash quick_verify.sh --commit "$(git rev-parse HEAD)"
 diff --git a/evidence/GITHUB_WIDE_RSI_X_PUBLICATION_REPORT.md b/evidence/GITHUB_WIDE_RSI_X_PUBLICATION_REPORT.md
-index fcbaead..f332098 100644
+index fcbaead3cfdcbf08f8a09754ea9125464d6058dc..f33209831d32a278970d9fe7d1eacc42958c9161 100644
 --- a/evidence/GITHUB_WIDE_RSI_X_PUBLICATION_REPORT.md
 +++ b/evidence/GITHUB_WIDE_RSI_X_PUBLICATION_REPORT.md
 @@ -1,34 +1,33 @@
@@ -114,7 +114,7 @@ index fcbaead..f332098 100644
 +been performed.
 diff --git a/evidence/RSI_X_STAGE20_24_INDEX.md b/evidence/RSI_X_STAGE20_24_INDEX.md
 new file mode 100644
-index 0000000..426cf34
+index 0000000000000000000000000000000000000000..426cf34867e628acc30b147b4b2deb9cb24b0b9b
 --- /dev/null
 +++ b/evidence/RSI_X_STAGE20_24_INDEX.md
 @@ -0,0 +1,24 @@
@@ -143,7 +143,7 @@ index 0000000..426cf34
 +RSI. Historical observations, preregistrations, and negative findings
 +remain unchanged.
 diff --git a/evidence/claim_registry.json b/evidence/claim_registry.json
-index 05424ee..721790c 100644
+index 05424eeb486088287a03244e6913d63c4587ce27..721790c31ffb8f31f5a88b04d4811770870cdcf5 100644
 --- a/evidence/claim_registry.json
 +++ b/evidence/claim_registry.json
 @@ -45,16 +45,16 @@
@@ -247,7 +247,7 @@ index 05424ee..721790c 100644
        "verification_level": "L2",
 diff --git a/evidence/github_repository_inventory.json b/evidence/github_repository_inventory.json
 new file mode 100644
-index 0000000..6f06007
+index 0000000000000000000000000000000000000000..6f06007ec2738b73f833c798d50612237abbaaf1
 --- /dev/null
 +++ b/evidence/github_repository_inventory.json
 @@ -0,0 +1,153 @@
@@ -405,7 +405,7 @@ index 0000000..6f06007
 +  ]
 +}
 diff --git a/evidence/github_wide_publication_ledger.json b/evidence/github_wide_publication_ledger.json
-index 4bf9bd8..6435896 100644
+index 4bf9bd8c0d27edfab51ad779ca746b9dd29832c9..643589610c5208e95bfa02819a1a72c9d38dc2c2 100644
 --- a/evidence/github_wide_publication_ledger.json
 +++ b/evidence/github_wide_publication_ledger.json
 @@ -1,69 +1,189 @@
@@ -649,7 +649,7 @@ index 4bf9bd8..6435896 100644
 +  ]
  }
 diff --git a/evidence/investor_evidence_manifest.json b/evidence/investor_evidence_manifest.json
-index 870c82e..c89a495 100644
+index 870c82e60fee8968699712cd2e10ce6d580deedb..c89a49569cf445974ac257ffe2e781b2a0c1920f 100644
 --- a/evidence/investor_evidence_manifest.json
 +++ b/evidence/investor_evidence_manifest.json
 @@ -13,7 +13,7 @@
@@ -694,7 +694,7 @@ index 870c82e..c89a495 100644
    },
    "limitations": [
 diff --git a/evidence/validate_registry.py b/evidence/validate_registry.py
-index 68f541f..4e37ed7 100755
+index 68f541f462772d6606ec0e92c62ffdfefa298acf..4e37ed711144e60f147a638652d2f2475df46e25 100755
 --- a/evidence/validate_registry.py
 +++ b/evidence/validate_registry.py
 @@ -3,20 +3,41 @@
@@ -789,7 +789,7 @@ index 68f541f..4e37ed7 100755
          ok(f"manifest.{name}.exists", p.exists(), item['artifact_path'])
          if p.exists():
 diff --git a/improver/evaluation_engine/evaluator.py b/improver/evaluation_engine/evaluator.py
-index ee94c1f..cfcf119 100644
+index ee94c1f30b269d7eb5a83de0a46f2229e1d054fb..cfcf119df09f0f59d014f008b54b11d2ce1f15e0 100644
 --- a/improver/evaluation_engine/evaluator.py
 +++ b/improver/evaluation_engine/evaluator.py
 @@ -5,10 +5,10 @@ A mechanism is a dict describing a search strategy; the solver uses it to pick a
@@ -1097,7 +1097,7 @@ index ee94c1f..cfcf119 100644
              best, best_score = cand, sc
      for cand in pool_fixed:
 diff --git a/improver/evaluation_engine/security_profile.py b/improver/evaluation_engine/security_profile.py
-index 9226111..35b57f1 100644
+index 9226111b47e41e8349d8a6b6dac2bfd1d42aa6be..35b57f1818e7db81bc897c23c1b244afc5f697cf 100644
 --- a/improver/evaluation_engine/security_profile.py
 +++ b/improver/evaluation_engine/security_profile.py
 @@ -9,6 +9,9 @@ from typing import Any, Dict, Optional
@@ -1129,7 +1129,7 @@ index 9226111..35b57f1 100644
 +    receipt_hash = sha256_obj(body)
 +    return {**body, "receipt_hash": receipt_hash, "signature": sign_receipt_hash(receipt_hash)}
 diff --git a/improver/invention_engine/invent.py b/improver/invention_engine/invent.py
-index e904b73..0247a62 100644
+index e904b73a7457282673c88674ed1578621ef00a33..0247a62e9a20e2bf3ac8de6368e616124728d47a 100644
 --- a/improver/invention_engine/invent.py
 +++ b/improver/invention_engine/invent.py
 @@ -115,7 +115,7 @@ def choose_arm(n_arms, budget, pull, rng):
@@ -1143,7 +1143,7 @@ index e904b73..0247a62 100644
  
 diff --git a/improver/invention_engine/isolation.py b/improver/invention_engine/isolation.py
 new file mode 100644
-index 0000000..34597cb
+index 0000000000000000000000000000000000000000..34597cbeb390fed6c0b634c5f12302d4c8da952d
 --- /dev/null
 +++ b/improver/invention_engine/isolation.py
 @@ -0,0 +1,149 @@
@@ -1298,7 +1298,7 @@ index 0000000..34597cb
 +        raise IsolationError("runtime_evidence_missing") from exc
 diff --git a/improver/invention_engine/launch.py b/improver/invention_engine/launch.py
 new file mode 100644
-index 0000000..a487a27
+index 0000000000000000000000000000000000000000..a487a27046bad521e0c64bd9a9612195c90d6f9c
 --- /dev/null
 +++ b/improver/invention_engine/launch.py
 @@ -0,0 +1,272 @@
@@ -1575,7 +1575,7 @@ index 0000000..a487a27
 +        proc.stdin.close()
 +        proc.stdout.close()
 diff --git a/improver/invention_engine/sandbox.py b/improver/invention_engine/sandbox.py
-index cb7e0c3..cb8a10b 100644
+index cb7e0c30b0e9b97682b1fd55c239b02df4c4cbce..cb8a10b50b69170978fbca0dd1cd01932cbd2c2f 100644
 --- a/improver/invention_engine/sandbox.py
 +++ b/improver/invention_engine/sandbox.py
 @@ -220,32 +220,11 @@ def _ast_check(code: str) -> ast.AST:
@@ -1622,7 +1622,7 @@ index cb7e0c3..cb8a10b 100644
          if use_alarm:
              if hasattr(signal, "setitimer"):
 diff --git a/improver/invention_engine/worker.py b/improver/invention_engine/worker.py
-index 6e9a37d..734fe6d 100755
+index 6e9a37d0f1605cb2639bd9d364a66f8b510e8eb7..734fe6d7a4c7f0389066d22e7efbbcbde91fbe90 100755
 --- a/improver/invention_engine/worker.py
 +++ b/improver/invention_engine/worker.py
 @@ -7,12 +7,10 @@ No ambient secrets, bounded resources, no network access by policy/env, fail clo
@@ -1887,7 +1887,7 @@ index 6e9a37d..734fe6d 100755
  
  
 diff --git a/quick_verify.sh b/quick_verify.sh
-index d1156a2..5668093 100755
+index d1156a2b843c25d56a120201b9842e802a29da98..5668093fecbdf67048179de37b02ecd4ace9157b 100755
 --- a/quick_verify.sh
 +++ b/quick_verify.sh
 @@ -7,7 +7,7 @@ umask 077
@@ -1900,7 +1900,7 @@ index d1156a2..5668093 100755
    if [ "$1" = --expected-manifest-sha256 ]; then pin=${2:-missing}; shift; [ $# -gt 0 ] && shift; else args+=("$1"); shift; fi
  done
 diff --git a/run_rsix.py b/run_rsix.py
-index 070d118..7311711 100755
+index 070d118615870a0c578653076453aa1d86441818..7311711a8c14ae4c9c3c302d88df9bf3f0985b8e 100755
 --- a/run_rsix.py
 +++ b/run_rsix.py
 @@ -8,6 +8,7 @@ Honesty: constructed tasks, small scale, no external model calls. Claims scoped.
@@ -2217,7 +2217,7 @@ index 070d118..7311711 100755
          "note":"Transfer uses unseen split and different oracle budget (24 vs 16). Constructed tasks; not real-world transfer.",
          "g_scores":transfer,"random_control_mean":mean(rand_transfer),"random_control_per_seed":rand_transfer,
 diff --git a/verification/SHA256SUMS.txt b/verification/SHA256SUMS.txt
-index da5c59a..d4e758c 100644
+index da5c59aebc27f4456abb16fae13d691735ef6dae..d4e758c08597853eb3256fbe225bcd3a770d7d89 100644
 --- a/verification/SHA256SUMS.txt
 +++ b/verification/SHA256SUMS.txt
 @@ -1,17 +1,19 @@
@@ -2300,7 +2300,7 @@ index da5c59a..d4e758c 100644
  3d6f56dbf42f6df7563129554dd2d181f668a864699bb32cc279e115b18dc73d  verification/test_verify_release.py
  937145c5615a78c7335e290647f503283addfd4448f1ddc87270e26c4eceb2fd  verification/verify_release.py
 diff --git a/verification/receipt_verifier.py b/verification/receipt_verifier.py
-index d8273b7..85676c9 100644
+index d8273b71be4bca73a1c775585582ff295b4cee11..85676c93a350475922a1049d91000344a3c1b60c 100644
 --- a/verification/receipt_verifier.py
 +++ b/verification/receipt_verifier.py
 @@ -1,76 +1,251 @@
@@ -2620,7 +2620,7 @@ index d8273b7..85676c9 100644
      raise SystemExit(main())
 diff --git a/verification/stage20_24/README.md b/verification/stage20_24/README.md
 new file mode 100644
-index 0000000..dcb6784
+index 0000000000000000000000000000000000000000..dcb67846d9d72646ea32551cb0acbf3fe16e8b87
 --- /dev/null
 +++ b/verification/stage20_24/README.md
 @@ -0,0 +1,120 @@
@@ -2746,7 +2746,7 @@ index 0000000..dcb6784
 +**NOT ESTABLISHED**.
 diff --git a/verification/stage20_24/evidence_inventory.json b/verification/stage20_24/evidence_inventory.json
 new file mode 100644
-index 0000000..ba7379a
+index 0000000000000000000000000000000000000000..ba7379a82e77f269435b928de98ebd1acfde8e81
 --- /dev/null
 +++ b/verification/stage20_24/evidence_inventory.json
 @@ -0,0 +1,149 @@
@@ -2901,7 +2901,7 @@ index 0000000..ba7379a
 +}
 diff --git a/verification/stage20_24/profiles.json b/verification/stage20_24/profiles.json
 new file mode 100644
-index 0000000..383b396
+index 0000000000000000000000000000000000000000..383b396a0d6b9a451fbe677b6348be3e32a84197
 --- /dev/null
 +++ b/verification/stage20_24/profiles.json
 @@ -0,0 +1,15 @@
@@ -2922,7 +2922,7 @@ index 0000000..383b396
 +}
 diff --git a/verification/stage20_24/reproduce.py b/verification/stage20_24/reproduce.py
 new file mode 100644
-index 0000000..573d4a6
+index 0000000000000000000000000000000000000000..573d4a6cf019b321f1e831994895c2378388d68e
 --- /dev/null
 +++ b/verification/stage20_24/reproduce.py
 @@ -0,0 +1,265 @@
@@ -3193,7 +3193,7 @@ index 0000000..573d4a6
 +    raise SystemExit(main())
 diff --git a/verification/stage20_24/results/SHA256SUMS b/verification/stage20_24/results/SHA256SUMS
 new file mode 100644
-index 0000000..a11cf78
+index 0000000000000000000000000000000000000000..a11cf7866e450f8ded073abccd9aae0e20eedf88
 --- /dev/null
 +++ b/verification/stage20_24/results/SHA256SUMS
 @@ -0,0 +1,4 @@
@@ -3203,35 +3203,35 @@ index 0000000..a11cf78
 +522e44e39ca5a44cc64eff50452272d3d619b99bcf272a5301bad20aaa0dc6a1  results.json
 diff --git a/verification/stage20_24/results/bundle.json b/verification/stage20_24/results/bundle.json
 new file mode 100644
-index 0000000..857c41f
+index 0000000000000000000000000000000000000000..857c41f8c01f5eae1c8515bfe91da25c700f11ce
 --- /dev/null
 +++ b/verification/stage20_24/results/bundle.json
 @@ -0,0 +1 @@
 +{"entries":[{"receipt":{"adoption":null,"candidate":{"code_sha256":"9aff3c341fc6c2158e394371f01f69d1daa82678f50062591b1d66a435d71711","id":"stage20.23"},"execution":{"authorization":{"request_sha256":"4dc9cb2235ea37d97972355296f2d895b19dde56ba6fc4fdff0c859e1d3bf8d1","source":"trusted_local_callback"},"bubblewrap":"activated","created_at":"2026-12-24T21:52:14.134965+00:00","evaluator_commit":"d589dc76c09eac4165a23103ffacedc53150b41b","execution_policy":{"id":"rsix-local-execution-v1","sha256":"0ee62e322ad9096754788bfe0567d5709b49fa69aac4aae10cdb6eac269ff537"},"implementation":{"improver/evaluation_engine/evaluator.py":"becc073960ea60700a32b8ebb5e1cfdb36a760f6e994c3040d186f2b406bb335","improver/evaluation_engine/security_profile.py":"d4f09c100b7558027fd67ccfe93cce4d6b9c25af0661faefdefb814212fb74ba","improver/invention_engine/isolation.py":"9c585d084e3787025e82c17b2b2da266950625ca145621efef7646464997a289","improver/invention_engine/launch.py":"cdbc32c44c15a79293a10b88a35201f1da2661d9f339ba175fe8f0c690256b82","improver/invention_engine/sandbox.py":"7d822381928572056c90c32a69f902eb1956b90da90706863b2b457a75b47c15","improver/invention_engine/worker.py":"9d8817732d7a611c026df5568118981a9a01e9cb09057f2f2a366d1c6bccb3bd"},"outcome":"completed_before_deadline","parent_namespaces":{"mnt":"mnt:[4026531832]","net":"net:[4026531833]","pid":"pid:[4026531836]","user":"user:[4026531837]"},"profile":{"actual":"OS_ISOLATED_UNPRIVILEGED_SECCOMP","controls_established":["bubblewrap","namespaces","identity","read_only_mounts","no_extra_fds","no_new_privs","seccomp","resource_limits","bounded_protocol","timeout"],"controls_failed":[],"controls_required":["bubblewrap","namespaces","identity","read_only_mounts","no_extra_fds","no_new_privs","seccomp","resource_limits","bounded_protocol","timeout"],"rejection":null,"required":"OS_ISOLATED_UNPRIVILEGED_SECCOMP"},"receipt":{"candidate":"stage20.23","execution_id":"70ba1cad0d29f23f5d4f555bee164cf0","limits":{"RLIMIT_AS":[268435456,268435456],"RLIMIT_CORE":[0,0],"RLIMIT_CPU":[10,11],"RLIMIT_DATA":[268435456,268435456],"RLIMIT_FSIZE":[16777216,16777216],"RLIMIT_NOFILE":[64,64],"RLIMIT_NPROC":[64,64]},"request_sha256":"4dc9cb2235ea37d97972355296f2d895b19dde56ba6fc4fdff0c859e1d3bf8d1","required":"OS_ISOLATED_UNPRIVILEGED_SECCOMP","rows_sha256":"f853a1d42a437a9783128d4ffaa66bb65c90aebd25b63671dc1e74953cb632d8","runtime":{"cap_eff":"0000000000000000","extra_fds":[],"filters_after":1,"filters_before":0,"gid":65534,"groups":[],"kernel":"7.0.0-44-generic","level":"OS_ISOLATED_UNPRIVILEGED_SECCOMP","namespaces":{"mnt":"mnt:[4026533231]","net":"net:[4026533236]","pid":"pid:[4026533234]","user":"user:[4026533414]"},"no_new_privs":1,"open_errno":1,"pid":2,"policy":"rsix-linux-worker-v1","policy_classification":"deny_list_defense_in_depth","policy_sha256":"54b0fba130a8640ad82827c9dda3e7c3f1a2e00e9ed3c6e6af2f833f2b1f9e30","read_only_mounts":true,"seccomp_mode":2,"socket_errno":1,"uid":65534},"scope":"evaluation_only","source_sha256":"9aff3c341fc6c2158e394371f01f69d1daa82678f50062591b1d66a435d71711","status":"completed","version":1},"receipt_sha256":"62665ff8a54ffe039b053edd577fbf85aedb25de56b4360413962d3b4f22b28e","schema":"rsix-execution-v1","startup":{"limits":{"RLIMIT_AS":[268435456,268435456],"RLIMIT_CORE":[0,0],"RLIMIT_CPU":[10,11],"RLIMIT_DATA":[268435456,268435456],"RLIMIT_FSIZE":[16777216,16777216],"RLIMIT_NOFILE":[64,64],"RLIMIT_NPROC":[64,64]},"ready":1,"runtime":{"cap_eff":"0000000000000000","extra_fds":[],"filters_after":1,"filters_before":0,"gid":65534,"groups":[],"kernel":"7.0.0-44-generic","level":"OS_ISOLATED_UNPRIVILEGED_SECCOMP","namespaces":{"mnt":"mnt:[4026533231]","net":"net:[4026533236]","pid":"pid:[4026533234]","user":"user:[4026533414]"},"no_new_privs":1,"open_errno":1,"pid":2,"policy":"rsix-linux-worker-v1","policy_classification":"deny_list_defense_in_depth","policy_sha256":"54b0fba130a8640ad82827c9dda3e7c3f1a2e00e9ed3c6e6af2f833f2b1f9e30","read_only_mounts":true,"seccomp_mode":2,"socket_errno":1,"uid":65534}},"task_sha256":["8097dce78261adeec08540d196dce0e4d89323848f061690e2eb9250c8289841"],"wall_timeout_seconds":15,"worker_commit":"d589dc76c09eac4165a23103ffacedc53150b41b","worker_exit_status":0},"generation":"fixture-generation","parent_generation":"fixture-parent","profile_schema":"rsix.security_profile.v1","receipt_hash":"16c512a140f45bed9342f7daf76b9c5e70c1a66efb4770a6254f960c139a6520","receipt_id":"70ba1cad0d29f23f5d4f555bee164cf0","repository":"https://github.com/cainstudio/cain-42-rsi-x","result":{"rows":1,"rows_sha256":"f853a1d42a437a9783128d4ffaa66bb65c90aebd25b63671dc1e74953cb632d8"},"schema":"rsix.execution_receipt.v2","signature":{"mode":"local_hmac_sha256","status":"NOT_CONFIGURED","trust":"NOT_INDEPENDENT"},"tasks":[{"definition_sha256":"8097dce78261adeec08540d196dce0e4d89323848f061690e2eb9250c8289841","uid":"stage20.23-benign"}],"verifier":"rsix.receipt_verifier.v2"},"rows":[{"best":0.7,"budget":2,"choice":0,"domain":"MATH","normalized":1.0,"quality":0.7,"regret":0.0,"uid":"stage20.23-benign","used":1}]}],"schema":"rsix.execution_receipt.v2"}
 diff --git a/verification/stage20_24/results/expectations.json b/verification/stage20_24/results/expectations.json
 new file mode 100644
-index 0000000..81239a0
+index 0000000000000000000000000000000000000000..81239a091b4cae90808c04690dd1e9fb9f7f6e0b
 --- /dev/null
 +++ b/verification/stage20_24/results/expectations.json
 @@ -0,0 +1 @@
 +{"evaluator_commit":"d589dc76c09eac4165a23103ffacedc53150b41b","implementation":{"improver/evaluation_engine/evaluator.py":"becc073960ea60700a32b8ebb5e1cfdb36a760f6e994c3040d186f2b406bb335","improver/evaluation_engine/security_profile.py":"d4f09c100b7558027fd67ccfe93cce4d6b9c25af0661faefdefb814212fb74ba","improver/invention_engine/isolation.py":"9c585d084e3787025e82c17b2b2da266950625ca145621efef7646464997a289","improver/invention_engine/launch.py":"cdbc32c44c15a79293a10b88a35201f1da2661d9f339ba175fe8f0c690256b82","improver/invention_engine/sandbox.py":"7d822381928572056c90c32a69f902eb1956b90da90706863b2b457a75b47c15","improver/invention_engine/worker.py":"9d8817732d7a611c026df5568118981a9a01e9cb09057f2f2a366d1c6bccb3bd"},"policy":"rsix-linux-worker-v1","policy_sha256":"54b0fba130a8640ad82827c9dda3e7c3f1a2e00e9ed3c6e6af2f833f2b1f9e30","requests":[{"code":"def choose_arm(n_arms, budget, pull, rng):\n    pull(0)\n    return 0\n","execution_id":"70ba1cad0d29f23f5d4f555bee164cf0","generation":"fixture-generation","mechanism_id":"stage20.23","parent_generation":"fixture-parent","required":"OS_ISOLATED_UNPRIVILEGED_SECCOMP","seed":0,"tasks":[{"budget":2,"domain":"MATH","n":2,"noise":0.0,"qualities":[0.7,0.3],"uid":"stage20.23-benign"}],"timeout_s":2.0,"version":1}],"schema":"rsix.execution_receipt.v2","worker_commit":"d589dc76c09eac4165a23103ffacedc53150b41b"}
 diff --git a/verification/stage20_24/results/offline-verifier.json b/verification/stage20_24/results/offline-verifier.json
 new file mode 100644
-index 0000000..5d6f8c7
+index 0000000000000000000000000000000000000000..5d6f8c76df63d0056daed5e2b9af4cdc19de1ea2
 --- /dev/null
 +++ b/verification/stage20_24/results/offline-verifier.json
 @@ -0,0 +1 @@
 +{"external_trust_anchor": "NOT_ESTABLISHED", "independent_external_audit": false, "ok": true, "signature_verification": ["UNSIGNED"], "verified_receipts": 1}
 diff --git a/verification/stage20_24/results/results.json b/verification/stage20_24/results/results.json
 new file mode 100644
-index 0000000..3ad6034
+index 0000000000000000000000000000000000000000..3ad60341ef49986111d41e959eb63512100ce530
 --- /dev/null
 +++ b/verification/stage20_24/results/results.json
 @@ -0,0 +1 @@
 +{"cases":[{"actual":"evidence_fields","case":"missing_profile","expected":"evidence_fields","id":"20.24-R-01","ok":true,"status":"PASS"},{"actual":"profile","case":"profile_mismatch","expected":"profile","id":"20.24-R-02","ok":true,"status":"PASS"},{"actual":"runtime_fields","case":"missing_worker_identity","expected":"runtime_fields","id":"20.24-R-03","ok":true,"status":"PASS"},{"actual":"runtime_gid","case":"incorrect_uid_gid","expected":"runtime_gid","id":"20.24-R-04","ok":true,"status":"PASS"},{"actual":"runtime_fields","case":"missing_no_new_privs","expected":"runtime_fields","id":"20.24-R-05","ok":true,"status":"PASS"},{"actual":"runtime_fields","case":"missing_seccomp","expected":"runtime_fields","id":"20.24-R-06","ok":true,"status":"PASS"},{"actual":"runtime_policy_sha256","case":"wrong_seccomp_policy_hash","expected":"runtime_policy_sha256","id":"20.24-R-07","ok":true,"status":"PASS"},{"actual":"candidate_digest","case":"candidate_hash_substitution","expected":"candidate_digest","id":"20.24-R-08","ok":true,"status":"PASS"},{"actual":"task_digest","case":"task_hash_substitution","expected":"task_digest","id":"20.24-R-09","ok":true,"status":"PASS"},{"actual":"execution_policy","case":"policy_hash_substitution","expected":"execution_policy","id":"20.24-R-10","ok":true,"status":"PASS"},{"actual":"evaluator_commit","case":"evaluator_commit_substitution","expected":"evaluator_commit","id":"20.24-R-11","ok":true,"status":"PASS"},{"actual":"worker_commit","case":"worker_commit_substitution","expected":"worker_commit","id":"20.24-R-12","ok":true,"status":"PASS"},{"actual":"receipt_digest","case":"receipt_modification","expected":"receipt_digest","id":"20.24-R-13","ok":true,"status":"PASS"},{"actual":"duplicate_receipt_id","case":"receipt_replay","expected":"duplicate_receipt_id","id":"20.24-R-14","ok":true,"status":"PASS"},{"actual":"duplicate_expected_id","case":"duplicate_receipt_identifier","expected":"duplicate_expected_id","id":"20.24-R-15","ok":true,"status":"PASS"},{"actual":"profile","case":"missing_required_control","expected":"profile","id":"20.24-R-16","ok":true,"status":"PASS"},{"actual":"outcome","case":"false_isolation","expected":"outcome","id":"20.24-R-17","ok":true,"status":"PASS"},{"actual":"noncanonical_serialization","case":"malformed_canonical_serialization","expected":"noncanonical_serialization","id":"20.24-R-18","ok":true,"status":"PASS"},{"actual":"wrong_signing_key","case":"wrong_signing_key","expected":"wrong_signing_key","id":"20.24-R-19","ok":true,"status":"PASS"},{"actual":"invalid_signature","case":"invalid_signature","expected":"invalid_signature","id":"20.24-R-20","ok":true,"status":"PASS"},{"actual":"bubblewrap_unavailable","case":"bubblewrap_unavailable","expected":"bubblewrap_unavailable","id":"20.24-G-01","ok":true,"status":"PASS"},{"actual":"authorization_required","case":"authorization_denied","expected":"authorization_required","id":"20.24-G-02","ok":true,"status":"PASS"},{"actual":"isolation_downgrade_refused","case":"invalid_profile","expected":"isolation_downgrade_refused","id":"20.24-G-03","ok":true,"status":"PASS"},{"actual":"worker_namespaces","case":"worker_namespaces","expected":"worker_namespaces","id":"20.24-G-04","ok":true,"status":"PASS"},{"actual":"worker_identity","case":"worker_identity","expected":"worker_identity","id":"20.24-G-05","ok":true,"status":"PASS"},{"actual":"seccomp_library_unavailable","case":"seccomp_library_unavailable","expected":"seccomp_library_unavailable","id":"20.24-G-06","ok":true,"status":"PASS"},{"actual":"seccomp_installation","case":"seccomp_installation","expected":"seccomp_installation","id":"20.24-G-07","ok":true,"status":"PASS"},{"actual":"worker_resource_limits","case":"worker_resource_limits","expected":"worker_resource_limits","id":"20.24-G-08","ok":true,"status":"PASS"},{"actual":"worker_initialization","case":"worker_initialization","expected":"worker_initialization","id":"20.24-G-09","ok":true,"status":"PASS"},{"actual":"worker_closed","case":"worker_closed","expected":"worker_closed","id":"20.24-G-10","ok":true,"status":"PASS"},{"actual":"worker_timeout","case":"worker_timeout","expected":"worker_timeout","id":"20.24-G-11","ok":true,"status":"PASS"},{"actual":"worker_malformed_frame","case":"worker_malformed_frame","expected":"worker_malformed_frame","id":"20.24-G-12","ok":true,"status":"PASS"},{"actual":"receipt_generation_failed","case":"receipt_failure","expected":"receipt_generation_failed","id":"20.24-G-13","ok":true,"status":"PASS"}],"commit":"d589dc76c09eac4165a23103ffacedc53150b41b","gate_cases":13,"legacy_56":"ARCHIVED_ONLY_NOT_RERUN","passed":33,"receipt_cases":20,"runtime":"ESTABLISHED","total":33}
 diff --git a/verification/test_campaign_governance.py b/verification/test_campaign_governance.py
 new file mode 100644
-index 0000000..a805f62
+index 0000000000000000000000000000000000000000..a805f62b09522999ef8caf9effb11d169af6459f
 --- /dev/null
 +++ b/verification/test_campaign_governance.py
 @@ -0,0 +1,81 @@
@@ -3318,7 +3318,7 @@ index 0000000..a805f62
 +                    self.assertEqual(result["mechanism"], run_rsix.BASELINE_MECHANISM)
 diff --git a/verification/test_claim_registry.py b/verification/test_claim_registry.py
 new file mode 100644
-index 0000000..b36859d
+index 0000000000000000000000000000000000000000..b36859dbbcef806b797a1b83f3287fc8b3ef3c05
 --- /dev/null
 +++ b/verification/test_claim_registry.py
 @@ -0,0 +1,33 @@

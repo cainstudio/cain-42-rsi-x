@@ -1,0 +1,30 @@
+=== Running G1 ===
+Traceback (most recent call last):
+  File "<clone>/run_rsix.py", line 801, in <module>
+    run_all(out)
+    ~~~~~~~^^^^^
+  File "<clone>/run_rsix.py", line 409, in run_all
+    r = run_generation(gen, mech, policy, salt, outdir, seeds, discovery_seeds)
+  File "<clone>/run_rsix.py", line 197, in run_generation
+    _eval_cand(cand)
+    ~~~~~~~~~~^^^^^^
+  File "<clone>/run_rsix.py", line 171, in _eval_cand
+    auth = issue_local_dev_authorization(
+        ledger=ledger,
+    ...<8 lines>...
+        parent_generation=gen-1 if gen > 0 else None,
+    )
+  File "<clone>/improver/governance/authorization.py", line 519, in issue_local_dev_authorization
+    auth = issue_authorization(
+        issued_by=issued_by,
+    ...<9 lines>...
+        ttl_seconds=ttl_seconds,
+    )
+  File "<clone>/improver/governance/authorization.py", line 129, in issue_authorization
+    return _validate_shape(body)
+  File "<clone>/improver/governance/authorization.py", line 74, in _validate_shape
+    _require(isinstance(scope.get(k), str) and scope.get(k), f"bad:scope.{k}")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<clone>/improver/governance/authorization.py", line 49, in _require
+    raise AuthorizationError(msg)
+improver.governance.authorization.AuthorizationError: bad:scope.commit

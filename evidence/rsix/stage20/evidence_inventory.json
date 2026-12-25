@@ -1,267 +1,2009 @@
 {
-  "schema": "rsix.stage20.evidence_inventory.v1",
-  "total_artifacts": 36,
-  "by_status": {
-    "PUBLISHED": 25,
-    "PUBLISHED_AS_PRESERVED_CHECKPOINT": 11
-  },
-  "by_claim": {
-    "IMPLEMENTED/TESTED/CI-CONFIRMED": 19,
-    "NOT_INTEGRATED": 11,
-    "PUBLICATION_EVIDENCE": 6
-  },
-  "artifacts": [
-    {
-      "path": "improver/evaluation_engine/security_profile.py",
-      "sha256": "29c77826ea0baba98db445ce3baa0cbeb14184b465629df83ffa8ab235eec87c",
-      "type": "source",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "improver/evaluation_engine/evaluator.py",
-      "sha256": "190dea1086c0acb959b750a232f3bcb90751f3150ce3fbfe74355ef292d7853e",
-      "type": "source",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "verification/receipt_verifier.py",
-      "sha256": "e74379b2816eca0254fdae902966f75f1235bde32a5216799e32bb1d13926e23",
-      "type": "source",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "evidence/schemas/rsix.execution_receipt.v1.schema.json",
-      "sha256": "7620d9104500366d98d2a120886d62b555c93182be1643c8f562726848e857ec",
-      "type": "schema",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "tests/receipts/test_execution_receipts.py",
-      "sha256": "3831f12512890d4af6f6ff1efc9816fd9163aa94422464992a91adfbefee4b38",
-      "type": "test",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "tests/adversarial/test_sandbox.py",
-      "sha256": "b0cc44fac5df95e7759c0054ca8b93afb19522766bedbc49cbdb52647ac8ad23",
-      "type": "test",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "tests/isolation/test_isolation_gate.py",
-      "sha256": "bb950f87c3884165a75ba0c808180266edd77057590b8ff789d9d1c598215479",
-      "type": "test",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "tests/governance/test_adoption_integrity.py",
-      "sha256": "08b472b9a4bd6110a1381088e1aeb89856c01a795370b07980851b83490dc65e",
-      "type": "test",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "SECURITY_THREAT_MODEL.md",
-      "sha256": "91c17b5d48bac135ae4b243ffd9b5acedd1ac6b6a8eea557925736dd58e1756b",
-      "type": "doc",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "SECURITY_CONTROLS.md",
-      "sha256": "20a10a7cb9aeeb43da2a51272633ff556bb6eb647cb048244a95611fee575b36",
-      "type": "doc",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "GOVERNANCE_MODEL.md",
-      "sha256": "e752617fe7efa1d59b3d8becc1fe63db0b9d14b44878022ba9a1e696bafbf343",
-      "type": "doc",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "RSIX_IMPROVEMENT_MODEL.md",
-      "sha256": "8a8e54870f1e89ecc402abfff69e260cd1a2b63a58c2b0f9ea805f78a3592a24",
-      "type": "doc",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "LIMITATIONS.md",
-      "sha256": "4036486473d0bee594a96ff6248db35f9e2d8c29188d7ebcdef1a46fe87404f5",
-      "type": "doc",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "reproduction/VERIFY_INCREMENT.md",
-      "sha256": "ad3805f67708c454e22f9d210983fb15ab9f3e5a6e1c02df702dc6135d261524",
-      "type": "doc",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "improver/governance/authorization.py",
-      "sha256": "554ccb2208599d88ada5664f840746c6019c02d1f94133956cc8be855c86ed5f",
-      "type": "source",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "improver/governance/__init__.py",
-      "sha256": "fd4f610d11fb60232da0c1750fee26244166d3174009aca5b976cfbcdb9db36e",
-      "type": "source",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "tests/authorization/test_authorization.py",
-      "sha256": "14f0ca083970cd51f3613222062ff096a68b3e7cbcbb6ec0be61793baa7e9c85",
-      "type": "test",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "tests/receipts/test_receipt_replay.py",
-      "sha256": "6e04e52f29c8eb065bfd351751960c77e904f826625a9e50d591f0e2ae7b4f75",
-      "type": "test",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "run_rsix.py",
-      "sha256": "73adae1390c4a497736ad37e73efc73a96fcd3eb07a620da20631eb135f71e98",
-      "type": "source",
-      "claim": "IMPLEMENTED/TESTED/CI-CONFIRMED",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "evidence/rsix/stage20/stage20.24-checkpoint/rsix-stage20-24-governance.bundle",
-      "sha256": "e6f7f69eee318a74f8f86cb71fdd443f56c248836aa7eb1f3a9a718d00c43d83",
-      "type": "git-bundle",
-      "claim": "NOT_INTEGRATED",
-      "publication_status": "PUBLISHED_AS_PRESERVED_CHECKPOINT"
-    },
-    {
-      "path": "evidence/rsix/stage20/stage20.24-checkpoint/checkpoint_vs_4bdea26.patch",
-      "sha256": "ecc566b7e3b689b7dda7ed239cc463368e3f351bd90e98b8d3fb9f6e5dba1f10",
-      "type": "patch",
-      "claim": "NOT_INTEGRATED",
-      "publication_status": "PUBLISHED_AS_PRESERVED_CHECKPOINT"
-    },
-    {
-      "path": "evidence/rsix/stage20/stage20.24-checkpoint/checkpoint_diff_stat.txt",
-      "sha256": "9fc4c25525dd47bcb70500f9478bb17590fdc1a697c756393cc346d2e13dacc5",
-      "type": "doc",
-      "claim": "NOT_INTEGRATED",
-      "publication_status": "PUBLISHED_AS_PRESERVED_CHECKPOINT"
-    },
-    {
-      "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw_results/campaign-bundle.json",
-      "sha256": "759efaa97a331e31100797371c977f75d655b48e669af4f07f5caf24c34c2247",
-      "type": "raw-result",
-      "claim": "NOT_INTEGRATED",
-      "publication_status": "PUBLISHED_AS_PRESERVED_CHECKPOINT"
-    },
-    {
-      "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw_results/campaign-verifier.json",
-      "sha256": "98e416ba5746ec3f8dac3657dcaff82f5d8e5c51d3faf40d174d5bf12bd4e6c6",
-      "type": "raw-result",
-      "claim": "NOT_INTEGRATED",
-      "publication_status": "PUBLISHED_AS_PRESERVED_CHECKPOINT"
-    },
-    {
-      "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw_results/campaign-expectations.json",
-      "sha256": "b3d0a34f125a03c57a55fe9d81bb93289de048334b180089085dbaec60c96a12",
-      "type": "raw-result",
-      "claim": "NOT_INTEGRATED",
-      "publication_status": "PUBLISHED_AS_PRESERVED_CHECKPOINT"
-    },
-    {
-      "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw_results/bundle.json",
-      "sha256": "c40d254b17f00a8579651a4589b1251d690e0bdfa8a6fe75719710238fd0f206",
-      "type": "raw-result",
-      "claim": "NOT_INTEGRATED",
-      "publication_status": "PUBLISHED_AS_PRESERVED_CHECKPOINT"
-    },
-    {
-      "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw_results/expectations.json",
-      "sha256": "171d4486e8bcfe25423fb5a1f5ed0d1b6fb8fbda9bfd90bc0a382bf51fcc6784",
-      "type": "raw-result",
-      "claim": "NOT_INTEGRATED",
-      "publication_status": "PUBLISHED_AS_PRESERVED_CHECKPOINT"
-    },
-    {
-      "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw_results/offline-verifier.json",
-      "sha256": "9fd98f9f3b1d15e60337a9867c7df93f8fa8712db34be2c4ad0cf415ed4c2f24",
-      "type": "raw-result",
-      "claim": "NOT_INTEGRATED",
-      "publication_status": "PUBLISHED_AS_PRESERVED_CHECKPOINT"
-    },
-    {
-      "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw_results/results.json",
-      "sha256": "b4d8b28aa8a9ad4c8520f39358e24bbe639a4cdfe7adbc508190add68484abd9",
-      "type": "raw-result",
-      "claim": "NOT_INTEGRATED",
-      "publication_status": "PUBLISHED_AS_PRESERVED_CHECKPOINT"
-    },
-    {
-      "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw_results/SHA256SUMS",
-      "sha256": "fe54dbadd64e8fcdf44a5615f7c71eb64c718d55e0dd528e6eca06e00a14000c",
-      "type": "raw-result",
-      "claim": "NOT_INTEGRATED",
-      "publication_status": "PUBLISHED_AS_PRESERVED_CHECKPOINT"
-    },
-    {
-      "path": "evidence/rsix/stage20/README.md",
-      "sha256": "77500d3319762dc0c17175a402a0f1d7b81726c000aba8316b7a4aca7e6c90f9",
-      "type": "doc",
-      "claim": "PUBLICATION_EVIDENCE",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "evidence/rsix/stage20/PUBLIC_EVIDENCE_RELEASE.md",
-      "sha256": "9677a0616a0776eb37c8114b61163ffe6080f333ccd787f720242df4455972d9",
-      "type": "doc",
-      "claim": "PUBLICATION_EVIDENCE",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "evidence/rsix/stage20/STAGE20_27_PUBLICATION_REPORT.md",
-      "sha256": "d91ca1d4ca798428fe1da404830fd2e400acb04c371dbcc5346691b344b92d17",
-      "type": "doc",
-      "claim": "PUBLICATION_EVIDENCE",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "evidence/rsix/stage20/INDEPENDENT_REVIEW_GUIDE.md",
-      "sha256": "e5bef6c9cdafcee5dbcc3b64f00ebd496715de25d18f78a770856ca916fb9940",
-      "type": "doc",
-      "claim": "PUBLICATION_EVIDENCE",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "evidence/rsix/stage20/evidence_manifest.json",
-      "sha256": "30f0dad29df285773c54e2ed8d8f031616da79687d40f109cbd9d374f59989a9",
-      "type": "manifest",
-      "claim": "PUBLICATION_EVIDENCE",
-      "publication_status": "PUBLISHED"
-    },
-    {
-      "path": "evidence/rsix/stage20/evidence_inventory.json",
-      "sha256": "063e07fa2cfa7ab2f4823c8d0c9780704d84f161957526915e2b438fdd27e9cb",
-      "type": "manifest",
-      "claim": "PUBLICATION_EVIDENCE",
-      "publication_status": "PUBLISHED"
-    }
+ "schema": "rsix.stage20_evidence_inventory.v1",
+ "repository": "https://github.com/cainstudio/cain-42-rsi-x",
+ "published_range": {
+  "base": "4bdea264adc3bfad0a2e7b965a0b6d9e672cc1a1",
+  "head": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+  "stage20_25_code": "a7b7138c70857d086fcf5979dae78f4119251309"
+ },
+ "checkpoint": {
+  "commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46",
+  "base": "4bdea264adc3bfad0a2e7b965a0b6d9e672cc1a1",
+  "integrated": false,
+  "bundle": "evidence/rsix/stage20/stage20.24-checkpoint/rsix-stage20-24-governance.bundle",
+  "patch": "evidence/rsix/stage20/stage20.24-checkpoint/checkpoint.patch",
+  "ref": "refs/heads/stage20.24-governance-checkpoint",
+  "changed_files": [
+   {
+    "status": "M",
+    "path": ".github/workflows/evidence-registry-validation.yml",
+    "blob": "9d9ab5110d36fa8e50f026fe3b086dfa169ce022",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "M",
+    "path": ".github/workflows/release-evidence.yml",
+    "blob": "e8514953eceba4f614f4d3cd0a177e931d5391a3",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "M",
+    "path": "evidence/GITHUB_WIDE_RSI_X_PUBLICATION_REPORT.md",
+    "blob": "f33209831d32a278970d9fe7d1eacc42958c9161",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "A",
+    "path": "evidence/RSI_X_STAGE20_24_INDEX.md",
+    "blob": "426cf34867e628acc30b147b4b2deb9cb24b0b9b",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "M",
+    "path": "evidence/claim_registry.json",
+    "blob": "721790c31ffb8f31f5a88b04d4811770870cdcf5",
+    "also_changed_on_published_branch": true
+   },
+   {
+    "status": "A",
+    "path": "evidence/github_repository_inventory.json",
+    "blob": "6f06007ec2738b73f833c798d50612237abbaaf1",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "M",
+    "path": "evidence/github_wide_publication_ledger.json",
+    "blob": "643589610c5208e95bfa02819a1a72c9d38dc2c2",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "M",
+    "path": "evidence/investor_evidence_manifest.json",
+    "blob": "c89a49569cf445974ac257ffe2e781b2a0c1920f",
+    "also_changed_on_published_branch": true
+   },
+   {
+    "status": "M",
+    "path": "evidence/validate_registry.py",
+    "blob": "4e37ed711144e60f147a638652d2f2475df46e25",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "M",
+    "path": "improver/evaluation_engine/evaluator.py",
+    "blob": "cfcf119df09f0f59d014f008b54b11d2ce1f15e0",
+    "also_changed_on_published_branch": true
+   },
+   {
+    "status": "M",
+    "path": "improver/evaluation_engine/security_profile.py",
+    "blob": "35b57f1818e7db81bc897c23c1b244afc5f697cf",
+    "also_changed_on_published_branch": true
+   },
+   {
+    "status": "M",
+    "path": "improver/invention_engine/invent.py",
+    "blob": "0247a62e9a20e2bf3ac8de6368e616124728d47a",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "A",
+    "path": "improver/invention_engine/isolation.py",
+    "blob": "34597cbeb390fed6c0b634c5f12302d4c8da952d",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "A",
+    "path": "improver/invention_engine/launch.py",
+    "blob": "a487a27046bad521e0c64bd9a9612195c90d6f9c",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "M",
+    "path": "improver/invention_engine/sandbox.py",
+    "blob": "cb8a10b50b69170978fbca0dd1cd01932cbd2c2f",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "M",
+    "path": "improver/invention_engine/worker.py",
+    "blob": "734fe6d7a4c7f0389066d22e7efbbcbde91fbe90",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "M",
+    "path": "quick_verify.sh",
+    "blob": "5668093fecbdf67048179de37b02ecd4ace9157b",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "M",
+    "path": "run_rsix.py",
+    "blob": "7311711a8c14ae4c9c3c302d88df9bf3f0985b8e",
+    "also_changed_on_published_branch": true
+   },
+   {
+    "status": "M",
+    "path": "verification/SHA256SUMS.txt",
+    "blob": "d4e758c08597853eb3256fbe225bcd3a770d7d89",
+    "also_changed_on_published_branch": true
+   },
+   {
+    "status": "M",
+    "path": "verification/receipt_verifier.py",
+    "blob": "85676c93a350475922a1049d91000344a3c1b60c",
+    "also_changed_on_published_branch": true
+   },
+   {
+    "status": "A",
+    "path": "verification/stage20_24/README.md",
+    "blob": "dcb67846d9d72646ea32551cb0acbf3fe16e8b87",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "A",
+    "path": "verification/stage20_24/evidence_inventory.json",
+    "blob": "ba7379a82e77f269435b928de98ebd1acfde8e81",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "A",
+    "path": "verification/stage20_24/profiles.json",
+    "blob": "383b396a0d6b9a451fbe677b6348be3e32a84197",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "A",
+    "path": "verification/stage20_24/reproduce.py",
+    "blob": "573d4a6cf019b321f1e831994895c2378388d68e",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "A",
+    "path": "verification/stage20_24/results/SHA256SUMS",
+    "blob": "a11cf7866e450f8ded073abccd9aae0e20eedf88",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "A",
+    "path": "verification/stage20_24/results/bundle.json",
+    "blob": "857c41f8c01f5eae1c8515bfe91da25c700f11ce",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "A",
+    "path": "verification/stage20_24/results/expectations.json",
+    "blob": "81239a091b4cae90808c04690dd1e9fb9f7f6e0b",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "A",
+    "path": "verification/stage20_24/results/offline-verifier.json",
+    "blob": "5d6f8c76df63d0056daed5e2b9af4cdc19de1ea2",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "A",
+    "path": "verification/stage20_24/results/results.json",
+    "blob": "3ad60341ef49986111d41e959eb63512100ce530",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "A",
+    "path": "verification/test_campaign_governance.py",
+    "blob": "a805f62b09522999ef8caf9effb11d169af6459f",
+    "also_changed_on_published_branch": false
+   },
+   {
+    "status": "A",
+    "path": "verification/test_claim_registry.py",
+    "blob": "b36859dbbcef806b797a1b83f3287fc8b3ef3c05",
+    "also_changed_on_published_branch": false
+   }
   ]
+ },
+ "withheld": [
+  {
+   "what": "Session folder paths and temporary folder names in test logs",
+   "why": "Private to the machine",
+   "action": "Replaced by <clone> and <tmp>; nothing else was changed",
+   "original_kept": true
+  }
+ ],
+ "claim_boundaries": {
+  "AGI": "NOT ESTABLISHED",
+  "Scientific RSI": "NOT ESTABLISHED",
+  "Level E": "NOT ESTABLISHED",
+  "independent_scientific_replications": 0,
+  "independent_security_audit_of_this_increment": "NOT PERFORMED"
+ },
+ "artifact_count": 90,
+ "artifacts": [
+  {
+   "path": ".github/workflows/rsix-hardening-tests.yml",
+   "type": "workflow",
+   "sha256": "a795fa8d9c92ebc429b5f6dbbd83aa98086e6fedb8e88477321ed577ca5b6d38",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Published workflow",
+   "limitations": []
+  },
+  {
+   "path": "GOVERNANCE_MODEL.md",
+   "type": "document",
+   "sha256": "e752617fe7efa1d59b3d8becc1fe63db0b9d14b44878022ba9a1e696bafbf343",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Governance model",
+   "limitations": [
+    "Written for Stage 20.25: says no authorization object exists, which Stage 20.26 changed"
+   ]
+  },
+  {
+   "path": "LIMITATIONS.md",
+   "type": "document",
+   "sha256": "4036486473d0bee594a96ff6248db35f9e2d8c29188d7ebcdef1a46fe87404f5",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Published document",
+   "limitations": []
+  },
+  {
+   "path": "RSIX_IMPROVEMENT_MODEL.md",
+   "type": "document",
+   "sha256": "8a8e54870f1e89ecc402abfff69e260cd1a2b63a58c2b0f9ea805f78a3592a24",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Published document",
+   "limitations": []
+  },
+  {
+   "path": "SECURITY_CONTROLS.md",
+   "type": "document",
+   "sha256": "20a10a7cb9aeeb43da2a51272633ff556bb6eb647cb048244a95611fee575b36",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Published document",
+   "limitations": []
+  },
+  {
+   "path": "SECURITY_THREAT_MODEL.md",
+   "type": "document",
+   "sha256": "91c17b5d48bac135ae4b243ffd9b5acedd1ac6b6a8eea557925736dd58e1756b",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Published document",
+   "limitations": []
+  },
+  {
+   "path": "evidence/GITHUB_WIDE_PUBLICATION_REPORT.md",
+   "type": "document",
+   "sha256": "027fa22d7ded59c60aa593ffc791474e02cc3662ca57da9b387ae8689d28c334",
+   "commit": "10ec920d7132039892798e243811ff60fe21d0bd",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:41Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "PARTIAL"
+   ],
+   "claim": "Publication report",
+   "limitations": [
+    "Cites a commit that does not exist; see errata"
+   ]
+  },
+  {
+   "path": "evidence/baseline_inventory_2026-12-25.json",
+   "type": "data",
+   "sha256": "13860220f6f34d263e38555181505eb6bf06936275d9f2f2ce5e99cc88b375f8",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "PARTIAL"
+   ],
+   "claim": "Baseline record",
+   "limitations": [
+    "Cites a commit that does not exist; see errata",
+    "Time 00:00:00Z is a placeholder"
+   ]
+  },
+  {
+   "path": "evidence/claim_registry.json",
+   "type": "claim registry",
+   "sha256": "acbd9769cff6a910b8cbeb0e9b5475779e2685f2a180e5877c80d8cedd77c424",
+   "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+   "increment": "20.26",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:20:30Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "PARTIAL"
+   ],
+   "claim": "Claims bound to artifacts",
+   "limitations": [
+    "Two claims cited a commit that does not exist; corrected in this release"
+   ]
+  },
+  {
+   "path": "evidence/github_wide_publication_ledger_2026-12-25_increment.json",
+   "type": "data",
+   "sha256": "0ba58f3cd89a7d8ef9f34fc068d5f263273722e7821c44813c4bf2ed87d158d9",
+   "commit": "7cc90e49c95291f5cc4c564ccf2f785e3c3f3795",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:04:21Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "PARTIAL"
+   ],
+   "claim": "Publication ledger",
+   "limitations": [
+    "Cites a commit that does not exist; see errata",
+    "Final commit and CI still say pending"
+   ]
+  },
+  {
+   "path": "evidence/investor_evidence_manifest.json",
+   "type": "manifest",
+   "sha256": "4a4f089450b82706996d07251b4ba3234ed704fa3ace317bdad6bd84da44f7ba",
+   "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+   "increment": "20.26",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:20:30Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "PARTIAL"
+   ],
+   "claim": "Evidence manifest",
+   "limitations": [
+    "Had a placeholder instead of a commit; corrected in this release"
+   ]
+  },
+  {
+   "path": "evidence/schemas/rsix.execution_receipt.v1.schema.json",
+   "type": "schema",
+   "sha256": "7620d9104500366d98d2a120886d62b555c93182be1643c8f562726848e857ec",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Published schema",
+   "limitations": []
+  },
+  {
+   "path": "improver/evaluation_engine/evaluator.py",
+   "type": "source",
+   "sha256": "190dea1086c0acb959b750a232f3bcb90751f3150ce3fbfe74355ef292d7853e",
+   "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+   "increment": "20.26",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:20:30Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "IMPLEMENTED",
+    "TESTED",
+    "VERIFIED LOCALLY",
+    "PUBLISHED",
+    "PARTIAL"
+   ],
+   "claim": "Program evaluation asks for authorization",
+   "limitations": [
+    "Can be switched off by environment (probe 4)",
+    "solve_task bypasses it (probe 5)",
+    "Policy search refuses every program (probe 2)"
+   ]
+  },
+  {
+   "path": "improver/evaluation_engine/security_profile.py",
+   "type": "source",
+   "sha256": "29c77826ea0baba98db445ce3baa0cbeb14184b465629df83ffa8ab235eec87c",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "IMPLEMENTED",
+    "TESTED",
+    "VERIFIED LOCALLY",
+    "PUBLISHED",
+    "CI-CONFIRMED"
+   ],
+   "claim": "Receipts bind candidate, task, policy, controls and result by hash",
+   "limitations": [
+    "Unsigned by default",
+    "Task contents not bound (probe 8)"
+   ],
+   "ci": {
+    "head_sha": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+    "runs": {
+     "rsix-hardening-tests": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166171",
+     "evidence-registry-validation": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166118",
+     "verify-evidence": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166016"
+    }
+   }
+  },
+  {
+   "path": "improver/governance/__init__.py",
+   "type": "source",
+   "sha256": "fd4f610d11fb60232da0c1750fee26244166d3174009aca5b976cfbcdb9db36e",
+   "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+   "increment": "20.26",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:20:30Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Published source",
+   "limitations": []
+  },
+  {
+   "path": "improver/governance/authorization.py",
+   "type": "source",
+   "sha256": "554ccb2208599d88ada5664f840746c6019c02d1f94133956cc8be855c86ed5f",
+   "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+   "increment": "20.26",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:20:30Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "IMPLEMENTED",
+    "TESTED",
+    "VERIFIED LOCALLY",
+    "PUBLISHED"
+   ],
+   "claim": "Durable single-use local authorization ledger",
+   "limitations": [
+    "Local development only",
+    "Accepts unregistered authorizations (probe 3)",
+    "Its tests were not run by CI at this commit"
+   ]
+  },
+  {
+   "path": "reproduction/VERIFY_INCREMENT.md",
+   "type": "document",
+   "sha256": "ad3805f67708c454e22f9d210983fb15ab9f3e5a6e1c02df702dc6135d261524",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Published document",
+   "limitations": []
+  },
+  {
+   "path": "run_rsix.py",
+   "type": "source",
+   "sha256": "73adae1390c4a497736ad37e73efc73a96fcd3eb07a620da20631eb135f71e98",
+   "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+   "increment": "20.26",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:20:30Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "IMPLEMENTED",
+    "PUBLISHED",
+    "PARTIAL"
+   ],
+   "claim": "Adoption authorization hook",
+   "limitations": [
+    "A default full run stops with an error (probe 1)",
+    "Off by default (probe 7)",
+    "Issues its own execution approvals (probe 6)",
+    "No test covers the hook"
+   ]
+  },
+  {
+   "path": "tests/__init__.py",
+   "type": "test",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "TESTED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Tests pass",
+   "limitations": []
+  },
+  {
+   "path": "tests/adversarial/__init__.py",
+   "type": "test",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "TESTED",
+    "VERIFIED LOCALLY",
+    "CI-CONFIRMED"
+   ],
+   "claim": "Tests pass",
+   "limitations": [],
+   "ci": {
+    "head_sha": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+    "runs": {
+     "rsix-hardening-tests": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166171",
+     "evidence-registry-validation": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166118",
+     "verify-evidence": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166016"
+    }
+   }
+  },
+  {
+   "path": "tests/adversarial/test_sandbox.py",
+   "type": "test",
+   "sha256": "b0cc44fac5df95e7759c0054ca8b93afb19522766bedbc49cbdb52647ac8ad23",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "TESTED",
+    "VERIFIED LOCALLY",
+    "CI-CONFIRMED"
+   ],
+   "claim": "Tests pass",
+   "limitations": [],
+   "ci": {
+    "head_sha": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+    "runs": {
+     "rsix-hardening-tests": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166171",
+     "evidence-registry-validation": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166118",
+     "verify-evidence": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166016"
+    }
+   }
+  },
+  {
+   "path": "tests/authorization/__init__.py",
+   "type": "test",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+   "increment": "20.26",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:20:30Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "TESTED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Tests pass",
+   "limitations": [
+    "Not run by CI at this commit"
+   ]
+  },
+  {
+   "path": "tests/authorization/test_authorization.py",
+   "type": "test",
+   "sha256": "14f0ca083970cd51f3613222062ff096a68b3e7cbcbb6ec0be61793baa7e9c85",
+   "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+   "increment": "20.26",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:20:30Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "TESTED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Tests pass",
+   "limitations": [
+    "Not run by CI at this commit"
+   ]
+  },
+  {
+   "path": "tests/governance/__init__.py",
+   "type": "test",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "TESTED",
+    "VERIFIED LOCALLY",
+    "CI-CONFIRMED"
+   ],
+   "claim": "Tests pass",
+   "limitations": [],
+   "ci": {
+    "head_sha": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+    "runs": {
+     "rsix-hardening-tests": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166171",
+     "evidence-registry-validation": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166118",
+     "verify-evidence": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166016"
+    }
+   }
+  },
+  {
+   "path": "tests/governance/test_adoption_integrity.py",
+   "type": "test",
+   "sha256": "08b472b9a4bd6110a1381088e1aeb89856c01a795370b07980851b83490dc65e",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "TESTED",
+    "VERIFIED LOCALLY",
+    "CI-CONFIRMED"
+   ],
+   "claim": "Tests pass",
+   "limitations": [],
+   "ci": {
+    "head_sha": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+    "runs": {
+     "rsix-hardening-tests": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166171",
+     "evidence-registry-validation": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166118",
+     "verify-evidence": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166016"
+    }
+   }
+  },
+  {
+   "path": "tests/isolation/__init__.py",
+   "type": "test",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "TESTED",
+    "VERIFIED LOCALLY",
+    "CI-CONFIRMED"
+   ],
+   "claim": "Tests pass",
+   "limitations": [],
+   "ci": {
+    "head_sha": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+    "runs": {
+     "rsix-hardening-tests": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166171",
+     "evidence-registry-validation": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166118",
+     "verify-evidence": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166016"
+    }
+   }
+  },
+  {
+   "path": "tests/isolation/test_isolation_gate.py",
+   "type": "test",
+   "sha256": "bb950f87c3884165a75ba0c808180266edd77057590b8ff789d9d1c598215479",
+   "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+   "increment": "20.26",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:20:30Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "TESTED",
+    "VERIFIED LOCALLY",
+    "CI-CONFIRMED"
+   ],
+   "claim": "Tests pass",
+   "limitations": [],
+   "ci": {
+    "head_sha": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+    "runs": {
+     "rsix-hardening-tests": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166171",
+     "evidence-registry-validation": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166118",
+     "verify-evidence": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166016"
+    }
+   }
+  },
+  {
+   "path": "tests/receipts/__init__.py",
+   "type": "test",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "TESTED",
+    "VERIFIED LOCALLY",
+    "CI-CONFIRMED"
+   ],
+   "claim": "Tests pass",
+   "limitations": [],
+   "ci": {
+    "head_sha": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+    "runs": {
+     "rsix-hardening-tests": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166171",
+     "evidence-registry-validation": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166118",
+     "verify-evidence": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166016"
+    }
+   }
+  },
+  {
+   "path": "tests/receipts/test_execution_receipts.py",
+   "type": "test",
+   "sha256": "3831f12512890d4af6f6ff1efc9816fd9163aa94422464992a91adfbefee4b38",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "TESTED",
+    "VERIFIED LOCALLY",
+    "CI-CONFIRMED"
+   ],
+   "claim": "Tests pass",
+   "limitations": [],
+   "ci": {
+    "head_sha": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+    "runs": {
+     "rsix-hardening-tests": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166171",
+     "evidence-registry-validation": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166118",
+     "verify-evidence": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166016"
+    }
+   }
+  },
+  {
+   "path": "tests/receipts/test_receipt_replay.py",
+   "type": "test",
+   "sha256": "6e04e52f29c8eb065bfd351751960c77e904f826625a9e50d591f0e2ae7b4f75",
+   "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+   "increment": "20.26",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:20:30Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "TESTED",
+    "VERIFIED LOCALLY",
+    "CI-CONFIRMED"
+   ],
+   "claim": "Tests pass",
+   "limitations": [],
+   "ci": {
+    "head_sha": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+    "runs": {
+     "rsix-hardening-tests": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166171",
+     "evidence-registry-validation": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166118",
+     "verify-evidence": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166016"
+    }
+   }
+  },
+  {
+   "path": "tests/reproducibility/__init__.py",
+   "type": "test",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "TESTED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Tests pass",
+   "limitations": []
+  },
+  {
+   "path": "verification/SHA256SUMS.txt",
+   "type": "manifest",
+   "sha256": "9977b3c75242c125347ead5ef851196c172c589abae98d45e1553d5b7b9d9ec9",
+   "commit": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+   "increment": "20.26",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:20:30Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "PARTIAL"
+   ],
+   "claim": "File digests",
+   "limitations": [
+    "quick_verify.sh pinned an older digest, so quick_verify fails at this commit; corrected in this release"
+   ]
+  },
+  {
+   "path": "verification/receipt_verifier.py",
+   "type": "verifier",
+   "sha256": "e74379b2816eca0254fdae902966f75f1235bde32a5216799e32bb1d13926e23",
+   "commit": "a7b7138c70857d086fcf5979dae78f4119251309",
+   "increment": "20.25",
+   "source": "branch rsix-max-evolution-2026-12-25",
+   "evidence_date": "2026-12-25T03:01:22Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "IMPLEMENTED",
+    "TESTED",
+    "VERIFIED LOCALLY",
+    "PUBLISHED",
+    "CI-CONFIRMED"
+   ],
+   "claim": "Receipts can be checked without the evaluator",
+   "limitations": [
+    "Integrity only: a changed receipt with a recomputed hash passes unless signed"
+   ],
+   "ci": {
+    "head_sha": "304c6e0bbe0bea6692cedfe88f7a54e5c2112a97",
+    "runs": {
+     "rsix-hardening-tests": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166171",
+     "evidence-registry-validation": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166118",
+     "verify-evidence": "https://github.com/cainstudio/cain-42-rsi-x/actions/runs/51716166016"
+    }
+   }
+  },
+  {
+   "path": "evidence/rsix/stage20/ERRATA.md",
+   "type": "document",
+   "sha256": "9f0f98a9ee92ce0fb40b8d7cbd448689ccde924032ca70cc6347870ba7c89c82",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/INDEPENDENT_REVIEW_GUIDE.md",
+   "type": "document",
+   "sha256": "ff28bd837c6b496d9deb9e2bb4442d2b28954269600f632db5a9eb79dfea6449",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/PUBLIC_EVIDENCE_RELEASE.md",
+   "type": "document",
+   "sha256": "556118d3eca8558a47e10f0f9278b49f65c18dc6c80a918eb9f1bb1f495afa99",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/README.md",
+   "type": "document",
+   "sha256": "6560f64377d1570171ee637f96f2c3b30440d92b54ad5fe809e3d50028e1bd75",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/build_inventory.py",
+   "type": "tool",
+   "sha256": "119f99f23bb79e6a9c515c09125f26c4a76135cd94efe627e273671e74fb8345",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/README.md",
+   "type": "document",
+   "sha256": "368850dd48bec9a297e0cd23b00c142f82b8df2c88b71f374eae6c74f4cce5d7",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/checkpoint.patch",
+   "type": "patch",
+   "sha256": "df7cf807205eaef10701730c768da1f03ffdf8a0dc361f53781ecb35c8c47868",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/clean-clone-rerun-d021ae5/SHA256SUMS",
+   "type": "raw result",
+   "sha256": "33ffd3bf981529d916c25eabfbff91b87d6a2cd573e9c4f381d943a489182a63",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/clean-clone-rerun-d021ae5/bundle.json",
+   "type": "raw result",
+   "sha256": "feddd6dd4742955bcc6e49cd49c885ed90989de42087511ac6e06ceb43438139",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/clean-clone-rerun-d021ae5/campaign-bundle.json",
+   "type": "raw result",
+   "sha256": "15c7124e24785b8e15cc66f6562faae78489c9bbf11ad5cd314df656e3e0950d",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/clean-clone-rerun-d021ae5/campaign-expectations.json",
+   "type": "raw result",
+   "sha256": "318035f626ca9e2686761d503fcb204a0d2932c27034f9b94f1419d06534cafd",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/clean-clone-rerun-d021ae5/campaign-verifier.json",
+   "type": "raw result",
+   "sha256": "98e416ba5746ec3f8dac3657dcaff82f5d8e5c51d3faf40d174d5bf12bd4e6c6",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/clean-clone-rerun-d021ae5/expectations.json",
+   "type": "raw result",
+   "sha256": "fbef17bd30ed92a744faeda1dae286f1546a541476bab80c2fdf02e97053779e",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/clean-clone-rerun-d021ae5/offline-verifier.json",
+   "type": "raw result",
+   "sha256": "9fd98f9f3b1d15e60337a9867c7df93f8fa8712db34be2c4ad0cf415ed4c2f24",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/clean-clone-rerun-d021ae5/results.json",
+   "type": "raw result",
+   "sha256": "b4d8b28aa8a9ad4c8520f39358e24bbe639a4cdfe7adbc508190add68484abd9",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/live-5d7e9ad/SHA256SUMS",
+   "type": "raw result",
+   "sha256": "e37ed94a9dda0460c0c7064dbceb8e849e70f73fcde453ca7e61099f77ef6fd2",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/live-5d7e9ad/bundle.json",
+   "type": "raw result",
+   "sha256": "460e02ae9da4d32bc7d8a0e8a1660a93a6ae4bfcf5771a5441062de161c4105c",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/live-5d7e9ad/expectations.json",
+   "type": "raw result",
+   "sha256": "fb66dcbf8ebf156794ac532d970277c3f1d27cc87445b247855f3d0517c682f9",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/live-5d7e9ad/offline-verifier.json",
+   "type": "raw result",
+   "sha256": "9fd98f9f3b1d15e60337a9867c7df93f8fa8712db34be2c4ad0cf415ed4c2f24",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/live-5d7e9ad/results.json",
+   "type": "raw result",
+   "sha256": "c3e25d0a23d1ad45e5fd852fdcc60bca59723460a39ce6a23ddc29c8114b4220",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/live-d021ae5/SHA256SUMS",
+   "type": "raw result",
+   "sha256": "fe54dbadd64e8fcdf44a5615f7c71eb64c718d55e0dd528e6eca06e00a14000c",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/live-d021ae5/bundle.json",
+   "type": "raw result",
+   "sha256": "c40d254b17f00a8579651a4589b1251d690e0bdfa8a6fe75719710238fd0f206",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/live-d021ae5/campaign-bundle.json",
+   "type": "raw result",
+   "sha256": "759efaa97a331e31100797371c977f75d655b48e669af4f07f5caf24c34c2247",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/live-d021ae5/campaign-expectations.json",
+   "type": "raw result",
+   "sha256": "b3d0a34f125a03c57a55fe9d81bb93289de048334b180089085dbaec60c96a12",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/live-d021ae5/campaign-verifier.json",
+   "type": "raw result",
+   "sha256": "98e416ba5746ec3f8dac3657dcaff82f5d8e5c51d3faf40d174d5bf12bd4e6c6",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/live-d021ae5/expectations.json",
+   "type": "raw result",
+   "sha256": "171d4486e8bcfe25423fb5a1f5ed0d1b6fb8fbda9bfd90bc0a382bf51fcc6784",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/live-d021ae5/offline-verifier.json",
+   "type": "raw result",
+   "sha256": "9fd98f9f3b1d15e60337a9867c7df93f8fa8712db34be2c4ad0cf415ed4c2f24",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/live-d021ae5/results.json",
+   "type": "raw result",
+   "sha256": "b4d8b28aa8a9ad4c8520f39358e24bbe639a4cdfe7adbc508190add68484abd9",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/offline/SHA256SUMS",
+   "type": "raw result",
+   "sha256": "c87fa0a6cce301a44c49af9af61e7b0dc3fa2d0841736a2150defa2851f04130",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [
+    "The commit that ran this is not recorded"
+   ],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/offline/offline-verifier.json",
+   "type": "raw result",
+   "sha256": "97b9fc5c6c54c27981886f7c734b51af92fc7d7e9551baeefd21dda86dd7c1e5",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [
+    "The commit that ran this is not recorded"
+   ],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/raw/offline/results.json",
+   "type": "raw result",
+   "sha256": "7de6cb09731c5909f26075a8dc6d783a5d1940d81557239ec4c0462f4497169d",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [
+    "The commit that ran this is not recorded"
+   ],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.24-checkpoint/rsix-stage20-24-governance.bundle",
+   "type": "git bundle",
+   "sha256": "e6f7f69eee318a74f8f86cb71fdd443f56c248836aa7eb1f3a9a718d00c43d83",
+   "commit": null,
+   "increment": "20.24",
+   "source": "bundle rsix-stage20-24-governance.bundle and its session results",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PRESERVED, NOT INTEGRATED",
+   "classification": [
+    "PUBLISHED",
+    "NOT INTEGRATED"
+   ],
+   "claim": "Historical checkpoint evidence",
+   "limitations": [],
+   "checkpoint_commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46"
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.25-receipt-provenance/README.md",
+   "type": "document",
+   "sha256": "bb76eedf014a925a57745e76f445f59817d5dbfad1cbcc85617c230980e353c9",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.26-authorization-ledger/README.md",
+   "type": "document",
+   "sha256": "738de0fa9d14e65e18d9c4b170047e8af0dd34ec7399187e0420205db8cb2f35",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.26-authorization-ledger/known_defect_probes.json",
+   "type": "raw result",
+   "sha256": "c75804e2190379c4f33547b3c2d68293c7f3dbb60b20690242da93d7331fb589",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.26-authorization-ledger/known_defect_probes.py",
+   "type": "tool",
+   "sha256": "b726d2ac3007a9ea64f1e40221a9c823f84394334d6daf751fdb6b8fd9ff5ad8",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/ck-live.txt",
+   "type": "raw result",
+   "sha256": "af1dd426a12aaa3661dfa443a5f2c79f41dc8ebfb4af408aaaf3d2e6dd0a7818",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/ck-offline.txt",
+   "type": "raw result",
+   "sha256": "a26f9f2347a285fa239336cf952333c753076b16dc4cf375e6aa413b99c20327",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/ck-orig-bundle.txt",
+   "type": "raw result",
+   "sha256": "9fd98f9f3b1d15e60337a9867c7df93f8fa8712db34be2c4ad0cf415ed4c2f24",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/ck-orig-bundle2.txt",
+   "type": "raw result",
+   "sha256": "9fd98f9f3b1d15e60337a9867c7df93f8fa8712db34be2c4ad0cf415ed4c2f24",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/ck-orig-campaign.txt",
+   "type": "raw result",
+   "sha256": "d597ffce93552a2eadec76e44a17aa603a38439a77221a604695aa2be3456648",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/ck-registry.txt",
+   "type": "raw result",
+   "sha256": "6b4bf3d91cc01d22897743d7363c6f709a4cebc91af142df9b102e252dd8198b",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/ck-tamper.txt",
+   "type": "raw result",
+   "sha256": "7d6da43c3930d7cc3c43d20d70ac10117429e7f11ff882bfd73d60541cb23b59",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/ck-unittest.txt",
+   "type": "raw result",
+   "sha256": "f413164689ceb28a2e5865d8999f1a0ae7fe2692227499519530f0a2ad6b0e0c",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/failed-first-run-ck-tamper.txt",
+   "type": "raw result",
+   "sha256": "12b22da4ed8f9bb5577c34700292b3651d88bce3baffd6bf8ecfb38798efb8f6",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": [
+    "Failed: the temporary disk was full. Rerun on another disk passed"
+   ]
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/failed-first-run-ck-unittest.txt",
+   "type": "raw result",
+   "sha256": "082d62f06dde51639e46e8fa3a0569eb6d7be9b667a84ad2f0021893cb6beeec",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": [
+    "Failed: the temporary disk was full. Rerun on another disk passed"
+   ]
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/failed-first-run-pub-tamper.txt",
+   "type": "raw result",
+   "sha256": "e1202de749980c56dc02217a013cda8dd7d60c738ee65d42d7cbf4a5acfddc5c",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": [
+    "Failed: the temporary disk was full. Rerun on another disk passed"
+   ]
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/failed-first-run-pub-unittest.txt",
+   "type": "raw result",
+   "sha256": "7100bace78d090e9ba418600ffe48a6173727c39e7ff66a60d71b6a08a15dd63",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": [
+    "Failed: the temporary disk was full. Rerun on another disk passed"
+   ]
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/main-reexecute.txt",
+   "type": "raw result",
+   "sha256": "8c81147ea23746439e52df5f0c7b09cea6323fb77b1a0fcde2a3740e4806db19",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/pub-default-run.txt",
+   "type": "raw result",
+   "sha256": "a2f011486d57f6a6fd628b883cf3dd321c02cebee7ad8d07f0d1e0a8ee759810",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": [
+    "A real failure at 304c6e0, not a pass"
+   ]
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/pub-offline.txt",
+   "type": "raw result",
+   "sha256": "a26f9f2347a285fa239336cf952333c753076b16dc4cf375e6aa413b99c20327",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/pub-pytest.txt",
+   "type": "raw result",
+   "sha256": "c76a05764ce31dc04ee767420abf1c4d7aafa8886c44134fca597bbcd12b5bc2",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/pub-quick-verify.txt",
+   "type": "raw result",
+   "sha256": "6402dcf4d3b8c31f39bbba258d3e7d636c4e4ea73859bcea9ed780d9bf6729e5",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": [
+    "A real failure at 304c6e0, not a pass"
+   ]
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/pub-registry.txt",
+   "type": "raw result",
+   "sha256": "e6d9c9002bb7a16365a38fe432422ffb24c9222683e5b4491da0b0a0f5ecda6b",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/pub-stats.txt",
+   "type": "raw result",
+   "sha256": "71d673f6377a75366cd73af747102e229bd919dadbad1166a2e70e5fef42b176",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/pub-tamper.txt",
+   "type": "raw result",
+   "sha256": "7d6da43c3930d7cc3c43d20d70ac10117429e7f11ff882bfd73d60541cb23b59",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.27-publication/results/pub-unittest.txt",
+   "type": "raw result",
+   "sha256": "4cc4f134c74b1a5ec07c23276853ecb416cb1309e61c0842b2993f040de5761c",
+   "commit": null,
+   "increment": "20.27",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  }
+ ]
 }

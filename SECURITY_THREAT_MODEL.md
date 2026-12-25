@@ -27,8 +27,8 @@ This document describes the **actual** threat model for the existing RSI-X resea
 | Missing bwrap silently downgrades isolation | fail closed when required profile is hardened | IMPLEMENTED/TESTED |
 | Receipt tampering / field substitution | canonical SHA256 hash binding + verifier recomputation | IMPLEMENTED/TESTED |
 | False isolation claim in receipt | verifier checks profile satisfaction + controls consistency | IMPLEMENTED/TESTED |
-| Replay/duplicate receipt acceptance as new truth | receipt_id/hash recorded; no global ledger replay detector yet | PARTIAL (detection primitives only) |
-| Self-authorization / unauthorized adoption | no CAIN/MCPGate authorization service exists in this codebase; run_rsix enforces local adoption invariants only | OPEN (major gap vs directive target) |
+| Replay/duplicate receipt acceptance as new truth | receipt_id/hash recorded; a local ledger refuses duplicates since Stage 20.26; no global one | PARTIAL (detection primitives only) |
+| Self-authorization / unauthorized adoption | no CAIN/MCPGate authorization service exists in this codebase; the local Stage 20.26 ledger lets the runner approve itself; run_rsix enforces local adoption invariants only | OPEN (major gap vs directive target) |
 | Evaluator compromise | verifier checks evidence hashes; no independent signed attestation/trust anchor | PARTIAL |
 | Host/kernel compromise | out of scope | NOT MITIGATED |
 

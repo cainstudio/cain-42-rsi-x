@@ -56,8 +56,8 @@
   "evidence": {
     "claim_registry": {
       "artifact_path": "evidence/claim_registry.json",
-      "artifact_sha256": "39d2eff6a12ef243f3407193c367013785b3bfa2c806a68628b3e4156bf1c44b",
-      "commit": "PENDING_STAGE20_26"
+      "artifact_sha256": "bc4d9907d982b91771d9f499c937964239f00678fbad9e53e28febc68e41b914",
+      "commit": "SAME_COMMIT"
     },
     "claim_registry_schema": {
       "artifact_path": "evidence/SCHEMA_claim_registry.json",
@@ -67,12 +67,12 @@
     "audit_package_manifest": {
       "artifact_path": "verification/public-audit/MANIFEST.sha256",
       "artifact_sha256": "acc41b1515971a93ff617e16763ef08feb0440fdbf87d0240ddb738a04177f05",
-      "commit": "04a30d57973886d5bab195486d5435f0185a331f"
+      "commit": "9cce1fcea5a69f7fc0373af8211607f1f3b2814a"
     },
     "grokbot_scan10_attestation": {
       "artifact_path": "evidence/GROKBOT_SCAN_10_ATTESTATION.md",
       "artifact_sha256": "a7bdf566824130054d0fc4f5c4469d63da5848ff2232908d68c15be6fcd6e2fc",
-      "commit": "04a30d57973886d5bab195486d5435f0185a331f"
+      "commit": "6ad76a799bbc91ddc2c0c8afbce2683657a1386a"
     }
   },
   "limitations": [
