@@ -4,7 +4,7 @@ DUAL: two budgets and items that exclude each other. CREW: deadlines and items t
 second budget. `shift` gives any family more items and tighter limits than were met in learning. Optima are exact.
 """
 from __future__ import annotations
-import hashlib
+import hashlib, math
 from improver.adaptive_improver.families import FAMILIES as SEEN, NO_DUE, ItemTask, make_item_task, rng_of, variant
 
 HELD_OUT = ("DUAL", "CREW", "RUSH")
@@ -48,7 +48,6 @@ def make_task(family: str, name: str, split: str, idx: int, shift: bool = False)
         return make_item_task(family, name, split, idx)
     first, second = PARENTS.get(family, (family, family))
     v, w, r = variant(first, name), variant(second, name), rng_of("mixed-task", family, name, split, idx, shift)
-    import math
     n = int(v["n"]) + (3 if shift else 0); hard = .85 if shift else 1.0
     a, b = [r.randint(2, 20) for _ in range(n)], [r.randint(2, 20) for _ in range(n)]
     values = [round(math.exp(v["spread"] * (v["corr"] * (x - 11) / 6 + math.sqrt(1 - v["corr"] ** 2) * r.gauss(0, 1) * .8)) * 10, 3) for x in a]

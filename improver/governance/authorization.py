@@ -459,14 +459,19 @@ class AuthorizationLedger:
 
     # --- execution -----------------------------------------------------------------------------------------------
     def begin_execution(self, auth: Dict[str, Any], *, execution_id: str,
-                        action: str = EXECUTE, **scope: Any) -> Dict[str, Any]:
-        """Consume an execution approval and record the start, together. Adoption approvals are refused here."""
+                        action: str = EXECUTE, bound_head: Optional[str] = None, **scope: Any) -> Dict[str, Any]:
+        """Consume an execution approval and record the start, together. Adoption approvals are refused here.
+
+        With `bound_head`, nothing but the registration of this approval may have been written since that history entry."""
         _require(action == EXECUTE, "adoption_requires_commit_adoption")
         a = validate_authorization(auth, action=EXECUTE, **scope)
         owner = _process_identity(os.getpid())
         _require(owner, "process_identity_unavailable")
         with self._tx("start") as conn:
             self._stored_auth(conn, a)
+            if bound_head is not None:
+                last = conn.execute("SELECT body_json, prev FROM events ORDER BY seq DESC LIMIT 1").fetchone(); body = json.loads(last["body_json"])
+                _require(last["prev"] == bound_head and body["event"] == "REGISTER" and body["authorization"] == a["authorization_hash"], "ledger_moved_since_the_request")
             self._set_status(conn, a["authorization_id"], "CONSUMED")
             try:
                 conn.execute("INSERT INTO executions VALUES (?,?,?,?,NULL)",

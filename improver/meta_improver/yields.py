@@ -7,12 +7,28 @@ import hashlib, os, statistics
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from functools import lru_cache
-from improver.adaptive_improver.families import FAMILIES, play, rng_of, start_solver
-from . import policy as P, search as R, worlds as W
+from improver.adaptive_improver.families import D, FAMILIES, rng_of, start_solver
+from . import fast, policy as P, search as R, worlds as W
 
 FRESH = 60              # tasks that score the found solver; no search sees them
 KIND = "search_policy"
-cached = lru_cache(maxsize=4000)(W.make_task)
+
+
+@lru_cache(maxsize=1)
+def player():
+    """The compiled player if this machine can build it and it repeats the Python one exactly, otherwise the Python one."""
+    r = rng_of("player-check")
+    solvers = [start_solver(), *({**start_solver(), "weights": [r.gauss(0, 1) * (r.random() < p) for _ in range(D)]} for p in (1, 1, .3))]
+    return fast.compile_player([(f, f"check{i}", "develop", i, bool(i % 2)) for f in (*FAMILIES, *W.HELD_OUT) for i in range(6)], solvers) or fast.Player
+
+
+@lru_cache(maxsize=30000)
+def cached(family, name, split, idx, shift=False):
+    return player().make(family, name, split, idx, shift)
+
+
+def measure(solver, tasks):
+    return player().play_all(solver, tasks)
 
 
 @dataclass
@@ -41,11 +57,11 @@ def supply(family, name, split, shift=False):
 
 
 def score(solver, family, name, split="develop", shift=False, n=FRESH):
-    return statistics.fmean(play(cached(family, name, split, 100000 + i, shift), solver) for i in range(n))
+    return statistics.fmean(measure(solver, [cached(family, name, split, 100000 + i, shift) for i in range(n)]))
 
 
 def quality(policy, family, name, split):
-    out = R.search(start_solver(), supply(family, name, split), rng_of("search", family, name, split), lambda s, ts: [play(t, s) for t in ts], policy)
+    out = R.search(start_solver(), supply(family, name, split), rng_of("search", family, name, split), measure, policy)
     return score(out["best"], family, name, split)
 
 
