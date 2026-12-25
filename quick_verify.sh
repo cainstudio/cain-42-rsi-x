@@ -7,7 +7,7 @@ umask 077
 #   bash quick_verify.sh                      asks GitHub for the current commit
 #   bash quick_verify.sh --commit <full id>   uses an id you obtained elsewhere (--expected-commit is the same)
 #   --expected-manifest-sha256 <hex>          also compares verification/SHA256SUMS.txt with a digest you obtained elsewhere
-pin=35a5cdf8e556b49abb9a36e87e9e0da92a2d07f8945b35c09a7f6888ea6827bc
+pin=82c907f9e0f60b7b5c7d82ea36b43bdd7433a04c8174ebd86179f307f3f60051
 args=(); while [ $# -gt 0 ]; do
   if [ "$1" = --expected-manifest-sha256 ]; then pin=${2:-missing}; shift; [ $# -gt 0 ] && shift; else args+=("$1"); shift; fi
 done
