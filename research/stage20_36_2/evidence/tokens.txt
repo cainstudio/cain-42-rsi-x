@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: <path>
+plugins: anyio-4.16.0, typeguard-4.4.4
+collecting ... collected 35 items
+
+tests/authorization_v2/test_tokens.py::test_the_intended_way PASSED      [  2%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[commit] PASSED [  5%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[manifest] PASSED [  8%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[protocol hash] PASSED [ 11%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[protocol list] PASSED [ 14%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[ledger] PASSED [ 17%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[ledger state] PASSED [ 20%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[repository name] PASSED [ 22%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[repository root] PASSED [ 25%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[target arguments] PASSED [ 28%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[target program] PASSED [ 31%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[target path] PASSED [ 34%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[absolute target] PASSED [ 37%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[more compute] PASSED [ 40%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[far more compute] PASSED [ 42%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[dirty tree allowed] PASSED [ 45%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[campaign] PASSED [ 48%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[campaign path] PASSED [ 51%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[action: development] PASSED [ 54%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[action: confirmatory] PASSED [ 57%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[action: analysis] PASSED [ 60%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[action: adoption] PASSED [ 62%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[action: publication] PASSED [ 65%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[action: policy] PASSED [ 68%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[unknown action] PASSED [ 71%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[version downgrade] PASSED [ 74%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[unknown version] PASSED [ 77%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[reusable token] PASSED [ 80%]
+tests/authorization_v2/test_tokens.py::test_a_correctly_signed_token_for_something_else[invented witness] PASSED [ 82%]
+tests/authorization_v2/test_tokens.py::test_missing_malformed_and_ambiguous_tokens PASSED [ 85%]
+tests/authorization_v2/test_tokens.py::test_forged_wrong_expired_and_revoked PASSED [ 88%]
+tests/authorization_v2/test_tokens.py::test_policy_changes_need_a_commit PASSED [ 91%]
+tests/authorization_v2/test_tokens.py::test_the_tree_must_be_the_commit PASSED [ 94%]
+tests/authorization_v2/test_tokens.py::test_protocols PASSED             [ 97%]
+tests/authorization_v2/test_tokens.py::test_nobody_is_trusted_in_the_repository_itself PASSED [100%]
+
+======================== 35 passed in 60.98s (0:01:00) =========================

@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: <path>
+plugins: anyio-4.16.0, typeguard-4.4.4
+collecting ... collected 9 items
+
+tests/authorization_v2/test_ledger.py::test_replay PASSED                [ 11%]
+tests/authorization_v2/test_ledger.py::test_simultaneous_starts[2] PASSED [ 22%]
+tests/authorization_v2/test_ledger.py::test_simultaneous_starts[12] PASSED [ 33%]
+tests/authorization_v2/test_ledger.py::test_race_inside_the_transaction PASSED [ 44%]
+tests/authorization_v2/test_ledger.py::test_changed_database PASSED      [ 55%]
+tests/authorization_v2/test_ledger.py::test_rollback PASSED              [ 66%]
+tests/authorization_v2/test_ledger.py::test_rollback_without_witness_is_a_known_limit PASSED [ 77%]
+tests/authorization_v2/test_ledger.py::test_witness_missing_foreign_or_down PASSED [ 88%]
+tests/authorization_v2/test_ledger.py::test_ledger_inside_the_repository PASSED [100%]
+
+============================== 9 passed in 29.22s ==============================

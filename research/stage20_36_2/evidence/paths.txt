@@ -1,0 +1,9 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: <path>
+plugins: anyio-4.16.0, typeguard-4.4.4
+collecting ... collected 1 item
+
+tests/authorization_v2/test_paths.py::test_inventory PASSED              [100%]
+
+============================== 1 passed in 7.74s ===============================

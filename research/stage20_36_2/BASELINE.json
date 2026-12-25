@@ -1,0 +1,13 @@
+{
+ "repository": "cainstudio/cain-42-rsi-x",
+ "baseline_commit": "e49e58dd679c0f1297c8a4c00f3d167e4bae0f54",
+ "branch": "research/stage20-36-2-complete-authorization",
+ "created_utc": "2026-12-25T15:28:58Z",
+ "status_at_start": "clean",
+ "tests_started_utc": "2026-12-25T15:53:45Z",
+ "tests_finished_utc": "2026-12-25T15:56:27Z",
+ "implementation_commit": "aacf91a1585aee2f42bc1750e243d4d96e952820",
+ "python": "3.14.4",
+ "openssl": "3.5.5",
+ "pytest": "9.1.1"
+}

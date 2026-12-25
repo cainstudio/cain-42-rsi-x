@@ -1,0 +1,14 @@
+{
+ "rename_delta": 0.0,
+ "same_course": true,
+ "cases": 176,
+ "expected_cases": 176,
+ "published_measurement_policy_delta": 0.17148677759693365,
+ "published_measurement_mechanism_delta": 0.19945823599318985,
+ "different_policies_differ": 3,
+ "different_policies_tried": 3,
+ "different_mechanism_values": 5,
+ "different_task_values": 3,
+ "parameters_can_matter": true,
+ "ok": true
+}

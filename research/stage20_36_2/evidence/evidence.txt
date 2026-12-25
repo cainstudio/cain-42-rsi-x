@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: <path>
+plugins: anyio-4.16.0, typeguard-4.4.4
+collecting ... collected 12 items
+
+tests/authorization_v2/test_evidence.py::test_every_changed_receipt_field PASSED [  8%]
+tests/authorization_v2/test_evidence.py::test_receipt_cut_exchanged_or_made_up PASSED [ 16%]
+tests/authorization_v2/test_evidence.py::test_missing_evidence_is_never_a_pass PASSED [ 25%]
+tests/authorization_v2/test_evidence.py::test_a_confirmatory_run_without_an_exact_zero[{"verdict": "PASS"}] PASSED [ 33%]
+tests/authorization_v2/test_evidence.py::test_a_confirmatory_run_without_an_exact_zero[{"verdict": "PASS", "rename_delta": 0.001}] PASSED [ 41%]
+tests/authorization_v2/test_evidence.py::test_a_confirmatory_run_without_an_exact_zero[{"verdict": "PASS", "rename_delta": 0}] PASSED [ 50%]
+tests/authorization_v2/test_evidence.py::test_a_confirmatory_run_without_an_exact_zero[{"verdict": "PASS", "rename_delta": false}] PASSED [ 58%]
+tests/authorization_v2/test_evidence.py::test_a_confirmatory_run_without_an_exact_zero[{"verdict": "PASS", "rename_delta": "0.0"}] PASSED [ 66%]
+tests/authorization_v2/test_evidence.py::test_a_confirmatory_run_without_an_exact_zero[no json] PASSED [ 75%]
+tests/authorization_v2/test_evidence.py::test_tokens_checked_before_use PASSED [ 83%]
+tests/authorization_v2/test_evidence.py::test_the_verifier_stands_alone PASSED [ 91%]
+tests/authorization_v2/test_evidence.py::test_schemas_and_programs_agree PASSED [100%]
+
+============================= 12 passed in 53.27s ==============================
