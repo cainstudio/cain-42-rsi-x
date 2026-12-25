@@ -329,6 +329,8 @@ def run_generation(gen: int, parent_mech, parent_policy, salt: str, outdir: Path
                 decision={"mechanism_adopted": mechanism_adopted, "policy_adopted": policy_adopted, "adopted_mechanism_id": adopted_mech.get("id"), "policy_after_id": policy_after.get("id")},
             )
         else:
+            if os.environ.get("RSIX_PRODUCTION_MODE") == "1":
+                raise RuntimeError("production_mode_requires_single_db_verified_adoption")
             aledger.commit_adoption(
                 adoption_id=f"adoption-g{gen}-{adopted_mech.get('id')}-{sha256_obj(task_spec)[:16]}",
                 receipt_hash=adoption_receipt["receipt_hash"],
