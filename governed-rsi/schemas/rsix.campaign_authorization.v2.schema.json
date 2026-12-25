@@ -1,0 +1,250 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "rsix.campaign_authorization.v2",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "action_type",
+  "approver",
+  "authorization_id",
+  "binding",
+  "campaign_id",
+  "nonce",
+  "payload_sha256",
+  "schema",
+  "signature",
+  "single_use",
+  "validity"
+ ],
+ "properties": {
+  "schema": {
+   "const": "rsix.campaign_authorization.v2"
+  },
+  "authorization_id": {
+   "type": "string",
+   "pattern": "^auth-[0-9a-f]{32}$"
+  },
+  "campaign_id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9._-]{2,80}$"
+  },
+  "action_type": {
+   "enum": [
+    "RUN_REHEARSAL_CAMPAIGN",
+    "RUN_DEV_CAMPAIGN",
+    "RUN_CONFIRMATORY_CAMPAIGN",
+    "STATISTICAL_REANALYSIS",
+    "ADOPT_CANDIDATE",
+    "PUBLISH_EVIDENCE",
+    "CHANGE_AUTH_POLICY"
+   ]
+  },
+  "nonce": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "single_use": {
+   "const": true
+  },
+  "binding": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "code_manifest_sha256",
+    "commit_sha",
+    "compute_ceiling",
+    "expected_ledger_head",
+    "ledger_id",
+    "protocol_registry_head",
+    "protocol_sha256",
+    "repository",
+    "require_clean_worktree",
+    "root_commit",
+    "target",
+    "witness"
+   ],
+   "properties": {
+    "repository": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "root_commit": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{40}$"
+    },
+    "commit_sha": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{40}$"
+    },
+    "require_clean_worktree": {
+     "const": true
+    },
+    "code_manifest_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "protocol_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "protocol_registry_head": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "ledger_id": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{32}$"
+    },
+    "expected_ledger_head": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "target": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "arguments",
+      "entrypoint"
+     ],
+     "properties": {
+      "entrypoint": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*)*\\.py$",
+       "maxLength": 300
+      },
+      "arguments": {
+       "type": "array",
+       "maxItems": 50,
+       "items": {
+        "type": "string",
+        "maxLength": 1000
+       }
+      }
+     }
+    },
+    "compute_ceiling": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "max_task_runs",
+      "max_wall_seconds"
+     ],
+     "properties": {
+      "max_task_runs": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 9007199254740991
+      },
+      "max_wall_seconds": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 604800
+      }
+     }
+    },
+    "witness": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "identity",
+        "public_key_sha256"
+       ],
+       "properties": {
+        "identity": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 200
+        },
+        "public_key_sha256": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{64}$"
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "approver": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "identity",
+    "key_algorithm",
+    "public_key_sha256"
+   ],
+   "properties": {
+    "identity": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "key_algorithm": {
+     "const": "ed25519"
+    },
+    "public_key_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "validity": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "expires_at_utc",
+    "issued_at_utc",
+    "max_clock_skew_seconds"
+   ],
+   "properties": {
+    "issued_at_utc": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 9007199254740991
+    },
+    "expires_at_utc": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 9007199254740991
+    },
+    "max_clock_skew_seconds": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 5
+    }
+   }
+  },
+  "payload_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "signature": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "algorithm",
+    "signature_hex",
+    "signed_message"
+   ],
+   "properties": {
+    "algorithm": {
+     "const": "ed25519"
+    },
+    "signed_message": {
+     "type": "string",
+     "pattern": "^rsix\\.campaign_authorization\\.v2:[0-9a-f]{64}$"
+    },
+    "signature_hex": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{128}$"
+    }
+   }
+  }
+ }
+}
