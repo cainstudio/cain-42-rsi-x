@@ -1,0 +1,11 @@
+{
+  "schema": "rsix.campaign_authorization.v2.schema",
+  "status": "DRAFT_PARTIAL_NOT_ENFORCED_EVERYWHERE",
+  "required_fields": [
+    "schema","receipt_id","campaign_id","action_type","repo","commit","worktree_clean_required",
+    "protocol_path","protocol_sha256","code_manifest_sha256","manifest_paths","parameters","resource_limits",
+    "approver_id","approver_pubkey_hex","signature","issued_at","expires_at","single_use_nonce","allowed_entrypoints"
+  ],
+  "schema_const": "cain42.campaign_auth_receipt.v1",
+  "notes": "Draft v2-direction schema used by guard helper; not yet canonicalized as rsix.campaign_authorization.v2 across all runners. Requires maintainer finalization."
+}
