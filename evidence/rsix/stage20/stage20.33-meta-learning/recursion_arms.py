@@ -17,6 +17,11 @@ B  better at improving: used to search for a new improver from the original star
 C  growing:             B rises from generation to generation, and recursive ends above fixed
 A does not imply B, and B does not imply C.
 
+Run `explore-arms`, fixed before it started: 16 lineages, 6 generations, new names. recursion.py had just given recursive minus fixed
++0.0040 [+0.0001, +0.0080] with 10 lineages, so little above 0 that it may be chance. It counts as repeated only if in this run
+recursive minus fixed after generation 6 has a plain 95% interval above 0. The two runs are reported side by side, never only the better one.
+The control that decides about learning is `random`: recursive must also end above it, and in B above the blind proposals.
+
     python3 -B recursion_arms.py run  NAME --lineages 10 --generations 5 [--jobs 5]    writes NAME.json (one run, everything kept)
     python3 -B recursion_arms.py show NAME                                             recomputes every number from NAME.json
 """
