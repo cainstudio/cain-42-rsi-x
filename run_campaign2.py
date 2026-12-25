@@ -18,6 +18,7 @@ from improver.candidate_generation.generator import generate_candidates
 from improver.invention_engine.invent import invent_mechanisms
 from improver.adaptive_selection.selector import AdaptiveSelector
 from improver.self_modification.self_modify import propose_policy_mutation, DEFAULT_POLICY
+from improver.governance.permit import require
 
 def jdump(p,o): p.parent.mkdir(parents=True,exist_ok=True); p.write_text(json.dumps(o,indent=2,ensure_ascii=False)+"\n")
 def jload(p): return json.loads(p.read_text())
@@ -45,6 +46,7 @@ def baseline_policy():
 
 # reuse generation runner logic (simplified copy for isolation)
 def run_generation(gen, parent_mech, parent_policy, outdir: Path):
+    require()
     gdir=outdir/"generations"/f"G{gen}"; gdir.mkdir(parents=True,exist_ok=True)
     rng=random.Random(hashlib.sha256(f"c2gen{gen}|{SALT}".encode()).hexdigest())
     dev=make_task_suite(f"{SALT}_g{gen}","dev",4, parent_policy.get('eval_budget',16))
@@ -127,6 +129,7 @@ def run_generation(gen, parent_mech, parent_policy, outdir: Path):
 
 
 def main(outdir: Path):
+    require()
     # prereg
     jdump(outdir/'experiments/campaign2/preregistration_campaign2.json',{
         "schema":"rsix.campaign2.prereg.v1","date":"2026-12-18","salt":SALT,

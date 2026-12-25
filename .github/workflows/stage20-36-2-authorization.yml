@@ -1,0 +1,54 @@
+name: stage20-36-2-authorization
+
+on:
+  push:
+    branches: ["research/stage20-36-2-**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Allowed checks are the reviewed ones, and the rename test holds
+        run: |
+          python3 -B scripts/check_execution_paths.py
+          python3 -B scripts/update_allowed_checks.py --check
+          python3 -B verification/name_invariance.py --raw "$RUNNER_TEMP/rename.json"
+      - name: Pinned release files and earlier forgery tests
+        run: |
+          python3 -B verification/verify_release.py --manifest-sha256 436eea7fe823bfca59cda65ba4233535580b4f5250879c2281e605540340476e
+          python3 -B -m unittest discover -s verification -p 'test_*.py' -v
+      - name: Published campaigns repeated byte for byte, and evidence forgeries
+        run: bash quick_verify.sh --commit "$(git rev-parse HEAD)"
+      - name: Nothing in the checkout changed
+        run: test -z "$(git status --porcelain)"
+
+  attacks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [tokens, bypass, ledger, crash, evidence, rename, paths]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 -m pip install pytest==9.1.1
+      - name: Attack tests, none may fail or be skipped
+        shell: bash          # with pipefail; without it a failing test would be hidden by tee
+        run: |
+          RSIX_ATTACK_LOG="$RUNNER_TEMP/attacks.jsonl" python3 -B -m pytest -v -p no:cacheprovider tests/authorization_v2/test_${{ matrix.part }}.py | tee "$RUNNER_TEMP/out.txt"
+          if grep -E "[0-9]+ (skipped|xfailed|xpassed|deselected)" "$RUNNER_TEMP/out.txt"; then exit 1; fi
+          echo "::notice title=${{ matrix.part }}::$(tail -1 "$RUNNER_TEMP/out.txt" | tr -d =), $(wc -l < "$RUNNER_TEMP/attacks.jsonl") attack results, commit $(git rev-parse HEAD)"
+          cat "$RUNNER_TEMP/attacks.jsonl"

@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: <path>
+plugins: anyio-4.16.0, typeguard-4.4.4
+collecting ... collected 32 items
+
+tests/authorization_v2/test_bypass.py::test_direct_call[evaluate_mechanism] PASSED [  3%]
+tests/authorization_v2/test_bypass.py::test_direct_call[evaluate_policy] PASSED [  6%]
+tests/authorization_v2/test_bypass.py::test_direct_call[evaluate_policy, neutral] PASSED [  9%]
+tests/authorization_v2/test_bypass.py::test_direct_call[solve_task] PASSED [ 12%]
+tests/authorization_v2/test_bypass.py::test_direct_call[Oracle] PASSED   [ 15%]
+tests/authorization_v2/test_bypass.py::test_direct_call[_run_param_mechanism] PASSED [ 18%]
+tests/authorization_v2/test_bypass.py::test_direct_call[_run_program_mechanism] PASSED [ 21%]
+tests/authorization_v2/test_bypass.py::test_direct_call[generate_candidates] PASSED [ 25%]
+tests/authorization_v2/test_bypass.py::test_direct_call[operator mutate_param] PASSED [ 28%]
+tests/authorization_v2/test_bypass.py::test_direct_call[operator crossover] PASSED [ 31%]
+tests/authorization_v2/test_bypass.py::test_direct_call[operator strategy_switch] PASSED [ 34%]
+tests/authorization_v2/test_bypass.py::test_direct_call[operator novelty] PASSED [ 37%]
+tests/authorization_v2/test_bypass.py::test_direct_call[operator local_refine] PASSED [ 40%]
+tests/authorization_v2/test_bypass.py::test_direct_call[operator compose_hybrid] PASSED [ 43%]
+tests/authorization_v2/test_bypass.py::test_direct_call[apply_policy] PASSED [ 46%]
+tests/authorization_v2/test_bypass.py::test_direct_call[invent_mechanisms] PASSED [ 50%]
+tests/authorization_v2/test_bypass.py::test_direct_call[validate_program] PASSED [ 53%]
+tests/authorization_v2/test_bypass.py::test_direct_call[propose_policy_mutation] PASSED [ 56%]
+tests/authorization_v2/test_bypass.py::test_direct_call[run_rsix.run_generation] PASSED [ 59%]
+tests/authorization_v2/test_bypass.py::test_direct_call[run_rsix.run_all (orchestrator)] PASSED [ 62%]
+tests/authorization_v2/test_bypass.py::test_direct_call[run_campaign2.run_generation] PASSED [ 65%]
+tests/authorization_v2/test_bypass.py::test_direct_call[run_campaign2.main (orchestrator)] PASSED [ 68%]
+tests/authorization_v2/test_bypass.py::test_the_calls_above_are_real_calls PASSED [ 71%]
+tests/authorization_v2/test_bypass.py::test_research_scripts PASSED      [ 75%]
+tests/authorization_v2/test_bypass.py::test_programs_started_directly PASSED [ 78%]
+tests/authorization_v2/test_bypass.py::test_other_launchers_and_disguises PASSED [ 81%]
+tests/authorization_v2/test_bypass.py::test_the_replay_cannot_be_given_another_campaign PASSED [ 84%]
+tests/authorization_v2/test_bypass.py::test_a_campaign_claimed_by_variables PASSED [ 87%]
+tests/authorization_v2/test_bypass.py::test_an_open_campaign_cannot_be_borrowed PASSED [ 90%]
+tests/authorization_v2/test_bypass.py::test_rows_in_the_database_start_nothing PASSED [ 93%]
+tests/authorization_v2/test_bypass.py::test_no_scheduled_or_automatic_start PASSED [ 96%]
+tests/authorization_v2/test_bypass.py::test_known_limit_hostile_code_in_its_own_process PASSED [100%]
+
+============================= 32 passed in 34.76s ==============================

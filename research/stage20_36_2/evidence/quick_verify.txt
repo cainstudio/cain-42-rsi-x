@@ -1,0 +1,13 @@
+{"authentic": true, "commit": "aacf91a1585aee2f42bc1750e243d4d96e952820", "source": "given by the reviewer", "tree": "e50634601d8e943bb0ed14856d657209021ba8a4"}
+CAIN-42 RSI-X QUICK VERIFY
+repo=<path>
+commit=aacf91a1585aee2f42bc1750e243d4d96e952820
+python=Python 3.14.4
+logs=<path>
+elapsed_ms=47334
+PASS  pinned_release (158ms)
+PASS  offline_verifier (22064ms)
+PASS  tamper_test (24590ms)
+PASS  independent_recompute_protocol (486ms)
+summary: PASS=4 FAIL=0 NOT_RUN=0
+VERDICT=PASS (specific checks only; NOT scientific validation; NOT external replication)

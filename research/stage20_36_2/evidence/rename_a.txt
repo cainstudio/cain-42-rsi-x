@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: <path>
+plugins: anyio-4.16.0, typeguard-4.4.4
+collecting ... collected 9 items / 5 deselected / 4 selected
+
+tests/authorization_v2/test_rename.py::test_tricks_fail[mechanism name back in the seed] PASSED [ 25%]
+tests/authorization_v2/test_rename.py::test_tricks_fail[policy name back in the seed] PASSED [ 50%]
+tests/authorization_v2/test_rename.py::test_tricks_fail[order of fields matters again] PASSED [ 75%]
+tests/authorization_v2/test_rename.py::test_tricks_fail[published measurement made neutral too] PASSED [100%]
+
+================= 4 passed, 5 deselected in 112.25s (0:01:52) ==================

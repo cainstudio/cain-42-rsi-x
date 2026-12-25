@@ -1,0 +1,211 @@
+{
+ "baseline": "e49e58dd679c0f1297c8a4c00f3d167e4bae0f54",
+ "implementation": "f59667d18ef52b843b17d60951a1cfb74e225eb1",
+ "files": [
+  {
+   "change": "changed",
+   "file": ".github/workflows/release-evidence.yml",
+   "sha256": "904c904d60536486a1853b47cfa16398cbdc74d1e7c9557b811ab0a720236f89"
+  },
+  {
+   "change": "added",
+   "file": ".github/workflows/stage20-36-2-authorization.yml",
+   "sha256": "72c11f2bb43768702aef374a78c356b8c74022d9d160b6d550bf5783d08d3661"
+  },
+  {
+   "change": "changed",
+   "file": "EVIDENCE_MANIFEST.sha256",
+   "sha256": "271ca013e852e13f9f9738cc2a7702e3acc19c8a75d14c56b3beb59dc811bae9"
+  },
+  {
+   "change": "added",
+   "file": "governance/allowed_checks.json",
+   "sha256": "60a4dc458bfab4cccadb1c48f061e09144d7cbfb5d12edf1bf48cc064de6872c"
+  },
+  {
+   "change": "added",
+   "file": "governance/execution_paths.json",
+   "sha256": "f12fceecf359c80b3726ae56aaaf0efb117b1d8bd973908eb82e1938ff21cb4e"
+  },
+  {
+   "change": "added",
+   "file": "governance/rename_cases.json",
+   "sha256": "9e4151c1e7885758610faba845fbfc9f13c4883388c23eba82cb28d7832b086d"
+  },
+  {
+   "change": "added",
+   "file": "governance/schemas/rsix.campaign_authorization.v2.schema.json",
+   "sha256": "80881414f9ae76b688c7cb24a6fddfafd54715abab0e685f2a61ffe2b5d56bc0"
+  },
+  {
+   "change": "added",
+   "file": "governance/schemas/rsix.campaign_protocol.v2.schema.json",
+   "sha256": "63dfae43dce51642b4ac1b9fe0bf12e47554523d9eff2a3704c029559d004f85"
+  },
+  {
+   "change": "added",
+   "file": "governance/schemas/rsix.campaign_receipt.v2.schema.json",
+   "sha256": "e6b9bf190bc242a0da8c56a5753d7851a550ee9b9155ea01003bebd47e77b012"
+  },
+  {
+   "change": "added",
+   "file": "governance/trust.json",
+   "sha256": "ae95e8f844fc2ca55ba128120ca993fa2f99a820cbf28d5f73aac02ac14208f2"
+  },
+  {
+   "change": "changed",
+   "file": "improver/candidate_generation/generator.py",
+   "sha256": "f7ee74aed81c52a32b374500771e6454aac6a5aa33b2d6298dabf39e0d0a0876"
+  },
+  {
+   "change": "changed",
+   "file": "improver/evaluation_engine/evaluator.py",
+   "sha256": "9b8b0204c85a5384b13fba0b3d98716b621311c7de5073911205f78047a008b6"
+  },
+  {
+   "change": "added",
+   "file": "improver/governance/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "change": "added",
+   "file": "improver/governance/campaign_gate.py",
+   "sha256": "47597775e725c08e2e48eee45ddf7eec52f8834efdd2e778a1fc7a2e1cb85b84"
+  },
+  {
+   "change": "added",
+   "file": "improver/governance/permit.py",
+   "sha256": "e891a11017cae1baa50e09aeb6a571ad0737edbc85ae2c1b335d3968658ff752"
+  },
+  {
+   "change": "changed",
+   "file": "improver/invention_engine/invent.py",
+   "sha256": "27b1f50232a3465f2c77bdc8bad0fed7c27443ad9615288fcad3f98b159b23ef"
+  },
+  {
+   "change": "changed",
+   "file": "improver/self_modification/self_modify.py",
+   "sha256": "a6dcd2c7eb7dd2c536b607faf9ed1766249d4e056405f8e01df34302dd434807"
+  },
+  {
+   "change": "changed",
+   "file": "quick_verify.sh",
+   "sha256": "52076ca02bbb7e4e27f9a3d4f03838ba1896a3f75c725f318c4df9b2b6b781f0"
+  },
+  {
+   "change": "changed",
+   "file": "run_campaign2.py",
+   "sha256": "e17b70386429e04004dcd5c27600dd6010f336b724dbd795d0ef590e134d489a"
+  },
+  {
+   "change": "changed",
+   "file": "run_rsix.py",
+   "sha256": "b242ff8426422d2db5662e04067a11e5d1bf4db0296800c80f11677c04a64339"
+  },
+  {
+   "change": "added",
+   "file": "scripts/campaign_run.py",
+   "sha256": "fe2d96cc917d96b7eb75a9431c5445edaa51f15c67e2aa6b82a71d45ceba01d1"
+  },
+  {
+   "change": "added",
+   "file": "scripts/campaign_witness.py",
+   "sha256": "7e9939b73f0aae42d389eb93da69d4d958c7cf342158da980c6ac00816a1f29b"
+  },
+  {
+   "change": "added",
+   "file": "scripts/check_execution_paths.py",
+   "sha256": "f44263866f8225542175b24afec5a3ed443317a55071f25bb61b4fadd991c088"
+  },
+  {
+   "change": "added",
+   "file": "scripts/list_execution_paths.py",
+   "sha256": "f723fa8b08870373f5fdfe4256565e924f985d2a878fc609d1f92947ecbeb37f"
+  },
+  {
+   "change": "added",
+   "file": "scripts/sign_campaign.py",
+   "sha256": "b5567a0fc0d1fa5a06bdb4b9cdb97c2aedf0958dd9c152bf96aef44fbcb2dfdb"
+  },
+  {
+   "change": "added",
+   "file": "scripts/update_allowed_checks.py",
+   "sha256": "259a443946bc26c7b0289e3e9a0e68f1b2fa232219a680c566ee340b84eca293"
+  },
+  {
+   "change": "added",
+   "file": "scripts/update_pins.py",
+   "sha256": "d92699e323c6c16aa3526f9a9a8f8588933e97a8f56263372274a0fd9ad40c0f"
+  },
+  {
+   "change": "added",
+   "file": "tests/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "change": "added",
+   "file": "tests/authorization_v2/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "change": "added",
+   "file": "tests/authorization_v2/conftest.py",
+   "sha256": "2349781e51776a828443b0693c017bee6fb1e319d79dc26b46892cb3e8faf098"
+  },
+  {
+   "change": "added",
+   "file": "tests/authorization_v2/test_bypass.py",
+   "sha256": "6caad29a69203ab9babcee644479be4a2e0a8cee2ab6692ac15bc00cc49da7f2"
+  },
+  {
+   "change": "added",
+   "file": "tests/authorization_v2/test_crash.py",
+   "sha256": "09f69dda506c3d6d7893fb088edf5450c152d8ee016aaae30f50553d3ea7b385"
+  },
+  {
+   "change": "added",
+   "file": "tests/authorization_v2/test_evidence.py",
+   "sha256": "3c2c422685b7a2b9d37536b5f5bd9ca969e5799c92fc1d758872dd3e81fc3b85"
+  },
+  {
+   "change": "added",
+   "file": "tests/authorization_v2/test_ledger.py",
+   "sha256": "a4dbd4efcf6a222724d52ad560efba078cc6161f148ff0150ec9ed2c83bdce7e"
+  },
+  {
+   "change": "added",
+   "file": "tests/authorization_v2/test_paths.py",
+   "sha256": "0f0d0b461df06d317b0701a8d845da715d35f43bd9c8e182438fdf5c2f3e30f9"
+  },
+  {
+   "change": "added",
+   "file": "tests/authorization_v2/test_rename.py",
+   "sha256": "f7a8a11c4da9064a7837b29e5161a6fd0d3229a70659cc695619fad17174cb45"
+  },
+  {
+   "change": "added",
+   "file": "tests/authorization_v2/test_tokens.py",
+   "sha256": "0ede617b2b5f444a24615c1371d90851d7eaf627aef5509b4cf623a1cefc2a77"
+  },
+  {
+   "change": "changed",
+   "file": "verification/SHA256SUMS.txt",
+   "sha256": "436eea7fe823bfca59cda65ba4233535580b4f5250879c2281e605540340476e"
+  },
+  {
+   "change": "added",
+   "file": "verification/campaign_receipt_verifier.py",
+   "sha256": "8526bbbfcb24a9efaeec89d94c032cce19583169521539b36f01c5b749799278"
+  },
+  {
+   "change": "added",
+   "file": "verification/name_invariance.py",
+   "sha256": "340c9ad0af11a32e4b87b4132fc39f53dce4f9c16c203bed6129c402649e745e"
+  },
+  {
+   "change": "changed",
+   "file": "verification/test_verify_release.py",
+   "sha256": "513e06dc538c654fe6e4a3fdbfb4957b722e2d441444a457abe5b31b14bfefde"
+  }
+ ]
+}

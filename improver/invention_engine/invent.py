@@ -10,6 +10,7 @@ Provenance is recorded per candidate.
 from __future__ import annotations
 import ast, hashlib, random, math
 from typing import Dict, Any, List, Tuple
+from improver.governance.permit import require
 
 # Grammar: program skeletons with holes. Each produces a pure function:
 #   choose_arm(n_arms, budget, pull, rng) -> int
@@ -113,6 +114,7 @@ def choose_arm(n_arms, budget, pull, rng):
 FORBIDDEN = {"import", "__", "open(", "exec(", "eval(", "compile(", "os.", "sys.", "subprocess", "socket", "shutil", "pathlib", "builtins"}
 
 def validate_program(code: str) -> Tuple[bool, str]:
+    require()
     for bad in FORBIDDEN:
         if bad in code:
             return False, f"forbidden_token:{bad}"
@@ -162,6 +164,7 @@ def _sample_params(template: str, rng: random.Random) -> Dict[str, Any]:
     }
 
 def invent_mechanisms(rng: random.Random, n: int, salt: str = "") -> List[Dict[str,Any]]:
+    require()
     out = []
     names = list(GRAMMAR.keys())
     for k in range(n * 3):  # over-generate then filter

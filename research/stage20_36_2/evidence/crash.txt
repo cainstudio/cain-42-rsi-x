@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: <path>
+plugins: anyio-4.16.0, typeguard-4.4.4
+collecting ... collected 16 items
+
+tests/authorization_v2/test_crash.py::test_killed_at[before the token is used] PASSED [  6%]
+tests/authorization_v2/test_crash.py::test_killed_at[in the transaction, after the token is used] PASSED [ 12%]
+tests/authorization_v2/test_crash.py::test_killed_at[in the transaction, before it is committed] PASSED [ 18%]
+tests/authorization_v2/test_crash.py::test_killed_at[after the token is used, before the program] PASSED [ 25%]
+tests/authorization_v2/test_crash.py::test_killed_at[after the program, before the end is written] PASSED [ 31%]
+tests/authorization_v2/test_crash.py::test_killed_at[while the end is written] PASSED [ 37%]
+tests/authorization_v2/test_crash.py::test_killed_at[after the end, before the receipt file] PASSED [ 43%]
+tests/authorization_v2/test_crash.py::test_twelve_kills_at_arbitrary_moments PASSED [ 50%]
+tests/authorization_v2/test_crash.py::test_how_a_program_can_end[fail-1-FAILED-None] PASSED [ 56%]
+tests/authorization_v2/test_crash.py::test_how_a_program_can_end[run-11-FAILED-None] PASSED [ 62%]
+tests/authorization_v2/test_crash.py::test_how_a_program_can_end[swallow-14-FAILED-None] PASSED [ 68%]
+tests/authorization_v2/test_crash.py::test_how_a_program_can_end[workers-14-FAILED-None] PASSED [ 75%]
+tests/authorization_v2/test_crash.py::test_how_a_program_can_end[die-1-INTERRUPTED-None] PASSED [ 81%]
+tests/authorization_v2/test_crash.py::test_how_a_program_can_end[hang-1-INTERRUPTED-wall_time_reached] PASSED [ 87%]
+tests/authorization_v2/test_crash.py::test_launcher_killed_while_workers_run PASSED [ 93%]
+tests/authorization_v2/test_crash.py::test_witness_lost_after_the_token_was_used PASSED [100%]
+
+======================== 16 passed in 81.99s (0:01:21) =========================

@@ -1,0 +1,83 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "rsix.campaign_protocol.v2",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "approver_key_sha256",
+  "compute_ceiling",
+  "kind",
+  "name",
+  "question",
+  "schema",
+  "target"
+ ],
+ "properties": {
+  "schema": {
+   "const": "rsix.campaign_protocol.v2"
+  },
+  "name": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9._-]{2,80}$"
+  },
+  "kind": {
+   "enum": [
+    "rehearsal",
+    "exploratory",
+    "confirmatory"
+   ]
+  },
+  "question": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 5000
+  },
+  "target": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "arguments",
+    "entrypoint"
+   ],
+   "properties": {
+    "entrypoint": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*)*\\.py$",
+     "maxLength": 300
+    },
+    "arguments": {
+     "type": "array",
+     "maxItems": 50,
+     "items": {
+      "type": "string",
+      "maxLength": 1000
+     }
+    }
+   }
+  },
+  "compute_ceiling": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "max_task_runs",
+    "max_wall_seconds"
+   ],
+   "properties": {
+    "max_task_runs": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9007199254740991
+    },
+    "max_wall_seconds": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 604800
+    }
+   }
+  },
+  "approver_key_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  }
+ }
+}

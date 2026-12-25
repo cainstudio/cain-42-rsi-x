@@ -1,0 +1,11 @@
+{
+ "schema": "rsix.trust.v2",
+ "repository": "cainstudio/cain-42-rsi-x",
+ "root_commit": "4d443f380f23ded0d206a48cffe9a691cac7385f",
+ "note": "Who may approve campaigns, and which witnesses count. An empty list means that no campaign can start. Keys are added, retired or revoked only by a reviewed commit. Never put a private key here.",
+ "witness_required_for": ["RUN_DEV_CAMPAIGN", "RUN_CONFIRMATORY_CAMPAIGN"],
+ "confirmatory_programs": [],
+ "revoked_authorizations": [],
+ "approvers": [],
+ "witnesses": []
+}
