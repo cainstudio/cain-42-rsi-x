@@ -7,4 +7,6 @@ from .authorization import (
     validate_authorization,
     authorization_hash,
     consume_adoption_authorization,
+    AdoptionError,
+    AdoptionLedger,
 )

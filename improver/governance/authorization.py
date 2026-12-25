@@ -531,3 +531,75 @@ def issue_local_dev_authorization(
     )
     ledger.register(auth)
     return auth
+
+
+class AdoptionError(ValueError):
+    pass
+
+
+class AdoptionLedger:
+    """Durable receipt-to-adoption binding ledger (local)."""
+
+    def __init__(self, path: str | Path):
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._init_db()
+
+    def _conn(self):
+        conn = sqlite3.connect(str(self.path), timeout=10, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA journal_mode=WAL")
+        conn.execute("PRAGMA synchronous=FULL")
+        return conn
+
+    def _init_db(self):
+        with self._conn() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS adoptions (
+                    adoption_id TEXT PRIMARY KEY,
+                    receipt_hash TEXT NOT NULL UNIQUE,
+                    authorization_id TEXT NOT NULL UNIQUE,
+                    candidate_id TEXT NOT NULL,
+                    candidate_code_sha256 TEXT NOT NULL,
+                    task_spec_sha256 TEXT NOT NULL,
+                    policy_sha256 TEXT NOT NULL,
+                    generation TEXT,
+                    parent_generation TEXT,
+                    status TEXT NOT NULL,
+                    committed_at INTEGER NOT NULL,
+                    payload_json TEXT NOT NULL
+                )
+            """)
+            conn.commit()
+
+    def commit_adoption(self, *, adoption_id: str, receipt_hash: str, authorization_id: str,
+                        candidate_id: str, candidate_code_sha256: str, task_spec_sha256: str,
+                        policy_sha256: str, generation: Any, parent_generation: Any,
+                        decision: Dict[str, Any]) -> Dict[str, Any]:
+        for k,v in [("adoption_id",adoption_id),("receipt_hash",receipt_hash),("authorization_id",authorization_id),
+                    ("candidate_id",candidate_id),("candidate_code_sha256",candidate_code_sha256),
+                    ("task_spec_sha256",task_spec_sha256),("policy_sha256",policy_sha256)]:
+            if not isinstance(v,str) or not v:
+                raise AdoptionError(f"bad:{k}")
+        if not isinstance(decision, dict):
+            raise AdoptionError("bad_decision")
+        row = (adoption_id, receipt_hash, authorization_id, candidate_id, candidate_code_sha256,
+               task_spec_sha256, policy_sha256, json.dumps(generation), json.dumps(parent_generation),
+               "ADOPTION_COMMITTED", _now(), json.dumps(decision, sort_keys=True, default=str))
+        with self._conn() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                conn.execute("""INSERT INTO adoptions
+                    (adoption_id,receipt_hash,authorization_id,candidate_id,candidate_code_sha256,task_spec_sha256,policy_sha256,generation,parent_generation,status,committed_at,payload_json)
+                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""", row)
+                conn.commit()
+            except sqlite3.IntegrityError as e:
+                conn.rollback()
+                raise AdoptionError(f"duplicate_or_conflict:{e}") from e
+        return {"adoption_id": adoption_id, "status": "ADOPTION_COMMITTED", "receipt_hash": receipt_hash}
+
+    def get_by_receipt(self, receipt_hash: str):
+        with self._conn() as conn:
+            row = conn.execute("SELECT * FROM adoptions WHERE receipt_hash=?", (receipt_hash,)).fetchone()
+            return dict(row) if row else None
