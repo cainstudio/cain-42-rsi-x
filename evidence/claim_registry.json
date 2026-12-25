@@ -1,8 +1,8 @@
 {
   "registry_version": "1.0.0",
-  "generated_at": "2026-12-24T22:00:48Z",
+  "generated_at": "2026-12-25T13:45:36Z",
   "repo": "https://github.com/cainstudio/cain-42-rsi-x",
-  "branch": "stage20.33-adaptive-improver",
+  "branch": "stage20.33-meta-learning",
   "default_commit": "04a30d57973886d5bab195486d5435f0185a331f",
   "rules": {
     "required_fields": [
@@ -429,6 +429,60 @@
       "verification_timestamp": "2026-12-25T12:29:53Z",
       "known_limitations": [
         "Exploratory, intervals not corrected for several comparisons",
+        "Run by the project itself"
+      ]
+    },
+    {
+      "claim_id": "C-023",
+      "claim_text": "A complete governed run proposed, examined, adopted and inherited better search policies of the improver itself.",
+      "claim_category": "governance",
+      "claim_status": "TESTED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "4407680f74b24182ce050b2d6792a59ae8182c89",
+      "artifact_path": "evidence/rsix/stage20/stage20.33-meta-learning/meta-run-ledger.json.gz",
+      "artifact_sha256": "37bcce41f908bc67e6594515a5e8ccf95afa5a35be13fc0b155d5318f9acf369",
+      "verification_level": "L2",
+      "verification_command": "python3 -B verification/ledger_verifier.py evidence/rsix/stage20/stage20.33-meta-learning/meta-run-ledger.json.gz && python3 -B verification/replay_meta.py evidence/rsix/stage20/stage20.33-meta-learning/meta-run-ledger.json.gz",
+      "verification_result": "Generations 1 and 4 adopted, 2, 3 and 5 refused; ledger check and replay pass, 720 exam searches repeated bit for bit",
+      "verification_timestamp": "2026-12-25T13:45:36Z",
+      "known_limitations": [
+        "Approver and witness ran on the same machine; the approver signed everything",
+        "Run by the project itself"
+      ]
+    },
+    {
+      "claim_id": "C-024",
+      "claim_text": "With the same compute, learned search policies find better solvers than the original improver.",
+      "claim_category": "scientific",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "4407680f74b24182ce050b2d6792a59ae8182c89",
+      "artifact_path": "evidence/rsix/stage20/stage20.33-meta-learning/explore-A-test.json",
+      "artifact_sha256": "1983007786911d20f678062bc67fc10750470bd0d5073c15d2b87fdec94db9c0",
+      "verification_level": "L2",
+      "verification_command": "python3 -B evidence/rsix/stage20/stage20.33-meta-learning/results.py",
+      "verification_result": "Seen families +0.0186 [+0.0139, +0.0233], held-out +0.0146 [+0.0104, +0.0187], harder +0.0290 [+0.0226, +0.0354], 5 of 5 lineages; but below the original with 2x compute on seen and held-out families",
+      "verification_timestamp": "2026-12-25T13:45:36Z",
+      "known_limitations": [
+        "Exploratory, not preregistered, intervals not corrected for several comparisons",
+        "Run by the project itself"
+      ]
+    },
+    {
+      "claim_id": "C-025",
+      "claim_text": "A learned improver is better at finding better improvers.",
+      "claim_category": "scientific",
+      "claim_status": "NOT_ESTABLISHED",
+      "repo": "https://github.com/cainstudio/cain-42-rsi-x",
+      "commit": "4407680f74b24182ce050b2d6792a59ae8182c89",
+      "artifact_path": "evidence/rsix/stage20/stage20.33-meta-learning/explore-self.json",
+      "artifact_sha256": "c0e2a4a5dd755b010a366cc0aeb868ddadd9a0efb91c9fce4edb53a65ca1654f",
+      "verification_level": "L2",
+      "verification_command": "python3 -B evidence/rsix/stage20/stage20.33-meta-learning/results.py",
+      "verification_result": "Learned minus original +0.0077 [+0.0036, +0.0118]; learned minus blind proposals +0.0027 [-0.0025, +0.0078], so not shown against blind search",
+      "verification_timestamp": "2026-12-25T13:45:36Z",
+      "known_limitations": [
+        "Exploratory, 5 lineages and 8 repeats",
         "Run by the project itself"
       ]
     }

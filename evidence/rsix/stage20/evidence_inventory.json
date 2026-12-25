@@ -42,6 +42,18 @@
    ".github"
   ]
  },
+ "stage20_33m_code": {
+  "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+  "paths": [
+   "improver",
+   "run_rsix.py",
+   "scripts",
+   "tests",
+   "verification/ledger_verifier.py",
+   "verification/receipt_verifier.py",
+   ".github"
+  ]
+ },
  "checkpoint": {
   "commit": "d021ae5093d4d2aaa34885798abf5e8d5661ae46",
   "base": "4bdea264adc3bfad0a2e7b965a0b6d9e672cc1a1",
@@ -253,7 +265,7 @@
   "independent_scientific_replications": 0,
   "independent_security_audit_of_this_increment": "NOT PERFORMED"
  },
- "artifact_count": 238,
+ "artifact_count": 302,
  "artifacts": [
   {
    "path": ".github/workflows/rsix-hardening-tests.yml",
@@ -2308,6 +2320,494 @@
    "limitations": []
   },
   {
+   "path": ".github/workflows/release-evidence.yml",
+   "type": "workflow",
+   "sha256": "924899b4e057931b9c9f7633ec4ea9845ceda8aef7a944f5fef58c335656b2c6",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 workflow",
+   "limitations": []
+  },
+  {
+   "path": ".github/workflows/stage20-public-evidence.yml",
+   "type": "workflow",
+   "sha256": "9f1434cfe290585acfccd48a34e13ed58dfc1d6566661311dc3a90cee1868070",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 workflow",
+   "limitations": []
+  },
+  {
+   "path": "improver/adaptive_improver/families.py",
+   "type": "source",
+   "sha256": "7ba9cca8905f04e4cf9431331fd8ccb838682257f42f8fbd43a54d78d8a5a846",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/evaluation_engine/evaluator.py",
+   "type": "source",
+   "sha256": "d25de4fb5dcb3d3c47e89ce6b1dc2f9f473abd6c41a4f52cb9a505c4a1082c03",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/governance/authorization.py",
+   "type": "source",
+   "sha256": "107ddb444475144b7b0f4402d09265ca6d3d5bffe3ab5df6159e16fc7a534715",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": [
+    "Development runs approve themselves"
+   ]
+  },
+  {
+   "path": "improver/improvement_engine/gate.py",
+   "type": "source",
+   "sha256": "4a47347fac8cd1720c05258d4284452819c00d4b1cad83df408951d4b0cf7ebc",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": [
+    "Opt-in; not shown to end better than the default engine"
+   ]
+  },
+  {
+   "path": "improver/improvement_engine/meta.py",
+   "type": "source",
+   "sha256": "b35273f681a4281d229278a75a067c2badff81a24b9a2cce9bb573fea1e0b33f",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": [
+    "Opt-in; not shown to end better than the default engine"
+   ]
+  },
+  {
+   "path": "improver/meta_improver/__init__.py",
+   "type": "source",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/meta_improver/campaigns.py",
+   "type": "source",
+   "sha256": "72e6d30d2ee2fa9e4a7a082cedbae5ddcb03c10c7dd95aa122e20c7f94d58b19",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/meta_improver/fast.py",
+   "type": "source",
+   "sha256": "c452e64cddc2ec0f17e3c7ff17d31acbedc3f03ad45e237ceda1669994be71da",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/meta_improver/learn.py",
+   "type": "source",
+   "sha256": "f21ee4a2d5cb11852a9cfe77f8e6df20fbb115152c3750035cfe94098c3312c2",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/meta_improver/lineages.py",
+   "type": "source",
+   "sha256": "b12fcf47293858ed87f928716fa1823ea826c88ec961e9e07cb4d7e6ad412dbb",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/meta_improver/player.c",
+   "type": "source",
+   "sha256": "41817892d1183b3f2f906c691e5afb68cb1c7c3379e8e5bef73949a89e67aa49",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/meta_improver/policy.py",
+   "type": "source",
+   "sha256": "f6b93d2846b447524334109bd416761df19eab32317695cbd863eeac5aee13ee",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/meta_improver/search.py",
+   "type": "source",
+   "sha256": "d10a94c8cc8255ba2e94645140121f19732310addcde64ec7f33a2877ec1e5d0",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/meta_improver/worlds.py",
+   "type": "source",
+   "sha256": "8daa78fd8682a729e867aeebd38df447ce4b456ae6e04c04f457fa6d7d7d7e92",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "improver/meta_improver/yields.py",
+   "type": "source",
+   "sha256": "c46c09e7df221afd543f0fe1cbd2dd6893c20dfb26e8b9b0de3933d8cf4fbe2f",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "run_rsix.py",
+   "type": "source",
+   "sha256": "e2b02ae412d132186fc40a48140210a17fec3dad2b90c9b533a1beaa6404e8fe",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY",
+    "IMPLEMENTED",
+    "TESTED"
+   ],
+   "claim": "Stage 20.33 source",
+   "limitations": []
+  },
+  {
+   "path": "tests/governance/test_campaigns.py",
+   "type": "test",
+   "sha256": "195cc16395d53536014f45dfc31a166717af0b26eceafe58651bcca2883bf055",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/governance/test_lineages.py",
+   "type": "test",
+   "sha256": "d948ecf2eea7a13b31eb0376187951ce5728f4d3c11ece6cab435be4025c6cc5",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/governance/test_meta_engine.py",
+   "type": "test",
+   "sha256": "3a12a46167a0143a1946501d6ea609d7ac5c8f876a515bbb3d85997898374cd0",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/governance/test_recursion_audit.py",
+   "type": "test",
+   "sha256": "4d6a3b559bc8b61e0f4f0de524eaaa026b366e6da90f5f465609bf54d1b119ad",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/native/fuzz_player.c",
+   "type": "test",
+   "sha256": "7808657bb07b13244559dca6390266304fac074bbee68320b5d406fbf752382a",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 test",
+   "limitations": []
+  },
+  {
+   "path": "tests/native/test_player.py",
+   "type": "test",
+   "sha256": "34df1a1c02fc1812c8d063010f922b885645e4e75605ffe9f16f73ebe9cc2131",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 test",
+   "limitations": []
+  },
+  {
+   "path": "verification/ledger_verifier.py",
+   "type": "verifier",
+   "sha256": "b62175040ce6b04740767b7cfd94eb374ea49dbf2c18b59ba0d77053f2672673",
+   "commit": "924d12365ad2414279fbfdb1b22a7f03b216a760",
+   "increment": "20.33",
+   "source": "branch stage20.33-meta-learning",
+   "evidence_date": "2026-12-25T13:43:38Z",
+   "verification_method": "Git blob at the named commit hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED",
+    "VERIFIED LOCALLY"
+   ],
+   "claim": "Stage 20.33 verifier",
+   "limitations": []
+  },
+  {
    "path": "evidence/rsix/stage20/ERRATA.md",
    "type": "document",
    "sha256": "9b40d8adbf89de6c031d2fc99f98a551c1747aff5c56ba07823a00bc829e9307",
@@ -2361,7 +2861,7 @@
   {
    "path": "evidence/rsix/stage20/README.md",
    "type": "document",
-   "sha256": "3cbdc62875fa0a5d5c9b55a70caee1682d000dff3a866572033fce4d8c5310d3",
+   "sha256": "d14e8f50d23d23c831677ea99f83508fc07aeb08fd37383ff1c862430b44d03c",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
@@ -2565,7 +3065,7 @@
   {
    "path": "evidence/rsix/stage20/STAGE_42_ROADMAP.md",
    "type": "document",
-   "sha256": "16edab03e8ff5bba3651ac3c3f69994be3f8448e493b096c8b04f768a45f0833",
+   "sha256": "b4a6467d57207a57ea6eb2de5aa80667f999029e600b9f2a31db68fec6bd9d87",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
@@ -2582,7 +3082,7 @@
   {
    "path": "evidence/rsix/stage20/build_inventory.py",
    "type": "tool",
-   "sha256": "6101ad07dcc1c0bb518cbec0b0456a69300b220a8362a698589dce30791ee7ab",
+   "sha256": "b702f6b21efa67a43d6e03407c9b20b8be2aa9593ccc5ec94a8f1d0d54065f60",
    "commit": null,
    "increment": "20.27",
    "source": "this release",
@@ -4695,6 +5195,669 @@
    "path": "evidence/rsix/stage20/stage20.33-adaptive-improver/witness.pub",
    "type": "document",
    "sha256": "23989244c047b4af769c712213ddc4298edc76deb40f2d11cd300956b72dd10d",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/DISCLOSURE.json",
+   "type": "raw result",
+   "sha256": "b045c50fc1a5d3146424e41320a1288eb3027ebf1d4e45b246060c896eb9b5c2",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/EVIDENCE_MANIFEST.json",
+   "type": "raw result",
+   "sha256": "4137e93d2ba1b4bb4156a766dbc4ad12467ce9a28260244e09c295f980cc9694",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/GENERATIONAL_LINEAGE.json",
+   "type": "raw result",
+   "sha256": "8b2a2f25f619566cd6ce1abbdbfca93bb7287e9fe190f1f082897e2f8e659f12",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/README.md",
+   "type": "document",
+   "sha256": "dc05bdf4ef70ddd421ec9e6a10a756ffd454db616743edd6e362d54caa677c20",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/RESULTS.txt",
+   "type": "document",
+   "sha256": "3f3be67f2ff95175b97cff0f0a98db4fe4335ba2a9ae21bc5ce1379336767fc3",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/SHA256SUMS.txt",
+   "type": "document",
+   "sha256": "cfb7eb26a38da31b488be6aef07f7d361a2676216534b670d3cb35ec587be382",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/analyze.py",
+   "type": "tool",
+   "sha256": "30a55f353d95724b592d3a22011be1ec9812ca5e4706e4a387a7ff27983e1780",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/audit_explore_A.py",
+   "type": "tool",
+   "sha256": "7ca8f07ee006082f1c5e91b24deb8b33f2e387825c4ae1b7963d9daecf505090",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/audit_recursion.py",
+   "type": "tool",
+   "sha256": "0cb04bbe400978808a6d9451263bde30ba31e71209ef87c405cfc334ae1058cd",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/build_manifest.py",
+   "type": "tool",
+   "sha256": "7f6a1ffe9763b43f78729b64cb21155debddb7f565824e9da8d2c5e90d93b29a",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/campaign.py",
+   "type": "tool",
+   "sha256": "56bccc385f993be401b92da7587302ab5cddf4bdff7cd0902c6fa85e935a12bf",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/explore-A-test.json",
+   "type": "raw result",
+   "sha256": "1983007786911d20f678062bc67fc10750470bd0d5073c15d2b87fdec94db9c0",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/explore-A.json",
+   "type": "raw result",
+   "sha256": "9a624c5b11163e9b991fcedcee4f35fe9dc7e74db97f318644222daacc7004f2",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/explore-self.json",
+   "type": "raw result",
+   "sha256": "c0e2a4a5dd755b010a366cc0aeb868ddadd9a0efb91c9fce4edb53a65ca1654f",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/manager.py",
+   "type": "tool",
+   "sha256": "1cd43e55e872cd8217932e089c48b67069007bf19e235d1c40ce24178044d3aa",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/meta-run-ledger.json.gz",
+   "type": "document",
+   "sha256": "37bcce41f908bc67e6594515a5e8ccf95afa5a35be13fc0b155d5318f9acf369",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/player_equivalence.json",
+   "type": "raw result",
+   "sha256": "dd22d498cf223afac835e7727c0955ca942811fac84c3b917f57d0623dece859",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/player_equivalence.py",
+   "type": "tool",
+   "sha256": "b7981c7c65dfcb2cb0c27702074def8f14c22c1bea75ca68705aef5c8caf2c77",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/record_run.py",
+   "type": "tool",
+   "sha256": "debcdcc6caba5953451de1be29eb766ed9f94560b464aab48b6a17432b88857a",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/recursion.py",
+   "type": "tool",
+   "sha256": "19f9b76bd23e14165dd5d37b82c8ab2c22054425d71d228dab3e0298cdb3c826",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/recursion_arms.py",
+   "type": "tool",
+   "sha256": "528fbc7edac1ae6fc837db709bcaebc7bd06e19ef4e0f07b24c1fd5d65b0ca58",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/reexamine_trial.py",
+   "type": "tool",
+   "sha256": "ffbfd6520804611e376e42395670b492837c1be7b33da2b9154f61aece928538",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/results.py",
+   "type": "tool",
+   "sha256": "9c8d8e8af4d20f945e23bb801137feff10d71f0419317459ad141b4a85a02f20",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/self_application.py",
+   "type": "tool",
+   "sha256": "3018c0e77ee3cf4bb7cda2d36db6c9ae4348312a516c7b32fdcba5cc8a80279b",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/stats.py",
+   "type": "tool",
+   "sha256": "531bf0019caf073968d95498b5e5f83a2275407cf29b5a1a39193837e8b870d7",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/trial/G1-diagnosis.json",
+   "type": "raw result",
+   "sha256": "9ef51505fc5f7f98485cd4c3cf6b77ea611f611b75a1d199238db8e35d2f702d",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/trial/G2-diagnosis.json",
+   "type": "raw result",
+   "sha256": "7f44e33610bc911ccd1a192977eefa30b3cc8357cc8ab7a4dec7d84b1f93190f",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/trial/G3-diagnosis.json",
+   "type": "raw result",
+   "sha256": "b79859a75dd59c6349e413030c021a218c615ef72604d03d7bb5cb63cb8337ea",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/trial/G4-diagnosis.json",
+   "type": "raw result",
+   "sha256": "ff0aad6737e5869935b184f68fc754a217053d7ae3dce62896591fcf9d153a22",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/trial/G5-diagnosis.json",
+   "type": "raw result",
+   "sha256": "59be2072cf4caac0fdc6d5c740230e0eec1de1158b6164ca499234356d96ed4b",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/trial/README.md",
+   "type": "document",
+   "sha256": "6a99f4b8a11743169de8720110e9f31f6bfeebac842215aa9f69362d6ef7d10f",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/trial/console.txt",
+   "type": "document",
+   "sha256": "d703cdd8b08330ae921813405930478afc9da6f8efd4c36407300817ae80f8cc",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/trial/interrupted-run-G1-diagnosis.json",
+   "type": "raw result",
+   "sha256": "becc8d972b35fe7bc060605d78841fe88804bfe23853c793e0f289bd33e205a2",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/trial/ledger.json.gz",
+   "type": "document",
+   "sha256": "85c21ab73f8df6fc3dc7efc99a3163fadcab636e2d77cc736adb884df03eafef",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/trial/policies.json",
+   "type": "raw result",
+   "sha256": "c66f892fdd49994741ec3c730062c392f672f37ae7d569e8af4f8e5c7201872c",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/trial/reconstruction.json",
+   "type": "raw result",
+   "sha256": "6fd3f3981b8b1cb762eaf04314e3ead07b2e1f760866443569d2dc09ffbc7dac",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/trial/reexamined.json",
+   "type": "raw result",
+   "sha256": "f2b121acc1d923711e87a9ba5770c0e9418d674a9f4197228b2e6e8c34dba4c4",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/witness-log.jsonl",
+   "type": "document",
+   "sha256": "d7a7ab314645025335f9295428255b2accfcbaa72f6ce2ddb4c6d14579ef5da2",
+   "commit": null,
+   "increment": "20.33",
+   "source": "this release",
+   "evidence_date": null,
+   "verification_method": "File hashed by evidence/validate_registry.py",
+   "verification_result": "PASS",
+   "publication_status": "PUBLISHED",
+   "classification": [
+    "PUBLISHED"
+   ],
+   "claim": "Stage 20 release evidence",
+   "limitations": []
+  },
+  {
+   "path": "evidence/rsix/stage20/stage20.33-meta-learning/witness.pub",
+   "type": "document",
+   "sha256": "909d10592043b8df349f1b55a80fded33834641dc1f8dfa23f7fd898f204c561",
    "commit": null,
    "increment": "20.33",
    "source": "this release",
