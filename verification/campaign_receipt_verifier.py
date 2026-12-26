@@ -4,7 +4,7 @@ Imports nothing from RSI-X. Needs Python 3, git and openssl.
 
     campaign_receipt_verifier.py token   TOKEN.json   --trust TRUST.json --repo CLONE --protocol PROTOCOL.json [--export LEDGER.json]
     campaign_receipt_verifier.py receipt RECEIPT.json --trust TRUST.json --repo CLONE --protocol PROTOCOL.json --export LEDGER.json --files FOLDER [--log OUTPUT.txt] [--witness-log LOG.jsonl]
-                                                      [--commit SHA]
+                                                      [--witness-head HASH] [--commit SHA]
 
 Result: PASS (exit 0), FAIL (1: something contradicts), INDETERMINATE (2: nothing contradicts, but evidence is missing; the list says what).
 Take the trust file from the reviewed repository, not from the machine that ran the campaign. `--repo` is your own clone.
@@ -12,6 +12,10 @@ Take the trust file from the reviewed repository, not from the machine that ran 
 It does not read any success message; it recomputes: hashes, the approver's and the witness's signatures, the file list of the commit from git, the
 protocol's hash, that the token allowed exactly this commit, protocol, campaign, action, target and limits, the ledger's hash chain, one start and one
 end for one token, times, limits, revocation, and the written files.
+
+The witness log must be the whole log, as the witness keeps it, from its first entry: each entry is numbered, names the hash of the one before and is
+signed. So a changed, exchanged, repeated or removed entry is noticed, except entries removed from the end. Only `--witness-head` shows those: the hash
+of a log entry (`log_head`), asked from the witness directly and not taken from whoever hands over the evidence.
 
 It cannot show: that the numbers are right (repeat the run for that); that the program really ran and its output was not made by hand on the same
 machine; that approver and witness are other people or on other machines; that nothing else ran without a receipt; that a ledger never shown to the
@@ -47,11 +51,14 @@ def canon(x): return json.dumps(x, sort_keys=True, separators=(",", ":"), ensure
 def sha(x): return hashlib.sha256(canon(x)).hexdigest()
 
 
-def load(path):
+def parse(text, name):
     def pairs(items): need(len({k for k, _ in items}) == len(items), "duplicate_name"); return dict(items)
     def bad(_): raise Bad("not_a_number")
-    try: return json.loads(Path(path).read_bytes().decode("utf-8"), object_pairs_hook=pairs, parse_constant=bad)
-    except (ValueError, RecursionError): raise Bad(f"malformed:{Path(path).name}") from None
+    try: return json.loads(text.decode("utf-8"), object_pairs_hook=pairs, parse_constant=bad)
+    except (ValueError, RecursionError): raise Bad(f"malformed:{name}") from None
+
+
+def load(path): return parse(Path(path).read_bytes(), Path(path).name)
 
 
 def form(x, want, at):
@@ -122,6 +129,16 @@ def check_entry(e, token, trust, head):
     need(e["ledger_id"] == token["binding"]["ledger_id"] and e["head"] == head, "witness_entry_for_something_else"); need(k["status"] in ("active", "retired") and signed(k["public_key_pem"], canon({x: y for x, y in e.items() if x != "signature"}), e["signature"]), "witness_signature")
 
 
+def check_witness_log(log, trust, head=None):
+    """The witness's own chain over all its ledgers. A ledger's `seq` may stay the same (asked twice) or jump (several events at once), never go back."""
+    prev, seen, hashes = "0" * 64, {}, set(); keys = [k["public_key_pem"] for k in trust["witnesses"] if k["status"] in ("active", "retired")]
+    for n, e in enumerate(log, 1):
+        form(e, ENTRY, "witness_log"); need(e["number"] == n, f"witness_log_number:{n}"); need(e["prev"] == prev, f"witness_log_chain:{n}"); body = {k: v for k, v in e.items() if k != "signature"}
+        need(any(signed(k, canon(body), e["signature"]) for k in keys), f"witness_log_signature:{n}"); seq, at = seen.get(e["ledger_id"], (0, None))
+        need(e["seq"] > seq or (e["seq"], e["head"]) == (seq, at), f"witness_log_goes_back:{n}"); seen[e["ledger_id"]] = (e["seq"], e["head"]); prev = sha(body); hashes.add(prev)
+    need(head is None or head in hashes, "witness_log_older_than_its_head")
+
+
 def verify_token(t, trust, repo=None, protocol=None, export=None, commit=None, now=None):
     now = int(time.time()) if now is None else now; missing = check_token(t, trust, repo, protocol, commit); v, b = t["validity"], t["binding"]; need(v["issued_at_utc"] <= now + v["max_clock_skew_seconds"] and now <= v["expires_at_utc"], "outside_its_time")
     need(key_of(trust["approvers"], t["approver"]["identity"], t["approver"]["public_key_sha256"])["status"] == "active", "approver_key_retired")
@@ -132,7 +149,7 @@ def verify_token(t, trust, repo=None, protocol=None, export=None, commit=None, n
     return missing
 
 
-def verify_receipt(r, trust, export=None, repo=None, protocol=None, files=None, log=None, witness_log=None, commit=None):
+def verify_receipt(r, trust, export=None, repo=None, protocol=None, files=None, log=None, witness_log=None, commit=None, witness_head=None):
     form(r, RECEIPT, "receipt"); need(sha({k: v for k, v in r.items() if k != "receipt_hash"}) == r["receipt_hash"], "receipt_hash"); a, p, x = r["authorization_ref"], r["provenance"], r["execution_accounting"]
     need(x["terminal_state"] in ("COMPLETED", "FAILED", "INTERRUPTED", "UNKNOWN"), "end_state")
     if export is None: return ["export: token, signature, single use and the recorded end are not checked"]
@@ -155,7 +172,7 @@ def verify_receipt(r, trust, export=None, repo=None, protocol=None, files=None, 
         if p["witness_start_entry"]: check_entry(p["witness_start_entry"], t, trust, sh)
         if witness_log is None: missing.append("witness-log: the end is not confirmed by the witness")
         else:
-            last = [e for e in witness_log if e.get("ledger_id") == b["ledger_id"]]; at = [e for e in last if e.get("head") == eh or (e.get("seq", 0) > f["seq"] and any(h == e["head"] for h, _, _ in events))]
+            check_witness_log(witness_log, trust, witness_head); last = [e for e in witness_log if e["ledger_id"] == b["ledger_id"]]; at = [e for e in last if e["head"] == eh or (e["seq"] > f["seq"] and any(h == e["head"] for h, _, _ in events))]
             if at: check_entry(at[0], t, trust, at[0]["head"])
             else: missing.append("witness-log: the witness has not seen the end")
             need(all(any(h == e["head"] and y["seq"] == e["seq"] for h, _, y in events) for e in last if e["seq"] <= len(events)), "ledger_differs_from_what_the_witness_saw"); need(not last or last[-1]["seq"] <= len(events), "ledger_older_than_the_witness")
@@ -175,16 +192,17 @@ def verify_receipt(r, trust, export=None, repo=None, protocol=None, files=None, 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("what", choices=["token", "receipt"]); ap.add_argument("file")
-    for o in ("trust", "repo", "protocol", "export", "files", "log", "witness-log", "commit"): ap.add_argument(f"--{o}")
+    for o in ("trust", "repo", "protocol", "export", "files", "log", "witness-log", "witness-head", "commit"): ap.add_argument(f"--{o}")
     a = ap.parse_args(); say = lambda result, **more: print(json.dumps({"result": result, "checked": a.what, **more}, indent=1))
     try:
         x = load(a.file)
         if not a.trust: say("INDETERMINATE", missing=["trust: without the trusted keys nothing can be concluded"]); return 2
         kw = dict(trust=load(a.trust), repo=a.repo, protocol=load(a.protocol) if a.protocol else None, export=load(a.export) if a.export else None, commit=a.commit)
         if a.what == "token": missing = verify_token(x, **kw)
-        else: missing = verify_receipt(x, files=a.files, log=a.log, witness_log=[json.loads(l) for l in Path(a.witness_log).read_text().splitlines()] if a.witness_log else None, **kw)
+        else: missing = verify_receipt(x, files=a.files, log=a.log, witness_log=[parse(l, "witness-log") for l in Path(a.witness_log).read_bytes().splitlines()] if a.witness_log else None, witness_head=a.witness_head, **kw)
         if missing: say("INDETERMINATE", missing=missing); return 2
-        say("PASS", **({"state": x["execution_accounting"]["terminal_state"]} if a.what == "receipt" else {}), not_shown=["that the numbers are right", "that approver and witness are other people or on other machines", "that nothing else ran without a receipt"]); return 0
+        cut = ["that the witness log was not cut at its end (--witness-head)"] if a.what == "receipt" and x["provenance"]["binding"]["witness"] and not a.witness_head else []
+        say("PASS", **({"state": x["execution_accounting"]["terminal_state"]} if a.what == "receipt" else {}), not_shown=["that the numbers are right", "that approver and witness are other people or on other machines", "that nothing else ran without a receipt", *cut]); return 0
     except Bad as why: say("FAIL", why=str(why)); return 1
     except (KeyError, TypeError, ValueError, AttributeError, IndexError, RecursionError) as exc: say("FAIL", why=f"malformed:{type(exc).__name__}"); return 1
     except OSError as exc: say("INDETERMINATE", missing=[f"a tool or file could not be used: {type(exc).__name__}"]); return 2

@@ -1439,6 +1439,21 @@
     "main": false
    }
   },
+  "tests/authorization_v2/test_witness_log.py": {
+   "class": "NOT APPLICABLE",
+   "why": "tests; no exemption: what they start is checked like everything else",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".conftest"
+    ],
+    "starts": [
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": false
+   }
+  },
   "verification/authenticate.py": {
    "class": "NOT APPLICABLE",
    "why": "reads, compares or lists files",

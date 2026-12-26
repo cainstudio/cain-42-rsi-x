@@ -13,7 +13,7 @@ import argparse, ast, hashlib, json, os, queue, re, shutil, subprocess, sys, tem
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {"improver/governance/permit.py": "permit", "improver/governance/campaign_gate.py": "gate", "verification/campaign_receipt_verifier.py": "verifier"}
-ORDER = {"permit": ["bypass", "ledger", "crash", "tokens", "evidence", "rename", "format", "paths"], "gate": ["tokens", "ledger", "crash", "evidence", "bypass", "rename", "format", "paths"], "verifier": ["evidence", "tokens", "format", "crash", "ledger", "rename", "paths", "bypass"]}
+ORDER = {"permit": ["bypass", "ledger", "crash", "tokens", "evidence", "rename", "format", "paths"], "gate": ["tokens", "ledger", "crash", "evidence", "bypass", "rename", "format", "paths"], "verifier": ["witness_log", "evidence", "tokens", "format", "crash", "ledger", "rename", "paths", "bypass"]}
 
 
 def changes():
