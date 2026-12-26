@@ -1,0 +1,156 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "rsix.lineage.v1, PROPOSAL, used by no program yet",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "rsix.lineage.v1"
+  },
+  "generation": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "parent_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "parent_version": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "child_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "source_commit": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{40}$"
+  },
+  "source_tree": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{40}$"
+  },
+  "proposal_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "protocol_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "start_authorization_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "adoption_authorization_sha256": {
+   "anyOf": [
+    {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "candidate_receipt_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "parent_receipt_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "evaluation": {
+   "enum": [
+    "ACCEPT",
+    "REJECT",
+    "INCONCLUSIVE",
+    "INVALID_EXPERIMENT",
+    "REQUIRES_REVIEW",
+    "BLOCKED_AUTHORIZATION"
+   ]
+  },
+  "receipts_verified": {
+   "type": "boolean"
+  },
+  "adopted_changes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "rejected_changes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "sha256",
+     "reason"
+    ],
+    "properties": {
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "dependencies": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "evidence_manifest_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  }
+ },
+ "required": [
+  "schema",
+  "generation",
+  "parent_sha256",
+  "parent_version",
+  "child_sha256",
+  "source_commit",
+  "source_tree",
+  "proposal_sha256",
+  "protocol_sha256",
+  "start_authorization_sha256",
+  "adoption_authorization_sha256",
+  "candidate_receipt_sha256",
+  "parent_receipt_sha256",
+  "evaluation",
+  "receipts_verified",
+  "adopted_changes",
+  "rejected_changes",
+  "dependencies",
+  "evidence_manifest_sha256"
+ ],
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "adoption_authorization_sha256": {
+      "type": "string"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "evaluation": {
+      "const": "ACCEPT"
+     },
+     "receipts_verified": {
+      "const": true
+     }
+    }
+   }
+  }
+ ]
+}
