@@ -3,7 +3,8 @@
 
     campaign_run.py freeze  PROTOCOL.json          record the protocol; this is no permission
     campaign_run.py request NAME --to REQUEST.json what the approver has to sign (scripts/sign_campaign.py, on the approver's machine)
-    campaign_run.py run     TOKEN.json             check the token, use it up, run the approved commit once, write the receipt
+    campaign_run.py run     TOKEN.json             check the token, use it up, run the approved commit once, write the receipt, the
+                                                   manifest of the experiment and what the run may be used for
     campaign_run.py recover | status               starts whose process is gone get the end UNKNOWN; list all runs
     campaign_run.py revoke  AUTHORIZATION_ID       take an approval back before it is used
     campaign_run.py export  --to FILE              ledger for verification/campaign_receipt_verifier.py
@@ -16,6 +17,15 @@ import argparse, json, sys
 from pathlib import Path
 sys.path[:] = [*sys.path[1:], str(Path(__file__).resolve().parents[1])]      # last: a planted random.py must not replace the real one here
 from improver.governance import campaign_gate as G
+
+
+def manifest(folder, receipt):
+    """Write experiment_manifest.json beside the receipt. (decision, reasons): what the run may be used for if the receipt also passes the independent verifier."""
+    from importlib import util
+    spec = util.spec_from_file_location("experiment_manifest", G.ROOT / "verification/experiment_manifest.py"); E = util.module_from_spec(spec); spec.loader.exec_module(E); place = Path(folder) / "runs" / receipt["execution_id"]; f = place / "repo/campaign_result.json"
+    try: m = E.derive(receipt, G.frozen(folder, receipt["campaign_id"])[0], G.ROOT, f.read_bytes() if f.is_file() and not f.is_symlink() else None, G.read((place / "measured.json").read_bytes()))
+    except (E.V.Bad, OSError, ValueError, TypeError, KeyError, AttributeError, G.NoPermit) as exc: return "INVALID_EXPERIMENT", [f"no manifest: {exc}"]
+    (place / "experiment_manifest.json").write_bytes(E.V.canon(m) + b"\n"); return E.decide(m, "PASS")
 
 
 def main(argv=None):
@@ -36,7 +46,7 @@ def main(argv=None):
             print("ledger head:", r["binding"]["expected_ledger_head"])
         elif a.cmd == "run":
             receipt, head = G.run(a.ledger, G.read(Path(a.file).read_bytes()), a.head)
-            print(json.dumps({"execution_id": receipt["execution_id"], **receipt["execution_accounting"], "receipt_hash": receipt["receipt_hash"]}, indent=1)); print("ledger head:", head)
+            print(json.dumps({"execution_id": receipt["execution_id"], **receipt["execution_accounting"], "receipt_hash": receipt["receipt_hash"]}, indent=1)); print("ledger head:", head); decision, why = manifest(a.ledger, receipt); print("decision, if the independent check agrees:", decision, json.dumps(why))
             return 0 if receipt["execution_accounting"]["terminal_state"] == "COMPLETED" else 1
         else:
             ledger = G.Ledger(a.ledger, a.head)

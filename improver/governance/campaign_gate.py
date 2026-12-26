@@ -9,7 +9,7 @@ Outside its reach: whoever administers this machine, or runs code with the same 
 a witness on other machines help, and they show it afterwards; they do not prevent it.
 """
 from __future__ import annotations
-import hashlib, json, math, os, re, secrets, shlex, shutil, signal, sqlite3, subprocess, sys, tempfile, time, uuid
+import hashlib, json, math, os, re, resource, secrets, shlex, shutil, signal, sqlite3, subprocess, sys, tempfile, time, uuid
 from contextlib import contextmanager
 from pathlib import Path
 from . import permit as P
@@ -134,11 +134,17 @@ def snapshot(commit, target: Path) -> dict:
     need(set(found) == set(listed), "copy_incomplete"); return found
 
 
+def unguarded() -> list:
+    """The program files that calculate without asking for a permit: the two frozen copies of the first engine. The list is checked by scripts/check_execution_paths.py."""
+    try: return sorted(n for n, x in read((ROOT / "governance/execution_paths.json").read_bytes())["files"].items() if x["class"] == "UNPROTECTED")
+    except (OSError, KeyError, TypeError, AttributeError) as exc: raise NoPermit("list_of_execution_paths_unusable") from exc
+
+
 # --- protocols: an append-only list of digests
 def check_protocol(p) -> str:
     fits_schema(p, schema("campaign_protocol"), "protocol"); name = p["target"]["entrypoint"]
     need((p["kind"] == "confirmatory") == p["name"].startswith("confirm-"), "protocol_name_and_kind_disagree"); check_ceiling(p["compute_ceiling"], KINDS[p["kind"]])
-    need(not name.startswith(NOT_CAMPAIGNS) and name in blobs("HEAD") and (ROOT / name).resolve() == ROOT.resolve() / name, "not_a_campaign_program")
+    need(not name.startswith(NOT_CAMPAIGNS) and name in blobs("HEAD") and (ROOT / name).resolve() == ROOT.resolve() / name, "not_a_campaign_program"); need(name not in unguarded(), "target_is_an_unguarded_engine_copy")
     need(p["kind"] != "confirmatory" or name in trust()["confirmatory_programs"], "program_not_fit_for_a_confirmatory_campaign"); return digest(p)
 
 
@@ -394,6 +400,12 @@ def make_receipt(token, execution, start_head, witness, started, state, code, st
     return {**body, "receipt_hash": digest(body)}
 
 
+def _cpu() -> dict:
+    try: found = re.search(r"^model name\s*:\s*(.+)$", Path("/proc/cpuinfo").read_text(), re.M)
+    except OSError: found = None
+    return {"cpu_model": found[1].strip()} if found else {}
+
+
 def _child(launcher):
     """In the new process, before the program: die with the launcher."""
     import ctypes
@@ -402,17 +414,18 @@ def _child(launcher):
 
 
 def run(folder, token, head=None):
-    """Check, use up the token, run the approved program once, record the end. Returns (receipt, ledger head)."""
+    """Check, use up the token, run the approved program once, record the end. Returns (receipt, ledger head).
+    The private copy that runs is the approved commit without the unguarded engine copies: their work would not be counted. Their hashes stay in the token's file list."""
     check_token(token, int(time.time())); need(token["action_type"] in KINDS.values(), "action_type_mismatch"); check_signature(token); b = token["binding"]
     ledger = Ledger(folder, head); ledger.recover(); fits(token, folder, ledger)
     if b["witness"]: checkpoint(ledger, token)                                  # an older copy of the ledger is refused here, before anything is used up
     execution = f"exec-{token['campaign_id']}-{secrets.token_hex(8)}"; place = ledger.folder / "runs" / execution; repo = place / "repo"
     try:
-        files = snapshot(b["commit_sha"], repo); need(digest(files) == b["code_manifest_sha256"], "binding_mismatch:code_manifest_sha256"); (place / "meter").touch(mode=0o600); started, start_head = time.time(), ledger.start(token, execution)
+        files = snapshot(b["commit_sha"], repo); need(digest(files) == b["code_manifest_sha256"], "binding_mismatch:code_manifest_sha256"); without = unguarded(); [(repo / n).unlink(missing_ok=True) for n in without]; files = {n: h for n, h in files.items() if n not in without}; (place / "meter").touch(mode=0o600); started, start_head = time.time(), ledger.start(token, execution)
     except BaseException:
         if not any(r["execution_id"] == execution for r in ledger.runs()): shutil.rmtree(place, ignore_errors=True)      # nothing was used up and nothing ran
         raise
-    entry = code = why = None
+    entry = code = why = None; spent = resource.getrusage(resource.RUSAGE_CHILDREN)
     try:
         if b["witness"]: entry = checkpoint(ledger, token); ledger.witnessed(execution, entry)
         env = {k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "LANG", "LC_ALL", "TZ")} | {"RSIX_CAMPAIGN_LEDGER": str(ledger.folder), "RSIX_CAMPAIGN_RUN": execution, "TMPDIR": str(place)}; me = os.getpid()
@@ -427,6 +440,7 @@ def run(folder, token, head=None):
                 code = child.wait() if code is None else code
     except (NoPermit, OSError, subprocess.SubprocessError) as exc:
         why = f"not_started:{exc}"[:300]
+    now = resource.getrusage(resource.RUSAGE_CHILDREN); (place / "measured.json").write_bytes(canon({"cpu_seconds": round(now.ru_utime + now.ru_stime - spent.ru_utime - spent.ru_stime, 3), "largest_process_bytes": now.ru_maxrss * 1024, "cpu_count": os.cpu_count() or 0, **_cpu()}) + b"\n")
     used = (place / "meter").stat().st_size; within = used <= b["compute_ceiling"]["max_task_runs"]; detail = {}
     state = "INTERRUPTED" if why or (code is not None and code < 0) else "COMPLETED" if code == 0 and within else "FAILED"
     try: detail = read((repo / "campaign_result.json").read_bytes())

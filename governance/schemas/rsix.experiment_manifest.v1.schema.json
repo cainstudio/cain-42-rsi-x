@@ -1,0 +1,766 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "rsix.experiment_manifest.v1",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "campaign_id",
+  "configuration",
+  "experiment_id",
+  "kind",
+  "limits",
+  "measured",
+  "outcome",
+  "protocol",
+  "question",
+  "references",
+  "reported",
+  "run_id",
+  "schema",
+  "source"
+ ],
+ "properties": {
+  "schema": {
+   "const": "rsix.experiment_manifest.v1"
+  },
+  "experiment_id": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 5000
+  },
+  "campaign_id": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 5000
+  },
+  "run_id": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 5000
+  },
+  "kind": {
+   "enum": [
+    "rehearsal",
+    "exploratory",
+    "confirmatory"
+   ]
+  },
+  "question": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 5000
+  },
+  "source": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "commit",
+    "evaluator",
+    "repository",
+    "source_files_sha256",
+    "tree",
+    "worktree_clean"
+   ],
+   "properties": {
+    "repository": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 5000
+    },
+    "commit": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{40}$"
+    },
+    "tree": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{40}$"
+    },
+    "worktree_clean": {
+     "const": true
+    },
+    "source_files_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "evaluator": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "git_blob",
+      "path"
+     ],
+     "properties": {
+      "path": {
+       "const": "improver/evaluation_engine/evaluator.py"
+      },
+      "git_blob": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{40}$"
+      }
+     }
+    }
+   }
+  },
+  "protocol": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "preregistration_sha256",
+    "sha256",
+    "version"
+   ],
+   "properties": {
+    "version": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 5000
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "preregistration_sha256": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "configuration": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "arguments",
+    "program"
+   ],
+   "properties": {
+    "program": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 5000
+    },
+    "arguments": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "limits": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "max_task_runs",
+    "max_wall_seconds"
+   ],
+   "properties": {
+    "max_task_runs": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "max_wall_seconds": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "outcome": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "evaluation_count",
+    "exit_code",
+    "state",
+    "stopped",
+    "wall_seconds",
+    "within_limits"
+   ],
+   "properties": {
+    "state": {
+     "enum": [
+      "COMPLETED",
+      "FAILED",
+      "INTERRUPTED",
+      "UNKNOWN"
+     ]
+    },
+    "exit_code": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "stopped": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 5000
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "evaluation_count": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "within_limits": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "wall_seconds": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "reported": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "candidate_count",
+    "candidate_id",
+    "confidence_interval",
+    "dataset_id",
+    "dataset_sha256",
+    "failure_count",
+    "generation_id",
+    "hyperparameters",
+    "parent_generation",
+    "random_seed",
+    "result",
+    "retry_count",
+    "search_configuration",
+    "statistical_analysis",
+    "train_evaluation_separation"
+   ],
+   "properties": {
+    "generation_id": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 5000
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "parent_generation": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 5000
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "candidate_id": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 5000
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "dataset_id": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 5000
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "dataset_sha256": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "train_evaluation_separation": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 5000
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "random_seed": {
+     "anyOf": [
+      {
+       "anyOf": [
+        {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 5000
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "hyperparameters": {
+     "anyOf": [
+      {
+       "type": "object",
+       "additionalProperties": {"title": "any value"}
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "search_configuration": {
+     "anyOf": [
+      {
+       "type": "object",
+       "additionalProperties": {"title": "any value"}
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "candidate_count": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "retry_count": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "failure_count": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "result": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "confidence_interval": {
+     "anyOf": [
+      {
+       "type": "array",
+       "maxItems": 2,
+       "items": {
+        "type": "number"
+       }
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "statistical_analysis": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 5000
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "measured": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "cpu_count",
+    "cpu_model",
+    "cpu_seconds",
+    "gpu_seconds",
+    "largest_process_bytes"
+   ],
+   "properties": {
+    "cpu_seconds": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "largest_process_bytes": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "cpu_model": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 5000
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "cpu_count": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    },
+    "gpu_seconds": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "unavailable"
+       ],
+       "properties": {
+        "unavailable": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "references": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "authorization_id",
+    "authorization_sha256",
+    "receipt_sha256",
+    "written_files_sha256"
+   ],
+   "properties": {
+    "authorization_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 5000
+    },
+    "authorization_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "receipt_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "written_files_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  }
+ }
+}

@@ -1183,7 +1183,9 @@
    "found": {
     "kind": "python",
     "engine": [],
-    "starts": [],
+    "starts": [
+     "importlib"
+    ],
     "guarded": [],
     "main": true
    }
@@ -1367,6 +1369,21 @@
     "main": false
    }
   },
+  "tests/authorization_v2/test_experiment_manifest.py": {
+   "class": "NOT APPLICABLE",
+   "why": "tests; no exemption: what they start is checked like everything else",
+   "found": {
+    "kind": "python",
+    "engine": [
+     ".conftest"
+    ],
+    "starts": [
+     "__import__"
+    ],
+    "guarded": [],
+    "main": false
+   }
+  },
   "tests/authorization_v2/test_format.py": {
    "class": "NOT APPLICABLE",
    "why": "tests; no exemption: what they start is checked like everything else",
@@ -1474,6 +1491,20 @@
     "kind": "python",
     "engine": [],
     "starts": [
+     "subprocess"
+    ],
+    "guarded": [],
+    "main": true
+   }
+  },
+  "verification/experiment_manifest.py": {
+   "class": "NOT APPLICABLE",
+   "why": "reads, compares or lists files",
+   "found": {
+    "kind": "python",
+    "engine": [],
+    "starts": [
+     "importlib",
      "subprocess"
     ],
     "guarded": [],
