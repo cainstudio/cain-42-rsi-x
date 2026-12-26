@@ -67,7 +67,7 @@ def run(jobs: int = 4, only=None, controls: bool = True) -> dict:
         out.append({**s, "status": ("PARTIAL" if s["known_gaps"] else "PASS") if ok else "FAIL",
                     "actual": f"{sum(c['ok'] for c in r['checks'])}/{len(r['checks'])} checks as expected",
                     "error": r["error"], "checks": r["checks"], "defence_removal_controls": cs,
-                    "evidence_artifact": f"experiments/stage25_35/ADVERSARIAL_TEST_MATRIX.json#{i}",
+                    "evidence_artifact": f"experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json#{i}",
                     "verification_command": CMD.format(i)})
     count = {k: sum(1 for x in out if x["status"] == k) for k in ("PASS", "PARTIAL", "FAIL", "BLOCKED", "NOT RUN")}
     allc = [c for x in out for c in x.get("defence_removal_controls", [])]
@@ -75,7 +75,7 @@ def run(jobs: int = 4, only=None, controls: bool = True) -> dict:
     import hashlib
     src = hashlib.sha256(b"".join(p.read_bytes() for d in ("independent_eval", "tests/independent_eval")
                                   for p in sorted((ROOT / d).glob("*.*")))).hexdigest()
-    return {"schema": "rsix.stage25_35.adversarial_matrix.v1", "source_sha256": src,
+    return {"schema": "rsix.stage25_36.adversarial_matrix.v1", "source_sha256": src,
             "python": platform.python_version(), "kernel": platform.release(),
             "status_rule": "PASS: all checks as expected. PARTIAL: same, but with a disclosed gap in coverage.",
             "counts": count, "checks": sum(len(x.get("checks", [])) for x in out),

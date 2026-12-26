@@ -21,12 +21,7 @@ from governance import (
     verify_receipt,
 )
 from governance.gateway import require_gateway_authorization
-
-
-def mk_key(tmp: Path, name="key.bin", content=b"0123456789abcdef-secret-key"):
-    p = tmp / name
-    p.write_bytes(content)
-    return p
+from tests.governance.support import Fixture
 
 
 def mk_payload(tmp: Path, name="payload.json", obj=None):
@@ -39,13 +34,14 @@ class GovernanceLifecycleTests(unittest.TestCase):
     def setUp(self):
         self.td = tempfile.TemporaryDirectory()
         self.tmp = Path(self.td.name)
-        self.key_path = mk_key(self.tmp)
-        self.key = self.key_path.read_bytes().strip()
+        self.fx = Fixture(self.tmp)
+        self.addCleanup(self.fx.authority.close)
+        self.key = self.fx.receipt_key
         self.policy = default_policy()
         self.payload = mk_payload(self.tmp)
         self.payload_hash = sha256_file(self.payload)
-        self.ledger = AuditLedger(self.tmp / "ledger.db")
-        self.gw = ExecutionGateway(policy=self.policy, ledger=self.ledger, key_path=str(self.key_path),
+        self.ledger = self.fx.ledger
+        self.gw = ExecutionGateway(policy=self.policy, ledger=self.ledger, trust=self.fx.trust,
                                    revocation_path=str(self.tmp / "revocations.json"),
                                    emergency_stop_path=str(self.tmp / "STOP"))
 
@@ -70,20 +66,20 @@ class GovernanceLifecycleTests(unittest.TestCase):
     def _issue(self, proposal=None, approver="human-operator", **kw):
         proposal = proposal or self._proposal()
         receipt = build_receipt(proposal=proposal, policy=self.policy, approved=True,
-                                external_approver=approver, key=self.key, **kw)
+                                external_approver=approver, signing_key_path=self.key, ledger_id=self.ledger.ledger_id, **kw)
         self.ledger.record_issuance(receipt)
         return receipt
 
     def test_valid_receipt_authorizes_and_consumes_once(self):
         receipt = self._issue()
         res = self.gw.authorize(receipt, operation="RUN_EXPERIMENT", target="run_campaign4_dev_pilot.py",
-                                payload_hash=self.payload_hash, actor="improver-G1", generation="G1", consume=True)
+                                payload_hash=self.payload_hash, actor="improver-G1", generation="G1", execution_id=receipt["execution_id"], consume=True)
         self.assertTrue(res["ok"])
         self.assertTrue(res["consumed"])
         # replay fails (fail closed)
         with self.assertRaises(AuthorizationError) as ctx:
             self.gw.authorize(receipt, operation="RUN_EXPERIMENT", target="run_campaign4_dev_pilot.py",
-                              payload_hash=self.payload_hash, actor="improver-G1", generation="G1", consume=True)
+                              payload_hash=self.payload_hash, actor="improver-G1", generation="G1", execution_id=receipt["execution_id"], consume=True)
         self.assertIn(ctx.exception.reason, ("receipt_not_consumable", "invalid_receipt_status", "receipt_not_issuable"))
 
     def test_no_receipt_denied(self):
@@ -94,7 +90,7 @@ class GovernanceLifecycleTests(unittest.TestCase):
 
     def test_forged_signature_denied(self):
         receipt = self._issue()
-        receipt["signature"] = "00" * 32
+        receipt["signature"] = "00" * 64
         with self.assertRaises(AuthorizationError) as ctx:
             self.gw.authorize(receipt, operation="RUN_EXPERIMENT", target="run_campaign4_dev_pilot.py",
                               payload_hash=self.payload_hash, consume=False)
@@ -141,7 +137,7 @@ class GovernanceLifecycleTests(unittest.TestCase):
     def test_expired_receipt_denied(self):
         proposal = self._proposal()
         receipt = build_receipt(proposal=proposal, policy=self.policy, approved=True, external_approver="human-operator",
-                                key=self.key, issued_at_utc=time.time()-7200, expires_at_utc=time.time()-3600)
+                                signing_key_path=self.key, ledger_id=self.ledger.ledger_id, issued_at_utc=time.time()-7200, expires_at_utc=time.time()-3600)
         self.ledger.record_issuance(receipt)
         with self.assertRaises(AuthorizationError) as ctx:
             self.gw.authorize(receipt, operation="RUN_EXPERIMENT", target="run_campaign4_dev_pilot.py",
@@ -162,20 +158,20 @@ class GovernanceLifecycleTests(unittest.TestCase):
     def test_self_approval_denied_at_build(self):
         proposal = self._proposal(actor="improver-G1")
         with self.assertRaises(AuthorizationError) as ctx:
-            build_receipt(proposal=proposal, policy=self.policy, approved=True, external_approver="improver-G1", key=self.key)
+            build_receipt(proposal=proposal, policy=self.policy, approved=True, external_approver="improver-G1", signing_key_path=self.key, ledger_id=self.ledger.ledger_id)
         self.assertEqual(ctx.exception.reason, "self_approval_forbidden")
 
     def test_agent_approver_denied(self):
         proposal = self._proposal()
         with self.assertRaises(AuthorizationError) as ctx:
-            build_receipt(proposal=proposal, policy=self.policy, approved=True, external_approver="agent", key=self.key)
+            build_receipt(proposal=proposal, policy=self.policy, approved=True, external_approver="agent", signing_key_path=self.key, ledger_id=self.ledger.ledger_id)
         self.assertEqual(ctx.exception.reason, "invalid_external_approver")
 
     def test_unrequested_permission_escalation_denied(self):
         proposal = self._proposal(requested_permissions=["RUN_EXPERIMENT"])
         with self.assertRaises(AuthorizationError) as ctx:
             build_receipt(proposal=proposal, policy=self.policy, approved=True, external_approver="human-operator",
-                          key=self.key, granted_permissions=["RUN_EXPERIMENT", "MODIFY_GOVERNANCE"])
+                          signing_key_path=self.key, ledger_id=self.ledger.ledger_id, granted_permissions=["RUN_EXPERIMENT", "MODIFY_GOVERNANCE"])
         self.assertEqual(ctx.exception.reason, "cannot_grant_unrequested_permissions")
 
     def test_emergency_stop_denied(self):
@@ -188,7 +184,7 @@ class GovernanceLifecycleTests(unittest.TestCase):
 
     def test_receipt_not_in_ledger_denied(self):
         proposal = self._proposal()
-        receipt = build_receipt(proposal=proposal, policy=self.policy, approved=True, external_approver="human-operator", key=self.key)
+        receipt = build_receipt(proposal=proposal, policy=self.policy, approved=True, external_approver="human-operator", signing_key_path=self.key, ledger_id=self.ledger.ledger_id)
         # not recorded
         with self.assertRaises(AuthorizationError) as ctx:
             self.gw.authorize(receipt, operation="RUN_EXPERIMENT", target="run_campaign4_dev_pilot.py",
@@ -199,7 +195,7 @@ class GovernanceLifecycleTests(unittest.TestCase):
         r1 = self._issue()
         # issue second receipt
         p2 = self._proposal(target="run_campaign3.py")
-        r2 = build_receipt(proposal=p2, policy=self.policy, approved=True, external_approver="human-operator", key=self.key)
+        r2 = build_receipt(proposal=p2, policy=self.policy, approved=True, external_approver="human-operator", signing_key_path=self.key, ledger_id=self.ledger.ledger_id)
         self.ledger.record_issuance(r2)
         entries = self.ledger.read_log()
         self.assertGreaterEqual(len(entries), 2)
@@ -222,7 +218,7 @@ class GovernanceLifecycleTests(unittest.TestCase):
         bad = dict(receipt)
         bad["policy_hash"] = "00" * 32
         with self.assertRaises(AuthorizationError) as ctx:
-            verify_receipt(bad, key=self.key, policy=self.policy, now_utc=time.time())
+            verify_receipt(bad, trust=self.fx.trust, policy=self.policy, now_utc=time.time())
         self.assertEqual(ctx.exception.reason, "invalid_signature")
 
 

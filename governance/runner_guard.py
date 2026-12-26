@@ -11,9 +11,8 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-from .gateway import ExecutionGateway
-from .ledger import AuditLedger
-from .receipt import AuthorizationError, check_emergency_stop, default_policy, sha256_file
+from .gateway import open_gateway
+from .receipt import AuthorizationError, check_emergency_stop
 
 
 def _deny(reason: str, **details: Any) -> None:
@@ -29,7 +28,8 @@ def require_runner_authorization(
     target: Optional[str] = None,
     argv: Optional[list[str]] = None,
 ) -> Dict[str, Any]:
-    """Fail-closed. Requires CAIN42_RECEIPT_PATH + CAIN42_LEDGER_DB_PATH + trusted key outside repo."""
+    """Fail-closed. Requires CAIN42_RECEIPT_PATH, CAIN42_LEDGER_DB_PATH, CAIN42_EXECUTION_ID,
+    CAIN42_CHECKPOINT_SOCKET and a trust store of public keys outside the repo."""
     check_emergency_stop()
     target = target or runner_id
     receipt_path = os.environ.get("CAIN42_RECEIPT_PATH", "").strip()
@@ -49,8 +49,7 @@ def require_runner_authorization(
         _deny("AUTHORIZATION_REQUIRED_NO_PAYLOAD_BINDING", runner_id=runner_id, operation=operation, target=target)
 
     try:
-        ledger = AuditLedger(ledger_db)
-        gw = ExecutionGateway(policy=default_policy(), ledger=ledger)
+        gw = open_gateway(ledger_db_path=ledger_db)
         result = gw.authorize_file(
             receipt_path,
             operation=operation,
@@ -58,6 +57,7 @@ def require_runner_authorization(
             payload_path=payload_path,
             actor=actor,
             generation=generation,
+            execution_id=os.environ.get("CAIN42_EXECUTION_ID", "").strip() or None,
             consume=True,
         )
         try:

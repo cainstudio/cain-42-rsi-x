@@ -1,4 +1,5 @@
-"""Checks that need no root: grants, governance gaps, external custody evidence, claim-registry tampering."""
+"""Checks that need no root: grants, the confirmatory gate, external custody evidence, claim-registry tampering."""
+import hashlib
 import json
 import shutil
 import tempfile
@@ -6,10 +7,9 @@ import time
 import unittest
 from pathlib import Path
 
-from governance import (AuditLedger, ExecutionGateway, build_proposal, build_receipt, default_policy, sha256_file,
-                        sign_payload, verify_chain)
 from independent_eval import grants
 from independent_eval.common import Denied, gen_key, sign_record, verify_record
+from independent_eval.confirmatory_gate import check
 from independent_eval.external_custody import FIELDS, assess
 from scripts.verify_claim_registry import LOCAL, OUTSIDE, verify
 
@@ -59,42 +59,37 @@ class GrantTests(Tmp):
             verify_record({**r, "type": "grant"}, "grant", "authority", self.trust)
 
 
-class ExistingGovernanceGaps(Tmp):
-    """Pins known weaknesses of governance/ so the scope audit rests on executed code, not opinion.
+class ConfirmatoryGate(Tmp):
+    def reasons(self, **kw):
+        good = {f"independent_eval/{n}.py": hashlib.sha256((ROOT / f"independent_eval/{n}.py").read_bytes()).hexdigest() for n in ("scorer_a", "scorer_b")}
+        return check({"scoring_code": good, "status": "FROZEN", "frozen_at_utc": 1, "task_pairing": "IDENTICAL_TASKS_ALL_ARMS", **kw})["reasons"]
 
-    If one of these fails, the weakness was fixed: update GOVERNANCE_SCOPE_AUDIT.md.
-    """
+    def test_empty_proposal(self):
+        self.assertEqual(len(check({})["reasons"]), 5)
 
-    def setUp(self):
-        super().setUp()
-        self.k, self.p = self.tmp / "k", self.tmp / "p"
-        self.k.write_bytes(b"0" * 32)
-        self.p.write_text("{}")
-        prop = build_proposal(actor="a", generation="G", operation="ACCESS_TRANSFER_HOLDOUT", target="t",
-                              payload_hash=sha256_file(self.p), requested_permissions=[], resource_limits={})
-        self.r = build_receipt(proposal=prop, policy=default_policy(), approved=True, external_approver="x", key=self.k.read_bytes())
+    def test_current_state_is_refused(self):
+        self.assertEqual(self.reasons(), ["sesoi_not_justified_by_two_reviewers", "holdout_not_in_external_custody"])
 
-    def gateway(self, ledger):
-        return ExecutionGateway(ledger=ledger, key_path=str(self.k), revocation_path=str(self.tmp / "r"),
-                                emergency_stop_path=str(self.tmp / "s"))
+    def test_retired_evaluator_even_under_another_name(self):
+        old = "improver/evaluation_engine/evaluator.py"
+        sha = hashlib.sha256((ROOT / old).read_bytes()).hexdigest()
+        self.assertIn(f"evaluator_unsafe_for_confirmatory_use:{old}", self.reasons(scoring_code={old: sha}))
+        for claimed in (sha, "0" * 64):
+            self.assertIn("evaluator_unsafe_for_confirmatory_use:independent_eval/x.py", self.copy_of(old, claimed))
 
-    def use(self, gw, receipt):
-        return gw.authorize(receipt, operation="ACCESS_TRANSFER_HOLDOUT", target="t", payload_hash=sha256_file(self.p))
+    def copy_of(self, old, claimed):
+        (self.tmp / "independent_eval").mkdir(exist_ok=True)
+        shutil.copy(ROOT / old, self.tmp / "independent_eval/x.py")
+        return check({"scoring_code": {"independent_eval/x.py": claimed}}, self.tmp)["reasons"]
 
-    def test_gateway_without_ledger_allows_replay(self):
-        gw = self.gateway(None)
-        self.assertEqual([self.use(gw, self.r)["consumed"] for _ in range(2)], [False, False])
+    def test_mismatched_tasks_and_unfrozen(self):
+        self.assertIn("arms_not_evaluated_on_identical_tasks", self.reasons(task_pairing="SEPARATE_TASKS"))
+        self.assertIn("preregistration_not_frozen", self.reasons(status="DRAFT"))
 
-    def test_verifier_key_can_forge(self):
-        body = {**{k: v for k, v in self.r.items() if k != "signature"}, "receipt_id": "forged"}
-        self.assertTrue(self.use(self.gateway(None), {**body, "signature": sign_payload(body, self.k.read_bytes())})["ok"])
-
-    def test_ledger_tail_truncation_not_detected(self):
-        led = AuditLedger(self.tmp / "l.db")
-        for i in range(3):
-            led.append_event({"event": str(i)})
-        led.log_path.write_text("\n".join(led.log_path.read_text().splitlines()[:1]) + "\n")
-        self.assertEqual(verify_chain(led.read_log()), (True, None))
+    def test_one_reviewer_counted_twice(self):
+        for n in "ab":
+            (self.tmp / n).write_text(json.dumps({"reviewer": "Same Person", "sesoi_justified": True}))
+        self.assertIn("sesoi_not_justified_by_two_reviewers", check({"sesoi": {"value": 0.1, "reviews": ["a", "b"]}}, self.tmp)["reasons"])
 
 
 class ExternalCustody(Tmp):
@@ -119,7 +114,7 @@ class ExternalCustody(Tmp):
 
 class ClaimRegistryTamper(Tmp):
     REG = "experiments/stage25_33/CLAIM_REGISTRY.json"
-    MAT = "experiments/stage25_35/ADVERSARIAL_TEST_MATRIX.json"
+    MAT = "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json"
 
     def setUp(self):
         super().setUp()
@@ -166,6 +161,22 @@ class ClaimRegistryTamper(Tmp):
         with (self.root / "independent_eval/custodian.py").open("a") as f:
             f.write("# edit\n")
         self.assertIn("different source code", self.errors())
+
+    def test_evidence_edited_or_unrecorded(self):
+        with (self.root / "governance/ledger.py").open("a") as f:
+            f.write("# edit\n")
+        self.assertIn("evidence changed since it was recorded: governance/ledger.py", self.errors())
+        self.assertIn("control results were produced by different source code", self.errors())
+        self.edit(self.REG, lambda d: d["evidence_sha256"].pop("governance/signing.py"))
+        self.assertIn("no recorded hash for evidence governance/signing.py", self.errors())
+
+    def test_remediation_cannot_be_overstated(self):
+        self.claim("receipt_authenticity", lambda c: c["remediation"]["fix_independently_reviewed"].update(state="YES", evidence=["README.md"]))
+        self.assertIn("fix_independently_reviewed needs an outside party", self.errors())
+        self.claim("receipt_replay_protection", lambda c: c.pop("remediation"))
+        self.assertIn("receipt_replay_protection: remediation steps are missing", self.errors())
+        self.edit("experiments/stage25_36/GOVERNANCE_CONTROL_RESULTS.json", lambda d: d["controls"][-1].update(detected=False))
+        self.assertIn("ledger_truncation_detection: no effective defence-removal controls", self.errors())
 
     def test_readme_disagrees(self):
         p = self.root / "README.md"

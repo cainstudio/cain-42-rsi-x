@@ -1,0 +1,134 @@
+{
+ "source_sha256": "e6cc85fde657ef956b4d0ee2cafd4e7d32bf09f27827eb0d0f7284f8e6a050b9",
+ "controls": [
+  {
+   "group": "A",
+   "defence": "gateway demands an anchor",
+   "detected": true,
+   "failing_tests": [
+    "test_no_mode_without_ledger_anchor_or_trust"
+   ]
+  },
+  {
+   "group": "A",
+   "defence": "consume checks receipt state",
+   "detected": true,
+   "failing_tests": [
+    "test_ledger_alone_refuses_reuse_and_wrong_execution"
+   ]
+  },
+  {
+   "group": "A",
+   "defence": "cross-process lock",
+   "detected": true,
+   "failing_tests": [
+    "test_consumption_waits_for_the_lock"
+   ]
+  },
+  {
+   "group": "A",
+   "defence": "receipt bound to ledger",
+   "detected": true,
+   "failing_tests": [
+    "test_fresh_ledger_does_not_accept_old_receipt"
+   ]
+  },
+  {
+   "group": "A",
+   "defence": "log and database must agree",
+   "detected": true,
+   "failing_tests": [
+    "test_crash_between_log_and_database",
+    "test_database_edited_or_rolled_back_alone"
+   ]
+  },
+  {
+   "group": "A",
+   "defence": "receipt bound to execution",
+   "detected": true,
+   "failing_tests": [
+    "test_ledger_alone_refuses_reuse_and_wrong_execution"
+   ]
+  },
+  {
+   "group": "B",
+   "defence": "signature checked",
+   "detected": true,
+   "failing_tests": [
+    "test_everything_a_verifier_holds_cannot_sign",
+    "test_key_used_outside_its_authority",
+    "test_malformed_signatures",
+    "test_unknown_and_substituted_keys"
+   ]
+  },
+  {
+   "group": "B",
+   "defence": "old algorithm refused",
+   "detected": true,
+   "failing_tests": [
+    "test_old_hmac_receipts_and_downgrade"
+   ]
+  },
+  {
+   "group": "B",
+   "defence": "revoked key refused",
+   "detected": true,
+   "failing_tests": [
+    "test_rotation_retirement_and_revocation"
+   ]
+  },
+  {
+   "group": "B",
+   "defence": "key role enforced",
+   "detected": true,
+   "failing_tests": [
+    "test_key_used_outside_its_authority"
+   ]
+  },
+  {
+   "group": "B",
+   "defence": "key operations enforced",
+   "detected": true,
+   "failing_tests": [
+    "test_key_used_outside_its_authority"
+   ]
+  },
+  {
+   "group": "C",
+   "defence": "ledger compared with checkpoint",
+   "detected": true,
+   "failing_tests": [
+    "test_delete_terminal_entries",
+    "test_roll_back_everything_to_an_earlier_valid_state"
+   ]
+  },
+  {
+   "group": "C",
+   "defence": "head compared with checkpoint",
+   "detected": true,
+   "failing_tests": [
+    "test_rewrite_with_valid_chain",
+    "test_two_copies_of_one_ledger"
+   ]
+  },
+  {
+   "group": "C",
+   "defence": "checkpoint freshness",
+   "detected": true,
+   "failing_tests": [
+    "test_stale_or_foreign_checkpoint"
+   ]
+  },
+  {
+   "group": "C",
+   "defence": "authority only moves forward",
+   "detected": true,
+   "failing_tests": [
+    "test_authority_only_moves_forward",
+    "test_two_copies_of_one_ledger"
+   ]
+  }
+ ],
+ "effective": 15,
+ "run": 15
+}

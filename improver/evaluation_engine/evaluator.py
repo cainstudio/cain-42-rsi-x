@@ -5,9 +5,26 @@ A mechanism is a dict describing a search strategy; the solver uses it to pick a
 Score = mean normalized quality over tasks. All randomness is seeded.
 """
 from __future__ import annotations
-import hashlib, math, random
+import hashlib, math, random, os
 from dataclasses import dataclass, asdict
 from typing import Dict, List, Any, Tuple
+
+EVALUATOR_ID = "improver/evaluation_engine/evaluator.py"
+
+def _boundary_guard() -> None:
+    mode = os.environ.get("CAIN42_EVALUATION_MODE", "exploratory").strip().lower()
+    if mode == "exploratory":
+        return
+    if mode in {"governed", "confirmatory"}:
+        # Fail closed in governed/confirmatory modes.
+        try:
+            from governance.evaluation_boundary import assert_evaluator_allowed
+        except Exception as e:
+            raise PermissionError(f"EVALUATION_BOUNDARY_UNAVAILABLE:{e}")
+        assert_evaluator_allowed(EVALUATOR_ID, mode=mode)
+        return
+    raise PermissionError(f"UNKNOWN_EVALUATION_MODE:{mode}")
+
 
 DOMAINS = ("REPAIR", "MATH", "CAUSAL")  # original synthetic family
 TRANSFER_DOMAINS = ("SCHED", "ROUTE")  # genuinely different task family (different structure)
@@ -83,6 +100,7 @@ class Oracle:
 
 def solve_task(task: Task, mechanism: Dict[str, Any], seed: int) -> Dict[str, Any]:
     """Run a mechanism on one task. Mechanism is a param dict; may also carry synthesized code string."""
+    _boundary_guard()
     rng = _rng("eval", task.uid, seed, mechanism.get("id",""))
     oracle = Oracle(task, rng)
     n, B = task.n, task.budget
@@ -160,6 +178,7 @@ def _run_program_mechanism(code: str, task: Task, oracle: Oracle, rng: random.Ra
         return rng.randrange(task.n)
 
 def evaluate_mechanism(mechanism: Dict[str, Any], tasks: List[Task], seeds: List[int]) -> Dict[str, Any]:
+    _boundary_guard()
     rows = []
     for t in tasks:
         for s in seeds:

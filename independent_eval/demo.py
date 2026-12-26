@@ -11,7 +11,7 @@ from .common import Ctx, digest
 from .deployment import Deployment
 from .verify_release import verify
 
-FIRST = "def choose_arm(n_arms, budget, pull, rng):\n    return 0\n"
+FIRST = "def choose_arm(n_arms, budget, pull, rng):\n    pull(0)\n    return 0\n"
 GREEDY = """
 def choose_arm(n_arms, budget, pull, rng):
     seen = {}

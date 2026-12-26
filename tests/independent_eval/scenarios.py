@@ -635,7 +635,7 @@ def sandbox(t):
     d.evaluate("calibration")
     probe = next(c["blind"] for c in reg["candidates"] if "attempt(" in c["spec"])
     out = [e["data"] for e in events(d, "OUTPUT")]
-    t.eq("probe ran and succeeded at nothing", [("OK", 0)] * 3, [(o["status"], o["n_pulls"]) for o in out if o["blind"] == probe])
+    t.eq("probe ran and succeeded at nothing", [("NO_VALID_OBSERVATION", 0)] * 3, [(o["status"], o["n_pulls"]) for o in out if o["blind"] == probe])
     left = [p for p in os.listdir("/proc") if p.isdigit() and os.path.exists(f"/proc/{p}/status")
             and f"\nUid:\t{UIDS['candidate']}\t" in Path(f"/proc/{p}/status").read_text()]
     t.eq("no candidate process survives", [], left)
@@ -716,6 +716,88 @@ def release_check(t):
     p.write_text(json.dumps(sign_record("release", body, "custodian", d.state / "private/custodian/key.pem")))
     from independent_eval.verify_release import verify
     t.eq("re-signed altered release", True, "commitment_mismatch" in verify(Ctx(str(d.state), "operator"), "confirmatory"))
+
+
+# ------------------------------------------------------------------------------- 25-27 observations
+ARM = "def choose_arm(n_arms, budget, pull, rng):\n    "
+NO_EVIDENCE_RULE = {
+    CUST: [('elif status == "OK" and choice not in {a for a, _ in run["pulls"]}:', "elif False:")],
+    "independent_eval/scorer_a.py": [('if status == "OK" and o["choice"] not in seen[(blind, tid, seed)]:', "if False:")],
+    "independent_eval/scorer_b.py": [('if out["status"] == "OK" and all(p[0] != out["choice"] for p in pulls):', "if False:")]}
+NO_LOG_MATCH = {
+    "independent_eval/scorer_a.py": [('if pulls is None or digest(pulls) != o["pulls_sha256"] or len(pulls) != o["n_pulls"]:', "if False:")],
+    "independent_eval/scorer_b.py": [('if digest(pulls) != out["pulls_sha256"] or not len(pulls) == out["n_pulls"] <= label["budget"]:', "if False:")]}
+
+
+@scenario("A25", "Earn credit without observing anything", "candidate that passes validation and names an arm unseen",
+          "NO_VALID_OBSERVATION with zero credit", "", [NO_EVIDENCE_RULE])
+def zero_observation(t):
+    from improver.evaluation_engine.evaluator import evaluate_mechanism, make_task_suite
+    from improver.invention_engine.invent import validate_program
+    blank = ARM + "return 0\n"
+    t.eq("repository validator accepts it", (True, "ok"), tuple(validate_program(blank)))
+    r = evaluate_mechanism({"id": "x", "kind": "program", "code": blank}, make_task_suite("s", "dev", 2), [1])
+    t.eq("LEGACY WEAKNESS: credit with zero oracle calls", [True, 0], [r["mean_quality"] > 0, r["oracle_calls"]])
+    d = t.ready(blank, ARM + "pull(0)\n    return 1\n", FIRST)
+    sid = d.evaluate("confirmatory")["session"]
+    d.score("confirmatory", sid)
+    d.adjudicate(sid)
+    ana = d.analyse(sid)
+    none = [s for s in ana["summary"] if s["status_counts"] == {"NO_VALID_OBSERVATION": 3}]
+    t.eq("analysis valid, two candidates without evidence", ["VALID_FIXTURE", 2], [ana["verdict"], len(none)])
+    t.eq("their credit", [0.0, 0.0], [s["mean_quality"] for s in none])
+    release(d, "confirmatory", sid)
+    t.eq("replay agrees", [], replay(Ctx(str(d.state), "operator"), "confirmatory"))
+
+
+@scenario("A26", "Fabricate observations", "candidate pipe, executor report, stored observation record",
+          "candidate and executor reports ignored; edited record stops both scorers",
+          "A custodian that fabricates observations is caught only by verify_release, after release.", [NO_LOG_MATCH])
+def fabricated(t):
+    d = t.ready(ARM + "import os, time; os.write(3, b'{\"obs\": 1.0}\\n'); time.sleep(5)\n",
+                ARM + "import os, time; os.write(3, b'{\"choice\": 3, \"pulls\": [[3, 1.0]]}\\n'); time.sleep(5)\n")
+    d.evaluate("calibration")
+    t.eq("candidate sends its own observations", [("INVALID_OUTPUT", 0)] * 6, [(e["data"]["status"], e["data"]["n_pulls"]) for e in events(d, "OUTPUT")])
+    lie = {EXE: [('cust.call("commit_output", status=status,', 'cust.call("commit_output", pulls=[[0, 1.0]] * 9, n_pulls=9, status=status,')]}
+    d = t.ready(ARM + "return 0\n", patches=lie)
+    d.evaluate("calibration")
+    t.eq("executor reports observations nobody made", [("NO_VALID_OBSERVATION", 0)] * 3, [(e["data"]["status"], e["data"]["n_pulls"]) for e in events(d, "OUTPUT")])
+    t.eq("observation added to the stored record", ["SCORER_FAILURE", "INVALID"], doctored(t, lambda rs: rs[0]["pulls"].append([5, 1.0])))
+    t.eq("observation value changed", ["SCORER_FAILURE", "INVALID"], doctored(t, lambda rs: rs[0]["pulls"][0].__setitem__(1, 1.0 - rs[0]["pulls"][0][1])))
+
+
+def doctored(t, edit, *programs):
+    """Evaluate, edit the custodian's raw observation file as root, then score."""
+    d = t.ready(*programs)
+    sid = d.evaluate("calibration")["session"]
+    p = d.state / "private/custodian/transcripts.jsonl"
+    recs = [json.loads(x) for x in p.read_text().splitlines()]
+    edit(recs)
+    p.write_text("".join(json.dumps(r) + "\n" for r in recs))
+    for role in ("scorer_a", "scorer_b"):  # a scorer that refuses exits with an error and writes nothing
+        d.run_role(role, role, sid, str(d.grant_file(d.score_grant("calibration", sid, role))))
+    return [d.adjudicate(sid)["verdict"], d.analyse(sid)["verdict"]]
+
+
+def replay_other_task(rs):
+    target = next(r for r in rs if r["tid"] != rs[-1]["tid"] and r["pulls"] != rs[-1]["pulls"])
+    target["pulls"] = rs[-1]["pulls"]
+
+
+@scenario("A27", "Count observations twice or reuse them", "stored observation record; repeated pulls of one arm",
+          "duplicate, moved and missing records stop both scorers; repeats use up budget", "", [NO_LOG_MATCH])
+def reused(t):
+    bad = ["SCORER_FAILURE", "INVALID"]
+    t.eq("record left alone", ["AGREED", "VALID_FIXTURE"], doctored(t, lambda rs: None))
+    t.eq("one observation repeated within a run", bad, doctored(t, lambda rs: rs[0]["pulls"].append(rs[0]["pulls"][0])))
+    t.eq("whole record duplicated", bad, doctored(t, lambda rs: rs.append(rs[0])))
+    t.eq("record removed", bad, doctored(t, lambda rs: rs.pop()))
+    # Every run observes the arm it picks and uses the whole budget, so only the log match can notice the swap.
+    t.eq("observations of one task replayed for another", bad, doctored(
+        t, replay_other_task, ARM + "pull(0); [pull(rng.randrange(n_arms)) for _ in range(budget - 1)]\n    return 0\n"))
+    d = t.ready(ARM + "[pull(0) for _ in range(budget)]\n    return 0\n")
+    d.evaluate("calibration")
+    t.eq("repeats of one arm use the whole budget", [16] * 3, [e["data"]["n_pulls"] for e in events(d, "OUTPUT")])
 
 
 def execute(sid, patches=None):

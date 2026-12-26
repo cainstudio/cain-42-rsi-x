@@ -70,6 +70,15 @@ def _get_state(conn, execution_id: str) -> Optional[str]:
     row=conn.execute("SELECT state FROM execution_state WHERE execution_id=?", (execution_id,)).fetchone()
     return None if row is None else str(row[0])
 
+def insert_execution(*, execution_id: str, receipt_id: str, operation: str, target: str, payload_hash: str,
+                     actor: str, generation_identity: str, state: str, now: float) -> list:
+    """SQL for a new execution, so receipt consumption can include it in its own transaction."""
+    return [("""INSERT INTO execution_state (execution_id,receipt_id,operation,target,payload_hash,actor,generation_identity,state,created_at_utc,updated_at_utc,process_id)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+             (execution_id,receipt_id,operation,target,payload_hash,actor,generation_identity,state,now,now,os.getpid())),
+            ("""INSERT INTO execution_transitions (execution_id,from_state,to_state,ts_utc,process_id,detail)
+                VALUES (?,?,?,?,?,?)""",(execution_id,None,state,now,os.getpid(),None))]
+
 def create_execution(db_path: str|Path, *, execution_id: str, receipt_id: str, operation: str, target: str,
                      payload_hash: str, actor: str, generation_identity: str, state: str='CONSUMED') -> Dict[str,Any]:
     ensure_table(db_path)
@@ -81,11 +90,10 @@ def create_execution(db_path: str|Path, *, execution_id: str, receipt_id: str, o
             conn.execute("ROLLBACK;")
             raise AuthorizationError('execution_already_exists', {'execution_id':execution_id})
         now=time.time()
-        conn.execute("""INSERT INTO execution_state (execution_id,receipt_id,operation,target,payload_hash,actor,generation_identity,state,created_at_utc,updated_at_utc,process_id)
-                        VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
-                     (execution_id,receipt_id,operation,target,payload_hash,actor,generation_identity,state,now,now,os.getpid()))
-        conn.execute("""INSERT INTO execution_transitions (execution_id,from_state,to_state,ts_utc,process_id,detail)
-                        VALUES (?,?,?,?,?,?)""",(execution_id,None,state,now,os.getpid(),None))
+        for sql, args in insert_execution(execution_id=execution_id, receipt_id=receipt_id, operation=operation, target=target,
+                                          payload_hash=payload_hash, actor=actor, generation_identity=generation_identity,
+                                          state=state, now=now):
+            conn.execute(sql, args)
         conn.execute("COMMIT;")
     except AuthorizationError:
         raise

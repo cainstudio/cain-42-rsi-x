@@ -1,13 +1,20 @@
 {
-  "schema": "rsix.stage25_35.scoring_rules.v1",
-  "version": "1.0.0",
+  "schema": "rsix.stage25_36.scoring_rules.v1",
+  "version": "1.1.0",
   "unit": "one (blind_id, task_id, seed) run",
   "quality": "hidden quality of the committed arm; no other credit",
   "normalized": "quality / max(hidden qualities of that task)",
-  "status_scores": {"OK": "quality", "INVALID_OUTPUT": 0, "CRASH": 0, "TIMEOUT": 0},
+  "status_scores": {
+    "OK": "quality",
+    "INVALID_OUTPUT": 0,
+    "CRASH": 0,
+    "TIMEOUT": 0,
+    "NO_VALID_OBSERVATION": 0
+  },
   "never_committed": "run is UNEXPLAINED_MISSING; the whole session is INVALID, never silently dropped or zero-filled",
   "retries": 0,
   "scorer_tolerance": 1e-12,
   "disagreement": "any scorer disagreement makes the session DISPUTED; no automatic resolution",
-  "difference_from_legacy": "improver/evaluation_engine/evaluator.py replaces a crashed program by a random arm. Here a crash scores 0 and is reported."
+  "difference_from_legacy": "improver/evaluation_engine/evaluator.py replaces a crashed program by a random arm and credits a candidate that observed nothing. Here both score 0 and are reported.",
+  "valid_observation": "Credit needs a recorded observation of the committed arm. The raw observations must match the custodian's log exactly, one record per run, within budget. A candidate that names an arm it never observed scores 0."
 }

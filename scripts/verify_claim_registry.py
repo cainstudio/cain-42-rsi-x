@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Offline claim-registry verifier (stdlib only). Usage: verify_claim_registry.py [--root DIR] [--run]
 
+Checks that every cited file exists and matches its recorded hash. A hash shows a file is unchanged, not that it is right.
+
 Seven evidence levels are kept apart. Documents alone can support only ARCHITECTURE_SPECIFIED.
 The last three levels need outside parties, so this program refuses any claim to them.
 """
@@ -20,17 +22,58 @@ LOCKED = {  # may change only by editing this file, together with qualifying evi
     "repeated_recursion": "NOT_ESTABLISHED", "transfer": "NOT_ESTABLISHED",
     "independent_reproduction": "NOT_ESTABLISHED", "external_replication": "NOT_ESTABLISHED",
     "full_rsi_x_closure": "NOT_ESTABLISHED", "independent_holdout_custody": "NOT_ESTABLISHED",
-    "evaluator_independence": "NOT_ESTABLISHED"}
+    "evaluator_independence": "NOT_ESTABLISHED", "external_witness_independence": "NOT_ESTABLISHED",
+    "scientific_endpoint_validity": "NOT_ESTABLISHED"}
+REQUIRED = ("receipt_replay_protection", "receipt_authenticity", "ledger_truncation_detection", "evaluator_validity",
+            "holdout_custody_local")
+REMEDIATION = ("vulnerability_identified", "vulnerability_reproduced", "fix_proposed", "fix_authorized",
+               "fix_implemented", "fix_adversarially_tested", "fix_independently_reviewed", "fix_independently_reproduced")
+CONTROLS = "experiments/stage25_36/GOVERNANCE_CONTROL_RESULTS.json"
 README_LINES = ("agi: not established", "rsi: experimental", "rsi-x closure: not established",
                 "improver improvement: not supported", "causal inheritance: not established",
                 "repeated recursion: not established", "external replication: not established",
                 "stage 42: not established")
-MATRIX = "experiments/stage25_35/ADVERSARIAL_TEST_MATRIX.json"
+MATRIX = "experiments/stage25_36/ADVERSARIAL_TEST_MATRIX.json"
 
 
 def source_hash(root: Path) -> str:
     return hashlib.sha256(b"".join(p.read_bytes() for d in ("independent_eval", "tests/independent_eval")
                                    for p in sorted((root / d).glob("*.*")))).hexdigest()
+
+
+def governance_hash(root: Path) -> str:
+    return hashlib.sha256(b"".join(p.read_bytes() for d in ("governance", "tests/governance")
+                                   for p in sorted((root / d).glob("*.py")))).hexdigest()
+
+
+def cited(reg: dict) -> set:
+    """Every file any claim relies on."""
+    out = set()
+    for c in reg["claims"]:
+        out |= {p for p in c.get("required_evidence", [])}
+        for group in ("evidence_levels", "remediation"):
+            out |= {p for lv in c.get(group, {}).values() for p in lv.get("evidence", [])}
+    return out
+
+
+def check_remediation(root: Path, c: dict, errors: list) -> None:
+    steps, cid = c["remediation"], c["id"]
+    if tuple(steps) != REMEDIATION:
+        errors.append(f"{cid}: remediation must name all eight steps in order")
+        return
+    for name in REMEDIATION[-2:]:
+        if steps[name]["state"] != "NO":
+            errors.append(f"{cid}: {name} needs an outside party; it cannot be claimed here")
+    for name in REMEDIATION[:-2]:
+        if steps[name]["state"] != "NO" and not steps[name].get("evidence"):
+            errors.append(f"{cid}: {name} has no evidence")
+    if steps["fix_adversarially_tested"]["state"] != "NO":
+        r = json.loads((root / CONTROLS).read_text()) if (root / CONTROLS).is_file() else {}
+        mine = [x for x in r.get("controls", []) if x["group"] == c.get("control_group")]
+        if r.get("source_sha256") != governance_hash(root):
+            errors.append(f"{cid}: governance control results were produced by different source code; rerun them")
+        if not mine or not all(x["detected"] and x["failing_tests"] for x in mine):
+            errors.append(f"{cid}: no effective defence-removal controls for this fix")
 
 
 def check_levels(root: Path, c: dict, errors: list) -> None:
@@ -92,12 +135,19 @@ def verify(root: Path, run: bool = False) -> dict:
     ids = [c["id"] for c in reg["claims"]]
     if len(ids) != len(set(ids)):
         errors.append("duplicate claim ids")
-    for cid in LOCKED:
+    for cid in (*LOCKED, *REQUIRED):
         if cid not in ids:
             errors.append(f"{cid}: required claim is missing")
+    hashes = reg.get("evidence_sha256", {})
+    for rel in sorted(cited(reg) | set(hashes)):
+        p = root / rel
+        if rel not in hashes:
+            errors.append(f"no recorded hash for evidence {rel}")
+        elif p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() != hashes[rel]:
+            errors.append(f"evidence changed since it was recorded: {rel}")
     m = re.search(r"^## RSI-X GUARDRAILS AND EVIDENCE BOUNDARIES$(.*?)(?=^## )", readme, re.S | re.M)
     section = m.group(1) if m else ""
-    rows = {cells[1].strip(): cells[3].strip() for cells in (l.split("|") for l in section.splitlines())
+    rows = {cells[1].strip(): cells[3].strip() for cells in (l.split("|") for l in section.split("\n### ")[0].splitlines())  # the claims table comes first
             if len(cells) >= 6}
     for c in reg["claims"]:
         cid = c["id"]
@@ -109,6 +159,10 @@ def verify(root: Path, run: bool = False) -> dict:
         if c["status"] not in ("PARTIAL", "NOT_SUPPORTED", "NOT_ESTABLISHED"):
             errors.append(f"{cid}: status {c['status']} is not permitted without outside verification")
         check_levels(root, c, errors)
+        if "remediation" in c:
+            check_remediation(root, c, errors)
+        elif cid in REQUIRED[:3]:
+            errors.append(f"{cid}: remediation steps are missing")
         shown = rows.get(c["readme_label"])
         if shown is None:
             errors.append(f"{cid}: README has no row '{c['readme_label']}'")

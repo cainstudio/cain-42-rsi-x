@@ -6,9 +6,20 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-from .common import Client, Ctx, harden, load_json, verify_record, write_once
+from .common import Client, Ctx, digest, harden, load_json, verify_record, write_once
 
-ZERO_CREDIT = {"INVALID_OUTPUT", "CRASH", "TIMEOUT"}
+ZERO_CREDIT = {"INVALID_OUTPUT", "CRASH", "TIMEOUT", "NO_VALID_OBSERVATION"}
+
+
+def check_evidence(label: dict, out: dict, records: list) -> None:
+    """Exactly one raw record per run, identical to the logged one, that backs any credited choice."""
+    if len(records) != 1:
+        raise ValueError("run needs exactly one observation record")
+    pulls = records[0]["pulls"]
+    if digest(pulls) != out["pulls_sha256"] or not len(pulls) == out["n_pulls"] <= label["budget"]:
+        raise ValueError("observation record differs from the log")
+    if out["status"] == "OK" and all(p[0] != out["choice"] for p in pulls):
+        raise ValueError("no observation supports the credited choice")
 
 
 def score(label: dict, out: dict | None) -> tuple:
@@ -35,6 +46,13 @@ def main(state: str, session: str, grant_file: str) -> None:
     for o in d["outputs"]:
         if table.setdefault(f'{o["blind"]}/{o["tid"]}/{o["seed"]}', o) is not o:
             raise ValueError("duplicate output")
+    raw: dict = {}
+    for t in d["transcripts"]:
+        raw.setdefault(f'{t["blind"]}/{t["tid"]}/{t["seed"]}', []).append(t)
+    if set(raw) != set(table):
+        raise ValueError("observation records and outputs cover different runs")
+    for k, o in table.items():
+        check_evidence(d["labels"][o["tid"]], o, raw[k])
     rows = []
     for blind, tid, seed in itertools.product(d["blinds"], d["labels"], d["seeds"]):
         status, q, norm = score(d["labels"][tid], table.get(f"{blind}/{tid}/{seed}"))

@@ -40,6 +40,9 @@ def verify(ctx: Ctx, split: str) -> list:
     outs = {(o["blind"], o["tid"], o["seed"]): o for o in rel["outputs"]}
     if {k: o["pulls_sha256"] for k, o in outs.items()} != runs:
         bad.append("transcripts_do_not_match_logged_outputs")
+    arms = {(t["blind"], t["tid"], t["seed"]): {a for a, _ in t["pulls"]} for t in rel["transcripts"]}
+    if any(o["status"] == "OK" and o["choice"] not in arms.get(k, ()) for k, o in outs.items()):
+        bad.append("credited_choice_without_observation")
     rows = ctx.read_signed("scorer_a", f"scores_{sid}.json", "scores")["rows"]
     if {(r["blind"], r["tid"], r["seed"]) for r in rows} != set(outs):
         bad.append("scores_do_not_cover_outputs")

@@ -7,12 +7,11 @@ from __future__ import annotations
 import os
 from pathlib import Path
 from typing import Any, Dict, Optional
-from .gateway import ExecutionGateway
-from .ledger import AuditLedger
-from .receipt import AuthorizationError, default_policy, sha256_file, check_emergency_stop
+from .gateway import open_gateway
+from .receipt import AuthorizationError, check_emergency_stop
 
 def require_operation_authorization(*, operation: str, target: str, payload_path: str, actor: Optional[str]=None,
-                                     generation: Optional[str]=None, receipt_path: str='', ledger_db_path: str='', key_path: str='', consume: bool=True) -> Dict[str, Any]:
+                                     generation: Optional[str]=None, receipt_path: str='', ledger_db_path: str='', execution_id: str='', trust_store_path: str='', checkpoint_socket: str='', consume: bool=True) -> Dict[str, Any]:
     check_emergency_stop()
     rp = receipt_path or os.environ.get('CAIN42_RECEIPT_PATH','').strip()
     lp = ledger_db_path or os.environ.get('CAIN42_LEDGER_DB_PATH','').strip()
@@ -22,5 +21,6 @@ def require_operation_authorization(*, operation: str, target: str, payload_path
         raise AuthorizationError('AUTHORIZATION_REQUIRED_NO_LEDGER', {'operation':operation,'target':target})
     if not payload_path or not Path(payload_path).is_file():
         raise AuthorizationError('AUTHORIZATION_REQUIRED_NO_PAYLOAD_BINDING', {'operation':operation,'target':target})
-    gw = ExecutionGateway(policy=default_policy(), ledger=AuditLedger(lp), key_path=key_path or None)
-    return gw.authorize_file(rp, operation=operation, target=target, payload_path=payload_path, actor=actor, generation=generation, consume=consume)
+    gw = open_gateway(ledger_db_path=lp, trust_store_path=trust_store_path, checkpoint_socket=checkpoint_socket)
+    xid = execution_id or os.environ.get('CAIN42_EXECUTION_ID','').strip() or None
+    return gw.authorize_file(rp, operation=operation, target=target, payload_path=payload_path, actor=actor, generation=generation, execution_id=xid, consume=consume)
