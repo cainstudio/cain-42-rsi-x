@@ -11,6 +11,10 @@ An approval holds for one start of exactly this: script, arguments, commit witho
     export RSIX_SCRIPT_LEDGER_HEAD=...             printed by the last start; needed as soon as the ledger exists
     python3 -B SCRIPT ARGUMENTS                    the first start only writes a request; sign it with scripts/sign_approval.py, start again
 
+The approver's key must be listed in improver/governance/script_approvers.json of the commit that runs, by the sha256 of its file. Whoever starts a
+script can therefore not name an own key and sign the own request. The list is empty until the owner adds a key in a reviewed commit; until then no
+script starts. A key added in a local commit works on that machine, but every receipt names that commit, and a reviewer sees that it was never reviewed.
+
 This stops starts by mistake or by an obedient program. It does not stop the administrator of the machine, who can change this file or call the
 functions from other code. Results without a receipt of this ledger are not evidence of an approved run.
 
@@ -21,6 +25,7 @@ import hashlib, json, multiprocessing, os, re, subprocess, sys, uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+APPROVERS = "improver/governance/script_approvers.json"
 E = "evidence/rsix/stage20/"
 M, A = E + "stage20.33-meta-learning/", E + "stage20.33-adaptive-improver/"
 # path -> None (always free) or the first arguments with which it only reads
@@ -68,13 +73,29 @@ def _files():
     return {n[3:]: hashlib.sha256((ROOT / n[3:]).read_bytes()).hexdigest() if (ROOT / n[3:]).is_file() else None for n in names}
 
 
+def approver_key(path):
+    """Text of the approver's public key, if this commit lists it. Read from the commit, so a changed file on disk counts for nothing."""
+    text = Path(path).read_text()
+    try:
+        listed = json.loads(_git("show", f"HEAD:{APPROVERS}"))
+        keys = [a["public_key_sha256"] for a in listed["approvers"] if a["status"] == "active"]
+        good = listed["schema"] == "rsix.script_approvers.v1" and all(isinstance(k, str) and re.fullmatch("[0-9a-f]{64}", k) for k in keys)
+    except (ValueError, KeyError, TypeError):
+        good = False
+    if not good:
+        raise PermissionError("script_refused:list_of_approvers_unusable")
+    if hashlib.sha256(text.encode()).hexdigest() not in keys:
+        raise PermissionError(f"script_refused:approver_key_is_not_listed_in_{APPROVERS}")
+    return text
+
+
 def permit(name, args):
     """Use up one signed approval and record the start. Returns the start's number, the new ledger head, and the function that records the end."""
     from . import authorization as gov
     folder, key, head = (os.environ.get(k) for k in ("RSIX_SCRIPT_LEDGER_DIR", "RSIX_APPROVER_PUBLIC_KEY_FILE", "RSIX_SCRIPT_LEDGER_HEAD"))
     if not folder or not key or not Path(key).is_file():
         raise PermissionError("script_refused:needs RSIX_SCRIPT_LEDGER_DIR and RSIX_APPROVER_PUBLIC_KEY_FILE, see improver/governance/entry.py")
-    folder = Path(folder).resolve()
+    key, folder = approver_key(key), Path(folder).resolve()
     if folder == ROOT or ROOT in folder.parents:
         raise PermissionError("script_refused:ledger_folder_inside_the_repository")
     if _git("status", "--porcelain", "--untracked-files=all", "--", "*.py", "*.c").strip():
@@ -82,7 +103,7 @@ def permit(name, args):
     folder.mkdir(parents=True, exist_ok=True); path = folder / "scripts.sqlite3"; old = path.exists()
     if old and not head:
         raise PermissionError("script_refused:RSIX_SCRIPT_LEDGER_HEAD_is_needed")
-    ledger = gov.AuthorizationLedger(path, approver_public_key=Path(key).read_text(), **({"expected_head": head} if old else {})); ledger.recover()
+    ledger = gov.AuthorizationLedger(path, approver_public_key=key, **({"expected_head": head} if old else {})); ledger.recover()
     before = _files(); now = ledger.head
     scope = {"candidate_id": f"script:{name}", "candidate_code_sha256": hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), "task_spec_sha256": _digest({"arguments": args}),
              "policy_sha256": _digest({"kind": "experiment_script", "ledger_head": now, "files_already_changed": before}), "repo": "cainstudio/cain-42-rsi-x", "commit": _git("rev-parse", "HEAD").strip(), "generation": None, "parent_generation": None}
@@ -108,7 +129,7 @@ def approved_child(name, args):
     run = os.environ.get("RSIX_SCRIPT_RUN")
     if not run:
         return False
-    ledger = gov.AuthorizationLedger(Path(os.environ["RSIX_SCRIPT_LEDGER_DIR"]) / "scripts.sqlite3", approver_public_key=Path(os.environ["RSIX_APPROVER_PUBLIC_KEY_FILE"]).read_text(), expected_head=os.environ.get("RSIX_SCRIPT_LEDGER_HEAD") or "0")
+    ledger = gov.AuthorizationLedger(Path(os.environ["RSIX_SCRIPT_LEDGER_DIR"]) / "scripts.sqlite3", approver_public_key=approver_key(os.environ["RSIX_APPROVER_PUBLIC_KEY_FILE"]), expected_head=os.environ.get("RSIX_SCRIPT_LEDGER_HEAD") or "0")
     data = ledger.export(); row = next((e for e in data["executions"] if e["execution_id"] == run), None)
     if not row or row["state"] != "STARTED" or row["owner"] != gov._process_identity(os.getppid()):
         raise PermissionError("script_refused:no_open_start_by_the_parent_process")

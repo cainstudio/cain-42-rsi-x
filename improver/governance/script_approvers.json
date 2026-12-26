@@ -1,0 +1,5 @@
+{
+  "schema": "rsix.script_approvers.v1",
+  "note": "Whose signature may start an experiment script. Each entry: name, public_key_sha256 (sha256 of the public key file), status (active or retired). Empty: no script can start. Changed only by a reviewed commit. Never put a private key here.",
+  "approvers": []
+}

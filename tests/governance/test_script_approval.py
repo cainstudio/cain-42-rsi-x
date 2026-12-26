@@ -1,5 +1,5 @@
 """Experiment scripts start only with a signed approval for exactly this start. Runs the real command in a small copy of the program."""
-import json, os, re, shutil, signal, subprocess, sys, time
+import hashlib, json, os, re, shutil, signal, subprocess, sys, time
 from pathlib import Path
 import pytest
 from improver.governance import entry
@@ -22,7 +22,11 @@ class Place:
         shutil.copytree(ROOT / "improver", self.root / "improver", ignore=shutil.ignore_patterns("__pycache__")); (self.root / "verification").mkdir()
         shutil.copy(ROOT / "verification/receipt_verifier.py", self.root / "verification"); (self.root / "experiments").mkdir()
         for n in ("a", "b"): (self.root / f"experiments/{n}.py").write_text(SCRIPT + f"# {n}\n")
-        self.git("init", "-q"); self.git("add", "."); self.git("commit", "-qm", "one"); self.keys(tmp, "owner"); self.keys(tmp, "other"); self.tmp, self.key = tmp, "owner"
+        self.keys(tmp, "owner"); self.keys(tmp, "other"); self.tmp, self.key = tmp, "owner"; self.git("init", "-q"); self.approvers(); self.git("add", "."); self.git("commit", "-qm", "one")
+
+    def approvers(self, *entries, raw=None):
+        entries = entries or ({"name": "owner", "public_key_sha256": hashlib.sha256((self.tmp / "owner.pub").read_bytes()).hexdigest(), "status": "active"},)
+        (self.root / entry.APPROVERS).write_text(raw if raw is not None else json.dumps({"schema": "rsix.script_approvers.v1", "approvers": entries}))
 
     def git(self, *a): return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a], cwd=self.root, check=True, capture_output=True, text=True).stdout
 
@@ -123,3 +127,34 @@ def test_wrong_surroundings_start_nothing(place):
 def test_two_starts_at_once_use_an_approval_once(place):
     place.start("x"); place.sign(); ps = [subprocess.Popen([sys.executable, "-B", "experiments/a.py", "x"], cwd=place.root, env=place.env(), stderr=subprocess.DEVNULL) for _ in range(4)]
     assert sorted(p.wait(timeout=60) for p in ps) == [0, 3, 3, 3]
+
+
+def test_the_starter_cannot_approve_with_an_own_key(place):
+    """Mission 006, RT-07b: the same person made a key, named it as the approver's and signed the own request. That started the script."""
+    place.key = "other"; assert place.start("x") == (3, False) and "approver_key_is_not_listed" in place.said and not list(place.gov.glob("**/*.request.json"))
+    mine = {"name": "me", "public_key_sha256": hashlib.sha256((place.tmp / "other.pub").read_bytes()).hexdigest(), "status": "active"}
+    place.approvers(mine); assert place.start("x") == (3, False) and "approver_key_is_not_listed" in place.said     # changed on disk only
+    place.approvers({**mine, "status": "retired"}); place.git("commit", "-qam", "retired"); assert place.start("x") == (3, False) and "approver_key_is_not_listed" in place.said
+
+
+def test_the_child_checks_the_key_too(place):
+    """A start that is already open does not help a process that names another key."""
+    place.start("wait"); place.sign(); p = subprocess.Popen([sys.executable, "-B", "experiments/a.py", "wait"], cwd=place.root, env=place.env(), stderr=subprocess.PIPE, text=True)
+    while not (place.root / "ran.txt").exists(): time.sleep(.05)
+    child = int(Path(f"/proc/{p.pid}/task/{p.pid}/children").read_text().split()[0]); run = next(v for v in Path(f"/proc/{child}/environ").read_text().split("\0") if v.startswith("RSIX_SCRIPT_RUN="))
+    try:
+        place.key = "other"; assert place.start("wait", env=place.env(RSIX_SCRIPT_RUN=run.split("=")[1])) == (3, False) and "approver_key_is_not_listed" in place.said
+    finally:
+        os.kill(child, signal.SIGKILL); p.communicate(timeout=30)
+
+
+@pytest.mark.parametrize("raw", ["", "[]", "{}", '{"schema": "rsix.script_approvers.v2", "approvers": []}', '{"schema": "rsix.script_approvers.v1", "approvers": [{"status": "active", "public_key_sha256": null}]}', '{"schema": "rsix.script_approvers.v1", "approvers": 1}', None])
+def test_an_unusable_list_starts_nothing(place, raw):
+    if raw is None: (place.root / entry.APPROVERS).unlink()
+    else: place.approvers(raw=raw)
+    place.git("commit", "-qam", "list"); assert place.start("x") == (3, False) and "script_refused" in place.said and not place.gov.exists()
+
+
+def test_the_published_list_is_empty_or_well_formed():
+    d = json.loads((ROOT / entry.APPROVERS).read_text()); assert d["schema"] == "rsix.script_approvers.v1"
+    for a in d["approvers"]: assert set(a) == {"name", "public_key_sha256", "status"} and re.fullmatch("[0-9a-f]{64}", a["public_key_sha256"]) and a["status"] in ("active", "retired")
