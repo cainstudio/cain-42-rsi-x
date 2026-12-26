@@ -39,6 +39,8 @@ def test_the_real_runner_writes_a_manifest_that_can_be_checked(w, attack):
         code, said = check(w, bad); attack("experiment manifest", name, "FAIL", said["reasons"]); assert (code, said["result"]) == (1, "FAIL"), name
     for gone in ("trust", "export", "witness_log"):
         code, said = check(w, m, **{gone: None}); attack("experiment manifest", f"missing: {gone}", "BLOCKED_AUTHORIZATION", said["decision"]); assert (code, said["result"], said["decision"]) == (2, "INDETERMINATE", "BLOCKED_AUTHORIZATION"), (gone, said)
+    for other in (None, b"{}"):
+        with pytest.raises(M.V.Bad, match="campaign_result_is_not_the_one"): M.derive(w.receipt(), w.p, w.repo, other, {})
     f = w.place() / "repo/campaign_result.json"; f.write_text(f.read_text().replace("0.5", "0.9")); code, said = check(w, put(["reported", "result"], 0.9)(m)); attack("experiment manifest", "better result written afterwards", "FAIL", said["reasons"]); assert (code, said["decision"]) == (1, "INVALID_EXPERIMENT")
 
 
