@@ -8,7 +8,7 @@ from verify_release import check_generation, load_json, parse_manifest, validate
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST_PIN = "959e6a8b2dbd70b381abc14828c87be5926ea1128100f2375eb7e5c3dd33d29f"
+MANIFEST_PIN = "7881f4fc3b60a9d44a68556302496581383cb02c51adcbceeed39a8d86ce7c90"
 
 
 class VerifyReleaseTests(unittest.TestCase):

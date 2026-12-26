@@ -46,7 +46,7 @@ def read(raw: bytes):
         raise NoPermit("json_not_a_number")
     need(len(raw) <= MAX_BYTES, "json_too_large")
     try:
-        return json.loads(raw.decode("utf-8"), object_pairs_hook=pairs, parse_constant=bad)
+        x = json.loads(raw.decode("utf-8"), object_pairs_hook=pairs, parse_constant=bad); canon(x); return x      # what has no canonical form, like 1e999 or half a character, is refused
     except (ValueError, RecursionError) as exc:
         raise NoPermit("json_malformed") from exc
 
@@ -61,7 +61,7 @@ def fits_schema(x, s, at="") -> None:
             except NoPermit: pass
         raise NoPermit(f"schema:{at}")
     kinds = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None), "integer": int, "number": (int, float)}
-    ok = ("type" not in s or (isinstance(x, kinds[s["type"]]) and (s["type"] not in ("integer", "number") or (type(x) is not bool and math.isfinite(x))))) and ("const" not in s or same(x, s["const"])) and ("enum" not in s or any(same(x, e) for e in s["enum"]))
+    ok = ("type" not in s or (isinstance(x, kinds[s["type"]]) and (s["type"] not in ("integer", "number") or (type(x) is int or (type(x) is float and math.isfinite(x)))))) and ("const" not in s or same(x, s["const"])) and ("enum" not in s or any(same(x, e) for e in s["enum"]))
     if ok and isinstance(x, str): ok = ("pattern" not in s or re.search(s["pattern"].removesuffix("$") + (r"\Z" if s["pattern"].endswith("$") else ""), x)) and s.get("minLength", 0) <= len(x) <= s.get("maxLength", 10**6) and "\0" not in x
     if ok and type(x) in (int, float): ok = s.get("minimum", x) <= x <= s.get("maximum", x)
     if ok and isinstance(x, list): ok = len(x) <= s.get("maxItems", 10**6)

@@ -5,6 +5,7 @@
 
 HOME holds `witness.key` (Ed25519, made by the operator of that machine) and `log.jsonl`, its own append-only signed log. It approves nothing. It
 refuses a ledger history that does not continue the one it saw last: an older copy put back, a fork, a cut or changed event.
+`{"ask": "latest", "ledger_id": ...}` also gives `log_head`, the hash of its last entry: tell it to whoever checks evidence, through a separate channel.
 It imports no RSI-X code. On the same machine under the same account it is not independent.
 """
 import fcntl, hashlib, json, os, subprocess, sys, tempfile, time
@@ -26,7 +27,7 @@ def answer(home, q):
     prev, last, ledger = "0" * 64, None, q["ledger_id"]; need(isinstance(ledger, str) and len(ledger) == 32, "bad_ledger_id"); number = 0
     for number, line in enumerate((home / "log.jsonl").read_text().splitlines(), 1):
         e = json.loads(line); need(e["number"] == number and e["prev"] == prev, "witness_log_damaged"); prev = sha(canon({k: v for k, v in e.items() if k != "signature"})); last = e if e["ledger_id"] == ledger else last
-    if q["ask"] == "latest": return {"seq": last["seq"] if last else 0}
+    if q["ask"] == "latest": return {"seq": last["seq"] if last else 0, "log_head": prev}
     need(q["ask"] == "checkpoint", "bad_request"); seq, head = (last["seq"], last["head"]) if last else (0, "0" * 64)
     for r in q["events"]:
         b = json.loads(r["body_json"]); need(r["seq"] == b["seq"] == seq + 1 and r["prev"] == head and sha((r["prev"] + r["body_json"]).encode()) == r["hash"], "history_does_not_continue"); need(seq or (b["event"], b["ledger_id"]) == ("CREATE", ledger), "history_must_start_at_creation"); seq, head = r["seq"], r["hash"]
