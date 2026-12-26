@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""CAIN-42 quick verifier (Level 1). Fast integrity/recompute check.
+Not scientific validation. Not RSI proof. Not independent external replication.
+"""
+import os, sys, subprocess
+root=os.path.dirname(os.path.abspath(__file__))
+script=os.path.join(root,'experiments/pilot_sealed_holdout_2026_12_20/cain_quick_verify.py')
+if not os.path.exists(script):
+    # fallback to existing RSI-X verifier
+    script=os.path.join(root,'verification/offline_verifier.py')
+    if os.path.exists(script):
+        os.execv(sys.executable,[sys.executable,script,'--root',root])
+    print('{"overall":"FAIL","error":"no verifier found"}'); sys.exit(1)
+os.execv(sys.executable,[sys.executable,script])

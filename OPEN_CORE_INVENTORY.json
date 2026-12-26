@@ -1,0 +1,27 @@
+{
+  "generated_utc": "2026-12-20",
+  "scope": "minimal inventory for known public CAIN-42 repos (not exhaustive of all possible private components)",
+  "repos": [
+    {
+      "name": "cain-42-rsi-x",
+      "url": "https://github.com/cainstudio/cain-42-rsi-x",
+      "classification": "A_open_source_independently_executable_research_artifact",
+      "license": "NONE_DECLARED_IN_REPO",
+      "default_branch": "main",
+      "contains": ["RSI-X G0-G10 synthetic-harness evidence", "verifier", "tamper tests", "pilot evidence branch"],
+      "proprietary_dependencies": [],
+      "quick_verify_command": "./cain-verify"
+    },
+    {
+      "name": "cain-42-heartforge",
+      "url": "https://github.com/cainstudio/cain-42-heartforge",
+      "classification": "A_open_source_independently_executable_research_artifact",
+      "license": "NONE_DECLARED_IN_REPO",
+      "default_branch": "main",
+      "contains": ["tiny transformer baseline", "smoke tests", "CRYPTON research on branches"],
+      "proprietary_dependencies": [],
+      "quick_verify_command": "python3 tests/test_smoke.py"
+    }
+  ],
+  "limitations": ["Inventory is partial/manual; no license files detected in repos at audit time; independent external audit not performed."]
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Pilot: improver-policy yield comparison (G0 vs G10 policy)",
+  "date_utc": "2026-12-20",
+  "type": "second_order_style_policy_yield_pilot",
+  "primary_question": "Does G10 policy yield a better selected mechanism than G0 policy under equal candidate-search budget on fresh sealed holdout?",
+  "primary_endpoint": "selected_mechanism_holdout_mean_normalized_quality",
+  "not_a_claim_of": [
+    "higher-order RSI proof",
+    "AGI",
+    "independent external replication",
+    "sustained compounding"
+  ],
+  "policies": [
+    "generations/G0/policy_after.json",
+    "generations/G10/policy_after.json"
+  ],
+  "incumbent": "generations/G0/mechanism.json",
+  "episodes": 8,
+  "episode_seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "discovery_budget": 12,
+  "dev_suite": {
+    "salt": "pilot_policy_dev_2026_12_20",
+    "split": "dev",
+    "per_domain": 10,
+    "budget": 16
+  },
+  "holdout_suite": {
+    "salt": "pilot_policy_holdout_2026_12_20",
+    "split": "holdout_sealed",
+    "per_domain": 15,
+    "budget": 16
+  },
+  "analysis": {
+    "bootstrap_ci95": "paired over episodes, 5000 resamples, seed 999"
+  },
+  "limitations": [
+    "Small pilot (8 episodes), simplified (no invention engine/adaptive bandit state), synthetic family only.",
+    "Not proof of higher-order RSI."
+  ]
+}
